@@ -12,12 +12,12 @@
         "Öppna extern URL"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
-        "Protokollet ${ parsedProtocol } är inte tillåtet. Vill du öppna den externa URL-en?"
+        "Protokollet ${ parsedProtocol } är inte tillåtet. Vill du öppna den externa URL:en?"
       ]
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Starta om och profilera nu\" kommer att starta om appen omedelbart och samla in en startup-profil.\n\n\"Profilera vid nästa start\" kommer att profilera nästa gång du öppnar appen. Använd detta för att mäta startup-hastigheten efter en omstart."
+        "”Starta om och profilera” kommer att starta om appen omedelbart och samla in en startup-profil.\n\n”Profilera vid nästa start” kommer att profilera nästa gång du öppnar appen. Använd detta för att mäta startup-hastigheten efter en omstart."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Om ${ MAIL_APP_NAME }"
@@ -92,10 +92,10 @@
         "Klistra in och matcha stil"
       ],
       "Profile app startup": [
-        "Profilera appens uppstart"
+        "Profilera appens startup"
       ],
       "Profile on next launch": [
-        "Profil vid nästa start"
+        "Profilera vid nästa start"
       ],
       "Quit": [
         "Avsluta"
@@ -110,7 +110,7 @@
         "Ladda om"
       ],
       "Restart and profile now": [
-        "Starta om och profilera nu"
+        "Starta om och profilera"
       ],
       "Restart with logging": [
         "Starta om med loggning"
@@ -143,10 +143,10 @@
         "Byt till ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Dessa loggar hjälper oss diagnostisera problem. Appen kommer starta om för att tillämpa ändringen."
+        "Dessa loggar hjälper oss att diagnostisera problem. Appen kommer att starta om för att tillämpa ändringen."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Detta kommer mäta hur lång tid det tar för appen att starta och spara en rapport i din loggmapp."
+        "Detta kommer att mäta hur lång tid appen tar att starta och spara en rapport i din loggmapp."
       ],
       "Toggle Full Screen": [
         "Slå på/av helskärm"
@@ -246,7 +246,7 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "Kan inte etablera anslutning"
+        "Det gick inte att upprätta en anslutning."
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
         "Kontrollera din internetanslutning eller nätverksinställningar. Om problemet kvarstår, kontakta kundsupport."
@@ -257,7 +257,7 @@
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "Laddar ${ title } …"
+        "Laddar ${ title }…"
       ]
     },
     "Menu": {
@@ -290,7 +290,7 @@
         "Lämna"
       ],
       "Leave page?": [
-        "Lämna sida?"
+        "Lämna sidan?"
       ],
       "Stay": [
         "Stanna"

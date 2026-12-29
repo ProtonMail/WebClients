@@ -29,7 +29,7 @@
         "Anuluj"
       ],
       "Check spelling while typing": [
-        "Sprawdź pisownię podczas pisania"
+        "Sprawdzaj pisownię podczas pisania"
       ],
       "Clear application data": [
         "Wyczyść dane aplikacji"
@@ -53,7 +53,7 @@
         "Wyłącz"
       ],
       "Disable Hardware Acceleration": [
-        "Wyłącz przyśpieszanie sprzętowe"
+        "Wyłącz przyspieszenie sprzętowe"
       ],
       "Enable": [
         "Włącz"
@@ -68,25 +68,31 @@
         "Włącz przyspieszenie sprzętowe"
       ],
       "Force Reload": [
-        "Odśwież"
+        "Wymuś odświeżenie"
+      ],
+      "Help and feedback": [
+        "Pomoc i opinie"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "Ukryj ${ MAIL_APP_NAME }"
       ],
       "Hide Others": [
-        "Ukryj inne"
+        "Ukryj pozostałe"
       ],
       "Minimize": [
         "Minimalizuj"
+      ],
+      "OK": [
+        "OK"
       ],
       "Paste": [
         "Wklej"
       ],
       "Paste and Match Style": [
-        "Wklej jako zwykły tekst"
+        "Wklej z dopasowaniem stylu"
       ],
       "Profile app startup": [
-        "Profiluj start aplikacji"
+        "Profiluj startup aplikacji"
       ],
       "Profile on next launch": [
         "Profiluj przy następnym uruchomieniu"
@@ -111,6 +117,9 @@
       ],
       "Select All": [
         "Zaznacz wszystko"
+      ],
+      "Set as default email app": [
+        "Ustaw jako domyślną aplikację e-mail"
       ],
       "Show All": [
         "Pokaż wszystko"
@@ -148,6 +157,9 @@
       "Uninstall ${ MAIL_APP_NAME }": [
         "Odinstaluj ${ MAIL_APP_NAME }"
       ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Wersja ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
+      ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "Gdy przyspieszenie sprzętowe jest włączone, aplikacja używa dedykowanej karty graficznej Twojego urządzenia do renderowania obrazu. Może to powodować problemy ze zgodnością na niektórych systemach."
       ],
@@ -169,7 +181,7 @@
         "Wyłącz przyspieszenie sprzętowe"
       ],
       "Enable Hardware Acceleration": [
-        "Włącz przyśpieszenie sprzętowe"
+        "Włącz przyspieszenie sprzętowe"
       ],
       "Services": [
         "Usługi"
@@ -183,7 +195,7 @@
         "Kopiuj link"
       ],
       "Emoji and Symbols": [
-        "Emoji i znaki specjalne"
+        "Emoji i symbole"
       ],
       "Save image as…": [
         "Zapisz grafikę jako…"
@@ -206,13 +218,13 @@
         "Wytnij"
       ],
       "Look Up “${ text }”": [
-        "Znajdź “${ text }“"
+        "Sprawdź „${ text }”"
       ],
       "Paste": [
         "Wklej"
       ],
       "Paste and Match Style": [
-        "Wklej jako zwykły tekst"
+        "Wklej i dopasuj styl"
       ],
       "Redo": [
         "Powtórz"
@@ -255,11 +267,19 @@
       "File": [
         "Plik"
       ],
+      "Help": [
+        "Pomoc"
+      ],
       "View": [
         "Widok"
       ],
       "Window": [
         "Okno"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "O aplikacji ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {

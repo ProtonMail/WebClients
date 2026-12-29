@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "「今すぐ再起動してプロファイルを作成」を選択すると、アプリをすぐに再起動して起動プロファイルをキャプチャします。\n\n「次回起動時にプロファイルを作成」を選択すると、次にアプリを開いたときにプロファイルを作成します。再起動後の起動時間を測定する場合にこちらを使用してください。"
+        "「今すぐ再起動してプロファイルを作成」を選択すると、アプリをすぐに再起動してスタートアッププロファイルをキャプチャします。\n\n「次回起動時にプロファイルを作成」を選択すると、次にアプリを開いたときにプロファイルを作成します。再起動後のスタートアップ速度を測定する場合にこちらを使用してください。"
       ],
       "About ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } について"
@@ -32,7 +32,7 @@
         "入力中にスペルチェックを行う"
       ],
       "Clear application data": [
-        "アプリデータを消去"
+        "アプリデータをクリア"
       ],
       "Close Window": [
         "ウィンドウを閉じる"
@@ -74,10 +74,10 @@
         "ヘルプとフィードバック"
       ],
       "Hide ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }を非表示"
+        "${ MAIL_APP_NAME }を隠す"
       ],
       "Hide Others": [
-        "他を非表示"
+        "ほかを隠す"
       ],
       "Minimize": [
         "最小化"
@@ -92,7 +92,7 @@
         "書式を統一して貼り付け"
       ],
       "Profile app startup": [
-        "アプリの起動プロファイルを作成"
+        "アプリのスタートアッププロファイルを作成"
       ],
       "Profile on next launch": [
         "次回起動時にプロファイルを作成"
@@ -101,7 +101,7 @@
         "終了"
       ],
       "Quit ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }l を終了"
+        "${ MAIL_APP_NAME } を終了"
       ],
       "Redo": [
         "やり直す"
@@ -158,7 +158,7 @@
         "${ MAIL_APP_NAME }をアンインストール"
       ],
       "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
-        "バージョン ${ version }(${ buildInfo } ${ pkg.config.copyright })"
+        "バージョン ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "ハードウェアアクセラレーションが有効な場合、アプリはレンダリングにデバイス専用のグラフィックスハードウェアを使用します。これにより、一部のシステムで互換性の問題が発生する可能性があります。"
@@ -233,7 +233,7 @@
         "すべて選択"
       ],
       "Undo": [
-        "取り消し"
+        "元に戻す"
       ]
     },
     "Error dialog": {
@@ -241,12 +241,12 @@
         "${ MAIL_APP_NAME } - 予期しないエラー"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "エラーが発生したため、${ MAIL_APP_NAME }アプリは終了します。もう一度実行してみてください。問題が解決しない場合は、お問い合わせください。エラーに関する情報は、アプリケーションログに記録されています。"
+        "エラーが発生したため、${ MAIL_APP_NAME }アプリは終了します。もう一度実行してみてください。問題が解決しない場合は、お問い合わせください。エラーに関する情報は、アプリのログに記録されています。"
       ]
     },
     "error screen": {
       "Cannot establish connection": [
-        "接続を確立することができません"
+        "接続を確立できません"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
         "インターネット接続またはネットワーク設定を確認してください。問題が解決しない場合は、カスタマーサポートにお問い合わせください。"

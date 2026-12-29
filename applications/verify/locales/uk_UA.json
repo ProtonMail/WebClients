@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Authenticate": [
-        "Автентифікація"
+        "Автентифікувати"
       ],
       "Cancel": [
         "Скасувати"
@@ -21,13 +21,13 @@
         "Продовжити"
       ],
       "Dismiss": [
-        "Відхилити"
+        "Приховати"
       ],
       "Dismiss notification": [
-        "Закрити сповіщення"
+        "Приховати сповіщення"
       ],
       "Edit email address": [
-        "Змінити адресу е-пошти"
+        "Змінити адресу електронної пошти"
       ],
       "Edit phone number": [
         "Змінити номер телефону"
@@ -36,7 +36,7 @@
         "Змінити дані входу"
       ],
       "Forgot password?": [
-        "Не пам’ятаю пароль?"
+        "Забули пароль?"
       ],
       "Get verification code": [
         "Отримати код підтвердження"
@@ -51,7 +51,7 @@
         "Оновити сторінку"
       ],
       "Request new code": [
-        "Запитати новий код"
+        "Запросити новий код"
       ],
       "Resend code": [
         "Надіслати код повторно"
@@ -63,7 +63,7 @@
         "Спробувати інший спосіб"
       ],
       "Use authentication code": [
-        "Використати код підтвердження"
+        "Використати код автентифікації"
       ],
       "Use recovery code": [
         "Використати код відновлення"
@@ -80,7 +80,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Вдоскональте рівень продуктивності електронної пошти. Дозвольте ${ BRAND_NAME } Scribe допомогти вам писати, відповідати й рецензувати ваші листи."
+        "Вдоскональте рівень продуктивності електронної пошти. Дозвольте ${ BRAND_NAME } Scribe допомогти вам писати, відповідати й вичитувати ваші листи."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "Підніміть ефективність роботи з електронною поштою на новий рівень. Дозвольте ${ LUMO_SHORT_APP_NAME } допомогти вам писати, відповідати та вичитувати ваші електронні листи."
@@ -88,15 +88,15 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Програма ${ MAIL_APP_NAME } для комп'ютера"
+        "Програма ${ MAIL_APP_NAME } для комп’ютера"
       ],
       "Use your own email domain": [
-        "Використовуйте свій власний домен електронної пошти"
+        "Власний домен електронної пошти"
       ]
     },
     "Cancellation upsell": {
       "Cloud storage and sharing for large files": [
-        "Хмарне зберігання та спільний доступ до великих файлів"
+        "Хмарне сховище та спільний доступ до великих файлів"
       ]
     },
     "Country name": {
@@ -194,7 +194,7 @@
         "Ботсвана"
       ],
       "Bouvet Island": [
-        "Острів Буве́"
+        "Острів Буве"
       ],
       "Brazil": [
         "Бразилія"
@@ -281,7 +281,7 @@
         "Чеська Республіка"
       ],
       "Côte d'Ivoire": [
-        "Кот-дʼІвуар"
+        "Кот-д’Івуар"
       ],
       "Denmark": [
         "Данія"
@@ -344,7 +344,7 @@
         "Французька Полінезія"
       ],
       "French Southern Territories": [
-        "Французькі Південні і Антарктичні території"
+        "Французькі Південні території"
       ],
       "Gabon": [
         "Габон"
@@ -521,7 +521,7 @@
         "Мальта"
       ],
       "Marshall Islands": [
-        "Маршаллові острови"
+        "Маршаллові Острови"
       ],
       "Martinique": [
         "Мартиніка"
@@ -560,7 +560,7 @@
         "Мозамбік"
       ],
       "Myanmar": [
-        "Мʼянма"
+        "М’янма"
       ],
       "Namibia": [
         "Намібія"
@@ -644,7 +644,7 @@
         "Португалія"
       ],
       "Puerto Rico": [
-        "Пуерто-Ріко"
+        "Пуерто-Рико"
       ],
       "Qatar": [
         "Катар"
@@ -656,7 +656,7 @@
         "Румунія"
       ],
       "Russia": [
-        "Російська Федерація"
+        "Росія"
       ],
       "Rwanda": [
         "Руанда"
@@ -665,7 +665,7 @@
         "Сен-Бартельмі"
       ],
       "Saint Helena": [
-        "Острів Св. Олени"
+        "Острів Святої Єлени"
       ],
       "Saint Kitts and Nevis": [
         "Сент-Кіттс і Невіс"
@@ -677,7 +677,7 @@
         "Сен-Мартен (Французька частина)"
       ],
       "Saint Pierre and Miquelon": [
-        "Сен-П'єр і Мікелон"
+        "Сен-П’єр і Мікелон"
       ],
       "Saint Vincent and the Grenadines": [
         "Сент-Вінсент і Гренадини"
@@ -701,13 +701,13 @@
         "Сербія"
       ],
       "Seychelles": [
-        "Сейшельські острови"
+        "Сейшельські Острови"
       ],
       "Sierra Leone": [
         "Сьєрра-Леоне"
       ],
       "Singapore": [
-        "Сінґапур"
+        "Сінгапур"
       ],
       "Sint Maarten": [
         "Сінт-Мартен"
@@ -719,7 +719,7 @@
         "Словенія"
       ],
       "Solomon Islands": [
-        "Соломонові острови"
+        "Соломонові Острови"
       ],
       "Somalia": [
         "Сомалі"
@@ -815,7 +815,7 @@
         "Україна"
       ],
       "United Arab Emirates": [
-        "Об'єднані Арабські Емірати"
+        "Об’єднані Арабські Емірати"
       ],
       "United Kingdom": [
         "Велика Британія"
@@ -839,7 +839,7 @@
         "Венесуела"
       ],
       "Vietnam": [
-        "В'єтнам"
+        "В’єтнам"
       ],
       "Virgin Islands, British": [
         "Британські Віргінські острови"
@@ -868,24 +868,24 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Протермінований рахунок"
+        "Прострочений рахунок"
       ]
     },
     "Error": {
       "Email is not valid": [
-        "Е-пошта недійсна"
+        "Електронна пошта недійсна."
       ],
       "Enter 6 digits": [
         "Введіть 6 цифр"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Введіть ім'я користувача без домену (@example.com)"
+        "Введіть ім’я користувача без домену (@example.com)."
       ],
       "Incorrect backup password. Please try again.": [
-        "Неправильний резервний пароль. Будь ласка, спробуйте ще раз."
+        "Неправильний резервний пароль. Спробуйте ще раз."
       ],
       "Incorrect password. Please try again.": [
-        "Хибний пароль. Повторіть спробу."
+        "Пароль неправильний. Повторіть спробу."
       ],
       "Incorrect second password. Please try again.": [
         "Неправильний другий пароль. Спробуйте ще раз."
@@ -894,43 +894,43 @@
         "Недійсний код підтвердження"
       ],
       "Not a valid number": [
-        "Номер недійсний"
+        "Номер недійсний."
       ],
       "Passwords do not match": [
-        "Паролі відрізняються"
+        "Паролі не збігаються."
       ],
       "Request timed out": [
-        "Час очікування запиту завершився"
+        "Час очікування запиту завершився."
       ],
       "The email addresses do not match": [
-        "Електронні адреси відрізняються"
+        "Адреси електронної пошти не збігаються"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "У цьому полі перевищено обмеження ${ maximumLength } символів."
       ],
       "This field is required": [
-        "Це поле є обов'язковим"
+        "Це поле є обов’язковим."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "В цьому полі повинно бути не менше ${ minimumLength } символів."
+        "У цьому полі повинно бути не менше ${ minimumLength } символів."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Спробуйте використовувати лише літери, цифри та символи _.-"
+        "Спробуйте використовувати лише літери, цифри та символи _.-."
       ],
       "Unknown error": [
         "Невідома помилка"
       ],
       "Username must begin with a letter or digit": [
-        "Ім'я користувача повинно починатися з літери або цифри"
+        "Ім’я користувача повинно починатися з літери або цифри."
       ],
       "Username must end with a letter or digit": [
-        "Ім'я користувача повинно закінчуватися літерою або цифрою"
+        "Ім’я користувача повинно закінчуватися літерою або цифрою."
       ],
       "We couldn’t send a verification code using this method.": [
         "Не вдалося надіслати код підтвердження за допомогою цього способу."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Неправильна фраза відновлення. Спробуйте знову, або використайте інший спосіб відновлення."
+        "Неправильна фраза відновлення. Спробуйте знову або використайте інший спосіб відновлення."
       ]
     },
     "Error message": {
@@ -944,7 +944,7 @@
         "Виникла проблема"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Не вдалося завантажити цю сторінку. Перезавантажте сторінку або перевірте з'єднання з інтернетом."
+        "Не вдалося завантажити цю сторінку. Оновіть сторінку або перевірте з’єднання з інтернетом."
       ]
     },
     "fido2: Error": {
@@ -952,7 +952,7 @@
         "Під час автентифікації за допомогою ключа безпеки сталася помилка. Спробуйте ще раз."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "Запит на отримання ключа безпеки було скасовано або закінчився час очікування. Спробуйте ще раз."
+        "Запит на використання ключа безпеки скасовано або час очікування сплив. Спробуйте ще раз."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Цей браузер не підтримує ключі безпеки. Спробуйте скористатися іншим браузером."
@@ -963,10 +963,16 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Вставте ключ безпеки, пов'язаний із вашим обліковим записом ${ BRAND_NAME }."
+        "Вставте ключ безпеки, пов’язаний із вашим обліковим записом ${ BRAND_NAME }."
       ],
       "Security key": [
         "Ключ безпеки"
+      ],
+      "Still waiting?": [
+        "Усе ще чекаєте?"
+      ],
+      "Touch your security key to continue.": [
+        "Торкніться ключа безпеки, щоб продовжити."
       ]
     },
     "fido2: Label": {
@@ -979,7 +985,7 @@
         "байт",
         "байти",
         "байтів",
-        "байтів"
+        "байта"
       ],
       "GB": [
         "ГБ"
@@ -996,34 +1002,34 @@
     },
     "file size format, long": {
       "Byte": [
-        "Байт",
-        "Байти",
-        "Байтів",
-        "Байтів"
+        "байт",
+        "байти",
+        "байтів",
+        "байта"
       ],
       "Gigabyte": [
-        "Гігабайт",
-        "Гігабайти",
-        "Гігабайтів",
-        "Гігабайтів"
+        "гігабайт",
+        "гігабайти",
+        "гігабайтів",
+        "гігабайта"
       ],
       "Kilobyte": [
-        "Кілобайт",
-        "Кілобайти",
-        "Кілобайтів",
-        "Кілобайтів"
+        "кілобайт",
+        "кілобайти",
+        "кілобайтів",
+        "кілобайта"
       ],
       "Megabyte": [
-        "Мегабайт",
-        "Мегабайти",
-        "Мегабайтів",
-        "Мегабайтів"
+        "мегабайт",
+        "мегабайти",
+        "мегабайтів",
+        "мегабайта"
       ],
       "Terabyte": [
         "Терабайт",
         "Терабайти",
         "Терабайтів",
-        "Терабайтів"
+        "Терабайта"
       ]
     },
     "Font face option": {
@@ -1052,17 +1058,20 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Програми ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
       "Email": [
-        "Е-пошта"
+        "Електронна пошта"
       ],
       "Manual": [
         "Вручну"
       ],
       "No verification method available": [
-        "Немає доступних способів перевірки"
+        "Немає доступних способів перевірки."
       ],
       "SMS": [
         "SMS"
@@ -1072,23 +1081,26 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "Помічник у написанні ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Помічник для письма ${ LUMO_SHORT_APP_NAME }"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Один номер телефону можна використати для підтвердження лише одного облікового запису ${ BRAND_NAME }"
+        "Один номер телефону можна використати для підтвердження лише одного облікового запису ${ BRAND_NAME }."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Перш ніж запитувати новий код підтвердження, перевірте теку зі спамом та перевірте, чи правильно вказано адресу ${ strong }."
+        "Перш ніж запитувати новий код підтвердження, перевірте папку зі спамом та перевірте, чи правильно вказано адресу ${ strong }."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Натисніть \"Запитати новий код\", щоб отримати новий код перевірки на ${ strong }. Якщо цей номер телефону неправильний, натисніть \"Змінити\" для його виправлення."
+        "Натисніть «Запросити новий код», щоб отримати новий код підтвердження на ${ strong }. Якщо цей номер телефону неправильний, натисніть «Змінити», щоб його виправити."
       ],
       "Country code": [
         "Код країни"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Створення кількох безплатних облікових записів заборонено нашими ${ termsLink }."
+        "Наші ${ termsLink } не дозволяють створювати кілька безплатних облікових записів."
       ],
       "Each code can only be used once": [
-        "Кожен код можна використати лише один раз"
+        "Кожен код можна використати лише один раз."
       ],
       "Edit email address": [
         "Змінити адресу електронної пошти"
@@ -1097,10 +1109,10 @@
         "Введіть код"
       ],
       "Enter the code from your authenticator app": [
-        "Введіть код з вашого додатку автентифікатора"
+        "Введіть код із програми-автентифікатора."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Введіть код перевірки, який був надісланий на ${ destinationText }."
+        "Введіть код підтвердження, який надіслано на ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
         "Введіть код підтвердження. Цифра ${ digit }."
@@ -1112,22 +1124,22 @@
         "Введіть власний пароль (як довірена особа)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Увійдіть у ${ mailLink } для отримання додаткової інформації та видалення обмежень."
+        "Увійдіть у ${ mailLink } для отримання додаткової інформації та зняття обмежень."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Якщо у вас виникли труднощі під час створення облікового запису, подайте запит на запрошення і ми відповімо протягом одного робочого дня."
+        "Якщо у вас виникли труднощі під час створення облікового запису, подайте запит на запрошення, і ми відповімо протягом одного робочого дня."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
         "Якщо ви вважаєте, що ми зробили помилку, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Якщо ви не можете знайти лист у вхідних повідомленнях, перевірте свою теку спаму."
+        "Якщо ви не знайдете лист у папці «Вхідні», перевірте папку спаму."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+        "Якщо ви втратили доступ до своєї програми-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "Втрачено інтернет-з'єднання"
+        "Втрачено інтернет-з’єднання."
       ],
       "Learn more": [
         "Докладніше"
@@ -1139,16 +1151,19 @@
         "Результатів не знайдено"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Сервери недоступні. Спробуйте знову за кілька хвилин"
+        "Сервери недоступні. Спробуйте знову за кілька хвилин."
       ],
       "Session timed out": [
-        "Сеанс завершився"
+        "Час сеансу вичерпано."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "З метою протидії спаму та зловживанням, будь ласка, підтвердьте, що ви людина."
+        "Щоб протидіяти спаму та зловживанням, підтвердьте, що ви людина."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Щоб допомогти захистити ваш обліковий запис, підтвердьте, що це справді ви, перш ніж продовжити."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "Щоб зняти обмеження, ви можете перейти на платний тарифний план."
+        "Щоб зняти обмеження, ви можете покращити тарифний план до платного."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
         "Якщо вам потрібна більш ніж одна адреса електронної пошти, ми пропонуємо спеціальні тарифні плани, в яких передбачено цю можливість."
@@ -1157,16 +1172,16 @@
         "Ми надішлемо новий код підтвердження на ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Бажаєте отримати новий код перевірки чи скористатися іншим способом перевірки?"
+        "Бажаєте отримати новий код підтвердження чи скористатися іншим способом перевірки?"
       ],
       "Would you like to receive a new verification code?": [
         "Бажаєте отримати новий код підтвердження?"
       ],
       "You can now return to the application to continue": [
-        "Тепер ви можете повернутися до програми для продовження роботи"
+        "Тепер ви можете повернутися до програми для продовження роботи."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Ваш обліковий запис ${ BRAND_NAME } наразі призупинено. За 28 днів електронні листи перестануть надходити до вашої поштової скриньки, посилання на спільний доступ до Drive будуть заблоковані, і ви не зможете завантажувати нові файли. Щоб відновити звичайну роботу, будь ласка, сплатіть несплачені рахунки."
+        "Ваш обліковий запис ${ BRAND_NAME } наразі призупинено. Через 28 днів електронні листи перестануть надходити до папки «Вхідні», посилання на спільний доступ до Drive буде заблоковано, а ви не зможете вивантажувати нові файли. Щоб відновити звичайну роботу, сплатіть прострочені рахунки."
       ],
       "Your email will only be used for this one-time verification.": [
         "Ваша електронна пошта використається лише для цієї одноразової перевірки."
@@ -1176,17 +1191,20 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Пароль облікового запису ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
-        "Програма автентифікації"
+        "Програма-автентифікатор"
       ],
       "Code is 6 digits without spaces": [
-        "Код складається з 6 цифр без пробілів"
+        "Код складається з 6 цифр без пробілів."
       ],
       "Email address": [
-        "Адреса е-пошти"
+        "Адреса електронної пошти"
       ],
       "Hide password": [
-        "Приховати пароль"
+        "Сховати пароль"
       ],
       "Phone number": [
         "Номер телефону"
@@ -1194,11 +1212,14 @@
       "Reveal password": [
         "Показати пароль"
       ],
+      "Scrollable content": [
+        "Вміст із прокручуванням"
+      ],
       "Verification code": [
         "Код підтвердження"
       ],
       "Your password (admin)": [
-        "Новий пароль (адмін)"
+        "Пароль адміністратора"
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (довірена особа)"
@@ -1206,7 +1227,7 @@
     },
     "Link": {
       "contact us": [
-        "зв'яжіться з нами"
+        "зв’яжіться з нами"
       ],
       "Learn more": [
         "Докладніше"
@@ -1220,7 +1241,7 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Упорядковуйте вхідні за допомогою тек"
+        "Упорядковуйте Вхідні за допомогою папок."
       ]
     },
     "new_plans: Action": {
@@ -1230,49 +1251,52 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } Письмовий асистент Scribe"
+        "Асистент для письма ${ BRAND_NAME } Scribe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Помічник для письма ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } custom email domain": [
-        "${ n } власний домен",
-        "${ n } власні домени",
-        "${ n } власних доменів",
-        "${ n } власних доменів"
+        "${ n } власний домен електронної пошти",
+        "${ n } власні домени електронної пошти",
+        "${ n } власних доменів електронної пошти",
+        "${ n } власного домену електронної пошти"
       ],
       "${ n } email address": [
         "${ n } адреса електронної пошти",
-        "${ n } адреси/псевдонімів е-пошти",
-        "${ n } адрес/псевдонімів е-пошти",
-        "${ n } адреси/псевдонімів е-пошти"
+        "${ n } адреси/псевдоніми електронної пошти",
+        "${ n } адрес/псевдонімів електронної пошти",
+        "${ n } адреси/псевдоніма електронної пошти"
       ],
       "${ n } email address per user": [
-        "${ n } адреса е-пошти на користувача",
-        "${ n } адреси е-пошти на користувача",
-        "${ n } адрес е-пошти на користувача",
-        "${ n } адрес е-пошти на користувача"
+        "${ n } адреса електронної пошти на користувача",
+        "${ n } адреси електронної пошти на користувача",
+        "${ n } адрес електронної пошти на користувача",
+        "${ n } адреси електронної пошти на користувача"
       ],
       "${ n } filter": [
         "${ n } фільтр",
         "${ n } фільтри",
         "${ n } фільтрів",
-        "${ n } фільтри"
+        "${ n } фільтра"
       ],
       "${ n } folder": [
-        "${ n } тека",
-        "${ n } теки",
-        "${ n } тек",
-        "${ n } тек"
+        "${ n } папка",
+        "${ n } папки",
+        "${ n } папок",
+        "${ n } папки"
       ],
       "${ n } folder and label": [
-        "${ n } тека й мітка",
-        "${ n } теки й мітки",
-        "${ n } тек і міток",
-        "${ n } тек і міток"
+        "${ n } папка й мітка",
+        "${ n } папки й мітки",
+        "${ n } папок і міток",
+        "${ n } папки й мітки"
       ],
       "${ n } label": [
         "${ n } мітка",
         "${ n } мітки",
         "${ n } міток",
-        "${ n } міток"
+        "${ n } мітки"
       ],
       "${ n } message per day": [
         "${ n } повідомлення на добу",
@@ -1281,16 +1305,16 @@
         "${ n } повідомлення на добу"
       ],
       "${ options }-day file version history": [
-        "історія версій файлів за ${ options } день",
-        "история версий файлов за ${ options } дня",
-        "история версий файлов за ${ options } дней",
-        "история версий файлов за ${ options } дней"
+        "Історія версій файлів за ${ options } день",
+        "Історія версій файлів за ${ options } дні",
+        "Історія версій файлів за ${ options } днів",
+        "Історія версій файлів за ${ options } дня"
       ],
       "${ size } attachment size": [
-        "Розмір вкладень ${ size }"
+        "${ size } — розмір вкладення"
       ],
       "${ size } of secure storage per user": [
-        "${ size } захищеного сховища для користувача"
+        "${ size } захищеного сховища на користувача"
       ],
       "${ size } storage": [
         "${ size } сховища"
@@ -1302,13 +1326,13 @@
         "1 ТБ безпечного сховища"
       ],
       "10 email addresses/aliases": [
-        "10 адрес/псевдонімів е-пошти"
+        "10 адрес/псевдонімів електронної пошти"
       ],
       "10 more premium features": [
-        "Ще 10 преміум функцій"
+        "Ще 10 преміум-функцій"
       ],
       "10-year file version history": [
-        "10-річна історія версій файлу"
+        "10-річна історія версій файлів"
       ],
       "15 GB storage": [
         "15 ГБ сховища"
@@ -1320,19 +1344,19 @@
         "Розширений захист облікового запису"
       ],
       "All ${ BRAND_NAME } products and features": [
-        "Всі ${ BRAND_NAME } продукти та функції"
+        "Всі продукти та функції ${ BRAND_NAME }"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
-        "Всі базові ${ BRAND_NAME } послуги (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
+        "Всі базові послуги ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Автоматичне видалення спаму та смітника"
+        "Автоматичне видалення спаму та Смітника"
       ],
       "Auto-reply": [
         "Автовідповідь"
       ],
       "Automatic email forwarding": [
-        "Автоматичне пересилання пошти"
+        "Автоматичне пересилання електронної пошти"
       ],
       "Calendar sharing": [
         "Спільний доступ до календаря"
@@ -1350,16 +1374,16 @@
         "Керування групами контактів"
       ],
       "Custom and secure business email": [
-        "Користувальницька та захищена бізнес-пошта"
+        "Власна та захищена бізнес-пошта"
       ],
       "Custom email domains": [
         "Власні домени електронної пошти"
       ],
       "Data retention policies": [
-        "Політики зберігання даних"
+        "Політики щодо терміну зберігання даних"
       ],
       "Desktop app": [
-        "Програма для комп'ютера"
+        "Програма для комп’ютера"
       ],
       "Easy Switch import assistant": [
         "Помічник імпорту Easy Switch"
@@ -1371,7 +1395,7 @@
         "Групи електронної пошти"
       ],
       "Encrypted contact details": [
-        "Зашифровані подробиці контакту"
+        "Зашифровані контактні дані"
       ],
       "End-to-end encryption": [
         "Наскрізне шифрування"
@@ -1383,10 +1407,10 @@
         "HTML-підписи"
       ],
       "Online document editor": [
-        "Онлайн редактор документів"
+        "Редактор документів у мережі"
       ],
       "Password health": [
-        "Якість пароля"
+        "Стан паролів"
       ],
       "Password-protected Emails": [
         "Електронні листи, захищені паролем"
@@ -1407,13 +1431,13 @@
         "Заощаджуйте час з електронною поштою"
       ],
       "Schedule and snooze emails for any time": [
-        "Плануйте і відкладайте електронні листи на будь-який час"
+        "Планування та відкладання електронних листів на будь-який час"
       ],
       "Secure file storage and sharing": [
         "Безпечне збереження файлів та обмін ними"
       ],
       "Share files with no size limit": [
-        "Обмінюйтеся файлами без обмеження розміру"
+        "Поділитись файлами без обмеження розміру"
       ],
       "Short domain (@pm.me)": [
         "Короткий домен (@pm.me)"
@@ -1431,10 +1455,10 @@
         "Необмежена кількість фільтрів"
       ],
       "Unlimited folders": [
-        "Необмежена кількість тек"
+        "Необмежена кількість папок"
       ],
       "Unlimited folders, labels, and filters": [
-        "Необмежена кількість тек, міток і фільтрів"
+        "Необмежена кількість папок, міток і фільтрів"
       ],
       "Unlimited labels": [
         "Необмежена кількість міток"
@@ -1448,87 +1472,93 @@
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 користувацький домен електронної пошти"
+        "1 власний домен електронної пошти"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Створіть різні адреси електронної пошти для ваших онлайн-профілів, наприклад, ArtemShopper@${ domain } для інтернет-магазинів, ArtemNews@${ domain2 } для підписки на новини"
+        "Створіть кілька адрес електронної пошти для ваших онлайн-профілів, наприклад, ArtemShopper@${ domain } для облікових записів в інтернет-магазинах, ArtemNews@${ domain2 } для підписки на новини."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "Простір сховища спільний для ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } і ${ DRIVE_APP_NAME }"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: створюйте, редагуйте та працюйте разом над документами з наскрізним шифруванням."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: захистіть свої файли у зашифрованому хмарному сховищі. Забезпечує автоматичну синхронізацію, зашифрований обмін файлами тощо."
+        "${ DRIVE_APP_NAME }: захистіть свої файли у зашифрованому хмарному сховищі. Включає автоматичну синхронізацію, зашифрований спільний доступ до файлів тощо."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: захистіть свої електронні листи за допомогою наскрізного шифрування. Підтримуються власні домени електронної пошти, 15 адрес електронної пошти, необмежена кількість псевдонімів hide-my-email та багато інших можливостей."
       ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: створюйте, редагуйте та працюйте разом над таблицями з наскрізним шифруванням."
+      ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Зручно користуйтеся програмами ${ MAIL_APP_NAME } та ${ CALENDAR_APP_NAME } для комп'ютера"
+        "Зручно користуйтеся програмами ${ MAIL_APP_NAME } та ${ CALENDAR_APP_NAME } для комп’ютера."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Адреси мають повноцінні можливості надсилання й отримання. Користувач може мати різні адреси, однак одну адресу не можна призначити різним користувачам."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Дає вам змогу встановлювати автоматичні відповіді для вхідних повідомлень"
+        "Дає вам змогу налаштовувати автоматичні відповіді (автовідповідь) для вхідних повідомлень."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Автоматично очищайте повідомлення, які зберігаються в теках Смітник і Спам понад 30 днів"
+        "Повідомлення, старші за 30 днів, автоматично видаляються з папок «Смітник» і «Спам»."
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Автоматично пересилайте електронні листи, надіслані на ваш обліковий запис ${ MAIL_APP_NAME }, на будь-яку іншу адресу електронної пошти."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "Масові та програмовані розсилки листів наразі не підтримуються. Для таких потреб ми радимо користуватися окремою службою електронної пошти від інших провайдерів."
+        "Масові рекламні чи програмні розсилки електронної пошти наразі не підтримуються. Для таких потреб радимо скористатися спеціалізованим провайдером послуг електронної пошти."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Обирайте власний час нагадування про електронний лист або час отримання вашого повідомлення"
+        "Обирайте власний час нагадування про електронний лист або час отримання вашого повідомлення."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Створіть кілька адрес електронної пошти для свого онлайн-життя, наприклад, JohnShopper@${ domain } для облікових записів для покупок, JohnNews@${ domain } для підписок на новини"
+        "Створіть кілька адрес електронної пошти для своїх онлайн-ідентичностей, наприклад, JohnShopper@${ domain } для облікових записів для покупок, JohnNews@${ domain } для підписки на новини."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Створіть до ${ n } адрес електронної пошти/псевдонімів, які можна призначити членам сім'ї. Використовуйте їх для ідентифікації в інтернеті, наприклад, JohnShopper@${ domain } для облікових записів покупок."
+        "Створіть до ${ n } адрес електронної пошти/псевдонімів, які можна призначити членам сім’ї. Використовуйте їх для різних ідентичностей у мережі, наприклад, JohnShopper@${ domain } для облікових записів для покупок."
       ],
       "Email everyone in a group with a single email address": [
-        "Надсилайте електронні листи всім членам групи з однієї адреси електронної пошти"
+        "Надсилайте електронні листи всім членам групи з однієї адреси електронної пошти."
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Гарантовано отримуйте всі електронні листи, надіслані на ваш домен, навіть якщо адреси не існує або вона введена з помилкою"
+        "Гарантує, що ви отримаєте всі електронні листи, надіслані на ваш домен, навіть якщо адреса електронної пошти не існує, більше не існує або містить помилку."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "Підтримка IMAP доступна лише для комп'ютерних програм (як-от Outlook, Apple Mail, Thunderbird) через ${ MAIL_APP_NAME } Bridge. Хмарна інтеграція IMAP наразі не підтримується."
+        "Підтримка IMAP доступна лише для настільних програм (як-от Outlook, Apple Mail, Thunderbird) через ${ MAIL_APP_NAME } Bridge. Хмарні інтеграції IMAP наразі не підтримуються."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Мітки – це прості позначки, які можна застосовувати до повідомлень для спрощення пошуку чи створення фільтрів"
+        "Мітки — це прості позначки, які можна додавати до повідомлень, щоб їх було легше знайти або застосовувати до них фільтри."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Налаштуйте свій підпис з використанням логотипів, зображень, піктограм соціальних мереж, посилань на свої контакти та інших можливостей"
+        "Налаштуйте підпис у листах за допомогою логотипів, зображень, піктограм соціальних мереж, посилань на контактні дані тощо."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Запобігає доступу до повідомлень ${ BRAND_NAME } чи сторонніх осіб. Відправник та отримувач повідомлень – єдині, хто може читати повідомлення."
+        "Запобігає доступу ${ BRAND_NAME } чи сторонніх осіб до повідомлень. Читати повідомлення можуть лише відправник і передбачений отримувач."
       ],
       "Quickly set up out-of-office messages": [
-        "Швидко налаштовуйте автоматичні відповіді"
+        "Швидко налаштовуйте повідомлення про відсутність в офісі."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Швидко перенесіть свої листи, календарі та контакти від будь-якого провайдера"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Безпечно зберігайте свої файли у зашифрованому хмарному сховищі з автоматичною синхронізацією, зашифрованим спільним доступом та іншими можливостями."
+        "Безпечно зберігайте свої файли у зашифрованому хмарному сховищі з автоматичною синхронізацією, зашифрованим спільним доступом до файлів та іншими можливостями."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Надійно зберігайте свої контактні дані, як-от номер телефону, адреса, день народження та особисті примітки. Шифрування нульового рівня гарантує неможливість отримання доступу до них, навіть для ${ BRAND_NAME }."
+        "Надійно зберігайте свої контактні дані, як-от номер телефону, адреса, день народження та особисті примітки. Шифрування з нульовим доступом гарантує, що навіть ${ BRAND_NAME } не зможе отримати до них доступ."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Швидко та легко надсилайте листи великим групам, створюючи скільки завгодно груп контактів (до 100 контактів на групу)"
+        "Швидко та легко надсилайте листи великим групам, створюючи скільки потрібно груп контактів (до 100 контактів на групу)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Налаштуйте фільтри для створення автоматичних відповідей, впорядкування та призначення міток своїм листам"
+        "Налаштуйте фільтри, щоб автоматично відповідати на листи, сортувати їх та/або додавати мітки."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Діліться своїми файлами чи теками з ким завгодно з використанням надійних посилань для спільного доступу"
+        "Поділіться файлами чи папками з будь-ким за допомогою захищених посилань для спільного доступу"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP дозволяє стороннім сервісам або пристроям надсилати електронну пошту через ${ MAIL_APP_NAME }."
@@ -1543,7 +1573,7 @@
         "Простір сховища, доступного користувачам, спільний для ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } та ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Використовуйте власні домени адрес електронної пошти, наприклад, you@yourname.com"
+        "Використовуйте адреси електронної пошти на власному домені, наприклад, користувач@вашдомен.ua."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Під час надсилання іншим користувачам ${ MAIL_APP_NAME }, шифрування відбувається автоматично. Щоб надіслати користувачам поза ${ MAIL_APP_NAME_TWO }, необхідно налаштувати пароль заздалегідь."
@@ -1551,13 +1581,13 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Розширте обсяг свого сховища до ${ bundleStorage } на користувача"
+        "Розширте простір сховища до ${ bundleStorage } на користувача"
       ],
       "Support for ${ n } custom email domain": [
         "Підтримка ${ n } власного домену електронної пошти",
         "Підтримка ${ n } власних доменів електронної пошти",
         "Підтримка ${ n } власних доменів електронної пошти",
-        "Підтримка ${ n } власних доменів електронної пошти"
+        "Підтримка ${ n } власного домену електронної пошти"
       ]
     },
     "Placeholder": {
@@ -1567,7 +1597,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Вхід не був успішно завершений."
+        "Не вдалося завершити вхід."
       ]
     },
     "sso": {
@@ -1583,7 +1613,7 @@
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "Сховище для даних, що зберігаються в ${ BRAND_NAME }${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }${ CONTACTS_SHORT_APP_NAME } та ${ PASS_SHORT_APP_NAME }"
+        "Сховище для даних, створених у ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } та ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "До ${ totalStorageSize } сховища Drive"
@@ -1599,10 +1629,10 @@
     },
     "Success": {
       "Code sent to ${ methodTo }": [
-        "Код надісланий на ${ methodTo }"
+        "Код надіслано на ${ methodTo }."
       ],
       "Verification successful": [
-        "Перевірка пройшла успішно"
+        "Перевірка пройшла успішно."
       ]
     },
     "Title": {
@@ -1612,8 +1642,11 @@
       "Account temporarily locked": [
         "Обліковий запис тимчасово заблоковано"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "Перевірка \"Я не робот\""
+        "Перевірка від ботів"
       ],
       "Invalid verification code": [
         "Недійсний код підтвердження"
@@ -1622,7 +1655,7 @@
         "Запитати новий код"
       ],
       "Two-factor authentication": [
-        "Двоетапна перевірка"
+        "Двофакторна автентифікація"
       ],
       "Verify it’s you": [
         "Підтвердьте, що це ви"
@@ -1630,16 +1663,16 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символ",
-        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символи",
-        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символів",
-        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символів"
+        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символ.",
+        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символи.",
+        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символів.",
+        "Пароль повинен містити принаймні ${ MIN_PASSWORD_LENGTH } символу."
       ],
       "Try a shorter username (${ n } character max)": [
-        "Спробуйте коротше ім'я користувача (до ${ n } символу)",
-        "Спробуйте коротше ім'я користувача (до ${ n } символів)",
-        "Спробуйте коротше ім'я користувача (до ${ n } символів)",
-        "Спробуйте коротше ім'я користувача (до ${ n } символів)"
+        "Спробуйте коротше ім’я користувача (до ${ n } символу)",
+        "Спробуйте коротше ім’я користувача (до ${ n } символів)",
+        "Спробуйте коротше ім’я користувача (до ${ n } символів)",
+        "Спробуйте коротше ім’я користувача (до ${ n } символа)"
       ]
     }
   }

@@ -21,7 +21,7 @@
         "${ name } からの漏洩の可能性が検出されました。${ DARK_WEB_MONITORING_NAME } を有効にして詳細を表示してください。${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "あなたの情報が少なくとも1件のデータ漏洩で見つかりました。詳細を確認し、対策を講じるために${ DARK_WEB_MONITORING_NAME }をオンにしてください。${ link }"
+        "情報が少なくとも1件のデータ漏洩で見つかりました。詳細を確認し、対策を講じるために ${ DARK_WEB_MONITORING_NAME } をオンにしてください。${ link }"
       ]
     },
     "Action": {
@@ -38,7 +38,7 @@
         "アカウント"
       ],
       "Account settings": [
-        "アカウントの設定"
+        "アカウント設定"
       ],
       "Add": [
         "追加"
@@ -92,7 +92,7 @@
         "アクセスを許可"
       ],
       "Apply lifetime coupon code": [
-        "生涯クーポンコードを適用"
+        "永久クーポンコードを適用"
       ],
       "Authenticate": [
         "認証"
@@ -107,13 +107,13 @@
         "戻る"
       ],
       "Block contact": [
-        "ブロックした連絡先"
+        "連絡先をブロック"
       ],
       "Bulk delete items from trash": [
         "ごみ箱からアイテムを一括削除"
       ],
       "Bulk move items to another vault": [
-        "アイテムを別の 保管庫 に一括移動する"
+        "アイテムを別の保管庫に一括移動する"
       ],
       "Bulk move items to trash": [
         "アイテムをごみ箱に一括移動"
@@ -127,8 +127,11 @@
       "Cancel": [
         "キャンセル"
       ],
+      "Cancel bulk selection": [
+        "一括選択をキャンセル"
+      ],
       "Cancel email change": [
-        "アドレスの変更を取り消す"
+        "メールアドレスの変更をキャンセル"
       ],
       "Change": [
         "変更"
@@ -146,10 +149,16 @@
         "ファイルを選択するかここにドラッグしてください"
       ],
       "Clear": [
-        "消去"
+        "クリア"
+      ],
+      "Clear item type filter": [
+        "アイテムの種類フィルターをクリア"
       ],
       "Clear search": [
         "検索をクリア"
+      ],
+      "Clear sort filter": [
+        "並べ替えフィルターをクリア"
       ],
       "Close": [
         "閉じる"
@@ -161,7 +170,10 @@
         "ナビゲーションを閉じる"
       ],
       "Collapse": [
-        "閉じる"
+        "折りたたむ"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "Pass Monitorのアラートを折りたたむ"
       ],
       "Confirm": [
         "確認"
@@ -212,7 +224,7 @@
         "パスワードをコピー"
       ],
       "Copy security code": [
-        "セキュリティコードのコピー"
+        "セキュリティコードをコピー"
       ],
       "Copy to clipboard": [
         "クリップボードにコピー"
@@ -242,13 +254,13 @@
         "連絡先を作成"
       ],
       "Create folder": [
-        "フォルダを作成"
+        "フォルダーを作成"
       ],
       "Create identity": [
         "ユーザー情報を作成"
       ],
       "Create item": [
-        "新規作成"
+        "アイテムを作成"
       ],
       "Create login": [
         "ログインを作成"
@@ -284,10 +296,10 @@
         "エイリアスを削除"
       ],
       "Delete all": [
-        "全て削除"
+        "すべて削除"
       ],
       "Delete it, I will never need it": [
-        "もう使わないので削除してください"
+        "もう使わないので削除"
       ],
       "Delete mailbox": [
         "メールボックスを削除"
@@ -320,7 +332,7 @@
         "却下"
       ],
       "Dismiss notification": [
-        "通知を消去"
+        "通知を却下"
       ],
       "Do not show again": [
         "今後表示しない"
@@ -365,10 +377,13 @@
         "エイリアスを有効にして、このエイリアスに送信されたメールを受信する"
       ],
       "Exclude from monitoring": [
-        "モニタリング対象から除外する"
+        "監視対象から除外する"
       ],
       "Expand": [
         "展開"
+      ],
+      "Expand Pass Monitor alerts": [
+        "Pass Monitorのアラートを展開"
       ],
       "Export": [
         "エクスポート"
@@ -407,16 +422,22 @@
         "始めましょう"
       ],
       "Go back": [
-        "もどる"
+        "戻る"
+      ],
+      "Go to today": [
+        "今日に移動"
       ],
       "Got it": [
-        "はい"
+        "了解"
       ],
       "Hide": [
-        "非表示"
+        "隠す"
+      ],
+      "Hide passwords": [
+        "パスワードを隠す"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
-        "${ PROVIDER_INFO_MAP[form.values.provider].title } からデータをエクスポートするにはどうすればよいですか?"
+        "${ PROVIDER_INFO_MAP[form.values.provider].title } からデータをエクスポートするにはどうすればよいですか？"
       ],
       "How to update ${ PASS_APP_NAME } on Linux": [
         "Linux で ${ PASS_APP_NAME } を更新する方法"
@@ -431,10 +452,10 @@
         "インポート"
       ],
       "Importing": [
-        "インポート"
+        "インポート中"
       ],
       "Include in monitoring": [
-        "モニタリングに含める"
+        "監視対象に含める"
       ],
       "Install extension": [
         "拡張機能をインストールする"
@@ -449,10 +470,10 @@
         "Reddit に参加"
       ],
       "Join shared vault": [
-        "共有フォルダーに参加"
+        "共有保管庫に参加"
       ],
       "Learn more": [
-        "詳細"
+        "より詳しく"
       ],
       "Leave": [
         "退出"
@@ -473,13 +494,13 @@
         "${ PASS_APP_NAME }をロックする"
       ],
       "Lock extension": [
-        "ロック延長"
+        "拡張機能をロック"
       ],
       "Make admin": [
         "管理者として設定"
       ],
       "Make default": [
-        "既定にする"
+        "デフォルトに設定"
       ],
       "Make editor": [
         "編集者として設定"
@@ -506,13 +527,13 @@
         "最大閲覧回数"
       ],
       "More info": [
-        "もっと詳しく"
+        "詳細"
       ],
       "More info: ${ safeTitle }": [
-        "詳細: ${ safeTitle }"
+        "詳細：${ safeTitle }"
       ],
       "More options": [
-        "詳細設定を表示"
+        "その他のオプション"
       ],
       "Move": [
         "移動"
@@ -521,7 +542,7 @@
         "すべてのアイテムを移動する"
       ],
       "Move folder": [
-        "フォルダの移動"
+        "フォルダーの移動"
       ],
       "Move to": [
         "移動先"
@@ -548,13 +569,16 @@
         "いいえ"
       ],
       "No expired links": [
-        "期限切れのリンクはありません"
+        "有効期限切れのリンクはありません"
       ],
       "Not now": [
         "後で"
       ],
       "OK": [
         "OK"
+      ],
+      "Open item": [
+        "アイテムを開く"
       ],
       "Open navigation": [
         "ナビゲーションを開く"
@@ -563,7 +587,7 @@
         "プラットフォーム選択ドロップダウンを開く"
       ],
       "Open the browser again": [
-        "ブラウザーを開き直す"
+        "ブラウザを開き直す"
       ],
       "Organize vaults": [
         "保管庫を整理"
@@ -593,16 +617,16 @@
         "前月"
       ],
       "Re-verify": [
-        "再認証"
+        "再確認"
       ],
       "Reactivate now": [
-        "今すぐ再アクティブ"
+        "今すぐ再有効化"
       ],
       "Read More": [
         "続きを読む"
       ],
       "Refresh the page": [
-        "ページを更新"
+        "ページを再読み込み"
       ],
       "Regenerate": [
         "再生成"
@@ -623,7 +647,7 @@
         "アクセス権の削除"
       ],
       "Remove all expired links (${ inactiveLinkCount })": [
-        "期限切れのリンクをすべて削除 (${ inactiveLinkCount })"
+        "有効期限切れのリンクをすべて削除 (${ inactiveLinkCount })"
       ],
       "Remove expiration date": [
         "有効期限を削除"
@@ -634,8 +658,11 @@
       "Remove member": [
         "メンバーを削除する"
       ],
+      "Remove passkey": [
+        "パスキーを削除"
+      ],
       "Rename": [
-        "名前を変更"
+        "名前の変更"
       ],
       "Request a feature": [
         "機能を提案"
@@ -644,13 +671,16 @@
         "コードを再送信"
       ],
       "Resend code (in ${ remaining }s)": [
-        "コードを再送信します (${ remaining } 秒以内)"
+        "コードを再送信（あと${ remaining }秒）"
       ],
       "Resend invitation": [
         "招待の再送"
       ],
       "Reset": [
         "リセット"
+      ],
+      "Reset filters": [
+        "フィルターをリセット"
       ],
       "Reset history": [
         "履歴をリセット"
@@ -671,7 +701,7 @@
         "再試行"
       ],
       "Right click and download this CSV": [
-        "右クリックしてCSVをダウンロード"
+        "このCSVを右クリックしてダウンロード"
       ],
       "Save": [
         "保存"
@@ -703,11 +733,17 @@
       "Set access level": [
         "アクセスレベルの設定"
       ],
+      "Set expiration": [
+        "有効期限を設定"
+      ],
       "Set expiration time": [
         "有効期限を設定"
       ],
       "Set extra password": [
         "追加のパスワードを設定する"
+      ],
+      "Set up offline access": [
+        "オフラインアクセスをセットアップ"
       ],
       "Setup 2FA": [
         "2要素認証を設定"
@@ -722,7 +758,7 @@
         "セキュアリンクを共有"
       ],
       "Share vault": [
-        "フォルダの共有"
+        "保管庫を共有"
       ],
       "Show": [
         "表示"
@@ -737,13 +773,16 @@
         "一部のみ表示"
       ],
       "Show less": [
-        "詳細を非表示"
+        "折りたたむ"
       ],
       "Show more": [
         "さらに表示"
       ],
       "Show passwords": [
         "パスワードを表示"
+      ],
+      "Sign in in the app instead": [
+        "代わりにアプリでサインイン"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "${ BRAND_NAME } でサインイン"
@@ -766,6 +805,9 @@
       "Submitting report...": [
         "レポートを送信中..."
       ],
+      "Switch vault": [
+        "保管庫を切り替え"
+      ],
       "Sync alias": [
         "エイリアスを同期"
       ],
@@ -773,13 +815,16 @@
         "エイリアスを同期する"
       ],
       "To mailbox": [
-        "メールボックスに"
+        "移行先のメールボックス"
+      ],
+      "Toggle section": [
+        "セクションを開閉"
       ],
       "Transfer aliases": [
-        "転送エイリアス"
+        "エイリアスを移す"
       ],
       "Transfer and delete mailbox": [
-        "メールボックスを移動して削除"
+        "メールボックスを移して削除"
       ],
       "Transfer ownership": [
         "所有権の移行"
@@ -791,13 +836,13 @@
         "再試行"
       ],
       "Try again.": [
-        "もう一度やり直してください。"
+        "再試行"
       ],
       "Try for free": [
         "無料で試す"
       ],
       "Unblock contact": [
-        "ブロックされていない連絡先"
+        "連絡先のブロックを解除"
       ],
       "Understood, I will never need it": [
         "はい、もう要りません"
@@ -806,7 +851,7 @@
         "アンロック"
       ],
       "Unlock offline with password": [
-        "オフラインでパスワードを使用してアンロック"
+        "オフラインでパスワードを使ってロック解除"
       ],
       "Unpin item": [
         "アイテムのピン留めを解除"
@@ -848,16 +893,16 @@
         "古い履歴を表示する"
       ],
       "With other ${ BRAND_NAME } users": [
-        "他の ${ BRAND_NAME } ユーザーと"
+        "他の ${ BRAND_NAME } ユーザーと共有"
       ],
       "Write us on X/Twitter": [
-        "X/Twitter でご連絡ください"
+        "X/Twitter で連絡する"
       ],
       "Yes": [
         "はい"
       ],
       "Your password manager is not here? Request it.": [
-        "あなたのパスワードマネージャーがここにはありませんか？リクエストしてください。"
+        "パスワードマネージャーがここにありませんか？リクエストしてください。"
       ]
     },
     "Activity": {
@@ -887,7 +932,7 @@
     },
     "Bulk action info": {
       "Moving an item to another vault will erase its secure links.": [
-        "アイテムを別の保管庫に移動すると、すべてのセキュアリンクが消去されます。"
+        "アイテムを別の保管庫に移動すると、それぞれのセキュアリンクが消去されます。"
       ]
     },
     "Button": {
@@ -897,18 +942,21 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "閉じる"
+        "折りたたむ"
       ],
       "Expand": [
-        "開く"
+        "展開"
       ]
     },
     "Confirm": {
       "Do you want your clipboard automatically cleared after ${ timeoutDurationHumanReadable }?": [
-        "お客様のクリップボードを、${ timeoutDurationHumanReadable } 後に自動的にクリアしますか？"
+        "クリップボードを${ timeoutDurationHumanReadable }後に自動的にクリアしますか？"
       ]
     },
     "Description": {
+      "${ count } more": [
+        "他${ count }件"
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME }は ${ unlimited } で利用できます。アップグレードしてすぐにアクセスできます。"
       ],
@@ -916,16 +964,16 @@
         "${ DARK_WEB_MONITORING_NAME }は有料プランで利用できます。アップグレードしてすぐにアクセスできます。"
       ],
       "${ total } other login uses the same password": [
-        "${ total } 個の他のログインは同じパスワードを使用しています"
+        "他に${ total }件のログインが同じパスワードを使用しています。"
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
-        "2FA はログインに別のセキュリティ層を追加します。 ${ PASS_APP_NAME } は、2FA コードを保存して自動的に自動入力することで、2FA を簡単にします。"
+        "2要素認証はログインに新たなセキュリティ層を追加します。${ PASS_APP_NAME } は2要素認証コードを保存して自動入力することで、2要素認証をより簡単にします。"
       ],
       "Add the following CNAME DNS records to your domain.": [
         "以下のCNAME DNSレコードをドメインに追加してください。"
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "以下のMX DNSレコードをドメインに追加してください。対象のアドレスにはドット(.)が含まれていることに注意してください。ドメイン登録業者がこの末尾のドットを許可していない場合は、DNSレコードを追加する際にそれを削除してください。"
+        "以下のMX DNSレコードをドメインに追加してください。対象のアドレスの末尾にはドット(.)が付いていることに注意してください。ドメインのレジストラがこの末尾のドットを許可していない場合は、DNSレコードを追加する際にそれを削除してください。"
       ],
       "Add the following TXT DNS record to your domain.": [
         "以下のTXT DNSレコードをドメインに追加してください。"
@@ -937,7 +985,10 @@
         "これらのパスワードを今すぐ変更してください"
       ],
       "Change your passwords": [
-        "パスワードを変更してください"
+        "パスワードを変更してください。"
+      ],
+      "Check if you're reusing passwords": [
+        "パスワードを再利用していないか確認する"
       ],
       "Check if your passwords have been exposed": [
         "パスワードが漏洩していないか確認する"
@@ -946,10 +997,10 @@
         "${ compromised.progress.total } 件中 ${ compromised.progress.completed } 件を確認中"
       ],
       "Create unique passwords": [
-        "一意のパスワードを作成してください"
+        "一意のパスワードを作成してください。"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM }は、メールのなりすましを防ぐために設計されたメール認証方法です。DKIM の設定を行うことで、受信者の迷惑メールフォルダにメールが入る可能性を減らすことが強く推奨されます。"
+        "DKIM ${ WIKIPEDIA_LINK_DKIM }は、メールスプーフィングを防ぐために設計されたメール認証方法です。DKIM の設定を行うことで、宛先の迷惑メールフォルダにメールが入る可能性を減らすことが強く推奨されます。"
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
         "DMARC${ WIKIPEDIA_LINK_DMARC }は、一般的にメールスプーフィングとして知られる不正使用からドメインを保護するために設計されています。SPFとDKIMを基に構築されたDMARCポリシーは、これらの認証方法のどちらも通過しなかった場合に、受信メールサーバーが何をすべきかを指示します。"
@@ -970,28 +1021,28 @@
         "これらのガイドとヒントを活用して、情報をより安全かつプライベートに保ちましょう。"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "私たちの、最先端のAI駆動セキュリティソリューションは、アカウントの高度な保護を求めるユーザー向けに設計されています。${ learnMoreLink }"
+        "アカウントの高度な保護を求めるユーザー向けに設計された最先端のAI駆動セキュリティソリューションです。${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
-        "2要素認証を設定するとより安全になります"
+        "2要素認証をセットアップしてセキュリティを強化"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
         "DNS レジストラによっては、完全なレコードパスが必要な場合があります。この場合は、代わりにドメイン値として ${ domain } を使用してください。"
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "一部のドメイン登録業者(NamecheapやCloudflareなど)はルートドメインに「@」を使うかもしれません。"
+        "一部のレジストラ（NamecheapやCloudflareなど）はルートドメインに「@」を使用する可能性もあります。"
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF${ WIKIPEDIA_LINK_SPF }は、メールの配信中に送信者アドレスの偽装を検出するために設計されたメール認証方法です。SPFの設定は、あなたのメールが受信者の迷惑メールフォルダに入る可能性を減らすために強く推奨されます。"
+        "SPF${ WIKIPEDIA_LINK_SPF }は、メールの配信中に差出人アドレスの偽装を検出するために設計されたメール認証方法です。SPFの設定は、メールが宛先の迷惑メールフォルダに入る可能性を減らすために強く推奨されます。"
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "メール アドレスとhide-my-emailエイリアスを使用して作成されたアカウントに関連するデータ侵害の監視を開始します。"
+        "メールアドレスとhide-my-emailエイリアスを使用して作成されたアカウントに関連するデータ侵害の監視を開始します。"
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
         "ダークウェブは、アイデンティティなどの盗まれた個人情報が売買されるインターネットの隠れた部分です。"
       ],
       "These items remain at risk": [
-        "これらのアイテムは危険なままです"
+        "これらのアイテムは危険なままです。"
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
         "これらの保管庫にはアクセスできなくなり、そのコンテンツは検索や自動入力では利用できなくなります。"
@@ -1000,30 +1051,33 @@
         "このアカウントは脆弱です。サービスにアクセスしてパスワードを変更してください。"
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
-        "このログインパスワードはデータ侵害で流出した可能性があります。該当のサービスにアクセスして、パスワードを変更してください。"
+        "このログインパスワードはデータ侵害で流出しています。サービスにアクセスして、パスワードを変更してください。"
+      ],
+      "This login uses the same password as another item.": [
+        "このログインは別のアイテムと同じパスワードを使用しています。"
       ],
       "This service offers 2FA. Enable it for added account security.": [
-        "このサービスは 2FA を提供します。アカウントのセキュリティを強化するには、これを有効にします。"
+        "このサービスは2要素認証に対応しています。アカウントのセキュリティを強化するには、有効にしてください。"
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "ドメインの所有権を検証するため、以下のTXTレコードを追加してください。一部のドメイン登録業者(Namecheap、Cloudflareなど)は「@」をルートドメインに使用する可能性があります。"
+        "ドメインの所有権を検証するため、以下のTXTレコードを追加してください。一部のレジストラ（Namecheap、Cloudflareなど）は「@」をルートドメインに使用する可能性があります。"
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "高度なセキュリティ機能と詳細なログのロックを解除して、オンライン プレゼンスを保護します。"
+        "高度なセキュリティ機能と詳細なログを利用して、オンラインの安全を守ります。"
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "${ PASS_SHORT_APP_NAME } Monitor を使用すると、認証情報が侵害された場合に即座にアラートを受け取ることで、脅威に先回りできます。高度なセキュリティ機能と詳細なログのロックを解除して、オンライン プレゼンスを保護します。"
+        "${ PASS_SHORT_APP_NAME } Monitor を使用すると、認証情報が侵害された場合に即座にアラートを受け取ることで、脅威に先回りできます。高度なセキュリティ機能と詳細なログのロックを解除して、オンラインプレゼンスを保護します。"
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
-        "少なくとも 1 件のデータ侵害により、あなたのメール アドレスが漏洩しました。"
+        "少なくとも1件のデータ侵害により、メールアドレスが漏洩しました。"
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
-        "サードパーティサービスのデータ侵害により、あなたの個人情報が漏洩しました。"
+        "サードパーティサービスのデータ侵害により、個人情報が漏洩しました。"
       ]
     },
     "Email": {
       "anything@${ domainDisplay }": [
-        "なんでも@${ domainDisplay }"
+        "anything@${ domainDisplay }"
       ]
     },
     "Error": {
@@ -1046,13 +1100,13 @@
         "ドメインの所有権を最初に確認しなければなりません。"
       ],
       "Alias could not be updated at the moment. Please try again later": [
-        "エイリアスを更新できませんでした。しばらくしてからもう一度お試しください"
+        "エイリアスを更新できませんでした。しばらくしてからもう一度お試しください。"
       ],
       "Alias options could not be resolved": [
-        "エイリアス オプションを解決できませんでした"
+        "エイリアスオプションを取得できませんでした。"
       ],
       "An error occured during the import process": [
-        "インポート処理中にエラーが発生しました"
+        "インポート処理中にエラーが発生しました。"
       ],
       "An error occurred while resuming your session": [
         "セッションの再開中にエラーが発生しました"
@@ -1061,19 +1115,28 @@
         "認証エラー"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
-        "認証に失敗しました。エクスポートを続行するには、あなたの${ BRAND_NAME }パスワードを確認してください。"
+        "認証に失敗しました。エクスポートを続行するには、${ BRAND_NAME } のパスワードを確認してください。"
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "認証に失敗しました。エクスポートを続行するには、あなたのバックアップパスワードを確認してください"
+        "認証に失敗しました。エクスポートを続行するには、バックアップパスワードを確認してください。"
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
-        "認証に失敗しました。エクスポートを続行するには、あなたの追加のパスワードを確認してください"
+        "認証に失敗しました。エクスポートを続行するには、追加のパスワードを確認してください。"
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
-        "認証に失敗しました。エクスポートを続行するには、2つ目のパスワードを確認してください"
+        "認証に失敗しました。エクスポートを続行するには、セカンドパスワードを確認してください。"
+      ],
+      "Biometric authentication cancelled.": [
+        "生体認証がキャンセルされました。"
+      ],
+      "Biometric authentication failed": [
+        "生体認証に失敗しました。"
       ],
       "Biometric authentication failed.": [
         "生体認証に失敗しました。"
+      ],
+      "Biometric authentication is not available": [
+        "生体認証は利用できません。"
       ],
       "Biometric lock credentials do not match.": [
         "生体認証ロックの認証情報が一致しません。"
@@ -1088,37 +1151,40 @@
         "生体認証ロックのセットアップに失敗しました。"
       ],
       "Cannot send invitation at the moment": [
-        "現在招待を送ることができません"
+        "現在、招待を送信できません"
       ],
       "Cannot send invitations at the moment": [
-        "現在招待を送ることができません"
+        "現在、招待を送信できません"
       ],
       "Could not confirm this invite at the moment": [
-        "現時点ではこの招待を確認できませんでした"
+        "現時点ではこの招待を確認できませんでした。"
       ],
       "Could not leave item.": [
         "アイテムから退出することができませんでした。"
       ],
       "Could not leave vault.": [
-        "保管庫から退出できませんでした"
+        "保管庫から退出できませんでした。"
       ],
       "Could not load recommendations at the moment.": [
         "現時点では推奨事項を読み込めませんでした。"
       ],
       "Could not open created vault": [
-        "作成された保管庫を開けませんでした"
+        "作成された保管庫を開けませんでした。"
       ],
       "Could not open invited vault": [
-        "招待されたフォルダーを開けませんでした。"
+        "招待された保管庫を開けませんでした。"
       ],
       "Could not open updated vault": [
-        "更新された保管庫を開けませんでした"
+        "更新された保管庫を開けませんでした。"
       ],
       "Could not resolve share members": [
-        "共有メンバーを解決できませんでした"
+        "共有メンバーを取得できませんでした。"
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
-        "${ vaultName }保管庫のユーザー招待を取得できませんでした"
+        "「${ vaultName }」保管庫のユーザー招待を取得できませんでした"
+      ],
+      "Could not scan this page.": [
+        "このページをスキャンできませんでした。"
       ],
       "Could not validate addresses at the moment.": [
         "現時点ではアドレスを検証できませんでした。"
@@ -1127,28 +1193,28 @@
         "エージェントのセットアップ手順を読み込めませんでした。以下のトークンをコピーしてください。このトークンは再表示されません。"
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "CSV ファイルに予期されるヘッダーがありません: ${ missingHeaders }"
+        "CSV ファイルに予期されるヘッダーがありません：${ missingHeaders }"
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "${ PASS_APP_NAME } エクスポート ファイルの復号化に失敗しました。 ${ errorDetail }"
+        "${ PASS_APP_NAME } のエクスポートファイルの復号化に失敗しました。${ errorDetail }"
       ],
       "Deleting item failed": [
-        "アイテムの削除に失敗しました"
+        "アイテムの削除に失敗しました。"
       ],
       "Deleting item history failed": [
-        "アイテム履歴の削除に失敗しました"
+        "アイテム履歴の削除に失敗しました。"
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "保管庫 “${ payload.content.name }” の削除に失敗しました"
+        "保管庫「${ payload.content.name }」の削除に失敗しました。"
       ],
       "Detected ${ errors.length } corrupted csv row": [
-        "このCSVは${ errors.length } 行の破損を検知しました"
+        "${ errors.length } 件の破損したCSV行を検出しました"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "ドメインが認証できませんでした。正しいDSNレコードが追加されていることを確認してください。"
+        "ドメインを認証できませんでした。正しいDNSレコードが追加されていることを確認してください。"
       ],
       "Editing item failed": [
-        "アイテムの編集に失敗しました"
+        "アイテムの編集に失敗しました。"
       ],
       "Email is not valid": [
         "メールアドレスが無効です"
@@ -1157,7 +1223,7 @@
         "CSV ファイルが空です"
       ],
       "Emptying trash failed": [
-        "ごみ箱を空にすることが出来ませんでした"
+        "ごみ箱を空にできませんでした。"
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
         "${ PASS_APP_NAME }デスクトップアプリとの暗号化通信に失敗しました。"
@@ -1169,7 +1235,7 @@
         "ドメイン（@example.com）を含めずにユーザー名を入力してください。"
       ],
       "Error reporting problem": [
-        "エラー報告の問題"
+        "問題の報告中にエラーが発生しました。"
       ],
       "Expiration must be between 1 hour and 1 year": [
         "有効期限は1時間から1年の間である必要があります"
@@ -1184,7 +1250,7 @@
         "メールアドレスの追加に失敗しました"
       ],
       "Failed to block the contact": [
-        "連絡先のブロックに失敗しました"
+        "連絡先のブロックに失敗しました。"
       ],
       "Failed to cancel mailbox change": [
         "メールボックスの変更をキャンセルできませんでした"
@@ -1193,7 +1259,7 @@
         "メールボックスを変更できませんでした"
       ],
       "Failed to create access token": [
-        "アクセストークンの作成に失敗しました"
+        "アクセストークンの作成に失敗しました。"
       ],
       "Failed to create domain": [
         "ドメインの作成に失敗しました"
@@ -1205,10 +1271,10 @@
         "新しいメールボックスの作成に失敗しました"
       ],
       "Failed to create the contact": [
-        "連絡先の作成に失敗しました"
+        "連絡先の作成に失敗しました。"
       ],
       "Failed to delete access token": [
-        "アクセストークンの削除に失敗しました"
+        "アクセストークンの削除に失敗しました。"
       ],
       "Failed to delete domain": [
         "ドメインの削除に失敗しました"
@@ -1216,26 +1282,29 @@
       "Failed to delete email address from monitoring": [
         "監視対象からメールアドレスを削除できませんでした"
       ],
+      "Failed to delete folder": [
+        "フォルダーを削除できませんでした。"
+      ],
       "Failed to delete selected items": [
         "選択したアイテムを削除できませんでした"
       ],
       "Failed to delete the contact": [
-        "連絡先の削除に失敗しました"
+        "連絡先の削除に失敗しました。"
       ],
       "Failed to delete the mailbox": [
-        "受信箱の削除に失敗しました"
+        "メールボックスの削除に失敗しました"
       ],
       "Failed to edit user's access.": [
         "ユーザーのアクセスを編集できませんでした。"
       ],
       "Failed to load access tokens": [
-        "アクセストークンの読み込みに失敗しました"
+        "アクセストークンの読み込みに失敗しました。"
       ],
       "Failed to load breaches for this address": [
-        "このアドレスの違反をロードできませんでした"
+        "このアドレスの侵害を読み込めませんでした"
       ],
       "Failed to load breaches for this email alias": [
-        "このメール エイリアスの侵害を読み込めませんでした"
+        "このメールエイリアスの侵害を読み込めませんでした"
       ],
       "Failed to load domain settings.": [
         "ドメイン設定の読み込みに失敗しました。"
@@ -1244,10 +1313,13 @@
         "アイテム履歴の読み込みに失敗しました"
       ],
       "Failed to load token actions": [
-        "トークンアクションの読み込みに失敗しました"
+        "トークンアクションの読み込みに失敗しました。"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "「${ payload.content.name }」からすべてのアイテムを移動できませんでした"
+        "「${ payload.content.name }」からすべてのアイテムを移動できませんでした。"
+      ],
+      "Failed to move folder": [
+        "フォルダーを移動できませんでした"
       ],
       "Failed to move items": [
         "アイテムの移動に失敗しました"
@@ -1262,7 +1334,7 @@
         "ユーザーのアクセスを削除できませんでした。"
       ],
       "Failed to resend verification code": [
-        "認証コードの再送に失敗しました"
+        "検証コードの再送に失敗しました。"
       ],
       "Failed to resend verification for custom email": [
         "カスタムメールの確認の再送信に失敗しました"
@@ -1274,7 +1346,7 @@
         "アイテムをごみ箱から復元できませんでした"
       ],
       "Failed to set default mailbox": [
-        "既定のメールボックスの設定に失敗しました"
+        "デフォルトのメールボックスの設定に失敗しました。"
       ],
       "Failed to start SSH agent: ${ errorMessage }": [
         "SSHエージェントの起動に失敗しました：${ errorMessage }"
@@ -1295,7 +1367,7 @@
         "キャッチオール設定の更新に失敗しました。"
       ],
       "Failed to update default domain": [
-        "既定のドメインの更新に失敗しました"
+        "デフォルトのドメインの更新に失敗しました"
       ],
       "Failed to update domain mailboxes.": [
         "ドメインメールボックスの更新に失敗しました。"
@@ -1303,17 +1375,20 @@
       "Failed to update domain name.": [
         "ドメイン名の更新に失敗しました。"
       ],
+      "Failed to update folder": [
+        "フォルダーを更新できませんでした。"
+      ],
       "Failed to update members' access expiration.": [
-        "メンバーのアクセス期限を更新できませんでした。"
+        "メンバーのアクセス有効期限を更新できませんでした。"
       ],
       "Failed to update monitoring settings": [
-        "モニタリング設定の更新に失敗しました"
+        "監視設定を更新できませんでした"
       ],
       "Failed to update random prefix generation setting.": [
         "ランダムプレフィックス生成設定の更新に失敗しました。"
       ],
       "Failed to update vault access": [
-        "保管庫のアクセス権の更新に失敗しました"
+        "保管庫のアクセス権の更新に失敗しました。"
       ],
       "Failed to verify domain": [
         "ドメインの認証に失敗しました"
@@ -1327,23 +1402,29 @@
       "Failed updating monitoring status for this email address": [
         "このメールアドレスの監視ステータスの更新に失敗しました"
       ],
+      "Failed updating monitoring status for this item": [
+        "このアイテムの監視ステータスを更新できませんでした。"
+      ],
       "File could not be parsed": [
         "ファイルを解析できませんでした。"
       ],
       "File does not match expected format": [
         "予期しないファイル形式です"
       ],
+      "Folder name does not match": [
+        "フォルダー名が一致しません"
+      ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "保管庫「${ vaultData.name }」のインポートに失敗しました: ${ errorMessage }"
+        "保管庫「${ vaultData.name }」のインポートに失敗しました：${ errorMessage }"
       ],
       "Importing items failed": [
-        "アイテムのインポートに失敗しました"
+        "アイテムのインポートに失敗しました。"
       ],
       "Inactive secure links could not be removed.": [
-        "アクティブでないセキュアリンクを削除できませんでした。"
+        "非アクティブなセキュアリンクを削除できませんでした。"
       ],
       "Incorrect backup password. Please try again.": [
-        "間違ったバックアップパスワードです。再度お試しください。"
+        "バックアップパスワードが正しくありません。再度お試しください。"
       ],
       "Incorrect password. Please try again.": [
         "パスワードが正しくありません。もう一度お試しください。"
@@ -1355,28 +1436,28 @@
         "無効なパスワードマネージャーです"
       ],
       "Invitation could not be accepted": [
-        "招待は承認できません"
+        "招待を承認できませんでした。"
       ],
       "Invitation could not be rejected": [
         "招待は拒否できませんでした。"
       ],
       "Item content cannot exceed 40KB": [
-        "アイテムの内容が40KBを超えることはできません"
+        "アイテムの内容が40KBを超えることはできません。"
       ],
       "Item creation failed": [
-        "アイテムの作成に失敗しました"
+        "アイテムの作成に失敗しました。"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "項目フィールドに予期しないカンマ、引用符、または複数行が含まれている場合、LastPass は破損した CSV ファイルをエクスポートします。"
+        "アイテムのフィールドに予期しないカンマ、引用符、または複数行が含まれている場合、LastPass は破損した CSV ファイルをエクスポートします。"
       ],
       "Moving item failed": [
-        "アイテムの移動に失敗しました"
+        "アイテムの移動に失敗しました。"
       ],
       "Name is required": [
         "名前は必須です"
       ],
       "Name must be 191 characters or fewer": [
-        "名前は191文字以下にする必要があります"
+        "名前は191文字以下にする必要があります。"
       ],
       "Network error": [
         "ネットワークエラーが発生しました"
@@ -1385,25 +1466,31 @@
         "無効な番号です"
       ],
       "Passphrase is incorrect": [
-        "パスフレーズが間違っています"
+        "パスフレーズが間違っています。"
       ],
       "Passwords do not match": [
         "パスワードが一致しません"
       ],
       "PIN codes do not match": [
-        "PINコードが一致しません"
+        "PINコードが一致しません。"
+      ],
+      "Regex invalid": [
+        "正規表現が無効"
+      ],
+      "Regex unsafe": [
+        "正規表現が安全でない"
       ],
       "Request timed out": [
-        "リクエストがタイムアウトしました"
+        "リクエストがタイムアウトしました。"
       ],
       "Requesting alias options failed": [
-        "リクエストされたエイリアスオプションが失敗しました"
+        "エイリアスオプションのリクエストに失敗しました"
       ],
       "Restoring item failed": [
-        "アイテムの復元に失敗しました"
+        "アイテムの復元に失敗しました。"
       ],
       "Restoring trashed items failed": [
-        "ごみ箱の項目の復元に失敗しました"
+        "ごみ箱のアイテムの復元に失敗しました。"
       ],
       "Secure link could not be created.": [
         "セキュアリンクを作成できませんでした。"
@@ -1415,19 +1502,19 @@
         "サーバーに接続できません。数分後にもう一度、${ PASS_SHORT_APP_NAME }のロック解除をお試しください。"
       ],
       "Settings update failed": [
-        "設定の更新に失敗しました"
+        "設定の更新に失敗しました。"
       ],
       "Signature verification failed": [
-        "署名の検証に失敗しました"
+        "署名の検証に失敗しました。"
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
-        "パスワードのリセットにより、一部の保管庫にアクセスできなくなります。 アクセスを取り戻すには、アカウント キーを再アクティブ化してください。 ${ reactivateLink }"
+        "パスワードのリセットにより、一部の保管庫にアクセスできなくなりました。アクセスを取り戻すには、アカウントキーを再有効化してください。${ reactivateLink }"
       ],
       "Something went wrong": [
-        "何か問題が発生しました"
+        "何か問題が発生しました。"
       ],
       "Something went wrong. Please sign in again.": [
-        "問題が発生しました。もう一度ログインしてください。"
+        "問題が発生しました。もう一度サインインしてください。"
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "${ PASS_APP_NAME }デスクトップアプリが制限時間内に応答しませんでした。"
@@ -1445,13 +1532,13 @@
         "${ PASS_APP_NAME }デスクトップアプリは、別のアカウントでサインインされています。"
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
-        "${ PASS_APP_NAME }デスクトップアプリにログインする必要があります。"
+        "${ PASS_APP_NAME }デスクトップアプリにサインインする必要があります。"
       ],
       "The email addresses do not match": [
-        "メールアドレスが一致しません"
+        "メールアドレスが一致しません。"
       ],
       "The session has expired. Please sign in again.": [
-        "セッションがタイムアウトしました。再度サインインしてください。"
+        "セッションの有効期限が切れました。もう一度サインインしてください。"
       ],
       "There was an error while removing the secure link. Please try again in a few minutes.": [
         "セキュアリンクの削除中にエラーが発生しました。数分後にもう一度お試しください。"
@@ -1460,16 +1547,19 @@
         "このフィールドは${ maximumLength }文字の最大値を超えています。"
       ],
       "This field is required": [
-        "この項目の入力は必須です"
+        "このフィールドは必須です。"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "このフィールドには ${ minimumLength } 文字以上の入力が必要です。"
+      ],
+      "This invite is no longer available": [
+        "この招待はもう利用できません"
       ],
       "Too many failed attempts. Please sign in again.": [
         "失敗が多すぎます。もう一度サインインしてください。"
       ],
       "Trashing item failed": [
-        "アイテムの削除に失敗しました"
+        "アイテムをゴミ箱に移動できませんでした。"
       ],
       "Try reaching out to the link owner.": [
         "リンクの所有者に連絡してみてください。"
@@ -1478,13 +1568,13 @@
         "文字、数字、_.- のみを使用してみてください。"
       ],
       "Unable to generate an OTP code for this item": [
-        "このアイテムの OTP コードを生成できません"
+        "このアイテムの OTP コードを生成できません。"
       ],
       "Unable to sync": [
-        "同期できません"
+        "同期できません。"
       ],
       "Unknown error": [
-        "原因不明なエラーが発生しました"
+        "原因不明のエラーが発生しました"
       ],
       "Unknown error.": [
         "不明なエラーが発生しました。"
@@ -1499,13 +1589,16 @@
         "サポートされていない ${ PASS_APP_NAME } ファイル形式"
       ],
       "Unsupported 1Password file format": [
-        "サポートされていない 1Password ファイル形式"
+        "1Password ファイル形式はサポートされていません。"
       ],
       "Unsupported Bitwarden file format": [
-        "サポートされていない Bitwaden ファイル形式"
+        "サポートされていない Bitwarden ファイル形式"
+      ],
+      "Unsupported file type": [
+        "サポートされていないファイル形式です"
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "保管庫 “${ payload.content.name }” の更新に失敗しました"
+        "保管庫「${ payload.content.name }」の更新に失敗しました。"
       ],
       "Username must begin with a letter or digit": [
         "ユーザー名は英字か数字で始めなければいけません"
@@ -1514,22 +1607,22 @@
         "ユーザー名の最後は英字か数字でなければいけません"
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "保管庫 “${ payload.content.name }” の作成に失敗しました"
+        "保管庫「${ payload.content.name }」の作成に失敗しました。"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "保管庫「${ vaultData.name }」を作成できませんでした"
+        "保管庫「${ vaultData.name }」を作成できませんでした。"
       ],
       "Vault name does not match": [
-        "保管庫名が一致しません"
+        "保管庫名が一致しません。"
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
-        "${ PASS_SHORT_APP_NAME }の開始中に問題が発生しました。この問題が続く場合は、解決のために私たちのカスタマーサポートにご連絡ください。"
+        "${ PASS_SHORT_APP_NAME }の起動中に問題が発生しました。この問題が続く場合は、カスタマーサポートまでご連絡ください。"
       ],
       "Wrong backup password": [
-        "バックアップパスワードが正しくありません"
+        "バックアップパスワードが正しくありません。"
       ],
       "Wrong extra password": [
-        "追加パスワードが間違っています"
+        "追加のパスワードが間違っています"
       ],
       "Wrong password": [
         "パスワードが正しくありません"
@@ -1538,7 +1631,7 @@
         "PINコードが違います。もう一度やり直してください。"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "間違った回復用フレーズです。再度試すか他の回復手段を使用してください。"
+        "回復フレーズが正しくありません。もう一度お試しいただくか、別の回復方法を使用してください。"
       ],
       "Wrong second password": [
         "セカンドパスワードが正しくありません"
@@ -1550,15 +1643,15 @@
         "DNSが正しく設定されていません。取得したMXレコードは以下です："
       ],
       "Your DNS is not correctly set. The TXT record we obtain is:": [
-        "DNSが正しく設定されていません。取得したTXTコードは以下です："
+        "DNSが正しく設定されていません。取得したTXTレコードは以下です："
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "あなたのPIN コードは他のクライアント${ PASS_APP_NAME }にって削除されました"
+        "PINコードは別の ${ PASS_APP_NAME } クライアントによって削除されました"
       ]
     },
     "Error message": {
       "Oops, something went wrong": [
-        "エラーが発生しました。"
+        "エラーが発生しました"
       ],
       "Please refresh the page or try again later.": [
         "ページを再読み込みするか、後でもう一度お試しください。"
@@ -1569,13 +1662,13 @@
     },
     "Feature": {
       "Integrated 2FA authenticator": [
-        "統合された 2FA 認証システム"
+        "統合された2要素認証"
       ],
       "Unlimited hide-my-email aliases": [
-        "無制限の Hide-my-email エイリアス"
+        "無制限のhide-my-emailエイリアス"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
-        "保管庫の共有 (最大 ${ MAX_VAULT_MEMBERS } 人)"
+        "保管庫の共有（最大 ${ MAX_VAULT_MEMBERS } 人）"
       ]
     },
     "file size format": {
@@ -1617,7 +1710,7 @@
         "システムのデフォルト"
       ],
       "Theme font": [
-        "テーマ フォント"
+        "テーマフォント"
       ]
     },
     "Font size option": {
@@ -1625,7 +1718,7 @@
         "大"
       ],
       "Medium (recommended)": [
-        "中 (推奨)"
+        "中（推奨）"
       ],
       "Small": [
         "小"
@@ -1650,10 +1743,10 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "「${ payload.itemName }」アイテムは無視されました"
+        "「${ payload.itemName }」のアイテムを破棄しました"
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "「${ payload.itemName }」更新が却下されました"
+        "「${ payload.itemName }」の更新を破棄しました"
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount }件のブロック済み"
@@ -1674,13 +1767,13 @@
         "${ grantsByShareId.size }個が選択済み"
       ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
-        "${ inviterEmail }様がお客様の管理するグループとアイテムを共有することを希望しています。"
+        "${ inviterEmail }が、管理しているグループにアイテムを共有しようとしています。"
       ],
       "${ inviterEmail } wants to share an item with the group ${ name }.": [
         "${ inviterEmail } が、グループ「${ name }」とアイテムを共有したいと考えています。"
       ],
       "${ inviterEmail } wants to share an item with you.": [
-        "${ inviterEmail }があなたとアイテムを共有したいようです。"
+        "${ inviterEmail }がアイテムを共有したいと考えています。"
       ],
       "${ memberCount } member": [
         "${ memberCount }人のメンバー"
@@ -1689,7 +1782,7 @@
         "${ n } 個のアイテム"
       ],
       "${ PASS_APP_NAME } wants to unlock the browser extension": [
-        "${ PASS_APP_NAME } がブラウザー拡張機能のロック解除を求めています"
+        "${ PASS_APP_NAME } がブラウザ拡張機能のロック解除を求めています"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } は常にアクセス可能です"
@@ -1701,31 +1794,31 @@
         "${ PASS_APP_NAME } はシステムテーマに従います。"
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
-        "${ PASS_APP_NAME }は転送アドレス(リバースエイリアスとも呼ばれる)を生成し、クリップボードにコピーできます。"
+        "${ PASS_APP_NAME }は、リバースエイリアスとも呼ばれる転送アドレスを生成します。クリップボードにコピーできます。"
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
         "${ PASS_APP_NAME } はログイン情報、メモ、クレジットカード、ユーザー情報のみインポートします。"
       ],
       "${ PASS_APP_NAME } will use the SSH keys saved in your vaults.": [
-        "${ PASS_APP_NAME }は、お客様の保管庫に保存されているSSH鍵を使用します。"
+        "${ PASS_APP_NAME }は、保管庫に保存されているSSH鍵を使用します。"
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
         "${ PASS_SHORT_APP_NAME } のオフラインモードが有効になりました。"
       ],
       "${ payload.count } invite successfully sent": [
-        "${ payload.count }通の招待の送信に成功しました"
+        "${ payload.count }件の招待を送信しました"
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
-        "${ PROTON_SENTINEL_NAME } は正常に無効になりました"
+        "${ PROTON_SENTINEL_NAME } を無効にしました"
       ],
       "${ PROTON_SENTINEL_NAME } successfully enabled": [
-        "${ PROTON_SENTINEL_NAME } が正常に有効になりました"
+        "${ PROTON_SENTINEL_NAME } を有効にしました"
       ],
       "${ repliedEmailsCount } sent": [
         "${ repliedEmailsCount }件の送信済み"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } 件の違反が検出されました"
+        "${ row.breachCount } 件の侵害が検出されました"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } 人のメンバー)"
@@ -1734,25 +1827,28 @@
         "(空)"
       ],
       "2FA secret key added.": [
-        "2眼解認証の秘密鍵が追加されました。"
+        "2要素認証の秘密鍵が追加されました。"
       ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
-        "プレミアム機能を 7 日間無料でお試しいただけます。 ${ BRAND_NAME } の最初の 1 週間のみ。"
+        "プレミアム機能を7日間無料でお試しいただけます。${ BRAND_NAME } の最初の1週間のみ。"
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
-        "${ aliasEmail }にメールを送信したり、受信したりするすべてのメールアドレスに対して、連絡先が作成されます。"
+        "${ aliasEmail }との間でメールを送受信するすべてのメールアドレスに対して、連絡先が作成されます。"
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "${ PASS_APP_NAME } の新しいバージョンが利用可能です。 最新の機能やバグ修正をお楽しみいただくには、更新してください。"
+        "${ PASS_APP_NAME } の新しいバージョンが利用可能です。最新の機能やバグ修正をお楽しみいただくには、更新してください。"
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "技術に詳しいユーザーはそれでもデバイスからパスワードを抽出できる可能性があるため、アクセスを削除する際はパスワードを変更してください。"
       ],
       "Access expires in ${ remaining }": [
-        "アクセス期限は残り ${ remaining } です"
+        "アクセスの有効期限まで残り ${ remaining } です"
       ],
       "Access successfully confirmed": [
-        "アクセスが正常に確認されました"
+        "アクセスが確認されました。"
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
-        "${ PASS_APP_NAME } へのアクセスには常にあなたの ${ BRAND_NAME } パスワードが必要です。"
+        "${ PASS_APP_NAME } へのアクセスには常に ${ BRAND_NAME } パスワードが必要です。"
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
         "${ PASS_APP_NAME }へのアクセスには、常にバックアップパスワードが必要です。"
@@ -1761,13 +1857,13 @@
         "${ PASS_APP_NAME } へのアクセスには常に追加のパスワードが必要です。"
       ],
       "Access to ${ PASS_APP_NAME } will always require your second password.": [
-        "${ PASS_APP_NAME } へのアクセスには、常に2つ目のパスワードが必要になります。"
+        "${ PASS_APP_NAME } へのアクセスには、常にセカンドパスワードが必要になります。"
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "${ PASS_APP_NAME } へのアクセスには指紋または端末のPINが必要です。"
+        "${ PASS_APP_NAME } へのアクセスにはフィンガープリントまたはデバイスのPINが必要です。"
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "アクセストークン「${ action.token.Name }」は既に期限切れです。削除すると、表示されなくなります。"
+        "アクセストークン「${ action.token.Name }」は既に有効期限切れです。削除すると、表示されなくなります。"
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
         "アクセストークン「${ action.token.Name }」は直ちに使用できなくなります。この操作は取り消せません。"
@@ -1776,7 +1872,7 @@
         "アクセストークンは${ passCliLink }と併用することで、CI/CDを自動化したり、AIエージェントに業務の実行に必要なスコープ付きアクセス権を付与したりできます。"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "無料トライアル終了後もサブスクリプションを継続できるよう、お支払い方法を追加してください。"
+        "トライアル終了後もサブスクリプションを継続できるよう、支払い方法を追加してください。"
       ],
       "Add your custom email address to monitor:": [
         "監視対象にカスタムメールアドレスを追加："
@@ -1788,31 +1884,31 @@
         "確認後、${ PASS_APP_NAME } のアクセス許可プロンプトを承認する必要があります。"
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
-        "データが正常にインポートされた後、セキュリティのためにパスワードを含む CSV ファイルを削除できます。"
+        "データのインポートが完了した後、セキュリティのため、パスワードを含む CSV ファイルを削除できます。"
       ],
       "Alert restored": [
         "アラートを復元しました"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "エイリアスを無効にしました。 ${ item.aliasEmail }に送信されたメールは受信できなくなります"
+        "エイリアスを無効にしました。${ item.aliasEmail }に送信されたメールは受信できなくなります。"
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "エイリアスを有効にしました。 ${ item.aliasEmail }に送信されたメールを受信できるようになりました"
+        "エイリアスを有効にしました。${ item.aliasEmail }に送信されたメールを受信できるようになりました。"
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
         "${ BRAND_NAME } アカウントと SimpleLogin アカウント間のエイリアス同期が有効です。"
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "ゴミ箱に入れてもエイリアスはメールの転送を続けます。メールの受信を停止したい場合は、エイリアスを無効にしてください。"
+        "ごみ箱内のエイリアスはメールの転送を続けます。このアドレスでメールを受信したくない場合は、代わりにエイリアスを無効にしてください。"
       ],
       "Aliases out of sync (${ aliasCount })": [
         "エイリアスが同期されていません (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "カスタム ドメインを持つエイリアスは監視されません。監視用のカスタムメールとして追加してください。"
+        "カスタムドメインを持つエイリアスは監視されません。監視用のカスタムメールとして追加してください。"
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
-        "メールボックス${ emailJSX }を使用している全てのエイリアスは削除されます。"
+        "メールボックス${ emailJSX }を使用しているすべてのエイリアスも削除されます。"
       ],
       "All breaches for this address were resolved": [
         "このアドレスの侵害はすべて解決されました"
@@ -1821,22 +1917,22 @@
         "現在の侵害はすべて解決済みとしてマークされます。今後データ侵害が発生した場合には、通知が届きます。"
       ],
       "All inactive secure links were removed": [
-        "すべての非アクティブなセキュアリンクが削除されました"
+        "すべての非アクティブなセキュアリンクが削除されました。"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "「${ payload.content.name }」のすべてのアイテムが正常に移動されました"
+        "「${ payload.content.name }」のすべてのアイテムを移動しました。"
       ],
       "All items successfully moved": [
-        "すべてのアイテムが正常に移動されました"
+        "すべてのアイテムを移動しました"
       ],
       "All trashed items permanently deleted": [
         "ごみ箱に入れられたすべてのアイテムが完全に削除されました"
       ],
       "All trashed items successfully restored": [
-        "ごみ箱の項目がすべて正常に復元されました"
+        "ごみ箱のアイテムをすべて復元しました。"
       ],
       "An item previously shared with you was removed.": [
-        "以前お客様と共有されたアイテムが削除されました。"
+        "以前共有されていたアイテムが削除されました。"
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
         "メールボックスから${ emailJSX }を本当に削除してもよろしいですか？"
@@ -1845,22 +1941,22 @@
         "本当にリンクを削除しますか？"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
-        "自動生成されたエイリアスは自動で以下のメールボックスに所有されます："
+        "自動作成されたエイリアスは、以下のメールボックスに自動的に割り当てられます："
       ],
       "Auto-lock successfully disabled.": [
-        "自動ロックを無効にしました."
+        "自動ロックを無効にしました。"
       ],
       "automatically": [
-        "自動"
+        "自動的に"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "このフォーマットでデータをエクスポートする前に、Safariの設定を開いて -> \"一般\"タブ -> \"ダウンロード後安全なファイルを開く\"のオプションを無効にしてください。これにより、Safariがエクスポートされたファイルを誤って抽出するのを防ぎます。"
+        "このフォーマットでデータをエクスポートする前に、Safariの設定を開いて -> 「一般」タブ -> 「ダウンロード後に安全なファイルを開く」オプションを無効にしてください。これにより、Safariがエクスポートされたファイルを誤って抽出するのを防ぎます。"
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "60（1時間）から525600（1年）の間"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "生体認証ロックが正常に登録されました。 ${ PASS_APP_NAME }のロック解除に使用してください"
+        "生体認証ロックを登録しました。${ PASS_APP_NAME } のロック解除に使用してください"
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
         "生体認証は無効化され、再び有効化する必要があります。"
@@ -1875,31 +1971,31 @@
         "独自ドメインを持ち込むことで、別のメールホスティングソリューションを購入する必要がありません。"
       ],
       "Built in 2FA authenticator": [
-        "2要素認証システム内蔵"
+        "2要素認証アプリを内蔵"
       ],
       "By adding your domain, you can create aliases like hi@my-domain.com.": [
-        "ドメインを追加することで、 hi@my-domain.com のようなエイリアスを作成できます。"
+        "ドメインを追加することで、hi@my-domain.com のようなエイリアスを作成できます。"
       ],
       "Can be viewed": [
         "表示可能回数"
       ],
       "Can create, edit, and delete items in this vault.": [
-        "この 保管庫内のアイテムを作成、編集、削除できます。"
+        "この保管庫内のアイテムを作成、編集、削除できます。"
       ],
       "Can create, edit, and delete this item.": [
         "このアイテムを作成、編集、削除できます。"
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "この保管庫へのアクセス権を付与したり、取り消したりすることができます。または、削除することもできます。"
+        "このアイテムへのアクセス権の付与と失効、削除ができます。"
       ],
       "Can grant and revoke access to this item.": [
-        "このアイテムへのアクセス権を付与したり、取り消したりすることができます。"
+        "このアイテムへのアクセス権の付与と失効ができます。"
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "この保管庫へのアクセス権を付与したり、取り消したりすることができます。または、削除することもできます。"
+        "この保管庫へのアクセス権を付与および失効でき、保管庫を削除することもできます。"
       ],
       "Can grant and revoke access to this vault.": [
-        "この保管庫へのアクセス権を付与したり、取り消したりすることができます。"
+        "この保管庫へのアクセス権を付与および失効できます。"
       ],
       "Can view items in this vault.": [
         "この保管庫内のアイテムを閲覧できます。"
@@ -1907,23 +2003,32 @@
       "Can view this item.": [
         "このアイテムを閲覧できます。"
       ],
+      "Canceled by user": [
+        "ユーザーがキャンセルしました"
+      ],
+      "Check ignored": [
+        "チェックを無視しました"
+      ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "${ compromised.progress.total } 件中 ${ compromised.progress.completed } 件のパスワードを確認中"
       ],
+      "Choose how you want to sign in": [
+        "サインイン方法を選択してください"
+      ],
       "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
-        "「${ token.Name }」の保管庫を選択し、それぞれに閲覧者または編集者を設定してください。管理者のアクセス権(ある場合)は読み取り専用で表示されます。"
+        "「${ token.Name }」の保管庫を選択し、それぞれに閲覧者または編集者を設定してください。管理者のアクセス権がある場合は読み取り専用で表示されます。"
       ],
       "Confirm your extra password to proceed with its removal.": [
-        "削除を続行するために、追加パスワードを確認します。"
+        "削除を続行するには、追加のパスワードを確認してください。"
       ],
       "Congratulations, your access has been confirmed": [
-        "おめでとうございます。アクセスが確認されました"
+        "おめでとうございます。アクセスが確認されました。"
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用するには管理者にお問い合わせください。"
       ],
       "Copied to clipboard": [
-        "クリップボードにコピーされました"
+        "クリップボードにコピーされました。"
       ],
       "Copied to clipboard (expires in ${ timeoutDurationHumanReadable })": [
         "クリップボードにコピーしました（${ timeoutDurationHumanReadable }で有効期限切れ）"
@@ -1941,7 +2046,7 @@
         "トークンを作成して、${ PASS_APP_NAME }をお使いのスクリプトやツールと統合します。"
       ],
       "Create contact illustration": [
-        "連絡先イラストを作成"
+        "連絡先を作成するイラスト"
       ],
       "Created ${ createdDate }": [
         "作成日：${ createdDate }"
@@ -1952,26 +2057,32 @@
       "Created item": [
         "作成されたアイテム"
       ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSVはデータを確認するための便利な形式です。しかし、そのシンプルさのため、一部のデータ（カスタムフィールド、フォルダー構造など）は含まれません。完全なエクスポートには、別の形式を使用することをおすすめします。"
+      ],
       "Current version": [
         "現在のバージョン"
       ],
       "Decrypting your data": [
-        "データの暗号化解除"
+        "データを復号中"
       ],
       "Default display name for aliases created with ${ domainDisplay } unless overwritten by the alias display name.": [
         "エイリアスの表示名によって上書きされない限り、${ domainDisplay } で作成されたエイリアスのデフォルト表示名。"
       ],
       "Deleted item": [
-        "削除されたアイテム"
+        "アイテムの削除"
       ],
       "Deleted items will be moved here first": [
-        "削除された項目は、まずここに移動されます"
+        "削除されたアイテムは、まずここに移動されます。"
       ],
       "Deleting \"${ payload.content.name }\"": [
         "「${ payload.content.name }」を削除しています"
       ],
       "Didn't receive the code?": [
-        "コードを受け取っていませんか?"
+        "コードを受け取っていませんか？"
+      ],
+      "Disabled by your organization": [
+        "組織により無効化"
       ],
       "Disabling auto-lock": [
         "自動ロックを無効にしています"
@@ -1980,10 +2091,10 @@
         "自動ロックを無効にできませんでした"
       ],
       "DNS changes could take up to 24 hours to update.": [
-        "DNSの変更が更新されるまでに最大 24 時間かかることがあります。"
+        "DNSの変更が更新されるまでに最大24時間かかることがあります。"
       ],
       "Domain: ${ domainPath } or @": [
-        "ドメイン: ${ domainPath } または @"
+        "ドメイン：${ domainPath } または @"
       ],
       "Download pass-cli from ${ passCliLink }.": [
         "${ passCliLink }からpass-cliをダウンロードします。"
@@ -1998,13 +2109,13 @@
         "編集者"
       ],
       "Email address successfully deleted from monitoring": [
-        "メールアドレスが監視から正常に削除されました"
+        "メールアドレスを監視対象から削除しました"
       ],
       "Email address successfully excluded from monitoring": [
-        "メールアドレスが監視から除外されました"
+        "メールアドレスを監視対象から除外しました"
       ],
       "Email address successfully included in monitoring": [
-        "メールアドレスが監視に正常に含まれました"
+        "メールアドレスを監視対象に含めました"
       ],
       "Email headers illustration": [
         "メールヘッダーイラスト"
@@ -2013,13 +2124,13 @@
         "このアドレスにメールを送信すると、例えば${ exampleEmail }から送信されたように表示されます。"
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "エイリアスへのメール送信はメールボックスに転送されます。エイリアスには複数のメールボックスを持たせることができます。これはエイリアスをあなたと友人たちの間で共有するのに便利です。"
+        "エイリアスに送信されたメールは、メールボックスに転送されます。エイリアスには複数のメールボックスを設定できます。エイリアスを自分と友人の間で共有するのに便利です。"
       ],
       "Emptying trash...": [
         "ごみ箱を空にしています..."
       ],
       "Enable auto-locking to secure your data": [
-        "自動ロックを有効にしてデータを保護します"
+        "データを保護するには、自動ロックを有効にしてください。"
       ],
       "Enable offline mode to access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "オフラインモードを有効にすると、インターネット接続が失われた場合や ${ BRAND_NAME } サーバーに接続できない場合に、${ PASS_SHORT_APP_NAME } データにアクセスできます。"
@@ -2052,10 +2163,10 @@
         "検証コードを入力してください。${ digit }桁目。"
       ],
       "Enter your extra password": [
-        "追加パスワードを入力してください"
+        "追加のパスワードを入力してください"
       ],
       "Enter your PIN code": [
-        "PINコードの入力"
+        "PINコードを入力してください"
       ],
       "Every action this agent token has performed, newest first.": [
         "このエージェントトークンが実行したすべてのアクション。最新のものが最初に表示されます。"
@@ -2069,50 +2180,74 @@
       "Expires in": [
         "有効期限"
       ],
+      "Expires in ${ remaining }": [
+        "有効期限まで残り ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
-        "${ formattedDate }に有効期限切れ"
+        "有効期限：${ formattedDate }"
       ],
       "Exporting your data...": [
         "データをエクスポートしています..."
       ],
       "Extra password successfully created": [
-        "追加のパスワードが正しく作成されました"
+        "追加のパスワードを作成しました"
       ],
       "Extra password successfully removed": [
-        "追加のパスワードが正常に削除されました"
+        "追加のパスワードを削除しました"
       ],
       "Failed updating your vault organization": [
-        "保管庫組織の更新に失敗しました"
+        "保管庫の組織を更新できませんでした"
+      ],
+      "Field hidden. You can still autofill it.": [
+        "フィールドは非表示です。引き続き自動入力できます。"
       ],
       "Fill in the CSV with your data": [
-        "CSV にデータを入力します"
+        "CSV にデータを入力してください"
       ],
       "Find \"OpenSSH Authentication Agent\", right-click Properties.": [
         "「OpenSSH Authentication Agent」を見つけ、右クリックして「プロパティ」を開きます。"
       ],
+      "Folder \"${ payload.folder.name }\" created": [
+        "フォルダー「${ payload.folder.name }」を作成しました。"
+      ],
+      "Folder \"${ payload.folder.name }\" moved": [
+        "フォルダー「${ payload.folder.name }」を移動しました"
+      ],
+      "Folder deleted": [
+        "フォルダーを削除しました"
+      ],
+      "Folder renamed to \"${ payload.folder.name }\"": [
+        "フォルダー名を「${ payload.folder.name }」に変更しました。"
+      ],
       "Follow those steps to import your data with a generic CSV:": [
-        "以下の手順に従って、汎用 CSV を使用してデータをインポートします:"
+        "以下の手順に従って、汎用CSVを使用してデータをインポートしてください："
       ],
       "For security reasons, this action requires identity verification.": [
         "セキュリティ上の理由から、このアクションには本人確認が必要です。"
       ],
       "For security reasons, you need to confirm access to this shared vault": [
-        "セキュリティ上の理由により、共有された保管庫へのアクセスには確認が必要です"
+        "セキュリティ上の理由により、共有された保管庫へのアクセスには確認が必要です。"
       ],
       "For security reasons, your access needs to be confirmed": [
-        "セキュリティ上の理由から、アクセスを確認する必要があります"
+        "セキュリティ上の理由から、アクセスを確認する必要があります。"
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "転送アドレスがクリップボードにコピーされました。このアドレスにメールを送信すると、 ${ Email } が受信します。"
       ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "アプリのパフォーマンス向上のため、データの完全同期を実行しています。お待ちいただきありがとうございます。"
+      ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
-        "生成されたパスワードは ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 週間保存されます。"
+        "生成されたパスワードは ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 週間保管されます。"
       ],
       "Get the most out of ${ PASS_APP_NAME } by creating a vault for each team or project.": [
         "チームやプロジェクトごとに保管庫を作成し、${ PASS_APP_NAME }を最大限に活用しましょう。"
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Pass Plus に登録して、無制限のエイリアスを取得し、限定機能を利用し、私たちをサポートしてください。"
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "${ unlimited } にアップグレードすると、エイリアスを無制限に作成でき、限定機能を利用し、${ BRAND_NAME } のすべてのプレミアムサービスを利用できます。"
       ],
       "here": [
         "こちら"
@@ -2124,13 +2259,16 @@
         "優先度：高"
       ],
       "How does monitoring work?": [
-        "モニタリングの仕組みは？"
+        "監視の仕組みは？"
       ],
       "Identity confirmed": [
         "本人確認済み"
       ],
       "If you do not plan to use the SSH agent on another paid account, remember to disable this setting before switching to that account.": [
-        "別の有料アカウントでSSHエージェントを使用する予定がない場合は、そのアカウントに切り替える前にこの設定を無効化にすることを忘れないでください。"
+        "別の有料アカウントでSSHエージェントを使用する予定がない場合は、そのアカウントに切り替える前にこの設定を無効化することを忘れないでください。"
+      ],
+      "If you sign your Git commits with your SSH key, also run this command:": [
+        "SSHキーでGitのコミットに署名している場合は、次のコマンドも実行してください："
       ],
       "Import the CSV file below.": [
         "以下のCSVファイルをインポートします。"
@@ -2139,7 +2277,7 @@
         "${ date } にインポートされました"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "${ PASS_SHORT_APP_NAME }では、アイテムのメモはアイテム暗号化キーで暗号化されており、アイテムにアクセス権を持つユーザーのみがメモを表示できます。\n${ BRAND_NAME }やSimpleLoginでさえ、それを見ることはできません。"
+        "${ PASS_SHORT_APP_NAME }では、アイテムのメモはアイテムの暗号鍵で暗号化済みで、アイテムにアクセス権を持つユーザーのみがメモを表示できます。${ BRAND_NAME }やSimpleLoginでさえ、それを見ることはできません。"
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
         "${ browser.title } に ${ PASS_APP_NAME } をインストールすると、ログインがすぐに自動入力されます。"
@@ -2151,70 +2289,76 @@
         "インターネット接続が切断されました"
       ],
       "Invitation sent": [
-        "招待状の送信"
+        "招待を送信済み"
       ],
       "Invite specific people and set the right permissions.": [
         "特定の人を招待し、適切な権限を設定します。"
       ],
       "Invite successfully removed": [
-        "招待が正常に削除されました。"
+        "招待を削除しました。"
       ],
       "Invite successfully resent": [
-        "招待を正常に再送しました。"
+        "招待を再送信しました。"
       ],
       "invites the group ${ name } to access items in": [
         "グループ「${ name }」を招待して、以下にあるアイテムへのアクセスを許可します"
       ],
       "invites you to access items in": [
-        "あなたにアイテムへのアクセスを招待しています。"
+        "アイテムへのアクセスに招待しています。"
+      ],
+      "iOS and Android Apps": [
+        "iOSとAndroidのアプリ"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "すでに ${ PASS_APP_NAME } にログインしているようです。 別のアカウントでログインしようとしている場合は、まず拡張機能からログアウトしてください。"
+        "すでに ${ PASS_APP_NAME } にログインしているようです。別のアカウントでログインしようとしている場合は、まず拡張機能からログアウトしてください。"
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "アイテム「${ payload.item.data.metadata.name }」が作成されました"
+        "アイテム「${ payload.item.data.metadata.name }」が作成されました。"
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "アイテム「${ payload.item.data.metadata.name }」が更新されました"
+        "アイテム「${ payload.item.data.metadata.name }」が更新されました。"
       ],
       "Item history permanently deleted": [
-        "アイテムの履歴が完全に削除されました"
+        "アイテムの履歴が完全に削除されました。"
       ],
       "Item moved to trash": [
-        "アイテムをゴミ箱に移動しました"
+        "アイテムをごみ箱に移動しました。"
       ],
       "Item permanently deleted": [
-        "アイテムが完全に削除されました"
+        "アイテムが完全に削除されました。"
       ],
       "Item restored": [
         "アイテムが復元されました"
       ],
       "Item sharing: ${ itemAccessCount } user": [
-        "アイテム共有中: ${ itemAccessCount }人のユーザー"
+        "アイテムの共有：${ itemAccessCount }人"
       ],
       "Item successfully excluded from monitoring": [
-        "アイテムがモニタリングから正常に除外されました"
+        "アイテムを監視対象から除外しました"
       ],
       "Item successfully included in monitoring": [
-        "アイテムがモニタリングに正常に含まれました"
+        "アイテムを監視対象に含めました"
       ],
       "Item successfully moved": [
-        "アイテムの移動に成功"
+        "アイテムを移動しました。"
       ],
       "Item successfully pinned": [
-        "アイテムが正常にピン留めされました"
+        "アイテムをピン留めしました"
       ],
       "Item successfully unpinned": [
         "アイテムのピン留めが解除されました"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "オフラインのときや${ BRAND_NAME }のサーバーに接続できないときでも、${ PASS_SHORT_APP_NAME }のデータにアクセスできます。"
+      ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
-        "キーボードショートカットは、${ PASS_APP_NAME } デスクトップアプリ内からログインアイテムを表示している間のみ使用できます。"
+        "キーボードショートカットは、${ PASS_APP_NAME } デスクトップアプリ内でログインアイテムを表示している間のみ使用できます。"
       ],
       "Latest breach on ${ formattedDate }": [
         "${ formattedDate } の最新の侵害"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "${ dataLeakedLink } で何をすべきか学びましょう"
+        "${ dataLeakedLink }に何をすべきか学びましょう"
       ],
       "Leaving item...": [
         "アイテムから退出しています..."
@@ -2232,10 +2376,10 @@
         "${ PASS_APP_NAME } を読み込み中"
       ],
       "Log out of any existing session:": [
-        "既存のセッションからログアウトする："
+        "既存のセッションからログアウトします："
       ],
       "Logging you out...": [
-        "ログアウト中..."
+        "サインアウト中..."
       ],
       "Low Priority": [
         "優先度：低"
@@ -2252,35 +2396,41 @@
       "Medium Priority": [
         "優先度：中"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "メンバーは${ expirationDate }にアクセスできなくなります"
+      ],
+      "Members' access expiration updated": [
+        "メンバーのアクセス有効期限が更新されました"
+      ],
       "Monitoring settings successfully updated": [
-        "モニタリング設定が正常に更新されました"
+        "監視設定を更新しました"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "${ PASS_APP_NAME }は単なるパスワードマネージャーではなく、メールエイリアスを通じてあなたのパスワードと個人のメールアドレスを保護します。${ MAIL_APP_NAME }の背後にあるのと同じ技術によって支えられており、あなたのデータはエンドツーエンドで暗号化され、あなたにしかアクセスできません。"
+        "${ PASS_APP_NAME }は単なるパスワードマネージャーではなく、メールエイリアスを通じてパスワードと個人のメールアドレスを保護します。${ MAIL_APP_NAME }の背後にある同じ技術によって支えられており、データはエンドツーエンド暗号化されており、アクセスできるのはご本人だけです。"
       ],
       "Move ${ count } item": [
-        "${ count }個のアイテムを移動"
+        "${ count }件のアイテムを移動"
       ],
       "Moved item to trash": [
         "アイテムをごみ箱に移動しました"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "「${ payload.content.name }」からすべてのアイテムを移動します"
+        "「${ payload.content.name }」からすべてのアイテムを移動しています"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "アイテムを別の保管庫に移動すると、セキュアリンクが削除されます。"
+        "アイテムを別の保管庫に移動すると、セキュアリンクが消去されます。"
       ],
       "Moving items": [
-        "アイテムの移動"
+        "アイテムを移動中"
       ],
       "Moving items to another vault will erase their secure links.": [
-        "アイテムを別の保管庫に移動すると、すべてのセキュアリンクが消去されます。"
+        "アイテムを別の保管庫に移動すると、そのアイテムのセキュアリンクは消去されます。"
       ],
       "Moving items to trash": [
         "アイテムをごみ箱に移動中"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
-        "メールアドレスを見られたくないけれど、誰かにメールを送りたいですか？連絡先のエイリアスを設定しましょう。"
+        "メールアドレスを見られたくないけれど、誰かにメールを送りたいですか？連絡先のエイリアスをセットアップしましょう。"
       ],
       "Never": [
         "なし"
@@ -2304,13 +2454,16 @@
         "${ PASS_SHORT_APP_NAME }内にSSH鍵が見つかりませんでした。エージェントで使用するSSH鍵アイテムを作成してください。"
       ],
       "No vault access": [
-        "保管庫にアクセスできません"
+        "保管庫へのアクセス権なし"
       ],
       "No vaults available.": [
         "利用可能な保管庫がありません。"
       ],
       "None": [
         "なし"
+      ],
+      "None of your saved passwords have appeared in a known data breach.": [
+        "保存されているパスワードはいずれも、既知のデータ侵害に含まれていません。"
       ],
       "None selected": [
         "選択なし"
@@ -2322,13 +2475,37 @@
         "オフラインモード"
       ],
       "Offline mode could not be enabled at the moment": [
-        "現時点ではオフライン モードを有効にできませんでした"
+        "現時点ではオフラインモードを有効にできませんでした。"
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "${ PASS_APP_NAME } へのオンラインアクセスにはPINコードが必要です。3回の試行に失敗するとログアウトされます。"
       ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "「${ folderName }」内の${ count }件のアイテムのみが移動されます。サブフォルダー内のアイテムは移動されません。"
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "移動されるのは${ count }件のアイテムのみです。フォルダー内のアイテムは移動されません。"
+      ],
+      "Only aliases are shown": [
+        "エイリアスのみ表示しています"
+      ],
       "Only applies to non-admin members. Admins keep their access indefinitely.": [
-        "管理者ではないメンバーにのみ適用されます。管理者は無制限にアクセスできます。"
+        "管理者ではないメンバーにのみ適用されます。管理者のアクセスは無期限に維持されます。"
+      ],
+      "Only cards are shown": [
+        "カードのみ表示しています"
+      ],
+      "Only custom items are shown": [
+        "カスタムアイテムのみ表示しています。"
+      ],
+      "Only identities are shown": [
+        "アイデンティティのみ表示しています"
+      ],
+      "Only logins are shown": [
+        "ログインのみ表示しています。"
+      ],
+      "Only notes are shown": [
+        "メモのみ表示しています"
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "過去30日以内に有効期限が切れたトークンのみが表示されます。それより古いトークンは自動的に削除されます。"
@@ -2337,52 +2514,58 @@
         "「サービス」を開きます（Windowsの検索バーを使用するか、Win+Rキーを押してservices.mscと入力します）。"
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
-        "Safariの拡張機能設定を開き、${ BRAND_NAME } ドメインに対するサイトのアクセス許可が有効になっていることをご確認ください"
+        "Safariの拡張機能設定を開き、${ BRAND_NAME } ドメインに対するサイトのアクセス許可が有効になっていることをご確認ください。"
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
         "任意です。保管庫を選択し、それぞれに役割を設定してください。「閲覧者」は読み取り専用、「編集者」はアイテムの作成・編集・削除ができますが、保管庫の共有やメンバーの管理はできません。後から変更できます。"
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
-        "当社のアラートは安全性を優先しています。侵害された情報を認識できない場合は、このレポートを無視してください。"
+        "当社のアラートは安全性を優先しています。侵害された情報に見覚えがない場合は、このレポートを無視しても問題ありません。"
       ],
       "Owner": [
         "所有者"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "所有権は正常に移行されました。あなたはもうこのフォルダーの所有者ではありません。"
+        "所有権の移行が完了しました。この保管庫の所有者ではなくなりました。"
       ],
       "Pass Plus trial": [
         "Pass Plusトライアル"
       ],
+      "Password hidden. You can still autofill it.": [
+        "パスワードは非表示です。引き続き自動入力できます。"
+      ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "パスワードロックが正常に登録されました。 ${ PASS_APP_NAME }のロック解除に使用してください"
+        "パスワードロックを登録しました。${ PASS_APP_NAME } のロック解除に使用してください"
+      ],
+      "Passwords hidden": [
+        "パスワードは非表示"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 週間より古いパスワードは履歴から自動的に削除されます。"
       ],
       "Paste the following command in your terminal:": [
-        "ターミナルに次のコマンドを貼り付けます："
+        "ターミナルに次のコマンドを貼り付けてください："
       ],
       "Paused": [
-        "一時停止"
+        "一時停止中"
       ],
       "Permanently deleting selected items": [
-        "選択したアイテムを完全に削除する"
+        "選択したアイテムを完全に削除中"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "PINコードの登録が完了しました。 それを使用して ${ PASS_APP_NAME } のロックを解除します"
+        "PINコードの登録が完了しました。${ PASS_APP_NAME } のロック解除に使用できます。"
       ],
       "Pinning item...": [
         "アイテムをピン留め中..."
       ],
       "Please check your spam folder or try resending the code.": [
-        "スパムフォルダを確認するか、コードを再送信してください。"
+        "迷惑メールフォルダーを確認するか、コードを再送信してください。"
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
-        "オフライン モードを有効にするには、${ BRAND_NAME } のパスワードを確認してください"
+        "オフラインモードを有効にするには、${ BRAND_NAME } のパスワードを確認してください。"
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } データをエクスポートするには、${ BRAND_NAME } のパスワードを確認してください"
+        "${ PASS_APP_NAME } のデータをエクスポートするには、${ BRAND_NAME } のパスワードを確認してください。"
       ],
       "Please confirm your backup password": [
         "バックアップパスワードを確認してください"
@@ -2394,7 +2577,7 @@
         "パスワードで自動ロックするには、バックアップパスワードを確認してください。"
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "オフラインモードを有効にするには、 バックアップパスワードを確認してください"
+        "オフラインモードを有効にするには、バックアップパスワードを確認してください"
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
         "${ PASS_APP_NAME } のデータをエクスポートするには、バックアップパスワードを確認してください"
@@ -2412,19 +2595,19 @@
         "生体認証で自動ロックするには、追加のパスワードを確認してください。"
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "追加パスワードで自動ロックするには、追加パスワードを確認してください。"
+        "追加のパスワードで自動ロックするには、追加のパスワードを確認してください。"
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "オフラインモードを有効にするには、 追加のパスワードを確認してください"
+        "オフラインモードを有効にするには、追加のパスワードを確認してください"
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } のデータをエクスポートするには、追加パスワードを確認してください。"
+        "${ PASS_APP_NAME } のデータをエクスポートするには、追加のパスワードを確認してください。"
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
         "現在のロックの登録を解除するには、追加のパスワードを確認してください。"
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "自動ロック時間を更新するには、追加パスワードを確認してください。"
+        "自動ロック時間を更新するには、追加のパスワードを確認してください。"
       ],
       "Please confirm your password": [
         "パスワードを確認してください"
@@ -2448,28 +2631,28 @@
         "この設定を編集するには、PINコードを確認してください。"
       ],
       "Please confirm your second password": [
-        "2つ目のパスワードを確認してください"
+        "セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
-        "生体認証で自動ロックするには、2つ目のパスワードを確認してください。"
+        "生体認証で自動ロックするには、セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
-        "パスワードで自動ロックするには、2つ目のパスワードを確認してください。"
+        "パスワードで自動ロックするには、セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "オフラインモードを有効にするには、2つ目のパスワードを確認してください。"
+        "オフラインモードを有効にするには、セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } のデータをエクスポートするには、2つ目のパスワードを確認してください。"
+        "${ PASS_APP_NAME } のデータをエクスポートするには、セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to unregister your current lock.": [
-        "現在のロックを解除するには、2つ目のパスワードを確認してください。"
+        "現在のロックを解除するには、セカンドパスワードを確認してください。"
       ],
       "Please confirm your second password in order to update the auto-lock time.": [
-        "自動ロック時間を更新するには、2つ目のパスワードを確認してください。"
+        "自動ロック時間を更新するには、セカンドパスワードを確認してください。"
       ],
       "Please consider leaving a review.": [
-        "レビューを残すことを検討してください。"
+        "レビューを投稿することを検討してください。"
       ],
       "Please contact your administrator": [
         "管理者に連絡してください。"
@@ -2478,10 +2661,10 @@
         "このウィンドウを閉じないでください"
       ],
       "Please enter your current PIN code to continue": [
-        "続行するには、現在の PIN コードを入力してください"
+        "続行するには、現在の PIN コードを入力してください。"
       ],
       "Please follow the steps below to set up your domain.": [
-        "以下の手順に従って、ドメインを設定してください。"
+        "以下の手順に従って、ドメインをセットアップしてください。"
       ],
       "Please keep ${ PASS_APP_NAME } open so the clipboard can be automatically cleared.": [
         "クリップボードが自動的にクリアされるよう、${ PASS_APP_NAME }を開いたままにしてください。"
@@ -2493,7 +2676,7 @@
         "クリップボードが自動的にクリアされるよう、ブラウザを開いたままにしてください。"
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "以前にアクティブだったウィンドウがオートタイプを実行したい場所であり、お客様のカーソルがログインフィールドにフォーカスされていることをご確認ください。"
+        "以前にアクティブだったウィンドウがオートタイプを実行したい場所であり、カーソルがログインフィールドにフォーカスされていることをご確認ください。"
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
         "一度削除したエイリアスは復元できません。代わりにエイリアスを無効にしますか？"
@@ -2523,16 +2706,16 @@
         "再接続中"
       ],
       "Record: CNAME": [
-        "レコード: CNAME"
+        "レコード：CNAME"
       ],
       "Record: MX": [
-        "レコード: MX"
+        "レコード：MX"
       ],
       "Record: TXT": [
-        "レコード: TXT"
+        "レコード：TXT"
       ],
       "Registering extra password...": [
-        "追加パスワードを登録中..."
+        "追加のパスワードを登録中..."
       ],
       "Registering PIN lock failed": [
         "PINロックの登録に失敗しました"
@@ -2541,22 +2724,25 @@
         "すべての非アクティブなセキュアリンクを削除中..."
       ],
       "Removing extra password...": [
-        "追加パスワードを削除中..."
+        "追加のパスワードを削除中..."
       ],
       "Removing secure link...": [
         "セキュアリンクを削除中..."
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "履歴をリセットすると、過去のすべてのアイテムのバージョンが完全に削除され、取り消しはできません。"
+        "履歴をリセットすると、過去のアイテムのバージョンがすべて完全に削除され、取り消しはできません。"
       ],
       "Restored item from trash": [
         "ごみ箱からアイテムを復元しました"
       ],
       "Restoring items from trash": [
-        "ゴミ箱からアイテムを復元する"
+        "ごみ箱からアイテムを復元中"
       ],
       "Restoring trashed items...": [
-        "ごみ箱の項目を復元しています..."
+        "ごみ箱のアイテムを復元しています..."
+      ],
+      "Scan to download": [
+        "スキャンしてダウンロード"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "QR コードをスキャンして iOS / Android 版 ${ PASS_APP_NAME } をダウンロード"
@@ -2580,10 +2766,10 @@
         "選択したアイテムが完全に削除されました"
       ],
       "Selected items successfully moved to trash": [
-        "選択したアイテムがゴミ箱に正常に移動されました"
+        "選択したアイテムをごみ箱に移動しました"
       ],
       "Selected items successfully restored from trash": [
-        "選択したアイテムがゴミ箱から正常に復元されました"
+        "選択したアイテムをごみ箱から復元しました"
       ],
       "Servers are unreachable": [
         "サーバーに接続できません"
@@ -2601,52 +2787,73 @@
         "組織によって設定されます"
       ],
       "Settings successfully updated": [
-        "設定が正常に更新されました"
+        "設定が更新されました"
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
         "転送メールボックスとして受信トレイを追加することで、エイリアスを他の人と共有できます。"
       ],
       "Share your logins and secure notes, with up to 10 people": [
-        "最大 10 人まで、ログインやセキュアノートを共有できます"
+        "最大10人まで、ログインやセキュアノートを共有できます"
       ],
       "Shared item invitation": [
-        "共有アイテムの招待状"
+        "共有アイテムの招待"
+      ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "ブラウザのウィンドウが開くと、そのウィンドウでサインインして確認してください。${ PASS_APP_NAME } は完了後、自動的に続行します。"
       ],
       "Sign in to your account": [
         "アカウントにサインインする"
       ],
       "Signing you in": [
-        "サインインする"
+        "サインイン中"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "SimpleLoginのメモはエイリアスアドレスと同じ場所に一緒に保存されており、保存時に暗号化されて保護されていますが、エンドツーエンドで暗号化されていないため、SimpleLoginのデータベースにアクセスできる人は誰でもそれを読むことができます。"
+        "SimpleLoginのメモはエイリアスアドレスと同じ場所に一緒に保管済みで、保存時の暗号化で保護されていますが、エンドツーエンド暗号化済みではないため、SimpleLoginのデータベースにアクセスできる人は誰でもそれを読むことができます。"
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "次回エイリアスが必要なときは、単に${ emailBold }を使用してください。最初にメールを受け取ったときに${ automaticallyBold }作成されます。より詳細な制御が必要な場合は、${ rulesHyperLink }を定義することもできます。"
       ],
+      "Some members have an access expiration": [
+        "一部のメンバーにはアクセスの有効期限があります"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "${ PASS_APP_NAME } をオフラインで起動するには、${ BRAND_NAME } のパスワードが必要です。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "${ PASS_APP_NAME } をオフラインで起動するには、バックアップパスワードが必要です。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "${ PASS_APP_NAME } をオフラインで起動するには、追加のパスワードが必要です。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "${ PASS_APP_NAME } をオフラインで起動するには、セカンドパスワードが必要です。"
+      ],
       "Successfully exported all your items": [
-        "すべてのアイテムのエクスポートに成功"
+        "すべてのアイテムをエクスポートしました"
       ],
       "Successfully left the item": [
         "アイテムから退出しました"
       ],
       "Successfully left the vault": [
-        "保管庫を退出しました"
+        "保管庫から退出しました。"
       ],
       "Successfully synced all vaults": [
-        "すべての保管庫が正常に同期されました"
+        "すべての保管庫が同期されました"
       ],
       "Suggested": [
         "提案"
       ],
+      "Switch to another folder or create an item in this folder": [
+        "別のフォルダーに切り替えるか、このフォルダーにアイテムを作成してください"
+      ],
       "Switch to another vault or create an item in this vault": [
-        "別の保管庫に切り替えるか、この保管庫にアイテムを作成"
+        "別の保管庫に切り替えるか、この保管庫でアイテムを作成してください。"
       ],
       "Syncing your vaults…": [
         "保管庫を同期中…"
       ],
       "Tap the icon ${ gearIcon } to customize the alias the way you want.": [
-        "${ gearIcon }アイコンをタップして、エイリアスを好きなようにカスタマイズします。"
+        "${ gearIcon }アイコンをタップして、エイリアスを好きなようにカスタマイズできます。"
       ],
       "Test the token by logging in and listing vaults:": [
         "ログインして保管庫を一覧表示し、トークンをテストします："
@@ -2661,7 +2868,7 @@
         "変更ログは ${ changelogLink } にあります。"
       ],
       "The display name when sending an email from this alias.": [
-        "このエイリアスからメールを送った時の表示名"
+        "このエイリアスからメールを送信する際の表示名。"
       ],
       "The export will only contain vaults that you own.": [
         "エクスポートには、自分が所有する保管庫のみが含まれます。"
@@ -2670,19 +2877,25 @@
         "エクスポートされるファイルを PGP を使用して暗号化するため、強力なパスフレーズが必要です。"
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "公開された情報は第三者サービスから漏洩しました。あなたの ${ BRAND_NAME } アカウント情報は安全で暗号化されたままです。${ learnMoreLink }"
+        "公開された情報はサードパーティサービスから漏洩しました。${ BRAND_NAME } アカウント情報は安全で暗号化済みのままです。${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
-        "${ PASS_APP_NAME } を使用するには追加パスワードが必要になります。追加パスワードは ${ BRAND_NAME } のパスワードに加えて、さらに追加して必要になるパスワードとして機能します。"
+        "${ PASS_APP_NAME } を使用するには追加のパスワードが必要になります。追加のパスワードは、${ BRAND_NAME } のパスワードに加えて追加で必要なパスワードとして機能します。"
+      ],
+      "The folder is already here": [
+        "フォルダーは既にここにあります"
       ],
       "The following ${ totalIgnored } item could not be imported:": [
-        "次の${ totalIgnored }個のアイテムをインポートできませんでした:"
+        "次の${ totalIgnored }件のアイテムをインポートできませんでした："
       ],
       "The group is invited to a vault.": [
         "グループが保管庫に招待されました。"
       ],
       "The secure link has been removed": [
-        "セキュアリンクは削除されました"
+        "セキュアリンクは削除されました。"
+      ],
+      "The sign in was not confirmed in time.": [
+        "サインインが時間内に確認されませんでした。"
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "貼り付けようとしているテキストは、許容される最大長の ${ maxLength } 文字を超えています。"
@@ -2699,6 +2912,9 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "この機能は現在Linux上で実験中です。システムが最新の状態であることを確認してください。"
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "この機能はプランでサポートされていません。アクセスするには管理者に連絡してください。"
+      ],
       "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
         "現在のプランではこの機能はサポートされていません。プランをアップグレードすると、組織でこの機能を利用できるようになります。"
       ],
@@ -2709,7 +2925,10 @@
         "このアイテムは現在誰とも共有されていません。他の人と共有するために人々を招待してください。"
       ],
       "This mailbox will use your previous email.": [
-        "このメールボックスはあなたの以前のメールアドレスを使用します。"
+        "このメールボックスは以前のメールアドレスを使用します。"
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "これは閲覧者にのみ適用されます。編集者と管理者は常にパスワードを表示できます。"
       ],
       "This operation is irreversible.": [
         "この操作は元に戻せません。"
@@ -2727,34 +2946,40 @@
         "この設定は組織レベルでは無効になっています"
       ],
       "This setting is enforced by your organization": [
-        "この設定は組織によって強制されています"
+        "この設定は組織によって強制されています。"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
-        "この保管庫は現在誰とも共有されていません。他の人と共有するために人々を招待してください。"
+        "この保管庫は現在誰とも共有されていません。他の人と共有するには、相手を招待してください。"
       ],
       "This version will be added to the history as the newest version.": [
         "このバージョンは最新バージョンとして履歴に追加されます。"
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
-        "この操作により、**${ date } **にあなたの ${ BRAND_NAME } アカウントにサインインしようとしたデバイス **${ name }** が拒否されます。"
+        "この操作により、**${ date }**に${ BRAND_NAME }アカウントにサインインしようとしたデバイス**${ name }**が拒否されます。"
       ],
       "Tip: add it to your .bashrc or .zshrc file so it runs automatically when you open the terminal.": [
         "ヒント：.bashrcまたは.zshrcファイルに追加すると、ターミナルを開いたときに自動的に実行されます。"
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
-        "これらのエイリアスを別のメールボックスに転送して、メールの受信を続けてください："
+        "メールを受信し続けるには、これらのエイリアスを別のメールボックスに転送してください："
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
-        "個人のメールアドレスを隠したままにするために、アドレスを隠すエイリアス連絡先を作成することができます。"
+        "個人のメールアドレスを隠したままにするために、アドレスをマスクするエイリアス連絡先を作成できます。"
+      ],
+      "To make Git work with ${ PASS_APP_NAME } SSH agent, Git must use Windows OpenSSH. This can be done by running this command:": [
+        "${ PASS_APP_NAME } SSHエージェントでGitを動作させるには、GitがWindows OpenSSHを使用する必要があります。次のコマンドを実行してください："
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "別のパスワード マネージャーからデータを移行するには、パスワード マネージャーに移動し、データをエクスポートして、${ PASS_APP_NAME } にアップロードします。 データがインポートされたら、エクスポートされたファイルを削除します。"
+        "別のパスワードマネージャーからデータを移行するには、パスワードマネージャーに移動し、データをエクスポートして、${ PASS_APP_NAME } にアップロードします。データがインポートされたら、エクスポートされたファイルを削除します。"
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "インポートしたデータを確認するには、ブラウザのツールバーにある ${ PASS_APP_NAME }アイコンをクリックしてください。"
       ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "生体認証ロックをセットアップするには、${ PASS_APP_NAME } に新しいブラウザ権限が必要です。"
+      ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
-        "生体認証ロックを設定するには、${ PASS_APP_NAME }に新しいブラウザの権限が必要です。許可すると拡張機能がリロードされます。その後、このページを再度開いてください。"
+        "生体認証によるロック解除を設定するには、${ PASS_APP_NAME }に新しいブラウザの権限が必要です。許可すると拡張機能がリロードされます。その後、このページを再度開いてください。"
       ],
       "To use ${ PASS_APP_NAME } SSH agent on Windows, the OpenSSH service must be disabled.": [
         "Windowsで${ PASS_APP_NAME }のSSHエージェントを使用するには、OpenSSHサービスを無効化する必要があります。"
@@ -2763,16 +2988,16 @@
         "50,000を超えるビジネスユーザーと世界中の1億のアカウントに信頼されています。"
       ],
       "Unable to copy to clipboard": [
-        "クリップボードにコピーできませんでした"
+        "クリップボードにコピーできませんでした。"
       ],
       "Unconfigured": [
         "未構成"
       ],
       "Unlimited aliases, 2FA, dark web monitor": [
-        "無制限のエイリアス、2段階認証、ダークウェブモニター"
+        "無制限のエイリアス、2要素認証、ダークウェブモニター"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
-        "無制限の非表示ide-my-emailエイリアスと高度なエイリアス管理"
+        "無制限のhide-my-emailエイリアスと高度なエイリアス管理"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
         "生体認証で ${ PASS_SHORT_APP_NAME } のロックを解除する"
@@ -2784,19 +3009,22 @@
         "バックアップパスワードで${ PASS_SHORT_APP_NAME }をアンロック"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
-        "追加パスワードで ${ PASS_SHORT_APP_NAME } のロックを解除する"
+        "追加のパスワードで ${ PASS_SHORT_APP_NAME } のロックを解除する"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
-        "2つ目のパスワードで${ PASS_SHORT_APP_NAME }をアンロック"
+        "セカンドパスワードで${ PASS_SHORT_APP_NAME }をアンロック"
       ],
       "unlock the browser extension": [
-        "ブラウザー拡張機能のロックを解除"
+        "ブラウザ拡張機能のロックを解除"
       ],
       "Unpinning item...": [
         "アイテムのピン留めを解除中..."
       ],
       "Unverified": [
         "未検証"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ payload.targetCount }人のメンバーのうち${ updated }人を更新しました"
       ],
       "Updated item": [
         "更新されたアイテム"
@@ -2808,49 +3036,52 @@
         "今すぐアップグレードしてプレミアム機能をアンロックしましょう"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "${ PASS_APP_NAME } Plusにアップグレードしてアクセストークンを作成し、${ PASS_APP_NAME }をプログラムでご利用ください。"
+        "${ PASS_APP_NAME } Plusにアップグレードすると、アクセストークンを作成して${ PASS_APP_NAME }をプログラムから利用できます。"
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "複数保管庫を作成するには有料プランへアップグレードしてください。"
+        "複数の保管庫を作成するには有料プランへアップグレードしてください。"
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "プランをアップグレードすると、アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用できるようになります。"
       ],
       "User's access removed": [
-        "ユーザーのアクセス権を削除しました。"
+        "ユーザーのアクセスを削除しました。"
       ],
       "User's access successfully updated": [
-        "ユーザーアクセスは正しく更新されました"
+        "ユーザーのアクセスを更新しました"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "保管庫「${ payload.content.name }」が正常に削除されました"
+        "保管庫「${ payload.content.name }」が削除されました"
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "保管庫「${ payload.share.content.name }」が正常に作成されました"
+        "保管庫「${ payload.share.content.name }」が作成されました"
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "保管庫「${ payload.share.content.name }」が正常に更新されました"
+        "保管庫「${ payload.share.content.name }」が更新されました"
       ],
       "Vault \"${ share.content.name }\" was removed.": [
         "保管庫「${ share.content.name }」が削除されました。"
       ],
       "Vault access granted": [
-        "保管庫へのアクセスが許可されました"
+        "保管庫へのアクセスが許可されました。"
       ],
       "Vault organization successfully updated": [
         "保管庫の組織を更新しました"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "保管庫共有中： ${ vaultMembersCount } 人のメンバー"
+        "保管庫の共有：${ vaultMembersCount }人"
       ],
       "Verification code sent.": [
-        "確認コードが送信されました。"
+        "検証コードを送信しました。"
       ],
       "Viewer": [
         "閲覧者"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "閲覧者は自動入力できますが、パスワードを表示またはコピーすることはできません。"
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "ローカルストレージとのデータ同期で問題が生じています。${ PASS_SHORT_APP_NAME } の動作に必要なディスクの空き容量があることを確認してください。"
+        "ローカルストレージにデータを同期する際に問題が発生しています。${ PASS_SHORT_APP_NAME } がスムーズに動作するための十分なディスクの空き容量があることを確認してください。"
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "SimpleLogin に ${ aliasCount } 個のエイリアスが存在しますが、 ${ PASS_APP_NAME }に見つかりませんでした。インポートしますか？"
@@ -2859,10 +3090,10 @@
         "週"
       ],
       "We’ve sent a verification code to ${ email }. Please enter it below:": [
-        "確認コードを ${ email } に送信しました。以下に入力してください。"
+        "検証コードを ${ email } に送信しました。以下に入力してください。"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "${ PASS_APP_NAME } でログインを作成/編集するとき、'ユーザー名' 入力を常に表示します。"
+        "${ PASS_APP_NAME } でログインを作成/編集するとき、「ユーザー名」入力欄が常に表示されます。"
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "有効にすると、インターネット接続が失われた場合や ${ BRAND_NAME } サーバーに接続できない場合でも、${ PASS_SHORT_APP_NAME } データにアクセスできます。"
@@ -2871,28 +3102,31 @@
         "保管庫間でアイテムを移動する場合、各アイテムの直近50回以内の変更のみ保持します。"
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
-        "このエイリアスからメールを送ると、送信者として${ emailSender }が表示されます。"
+        "このエイリアスからメールを送信すると、差出人として${ emailSender }が表示されます。"
       ],
       "When should members lose access?": [
         "メンバーのアクセス期限はいつですか？"
       ],
       "You are about to create:": [
-        "作成されるメールアドレス:"
+        "作成されるアドレス："
       ],
       "You can also define a PIN code to unlock ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME }をアンロックするためのPINコードを定義することもできます。"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "${ BRAND_NAME } のパスワードを使用して ${ PASS_SHORT_APP_NAME } にオフラインでアクセスできるようになりました"
+        "${ BRAND_NAME } のパスワードを使用して ${ PASS_SHORT_APP_NAME } にオフラインでアクセスできるようになりました。"
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "バックアップパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました"
+        "バックアップパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました。"
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "追加のパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました"
+        "追加のパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました。"
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "セカンドパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました"
+        "セカンドパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました。"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "${ PASS_APP_NAME }の設定から、いつでもオフラインアクセスをセットアップできます。"
       ],
       "You cannot change the mailboxes for this alias.": [
         "このエイリアスのメールボックスを変更することはできません。"
@@ -2904,16 +3138,16 @@
         "これらおよびその他のプレミアム機能をお試しいただける期間は、残り ${ daysRemaining } 日間です。"
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "あなたのサブスクリプションに含まれるフォルダーの最大数を超えています。アイテムは最初の2つのフォルダーにのみ移動できます。すべてのフォルダー間でアイテムを移動するには、サブスクリプションをアップグレードしてください。"
+        "サブスクリプションに含まれる保管庫の数を超えています。アイテムは最初の2つの保管庫にのみ移動できます。すべての保管庫間でアイテムを移動するには、サブスクリプションをアップグレードしてください。"
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "あなたのサブスクリプションに含まれるフォルダーの最大数を超えています。新しいアイテムは最初の2つのフォルダーでのみ作成できます。すべてのフォルダーで新しいアイテムを作成するには、サブスクリプションをアップグレードしてください。"
+        "サブスクリプションに含まれる保管庫の数を超えています。新しいアイテムは最初の2つの保管庫でのみ作成できます。すべての保管庫で新しいアイテムを作成するには、サブスクリプションをアップグレードしてください。"
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "作成できるエイリアスの制限に達しました。 サブスクリプションをアップグレードすると、エイリアスを無制限に作成できます。"
+        "作成できるエイリアスの制限に達しました。サブスクリプションをアップグレードすると、エイリアスを無制限に作成できます。"
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
-        "作成できるクレジット カードの上限に達しました。サブスクリプションをアップグレードすると、無制限の数のクレジット カードを作成できます。"
+        "作成できるクレジットカードの上限に達しました。サブスクリプションをアップグレードすると、無制限の数のクレジットカードを作成できます。"
       ],
       "You have reached the limit of vaults you can create.": [
         "作成できる保管庫の数が上限に達しました。"
@@ -2940,28 +3174,28 @@
         "グループ「${ groupName }」にアクセス権が付与されたため、保管庫「${ vaultName }」にアクセスできるようになりました。"
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "ドメイン認証後に、ドメイン設定(キャッチオールメールエイリアス、エイリアスの既定の表示名など)をカスタマイズをすることができます。"
+        "ドメインを認証すると、ドメイン設定（キャッチオールメールエイリアス、エイリアスのデフォルト表示名など）をカスタマイズできます。"
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "ログアウトされ、他のすべてのデバイスで再度ログインする必要があります。"
       ],
       "You will be notified of data breaches for these email addresses.": [
-        "これらのメール アドレスのデータ侵害について通知されます。"
+        "これらのメールアドレスのデータ侵害は通知されます。"
       ],
       "You will be notified of data breaches for this email address.": [
-        "このメール アドレスのデータ侵害について通知されます。"
+        "このメールアドレスのデータ侵害について通知されます。"
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
-        "これらのメール アドレスのデータ侵害については通知されなくなります。"
+        "これらのメールアドレスのデータ侵害は通知されなくなります。"
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "このメール アドレスのデータ侵害については今後通知されません。"
+        "このメールアドレスのデータ侵害については今後通知されません。"
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "あなたは、${ PASS_APP_NAME } での共有、2要素認証、その他の高度な機能へのアクセスができなくなります。"
+        "${ PASS_APP_NAME } の共有、2要素認証、その他の高度な機能へのアクセスができなくなります。"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "あなたは、${ PASS_APP_NAME } での共有、2要素認証、クレジットカード、その他の高度な機能へのアクセスができなくなります。"
+        "${ PASS_APP_NAME } では、共有、2要素認証、クレジットカード、その他の高度な機能を利用できなくなります。"
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "このPINを使用して、${ PASS_APP_NAME }が一定期間使用されずに自動ロックされた後、ロックを解除します。"
@@ -2969,20 +3203,29 @@
       "You're invited to a vault.": [
         "保管庫への招待があります。"
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "アクセスは ${ expirationDate } に削除されます"
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "組織が 2 要素認証を導入しているため、アカウントは制限されています。 アカウント設定で 2 要素認証を有効にするか、管理者にお問い合わせください。"
+        "組織が2要素認証を義務付けているため、アカウントは制限されています。アカウント設定で2要素認証を有効にするか、管理者にお問い合わせください。"
       ],
       "your domain": [
-        "あなたのドメイン"
+        "ドメイン"
       ],
       "Your files will be encrypted and then saved": [
         "ファイルは暗号化して保存されます"
       ],
       "Your information was found on ${ displayedDate }": [
-        "あなたの情報は ${ displayedDate }で見つかりました。"
+        "情報は ${ displayedDate }に見つかりました。"
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "所属する組織では、${ PASS_APP_NAME } に保管された2要素認証コードを使用できません。"
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "所属する組織では、${ PASS_APP_NAME } に保管されたパスキーを使用できません。"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
-        "あなたの組織では、 ${ PASS_APP_NAME }へのアクセスの安全性を要求しています"
+        "組織では、${ PASS_APP_NAME } へのアクセスを保護するよう求めています。"
       ],
       "Your session could not be authorized.": [
         "セッションを認証できませんでした。"
@@ -2990,13 +3233,13 @@
     },
     "Keyboard key": {
       "ENTER": [
-        "ENTER"
+        "Enter"
       ],
       "SHIFT": [
         "SHIFT"
       ],
       "TAB": [
-        "TAB"
+        "タブ"
       ],
       "V": [
         "V"
@@ -3016,7 +3259,7 @@
         "${ config.options.wordCount } 単語"
       ],
       "${ count } item": [
-        "${ count } 個のアイテム"
+        "${ count }件のアイテム"
       ],
       "${ days } day": [
         "${ days } 日"
@@ -3031,7 +3274,7 @@
         "${ hours } 時間"
       ],
       "${ length }/${ maxLength } characters": [
-        "${ length }/${ maxLength } 文字"
+        "${ length }/${ maxLength }文字"
       ],
       "${ minutes } minute": [
         "${ minutes } 分"
@@ -3040,7 +3283,7 @@
         "${ months }ヶ月"
       ],
       "${ PASS_APP_NAME } recognizes the websites and apps you use and autofills forms with your credentials for you on any browser or device. No need to copy and paste.": [
-        "${ PASS_APP_NAME }は、あなたが使用するウェブサイトやアプリを認識し、どのブラウザやデバイスでもフォームに自動的にあなたの資格情報を入力します。コピー＆ペーストの必要はありません。"
+        "${ PASS_APP_NAME }は、使用するウェブサイトやアプリを認識し、どのブラウザやデバイスでもフォームに認証情報を自動入力します。コピー＆ペーストは不要です。"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } モニター"
@@ -3052,10 +3295,10 @@
         "${ repliedCount }件の返信"
       ],
       "${ secureLinksCount } secure link": [
-        "${ secureLinksCount } 個のセキュアリンク"
+        "${ secureLinksCount }個のセキュアリンク"
       ],
       "${ usageCount } login": [
-        "${ usageCount } 件のログイン"
+        "${ usageCount }件のログイン"
       ],
       "${ years } year": [
         "${ years }年"
@@ -3064,10 +3307,10 @@
         "1日"
       ],
       "1 hour": [
-        "1 時間"
+        "1時間"
       ],
       "1 minute": [
-        "1 分"
+        "1分"
       ],
       "1 month": [
         "1ヶ月"
@@ -3079,46 +3322,49 @@
         "1年"
       ],
       "10 minutes": [
-        "10 分"
+        "10分"
       ],
       "14 days": [
         "14日間"
       ],
       "15 minutes": [
-        "15 分"
+        "15分"
       ],
       "15 seconds": [
-        "15 秒"
+        "15秒"
       ],
       "2 minutes": [
         "2 分"
       ],
       "24 hours": [
-        "24 時間"
+        "24時間"
       ],
       "2FA secret key (TOTP)": [
-        "2FA 秘密鍵 (TOTP)"
+        "2要素認証の秘密鍵 (TOTP)"
       ],
       "2FA token (TOTP)": [
-        "2FA トークン (TOTP)"
+        "2要素認証トークン (TOTP)"
       ],
       "30 days": [
         "30日間"
       ],
       "30 minutes": [
-        "30 分"
+        "30分"
       ],
       "30 seconds": [
-        "30 秒"
+        "30秒"
       ],
       "5 minutes": [
-        "5 分"
+        "5分"
       ],
       "7 days": [
         "7日間"
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "アクセスの有効期限"
       ],
       "Access settings": [
         "アクセス設定"
@@ -3136,10 +3382,10 @@
         "口座種別"
       ],
       "Add a payment method": [
-        "お支払い方法を追加"
+        "支払い方法を追加"
       ],
       "Add a random prefix for this domain when creating a new alias.": [
-        "新しいエイリアスを作成する際に、このドメインにランダムなプレフィックスを追加します。"
+        "このドメインで新しいエイリアスを作成する際に、ランダムなプレフィックスを追加します。"
       ],
       "Add section": [
         "セクションの追加"
@@ -3148,7 +3394,7 @@
         "その他の詳細"
       ],
       "Address": [
-        "メールアドレス"
+        "アドレス"
       ],
       "Address details": [
         "住所の詳細"
@@ -3163,7 +3409,7 @@
         "エイリアスのアドレス"
       ],
       "Alias address (disabled)": [
-        "エイリアスアドレス(無効)"
+        "エイリアスアドレス（無効）"
       ],
       "Aliases": [
         "エイリアス"
@@ -3173,6 +3419,9 @@
       ],
       "All items": [
         "すべてのアイテム"
+      ],
+      "Allow viewers to see passwords": [
+        "閲覧者がパスワードを表示できるようにする"
       ],
       "Alphabetical": [
         "アルファベット順"
@@ -3187,7 +3436,7 @@
         "APIキー"
       ],
       "Application logs": [
-        "アプリケーションのログ"
+        "アプリのログ"
       ],
       "Auto-lock after": [
         "自動ロックまで"
@@ -3205,7 +3454,7 @@
         "基本"
       ],
       "Besides storing your logins, ${ PASS_APP_NAME } protects your identity with an integrated email alias feature. Whenever you sign up for a new online account, ${ PASS_APP_NAME } can automatically create an alias to keep your actual email address protected. ": [
-        "ログイン情報を保存するだけでなく、${ PASS_APP_NAME } は統合されたメールエイリアス機能であなたの身元を保護します。新しいオンラインアカウントにサインアップするたびに、${ PASS_APP_NAME } は実際のメールアドレスを保護するために自動的にエイリアスを作成できます。 "
+        "ログイン情報を保存するだけでなく、${ PASS_APP_NAME } は統合されたメールエイリアス機能でユーザー情報を保護します。新しいオンラインアカウントにサインアップするたびに、${ PASS_APP_NAME } は実際のメールアドレスを保護するために自動的にエイリアスを作成できます。 "
       ],
       "Biometrics": [
         "生体認証"
@@ -3214,7 +3463,7 @@
         "生年月日"
       ],
       "Browse faster, smarter": [
-        "より早く、より賢くブラウジング"
+        "より速く、より賢くブラウジング"
       ],
       "Built-in 2FA": [
         "2要素認証内蔵"
@@ -3223,7 +3472,7 @@
         "大文字のアルファベット (A ～ Z)"
       ],
       "Capitalize": [
-        "利用"
+        "大文字にする"
       ],
       "Card": [
         "カード"
@@ -3256,7 +3505,7 @@
         "クラス"
       ],
       "Clear clipboard after": [
-        "した後にクリップボードをクリア"
+        "クリップボードをクリアするまでの時間"
       ],
       "Code": [
         "コード"
@@ -3264,11 +3513,14 @@
       "Company": [
         "会社"
       ],
+      "Confirm folder name": [
+        "フォルダー名の確認"
+      ],
       "Confirm vault name": [
         "保管庫名を確認する"
       ],
       "Contact created ${ time } ago.": [
-        "連絡先は${ time }時間前に作成されました。"
+        "連絡先は${ time }前に作成されました。"
       ],
       "Contact details": [
         "連絡先の詳細"
@@ -3286,7 +3538,7 @@
         "国または地域"
       ],
       "County": [
-        "国"
+        "郡"
       ],
       "Create a credit card": [
         "クレジットカード情報を作成"
@@ -3294,14 +3546,17 @@
       "Create a custom item": [
         "カスタムアイテムを作成"
       ],
+      "Create a folder": [
+        "フォルダーを作成"
+      ],
       "Create a hide-my-email alias": [
-        "Hide-my-emailエイリアスを作成"
+        "hide-my-emailエイリアスを作成"
       ],
       "Create a login": [
         "ログイン情報を作成"
       ],
       "Create an encrypted note": [
-        "暗号化されたメモを作成"
+        "暗号化済みのメモを作成"
       ],
       "Create an Identity": [
         "ユーザー情報を作成"
@@ -3324,6 +3579,9 @@
       "Custom": [
         "カスタム"
       ],
+      "Custom date…": [
+        "カスタム日付…"
+      ],
       "Custom expiration (minutes)": [
         "カスタム有効期限（分）"
       ],
@@ -3334,7 +3592,7 @@
         "データベース"
       ],
       "Database Type": [
-        "データベース種類"
+        "データベースの種類"
       ],
       "Date": [
         "日付"
@@ -3361,22 +3619,22 @@
         "ドメイン"
       ],
       "Domain:": [
-        "ドメイン:"
+        "ドメイン："
       ],
       "Domains": [
         "ドメイン"
       ],
       "Don't remind me again": [
-        "次回からこのメッセージを表示しない"
+        "次回から表示しない"
       ],
       "Download logs": [
-        "過去ログのダウンロード"
+        "ログをダウンロード"
       ],
       "Driver License": [
         "運転免許証"
       ],
       "Easily share sensitive information with anyone, even if they don't use ${ PASS_APP_NAME }. You can share a single password, note, or credit card, or multiple items in the same folder.": [
-        "${ PASS_APP_NAME }を使用していない人とも簡単に機密情報を共有できます。1つのパスワード、メモ、クレジットカード、または同じフォルダ内の複数のアイテムを共有することができます。"
+        "${ PASS_APP_NAME }を使用していない人とも、機密情報を簡単に共有できます。1つのパスワード、メモ、クレジットカード、または同じフォルダー内の複数のアイテムを共有できます。"
       ],
       "Email": [
         "メールアドレス"
@@ -3385,10 +3643,10 @@
         "メール"
       ],
       "Email (alias)": [
-        "メール (エイリアス)"
+        "メール（エイリアス）"
       ],
       "Email (new alias)": [
-        "メール (新しいエイリアス)"
+        "メール（新しいエイリアス）"
       ],
       "Email address": [
         "メールアドレス"
@@ -3409,13 +3667,13 @@
         "メールアドレスまたはユーザー名を入力"
       ],
       "Exact host matching": [
-        "正確なホスト一致"
+        "ホストの完全一致"
       ],
       "Exact URL matching": [
         "正確なURL一致"
       ],
       "Experimental": [
-        "実験的な機能"
+        "実験的"
       ],
       "Expiration date": [
         "有効期限"
@@ -3424,7 +3682,7 @@
         "有効期限切れ"
       ],
       "Expired tokens (${ expired.length })": [
-        "期限切れトークン(${ expired.length })"
+        "有効期限切れトークン（${ expired.length }）"
       ],
       "Expires in": [
         "有効期限"
@@ -3442,7 +3700,7 @@
         "追加フィールド"
       ],
       "Extra password": [
-        "追加パスワード"
+        "追加のパスワード"
       ],
       "Facebook account": [
         "Facebook アカウント"
@@ -3471,11 +3729,14 @@
       "Folder": [
         "フォルダー"
       ],
+      "Folders": [
+        "フォルダー"
+      ],
       "For a one-off sharing": [
         "一度限りの共有のために"
       ],
       "For security reasons, ${ PASS_SHORT_APP_NAME } automatically locks itself after 10 minutes of inactivity.": [
-        "セキュリティ上の理由により、${ PASS_SHORT_APP_NAME }は非アクティブ状態が 10 分経過すると自動でロックされます。"
+        "セキュリティ上の理由により、${ PASS_SHORT_APP_NAME }は非アクティブ状態が10分経過すると自動でロックされます。"
       ],
       "Forwards to": [
         "転送先"
@@ -3487,7 +3748,7 @@
         "永久無料"
       ],
       "Free password manager with identity protection": [
-        "無料のパスワードマネージャーとユーザー情報保護"
+        "ユーザー情報を保護する無料のパスワードマネージャー"
       ],
       "Full Name": [
         "フルネーム"
@@ -3505,7 +3766,7 @@
         "始めましょう"
       ],
       "Get the extension for your browser.": [
-        "ブラウザ拡張機能を入手"
+        "ブラウザ用の拡張機能を入手してください。"
       ],
       "Hidden": [
         "非表示"
@@ -3514,13 +3775,13 @@
         "パスワードを隠す"
       ],
       "Hide-my-email aliases": [
-        "非ide-my-email表示メールアドレスエイリアス"
+        "hide-my-emailエイリアス"
       ],
       "Highest": [
         "最高速"
       ],
       "Holder Name": [
-        "所有者名"
+        "口座名義人"
       ],
       "Hospital": [
         "病院"
@@ -3532,7 +3793,7 @@
         "ホスト名"
       ],
       "How to unlock ${ PASS_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }の解除方法"
+        "${ PASS_SHORT_APP_NAME }のロック解除方法"
       ],
       "https://example.com": [
         "https://example.com"
@@ -3541,10 +3802,10 @@
         "IBAN"
       ],
       "ID Card": [
-        "個人番号カード"
+        "IDカード"
       ],
       "ID Card number": [
-        "個人番号"
+        "IDカード番号"
       ],
       "Identities": [
         "ユーザー情報"
@@ -3559,10 +3820,19 @@
         "パスワードをインポート"
       ],
       "Imported from: ": [
-        "インポート： "
+        "インポート元： "
       ],
       "Imported on : ": [
-        "インポート場所: "
+        "インポート日時： "
+      ],
+      "In 1 day": [
+        "1日後"
+      ],
+      "In 1 month": [
+        "1か月後"
+      ],
+      "In 1 week": [
+        "1週間後"
       ],
       "In the past week": [
         "最近1週間以内"
@@ -3586,7 +3856,7 @@
         "拡張機能をインストール"
       ],
       "Integrated 2FA authenticator": [
-        "2要素認証システムの統合"
+        "統合された2要素認証機能"
       ],
       "Invitations": [
         "招待"
@@ -3616,13 +3886,13 @@
         "キーフィンガープリント"
       ],
       "Key type": [
-        "キー種類"
+        "キーの種類"
       ],
       "Keyboard shortcut:": [
-        "キーボードショートカット:"
+        "キーボードショートカット："
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "キーボードショートカット: ${ shortcut }"
+        "キーボードショートカット：${ shortcut }"
       ],
       "Language": [
         "言語"
@@ -3631,10 +3901,10 @@
         "より大きなウィンドウ"
       ],
       "Last 2 weeks": [
-        "過去 2 週間"
+        "過去2週間"
       ],
       "Last month": [
-        "先月"
+        "過去1か月"
       ],
       "Last name": [
         "姓"
@@ -3646,7 +3916,7 @@
         "最新のインポート"
       ],
       "Learn more": [
-        "もっと詳しく"
+        "より詳しく"
       ],
       "License": [
         "免許証"
@@ -3679,25 +3949,25 @@
         "メールボックス"
       ],
       "Make all admins": [
-        "全ての管理者を対象に"
+        "全員を管理者にする"
       ],
       "Make all editors": [
-        "全ての編集者を対象に"
+        "全員を編集者にする"
       ],
       "Make all managers": [
-        "すべての管理者を対象にする"
+        "全員を管理者にする"
       ],
       "Make all viewers": [
-        "全ての閲覧者を対象に"
+        "全員を閲覧者にする"
       ],
       "Make it your own.": [
-        "自分のものにする。"
+        "自分のものにする"
       ],
       "max views reached": [
         "閲覧回数の上限に達しました"
       ],
       "Medical Conditions": [
-        "医療状況"
+        "病状"
       ],
       "Medical Record": [
         "医療記録"
@@ -3723,8 +3993,11 @@
       "Middle name": [
         "ミドルネーム"
       ],
+      "Mixed": [
+        "混在"
+      ],
       "Modified": [
-        "更新日時"
+        "更新回数"
       ],
       "More than a month": [
         "1ヶ月以上"
@@ -3751,7 +4024,7 @@
         "なし"
       ],
       "Never fill on this exact URL": [
-        "この正確なURLには絶対に入力しない"
+        "このURLでは絶対に自動入力しない"
       ],
       "New": [
         "新しい"
@@ -3763,13 +4036,13 @@
         "新しい保管庫"
       ],
       "New-Old": [
-        "新旧"
+        "新→古"
       ],
       "Newest to oldest": [
         "新しい順"
       ],
       "No Activity in the last 14 days.": [
-        "過去 14 日間でアクティビティはありません。"
+        "過去14日間でアクティビティはありません。"
       ],
       "No history": [
         "履歴なし"
@@ -3793,7 +4066,7 @@
         "オフラインモード"
       ],
       "Old-New": [
-        "新旧"
+        "古→新"
       ],
       "Oldest to newest": [
         "古い順"
@@ -3850,7 +4123,7 @@
         "患者氏名"
       ],
       "Permissions": [
-        "許可"
+        "権限"
       ],
       "Personal": [
         "個人"
@@ -3865,7 +4138,7 @@
         "パーソナライズ"
       ],
       "PGP-encrypted (recommended)": [
-        "PGP 暗号化 (推奨)"
+        "PGP暗号化済み（推奨）"
       ],
       "Phone number": [
         "電話番号"
@@ -3874,7 +4147,7 @@
         "PIN"
       ],
       "PIN code": [
-        "PIN コード"
+        "PINコード"
       ],
       "Plus": [
         "Plus"
@@ -3892,7 +4165,7 @@
         "プレミアムドメイン"
       ],
       "Priority:": [
-        "優先度:"
+        "優先度："
       ],
       "Private key": [
         "秘密鍵"
@@ -3919,7 +4192,7 @@
         "評価"
       ],
       "Receive immediate alerts if your personal information is leaked in a third-party data breach. You can monitor multiple email addresses or your own domain name.": [
-        "第三者によるデータ漏洩で個人情報が漏れた場合、即座に通知を受け取ります。複数のメールアドレスや自分のドメイン名を監視することができます。"
+        "サードパーティのデータ漏洩で個人情報が漏れた場合、即座に通知を受け取ります。複数のメールアドレスや独自のドメイン名を監視できます。"
       ],
       "Recent": [
         "最近"
@@ -3952,7 +4225,7 @@
         "報酬プログラム"
       ],
       "Routing Number": [
-        "支店番号"
+        "ルーティング番号"
       ],
       "Scrollable content": [
         "スクロール可能なコンテンツ"
@@ -3961,10 +4234,10 @@
         "セカンドパスワード"
       ],
       "Secret": [
-        "秘密"
+        "シークレット"
       ],
       "Secure links": [
-        "安全なリンク"
+        "セキュアリンク"
       ],
       "Secure password sharing": [
         "安全なパスワード共有"
@@ -3973,10 +4246,10 @@
         "パスキーによる安全なログイン"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions": [
-        "安全に保存、共有、そして自動ログインを${ PASS_APP_NAME }で。数百万人に信頼されているエンドツーエンド暗号化を使用。"
+        "${ PASS_APP_NAME }でアカウントを安全に保存、共有し、自動ログインできます。数百万人に信頼されているエンドツーエンド暗号化を使用しています。"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions.": [
-        "数百万人から信頼されているエンドツーエンド暗号化を使用して、 ${ PASS_APP_NAME }はあなたのアカウントを安全に保管、共有し、自動ログイン機能を提供します。"
+        "数百万人から信頼されているエンドツーエンド暗号化を使用し、${ PASS_APP_NAME } でアカウントを安全に保管、共有、自動ログインできます。"
       ],
       "Security": [
         "セキュリティ"
@@ -3994,7 +4267,7 @@
         "日付を選択"
       ],
       "Select a domain": [
-        "ドメイン選択"
+        "ドメインを選択"
       ],
       "Select an email address": [
         "メールアドレスを選択"
@@ -4078,19 +4351,19 @@
         "ステータス"
       ],
       "Storage": [
-        "容量"
+        "ストレージ"
       ],
       "Street address": [
         "番地"
       ],
       "Street address, P.O. box": [
-        "番地住所、宅配BOX"
+        "番地、私書箱"
       ],
       "Strong": [
         "強い"
       ],
       "Suffix": [
-        "接尾辞"
+        "サフィックス"
       ],
       "Support": [
         "サポート"
@@ -4102,7 +4375,7 @@
         "SimpleLoginとエイリアスを同期"
       ],
       "Target:": [
-        "ターゲット:"
+        "ターゲット："
       ],
       "Tax number": [
         "納税者番号"
@@ -4120,10 +4393,10 @@
         "テーマ"
       ],
       "This item is accessible until ${ date } or until the view limit is reached.": [
-        "このアイテムは、 ${ date } またはビューの上限に達するまでアクセスできます。"
+        "このアイテムは、${ date } またはビューの上限に達するまでアクセスできます。"
       ],
       "Tier/Level": [
-        "階級/レベル"
+        "ティア/レベル"
       ],
       "Tier/Status": [
         "階級/ステータス"
@@ -4141,7 +4414,7 @@
         "トークン名"
       ],
       "Total imported items: ": [
-        "合計インポートアイテム： "
+        "インポートしたアイテムの合計： "
       ],
       "Total items: ": [
         "合計アイテム： "
@@ -4153,7 +4426,7 @@
         "ごみ箱"
       ],
       "Two-factor authentication (2FA) is one of the best ways to protect your accounts online. ${ PASS_APP_NAME } makes 2FA easier with an integrated authenticator that stores your 2FA codes and automatically displays and autofills them.": [
-        "2要素認証(2FA)はオンラインでアカウントを保護するための最適な方法の一つです。${ PASS_APP_NAME }は、2要素認証コードを保存し、自動的に表示および自動入力する統合認証システムにより、2要素認証をより簡単にします。"
+        "2要素認証はオンラインでアカウントを保護するための最適な方法の一つです。${ PASS_APP_NAME }は、2要素認証コードを保存し、自動的に表示および自動入力する統合認証システムにより、2要素認証をより簡単にします。"
       ],
       "Type": [
         "種類"
@@ -4171,10 +4444,10 @@
         "ロック解除方法"
       ],
       "Unlock with:": [
-        "アンロック："
+        "ロック解除："
       ],
       "Unnamed Credit Card": [
-        "無名のクレジットカード"
+        "名前のないクレジットカード"
       ],
       "Unnamed custom item": [
         "無題のカスタムアイテム"
@@ -4192,7 +4465,7 @@
         "無題のSSHキー"
       ],
       "Unnamed WiFi item": [
-        "無題のWiFiアイテム"
+        "無題のWi-Fiアイテム"
       ],
       "Unspecified": [
         "未設定"
@@ -4213,7 +4486,7 @@
         "AIエージェントに使用"
       ],
       "Used in": [
-        "で使われる"
+        "使用先"
       ],
       "Useful for permanent sharing": [
         "永続的な共有に役立ちます"
@@ -4225,7 +4498,7 @@
         "ユーザー名"
       ],
       "Value:": [
-        "値:"
+        "値："
       ],
       "Vault access": [
         "保管庫へのアクセス"
@@ -4234,13 +4507,13 @@
         "保管庫 ID"
       ],
       "Vault, item & link sharing": [
-        "保管庫、アイテム、リンク共有"
+        "保管庫、アイテム、リンクの共有"
       ],
       "Vaults": [
         "保管庫"
       ],
       "View details": [
-        "詳細の表示"
+        "詳細を表示"
       ],
       "View logs": [
         "ログを表示"
@@ -4270,7 +4543,7 @@
         "含まれるもの"
       ],
       "WiFi network": [
-        "WiFiネットワーク"
+        "Wi-Fiネットワーク"
       ],
       "Windows": [
         "Windows"
@@ -4288,19 +4561,19 @@
         "X ユーザー名"
       ],
       "Yahoo account": [
-        "Yahooアカウント"
+        "Yahoo アカウント"
       ],
       "You are about to create": [
         "作成されるメールアドレス"
       ],
       "You can choose between PIN code, biometrics, or your account password to unlock.": [
-        "PINコード、生体認証、またはアカウントのパスワードのいずれかを選んでロックを解除することができます。"
+        "PINコード、生体認証、またはアカウントのパスワードを選択してロックを解除できます。"
       ],
       "Your domain": [
-        "あなたのドメイン"
+        "ご自身のドメイン"
       ],
       "Your passwords. Everywhere.": [
-        "あなたのパスワード。どこででも。"
+        "パスワードをどこでも。"
       ],
       "ZIP": [
         "ZIP"
@@ -4311,7 +4584,7 @@
     },
     "Link": {
       "auto create rules ››": [
-        "自動生成ルール >>"
+        "自動生成ルール ››"
       ],
       "if your data is leaked": [
         "もしデータが漏洩した場合"
@@ -4327,12 +4600,12 @@
     },
     "Medium": {
       "Plus": [
-        "Plus"
+        "プラス"
       ]
     },
     "Message": {
       "${ count } item": [
-        "${ count } 個のアイテム"
+        "アイテム${ count }件"
       ],
       "'Starts with' matching rule": [
         "「前方一致」の一致ルール"
@@ -4353,7 +4626,7 @@
         "ワイルドカードパターン一致ルール"
       ],
       "You can drag and drop the selected item to another vault": [
-        "選択したアイテムを別の保管庫にドラッグアンドドロップできます"
+        "選択したアイテムを別の保管庫にドラッグ＆ドロップできます"
       ],
       "You selected ${ semiboldText } in this vault.": [
         "この保管庫で${ semiboldText }を選択しました。"
@@ -4366,8 +4639,14 @@
       "Command line interface (CLI)": [
         "コマンドラインインターフェース (CLI)"
       ],
+      "Detailed activity logs": [
+        "詳細なアクティビティログ"
+      ],
       "Enterprise policies": [
         "組織ポリシー"
+      ],
+      "File attachment": [
+        "ファイルの添付"
       ],
       "Folders and subfolders": [
         "フォルダーとサブフォルダー"
@@ -4375,8 +4654,14 @@
       "Group sharing": [
         "グループ共有"
       ],
+      "SIEM integration": [
+        "SIEM 統合"
+      ],
       "SSH agent": [
         "SSH エージェント"
+      ],
+      "SSO and SCIM": [
+        "SSO と SCIM"
       ]
     },
     "Notification": {
@@ -4387,7 +4672,7 @@
         "${ reason } が有効になりました"
       ],
       "Access token deleted": [
-        "アクセストークンが削除されました"
+        "アクセストークンが削除されました。"
       ]
     },
     "Option": {
@@ -4427,10 +4712,10 @@
         "「${ filename }」をインポートできませんでした。"
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "「${ filename }」はアップロードするにはサイズが大きすぎます。許可される最大サイズは (${ maxFileSizeInMB })です。"
+        "「${ filename }」はアップロードするにはサイズが大きすぎます。許可される最大サイズは（${ maxFileSizeInMB }）です。"
       ],
       "${ filesCount } file": [
-        "${ filesCount } 個のファイル"
+        "${ filesCount }個のファイル"
       ],
       "Attachments": [
         "添付ファイル"
@@ -4457,7 +4742,7 @@
         "Firefox の制限により、ファイルをアップロードするには、新しいウィンドウで ${ PASS_APP_NAME } を再度開く必要があります。"
       ],
       "Exporting files": [
-        "ファイルのエクスポート"
+        "ファイルをエクスポート中"
       ],
       "Failed linking files to item": [
         "アイテムへのファイルのリンクに失敗しました"
@@ -4481,7 +4766,7 @@
         "選択されたファイルに対して、利用可能なストレージ容量が不足しています。"
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
-        "一度削除されたこのファイルは、アイテムの履歴から回復することができます。"
+        "一度削除しても、このファイルはアイテムの履歴から復元できます。"
       ],
       "Open new window to upload files": [
         "ファイルをアップロードするために新しいウィンドウを開く"
@@ -4493,40 +4778,40 @@
         "すべてのファイルを削除"
       ],
       "Rename": [
-        "名前を変更"
+        "名前の変更"
       ],
       "Restore": [
         "復元"
       ],
       "Some files are too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "一部のファイルは、アップロードするにはサイズが大きすぎます。許可される最大サイズは（${ maxFileSizeInMB }）です"
+        "一部のファイルは、アップロードするにはサイズが大きすぎます。許可される最大サイズは（${ maxFileSizeInMB }）です。"
       ],
       "The exported file attachments will not be encrypted.": [
         "エクスポートされた添付ファイルは暗号化されません。"
       ],
       "The file you are trying to import is empty": [
-        "インポートしようとしているファイルは空です"
+        "インポートしようとしているファイルは空です。"
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
-        "この機能はお客様のプランではサポートされていません。 ${ upgradeLink }"
+        "この機能は現在のプランではサポートされていません。 ${ upgradeLink }"
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "この機能はお客様のプランではサポートされていません。アクセス権を取得するには、管理者にお問い合わせください。"
+        "この機能は現在のプランではサポートされていません。アクセス権を取得するには、管理者にお問い合わせください。"
       ],
       "Total files: ": [
-        "合計ファイル数: "
+        "合計ファイル数： "
       ],
       "Total imported files: ": [
-        "合計インポートされたファイル数: "
+        "インポートされたファイルの合計： "
       ],
       "Upgrade to support file attachments": [
-        "添付ファイルをサポートするためにアップグレードしてください"
+        "添付ファイルを利用するにはアップグレード"
       ],
       "Upload files from your device.": [
-        "デバイスからファイルをアップロード。"
+        "デバイスからファイルをアップロードしてください。"
       ],
       "You can attach files to items for a better organization": [
-        "アイテムにファイルを添付して整理できます"
+        "アイテムにファイルを添付すると、より整理しやすくなります。"
       ]
     },
     "pass_upsell_2026: Action": {
@@ -4539,17 +4824,17 @@
         "${ plusTitle } Lifetime を ${ plusLifetimePrice } で"
       ],
       "${ price }/month": [
-        "${ price } /月"
+        "${ price }/月"
       ]
     },
     "Permission": {
       "Will require a permission from your browser": [
-        "お客様のブラウザからの許可が必要になります。"
+        "ブラウザからの許可が必要になります。"
       ]
     },
     "Placeholder": {
       "Add 2FA secret key": [
-        "2FA 秘密キーを追加する"
+        "2要素認証の秘密キーを追加"
       ],
       "Add hidden text": [
         "非表示テキストを追加"
@@ -4582,10 +4867,10 @@
         "例：60"
       ],
       "e.g. My automation script": [
-        "例：マイ自動化スクリプト"
+        "例：自動化スクリプト"
       ],
       "E.g., ": [
-        "例: "
+        "例： "
       ],
       "Email address": [
         "メールアドレス"
@@ -4605,6 +4890,9 @@
       "Enter username": [
         "ユーザー名を入力"
       ],
+      "Folder name": [
+        "フォルダー名"
+      ],
       "Full Name": [
         "氏名"
       ],
@@ -4612,7 +4900,7 @@
         "me@example.com"
       ],
       "MM/YY": [
-        "MM/YY (月/年)"
+        "MM/YY"
       ],
       "my-domain.com": [
         "my-domain.com"
@@ -4631,6 +4919,9 @@
       ],
       "Please describe the problem and include any error messages": [
         "問題について、エラーメッセージ等も含めてご記入ください。"
+      ],
+      "Retype \"${ name }\" to confirm deletion": [
+        "削除を確認するには「${ name }」を再入力してください"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "${ vaultName } の ${ pluralItemType } を検索"
@@ -4654,7 +4945,7 @@
         "オプションを選択"
       ],
       "Unknown origin": [
-        "オリジナル不明"
+        "生成元不明"
       ],
       "Untitled": [
         "無題"
@@ -4664,11 +4955,20 @@
       ]
     },
     "Result": {
+      "Enter a URL to check if it matches the current rule": [
+        "現在のルールと一致するか確認するには、URLを入力してください"
+      ],
       "This URL will be blocked from autofill": [
         "このURLは自動入力がブロックされます"
       ],
       "This URL will NOT be blocked from autofill": [
         "このURLは自動入力のブロック対象外となります"
+      ],
+      "URL doesn't match the rule": [
+        "URLがルールと一致していません"
+      ],
+      "URL matches the rule": [
+        "URLがルールと一致しています"
       ]
     },
     "Security Center - Info": {
@@ -4682,18 +4982,18 @@
         "${ name } の漏洩の可能性が検出されました。${ DARK_WEB_MONITORING_NAME } を有効にして詳細を表示してください。${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "あなたの情報の漏洩が見つかりました。${ DARK_WEB_MONITORING_NAME } を有効にして詳細を表示してください。${ link }"
+        "情報が少なくとも1件のデータ漏洩で見つかりました。${ DARK_WEB_MONITORING_NAME } を有効にして詳細を表示してください。${ link }"
       ]
     },
     "sso": {
       "Approve or deny it now": [
-        "承認するか否認するか決めてください"
+        "今すぐ承認または拒否"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "他のデバイスに送った確認コードを入力してください。"
       ],
       "If you didn't make this request, cancel it now.": [
-        "あなたがこのリクエストをしていない場合、今すぐキャンセルしてください。"
+        "このリクエストを行っていない場合は、今すぐキャンセルしてください。"
       ],
       "Invalid confirmation code": [
         "無効な確認コード"
@@ -4702,22 +5002,22 @@
         "いいえ、私ではありません"
       ],
       "Sign-in confirmed": [
-        "サインイン確認"
+        "サインインを確認しました"
       ],
       "Sign-in failed": [
         "サインインが失敗しました"
       ],
       "Sign-in rejected": [
-        "サインイン拒否"
+        "サインインを拒否しました"
       ],
       "Sign-in rejection failure": [
-        "サインインの拒否が失敗"
+        "サインインの拒否に失敗しました"
       ],
       "Sign-in requested on another device. Was it you?": [
-        "他のデバイスからサインインが要求されました。あなたですか？"
+        "他のデバイスからサインインが要求されました。この操作を行いましたか？"
       ],
       "Sign-in requested on another device. Was it you? ": [
-        "他のデバイスからサインインのリクエストがありました。あなたですか？ "
+        "他のデバイスからサインインのリクエストがありました。ご本人ですか？ "
       ],
       "Yes, it was me": [
         "はい、私です"
@@ -4731,16 +5031,16 @@
         "非アクティブ"
       ],
       "Pending activation": [
-        "アクティベーションの保留中"
+        "アクティベーション待ち"
       ],
       "Pending admin activation": [
-        "管理者アクティベーションの保留中"
+        "管理者によるアクティベーション待ち"
       ],
       "Rejected": [
         "拒否"
       ],
       "Signed out": [
-        "サインアウトされました"
+        "サインアウト済み"
       ],
       "Unknown": [
         "不明"
@@ -4762,76 +5062,76 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "エイリアスの同期が有効になりました。Simple Loginのエイリアスは同期に時間がかかることがあります"
+        "エイリアスの同期が有効になりました。SimpleLoginのエイリアスは同期に時間がかかることがあります。"
       ],
       "Catch-all setting successfully disabled": [
-        "キャッチオール設定は正常に無効になりました"
+        "キャッチオール設定を無効にしました。"
       ],
       "Catch-all setting successfully enabled": [
-        "キャッチオール設定は正常に有効になりました"
+        "キャッチオール設定を有効にしました。"
       ],
       "Contact successfully blocked": [
-        "連絡先は正常にブロックされました"
+        "連絡先をブロックしました。"
       ],
       "Contact successfully created": [
-        "連絡先は正常に作成されました"
+        "連絡先を作成しました。"
       ],
       "Contact successfully deleted": [
-        "連絡先は正常に削除されました"
+        "連絡先を削除しました。"
       ],
       "Contact successfully unblocked": [
-        "連絡先は正常にブロック解除されました"
+        "連絡先のブロックを解除しました。"
       ],
       "Default domain successfully updated": [
-        "既定のドメインは正常に更新されました"
+        "デフォルトのドメインが更新されました。"
       ],
       "Default mailbox successfully updated": [
-        "既定のメールボックスが正常に更新されました"
+        "デフォルトのメールボックスが更新されました。"
       ],
       "Display name successfully updated": [
-        "表示名が更新されました"
+        "表示名が更新されました。"
       ],
       "Domain ownership verified. You can now set up MX record.": [
-        "ドメインの所有権が認証されました。MXレコードの設定ができます。"
+        "ドメインの所有権を認証しました。MXレコードをセットアップできます。"
       ],
       "Domain successfully deleted": [
-        "ドメインは正常に削除されました"
+        "ドメインを削除しました。"
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "ドメインは正常に認証されました。あなたのドメインはメールの受信が開始され、エイリアスが作成されます"
+        "ドメインを認証しました。メールの受信とエイリアスの作成を開始できます。"
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
-        "アイテムには ${ share.targetMaxMembers } 人以上のユーザーを含めることはできません。"
+        "アイテムには${ share.targetMaxMembers }人を超えるユーザーを含めることはできません。"
       ],
       "Mailbox change successfully cancelled": [
         "メールボックスの変更をキャンセルしました"
       ],
       "Mailbox successfully deleted": [
-        "メールボックスは正常に削除されました"
+        "メールボックスを削除しました。"
       ],
       "Mailbox successfully verified": [
-        "メールボックスは正常に認証されました"
+        "メールボックスを認証しました。"
       ],
       "Mailboxes successfully updated": [
-        "メールボックスは正常に更新されました"
+        "メールボックスが更新されました。"
       ],
       "Random prefix generation successfully disabled": [
-        "ランダムプレフィックス生成が無効になりました"
+        "ランダムプレフィックス生成が無効になりました。"
       ],
       "Random prefix generation successfully enabled": [
-        "ランダムプレフィックス生成が有効になりました"
+        "ランダムプレフィックス生成が有効になりました。"
       ],
       "SSH agent successfully started": [
-        "SSHエージェントが正常に起動しました"
+        "SSHエージェントを起動しました"
       ],
       "SSH agent successfully stopped": [
-        "SSHエージェントが正常に停止しました"
+        "SSHエージェントを停止しました"
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "保管庫には ${ targetMaxMembers } 人以上のユーザーを含めることはできません。"
+        "保管庫には${ targetMaxMembers }人を超えるユーザーを含めることはできません。"
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "認証メールが送信されました。メールボックスを認証するには受信トレイを確認してください"
+        "認証メールが送信されました。メールボックスを認証するには受信トレイを確認してください。"
       ]
     },
     "Theme": {
@@ -4875,7 +5175,7 @@
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
       "Access expiration": [
-        "アクセス期限切れ"
+        "アクセスの有効期限"
       ],
       "Access tokens are not included in your plan": [
         "現在のプランにはアクセストークンが含まれていません"
@@ -4917,16 +5217,16 @@
         "エイリアス"
       ],
       "Auto create/on the fly alias": [
-        "自動作成/緊急エイリアス"
+        "自動作成/オンザフライエイリアス"
       ],
       "Auto-lock update": [
-        "自動ロックアップデート"
+        "自動ロックの更新"
       ],
       "Blocked addresses": [
         "ブロックしたアドレス"
       ],
       "Breach detected": [
-        "違反が検出されました"
+        "侵害が検出されました"
       ],
       "Breaches": [
         "侵害"
@@ -4956,7 +5256,7 @@
         "漏洩したパスワード"
       ],
       "Confirm extra password": [
-        "追加パスワードの確認"
+        "追加のパスワードの確認"
       ],
       "Confirm identity": [
         "本人確認をする"
@@ -4979,11 +5279,17 @@
       "Create contact": [
         "連絡先の作成"
       ],
+      "Create folder in \"${ vaultName }\"": [
+        "「${ vaultName }」にフォルダーを作成"
+      ],
       "Create new access token": [
         "新規アクセストークンの作成"
       ],
       "Create PIN code": [
         "PINコードの作成"
+      ],
+      "Create subfolder in \"${ folderName }\"": [
+        "「${ folderName }」にサブフォルダーを作成"
       ],
       "Created": [
         "作成済み"
@@ -5004,13 +5310,13 @@
         "カスタムメール"
       ],
       "Default": [
-        "既定"
+        "デフォルト"
       ],
       "Default Display Name": [
-        "既定の表示名"
+        "デフォルトの表示名"
       ],
       "Delete ${ deletedItemsCount } item?": [
-        "${ deletedItemsCount }個のアイテムを削除しますか？"
+        "${ deletedItemsCount }件のアイテムを削除しますか？"
       ],
       "Delete access token?": [
         "アクセストークンを削除しますか？"
@@ -5018,17 +5324,23 @@
       "Delete domain": [
         "ドメインを削除"
       ],
+      "Delete folder \"${ name }\"?": [
+        "フォルダー「${ name }」を削除しますか？"
+      ],
       "Delete mailbox": [
         "メールボックスを削除"
       ],
       "Delete this item?": [
         "このアイテムを削除しますか？"
       ],
+      "Delete vault \"${ name }\"?": [
+        "保管庫「${ name }」を削除しますか？"
+      ],
       "Did you know?": [
         "ご存知ですか？"
       ],
       "Discard changes?": [
-        "変更を破棄しますか?"
+        "変更を破棄しますか？"
       ],
       "DKIM (Optional)": [
         "DKIM (任意)"
@@ -5043,16 +5355,16 @@
         "ドメイン所有権の検証"
       ],
       "Encrypted import": [
-        "暗号化されたインポート"
+        "暗号化済みのインポート"
       ],
       "Enjoying ${ PASS_APP_NAME }?": [
-        "${ PASS_APP_NAME } をお楽しみですか?"
+        "${ PASS_APP_NAME } をお楽しみですか？"
       ],
       "Enter coupon code": [
         "クーポンコードを入力"
       ],
       "Enter your ${ BRAND_NAME } password": [
-        "${ BRAND_NAME } の パスワード を入力してください"
+        "${ BRAND_NAME } のパスワードを入力してください"
       ],
       "Enter your backup password": [
         "バックアップパスワードを入力してください"
@@ -5064,13 +5376,16 @@
         "PIN を入力してください"
       ],
       "Enter your second password": [
-        "2つ目のパスワードを入力してください"
+        "セカンドパスワードを入力してください"
       ],
       "Excluded items": [
         "除外されたアイテム"
       ],
       "Folder options": [
         "フォルダー設定"
+      ],
+      "Get mobile and desktop apps": [
+        "モバイルアプリとデスクトップアプリを入手"
       ],
       "Get mobile apps": [
         "モバイルアプリを入手"
@@ -5091,16 +5406,16 @@
         "インポート - ${ date }"
       ],
       "Import to vault(s)": [
-        "一つ(複数)のフォルダーへのインポート"
+        "保管庫にインポート"
       ],
       "Import your data": [
         "データのインポート"
       ],
       "Importing your data": [
-        "データのインポート"
+        "データをインポート中"
       ],
       "Inactive 2FA": [
-        "非アクティブな 2FA"
+        "非アクティブな2要素認証"
       ],
       "Information exposed in breach": [
         "侵害で漏洩した情報"
@@ -5130,7 +5445,7 @@
         "保管庫を離れますか？"
       ],
       "Loading breaches...": [
-        "違反を読み込み中..."
+        "侵害を読み込み中..."
       ],
       "Low disk space": [
         "ディスクの空き容量が低下"
@@ -5142,7 +5457,7 @@
         "保管庫のアクセス権を管理"
       ],
       "Mark as resolved?": [
-        "解決済みとしてマークしますか?"
+        "解決済みとしてマークしますか？"
       ],
       "Member limit": [
         "メンバー上限"
@@ -5153,11 +5468,29 @@
       "Minicalendar": [
         "ミニカレンダー"
       ],
+      "Missing 2FA": [
+        "2要素認証なし"
+      ],
       "Modified": [
         "更新日時"
       ],
+      "Move \"${ folderName }\" to": [
+        "「${ folderName }」の移動先"
+      ],
+      "Move ${ count } item to ${ target }": [
+        "${ count }件のアイテムを${ target }に移動"
+      ],
       "Move ${ trashedItemsCount } item to trash?": [
-        "${ trashedItemsCount }個のアイテムをゴミ箱に移動しますか？"
+        "${ trashedItemsCount }件のアイテムをごみ箱に移動しますか？"
+      ],
+      "Move all items to \"${ target }\"?": [
+        "すべてのアイテムを「${ target }」に移動しますか？"
+      ],
+      "Move all items?": [
+        "すべてのアイテムを移動しますか？"
+      ],
+      "Move item to \"${ target }\"": [
+        "アイテムを「${ target }」に移動"
       ],
       "MX record": [
         "MX レコード"
@@ -5172,10 +5505,10 @@
         "漏洩したパスワードはありません"
       ],
       "No excluded items": [
-        "除外項目なし"
+        "除外アイテムなし"
       ],
       "No inactive 2FAs": [
-        "非アクティブな 2FA はありません"
+        "非アクティブな2要素認証はありません"
       ],
       "No insecure passwords": [
         "安全でないパスワードはありません"
@@ -5184,7 +5517,7 @@
         "アイテムが選択されていません"
       ],
       "No reused passwords": [
-        "パスワードの再利用は禁止"
+        "再利用されたパスワードはありません"
       ],
       "No shared items": [
         "共有アイテムはありません"
@@ -5202,7 +5535,10 @@
         "保管庫を整理する"
       ],
       "Our welcome gift to you": [
-        "あなたへのウェルカムギフト"
+        "ウェルカムギフト"
+      ],
+      "Pass Monitor": [
+        "Pass Monitor"
       ],
       "Passkey": [
         "パスキー"
@@ -5211,7 +5547,7 @@
         "パスワードの健全性"
       ],
       "Pause monitoring?": [
-        "監視を一時停止しますか?"
+        "監視を一時停止しますか？"
       ],
       "Pay once, access forever.": [
         "一度お支払いいただくと、いつまでもご利用いただけます。"
@@ -5247,28 +5583,34 @@
         "デバイスを拒否しますか？"
       ],
       "Remove email address?": [
-        "メールアドレスを削除しますか?"
+        "メールアドレスを削除しますか？"
       ],
       "Remove extra password": [
-        "追加パスワードを削除"
+        "追加のパスワードを削除"
       ],
       "Remove secure link?": [
         "セキュアリンクを削除しますか？"
+      ],
+      "Rename folder": [
+        "フォルダーの名前を変更"
       ],
       "Reset history for this item?": [
         "このアイテムの履歴をリセットしますか？"
       ],
       "Resolved breaches": [
-        "解決された違反"
+        "解決済みの侵害"
       ],
       "Restore this version?": [
         "このバージョンを復元しますか？"
       ],
       "Resume monitoring?": [
-        "監視を再開しますか?"
+        "監視を続けますか？"
       ],
       "Reused ${ count } time": [
-        "${ count } 回再利用しました"
+        "${ count }回再利用"
+      ],
+      "Reused password": [
+        "再利用されたパスワード"
       ],
       "Reused passwords": [
         "再利用パスワード"
@@ -5283,16 +5625,22 @@
         "データの保護"
       ],
       "Select the default domain for aliases": [
-        "エイリアスの既定のドメインを選択してください"
+        "エイリアスのデフォルトドメインを選択してください"
+      ],
+      "Set expiration time": [
+        "有効期限の設定"
       ],
       "Set extra password": [
         "追加のパスワードを設定する"
       ],
       "Set up 2FA for better security": [
-        "2要素認証を設定するとより安全になります"
+        "2要素認証をセットアップしてより安全に"
       ],
       "Set up 2FA for more security": [
-        "2要素認証を設定するとより安全になります"
+        "2要素認証をセットアップするとより安全になります"
+      ],
+      "Set up offline access": [
+        "オフラインアクセスをセットアップ"
       ],
       "Settings": [
         "設定"
@@ -5304,16 +5652,19 @@
         "チームに保管庫を共有"
       ],
       "Share with": [
-        "と共有する"
+        "共有する相手"
       ],
       "Shared item invitation": [
-        "共有アイテムの招待状"
+        "共有アイテムへの招待"
       ],
       "Shared via": [
-        "共有"
+        "共有方法"
       ],
       "Sign in timed out": [
         "サインインがタイムアウトしました"
+      ],
+      "Signing you in": [
+        "サインイン中"
       ],
       "Something went wrong": [
         "何か問題が発生しました"
@@ -5340,34 +5691,37 @@
         "エイリアスを同期"
       ],
       "Sync your aliases from SimpleLogin": [
-        "SimpleLoginのエイリアスと同期"
+        "SimpleLoginのエイリアスを同期"
       ],
       "Test a URL against this rule": [
         "このルールに対してURLをテストする"
       ],
       "Transfer ownership": [
-        "所有権の移行"
+        "所有権の移転"
       ],
       "Trash empty": [
         "ごみ箱は空です"
       ],
       "Unlock ${ brandNameJSX }": [
-        "${ brandNameJSX } のロックを解除します"
+        "${ brandNameJSX } のロックを解除"
       ],
       "Unlock Pass Plus": [
         "Pass Plusを利用する"
       ],
       "Unverified": [
-        "未認証"
+        "未検証"
       ],
       "Update available": [
-        "アップデートが利用可能です"
+        "更新が利用可能です"
       ],
       "Upgrade to check for compromised passwords": [
         "アップグレードして漏洩したパスワードを確認"
       ],
       "Upgrade to check for inactive 2FAs": [
         "プランをアップグレードして2要素認証が無効になっている項目を確認する"
+      ],
+      "Upgrade to check for reused passwords": [
+        "アップグレードして再利用されたパスワードを確認する"
       ],
       "Upgrade your plan": [
         "プランをアップグレード"
@@ -5379,16 +5733,16 @@
         "保管庫"
       ],
       "Vault shared with a group you administer": [
-        "お客様の管理するグループと共有中の保管庫"
+        "管理しているグループに共有された保管庫"
       ],
       "Vault shared with you": [
-        "あなたと共有している保管庫"
+        "共有されている保管庫"
       ],
       "Visible vaults": [
-        "閲覧可能な保管庫"
+        "表示される保管庫"
       ],
       "Want to learn more?": [
-        "もっと詳しく知りたいですか?"
+        "より詳しく知りたいですか？"
       ],
       "Weak password": [
         "弱いパスワード"
@@ -5415,7 +5769,10 @@
         "${ planName }サブスクリプションは${ endDate }に終了します"
       ],
       "Your exposed information": [
-        "あなたの公開情報"
+        "公開された情報"
+      ],
+      "Your folder is empty": [
+        "フォルダーは空です"
       ],
       "Your new access token": [
         "新しいアクセストークン"
@@ -5424,7 +5781,7 @@
         "保管庫は空です"
       ],
       "Your welcome gift": [
-        "無料トライアルをお楽しみください"
+        "ウェルカムギフト"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "${ aliasCount }個のエイリアスを完全に削除しようとしています。"
@@ -5442,10 +5799,10 @@
     },
     "Tooltip": {
       "Not all information listed here was exposed for all users.": [
-        "ここに記載されているすべての情報がすべてのユーザーに公開されたわけではありません。"
+        "ここに記載されているすべての情報がすべてのユーザーに漏洩したわけではありません。"
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
-        "暗号化されたパスワードは、それらが解読されない限り、漏洩した場合でも安全です。"
+        "暗号化済みのパスワードは、解読されない限り、漏洩した場合でも安全です。"
       ]
     },
     "Upsell": {
@@ -5473,10 +5830,10 @@
         "セクション名は空欄にできません"
       ],
       "Try a shorter username (${ n } character max)": [
-        "もっと短いユーザ名にしてください (${ n } 文字以内)"
+        "もっと短いユーザー名にしてください（最大${ n }文字）"
       ],
       "URL already exists": [
-        "URLはすでに存在しています"
+        "URLはすでに存在しています。"
       ],
       "URL cannot be empty": [
         "URL を空にすることはできません"
@@ -5494,6 +5851,18 @@
       "${ BRAND_NAME } password is required": [
         "${ BRAND_NAME }のパスワードが必要です"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "最大ネストレベルに達したため、${ count }個のフォルダーが親フォルダーに統合されました。"
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count }件のフォルダーは、親フォルダーがサブフォルダー数の上限に達したためインポートされませんでした。それらのアイテムは、利用可能な最も近いフォルダーにインポートされました。"
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "この保管庫のフォルダー上限に達したため、${ count }個のフォルダーはインポートされませんでした。アイテムは最も近い利用可能なフォルダーにインポートされました。"
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "${ failed }個のフォルダーを作成できませんでした。アイテムは最も近い利用可能なフォルダーにインポートされました。"
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong }は強力な制御を提供しますが、誤りが1つあるだけで自動入力が一致し、詐欺サイトやフィッシングサイトにデータが入力されてしまう可能性があります。"
       ],
@@ -5501,22 +5870,25 @@
         "${ PASS_SHORT_APP_NAME } のオフラインモードが無効になりました。"
       ],
       "2 consecutive dots are not allowed": [
-        "2 つの連続したドットは使用できません"
+        "2つの連続したドットは使用できません"
       ],
       "A description of the problem is required": [
-        "問題の説明が必要"
+        "問題の説明が必要です"
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
         "アクセストークンを作成しましたが、一部の保管庫の権限を適用できませんでした。「保管庫へのアクセスを管理」からもう一度お試しください。"
       ],
       "Addresses already invited.": [
-        "アドレスは既に招待されています。"
+        "既に招待済みのアドレスがあります。"
       ],
       "Aliases in trash will continue forwarding emails.": [
-        "ゴミ箱にあるエイリアスは引き続きメールを転送します"
+        "ごみ箱にあるエイリアスは引き続きメールを転送します。"
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "このフォルダー内のすべてのアイテムは、サブフォルダーを含めて削除されます。この操作は元に戻せません。"
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
-        "ごみ箱に入れられたすべてのアイテムは完全に削除されます。 この操作を元に戻すことはできません。"
+        "ごみ箱に入れられたすべてのアイテムは完全に削除されます。この操作を元に戻すことはできません。"
       ],
       "An error occurred while exporting your data": [
         "データのエクスポート中にエラーが発生しました"
@@ -5525,10 +5897,10 @@
         "データのインポート中にエラーが発生しました。"
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
-        "本当に${ trashedItemsCount }個のアイテムをゴミ箱に移動しますか？"
+        "本当に${ trashedItemsCount }件のアイテムをごみ箱に移動しますか？"
       ],
       "Are you sure you want to permanently delete ${ deletedItemsCount } item?": [
-        "本当に${ deletedItemsCount }個のアイテムを完全に削除しますか？"
+        "本当に${ deletedItemsCount }件のアイテムを完全に削除しますか？"
       ],
       "Are you sure you want to permanently delete this item?": [
         "本当にこのアイテムを完全に削除しますか？"
@@ -5537,22 +5909,22 @@
         "少なくとも1つのメールアドレスが必要です"
       ],
       "Cannot contain a dot at the beginning": [
-        "最初にドットを含めることはできません"
+        "先頭にドットを含めることはできません。"
       ],
       "Cannot contain a dot at the end": [
-        "最後にドットを含めることはできません"
+        "末尾にドットを含めることはできません。"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
         "現在、このエイリアスのメールボックスを取得できません。"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "注意: このパスワードを紛失すると、 ${ PASS_APP_NAME } の アカウントにアクセスできなくなります。"
+        "注意：このパスワードを紛失すると、${ PASS_APP_NAME } のアカウントにアクセスできなくなります。"
       ],
       "Could not create vault \"${ vaultName }\"": [
         "保管庫「${ vaultName }」を作成できませんでした"
       ],
       "Could not send invitations to the following addresses:": [
-        "以下のアドレスに招待を送ることができませんでした："
+        "以下のアドレスに招待を送信できませんでした："
       ],
       "Coupon cannot be empty": [
         "クーポンは空にできません"
@@ -5582,13 +5954,13 @@
         "有効期限が MM/YY の形式ではありません"
       ],
       "Extra password cannot be empty": [
-        "追加パスワードは空にできません"
+        "追加のパスワードは空にできません"
       ],
       "Extra password is required": [
         "追加のパスワードが必要です"
       ],
       "Extra password should have at least 8 characters": [
-        "追加パスワードは8文字以上必要です"
+        "追加のパスワードは8文字以上必要です"
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
         "オートタイプに失敗しました。${ PASS_APP_NAME } に必要な権限が付与されていることをご確認の上、もう一度お試しください (${ error })。"
@@ -5596,11 +5968,14 @@
       "Failed to load breaches.": [
         "侵害を読み込めませんでした。"
       ],
+      "Folder name is required": [
+        "フォルダー名は必須です。"
+      ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "コピーされたパスワードとデータの自動消去を有効にするために、クリップボードへのアクセスを許可してください。"
       ],
       "Identity could not be confirmed": [
-        "本人確認ができませんでした"
+        "本人確認ができませんでした。"
       ],
       "Invalid alias prefix": [
         "無効なエイリアスプレフィックスです"
@@ -5615,7 +5990,7 @@
         "無効なメールアドレスです"
       ],
       "Inviting email addresses outside organization is not allowed.": [
-        "組織外のメール アドレスを招待することはできません。"
+        "組織外のメールアドレスを招待することはできません。"
       ],
       "Maximum length is ${ maxLength } character": [
         "最大長は ${ maxLength } 文字です"
@@ -5629,6 +6004,9 @@
       "Move to trash": [
         "ごみ箱に移動"
       ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "フォルダーをここに移動すると、フォルダーの最大ネストレベルを超えます"
+      ],
       "No items": [
         "アイテムがありません"
       ],
@@ -5641,11 +6019,14 @@
       "No password manager selected": [
         "パスワードマネージャーが選択されていません"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "QRコードが見つかりませんでした。ページに表示されていることを確認して、もう一度お試しください。"
+      ],
       "No results": [
         "結果なし"
       ],
       "No secure links matching": [
-        "一致するセキュアリンクがありません"
+        "一致するセキュアリンクがありません。"
       ],
       "No shared items matching": [
         "一致する共有アイテムがありません"
@@ -5657,7 +6038,7 @@
         "同期が完了すると、${ PASS_SHORT_APP_NAME }から削除されたエイリアスは、SimpleLoginからも削除されます。"
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
-        "英数字の小文字、ドット、ハイフン、アンダースコアのみが使用できます"
+        "英数字の小文字、ドット、ハイフン、アンダースコアのみが使用できます。"
       ],
       "Passphrase is required": [
         "パスフレーズが必要です"
@@ -5669,22 +6050,22 @@
         "拡張機能が正しくインストールされ、有効になっていることを確認してください。"
       ],
       "Please contact us to investigate the issue": [
-        "この問題の調査のため、私たちにご連絡ください"
+        "この問題の調査のため、お問い合わせください。"
       ],
       "Please note that once deleted, aliases can't be restored": [
         "一度削除すると、エイリアスは復元できないことにご注意ください。"
       ],
       "Please update the extension to its latest version": [
-        "拡張機能を最新のバージョンに更新してください"
+        "拡張機能を最新のバージョンに更新してください。"
       ],
       "Please verify your email address in order to use email aliases": [
-        "メールアドレスを使用するためにメールアドレスの認証を行ってください"
+        "メールエイリアスを使用するには、メールアドレスを認証してください。"
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
-        "追加パスワードを削除すると、すべてのデバイスからログアウトし、すべてのアクティブなセッションを終了します。"
+        "追加のパスワードを削除すると、すべてのデバイスからログアウトし、すべてのアクティブなセッションを終了します。"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "報告はエンドツーエンド暗号化されません。機密情報を送信しないでください。"
+        "報告はエンドツーエンド暗号化されていません。機密情報を送信しないでください。"
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "一部のアイテムは現在共有されています。削除すると、他のすべてのユーザーのアクセス権が削除されます。"
@@ -5693,19 +6074,19 @@
         "一部のアイテムは現在共有されています。他の保管庫に移動すると、他のすべてのユーザーのアクセス権が削除されます。"
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "${ PASS_APP_NAME } の起動中に問題が発生しました。 拡張機能を更新または再読み込みしてください"
+        "${ PASS_APP_NAME }の起動中に問題が発生しました。更新するか、拡張機能を再読み込みしてください"
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
-        "SSHエージェントにはSSH鍵の使用が必要ですが、これはお客様のプランではご利用いただけません。"
+        "SSHエージェントはSSH鍵を使用する機能ですが、ご利用中のプランではご利用いただけません。"
       ],
       "The alias prefix cannot be longer than 40 characters": [
         "エイリアスのプレフィックスは40文字より長くすることはできません。"
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
-        "このエイリアス \"${ aliasEmail }\" はログイン \"${ relatedLoginName } \" で現在使用されています。"
+        "このエイリアス「${ aliasEmail }」は、ログイン「${ relatedLoginName }」で現在使用されています。"
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "このメール アドレスは、データ侵害について監視されなくなります。"
+        "このメールアドレスは、データ侵害について監視されなくなります。"
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
         "「${ neverModeDescriptionStrong }」が設定されているため、このアイテムは自動入力に提案されません。このアイテムを自動入力する場合は、別のURLを追加してください。"
@@ -5717,25 +6098,28 @@
         "このアイテムは現在共有されています。他の保管庫に移動すると、他のすべてのユーザーのアクセス権が削除されます。"
       ],
       "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
-        "この QR コードは2要素認証のコードではありません。2要素認証の QR コードをもう一度表示してお試しください。"
+        "このQRコードは2要素認証のコードではありません。2要素認証セットアップ用のQRコードがあるページを開いて、もう一度お試しください。"
       ],
       "Title is required": [
         "タイトルは必須です"
       ],
       "Too many attempts": [
-        "パスワード入力の試行が規定回数を超過しました"
+        "試行回数が多すぎます。"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "このフォルダーの所有権を${ email }に移転しますか？"
+        "この保管庫の所有権を${ email }に移転しますか？"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "${ PASS_APP_NAME } にサインインできません。 ${ additionalMessage }"
+        "${ PASS_APP_NAME } にサインインできません。${ additionalMessage }"
+      ],
+      "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
+        "保管庫「${ name }」とそのすべてのアイテムが完全に削除されます。この操作は元に戻せません。"
       ],
       "Vault name is required": [
         "保管庫名は必須です"
       ],
       "Verification code is required": [
-        "確認コードが必要です"
+        "検証コードが必要です"
       ],
       "You can't move a folder into itself or its subfolders": [
         "フォルダーをそれ自身やそのサブフォルダー内に移動することはできません"
@@ -5765,16 +6149,25 @@
         "このアイテムとその詳細にアクセスできなくなります。続行しますか？"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
-        "あなたはこのフォルダーへのアクセス権を持たなくなります。再度参加するには、新しい招待が必要です。"
+        "この保管庫へのアクセス権がなくなります。再度参加するには、新しい招待が必要です。"
+      ],
+      "You've reached the maximum folder nesting level": [
+        "フォルダーのネストの最大レベルに達しました。"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "この階層のフォルダー数の上限に達しました。"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "この保管庫のフォルダー数の上限に達しました。"
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "アイテムを作成する前に、管理者が保管庫を作成する必要があります。"
       ],
       "Your organization does not allow creating a vault": [
-        "あなたの組織は保管庫の作成を許可していません"
+        "組織では保管庫の作成を許可していません"
       ],
       "Your organization does not allow sharing individual items": [
-        "あなたの組織では個々のアイテムを共有することを許可していません"
+        "組織では個々のアイテムを共有することを許可していません"
       ],
       "Your session could not be authorized.": [
         "セッションを認証できませんでした。"
@@ -5783,16 +6176,16 @@
         "セッションを再開できませんでした。"
       ],
       "Your session is inactive.": [
-        "非アクティブなセッションです"
+        "非アクティブなセッションです。"
       ],
       "Your session was locked.": [
         "セッションがロックされました。"
       ],
       "Your subscription does not allow you to create more vaults.": [
-        "あなたのサブスクリプションではこれ以上保管庫を作成することは許可されていません。"
+        "このサブスクリプションでは、これ以上保管庫を作成できません。"
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "あなたのサブスクリプションでは、複数の保管庫を作成することはできません。すべてのアイテムは最初の保管庫にインポートされます。複数の保管庫にインポートするには、サブスクリプションをアップグレードしてください。"
+        "サブスクリプションでは、複数の保管庫を作成することはできません。すべてのアイテムは最初の保管庫にインポートされます。複数の保管庫にインポートするには、サブスクリプションをアップグレードしてください。"
       ]
     }
   }

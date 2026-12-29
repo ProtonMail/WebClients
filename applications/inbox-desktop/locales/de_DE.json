@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "„Jetzt neu starten und Profil erstellen“ startet die App sofort neu und erstellt ein Startprofil.\n\n„Profil beim nächsten Start erstellen“ erstellt das Profil beim nächsten Öffnen der App. Verwenden Sie diese Option, um die Startgeschwindigkeit nach einem Neustart zu messen."
+        "„Jetzt neu starten und Profil erstellen“ startet die App sofort neu und erstellt ein Startprofil.\n\n„Profil beim nächsten Start erstellen“ erstellt das Profil beim nächsten Öffnen der App. Verwende diese Option, um die Startgeschwindigkeit nach einem Neustart zu messen."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Über ${ MAIL_APP_NAME }"
@@ -32,13 +32,13 @@
         "Rechtschreibung während des Tippens prüfen"
       ],
       "Clear application data": [
-        "Anwendungsdaten löschen"
+        "Anwendungsdaten entfernen"
       ],
       "Close Window": [
         "Fenster schließen"
       ],
       "Collect startup performance data": [
-        "Startvorgangsdaten erfassen"
+        "Startleistungsdaten erfassen"
       ],
       "Copy": [
         "Kopieren"
@@ -62,7 +62,7 @@
         "Diagnoseprotokolle aktivieren"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
-        "Diagnoseprotokolle der Chromium-Engines aktivieren."
+        "Diagnoseprotokolle der Chromium-Engine aktivieren."
       ],
       "Enable Hardware Acceleration": [
         "Hardwarebeschleunigung aktivieren"
@@ -128,31 +128,31 @@
         "Protokolle anzeigen"
       ],
       "Speech": [
-        "Sprache"
+        "Sprachausgabe"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "${ MAIL_APP_NAME } bei der Anmeldung starten"
       ],
       "Start Speaking": [
-        "Beginne zu sprechen"
+        "Sprechen beginnen"
       ],
       "Stop Speaking": [
-        "Höre auf zu sprechen"
+        "Sprechen beenden"
       ],
       "Switch to ${ appName }": [
         "Zu ${ appName } wechseln"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Diese Protokolle helfen uns bei der Fehlerbehebung. Die App wird neu gestartet, um die Änderung zu übernehmen."
+        "Diese Protokolle helfen uns, Probleme zu diagnostizieren. Die App wird neu gestartet, um die Änderung anzuwenden."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Dadurch wird gemessen, wie lange die App benötigt, um zu starten und einen Bericht in Ihrem Protokollordner zu speichern."
+        "Dadurch wird gemessen, wie lange die App benötigt, um zu starten und einen Bericht in deinem Protokollordner zu speichern."
       ],
       "Toggle Full Screen": [
         "Vollbildmodus ein-/ausschalten"
       ],
       "Undo": [
-        "Rückgängig"
+        "Rückgängig machen"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } deinstallieren"
@@ -204,10 +204,10 @@
         "Sprache"
       ],
       "Start Speaking": [
-        "Beginne zu sprechen"
+        "Sprechen beginnen"
       ],
       "Stop Speaking": [
-        "Höre auf zu sprechen"
+        "Sprechen beenden"
       ]
     },
     "Context Menu": {
@@ -241,12 +241,12 @@
         "${ MAIL_APP_NAME } – Unerwarteter Fehler"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Wegen eines Fehlers wird die ${ MAIL_APP_NAME }-App geschlossen. Versuche, sie erneut zu starten, und falls das Problem weiterhin besteht, kontaktiere uns. Informationen über den Fehler findest du im Anwendungsprotokoll."
+        "Wegen eines Fehlers wird die App von ${ MAIL_APP_NAME } geschlossen. Versuche, sie erneut zu starten, und falls das Problem weiterhin besteht, kontaktiere uns. Informationen über den Fehler findest du im Anwendungsprotokoll."
       ]
     },
     "error screen": {
       "Cannot establish connection": [
-        "Die Verbindung kann nicht hergestellt werden."
+        "Verbindung kann nicht hergestellt werden"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
         "Überprüfe deine Internetverbindung oder Netzwerkeinstellungen. Wenn das Problem weiterhin besteht, kontaktiere bitte den Kundensupport."
@@ -284,7 +284,7 @@
     },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Deine vorgenommenen Änderungen werden möglicherweise nicht gespeichert."
+        "Die von dir vorgenommenen Änderungen werden möglicherweise nicht gespeichert."
       ],
       "Leave": [
         "Verlassen"

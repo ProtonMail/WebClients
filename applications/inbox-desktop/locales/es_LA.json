@@ -12,7 +12,7 @@
         "Abrir URL externa"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
-        "el protocolo ${ parsedProtocol } no está permitido. ¿Desea abrir la URL externa?"
+        "El protocolo ${ parsedProtocol } no está permitido. ¿Desea abrir la URL externa?"
       ]
     },
     "App menu": {
@@ -23,7 +23,7 @@
         "Acerca de ${ MAIL_APP_NAME }"
       ],
       "Actual Size": [
-        "Tamaño actual"
+        "Tamaño real"
       ],
       "Cancel": [
         "Cancelar"
@@ -59,7 +59,7 @@
         "Activar"
       ],
       "Enable diagnostic logs": [
-        "Habilitar registros de diagnóstico"
+        "Activar registros de diagnóstico"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
         "Activar registros de diagnóstico del motor de Chromium."
@@ -89,10 +89,10 @@
         "Pegar"
       ],
       "Paste and Match Style": [
-        "Pegar en el mismo estilo"
+        "Pegar y combinar estilo"
       ],
       "Profile app startup": [
-        "Inicio de la aplicación de perfil"
+        "Perfilar el inicio de la aplicación"
       ],
       "Profile on next launch": [
         "Perfil en el próximo inicio"
@@ -119,7 +119,7 @@
         "Seleccionar todo"
       ],
       "Set as default email app": [
-        "Establecer como aplicación de correo por defecto"
+        "Establecer como aplicación de correo electrónico por defecto"
       ],
       "Show All": [
         "Mostrar todo"
@@ -128,7 +128,7 @@
         "Mostrar registros"
       ],
       "Speech": [
-        "Dictar"
+        "Habla"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "Iniciar ${ MAIL_APP_NAME } al iniciar sesión"
@@ -161,7 +161,7 @@
         "Versión ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Cuando se habilita la aceleración por hardware, la aplicación usa el hardware gráfico dedicado de su dispositivo para el renderizado. Esto puede causar problemas de compatibilidad en algunos sistemas."
+        "Cuando se activa la aceleración por hardware, la aplicación usa el hardware gráfico dedicado de su dispositivo para el renderizado. Esto puede causar problemas de compatibilidad en algunos sistemas."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
         "Sin aceleración por hardware, la aplicación usa el renderizado por software en lugar de su tarjeta gráfica. Puede notar animaciones más lentas y un mayor uso de la CPU."
@@ -201,7 +201,7 @@
         "Guardar imagen como…"
       ],
       "Speech": [
-        "Dictado"
+        "Habla"
       ],
       "Start Speaking": [
         "Empezar a hablar"
@@ -249,7 +249,7 @@
         "No se puede establecer una conexión."
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Verifique su conexión a internet o la configuración de su red. Si el problema persiste, comuníquese con el servicio de atención al cliente."
+        "Verifique la conexión a internet o los ajustes de red. Si el problema persiste, comuníquese con soporte al cliente."
       ],
       "Try again": [
         "Volver a intentar"

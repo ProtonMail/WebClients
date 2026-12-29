@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "„Repornire și analizare acum” va reporni aplicația imediat și va captura un profil de pornire.\n\n„Analizare la următoarea pornire” va crea profilul data viitoare când deschideți aplicația. Folosiți aceasta pentru a măsura viteza de pornire după o repornire."
+        "„Restart and profile now” va reporni aplicația imediat și va captura un profil de startup.\n\n„Profile on next launch” va crea profilul data viitoare când deschideți aplicația. Folosiți aceasta pentru a măsura viteza de startup după o repornire."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Despre ${ MAIL_APP_NAME }"
@@ -32,7 +32,7 @@
         "Verificarea ortografiei în timpul tastării"
       ],
       "Clear application data": [
-        "Ștergere date aplicație"
+        "Golire date aplicație"
       ],
       "Close Window": [
         "Închidere fereastră"
@@ -80,7 +80,7 @@
         "Ascundere restul"
       ],
       "Minimize": [
-        "Micșorare"
+        "Minimizare"
       ],
       "OK": [
         "OK"
@@ -92,10 +92,10 @@
         "Lipire și potrivire stil"
       ],
       "Profile app startup": [
-        "Analizare pornire aplicație"
+        "Profilare startup aplicație"
       ],
       "Profile on next launch": [
-        "Analizare la următoarea pornire"
+        "Profilare la următoarea pornire"
       ],
       "Quit": [
         "Ieșire"
@@ -110,7 +110,7 @@
         "Reîncărcare"
       ],
       "Restart and profile now": [
-        "Repornire și analizare acum"
+        "Repornire și profilare acum"
       ],
       "Restart with logging": [
         "Repornire cu jurnalizare"
@@ -149,10 +149,10 @@
         "Aceasta va măsura cât timp durează pornirea aplicației și va salva un raport în folderul de jurnale."
       ],
       "Toggle Full Screen": [
-        "Comutare ecran complet"
+        "Comutare pe tot ecranul"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
         "Dezinstalare ${ MAIL_APP_NAME }"
@@ -192,7 +192,7 @@
         "Adăugare în dicționar"
       ],
       "Copy link": [
-        "Copiere legătură web"
+        "Copiere link"
       ],
       "Emoji and Symbols": [
         "Emoticoane și simboluri"
@@ -230,10 +230,10 @@
         "Refacere"
       ],
       "Select All": [
-        "Selectare toate"
+        "Selectare tot"
       ],
       "Undo": [
-        "Anulare"
+        "Revenire"
       ]
     },
     "Error dialog": {
@@ -249,10 +249,10 @@
         "Nu se poate stabili conexiunea"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Verificați conexiunea la internet sau setările de rețea. Dacă problema persistă, contactați asistența pentru clienți."
+        "Verificați conexiunea la internet sau setările de rețea. Dacă problema persistă, contactați asistența clienți."
       ],
       "Try again": [
-        "Reîncercați"
+        "Reîncercare"
       ]
     },
     "loading screen": {
@@ -274,7 +274,7 @@
         "Afișare"
       ],
       "Window": [
-        "Fereastra"
+        "Fereastră"
       ]
     },
     "Title": {
@@ -284,7 +284,7 @@
     },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Modificările efectuate nu pot fi salvate."
+        "Modificările efectuate s-ar putea să nu fie salvate."
       ],
       "Leave": [
         "Părăsire"

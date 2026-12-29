@@ -62,7 +62,7 @@
         "Lägg till fält"
       ],
       "Add forwarding mailbox": [
-        "Lägg till vidarebefordrad brevlåda"
+        "Lägg till brevlåda för vidarebefordran"
       ],
       "Add mailbox": [
         "Lägg till brevlåda"
@@ -80,16 +80,16 @@
         "Lägg till fält för användarnamn"
       ],
       "Admin panel": [
-        "Administratörspanel"
+        "Adminpanel"
       ],
       "Advanced": [
-        "Avancerad"
+        "Avancerat"
       ],
       "Advanced options": [
         "Avancerade alternativ"
       ],
       "Apply lifetime coupon code": [
-        "Tillämpa livstids kupongkod"
+        "Tillämpa livstidskupongkod"
       ],
       "Authenticate": [
         "Autentisera"
@@ -161,10 +161,10 @@
         "Stäng navigering"
       ],
       "Collapse": [
-        "Mimimera"
+        "Fäll ihop"
       ],
       "Collapse Pass Monitor alerts": [
-        "Komprimera varningar från Pass Monitor"
+        "Fäll ihop varningar från Pass Monitor"
       ],
       "Confirm": [
         "Bekräfta"
@@ -314,7 +314,7 @@
         "Inaktivera detta alias för att sluta ta emot e-post skickat till detta alias"
       ],
       "Discard": [
-        "Avfärda"
+        "Kasta"
       ],
       "Dismiss": [
         "Avfärda"
@@ -365,13 +365,13 @@
         "Expandera"
       ],
       "Expand Pass Monitor alerts": [
-        "Expandera Pass Monitor varningar"
+        "Fäll ut varningar från Pass Monitor"
       ],
       "Export": [
         "Exportera"
       ],
       "Fill password": [
-        "Fyll lösenord"
+        "Fyll i lösenord"
       ],
       "Generate alias": [
         "Generera alias"
@@ -386,13 +386,13 @@
         "Genererade lösenord"
       ],
       "Generating secure link...": [
-        "Generera säker länk …"
+        "Säker länk genereras…"
       ],
       "Get ${ PASS_APP_NAME }": [
         "Skaffa ${ PASS_APP_NAME }"
       ],
       "Get mobile and desktop apps": [
-        "Skaffa appar för mobil och stationär dator"
+        "Skaffa appar för mobil och skrivbord"
       ],
       "Get mobile apps": [
         "Skaffa mobilappar"
@@ -437,7 +437,7 @@
         "Inkludera i övervakning"
       ],
       "Install extension": [
-        "Installera utökning"
+        "Installera tillägg"
       ],
       "Invite more...": [
         "Bjud in fler …"
@@ -449,7 +449,7 @@
         "Gå med i vår Reddit"
       ],
       "Join shared vault": [
-        "Gå med delat valv"
+        "Gå med i delat valv"
       ],
       "Learn more": [
         "Lär dig mer"
@@ -473,7 +473,7 @@
         "Lås ${ PASS_APP_NAME }"
       ],
       "Lock extension": [
-        "Lås tillägg"
+        "Lås tillägget"
       ],
       "Make admin": [
         "Gör till admin"
@@ -485,7 +485,7 @@
         "Gör till redigerare"
       ],
       "Make manager": [
-        "Ge ägarbehörighet"
+        "Gör till hanterare"
       ],
       "Make viewer": [
         "Gör till läsare"
@@ -554,7 +554,7 @@
         "OK"
       ],
       "Open item": [
-        "Öppna post"
+        "Öppna objekt"
       ],
       "Open navigation": [
         "Öppna navigering"
@@ -590,7 +590,7 @@
         "Verifiera igen"
       ],
       "Reactivate now": [
-        "Återaktivera nu"
+        "Återaktivera"
       ],
       "Read More": [
         "Läs mer"
@@ -629,10 +629,10 @@
         "Ta bort medlem"
       ],
       "Remove passkey": [
-        "Ta bort lösenordsnyckel"
+        "Ta bort passnyckel"
       ],
       "Rename": [
-        "Ändra namn"
+        "Byt namn"
       ],
       "Request a feature": [
         "Begär en funktion"
@@ -710,10 +710,10 @@
         "Ställ in utgångstid"
       ],
       "Set extra password": [
-        "Ställ in extralösenord"
+        "Ställ in extra lösenord"
       ],
       "Set up offline access": [
-        "Ställ in offlineåtkomst"
+        "Konfigurera offlineåtkomst"
       ],
       "Setup 2FA": [
         "Konfigurera 2FA"
@@ -773,7 +773,7 @@
         "Skicka"
       ],
       "Submitting report...": [
-        "Skickar rapport …"
+        "Skickar rapport…"
       ],
       "Switch vault": [
         "Byt valv"
@@ -835,10 +835,10 @@
         "Uppgradera"
       ],
       "Upgrade now": [
-        "Uppgradera nu"
+        "Uppgradera"
       ],
       "Upgrade now to share with more people": [
-        "Uppgradera nu för att dela med fler personer"
+        "Uppgradera för att dela med fler personer"
       ],
       "Use ${ label } theme": [
         "Använd ${ label }-temat"
@@ -899,7 +899,7 @@
     },
     "Browser": {
       "${ appName } Desktop application": [
-        "Applikation för stationär dator ${ appName }"
+        "${ appName }-skrivbordsappen"
       ]
     },
     "Bulk action info": {
@@ -915,7 +915,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Mimimera"
+        "Fäll ihop"
       ],
       "Expand": [
         "Expandera"
@@ -928,8 +928,8 @@
     },
     "Description": {
       "${ count } more": [
-        "${ count } mer",
-        "${ count } mer"
+        "${ count } till",
+        "${ count } till"
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } är tillgänglig med ${ unlimited }. Uppgradera för omedelbar åtkomst."
@@ -957,7 +957,7 @@
         "Ett e-postalias fungerar som en e-postadress, men minskar skräppost och håller din faktiska e-postadress och identitet dold."
       ],
       "Change these passwords immediately": [
-        "Ändra dessa lösenord omedelbart"
+        "Ändra dessa lösenord omedelbart."
       ],
       "Change your passwords": [
         "Ändra dina lösenord"
@@ -975,16 +975,16 @@
         "Skapa unika lösenord"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM } är en autentiseringsmetod för e-post designat för att undvika e-postspoofing. Konfiguration av DKIM rekommenderas starkt för att minska risken för att dina e-postmeddelanden hamnar i mottagarens skräppostmapp."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM } är en autentiseringsmetod för e-post designad för att undvika e-postspoofing. Konfiguration av DKIM rekommenderas starkt för att minska risken för att dina e-postmeddelanden hamnar i mottagarens skräppostmapp."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } är designat för att skydda domänen mot obehörig användning, vilket ofta kallas för e-postspoofing. Byggt kring SPF och DKIM så berättar en DMARC-policy för den mottagande e-postserver vad som ska göras om ingen av de två autentiseringsmetoderna lyckas."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } är designat för att skydda domänen mot obehörig användning, vilket ofta kallas för e-postspoofing. Byggd kring SPF och DKIM berättar en DMARC-policy för den mottagande e-postservern vad som ska göras om ingen av de två autentiseringsmetoderna lyckas."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "Bli aviserad om din e-post, lösenord eller annan personlig data har läckt."
       ],
       "If you are using a subdomain, e.g. ${ subdomainExample }, you need to use ${ dmarcExampleSubdomain } as the domain instead.": [
-        "Om du använder en underdomän, t.ex. ${ subdomainExample } måste du använda ${ dmarcExampleSubdomain } som domän istället."
+        "Om du använder en underdomän, t.ex. ${ subdomainExample }, måste du använda ${ dmarcExampleSubdomain } som domän istället."
       ],
       "If you are using a subdomain, e.g. subdomain.domain.com, you need to use ${ domainKeyExampleSubdomain } as the domain instead. That means, if your domain is mail.domain.com you should enter ${ domainKeyExampleMail } as the Domain.": [
         "Om du använder en underdomän, t.ex. underdomän.domän.se, så behöver du använda ${ domainKeyExampleSubdomain } som domän istället. Det betyder att om din domän är epost.domän.se så behöver du ange ${ domainKeyExampleMail } som domän."
@@ -1008,19 +1008,19 @@
         "Vissa domänregistratorer (Namecheap, Cloudflare, etc.) kan också använda @ för rotdomänen."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF ${ WIKIPEDIA_LINK_SPF } är en autentiseringsmetod för e-post designat för att upptäcka förfalskade sändaradresser under leveransen av e-postmeddelandet. Konfiguration av SPF rekommenderas starkt för att minska risken för att dina e-postmeddelanden hamnar i mottagarens skräppostmapp."
+        "SPF ${ WIKIPEDIA_LINK_SPF } är en autentiseringsmetod för e-post designad för att upptäcka förfalskade avsändaradresser under leveransen av e-postmeddelandet. Konfiguration av SPF rekommenderas starkt för att minska risken för att dina e-postmeddelanden hamnar i mottagarens skräppostmapp."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Börja övervaka för dataintrång relaterade till konton som skapats med din e-postadress och dina hide-my-email-alias."
+        "Börja övervaka dataintrång relaterade till konton som skapats med din e-postadress och dina hide-my-email-alias."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
-        "Mörka webben är en dold del av Internet där stulen personlig information, som identiteter, kan köpas och säljas."
+        "Mörka webben är en dold del av internet där stulen personlig information, som identiteter, kan köpas och säljas."
       ],
       "These items remain at risk": [
         "Dessa objekt är fortfarande i fara"
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
-        "Dessa valv kommer inte vara åtkomliga och deras innehåll kommer inte vara tillgängligt för sök eller automatisk ifyllning."
+        "Dessa valv kommer inte vara åtkomliga och deras innehåll kommer inte vara tillgängligt för sök eller autofyll."
       ],
       "This account is vulnerable, visit the service and change your password.": [
         "Detta konto är sårbart, besök tjänsten och ändra ditt lösenord."
@@ -1072,10 +1072,10 @@
         "En kontroll av skrivbordsupplåsning pågår redan."
       ],
       "A domain ownership must be verified first.": [
-        "Ett domänägarskap behöver verifieras först."
+        "Domänägandet måste verifieras först."
       ],
       "Alias could not be updated at the moment. Please try again later": [
-        "Alias ​​kunde inte uppdateras just nu. Försök igen senare"
+        "Alias kunde inte uppdateras just nu. Försök igen senare."
       ],
       "Alias options could not be resolved": [
         "Alternativ för alias kunde inte lösas"
@@ -1093,10 +1093,10 @@
         "Autentisering misslyckades. Bekräfta ditt lösenord för ${ BRAND_NAME } för att fortsätta med exporten"
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "Autentisering misslyckades. Bekräfta ditt reservlösenord för att fortsätta med exporten"
+        "Autentiseringen misslyckades. Bekräfta ditt reservlösenord för att fortsätta med exporten."
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
-        "Autentisering misslyckades. Bekräfta ditt extra lösenord för att fortsätta med exporten"
+        "Autentiseringen misslyckades. Bekräfta ditt extra lösenord för att fortsätta med exporten."
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
         "Autentisering misslyckades. Bekräfta ditt andra lösenord för att fortsätta med exporten"
@@ -1117,41 +1117,41 @@
         "Biometriskt lås är inte konfigurerat."
       ],
       "Biometric lock setup failed.": [
-        "Biometrisk låsinställning misslyckades."
+        "Det gick inte att konfigurera det biometriska låset."
       ],
       "Cannot send invitation at the moment": [
         "Kan inte skicka inbjudan just nu",
         "Kan inte skicka inbjudningar just nu"
       ],
       "Cannot send invitations at the moment": [
-        "Kan inte skicka inbjudan just nu"
+        "Det går inte att skicka inbjudningar just nu"
       ],
       "Could not confirm this invite at the moment": [
-        "Kunde inte bekräfta denna inbjudan just nu"
+        "Det gick inte att bekräfta den här inbjudan just nu."
       ],
       "Could not leave item.": [
-        "Kunde inte lämna objekt."
+        "Det gick inte att lämna objektet."
       ],
       "Could not leave vault.": [
-        "Kunde inte lämna valv."
+        "Det gick inte att lämna valvet."
       ],
       "Could not load recommendations at the moment.": [
-        "Kunde inte ladda rekommendationer just nu."
+        "Det gick inte att ladda rekommendationer just nu."
       ],
       "Could not open created vault": [
-        "Kunde inte öppna skapat valv"
+        "Det gick inte att öppna det skapade valvet"
       ],
       "Could not open invited vault": [
-        "Kunde inte öppna inbjudet valv"
+        "Det gick inte att öppna det inbjudna valvet."
       ],
       "Could not open updated vault": [
-        "Kunde inte öppna uppdaterat valv"
+        "Det gick inte att öppna det uppdaterade valvet"
       ],
       "Could not resolve share members": [
-        "Kunde inte lösa delningsmedlemmar"
+        "Det gick inte att hämta delningsmedlemmarna."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
-        "Kunde inte hämta användarinbjudningar för valvet ”${ vaultName }”."
+        "Det gick inte att hämta användarinbjudningar för valvet ”${ vaultName }”."
       ],
       "Could not scan this page.": [
         "Kunde inte skanna denna sida."
@@ -1160,32 +1160,32 @@
         "Kunde inte validera adresser just nu."
       ],
       "Couldn't load agent setup instructions. Please copy the token below, it won't be shown again.": [
-        "Kunde inte ladda instruktioner för agentkonfiguration. Kopiera token nedan, den kommer inte att visas igen."
+        "Det gick inte att ladda instruktioner för agentkonfiguration. Kopiera token nedan, den kommer inte att visas igen."
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "CSV-fil saknar förväntade rubriker: ${ missingHeaders }"
+        "CSV-filen saknar förväntade rubriker: ${ missingHeaders }"
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "Misslyckades dekryptera din exportfil för ${ PASS_APP_NAME }. ${ errorDetail }"
+        "Det gick inte att dekryptera din exportfil från ${ PASS_APP_NAME }. ${ errorDetail }"
       ],
       "Deleting item failed": [
-        "Misslyckades att ta bort objekt"
+        "Det gick inte att ta bort objekt"
       ],
       "Deleting item history failed": [
-        "Borttagning av objekthistorik misslyckades"
+        "Det gick inte att ta bort objekthistoriken"
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "Misslyckades att ta bort valv ”${ payload.content.name }”"
+        "Det gick inte att ta bort valv ”${ payload.content.name }”"
       ],
       "Detected ${ errors.length } corrupted csv row": [
         "Upptäckte ${ errors.length } skadad CSV-rad",
         "Upptäckte ${ errors.length } skadade CSV-rader"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Domän kunde inte verifieras. Se till att du har lagt till rätt DNS-poster"
+        "Det gick inte att verifiera domänen. Se till att du har lagt till rätt DNS-poster."
       ],
       "Editing item failed": [
-        "Misslyckades att redigera objekt"
+        "Det gick inte att redigera objekt"
       ],
       "Email is not valid": [
         "E-post är inte giltig"
@@ -1194,203 +1194,203 @@
         "Tom CSV-fil"
       ],
       "Emptying trash failed": [
-        "Tömning av papperskorgen misslyckades"
+        "Det gick inte att tömma papperskorgen"
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
-        "Krypterad kommunikation med ${ PASS_APP_NAME }-appen för stationär dator misslyckades."
+        "Krypterad kommunikation med ${ PASS_APP_NAME }-skrivbordsappen misslyckades."
       ],
       "Encrypted JSON not supported": [
         "Krypterad JSON stöds inte"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Ange ditt användarnamn utan domänen (@example.com)"
+        "Ange ditt användarnamn utan domänen (@exempel.se)"
       ],
       "Error reporting problem": [
-        "Gick inte rapportera problem"
+        "Det gick inte att rapportera problemet"
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Utgångstiden måste vara mellan 1 timme och 1 år"
+        "Utgångstiden måste vara mellan 1 timme och 1 år."
       ],
       "Failed removing the invite.": [
-        "Misslyckades ta bort inbjudan."
+        "Det gick inte att ta bort inbjudan."
       ],
       "Failed resending invite.": [
-        "Misslyckades skicka inbjudan igen."
+        "Det gick inte att skicka inbjudan igen."
       ],
       "Failed to add email address": [
-        "Misslyckades att lägga till e-postadress"
+        "Det gick inte att lägga till e-postadressen."
       ],
       "Failed to block the contact": [
-        "Misslyckades att blockera kontakten"
+        "Det gick inte att blockera kontakten"
       ],
       "Failed to cancel mailbox change": [
-        "Misslyckades att avbryta ändring av brevlåda"
+        "Det gick inte att avbryta ändringen av brevlådan."
       ],
       "Failed to change mailbox": [
-        "Misslyckades att ändra brevlåda"
+        "Det gick inte att ändra brevlådan."
       ],
       "Failed to create access token": [
-        "Misslyckades att skapa åtkomsttoken"
+        "Det gick inte att skapa åtkomsttoken."
       ],
       "Failed to create domain": [
-        "Misslyckades att skapa domän"
+        "Det gick inte att skapa domänen."
       ],
       "Failed to create folder": [
-        "Misslyckades att skapa mapp"
+        "Det gick inte att skapa mappen."
       ],
       "Failed to create new mailbox": [
-        "Misslyckades att skapa ny brevlåda"
+        "Det gick inte att skapa ny brevlåda."
       ],
       "Failed to create the contact": [
-        "Misslyckades att skapa kontakten"
+        "Det gick inte att skapa kontakten"
       ],
       "Failed to delete access token": [
-        "Misslyckades att ta bort åtkomsttoken"
+        "Det gick inte att ta bort åtkomsttoken."
       ],
       "Failed to delete domain": [
-        "Misslyckades att ta bort domän"
+        "Det gick inte att ta bort domänen."
       ],
       "Failed to delete email address from monitoring": [
-        "Misslyckades att ta bort e-postadress från övervakning"
+        "Det gick inte att ta bort e-postadressen från övervakningen."
       ],
       "Failed to delete folder": [
-        "Misslyckades med att ta bort mapp",
-        "Misslyckades med att ta bort mappar"
+        "Det gick inte att ta bort mappen.",
+        "Det gick inte att ta bort mapparna."
       ],
       "Failed to delete selected items": [
-        "Misslyckades att ta bort markerade objekt"
+        "Det gick inte att ta bort markerade objekt."
       ],
       "Failed to delete the contact": [
-        "Misslyckades att ta bort kontakten"
+        "Det gick inte att ta bort kontakten"
       ],
       "Failed to delete the mailbox": [
-        "Misslyckades att ta bort brevlådan"
+        "Det gick inte att ta bort brevlådan."
       ],
       "Failed to edit user's access.": [
-        "Misslyckades att redigera användaråtkomst."
+        "Det gick inte att redigera användarens åtkomst."
       ],
       "Failed to load access tokens": [
-        "Misslyckades att ladda åtkomsttoken"
+        "Det gick inte att ladda åtkomsttoken."
       ],
       "Failed to load breaches for this address": [
-        "Misslyckades att ladda intrång för denna adress"
+        "Det gick inte att läsa in intrång för denna adress."
       ],
       "Failed to load breaches for this email alias": [
-        "Misslyckades att ladda intrång för detta e-postalias"
+        "Det gick inte att läsa in intrång för detta e-postalias."
       ],
       "Failed to load domain settings.": [
-        "Misslyckades att ladda domäninställningar."
+        "Det gick inte att ladda domäninställningarna."
       ],
       "Failed to load item history": [
-        "Misslyckades med att ladda objekthistorik"
+        "Det gick inte att ladda objekthistoriken"
       ],
       "Failed to load token actions": [
-        "Misslyckades att ladda token-åtgärder"
+        "Det gick inte att ladda tokenåtgärder"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Misslyckades att flytta alla objekt från “${ payload.content.name }“"
+        "Det gick inte att flytta alla objekt från ”${ payload.content.name }”."
       ],
       "Failed to move folder": [
-        "Misslyckades med att flytta mapp"
+        "Det gick inte att flytta mappen."
       ],
       "Failed to move items": [
-        "Misslyckades att flytta objekt"
+        "Det gick inte att flytta objekt."
       ],
       "Failed to move items to trash": [
-        "Misslyckades att flytta objekt till papperskorg"
+        "Det gick inte att flytta objekt till papperskorgen."
       ],
       "Failed to pin item": [
-        "Misslyckades att fästa objekt"
+        "Det gick inte att fästa objektet"
       ],
       "Failed to remove user's access.": [
-        "Misslyckades att ta bort användaråtkomst."
+        "Det gick inte att ta bort användarens åtkomst."
       ],
       "Failed to resend verification code": [
-        "Misslyckades att skicka verifieringskod igen"
+        "Det gick inte att skicka verifieringskoden igen."
       ],
       "Failed to resend verification for custom email": [
-        "Misslyckades att skicka verifieringskod igen för anpassad e-post"
+        "Det gick inte att skicka verifieringskoden igen för anpassad e-post."
       ],
       "Failed to resolve breaches for this address": [
-        "Misslyckades att lösa intrång för denna adress"
+        "Det gick inte att lösa intrång för denna adress."
       ],
       "Failed to restore items from trash": [
-        "Misslyckades att återställa objekt från papperskorg"
+        "Det gick inte att återställa objekt från papperskorgen."
       ],
       "Failed to set default mailbox": [
-        "Misslyckades att ställa in standardbrevlåda"
+        "Det gick inte att ställa in standardbrevlådan."
       ],
       "Failed to start SSH agent: ${ errorMessage }": [
-        "Misslyckades att starta SSH-agent: ${ errorMessage }"
+        "Det gick inte att starta SSH-agenten: ${ errorMessage }"
       ],
       "Failed to stop SSH agent: ${ errorMessage }": [
-        "Misslyckades att stoppa SSH-agent: ${ errorMessage }"
+        "Det gick inte att stoppa SSH-agenten: ${ errorMessage }"
       ],
       "Failed to sync aliases": [
-        "Misslyckades att synkronisera alias"
+        "Det gick inte att synkronisera alias."
       ],
       "Failed to transfer this vault's ownership.": [
-        "Misslyckades att överföra detta valvs äganderätt."
+        "Det gick inte att överföra äganderätten till det här valvet."
       ],
       "Failed to unpin item": [
-        "Misslyckades att lossa objekt"
+        "Det gick inte att lossa objektet"
       ],
       "Failed to update catch-all setting.": [
-        "Misslyckades att uppdatera catch-all-inställningar."
+        "Det gick inte att uppdatera catch-all-inställningen."
       ],
       "Failed to update default domain": [
-        "Misslyckades att uppdatera standarddomän"
+        "Det gick inte att uppdatera standarddomänen."
       ],
       "Failed to update domain mailboxes.": [
-        "Misslyckades att uppdatera domänens brevlådor."
+        "Det gick inte att uppdatera domänens brevlådor."
       ],
       "Failed to update domain name.": [
-        "Misslyckades att uppdatera domännamn."
+        "Det gick inte att uppdatera domännamnet."
       ],
       "Failed to update folder": [
-        "Misslyckades med att uppdatera mapp"
+        "Misslyckades med att uppdatera mappen."
       ],
       "Failed to update members' access expiration.": [
-        "Misslyckades med att uppdatera utgången för medlemmarnas åtkomst."
+        "Det gick inte att uppdatera utgången för medlemmarnas åtkomst."
       ],
       "Failed to update monitoring settings": [
-        "Misslyckades att uppdatera övervakningsinställningar"
+        "Det gick inte att uppdatera övervakningsinställningarna."
       ],
       "Failed to update random prefix generation setting.": [
-        "Misslyckades att uppdatera inställningar för generering av slumpmässigt prefix."
+        "Det gick inte att uppdatera inställningen för generering av slumpmässigt prefix."
       ],
       "Failed to update vault access": [
-        "Misslyckades att uppdatera valvåtkomst"
+        "Det gick inte att uppdatera valvåtkomst."
       ],
       "Failed to verify domain": [
-        "Misslyckades att verifiera domän"
+        "Det gick inte att verifiera domänen."
       ],
       "Failed to verify email address": [
-        "Misslyckades att verifiera e-postadress"
+        "Det gick inte att verifiera e-postadressen."
       ],
       "Failed updating ${ PROTON_SENTINEL_NAME } setting": [
-        "Misslyckades uppdatera ${ PROTON_SENTINEL_NAME }-inställingar"
+        "Det gick inte att uppdatera inställningen för ${ PROTON_SENTINEL_NAME }."
       ],
       "Failed updating monitoring status for this email address": [
-        "Misslyckades att uppdatera övervakningsstatus för denna e-postadress"
+        "Det gick inte att uppdatera övervakningsstatusen för denna e-postadress."
       ],
       "Failed updating monitoring status for this item": [
-        "Misslyckades att uppdatera övervakningsstatus för det här objektet"
+        "Det gick inte att uppdatera övervakningsstatus för det här objektet."
       ],
       "File could not be parsed": [
-        "Fil kunde inte analyseras"
+        "Det gick inte att analysera filen."
       ],
       "File does not match expected format": [
-        "Fil matchar inte förväntat format"
+        "Filen matchar inte förväntat format"
       ],
       "Folder name does not match": [
         "Mappnamn matchar inte"
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "Import misslyckades för valv “${ vaultData.name }“: ${ errorMessage }"
+        "Det gick inte att importera valvet ”${ vaultData.name }”: ${ errorMessage }."
       ],
       "Importing items failed": [
-        "Misslyckades att importera objekt"
+        "Det gick inte att importera objekt"
       ],
       "Inactive secure links could not be removed.": [
         "Inaktiva säkra länkar kunde inte tas bort."
@@ -1399,10 +1399,10 @@
         "Felaktigt reservlösenord. Försök igen."
       ],
       "Incorrect password. Please try again.": [
-        "Felaktigt lösenord. Försök igen."
+        "Lösenordet är fel. Försök igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Felaktigt andra lösenord. Försök igen."
+        "Andra lösenordet är fel. Försök igen."
       ],
       "Invalid password manager": [
         "Ogiltig lösenordshanterare"
@@ -1414,16 +1414,16 @@
         "Inbjudan kunde inte avvisas"
       ],
       "Item content cannot exceed 40KB": [
-        "Objektinnehåll får inte överstiga 40 kB"
+        "Objektinnehåll får inte överstiga 40KB"
       ],
       "Item creation failed": [
-        "Misslyckades att skapa objekt"
+        "Det gick inte att skapa objekt"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
         "LastPass kommer att exportera en korrupt CSV-fil om något av dina objektfält innehåller oväntade kommatecken, citattecken eller flera rader"
       ],
       "Moving item failed": [
-        "Misslyckades att flytta objekt"
+        "Det gick inte att flytta objekt"
       ],
       "Name is required": [
         "Namn är obligatoriskt"
@@ -1438,7 +1438,7 @@
         "Inte ett giltigt nummer"
       ],
       "Passphrase is incorrect": [
-        "Lösenfras är fel"
+        "Lösenfrasen är fel."
       ],
       "Passwords do not match": [
         "Lösenorden matchar inte"
@@ -1447,34 +1447,34 @@
         "PIN-koder matchar inte"
       ],
       "Regex invalid": [
-        "Regex ogiltigt"
+        "Ogiltigt regex"
       ],
       "Regex unsafe": [
-        "Regex osäkert"
+        "Osäkert regex"
       ],
       "Request timed out": [
-        "Förfrågan gjorde timeout"
+        "Förfrågan tog för lång tid."
       ],
       "Requesting alias options failed": [
-        "Misslyckades begära aliasalternativ"
+        "Det gick inte att hämta aliasalternativ"
       ],
       "Restoring item failed": [
-        "Misslyckades att återställa objekt"
+        "Det gick inte att återställa objekt"
       ],
       "Restoring trashed items failed": [
-        "Misslyckades återställa kastade objekt"
+        "Det gick inte att återställa objekten i papperskorgen."
       ],
       "Secure link could not be created.": [
-        "Säker länk kunde inte skapas."
+        "Det gick inte att skapa en säker länk."
       ],
       "Secure link could not be opened.": [
         "Säker länk kunde inte öppnas."
       ],
       "Servers are unreachable. Please try unlocking ${ PASS_SHORT_APP_NAME } in a few minutes.": [
-        "Servrar är oåtkomliga. Prova låsa upp ${ PASS_SHORT_APP_NAME } om några minuter."
+        "Servrarna är oåtkomliga. Försök att låsa upp ${ PASS_SHORT_APP_NAME } om några minuter."
       ],
       "Settings update failed": [
-        "Misslyckades att uppdatera inställningar"
+        "Det gick inte att uppdatera inställningar"
       ],
       "Signature verification failed": [
         "Signaturverifiering misslyckades"
@@ -1489,19 +1489,19 @@
         "Något gick fel. Logga in igen."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
-        "${ PASS_APP_NAME }-appen för stationär dator svarade inte i tid."
+        "${ PASS_APP_NAME }-skrivbordsappen svarade inte i tid."
       ],
       "The ${ PASS_APP_NAME } desktop app is locked, it must be unlocked.": [
-        "${ PASS_APP_NAME }-appen för stationär dator är låst, den måste vara upplåst."
+        "${ PASS_APP_NAME }-skrivbordsappen är låst, den måste vara upplåst."
       ],
       "The ${ PASS_APP_NAME } desktop app is not installed.": [
-        "${ PASS_APP_NAME }-appen för stationär dator är inte installerad."
+        "${ PASS_APP_NAME }-skrivbordsappen är inte installerad."
       ],
       "The ${ PASS_APP_NAME } desktop app is not responding, is it running?": [
-        "${ PASS_APP_NAME }-appen för stationär dator svarar inte, körs den?"
+        "${ PASS_APP_NAME }-skrivbordsappen svarar inte, körs den?"
       ],
       "The ${ PASS_APP_NAME } desktop app is signed in with a different account.": [
-        "${ PASS_APP_NAME }-appen för stationär dator är inloggad med ett annat konto."
+        "${ PASS_APP_NAME }-skrivbordsappen är inloggad med ett annat konto."
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
         "Skrivbordsappen ${ PASS_APP_NAME } bör vara inloggad."
@@ -1519,7 +1519,7 @@
         "Detta fält överskrider det maximala antalet ${ maximumLength } tecken."
       ],
       "This field is required": [
-        "Detta fält är obligatoriskt"
+        "Detta fält är obligatoriskt."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Detta fält kräver minst ${ minimumLength } tecken."
@@ -1531,16 +1531,16 @@
         "För många misslyckade försök. Logga in igen."
       ],
       "Trashing item failed": [
-        "Borttagning av objekt misslyckades"
+        "Det gick inte att flytta objekt till papperskorgen"
       ],
       "Try reaching out to the link owner.": [
         "Prova att kontakta länkägaren."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Prova använda endast bokstäver, siffror och _.-"
+        "Använd bara bokstäver, siffror och _.-"
       ],
       "Unable to generate an OTP code for this item": [
-        "Kan inte generera en OTP-kod för detta objekt"
+        "Det gick inte att generera en OTP-kod för detta objekt."
       ],
       "Unable to sync": [
         "Kan inte synkronisera"
@@ -1567,22 +1567,22 @@
         "Bitwarden-filformat stöds inte"
       ],
       "Unsupported file type": [
-        "Filtypen stöds inte"
+        "Filtypen stöds inte."
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "Misslyckades att uppdatera valv ”${ payload.content.name }”"
+        "Det gick inte att uppdatera valv ”${ payload.content.name }”"
       ],
       "Username must begin with a letter or digit": [
-        "Användarnamn måste börja med en bokstav eller siffra"
+        "Användarnamn måste börja med en bokstav eller siffra."
       ],
       "Username must end with a letter or digit": [
-        "Användarnamn måste sluta med en bokstav eller siffra"
+        "Användarnamn måste sluta med en bokstav eller siffra."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "Misslyckades att skapa valv ”${ payload.content.name }”"
+        "Det gick inte att skapa valv ”${ payload.content.name }”"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Valv “${ vaultData.name }“ kunde inte skapas"
+        "Valv ”${ vaultData.name }” kunde inte skapas"
       ],
       "Vault name does not match": [
         "Valvnamn matchar inte"
@@ -1594,10 +1594,10 @@
         "Fel reservlösenord"
       ],
       "Wrong extra password": [
-        "Fel extralösenord"
+        "Fel extra lösenord"
       ],
       "Wrong password": [
-        "Fel lösenord"
+        "Lösenordet är fel."
       ],
       "Wrong PIN code. Try again.": [
         "Fel PIN-kod. Försök igen."
@@ -1634,7 +1634,7 @@
     },
     "Feature": {
       "Integrated 2FA authenticator": [
-        "Integrerad 2FA-autentisering"
+        "Integrerad 2FA-autentiserare"
       ],
       "Unlimited hide-my-email aliases": [
         "Obegränsat antal hide-my-email-alias"
@@ -1675,7 +1675,7 @@
         "Kilobyte"
       ],
       "Megabyte": [
-        "Kilobyte",
+        "Megabyte",
         "Megabyte"
       ],
       "Terabyte": [
@@ -1748,7 +1748,7 @@
         "${ PASS_APP_NAME } kommer alltid vara åtkomlig"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
-        "${ PASS_APP_NAME } kommer visa objektets favicon via ${ BRAND_NAME } anonymiserade bildproxy."
+        "${ PASS_APP_NAME } kommer visa objektets favicon via den anonymiserade bildproxyn från ${ BRAND_NAME }."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
         "${ PASS_APP_NAME } kommer följa ditt systemtema."
@@ -1767,7 +1767,7 @@
       ],
       "${ payload.count } invite successfully sent": [
         "${ payload.count } inbjudan skickad",
-        "${ payload.count } inbjudningar skickat"
+        "${ payload.count } inbjudningar skickade"
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
         "${ PROTON_SENTINEL_NAME } inaktiverades"
@@ -1827,10 +1827,10 @@
         "Åtkomst till ${ PASS_APP_NAME } kommer kräva ditt fingeravtryck eller enhetens PIN-kod."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Åtkomsttoken ”${ action.token.Name }” har löpt ut. Om den är borttagen kommer den inte längre att visas."
+        "Åtkomsttoken ”${ action.token.Name }” har redan löpt ut. Om den tas bort kommer den inte längre att visas."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
-        "Åtkomsttoken “${ action.token.Name }“ kommer att sluta fungera omedelbart. Denna åtgärd kan inte ångras."
+        "Åtkomsttoken ”${ action.token.Name }” kommer att sluta fungera omedelbart. Denna åtgärd kan inte ångras."
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Åtkomsttoken, som används tillsammans med ${ passCliLink }, gör att du kan automatisera CI/CD eller ge din AI-agent begränsad åtkomst till vad den behöver för att köra sitt jobb."
@@ -1848,28 +1848,28 @@
         "Efter att du har bekräftat behöver du acceptera en begäran om behörighet för ${ PASS_APP_NAME }."
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
-        "Efter att ha lyckats importera dina data kan du ta bort CSV-filen som innehåller dina lösenord för säkerhet."
+        "När du har importerat dina data kan du ta bort CSV-filen med dina lösenord av säkerhetsskäl."
       ],
       "Alert restored": [
         "Varningen återställd"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "Alias ​​inaktiverat. Du kommer inte längre att få e-post skickat till ${ item.aliasEmail }"
+        "Alias inaktiverat. Du kommer inte längre att få e-post skickad till ${ item.aliasEmail }"
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "Alias ​​aktiverat. Du kan nu ta emot e-post skickat till ${ item.aliasEmail }"
+        "Alias aktiverat. Du kan nu ta emot e-post skickad till ${ item.aliasEmail }"
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
         "Alias-synkronisering mellan dina ${ BRAND_NAME } och SimpleLogin-konton är aktiv."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Alias ​​i papperskorg kommer fortsätta vidarebefordra e-post. Om du vill sluta ta emot e-post på denna adress, inaktivera den istället."
+        "Alias i papperskorg kommer fortsätta vidarebefordra e-post. Om du vill sluta ta emot e-post på denna adress, inaktivera den istället."
       ],
       "Aliases out of sync (${ aliasCount })": [
         "Ej synkroniserade alias (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Alias med anpassade domäner övervakas inte, lägg till dem som en anpassad e-post för övervakning."
+        "Alias med anpassade domäner övervakas inte. Lägg till dem som en anpassad e-post för övervakning."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Alla alias som använder brevlådan ${ emailJSX } kommer också att tas bort."
@@ -1884,31 +1884,31 @@
         "Alla inaktiva säkra länkar togs bort"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Alla objekt från “${ payload.content.name }“ flyttades"
+        "Alla objekt från ”${ payload.content.name }” flyttades."
       ],
       "All items successfully moved": [
         "Alla objekt flyttades"
       ],
       "All trashed items permanently deleted": [
-        "Alla kastade objekt borttagna permanent"
+        "Alla objekt i papperskorgen har tagits bort permanent."
       ],
       "All trashed items successfully restored": [
-        "Alla kastade objekt återställda"
+        "Alla objekt i papperskorgen har återställts."
       ],
       "An item previously shared with you was removed.": [
         "Ett objekt som tidigare delats med dig togs bort."
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
-        "Är du säker på att du vill ta bort ${ emailJSX } från dina brevlådor?"
+        "Vill du verkligen ta bort ${ emailJSX } från dina brevlådor?"
       ],
       "Are you sure you want to remove the link?": [
-        "Är du säker på att du vill ta bort länken?"
+        "Vill du verkligen ta bort länken?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
         "Autoskapade alias ägs automatiskt av följande brevlådor:"
       ],
       "Auto-lock successfully disabled.": [
-        "Automatisk låsning inaktiverat."
+        "Automatiskt lås har inaktiverats."
       ],
       "automatically": [
         "automatiskt"
@@ -1920,7 +1920,7 @@
         "Mellan 60 (1 timme) och 525600 (1 år)"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Biometrisk lås har registrerats. Använd det för att låsa upp ${ PASS_APP_NAME }"
+        "Biometriskt lås har registrerats. Använd det för att låsa upp ${ PASS_APP_NAME }."
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
         "Biometri kommer att inaktiveras och måste aktiveras igen."
@@ -1935,10 +1935,10 @@
         "Skaffa en egen domän så slipper du köpa ännu en värdlösning för din e-post."
       ],
       "Built in 2FA authenticator": [
-        "Inbyggd 2FA-autentisering"
+        "Inbyggd 2FA-autentiserare"
       ],
       "By adding your domain, you can create aliases like hi@my-domain.com.": [
-        "Genom att lägga till din domän så kan du skapa alias som hi@my-domain.com."
+        "Genom att lägga till din domän kan du skapa alias som hi@my-domain.com."
       ],
       "Can be viewed": [
         "Kan visas"
@@ -1950,19 +1950,19 @@
         "Kan skapa, redigera och ta bort detta objekt."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Kan bevilja och återkalla åtkomst till detta objekt, och ta bort det."
+        "Kan bevilja och återkalla åtkomst till detta objekt och ta bort det."
       ],
       "Can grant and revoke access to this item.": [
         "Kan bevilja och återkalla åtkomst till detta objekt."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "Kan bevilja och återkalla åtkomst till detta valv, och ta bort det."
+        "Kan bevilja och återkalla åtkomst till detta valv och ta bort det."
       ],
       "Can grant and revoke access to this vault.": [
         "Kan bevilja och återkalla åtkomst till detta valv."
       ],
       "Can view items in this vault.": [
-        "Kan visa objekt i detta valv."
+        "Kan se objekt i detta valv."
       ],
       "Can view this item.": [
         "Kan visa detta objekt."
@@ -1971,7 +1971,7 @@
         "Avbruten av användare"
       ],
       "Check ignored": [
-        "Koll ignorerades"
+        "Kontrollen ignorerades."
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "Kontrollerar ${ compromised.progress.completed } av ${ compromised.progress.total } lösenord"
@@ -1980,7 +1980,7 @@
         "Välj hur du vill logga in"
       ],
       "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
-        "Välj valv för ”${ token.Name }” och ange behörighetsnivån Visare eller Redigerare för vart och ett. Administratörsbehörighet (i förekommande fall) visas i skrivskyddat läge."
+        "Välj valv för ”${ token.Name }” och ange behörighetsnivån Visare eller Redigerare för vart och ett. Behörighetsnivån Hanterare (i förekommande fall) visas i skrivskyddat läge."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Bekräfta ditt extralösenord för att fortsätta med att ta bort det."
@@ -1989,7 +1989,7 @@
         "Grattis, din åtkomst har bekräftats"
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Kontakta din administratör för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
+        "Kontakta din admin för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
       ],
       "Copied to clipboard": [
         "Kopierat till urklipp"
@@ -1998,19 +1998,19 @@
         "Kopierat till urklipp (löper ut om ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Kopiera markdown-texten nedan och skicka den till din AI-agent. Det här är den enda gången din token visas."
+        "Kopiera Markdown-texten nedan och skicka den till din AI-agent. Det här är den enda gången din token visas."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Kopiera denna token nu. Av säkerhetsskäl kommer den inte att visas igen."
       ],
       "Coupon successfully applied!": [
-        "Kupong tillämpad!"
+        "Kupongen har tillämpats."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "Skapa en token för att integrera ${ PASS_APP_NAME } med dina skript och verktyg."
       ],
       "Create contact illustration": [
-        "Skapa kontaktillustration"
+        "Illustration av hur en kontakt skapas"
       ],
       "Created ${ createdDate }": [
         "Skapat ${ createdDate }"
@@ -2019,7 +2019,7 @@
         "Skapad ${ time }."
       ],
       "Created item": [
-        "Skapade objekt"
+        "Skapat objekt"
       ],
       "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
         "CSV erbjuder ett smidigt format för att visa dina data. På grund av dess enkelhet kommer vissa uppgifter inte att inkluderas (anpassade fält, mappstruktur osv.). För en fullständig export rekommenderar vi att du använder ett annat format."
@@ -2040,7 +2040,7 @@
         "Borttagna objekt kommer att flyttas hit först"
       ],
       "Deleting \"${ payload.content.name }\"": [
-        "Tar bort “${ payload.content.name }“"
+        "Tar bort ”${ payload.content.name }”"
       ],
       "Didn't receive the code?": [
         "Fick du inte koden?"
@@ -2073,13 +2073,13 @@
         "Redigerare"
       ],
       "Email address successfully deleted from monitoring": [
-        "E-postadress borttagen från övervakning"
+        "E-postadressen har tagits bort från övervakningen."
       ],
       "Email address successfully excluded from monitoring": [
         "E-postadress exkluderad från övervakning"
       ],
       "Email address successfully included in monitoring": [
-        "E-postadress inkluderad i övervakning"
+        "E-postadressen har inkluderats i övervakningen."
       ],
       "Email headers illustration": [
         "Illustration av e-postrubriker"
@@ -2091,7 +2091,7 @@
         "E-post som skickas till dina alias vidarebefordras till dina brevlådor. Ett alias kan ha mer än en brevlåda, användbart för att dela ett alias mellan dig och dina vänner."
       ],
       "Emptying trash...": [
-        "Tömmer papperskorg …"
+        "Tömmer papperskorgen..."
       ],
       "Enable ${ PASS_SHORT_APP_NAME } beta": [
         "Aktivera ${ PASS_SHORT_APP_NAME } beta"
@@ -2103,19 +2103,19 @@
         "Aktivera offlineläge för att komma åt din ${ PASS_SHORT_APP_NAME }-data om du förlorar internetanslutningen eller om ${ BRAND_NAME }-servrar är oåtkomliga."
       ],
       "Enabling biometrics auto-lock": [
-        "Aktivera biometriskt autolås"
+        "Automatiskt lås med biometri aktiveras"
       ],
       "Enabling biometrics lock failed": [
-        "Aktivering av biometrisk lås misslyckades"
+        "Det gick inte att aktivera biometriskt lås."
       ],
       "Enabling desktop auto-lock": [
-        "Aktiverar automatisk låsning för stationär dator"
+        "Aktiverar automatiskt lås för stationär dator"
       ],
       "Enabling offline mode...": [
-        "Aktiverar offlineläge …"
+        "Aktiverar offlineläge…"
       ],
       "Enabling password auto-lock": [
-        "Aktiverar automatisk lösenordslåsning"
+        "Aktiverar automatiskt lösenordslås"
       ],
       "Enabling password lock failed": [
         "Aktivering av lösenordslås misslyckades"
@@ -2157,31 +2157,31 @@
         "Exporterar din data …"
       ],
       "Extra password successfully created": [
-        "Extralösenord skapat"
+        "Extra lösenord skapat"
       ],
       "Extra password successfully removed": [
-        "Extralösenord borttaget"
+        "Extra lösenord borttaget"
       ],
       "Failed updating your vault organization": [
-        "Misslyckades att uppdatera din valvorganisation"
+        "Det gick inte att uppdatera din valvorganisation"
       ],
       "Field hidden. You can still autofill it.": [
-        "Fält döljt. Du kan fortfarande autofylla det."
+        "Fältet är dolt. Du kan fortfarande autofylla det."
       ],
       "Fill in the CSV with your data": [
         "Fyll i CSV med dina data"
       ],
       "Folder \"${ payload.folder.name }\" created": [
-        "Mapp “${ payload.folder.name }“ skapad"
+        "Mapp ”${ payload.folder.name }” skapad"
       ],
       "Folder \"${ payload.folder.name }\" moved": [
-        "Mapp “${ payload.folder.name }“ flyttad"
+        "Mapp ”${ payload.folder.name }” flyttad"
       ],
       "Folder deleted": [
         "Mapp borttagen"
       ],
       "Folder renamed to \"${ payload.folder.name }\"": [
-        "Mapp omdöpt till '${ payload.folder.name }'."
+        "Mapp omdöpt till ”${ payload.folder.name }”"
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Följ dessa steg för att importera dina data med en generisk CSV:"
@@ -2197,7 +2197,7 @@
         "Av säkerhetsskäl måste din åtkomst bekräftas"
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
-        "Vidarebefordringsadress kopierat till urklipp. Skicka ett e-postmeddelande till denna adress så kommer ${ Email } ta emot den."
+        "Vidarebefordringsadressen har kopierats till urklipp. Skicka ett e-postmeddelande till denna adress så kommer ${ Email } att ta emot det."
       ],
       "Full data sync to improve app performance. Thank you for your patience.": [
         "Fullständig datasynkronisering för att förbättra appens prestanda. Tack för ditt tålamod."
@@ -2210,7 +2210,7 @@
         "Få ut det mesta av ${ PASS_APP_NAME } genom att skapa ett valv för varje team eller projekt."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
-        "Få obegränsade alias, njut av exklusiva funktioner och stöd oss ​​genom att prenumerera på Pass Plus."
+        "Få obegränsade alias, njut av exklusiva funktioner och stöd oss genom att prenumerera på Pass Plus."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
         "Få obegränsat antal alias, njut av exklusiva funktioner och lås upp alla premiumtjänster från ${ BRAND_NAME } genom att uppgradera till ${ unlimited }."
@@ -2237,13 +2237,13 @@
         "I ${ PASS_SHORT_APP_NAME } så är en objektanteckning krypterad med objektets krypteringsnyckel och endast användare med åtkomst till objektet kan se anteckningen. Inte ens ${ BRAND_NAME } eller SimpleLogin kan se den."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
-        "Installera ${ PASS_APP_NAME } för ${ browser.title } för att snabbt fylla i dina inloggningar automatiskt."
+        "Installera ${ PASS_APP_NAME } för ${ browser.title } för att snabbt autofylla dina inloggningar."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins. ": [
-        "Installera ${ PASS_APP_NAME } för ${ browser.title } för att snabbt fylla i dina inloggningar automatiskt. "
+        "Installera ${ PASS_APP_NAME } för ${ browser.title } för att snabbt autofylla dina inloggningar. "
       ],
       "Internet connection lost": [
-        "Internetanslutning förlorades"
+        "Internetanslutningen bröts"
       ],
       "Invitation sent": [
         "Inbjudan skickad"
@@ -2255,13 +2255,13 @@
         "Inbjudan borttagen"
       ],
       "Invite successfully resent": [
-        "Inbjudan skickad"
+        "Inbjudan skickad igen"
       ],
       "invites the group ${ name } to access items in": [
-        "bjuder in gruppen ${ name } att komma åt objekt i"
+        "bjuder in gruppen ${ name } att få åtkomst till objekt i"
       ],
       "invites you to access items in": [
-        "bjöd in dig för att komma åt objekt i detta valv"
+        "bjuder in dig att få åtkomst till objekt i"
       ],
       "iOS and Android Apps": [
         "Appar för iOS och Android"
@@ -2276,13 +2276,13 @@
         "Objekt ”${ payload.item.data.metadata.name }” uppdaterades"
       ],
       "Item history permanently deleted": [
-        "Objekthistorik permanent borttaget"
+        "Objekthistoriken har permanent tagits bort"
       ],
       "Item moved to trash": [
         "Objekt flyttat till papperskorg"
       ],
       "Item permanently deleted": [
-        "Objekt borttagen permanent"
+        "Objektet har tagits bort permanent."
       ],
       "Item restored": [
         "Objekt återställt"
@@ -2301,13 +2301,13 @@
         "Objekt flyttades"
       ],
       "Item successfully pinned": [
-        "Lyckades fästa objekt"
+        "Objektet har fästs"
       ],
       "Item successfully unpinned": [
-        "Objekt lossat"
+        "Objektet har lossats"
       ],
       "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
-        "Behåll tillgång till din ${ PASS_SHORT_APP_NAME } data när du är offline eller när ${ BRAND_NAME } servrar inte kan nås."
+        "Behåll åtkomsten till dina data i ${ PASS_SHORT_APP_NAME } när du är offline eller när servrarna hos ${ BRAND_NAME } inte kan nås."
       ],
       "Latest breach on ${ formattedDate }": [
         "Senaste intrång den ${ formattedDate }"
@@ -2319,7 +2319,7 @@
         "Lämnar objekt …"
       ],
       "Leaving vault...": [
-        "Lämnar valv …"
+        "Lämnar valvet..."
       ],
       "Let's get you started by creating your first item": [
         "Kom igång genom att skapa ditt första objekt"
@@ -2340,13 +2340,13 @@
         "Låg prioritet"
       ],
       "Manager": [
-        "Ägare"
+        "Hanterare"
       ],
       "me": [
         "jag"
       ],
       "Medium Priority": [
-        "Medium prioritet"
+        "Medelhög prioritet"
       ],
       "Members will lose access on ${ expirationDate }": [
         "Medlemmar kommer att förlora åtkomst den ${ expirationDate }"
@@ -2358,32 +2358,32 @@
         "Övervakningsinställningar uppdaterades"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Mer än en lösenordshanterare. ${ PASS_APP_NAME } skyddar ditt lösenord och din personliga e-postadress via e-postalias. Drivs av samma teknologi bakom ${ MAIL_APP_NAME }, din data är end-to-end-krypterad och är endast åtkomlig för dig."
+        "Mer än en lösenordshanterare. ${ PASS_APP_NAME } skyddar ditt lösenord och din personliga e-postadress via e-postalias. Med samma teknik som ligger bakom ${ MAIL_APP_NAME } är dina data end-to-end-krypterad och endast åtkomlig för dig."
       ],
       "Move ${ count } item": [
         "Flytta ${ count } objekt",
         "Flytta ${ count } objekt"
       ],
       "Moved item to trash": [
-        "Flyttade objekt till papperskorg"
+        "Flyttade objekt till Papperskorg"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "Flyttar alla objekt från “${ payload.content.name }“"
+        "Alla objekt flyttas från ”${ payload.content.name }”"
       ],
       "Moving an item to another vault will erase its secure links.": [
         "Om ett objekt flyttas till ett annat valv raderas dess säkra länkar."
       ],
       "Moving items": [
-        "Flyttar objekt"
+        "Objekt flyttas"
       ],
       "Moving items to another vault will erase their secure links.": [
         "Om du flyttar objekt till ett annat valv raderas deras säkra länkar."
       ],
       "Moving items to trash": [
-        "Flyttar objekt till papperskorg"
+        "Objekt flyttas till papperskorgen"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
-        "Behöver du skicka e-post till någon men vill inte att de ska se din e-postadress? Ställ in ett kontaktalias."
+        "Behöver du skicka e-post till någon men vill inte att de ska se din e-postadress? Konfigurera ett kontaktalias."
       ],
       "Never": [
         "Aldrig"
@@ -2431,8 +2431,8 @@
         "Onlineåtkomst till ${ PASS_APP_NAME } kommer kräva en PIN-kod. Du kommer att loggas ut efter 3 misslyckade försök."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
-        "Bara ${ count }objekt i \"${ folderName }\" kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
-        "Bara ${ count }objekt i \"${ folderName }\" kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
+        "Bara ${ count } objekt i ”${ folderName }” kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
+        "Bara ${ count } objekt i ”${ folderName }” kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas.",
@@ -2442,7 +2442,7 @@
         "Endast alias visas"
       ],
       "Only applies to non-admin members. Admins keep their access indefinitely.": [
-        "Tillämpas endast för medlemmar som inte är administratörer. Administratörer behåller sin åtkomst på obestämd tid."
+        "Gäller endast medlemmar som inte är admin. Admin behåller åtkomsten på obestämd tid."
       ],
       "Only cards are shown": [
         "Endast kort visas"
@@ -2457,7 +2457,7 @@
         "Endast inloggningar visas"
       ],
       "Only notes are shown": [
-        "Endast anteckningar visas"
+        "Endast anteckningar visas."
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Endast tokens som löpt ut under de senaste 30 dagarna visas. Äldre tokens tas bort automatiskt."
@@ -2469,7 +2469,7 @@
         "Valfritt. Välj valv och tilldela en roll för varje: ”Visare” har endast behörighet att läsa; ”Redigerare” kan skapa, redigera och ta bort objekt men kan inte dela valv eller hantera medlemmar. Du kan ändra detta senare."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
-        "Våra varningar prioriterar säkerhet. Om du inte känner igen någon av intrångsinformationen kan du lugnt ignorera denna rapport."
+        "Våra varningar prioriterar säkerhet. Om du inte känner igen något av intrångsinformationen kan du lugnt ignorera denna rapport."
       ],
       "Owner": [
         "Ägare"
@@ -2478,13 +2478,13 @@
         "Äganderätten har överförts. Du är inte längre ägare till detta valv."
       ],
       "Pass Plus trial": [
-        "Pass Plus provperiod"
+        "Pass Plus-provperiod"
       ],
       "Password hidden. You can still autofill it.": [
-        "Lösenord döljt. Du kan fortfarande autofylla det."
+        "Lösenordet är dolt. Du kan fortfarande autofylla det."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Lösenordslås har registrerats. Använd den för att låsa upp ${ PASS_APP_NAME }"
+        "Lösenordslås har registrerats. Använd det för att låsa upp ${ PASS_APP_NAME }"
       ],
       "Passwords hidden": [
         "Lösenord dolda"
@@ -2497,13 +2497,13 @@
         "Pausad"
       ],
       "Permanently deleting selected items": [
-        "Tar bort markerade objekt permanent"
+        "Markerade objekt tas bort permanent"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "PIN-kod registrerad. Använd den för att låsa upp ${ PASS_APP_NAME }"
       ],
       "Pinning item...": [
-        "Fäster objekt …"
+        "Fäster objekt…"
       ],
       "Please check your spam folder or try resending the code.": [
         "Kontrollera din skräppostmapp eller försök att skicka koden igen."
@@ -2527,7 +2527,7 @@
         "Bekräfta ditt reservlösenord för att aktivera offlineläge"
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Bekräfta ditt reservlösenord för att exportera din ${ PASS_APP_NAME }-data"
+        "Bekräfta ditt reservlösenord för att exportera dina ${ PASS_APP_NAME }-data"
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
         "Bekräfta ditt reservlösenord för att avregistrera ditt nuvarande lås."
@@ -2548,13 +2548,13 @@
         "Bekräfta ditt extra lösenord för att aktivera offlineläge"
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
-        "Bekräfta ditt extralösenord för att exportera din ${ PASS_APP_NAME }-data"
+        "Bekräfta ditt extra lösenord för att exportera din ${ PASS_APP_NAME }-data."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
         "Bekräfta ditt extralösenord för att avregistrera ditt nuvarande lås."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Bekräfta ditt extralösenord för att uppdatera tiden för automatisk låsning."
+        "Bekräfta ditt extra lösenord för att uppdatera tiden för automatiskt lås."
       ],
       "Please confirm your password": [
         "Bekräfta ditt lösenord"
@@ -2602,16 +2602,16 @@
         "Överväg att lämna en recension."
       ],
       "Please contact your administrator": [
-        "Kontakta din administratör"
+        "Kontakta din administratör."
       ],
       "Please do not close this window": [
         "Stäng inte detta fönster"
       ],
       "Please enter your current PIN code to continue": [
-        "Ange din nuvarande PIN-kod för att fortsätta"
+        "Ange din nuvarande PIN-kod för att fortsätta."
       ],
       "Please follow the steps below to set up your domain.": [
-        "Följ stegen nedan för att ställa in din domän."
+        "Följ stegen nedan för att konfigurera din domän."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
         "Håll det här fönstret öppet medan dina data importeras. Denna process kan ta några minuter."
@@ -2623,7 +2623,7 @@
         "Observera att när aliaset väl har tagits bort kan det inte återställas. Kanske vill du inaktivera aliaset istället?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Observera att när aliaset väl har tagits bort kan det inte återställas. Alias är redan inaktiverat och kommer inte vidarebefordra e-post till din brevlåda"
+        "Observera att när aliaset väl har tagits bort kan det inte återställas. Aliaset är redan inaktiverat och kommer inte vidarebefordra e-post till din brevlåda."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "Använd fullständig domänsökväg, t.ex. min-domän.se eller min-underdomän.min-domän.se om du använder en underdomän."
@@ -2638,7 +2638,7 @@
         "Sorterat efter fält (titel först, sedan användarnamn eller e-post, webbplats, anteckningar) och matchningsprecision (exakt, börjar med, innehåller)."
       ],
       "Read item": [
-        "Läs objekt"
+        "Läste objekt"
       ],
       "Reconnect": [
         "Anslut igen"
@@ -2662,25 +2662,25 @@
         "Registrering av PIN-lås misslyckades"
       ],
       "Removing all inactive secure links...": [
-        "Tar bort alla inaktiva säkra länkar …"
+        "Tar bort alla inaktiva säkra länkar…"
       ],
       "Removing extra password...": [
         "Tar bort extralösenord…"
       ],
       "Removing secure link...": [
-        "Tar bort säker länk …"
+        "Tar bort säker länk…"
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "Återställning av historik kommer att ta bort alla tidigare versioner permanent och kan inte ångras."
+        "Återställning av historik kommer att permanent ta bort alla tidigare versioner av objektet och kan inte ångras."
       ],
       "Restored item from trash": [
         "Återställde objekt från papperskorg"
       ],
       "Restoring items from trash": [
-        "Återställer objekt från papperskorg"
+        "Objekt återställs från papperskorgen"
       ],
       "Restoring trashed items...": [
-        "Återställer kastade objekt …"
+        "Återställer objekt i papperskorgen..."
       ],
       "Scan to download": [
         "Skanna för att ladda ner"
@@ -2707,7 +2707,7 @@
         "Markerade objekt togs bort permanent"
       ],
       "Selected items successfully moved to trash": [
-        "Markerade objekt flyttades till papperskorg"
+        "Markerade objekt flyttades till papperskorgen."
       ],
       "Selected items successfully restored from trash": [
         "Markerade objekt återställda från papperskorg"
@@ -2716,10 +2716,10 @@
         "Servrarna är otillgängliga"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servrarna kan inte nås. Försök igen om några minuter"
+        "Servrarna kan inte nås. Försök igen om några minuter."
       ],
       "Session timed out": [
-        "Session timeout"
+        "Sessionen har gått ut"
       ],
       "Set by your organization": [
         "Inställt av din organisation"
@@ -2728,7 +2728,7 @@
         "Inställningarna har uppdaterats"
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
-        "Dela alias med andra genom att lägga till deras inkorg som en vidarebefordrad brevlåda."
+        "Dela alias med andra genom att lägga till deras inkorg som brevlåda för vidarebefordran."
       ],
       "Share your logins and secure notes, with up to 10 people": [
         "Dela dina inloggningar och säkra anteckningar med upp till 10 personer"
@@ -2746,7 +2746,7 @@
         "Loggar in dig"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "En SimpleLogin-anteckning sparas på samma plats som aliasadresser och medan den skyddas med kryptering under vila så är den inte E2E-krypterad vilket betyder att vem som helst med tillgång till SimpleLogin-databasen kan läsa den."
+        "En SimpleLogin-anteckning lagras tillsammans med aliasadressen på samma plats och även om den skyddas av kryptering i vila är den inte end-to-end-krypterad, vilket innebär att alla som har tillgång till SimpleLogin-databasen kan läsa den."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Använd bara ${ emailBold } nästa gång du behöver ett alias: det kommer att skapas ${ automaticallyBold } första gången det tar emot ett e-postmeddelande. För att få mer finkornig kontroll så kan du också skapa ${ rulesHyperLink }."
@@ -2758,7 +2758,7 @@
         "Att starta ${ PASS_APP_NAME } offline kommer att kräva ditt ${ BRAND_NAME }-lösenord."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
-        "Att starta ${ PASS_APP_NAME } offline kommer att kräva ditt backup-lösenord."
+        "Att starta ${ PASS_APP_NAME } offline kommer att kräva ditt reservlösenord."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
         "Att starta ${ PASS_APP_NAME } offline kommer att kräva ditt extra lösenord."
@@ -2773,7 +2773,7 @@
         "Objekt har lämnats"
       ],
       "Successfully left the vault": [
-        "Valv har lämnats"
+        "Du har lämnat valvet."
       ],
       "Successfully synced all vaults": [
         "Alla valv synkroniserade"
@@ -2818,11 +2818,11 @@
         "Extralösenordet kommer att krävas för att använda ${ PASS_APP_NAME }. Det fungerar som ett extra lösenord utöver ditt ${ BRAND_NAME }-lösenord."
       ],
       "The folder is already here": [
-        "Mappen är redan här"
+        "Mappen är redan här."
       ],
       "The following ${ totalIgnored } item could not be imported:": [
         "Följande ${ totalIgnored } objekt kunde inte importeras:",
-        "Följande ${ totalIgnored } objekten kunde inte importeras:"
+        "Följande ${ totalIgnored } objekt kunde inte importeras:"
       ],
       "The group is invited to a vault.": [
         "Gruppen är inbjuden till ett valv."
@@ -2831,7 +2831,7 @@
         "Den säkra länken har tagits bort"
       ],
       "The sign in was not confirmed in time.": [
-        "Inloggningen bekräftades inte i tid"
+        "Inloggningen bekräftades inte i tid."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "Texten du försöker klistra in är längre än den högsta tillåtna längden på ${ maxLength } tecken."
@@ -2843,28 +2843,28 @@
         "Sedan kan du gå till ${ url } för att kopiera instruktionerna som ska skickas till din AI-agent."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Denna export kommer vara okrypterad och alla som har åtkomst till din exporterade fil kommer att kunna se dina lösenord. Av säkerhetsskäl, ta bort den när du är klar med den."
+        "Denna export kommer att vara okrypterad och alla som har åtkomst till din exporterade fil kommer att kunna se dina lösenord. Av säkerhetsskäl bör du ta bort den när du är klar med den."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Denna funktion är för närvarande experimentell på Linux. Se till att ditt system är uppdaterat."
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Denna funktion stöds inte i ditt paket. Kontakta din administratör för att få åtkomst."
+        "Denna funktion stöds inte i ditt paket. Kontakta din admin för att få åtkomst."
       ],
       "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
-        "Denna funktion stöds inte i ditt paket. Uppgradera för att låsa upp det för din organisation."
+        "Denna funktion stöds inte i ditt paket. Uppgradera för att låsa upp den för din organisation."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
-        "Denna funktion kräver att ${ PASS_APP_NAME }-appen för stationär dator är installerad och körs under inställning."
+        "Denna funktion kräver att ${ PASS_APP_NAME }-skrivbordsappen är installerad och körs under konfigureringen."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
         "Detta objekt delas för närvarande inte med någon. Bjud in människor att dela det med andra."
       ],
       "This mailbox will use your previous email.": [
-        "Denna brevlåda kommer använda din tidigare e-post."
+        "Denna brevlåda kommer att använda din tidigare e-post."
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
-        "Detta tillämpas bara på läsare. Redaktörer och administratörer kan alltid se lösenord."
+        "Detta gäller bara läsare. Redaktörer och admin kan alltid se lösenord."
       ],
       "This operation is irreversible.": [
         "Denna åtgärd är oåterkallelig."
@@ -2882,7 +2882,7 @@
         "Denna inställning är inaktiverad på organisationsnivå"
       ],
       "This setting is enforced by your organization": [
-        "Denna inställning tvingas av din organisation"
+        "Din organisation har påtvingat den här inställningen"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Detta valv delas för närvarande inte med någon. Bjud in människor att dela det med andra."
@@ -2894,7 +2894,7 @@
         "Detta kommer avvisa enheten **${ name }** som försökte logga in på ditt ${ BRAND_NAME }-konto den **${ date }**."
       ],
       "This will reload the application.": [
-        "Detta kommer ladda om applikationen."
+        "Detta kommer att ladda om applikationen."
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
         "För att fortsätta ta emot e-post, överför dessa alias till en annan brevlåda:"
@@ -2903,13 +2903,13 @@
         "För att hålla din personliga e-postadress dold kan du skapa en aliaskontakt som maskerar din adress."
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "För att migrera data från en annan lösenordshanterare, gå till lösenordshanteraren, exportera din data och ladda sedan upp den till ${ PASS_APP_NAME }. När din data har importerats, ta bort den exporterade filen."
+        "För att migrera data från en annan lösenordshanterare går du till lösenordshanteraren, exporterar din data och laddar sedan upp den till ${ PASS_APP_NAME }. När din data har importerats tar du bort den exporterade filen."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "För att granska dina importerade data, klicka på ${ PASS_APP_NAME }-ikonen i din webbläsares verktygsfält."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
-        "För att ställa in upplåsning med biometri kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet."
+        "För att konfigurera biometrisk upplåsning kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "För att konfigurera upplåsning med biometri kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet. När du har accepterat den kommer tillägget att laddas om. Öppna den här sidan igen efteråt."
@@ -2921,13 +2921,13 @@
         "Prova nya ${ BRAND_NAME }-funktioner, uppdateringar och produkter innan de släpps för allmänheten."
       ],
       "Unable to copy to clipboard": [
-        "Kan inte kopiera till urklipp"
+        "Det gick inte att kopiera till urklipp."
       ],
       "Unconfigured": [
         "Okonfigurerad"
       ],
       "Unlimited aliases, 2FA, dark web monitor": [
-        "Obegränsade alias, 2FA, övervakning av mörka webben"
+        "Obegränsade alias, 2FA, övervakning av den mörka webben"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Obegränsade hide-my-email-alias och avancerad aliashantering"
@@ -2951,7 +2951,7 @@
         "lås upp webbläsartillägget"
       ],
       "Unpinning item...": [
-        "Lossar objekt …"
+        "Lossar objekt…"
       ],
       "Unverified": [
         "Overifierad"
@@ -2961,13 +2961,13 @@
         "Uppdaterade ${ updated } av ${ payload.targetCount } medlemmar"
       ],
       "Updated item": [
-        "Uppdaterade objekt"
+        "Uppdaterat objekt"
       ],
       "Updating vault organization...": [
         "Uppdaterar valvorganisation …"
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Uppgradera nu för att låsa upp premiumfunktioner"
+        "Uppgradera för att låsa upp premiumfunktioner"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Uppgradera till ${ PASS_APP_NAME } Plus för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
@@ -2985,7 +2985,7 @@
         "Användarens åtkomst uppdaterad"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Valv “${ payload.content.name }“ borttaget"
+        "Valvet ”${ payload.content.name }” har tagits bort."
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
         "Valv ”${ payload.share.content.name }” skapades"
@@ -2994,13 +2994,13 @@
         "Valv ”${ payload.share.content.name }” uppdaterades"
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "Valv “${ share.content.name }“ togs bort."
+        "Valv ”${ share.content.name }” togs bort."
       ],
       "Vault access granted": [
         "Valvåtkomst beviljad"
       ],
       "Vault organization successfully updated": [
-        "Valvorganisation framgångsrikt uppdaterad"
+        "Valvorganisationen har uppdaterats"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
         "Valvdelning: ${ vaultMembersCount } medlem",
@@ -3013,7 +3013,7 @@
         "Läsare"
       ],
       "Viewers can still autofill. They can't however see or copy passwords.": [
-        "Läsare kan fortfarande fylla i automatiskt. De kan dock inte se eller kopiera lösenord."
+        "Läsare kan fortfarande använda autofyll. De kan dock inte se eller kopiera lösenord."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problem att synkronisera data till ditt lokala lagringsutrymme. Se till att du har tillräckligt med diskutrymme för att ${ PASS_SHORT_APP_NAME } ska fungera smidigt."
@@ -3029,13 +3029,13 @@
         "Vi har skickat en verifieringskod till ${ email }. Ange den nedan:"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "När du skapar/redigerar en inloggning på ${ PASS_APP_NAME } kommer inmatning 'användarnamn' alltid vara synligt."
+        "När du skapar eller redigerar en inloggning i ${ PASS_APP_NAME } visas alltid fältet ”användarnamn”."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "När det är aktiverat kan du fortfarande komma åt din ${ PASS_SHORT_APP_NAME }-data om du förlorar internetanslutningen eller om ${ BRAND_NAME }-servrar är oåtkomliga."
       ],
       "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
-        "Vid flyttning av objekt mellan valv kommer vi att bevara upp till de senaste 50 ändringarna som gjorts av varje objekt."
+        "Vid flyttning av objekt mellan valv bevaras upp till de senaste 50 ändringarna som gjorts på varje objekt."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "När du skickar ett e-postmeddelande från detta alias kommer e-postmeddelandet att visa ${ emailSender } som avsändare."
@@ -3050,19 +3050,19 @@
         "Du kan också definiera en PIN-kod för att låsa upp ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu använda ditt ${ BRAND_NAME }-lösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
+        "Du kan nu använda ditt ${ BRAND_NAME }-lösenord för att få åtkomst till ${ PASS_SHORT_APP_NAME } offline"
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu använda ditt reservlösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
+        "Du kan nu använda ditt reservlösenord för att få åtkomst till ${ PASS_SHORT_APP_NAME } offline"
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu använda ditt extra lösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
+        "Du kan nu använda ditt extra lösenord för att få åtkomst till ${ PASS_SHORT_APP_NAME } offline"
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Du kan nu använda ditt andra lösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
+        "Du kan nu använda ditt andra lösenord för att få åtkomst till ${ PASS_SHORT_APP_NAME } offline"
       ],
       "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
-        "Du kan ställa in offlineläget när som helst i ${ PASS_APP_NAME } inställningar"
+        "Du kan konfigurera offlineåtkomst när som helst i inställningarna för ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan inte ändra brevlådorna för detta alias."
@@ -3076,10 +3076,10 @@
         "Du har ${ daysRemaining } dagar kvar att prova dessa och andra premiumfunktioner."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "Du har överskridit antalet valv inkluderat i din prenumeration. Objekt kan endast flyttas till dina två första valv. För att flytta objekt mellan alla valv, uppgradera din prenumeration."
+        "Du har överskridit antalet valv som ingår i din prenumeration. Objekt kan endast flyttas till dina två första valv. För att flytta objekt mellan alla valv, uppgradera din prenumeration."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "Du har överskridit antalet valv inkluderat i din prenumeration. Nya objekt kan endast skapas i dina två första valv. För att skapa nya objekt i alla valv, uppgradera din prenumeration."
+        "Du har överskridit antalet valv som ingår i din prenumeration. Nya objekt kan endast skapas i dina två första valv. För att skapa nya objekt i alla valv, uppgradera din prenumeration."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
         "Du har nått gränsen för alias du kan skapa. Skapa ett obegränsat antal alias när du uppgraderar din prenumeration."
@@ -3097,22 +3097,22 @@
         "Du kan stänga denna flik."
       ],
       "You may need to grant accessibility permission to ${ PASS_APP_NAME }.": [
-        "Du kan behöva bevilja åtkomstbehörighet till ${ PASS_APP_NAME }."
+        "Du kan behöva bevilja ${ PASS_APP_NAME } hjälpmedelsbehörighet."
       ],
       "You need a vault with edit permission before you can import items.": [
         "Du behöver ett valv med redigeringsbehörighet innan du kan importera objekt."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
-        "Du har inte längre åtkomst till vissa valv eller objekt eftersom din grupp ${ groupName }s åtkomst togs bort."
+        "Du har inte längre åtkomst till vissa valv eller objekt eftersom åtkomsten för din grupp ${ groupName } togs bort."
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
-        "Du har nu åtkomst till “Objekt ${ itemName }“ eftersom din grupp ${ groupName } har beviljats åtkomst."
+        "Du har nu åtkomst till ”Objekt ${ itemName }” eftersom din grupp ${ groupName } har beviljats åtkomst."
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "Du har nu åtkomst till “Valv ${ vaultName }“ eftersom din grupp ${ groupName } har beviljats åtkomst."
+        "Du har nu åtkomst till ”Valv ${ vaultName }” eftersom din grupp ${ groupName } har beviljats åtkomst."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "Du kommer att kunna anpassade dina domäninställningar (catch-all e-postalias, standardvisningsnamn, namn för alias, etc...) efter verifiering av domänen."
+        "Du kommer att kunna anpassa dina domäninställningar (catch-all-e-postalias, standardvisningsnamn för alias m.m.) efter verifiering av domänen."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "Du kommer bli utloggad och måste logga in igen på alla dina andra enheter."
@@ -3136,7 +3136,7 @@
         "Du kommer inte längre att ha åtkomst till delning, 2FA, kreditkort och andra avancerade funktioner i ${ PASS_APP_NAME }"
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
-        "Du kommer använda denna PIN-kod för att låsa upp ${ PASS_APP_NAME } när den låses automatiskt efter en period av inaktivitet."
+        "Du kommer att använda denna PIN för att låsa upp ${ PASS_APP_NAME } när den låses automatiskt efter en period av inaktivitet."
       ],
       "You're invited to a vault.": [
         "Du är inbjuden till ett valv."
@@ -3160,7 +3160,7 @@
         "Din organisation tillåter inte användning av 2FA-koder som lagras i ${ PASS_APP_NAME }"
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Din organisation tillåter inte användning av lösenordsnycklar som lagras i ${ PASS_APP_NAME }"
+        "Din organisation tillåter inte användning av passnycklar som lagras i ${ PASS_APP_NAME }"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Din organisation kräver att du säkrar din åtkomst till ${ PASS_APP_NAME }"
@@ -3225,7 +3225,7 @@
         "${ months } månader"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "${ PASS_SHORT_APP_NAME }-Övervakning"
+        "${ PASS_SHORT_APP_NAME }-övervakning"
       ],
       "${ PASS_SHORT_APP_NAME } version": [
         "${ PASS_SHORT_APP_NAME }-version"
@@ -3412,10 +3412,10 @@
         "Inbyggd 2FA"
       ],
       "Capital letters (A-Z)": [
-        "Versaler (A–Ö)"
+        "Versaler (A-Z)"
       ],
       "Capitalize": [
-        "Kapitalisera"
+        "Stor begynnelsebokstav"
       ],
       "Card": [
         "Kort"
@@ -3460,10 +3460,10 @@
         "Bekräfta valvnamn"
       ],
       "Contact created ${ time } ago.": [
-        "Kontakt skapat för ${ time } sedan."
+        "Kontakt skapad för ${ time } sedan."
       ],
       "Contact details": [
-        "Kontaktdetaljer"
+        "Kontaktuppgifter"
       ],
       "Contacts": [
         "Kontakter"
@@ -3520,7 +3520,7 @@
         "Anpassad"
       ],
       "Custom date…": [
-        "Anpassat datum …"
+        "Anpassat datum…"
       ],
       "Custom expiration (minutes)": [
         "Anpassad utgång (minuter)"
@@ -3544,7 +3544,7 @@
         "Enhet"
       ],
       "Display": [
-        "Visa"
+        "Visning"
       ],
       "Display name": [
         "Visningsnamn"
@@ -3631,7 +3631,7 @@
         "Extra fält"
       ],
       "Extra password": [
-        "Extralösenord"
+        "Extra lösenord"
       ],
       "Facebook account": [
         "Facebook-konto"
@@ -3694,7 +3694,7 @@
         "Kom igång"
       ],
       "Get the extension for your browser.": [
-        "Skaffa utökningen för din webbläsare."
+        "Skaffa tillägget för din webbläsare."
       ],
       "Hidden": [
         "Dolt"
@@ -3751,7 +3751,7 @@
         "Importerad från: "
       ],
       "Imported on : ": [
-        "Importerad den : "
+        "Importerad den: "
       ],
       "In 1 day": [
         "Om 1 dag"
@@ -3781,7 +3781,7 @@
         "Installera och fortsätt"
       ],
       "Install extension": [
-        "Installera utökning"
+        "Installera tillägg"
       ],
       "Invitations": [
         "Inbjudningar"
@@ -3826,7 +3826,7 @@
         "Senaste 2 veckorna"
       ],
       "Last month": [
-        "Förra månaden"
+        "Senaste månaden"
       ],
       "Last name": [
         "Efternamn"
@@ -3841,7 +3841,7 @@
         "Lär dig mer"
       ],
       "License": [
-        "Licens"
+        "Körkort"
       ],
       "License Key": [
         "Licensnyckel"
@@ -3871,13 +3871,13 @@
         "Brevlådor"
       ],
       "Make all admins": [
-        "Gör alla till administratörer"
+        "Gör alla till admin"
       ],
       "Make all editors": [
         "Gör alla till redigerare"
       ],
       "Make all managers": [
-        "Ge alla ägarbehörighet"
+        "Gör alla till hanterare"
       ],
       "Make all viewers": [
         "Gör alla till visare"
@@ -3946,7 +3946,7 @@
         "Aldrig"
       ],
       "Never fill on this exact URL": [
-        "Fyll aldrig på denna exakta URL"
+        "Fyll aldrig i på denna exakta URL"
       ],
       "New email": [
         "Ny e-post"
@@ -4012,7 +4012,7 @@
         "Överordnad domän och underdomäner (standard)"
       ],
       "Passkey": [
-        "Passkey"
+        "Passnyckel"
       ],
       "Passphrase": [
         "Lösenfras"
@@ -4093,7 +4093,7 @@
         "Programnamn"
       ],
       "Protect ${ PASS_APP_NAME } with an extra password": [
-        "Skydda ${ PASS_APP_NAME } med ett extralösenord"
+        "Skydda ${ PASS_APP_NAME } med ett extra lösenord"
       ],
       "Public domain": [
         "Offentlig domän"
@@ -4108,13 +4108,13 @@
         "Senaste"
       ],
       "Record Number": [
-        "Postnummer"
+        "Journalnummer"
       ],
       "Reddit handle": [
         "Reddit-användarnamn"
       ],
       "Regular expression": [
-        "Vanligt uttryck"
+        "Reguljärt uttryck"
       ],
       "Relevant": [
         "Relevant"
@@ -4162,7 +4162,7 @@
         "Se översikt över medlemmar och behörigheter"
       ],
       "Seed Phrase": [
-        "Säkerhetsfras"
+        "Seed-fras"
       ],
       "Select a date": [
         "Välj ett datum"
@@ -4177,7 +4177,7 @@
         "Välj föredraget språk"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "Välj valvet där SimpleLogin-alias kommer att importeras till"
+        "Välj valvet som SimpleLogin-aliasen ska importeras till"
       ],
       "Select theme": [
         "Välj tema"
@@ -4189,7 +4189,7 @@
         "Välj ditt tema"
       ],
       "Selected": [
-        "Valda"
+        "Vald"
       ],
       "Server": [
         "Server"
@@ -4219,16 +4219,16 @@
         "Visa webbplatsens favicon"
       ],
       "Social security": [
-        "Social säkerhet"
+        "Personnummer"
       ],
       "Social Security": [
-        "Social säkerhet"
+        "Social Security-nummer"
       ],
       "Social security number": [
         "Personnummer"
       ],
       "Software license": [
-        "Programvarulicens"
+        "Mjukvarulicens"
       ],
       "Special characters (!&*)": [
         "Specialtecken (!&*)"
@@ -4519,8 +4519,8 @@
         "Matchningsregel för jokerteckenmönster"
       ],
       "You can drag and drop the selected item to another vault": [
-        "Du kan dra och släppa det valda objektet till ett annat valv",
-        "Du kan dra och släppa de markerade objekten till ett annat valv"
+        "Du kan dra och släppa det valda objektet till ett annat valv.",
+        "Du kan dra och släppa de markerade objekten till ett annat valv."
       ],
       "You selected ${ semiboldText } in this vault.": [
         "Du valde ${ semiboldText } i detta valv."
@@ -4540,7 +4540,7 @@
         "Företagspolicys"
       ],
       "File attachment": [
-        "Bifogad fil"
+        "Filbilaga"
       ],
       "Folders and subfolders": [
         "Mappar och undermappar"
@@ -4600,13 +4600,13 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "“${ file.name }“ kunde inte laddas upp."
+        "”${ file.name }” kunde inte laddas upp."
       ],
       "\"${ filename }\" could not be imported.": [
-        "“${ filename }“ kunde inte importeras."
+        "”${ filename }” kunde inte importeras."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "“${ filename }“ är för stora för att laddas upp. Den maximalt tillåtna storleken är (${ maxFileSizeInMB })"
+        "”${ filename }” är för stor för att laddas upp. Den maximalt tillåtna storleken är (${ maxFileSizeInMB })"
       ],
       "${ filesCount } file": [
         "${ filesCount } fil",
@@ -4640,7 +4640,7 @@
         "Exporterar filer"
       ],
       "Failed linking files to item": [
-        "Misslyckades länka filer till objekt"
+        "Det gick inte att länka filer till objekt"
       ],
       "File": [
         "Fil"
@@ -4658,10 +4658,10 @@
         "Inkludera filbilagor"
       ],
       "Not enough available storage space for the selected files.": [
-        "Inte tillräckligt tillgängligt lagringsutrymme för de valda filerna."
+        "Det finns inte tillräckligt med tillgängligt lagringsutrymme för de valda filerna."
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
-        "När filen har raderats kan den fortfarande återställas från objektets historik."
+        "När filen har tagits bort kan den fortfarande återställas från objektets historik."
       ],
       "Open new window to upload files": [
         "Öppna nytt fönster för att ladda upp filer"
@@ -4691,7 +4691,7 @@
         "Denna funktion stöds inte i ditt paket. ${ upgradeLink }"
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Denna funktion stöds inte i ditt paket. Kontakta din administratör för att få åtkomst."
+        "Denna funktion stöds inte i ditt paket. Kontakta din admin för att få åtkomst."
       ],
       "Total files: ": [
         "Totalt antal filer: "
@@ -4750,7 +4750,7 @@
         "Lägg till SSID"
       ],
       "Add text": [
-        "Lägga till text"
+        "Lägg till text"
       ],
       "Alias Display Name": [
         "Aliasvisningsnamn"
@@ -4762,16 +4762,16 @@
         "t.ex. 60"
       ],
       "e.g. My automation script": [
-        "t.ex. “Mitt automatiseringsskript“"
+        "t.ex. Mitt automatiseringsskript"
       ],
       "E.g., ": [
-        "T.ex., "
+        "T.ex. "
       ],
       "Email address": [
         "E-postadress"
       ],
       "Enter a note...": [
-        "Ange en anteckning …"
+        "Ange en anteckning…"
       ],
       "Enter a prefix": [
         "Ange ett prefix"
@@ -4798,10 +4798,10 @@
         "MM/ÅÅ"
       ],
       "my-domain.com": [
-        "my-domain.com"
+        "min-domän.se"
       ],
       "Name displayed in emails": [
-        "Namn visad i e-post"
+        "Namn som visas i e-post"
       ],
       "Note from SimpleLogin": [
         "Anteckning från SimpleLogin"
@@ -4854,10 +4854,10 @@
         "Ange en URL för att kontrollera om den matchar den nuvarande regeln"
       ],
       "This URL will be blocked from autofill": [
-        "Denna URL kommer att blockeras från automatisk ifyllning"
+        "Denna URL kommer att blockeras från autofyll"
       ],
       "This URL will NOT be blocked from autofill": [
-        "Denna URL kommer INTE att blockeras från automatisk ifyllning"
+        "Denna URL kommer INTE att blockeras från autofyll"
       ],
       "URL doesn't match the rule": [
         "URL matchar inte regeln"
@@ -4882,7 +4882,7 @@
     },
     "sso": {
       "Approve or deny it now": [
-        "Godkänn eller neka det nu"
+        "Godkänn eller neka det"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Ange bekräftelsekoden vi skickade på din andra enhet."
@@ -4891,7 +4891,7 @@
         "Om du inte gjorde denna begäran, avbryt den nu."
       ],
       "Invalid confirmation code": [
-        "Ogiltig bekräftelsekod"
+        "Bekräftelsekoden är ogiltig."
       ],
       "No, it wasn’t me": [
         "Nej, det var inte jag"
@@ -4900,13 +4900,13 @@
         "Inloggning bekräftad"
       ],
       "Sign-in failed": [
-        "Inloggning misslyckades"
+        "Det gick inte att logga in."
       ],
       "Sign-in rejected": [
         "Inloggning avisad"
       ],
       "Sign-in rejection failure": [
-        "Misslyckades avisa inloggning"
+        "Det gick inte att avvisa inloggningen."
       ],
       "Sign-in requested on another device. Was it you?": [
         "Inloggning begärd på annan enhet. Var det du?"
@@ -4929,7 +4929,7 @@
         "Väntande aktivering"
       ],
       "Pending admin activation": [
-        "Väntande administratörsaktivering"
+        "Väntande admin-aktivering"
       ],
       "Rejected": [
         "Avvisad"
@@ -4957,7 +4957,7 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Synkronisering av alias aktiverat. SimpleLogin-alias kan ta lite tid att synkronisera"
+        "Aliassynkronisering har aktiverats. SimpleLogin-alias kan ta lite tid att synkronisera."
       ],
       "Catch-all setting successfully disabled": [
         "Catch-all-inställning inaktiverad"
@@ -4978,7 +4978,7 @@
         "Kontakt avblockerad"
       ],
       "Default domain successfully updated": [
-        "Standardbrevlåda uppdaterad"
+        "Standarddomän uppdaterad"
       ],
       "Default mailbox successfully updated": [
         "Standardbrevlåda uppdaterad"
@@ -4987,20 +4987,20 @@
         "Visningsnamn uppdaterat"
       ],
       "Domain ownership verified. You can now set up MX record.": [
-        "Domänägarskap verifierat. Du kan nu ställa in MX-post."
+        "Domänägarskap verifierat. Du kan nu konfigurera MX-post."
       ],
       "Domain successfully deleted": [
         "Domän borttagen"
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Domän verifierad. Din domän kan börja ta emot e-post och skapa alias"
+        "Domän verifierad. Din domän kan börja ta emot e-post och skapa alias."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
         "Objekt kan inte innehålla fler än ${ share.targetMaxMembers } användare.",
-        "Objekten kan inte innehålla fler än ${ share.targetMaxMembers } användare."
+        "Objekt kan inte innehålla fler än ${ share.targetMaxMembers } användare."
       ],
       "Mailbox change successfully cancelled": [
-        "Ändring av brevlåda avbröts framgångsrikt"
+        "Ändring av brevlåda har avbrutits."
       ],
       "Mailbox successfully deleted": [
         "Brevlåda borttagen"
@@ -5028,7 +5028,7 @@
         "Valv kan inte innehålla fler än ${ targetMaxMembers } användare."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "E-postverifiering skickat. Kontrollera din inkorg för att verifiera din brevlåda"
+        "Ett e-postmeddelande för verifiering har skickats. Kontrollera din inkorg för att verifiera din brevlåda."
       ]
     },
     "Theme": {
@@ -5044,12 +5044,12 @@
     },
     "Time unit for duration; displayed in the time picker": {
       "${ hours } h": [
-        "${ hours } timme",
-        "${ hours } timmar"
+        "${ hours } h",
+        "${ hours } h"
       ],
       "${ hoursInt }.5 h": [
-        "${ hoursInt }.5 t",
-        "${ hoursInt }.5 t"
+        "${ hoursInt }.5 h",
+        "${ hoursInt }.5 h"
       ],
       "${ minutes } min": [
         "${ minutes } min",
@@ -5081,7 +5081,7 @@
         "Åtkomstens utgång"
       ],
       "Access tokens are not included in your plan": [
-        "Åtkomsttokens är inte inkluderade i ditt paket"
+        "Åtkomsttoken är inte inkluderade i ditt paket"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Åtkomsttoken kräver ${ PASS_APP_NAME } Plus"
@@ -5096,7 +5096,7 @@
         "Aktivitet"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Aktivitet för “${ token.Name }“"
+        "Aktivitet för ”${ token.Name }”"
       ],
       "Add an account": [
         "Lägg till ett konto"
@@ -5120,10 +5120,10 @@
         "Alias"
       ],
       "Auto create/on the fly alias": [
-        "Autoskapat/på-språng-alias"
+        "Skapa alias automatiskt vid behov"
       ],
       "Auto-lock update": [
-        "Uppdatering av autolås"
+        "Uppdatering av automatiskt lås"
       ],
       "Blocked addresses": [
         "Blockerade adresser"
@@ -5141,13 +5141,13 @@
         "Webbläsarbehörighet krävs"
       ],
       "Cancel changing your email?": [
-        "Avbryt ändring av din e-post?"
+        "Vill du avbryta ändringen av din e-post?"
       ],
       "Change mailbox email": [
         "Ändra e-post för brevlåda"
       ],
       "Change your lock method": [
-        "Byt din låsmetod"
+        "Byt låsmetod"
       ],
       "Clear clipboard": [
         "Rensa urklipp"
@@ -5159,7 +5159,7 @@
         "Komprometterade lösenord"
       ],
       "Confirm extra password": [
-        "Bekräfta extralösenord"
+        "Bekräfta extra lösenord"
       ],
       "Confirm identity": [
         "Bekräfta identitet"
@@ -5210,7 +5210,7 @@
         "Anpassad e-postövervakning"
       ],
       "Custom emails": [
-        "Anpassad e-post"
+        "Anpassade e-postadresser"
       ],
       "Default": [
         "Standard"
@@ -5229,7 +5229,7 @@
         "Ta bort domän"
       ],
       "Delete folder \"${ name }\"?": [
-        "Ta bort mapp “${ name }“?"
+        "Ta bort mapp ”${ name }”?"
       ],
       "Delete mailbox": [
         "Ta bort brevlåda"
@@ -5244,7 +5244,7 @@
         "Visste du att?"
       ],
       "Discard changes?": [
-        "Ignorera ändringar?"
+        "Kasta ändringar?"
       ],
       "DKIM (Optional)": [
         "DKIM (valfritt)"
@@ -5256,7 +5256,7 @@
         "Domän"
       ],
       "Domain ownership verification": [
-        "Domänägarskapverifiering"
+        "Domänägarskapsverifiering"
       ],
       "Encrypted import": [
         "Krypterad import"
@@ -5307,7 +5307,7 @@
         "Historik"
       ],
       "Import - ${ date }": [
-        "Importera – ${ date }"
+        "Import – ${ date }"
       ],
       "Import to vault(s)": [
         "Importera till valv"
@@ -5325,7 +5325,7 @@
         "Information exponerad vid intrång"
       ],
       "Install extension": [
-        "Installera utökning"
+        "Installera tillägg"
       ],
       "Item": [
         "Objekt"
@@ -5379,18 +5379,18 @@
         "Ändrad"
       ],
       "Move \"${ folderName }\" to": [
-        "Flytta “${ folderName }“ till"
+        "Flytta ”${ folderName }” till"
       ],
       "Move ${ count } item to ${ target }": [
         "Flytta ${ count } objekt till ${ target }",
         "Flytta ${ count } objekt till ${ target }"
       ],
       "Move ${ trashedItemsCount } item to trash?": [
-        "Flytta ${ trashedItemsCount } objekt till papperskorg?",
-        "Flytta ${ trashedItemsCount } objekt till papperskorg?"
+        "Flytta ${ trashedItemsCount } objekt till papperskorgen?",
+        "Flytta ${ trashedItemsCount } objekt till papperskorgen?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Flytta alla objekt till “${ target }“?"
+        "Flytta alla objekt till ”${ target }”?"
       ],
       "Move all items?": [
         "Flytta alla objekt?"
@@ -5447,7 +5447,7 @@
         "Pass Monitor"
       ],
       "Passkey": [
-        "Passkey"
+        "Passnyckel"
       ],
       "Password Health": [
         "Lösenordshälsa"
@@ -5493,10 +5493,10 @@
         "Ta bort e-postadress?"
       ],
       "Remove extra password": [
-        "Ta bort extralösenord"
+        "Ta bort extra lösenord"
       ],
       "Remove secure link?": [
-        "Tar bort säker länk?"
+        "Ta bort säker länk?"
       ],
       "Rename folder": [
         "Byt namn på mapp"
@@ -5536,7 +5536,7 @@
         "Ställ in utgångstid"
       ],
       "Set extra password": [
-        "Ställ in extralösenord"
+        "Ställ in extra lösenord"
       ],
       "Set up 2FA for better security": [
         "Konfigurera 2FA för bättre säkerhet"
@@ -5545,7 +5545,7 @@
         "Konfigurera 2FA för mer säkerhet"
       ],
       "Set up offline access": [
-        "Ställ in offlineåtkomst"
+        "Konfigurera offlineåtkomst"
       ],
       "Settings": [
         "Inställningar"
@@ -5563,10 +5563,10 @@
         "Delad via"
       ],
       "Sign in timed out": [
-        "Inloggningen överskreds"
+        "Inloggningen tog för lång tid"
       ],
       "Signing you in": [
-        "Loggar in dig"
+        "Du loggas in"
       ],
       "Something went wrong": [
         "Något gick fel"
@@ -5602,7 +5602,7 @@
         "Överför ägarskap"
       ],
       "Trash empty": [
-        "Papperskorg tom"
+        "Papperskorgen är tom"
       ],
       "Unlock ${ brandNameJSX }": [
         "Lås upp ${ brandNameJSX }"
@@ -5617,13 +5617,13 @@
         "Uppdatering tillgänglig"
       ],
       "Upgrade to check for compromised passwords": [
-        "Uppgradera för att kontrollera efter komprometterade lösenord"
+        "Uppgradera för att kontrollera om lösenord har komprometterats"
       ],
       "Upgrade to check for inactive 2FAs": [
-        "Uppgradera för att kontrollera inaktiva 2FA"
+        "Uppgradera för att söka efter inaktiva 2FA:er"
       ],
       "Upgrade to check for reused passwords": [
-        "Uppgradera för att kontrollera efter återanvända lösenord"
+        "Uppgradera för att söka efter återanvända lösenord"
       ],
       "Upgrade your plan": [
         "Uppgradera ditt paket"
@@ -5638,7 +5638,7 @@
         "Valv delat med en grupp du administrerar"
       ],
       "Vault shared with you": [
-        "Valv delade med dig"
+        "Valv som har delats med dig"
       ],
       "Visible vaults": [
         "Synliga valv"
@@ -5686,13 +5686,13 @@
         "Din välkomstgåva"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
-        "Du håller på att ta bort ${ aliasCount } alias permanent.",
-        "Du håller på att ta bort ${ aliasCount } alias permanent."
+        "Du är på väg att permanent ta bort ${ aliasCount } alias.",
+        "Du är på väg att permanent ta bort ${ aliasCount } alias."
       ]
     },
     "Title_cloned_item": {
       "copy": [
-        "kopiera"
+        "kopia"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5731,11 +5731,11 @@
         "Lösenord måste innehålla minst ${ MIN_PASSWORD_LENGTH } tecken"
       ],
       "Section name cannot be empty": [
-        "Namn på sektion kan inte vara tom"
+        "Sektionsnamn kan inte vara tomt."
       ],
       "Try a shorter username (${ n } character max)": [
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)",
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)"
+        "Prova ett kortare användarnamn (max ${ n } tecken)",
+        "Prova ett kortare användarnamn (max ${ n } tecken)"
       ],
       "URL already exists": [
         "URL finns redan"
@@ -5758,20 +5758,20 @@
         "${ BRAND_NAME }-lösenord är obligatoriskt"
       ],
       "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
-        "${ count } mapp slogs samman med sin överordnade mapp eftersom dess maximala mappdjup uppnåddes.",
-        "${ count } mappar slogs samman med sin överordnade mapp eftersom deras maximala mappdjup uppnåddes."
+        "${ count } mapp slogs samman med sin överordnade mapp eftersom den maximala mappnivån uppnåddes.",
+        "${ count } mappar slogs samman med sin överordnade mapp eftersom den maximala mappnivån uppnåddes."
       ],
       "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
         "${ count } mapp importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
-        "${ count } mappar importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+        "${ count } mappar importerades inte eftersom deras överordnade mapp hade nått det maximala antalet undermappar. Deras objekt importerades till den närmaste tillgängliga mappen."
       ],
       "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
         "${ count } mapp importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
-        "${ count } mappar importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+        "${ count } mappar importerades inte eftersom detta valv har nått sin gräns för antal mappar. Deras objekt importerades till den närmaste tillgängliga mappen."
       ],
       "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
-        "Mappen ${ failed } kunde inte skapas. Dess objekt importerades till den närmaste tillgängliga mappen.",
-        "Mapparna ${ failed } kunde inte skapas. Deras objekt importerades till den närmaste tillgängliga mappen."
+        "${ failed } mapp kunde inte skapas. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "${ failed } mappar kunde inte skapas. Deras objekt importerades till den närmaste tillgängliga mappen."
       ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong } ger kraftfull kontroll, men ett enda fel kan göra att autofyll matchar och fyller i data på bedrägliga webbplatser eller nätfiske-webbplatser."
@@ -5780,25 +5780,25 @@
         "${ PASS_SHORT_APP_NAME } offlineläge inaktiverat."
       ],
       "2 consecutive dots are not allowed": [
-        "2 på varandra följande punkter är inte tillåtet"
+        "2 på varandra följande punkter är inte tillåtna"
       ],
       "A description of the problem is required": [
-        "En beskrivning av problemet är obligatoriskt"
+        "En beskrivning av problemet är obligatorisk"
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
-        "Åtkomstpollett skapades, men vissa behörigheter för valvet kunde inte tillämpas. Använd ”Hantera åtkomst till valv” för att försöka igen."
+        "Åtkomsttoken skapades, men vissa behörigheter för valvet kunde inte tillämpas. Använd ”Hantera åtkomst till valv” för att försöka igen."
       ],
       "Addresses already invited.": [
-        "Adresser är redan inbjudna."
+        "Adresserna är redan inbjudna."
       ],
       "Aliases in trash will continue forwarding emails.": [
-        "Alias ​​i papperskorgen kommer fortsätta vidarebefordra e-post."
+        "Alias i papperskorgen kommer att fortsätta vidarebefordra e-post."
       ],
       "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
         "Alla objekt i denna mapp, inklusive dess undermappar, kommer att tas bort. Du kan inte ångra denna åtgärd."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
-        "Alla dina kastade objekt kommer att tas bort permanent. Du kan inte ångra denna åtgärd."
+        "Alla dina objekt i papperskorgen kommer att tas bort permanent. Du kan inte ångra denna åtgärd."
       ],
       "An error occurred while exporting your data": [
         "Ett fel uppstod när dina data exporterades"
@@ -5807,36 +5807,36 @@
         "Ett fel uppstod vid importen av dina data."
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
-        "Är du säker på att du vill flytta ${ trashedItemsCount } objekt till papperskorg?",
-        "Är du säker på att du vill flytta ${ trashedItemsCount } objekt till papperskorg?"
+        "Vill du verkligen flytta ${ trashedItemsCount } objekt till papperskorgen?",
+        "Vill du verkligen flytta ${ trashedItemsCount } objekt till papperskorgen?"
       ],
       "Are you sure you want to permanently delete ${ deletedItemsCount } item?": [
-        "Är du säker på att du vill ta bort ${ deletedItemsCount } objekt permanent?",
-        "Är du säker på att du vill ta bort ${ deletedItemsCount } objekt permanent?"
+        "Vill du verkligen ta bort ${ deletedItemsCount } objekt permanent?",
+        "Vill du verkligen ta bort ${ deletedItemsCount } objekt permanent?"
       ],
       "Are you sure you want to permanently delete this item?": [
-        "Är du säker på att du vill ta bort detta objekt permanent?"
+        "Vill du verkligen ta bort det här objektet permanent?"
       ],
       "At least one email address is required": [
-        "Minst en e-postadress är obligatoriskt"
+        "Minst en e-postadress är obligatorisk."
       ],
       "Cannot contain a dot at the beginning": [
-        "Kan inte innehålla en punkt i början"
+        "Får inte innehålla en punkt i början"
       ],
       "Cannot contain a dot at the end": [
-        "Kan inte innehålla en punkt i slutet"
+        "Får inte innehålla en punkt i slutet"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "Kan inte hämta brevlådor för detta alias just nu"
+        "Det gick inte att hämta brevlådor för detta alias just nu"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
         "Varning: Du kommer inte att kunna komma åt ditt ${ PASS_APP_NAME }-konto om du tappar bort detta lösenord."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Kunde inte skapa valv “${ vaultName }“"
+        "Det gick inte att skapa valvet ”${ vaultName }”."
       ],
       "Could not send invitations to the following addresses:": [
-        "Kunde inte skicka inbjudningar till följande adresser:"
+        "Det gick inte att skicka inbjudningar till följande adresser:"
       ],
       "Coupon cannot be empty": [
         "Kupong kan inte vara tom"
@@ -5851,13 +5851,13 @@
         "Domän kan inte vara tom"
       ],
       "Duplicate email addresses.": [
-        "Dubbletter av e-postadresser."
+        "Det finns dubbletter av e-postadresser."
       ],
       "Email cannot be empty": [
         "E-post kan inte vara tom"
       ],
       "Email is required": [
-        "E-post är obligatoriskt"
+        "E-post är obligatorisk"
       ],
       "Empty note": [
         "Tom anteckning"
@@ -5875,16 +5875,16 @@
         "Extralösenord bör ha minst 8 tecken"
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "Misslyckades att skriva automatiskt. Se till att ${ PASS_APP_NAME } har nödvändiga behörigheter och försök igen (${ error })."
+        "Det gick inte att skriva automatiskt. Se till att ${ PASS_APP_NAME } har nödvändiga behörigheter och försök igen (${ error })."
       ],
       "Failed to load breaches.": [
-        "Misslyckades att ladda intrång."
+        "Det gick inte att ladda intrång."
       ],
       "Folder name is required": [
         "Mappnamn är obligatoriskt"
       ],
       "Identity could not be confirmed": [
-        "Identitet kunde inte bekräftas"
+        "Det gick inte att bekräfta identiteten."
       ],
       "Invalid alias prefix": [
         "Ogiltigt alias-prefix"
@@ -5896,10 +5896,10 @@
         "Ogiltig e-post"
       ],
       "Invalid email addresses.": [
-        "Ogiltiga e-postadresser."
+        "Det finns ogiltiga e-postadresser."
       ],
       "Inviting email addresses outside organization is not allowed.": [
-        "Det är inte tillåtet att bjuda in e-postadresser utanför organisation."
+        "Det är inte tillåtet att bjuda in e-postadresser utanför organisationen."
       ],
       "Maximum length is ${ maxLength } character": [
         "Maximal längd är ${ maxLength } tecken",
@@ -5915,7 +5915,7 @@
         "Flytta till papperskorg"
       ],
       "Moving the folder here would exceed the maximum folder nesting level": [
-        "Att flytta mappen hit skulle överskrida dess maximala mappdjup"
+        "Att flytta mappen hit skulle överskrida det maximala mappdjupet."
       ],
       "No items": [
         "Inga objekt"
@@ -5927,7 +5927,7 @@
         "Inga objekt matchar"
       ],
       "No password manager selected": [
-        "Ingen lösenordshanterare vald"
+        "Ingen lösenordshanterare har valts."
       ],
       "No QR code found. Make sure it is visible on the page and try again.": [
         "Ingen QR-kod hittades. Se till att den är synlig på sidan och försök igen."
@@ -5945,13 +5945,13 @@
         "Offline"
       ],
       "Once synced, deleting aliases in ${ PASS_SHORT_APP_NAME } will also delete them in SimpleLogin.": [
-        "När de väl har synkroniserats kommer borttagning av alias i ${ PASS_SHORT_APP_NAME } också att tas bort i SimpleLogin."
+        "När de väl har synkroniserats kommer alias som tas bort i ${ PASS_SHORT_APP_NAME } också att tas bort i SimpleLogin."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
         "Endast alfanumeriska gemener, punkter, bindestreck och understreck är tillåtna"
       ],
       "Passphrase is required": [
-        "Lösenfras är obligatoriskt"
+        "Lösenfras är obligatorisk."
       ],
       "Passwords do not match": [
         "Lösenorden matchar inte"
@@ -5972,7 +5972,7 @@
         "Verifiera din e-postadress för att kunna använda e-postalias"
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
-        "Att bort ditt extralösenord kommer logga ut dig från alla enheter och avsluta alla aktiva sessioner."
+        "Att bort ditt extra lösenord kommer logga ut dig från alla enheter och avsluta alla aktiva sessioner."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Rapporter är inte end-to-end-krypterade, skicka ingen känslig information."
@@ -6011,7 +6011,7 @@
         "Denna QR-kod är inte en 2FA-kod. Öppna sidan med QR-koden för konfiguration av 2FA och försök igen."
       ],
       "Title is required": [
-        "Rubrik är obligatoriskt"
+        "Rubrik är obligatorisk"
       ],
       "Too many attempts": [
         "För många försök"
@@ -6029,19 +6029,19 @@
         "Valvnamn är obligatoriskt"
       ],
       "Verification code is required": [
-        "Verifieringskod är obligatoriskt"
+        "Verifieringskod är obligatorisk"
       ],
       "You can't move a folder into itself or its subfolders": [
-        "Du kan inte flytta en mapp till den själv eller till dess undermappar."
+        "Du kan inte flytta en mapp in i sig själv eller in i dess undermappar."
       ],
       "You have reached the limit of members who can access this item.": [
-        "Du har nått gränsen av medlemmar som kan komma åt detta objekt."
+        "Du har nått gränsen för antalet medlemmar som kan få åtkomst till detta objekt."
       ],
       "You have reached the limit of members who can access this vault.": [
-        "Du har nått gränsen för medlemmar som kan komma åt detta valv."
+        "Du har nått gränsen för antalet medlemmar som kan få åtkomst till detta valv."
       ],
       "You have reached the limit of users for this item. ${ upgradeLink }": [
-        "Du har nått gränsen av användare för detta objekt. ${ upgradeLink }"
+        "Du har nått gränsen för antalet användare för detta objekt. ${ upgradeLink }"
       ],
       "You have reached the limit of users in this vault. ${ upgradeLink }": [
         "Du har nått gränsen för användare i detta valv. ${ upgradeLink }"
@@ -6062,10 +6062,10 @@
         "Du kommer inte längre att ha åtkomst till detta valv. För att gå med igen behöver du en ny inbjudan."
       ],
       "You've reached the maximum folder nesting level": [
-        "Du har nått det maximala antalet undermappar"
+        "Du har nått den maximala mappnivån."
       ],
       "You've reached the maximum number of folders at this level": [
-        "Du har nått det maximala antalet mappar på denna nivå"
+        "Du har nått det maximala antalet mappar på denna nivå."
       ],
       "You've reached the maximum number of folders for this vault": [
         "Du har nått maxantalet mappar för det här valvet."
@@ -6089,7 +6089,7 @@
         "Din session är inaktiv."
       ],
       "Your session was locked.": [
-        "Din session var låst."
+        "Din session har låsts."
       ],
       "Your subscription does not allow you to create more vaults.": [
         "Din prenumeration tillåter dig inte att skapa fler valv."

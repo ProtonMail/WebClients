@@ -23,20 +23,23 @@
       "Dismiss": [
         "Vísa frá"
       ],
+      "Dismiss notification": [
+        "Vísa tilkynningu frá"
+      ],
       "Edit email address": [
-        "Breyta netfangi"
+        "Breyta tölvupóstfangi"
       ],
       "Edit phone number": [
         "Breyta símanúmeri"
       ],
       "Edit sign-in details": [
-        "Breyttu innskráningarupplýsingum"
+        "Breyta innskráningarupplýsingum"
       ],
       "Forgot password?": [
         "Gleymt lykilorð?"
       ],
       "Get verification code": [
-        "Sækja staðfestingarkóða"
+        "Sækja sannvottunarkóða"
       ],
       "More info": [
         "Nánari upplýsingar"
@@ -45,7 +48,7 @@
         "Meiri upplýsingar: ${ safeTitle }"
       ],
       "Refresh the page": [
-        "Endurlesa síðuna"
+        "Endurnýja síðuna"
       ],
       "Request new code": [
         "Biðja um nýjan kóða"
@@ -63,16 +66,37 @@
         "Nota auðkenningarkóða"
       ],
       "Use recovery code": [
-        "Nota endurheimtukóða"
+        "Nota endurheimtarkóða"
       ],
       "Verify": [
         "Sannreyna"
       ],
       "Verify account": [
-        "Staðfestu reikning"
+        "Staðfestu notandaaðgang"
       ],
       "View invoice": [
         "Skoða reikning"
+      ]
+    },
+    "Assistant toggle": {
+      "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
+        "Færðu framleiðni í tölvupósti á nýjan stall. Leyfðu ${ BRAND_NAME } Scribe að hjálpa þér að skrifa tölvupósta, svara þeim og prófarkalesa þá."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "Lyftu framleiðni í tölvupósti á nýjan stall. Leyfðu ${ LUMO_SHORT_APP_NAME } að hjálpa þér að skrifa tölvupóstana þína, svara þeim og prófarkalesa þá."
+      ]
+    },
+    "BF2024: Deal details": {
+      "${ MAIL_APP_NAME } desktop app": [
+        "Skjáborðsforrit fyrir ${ MAIL_APP_NAME }"
+      ],
+      "Use your own email domain": [
+        "Notaðu þitt eigið tölvupóstlén"
+      ]
+    },
+    "Cancellation upsell": {
+      "Cloud storage and sharing for large files": [
+        "Skýgeymsla og deiling fyrir stórar skrár"
       ]
     },
     "Country name": {
@@ -101,7 +125,7 @@
         "Angvilla"
       ],
       "Antarctica": [
-        "Suðurskautsland"
+        "Suðurskautslandið"
       ],
       "Antigua and Barbuda": [
         "Antígva og Barbúda"
@@ -170,13 +194,13 @@
         "Botsvana"
       ],
       "Bouvet Island": [
-        "Bouvet-eyja"
+        "Bouveteyja"
       ],
       "Brazil": [
         "Brasilía"
       ],
       "British Indian Ocean Territory": [
-        "Bresku Indlandshafseyjar"
+        "Breska Indlandshafssvæðið"
       ],
       "Brunei Darussalam": [
         "Brúnei"
@@ -209,7 +233,7 @@
         "Mið-Afríkulýðveldið"
       ],
       "Chad": [
-        "Tjad"
+        "Tsjad"
       ],
       "Chile": [
         "Síle"
@@ -233,7 +257,7 @@
         "Kongó"
       ],
       "Congo, Democratic Republic of the": [
-        "Lýðveldið Kongó"
+        "Lýðstjórnarlýðveldið Kongó"
       ],
       "Cook Islands": [
         "Cooks-eyjar"
@@ -290,7 +314,7 @@
         "Eistland"
       ],
       "Eswatini": [
-        "Svasíland"
+        "Esvatíni"
       ],
       "Ethiopia": [
         "Eþíópía"
@@ -302,10 +326,10 @@
         "Færeyjar"
       ],
       "Federated States of Micronesia": [
-        "Míkrónesía"
+        "Sambandsríki Míkrónesíu"
       ],
       "Fiji": [
-        "Fidjieyjar"
+        "Fídjí"
       ],
       "Finland": [
         "Finnland"
@@ -314,7 +338,7 @@
         "Frakkland"
       ],
       "French Guiana": [
-        "Franska-Gvæjana"
+        "Franska Gvæjana"
       ],
       "French Polynesia": [
         "Franska Pólýnesía"
@@ -365,7 +389,7 @@
         "Gínea"
       ],
       "Guinea-Bissau": [
-        "Gínea-Bissaú"
+        "Gínea-Bissau"
       ],
       "Guyana": [
         "Gvæjana"
@@ -374,7 +398,7 @@
         "Haítí"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard og McDonalds-eyjar"
+        "Heard-eyja og McDonald-eyjar"
       ],
       "Holy See (Vatican City State)": [
         "Páfagarður"
@@ -446,7 +470,7 @@
         "Kúveit"
       ],
       "Kyrgyzstan": [
-        "Kirgisistan"
+        "Kirgistan"
       ],
       "Laos": [
         "Laos"
@@ -500,7 +524,7 @@
         "Marshalleyjar"
       ],
       "Martinique": [
-        "Martinique"
+        "Martiník"
       ],
       "Mauritania": [
         "Máritanía"
@@ -554,7 +578,7 @@
         "Nýja-Kaledónía"
       ],
       "New Zealand": [
-        "Nýja Sjáland"
+        "Nýja-Sjáland"
       ],
       "Nicaragua": [
         "Níkaragva"
@@ -590,7 +614,7 @@
         "Pakistan"
       ],
       "Palau": [
-        "Palaú"
+        "Palá"
       ],
       "Palestine": [
         "Palestína"
@@ -644,7 +668,7 @@
         "Sankti Helena"
       ],
       "Saint Kitts and Nevis": [
-        "Sankti Kristófer og Nevis"
+        "Sankti Kitts og Nevis"
       ],
       "Saint Lucia": [
         "Sankti Lúsía"
@@ -668,7 +692,7 @@
         "Saó Tóme og Prinsípe"
       ],
       "Saudi Arabia": [
-        "Sádí-Arabía"
+        "Sádi-Arabía"
       ],
       "Senegal": [
         "Senegal"
@@ -683,7 +707,7 @@
         "Síerra Leóne"
       ],
       "Singapore": [
-        "Singapore"
+        "Singapúr"
       ],
       "Sint Maarten": [
         "Sint Maarten"
@@ -710,7 +734,7 @@
         "Suður-Kórea"
       ],
       "South Ossetia": [
-        "Suður Ossetía"
+        "Suður-Ossetía"
       ],
       "South Sudan": [
         "Suður-Súdan"
@@ -728,7 +752,7 @@
         "Súrínam"
       ],
       "Svalbard and Jan Mayen": [
-        "Svalbarð og Jan Mayen"
+        "Svalbarði og Jan Mayen"
       ],
       "Sweden": [
         "Svíþjóð"
@@ -836,7 +860,7 @@
         "Sambía"
       ],
       "Zimbabwe": [
-        "Simbabve"
+        "Zimbabwe"
       ],
       "Åland Islands": [
         "Álandseyjar"
@@ -849,13 +873,22 @@
     },
     "Error": {
       "Email is not valid": [
-        "Netfang ekki gilt"
+        "Tölvupóstur er ekki gildur"
       ],
       "Enter 6 digits": [
         "Sláðu inn 6 tölustafi"
       ],
+      "Enter your username without the domain (@example.com)": [
+        "Sláðu inn notandanafnið þitt án léns (@example.com)"
+      ],
+      "Incorrect backup password. Please try again.": [
+        "Rangt vara-lykilorð. Reyndu aftur."
+      ],
       "Incorrect password. Please try again.": [
         "Rangt lykilorð. Prófaðu aftur."
+      ],
+      "Incorrect second password. Please try again.": [
+        "Annað lykilorðið er rangt. Vinsamlegast reyndu aftur."
       ],
       "Invalid verification code": [
         "Ógildur sannvottunarkóði"
@@ -869,14 +902,17 @@
       "Request timed out": [
         "Beiðni rann út á tíma"
       ],
+      "The email addresses do not match": [
+        "Tölvupóstföngin stemma ekki"
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Þessi reitur fer yfir hámarkið á ${ maximumLength } stöfum."
       ],
       "This field is required": [
-        "Þessi reitur er skilyrtur"
+        "Þessi reitur er nauðsynlegur"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "Þessi reitur krefst að lágmarki ${ minimumLength } stafi."
+        "Þessi reitur krefst að lágmarki ${ minimumLength } stafa."
       ],
       "Try using only letters, numerals, and _.-": [
         "Prófaðu að nota aðeins bókstafi, tölustafi og _.-"
@@ -890,18 +926,53 @@
       "Username must end with a letter or digit": [
         "Notandanafn verður að enda á bókstaf eða tölustaf"
       ],
+      "We couldn’t send a verification code using this method.": [
+        "Ekki tókst að senda sannvottunarkóða með þessari aðferð."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Röng endurheimtusetning. Reyndu aftur eða notaðu aðra endurheimtuaðferð."
+        "Röng endurheimtarsetning. Reyndu aftur eða notaðu aðra endurheimtuaðferð."
       ]
     },
     "Error message": {
       "Error: ${ errorMessage }": [
         "Villa: ${ errorMessage }"
+      ],
+      "Please refresh the page or try again later.": [
+        "Vinsamlegast endurnýjaðu síðuna eða reyndu aftur síðar."
+      ],
+      "Something went wrong": [
+        "Eitthvað fór úrskeiðis"
+      ],
+      "We couldn't load this page. Please refresh the page or check your internet connection.": [
+        "Ekki tókst að hlaða inn þessari síðu. Vinsamlegast endurnýjaðu síðuna eða athugaðu internettenginguna þína."
+      ]
+    },
+    "fido2: Error": {
+      "Something went wrong authenticating with your security key. Please try again.": [
+        "Eitthvað fór úrskeiðis við að auðkenna með öryggislyklinum þínum. Vinsamlegast reyndu aftur."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Beiðni um öryggislykil var hætt eða rann út á tíma. Vinsamlegast reyndu aftur."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Þessi vafri styður ekki öryggislykla. Prófaðu annan vafra."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Tækið þitt gat ekki lokið beiðninni um öryggislykilinn. Reyndu aftur eða notaðu aðra innskráningaraðferð."
       ]
     },
     "fido2: Info": {
+      "Insert a security key linked to your ${ BRAND_NAME } Account.": [
+        "Settu inn öryggislykil tengdan ${ BRAND_NAME } notandaaðganginum þínum."
+      ],
       "Security key": [
         "Öryggislykill"
+      ],
+      "Still waiting?": [
+        "Ertu enn að bíða?"
+      ],
+      "Touch your security key to continue.": [
+        "Snertu öryggislykilinn þinn til að halda áfram."
       ]
     },
     "fido2: Label": {
@@ -943,16 +1014,43 @@
       "Megabyte": [
         "Megabæt",
         "Megabæt"
+      ],
+      "Terabyte": [
+        "Terabæti",
+        "Terabæti"
       ]
     },
     "Font face option": {
       "System default": [
         "Sjálfgefið í kerfinu"
+      ],
+      "Theme font": [
+        "Leturgerð þema"
+      ]
+    },
+    "Font size option": {
+      "Large": [
+        "Stór"
+      ],
+      "Medium (recommended)": [
+        "Miðlungs (mælt með)"
+      ],
+      "Small": [
+        "Lítil"
+      ],
+      "Very large": [
+        "Mjög stór"
+      ],
+      "Very small": [
+        "Mjög lítil"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } forrit"
+      ],
       "CAPTCHA": [
-        "CAPTCHA-mennskupróf"
+        "CAPTCHA"
       ],
       "Email": [
         "Tölvupóstur"
@@ -961,48 +1059,81 @@
         "Handvirkt"
       ],
       "No verification method available": [
-        "Engin sannvottunaraðgerð tiltæk"
+        "Engin sannvottunaraðferð tiltæk"
+      ],
+      "SMS": [
+        "SMS"
       ]
     },
     "Info": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "${ BRAND_NAME } Scribe ritunarhjálp"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } ritunarþjónn"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Aðeins er hægt að nota símanúmer til að staðfesta einn ${ BRAND_NAME } reikning"
+        "Aðeins er hægt að nota símanúmer til að staðfesta einn ${ BRAND_NAME } notandaaðgang"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Áður en þú biður um nýjan staðfestingarkóða skaltu athuga ruslmöppuna þína og athuga hvort ${ strong } sé rétt heimilisfang."
+        "Áður en þú biður um nýjan sannvottunarkóða skaltu athuga ruslpóstmöppuna þína og athuga hvort ${ strong } sé rétt póstfang."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Smelltu á „Óska eftir nýjum kóða“ til að fá nýjan staðfestingarkóða sendan ${ strong }. Ef þetta símanúmer er rangt skaltu smella á „Breyta“ til að leiðrétta það."
+        "Smelltu á „Óska eftir nýjum kóða“ til að fá nýjan sannvottunarkóða sendan til ${ strong }. Ef þetta símanúmer er rangt skaltu smella á „Breyta“ til að leiðrétta það."
       ],
       "Country code": [
         "Landsnúmer"
       ],
+      "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
+        "Okkar ${ termsLink } leyfa ekki að búa til marga ókeypis notandaaðganga."
+      ],
+      "Each code can only be used once": [
+        "Hvern kóða má aðeins nota einu sinni"
+      ],
       "Edit email address": [
-        "Breyta netfangi"
+        "Breyta tölvupóstfangi"
+      ],
+      "Enter code": [
+        "Slá inn kóða"
       ],
       "Enter the code from your authenticator app": [
-        "Settu inn kóðann sem auðkenningarforritið útbjó"
+        "Sláðu inn kóðann frá auðkenningarforritinu þínu."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Settu inn sannvottunarkóðann sem sendur var til ${ destinationText }."
+        "Sláðu inn sannvottunarkóðann sem sendur var til ${ destinationText }."
+      ],
+      "Enter verification code. Digit ${ digit }.": [
+        "Sláðu inn sannvottunarkóða. Tölustafur ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Settu inn þitt eigið lykilorð (sem stjórnandi fyrirtækis/stofnunar/samtaka/félags)."
+        "Sláðu inn þitt eigið lykilorð (sem stjórnandi stofnunar)."
+      ],
+      "Enter your own password (as trusted contact).": [
+        "Sláðu inn þitt eigið lykilorð (sem treystur tengiliður)."
+      ],
+      "For additional information and to remove restrictions, please login at ${ mailLink }.": [
+        "Til að fá frekari upplýsingar og fjarlægja takmarkanir skaltu skrá þig inn á ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Ef þú átt í vandræðum með að útbúa notandaaðgang, geturðu sent inn beiðni um aðgang og við munum svara innan næsta virka dags."
+        "Ef þú átt í vandræðum með að útbúa notandaaðgang, skaltu biðja um boð og við munum svara innan eins virka dags."
+      ],
+      "If you believe we made a mistake, please ${ contactLink }.": [
+        "Ef þú telur að við höfum gert mistök, vinsamlegast ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Ef þú finnur ekki tölvupóstinn í pósthólfinu þínu, skaltu skoða í ruslpósthólfið þitt."
+        "Ef þú finnur ekki tölvupóstinn í innhólfinu þínu, skaltu skoða ruslpóstmöppuna þína."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Ef þú misstir aðganginn að auðkenningarforritinu þínu geturðu notað 1 af 16 endurheimtarkóðum úr öryggisafriti sem útvegaðir voru þegar þú settir upp tveggja-þrepa auðkenningu. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Nettenging rofnaði"
       ],
       "Learn more": [
-        "Kanna nánar"
+        "Læra meira"
       ],
       "Loading": [
-        "Hleð inn"
+        "Hleðsla"
       ],
       "No results found": [
         "Engar niðurstöður fundust"
@@ -1011,13 +1142,22 @@
         "Ekki er hægt að ná til netþjóna. Vinsamlegast reyndu aftur eftir nokkrar mínútur"
       ],
       "Session timed out": [
-        "Setan rann út á tíma"
+        "Lotan rann út"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Til að koma í veg fyrir ruslpóstsendingar og aðra misnotkun, verðum við að ganga úr skugga um að þú sért mannvera."
+        "Til að berjast gegn ruslpósti og misnotkun skaltu staðfesta að þú sért mannvera."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Til að hjálpa til við að halda notandaaðgangnum þínum öruggum skaltu staðfesta að það sé í raun þú áður en þú heldur áfram."
+      ],
+      "To remove restrictions, you can upgrade to a paid plan.": [
+        "Til að fjarlægja takmarkanir getur þú uppfært í greidda áskrift."
+      ],
+      "We have plans designed specifically for users like you who need more than one email address.": [
+        "Við höfum áskriftir sem eru sérstaklega hannaðar fyrir notendur eins og þig sem þurfa fleiri en eitt tölvupóstfang."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Við sendum nýjan staðfestingarkóða til ${ strong }"
+        "Við sendum nýjan sannvottunarkóða til ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Viltu fá sendan nýjan sannvottunarkóða eða nota aðra aðferð til auðkenningar?"
@@ -1025,17 +1165,23 @@
       "Would you like to receive a new verification code?": [
         "Viltu fá nýjan sannvottunarkóða?"
       ],
+      "You can now return to the application to continue": [
+        "Þú getur núna farið aftur í forritið til að halda áfram"
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Þinn ${ BRAND_NAME } reikningur er frystur núna. Eftir 28 daga verður tölvupóstur ekki lengur sendur í pósthólfið þitt, Drive deilitenglar þínir verða lokaðir og þú munt ekki geta hlaðið upp nýjum skrám. Til að halda áfram eðlilegri þjónustu, vinsamlegast greiddu alla gjaldfallna reikninga."
+        "Notandaaðgangurinn þinn hjá ${ BRAND_NAME } er frystur núna. Eftir 28 daga verður tölvupóstur ekki lengur sendur í innhólfið þitt, deilitenglar í drifinu þínu verða blokkaðir og þú munt ekki geta sent inn nýjar skrár. Til að halda áfram eðlilegri þjónustu skaltu vinsamlegast greiða alla reikninga yfir gjalddaga."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Netfangið þitt verður aðeins notað við þessa einu sinni staðfestingu."
+        "Tölvupóstfangið þitt verður aðeins notað við þessa eina staðfestingu."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "Símanúmerið þitt verður aðeins notað við þessa einu sinni staðfestingu."
+        "Símanúmerið þitt verður aðeins notað við þessa eina staðfestingu."
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Lykilorð ${ BRAND_NAME } notandaaðgangs"
+      ],
       "Authenticator app": [
         "Auðkenningarforrit"
       ],
@@ -1054,27 +1200,36 @@
       "Reveal password": [
         "Birta lykilorð"
       ],
+      "Scrollable content": [
+        "Flettanlegt efni"
+      ],
       "Verification code": [
         "Sannvottunarkóði"
       ],
       "Your password (admin)": [
         "Lykilorðið þitt (stjórnandi)"
+      ],
+      "Your password (trusted contact)": [
+        "Lykilorðið þitt (treystur tengiliður)"
       ]
     },
     "Link": {
       "contact us": [
-        "hafa samband"
+        "hafðu samband"
       ],
       "Learn more": [
-        "Kanna nánar"
+        "Læra meira"
       ],
       "Request an invite": [
-        "Beiðni um boð"
+        "Biddu um boð"
+      ],
+      "terms of service": [
+        "þjónustuskilmálar"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Hafðu pósthólfið þitt skipulagt með möppum"
+        "Hafðu innhólfið þitt skipulagt með möppum"
       ]
     },
     "new_plans: Action": {
@@ -1083,17 +1238,23 @@
       ]
     },
     "new_plans: feature": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "${ BRAND_NAME } Scribe ritunaraðstoð"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } ritunarþjónn"
+      ],
       "${ n } custom email domain": [
         "${ n } sérsniðið tölvupóstlén",
         "${ n } sérsniðin tölvupóstlén"
       ],
       "${ n } email address": [
-        "${ n } netfang",
-        "${ n } netföng/dulnefni"
+        "${ n } tölvupóstfang",
+        "${ n } tölvupóstföng/samnefni"
       ],
       "${ n } email address per user": [
-        "${ n } netfang á hvern notanda",
-        "${ n } netföng á hvern notanda"
+        "${ n } tölvupóstfang á hvern notanda",
+        "${ n } tölvupóstföng á hvern notanda"
       ],
       "${ n } filter": [
         "${ n } sía",
@@ -1104,34 +1265,77 @@
         "${ n } möppur"
       ],
       "${ n } folder and label": [
-        "${ n } mappa og merki",
-        "${ n } möppur og merki"
+        "${ n } mappa og merking",
+        "${ n } möppur og merkingar"
       ],
       "${ n } label": [
-        "${ n } merki",
-        "${ n } merki"
+        "${ n } merking",
+        "${ n } merkingar"
       ],
       "${ n } message per day": [
         "${ n } skilaboð á dag",
         "${ n } skilaboð á dag"
       ],
+      "${ options }-day file version history": [
+        "${ options }-dags útgáfusaga skráar",
+        "${ options }-daga útgáfusaga skráar"
+      ],
       "${ size } attachment size": [
         "${ size } viðhengjastærð"
       ],
+      "${ size } of secure storage per user": [
+        "${ size } af öruggri geymslu á hveran notanda"
+      ],
       "${ size } storage": [
-        "${ size } geymslurými"
+        "${ size } geymsla"
       ],
       "${ size } storage per user": [
-        "${ size } geymslurými pr./notanda"
+        "${ size } geymsla á notanda"
+      ],
+      "1 TB secure storage": [
+        "1 TB örugg geymsla"
       ],
       "10 email addresses/aliases": [
-        "10 netföng/samnefni"
+        "10 tölvupóstföng/samnefni"
+      ],
+      "10 more premium features": [
+        "10 fleiri úrvals-eiginleikar"
+      ],
+      "10-year file version history": [
+        "10 ára útgáfusaga skráa"
+      ],
+      "15 GB storage": [
+        "15 GB geymsla"
+      ],
+      "200 GB of storage": [
+        "200 GB af geymslu"
+      ],
+      "Advanced account protection": [
+        "Ítarleg vernd notandaaðgangs"
+      ],
+      "All ${ BRAND_NAME } products and features": [
+        "Allar ${ BRAND_NAME } vörur og allir eiginleikar"
+      ],
+      "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
+        "Allar grunnþjónustur ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
+      ],
+      "Auto-delete Spam and Trash": [
+        "Sjálfvirk eyðing ruslpósts og Rusls"
       ],
       "Auto-reply": [
-        "Sjálfvirk-svörun"
+        "Sjálfvirkt svar"
+      ],
+      "Automatic email forwarding": [
+        "Sjálfvirk tölvupóstframsending"
+      ],
+      "Calendar sharing": [
+        "Dagataladeiling"
       ],
       "Catch-all": [
         "Safna-öllu"
+      ],
+      "Collaborate and share large files": [
+        "Vinna saman og deila stórum skrám"
       ],
       "Contact groups": [
         "Tengiliðahópar"
@@ -1139,14 +1343,26 @@
       "Contact groups management": [
         "Stjórnun tengiliðahópa"
       ],
+      "Custom and secure business email": [
+        "Sérsniðinn og öruggur fyrirtækjatölvupóstur"
+      ],
       "Custom email domains": [
         "Sérsniðin tölvupóstlén"
       ],
+      "Data retention policies": [
+        "Gagnavarðveislustefnur"
+      ],
+      "Desktop app": [
+        "Skjáborðsforrit"
+      ],
       "Easy Switch import assistant": [
-        "Easy Switch innflutningsaðstoð"
+        "Easy Switch Import Assistant"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "Stuðningur við tölvupóstforrit (með IMAP/SMTP)"
+        "Aðstoð við tölvupóstforrit (með IMAP/SMTP)"
+      ],
+      "Email groups": [
+        "Tölvupósthópar"
       ],
       "Encrypted contact details": [
         "Dulritaðar tengiliðaupplýsingar"
@@ -1154,11 +1370,56 @@
       "End-to-end encryption": [
         "Enda-í-enda dulritun"
       ],
+      "Generate emails with a prompt": [
+        "Búa til tölvupósta með kvaðningu"
+      ],
       "HTML signatures": [
         "HTML undirskriftir"
       ],
+      "Online document editor": [
+        "Skjalaritill á netinu"
+      ],
+      "Password health": [
+        "Heilsa lykilorða"
+      ],
       "Password-protected Emails": [
         "Lykilorðsvarðir tölvupóstar"
+      ],
+      "Private photo backup": [
+        "Persónuleg öryggisafritun mynda"
+      ],
+      "Proofread and refine your emails": [
+        "Yfirfara og betrumbæta tölvupóstana þína"
+      ],
+      "Quickly craft replies": [
+        "Semja svör fljótt"
+      ],
+      "Recover previous file versions": [
+        "Endurheimta fyrri útgáfur skráa"
+      ],
+      "Save time emailing": [
+        "Sparaðu tíma við tölvupóstsendingar"
+      ],
+      "Schedule and snooze emails for any time": [
+        "Tímasetja og fresta tölvupóstum hvenær sem er"
+      ],
+      "Secure file storage and sharing": [
+        "Örugg geymsla og deiling skráa"
+      ],
+      "Share files with no size limit": [
+        "Deila skrám án stærðartakmarkana"
+      ],
+      "Short domain (@pm.me)": [
+        "Stutt lén (@pm.me)"
+      ],
+      "SMTP submission": [
+        "SMTP-innsending"
+      ],
+      "Support for up to 2 users": [
+        "Aðstoð fyrir allt að 2 notendur"
+      ],
+      "Sync and backup all your files across devices": [
+        "Samstilla og taka öryggisafrit af öllum skrám þínum milli tækja"
       ],
       "Unlimited filters": [
         "Ótakmarkaðar síur"
@@ -1167,7 +1428,7 @@
         "Ótakmarkaðar möppur"
       ],
       "Unlimited folders, labels, and filters": [
-        "Ótakmarkaðar möppur, merkimiðar og síur"
+        "Ótakmarkaðar möppur, merkingar og síur"
       ],
       "Unlimited labels": [
         "Ótakmarkaðar merkingar"
@@ -1176,35 +1437,71 @@
         "Ótakmörkuð skilaboð á dag"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Allt að ${ totalStorageSize } geymslupláss"
+        "Allt að ${ totalStorageSize } geymsla"
       ]
     },
     "new_plans: feature info": {
+      "1 custom email domain": [
+        "1 sérsniðið tölvupóstlén"
+      ],
+      "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
+        "Búðu til mörg tölvupóstföng fyrir auðkenni þín á netinu, t.d. JohnShopper@${ domain } fyrir innkaupanotandaaðganga, JohnNews@${ domain2 } fyrir fréttaáskrift"
+      ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "Geymslurými er deilt yfir ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, og ${ DRIVE_APP_NAME }."
+        "Geymsluplássi er deilt yfir ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }."
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Búa til, breyta og vinna saman að enda-í-enda dulrituðum skjölum."
+      ],
+      "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "${ DRIVE_APP_NAME }: Tryggðu skrárnar þínar með dulritaðri skýjageymslu. Inniheldur sjálfvirka samstillingu, dulritaða skráadeilingu og fleira."
+      ],
+      "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
+        "${ MAIL_APP_NAME }: Tryggðu tölvupóstinn þinn með enda-í-enda dulritun. Innifelur stuðning við sérsniðin tölvupóstlén, 15 tölvupóstföng, ótakmarkaðan fjölda hide-my-email samnefna og fleira."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Búa til, breyta og vinna saman að enda-í-enda dulrituðum töflublöðum."
+      ],
+      "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
+        "Fáðu aðgang að ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } þægilega frá skjáborðinu"
+      ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "Netföng hafa fulla sendingar- og móttökurgetu. Notanda getur verið úthlutað mörgum netföngum; þó er ekki hægt að úthluta einu netfangi til margra notenda."
+        "Póstföng hafa fulla sendingar- og móttökurgetu. Notanda getur verið úthlutað mörgum póstföngum; þó er ekki hægt að úthluta einu póstfangi til margra notenda."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Gerir þér kleift að setja upp sjálfvirk svör (sjálfvirkt svar) fyrir móttekinn skilaboð"
+        "Gerir þér kleift að setja upp sjálfvirk svör (sjálfvirkt svar) fyrir móttekin skilaboð"
+      ],
+      "Automatically clear out messages older than 30 days from Trash and Spam": [
+        "Hreinsa sjálfkrafa skilaboð eldri en 30 daga úr Rusli og ruslpósti"
+      ],
+      "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
+        "Framsenda sjálfkrafa tölvupósta sem sendir eru á notandaaðganginn þinn í ${ MAIL_APP_NAME } á hvert annað tölvupóstfang."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "Ekki er stuðningur fyrir að senda fjölda kynningar eða forritaðan tölvupóst eins og er. Við mælum með því að nota sérstakan tölvupóstþjónustuaðila fyrir slík notkunartilvik."
+        "Fjöldasending kynningarefnis eða forrituð tölvupóstsending er ekki studd eins og er. Við mælum með því að nota sérstakan tölvupóstþjónustuaðila fyrir slík notkunartilvik."
+      ],
+      "Choose custom times to be reminded about an email or for your message to arrive": [
+        "Veldu sérsniðna tíma til að fá áminningu um tölvupóst eða láta skilaboðin þín berast"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Útbúðu mörg netföng fyrir auðkenni þín á netinu, t.d. JohnShopper@${ domain } fyrir innkaupareikninga, JohnNews@${ domain } fyrir fréttaáskrift"
+        "Útbúðu mörg tölvupóstföng fyrir auðkenni þín á netinu, t.d. JohnShopper@${ domain } fyrir innkaupanotandaaðganga, JohnNews@${ domain } fyrir fréttaáskrift"
+      ],
+      "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
+        "Búðu til allt að ${ n } tölvupóstföng/samnefni sem þú getur úthlutað til fjölskyldumeðlima. Notaðu þau sem netauðkenni, t.d. JohnShopper@${ domain }, fyrir innkaupanotandaaðganga."
+      ],
+      "Email everyone in a group with a single email address": [
+        "Senda tölvupóst til allra í hóp með einu tölvupóstfangi"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Tryggir að þú fáir allan tölvupóst sem sendur er á lénið þitt, jafnvel þótt netfangið sé ekki til, sé ekki lengur til eða inniheldur innsláttarvillu"
+        "Tryggir að þú fáir allan tölvupóst sem sendur er á lénið þitt, jafnvel þótt tölvupóstfangið sé ekki til, sé ekki lengur til eða innihaldi innsláttarvillu"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP stuðningur takmarkast við notkun skjáborðsforrita (t.d. Outlook, Apple Mail, Thunderbird) í gegnum ${ MAIL_APP_NAME } Bridge. Skýtengdar IMAP samþættingar eru ekki studdar eins og er."
+        "IMAP-aðstoð takmarkast við notkun skjáborðsforrita (t.d. Outlook, Apple Mail, Thunderbird) í gegnum ${ MAIL_APP_NAME } Bridge. Skýtengdar IMAP-samþættingar eru ekki studdar eins og er."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Merki eru einfaldar merkingar sem þú getur bætt við skilaboð til að auðvelda að finna þau síðar eða nota síur á"
+        "Merkingar eru einföld merki sem þú getur bætt við skilaboð til að gera þau auðveldari að finna eða beita síum á þau"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
         "Sérsníddu tölvupóstundirskriftina þína með lógóum, myndum, táknum á samfélagsmiðlum, tenglum á tengiliðaupplýsingar þínar og fleira"
@@ -1213,36 +1510,52 @@
         "Kemur í veg fyrir að ${ BRAND_NAME } eða þriðju aðilar fái aðgang að skilaboðum. Eina fólkið sem getur lesið skilaboðin eru sendandi og ætlaður viðtakandi."
       ],
       "Quickly set up out-of-office messages": [
-        "Settu fljótt upp ekki-á-skrifstofu skilaboð"
+        "Settu fljótt upp fjarveruskilaboð"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Færðu tölvupóstinn þinn, dagatöl eða tengiliði fljótt frá hvaða þjónustuveitu sem er"
       ],
+      "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "Tryggðu skrárnar þínar með dulritaðri skýjageymslu. Inniheldur sjálfvirka samstillingu, dulritaða skráadeilingu og fleira."
+      ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Geymdu upplýsingar tengiliða þinna á öruggan hátt, svo sem símanúmer, heimilisfang, afmæli og persónulegar athugasemdir. Núll-aðgangs dulkóðun tryggir að jafnvel ${ BRAND_NAME } hafi ekki aðgang að þeim."
+        "Geymdu upplýsingar tengiliða þinna á öruggan hátt, svo sem símanúmer, póstfang, afmæli og persónulegar athugasemdir. Núll-aðgangsdulritun tryggir að jafnvel ${ BRAND_NAME } fái ekki aðgang að þeim."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
         "Sendu tölvupóst til stórra hópa fljótt og auðveldlega með því að búa til eins marga tengiliðahópa og þú þarft (allt að 100 tengiliðir í hverjum hóp)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Settu upp síur til að svara, flokka og/eða merkja tölvupóstinn þinn sjálfkrafa"
+        "Settu upp síur til að sjálfkrafa svara tölvupóstunum þínum, flokka og/eða merkja þá"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "Deildu þínum skrám eða möppum með hverjum sem er með því að nota örugga, deilanlega tengla"
       ],
+      "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
+        "SMTP gerir þriðja aðila þjónustum eða tækjum kleift að senda tölvupóst í gegnum ${ MAIL_APP_NAME }."
+      ],
+      "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "Geymsluplássi er deilt milli ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }"
+      ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Geymslurými er deilt á ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }. Stjórnendur geta úthlutað mismunandi geymsluplássi til notenda í fyrirtæki sínu"
+        "Geymsluplássi er deilt á milli ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }. Stjórnendur geta úthlutað mismunandi geymsluplássi til notenda í stofnun sinni"
+      ],
+      "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "Geymsluplássi er deilt milli notenda í ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Notaðu þín eigin sérsniðnu léna netföng, t.d. þú@nafnþitt.com"
+        "Notaðu póstföng á þínu eigin sérsniðna tölvupóstléni, t.d. þú@nafnþitt.com"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Þegar sent er til annarra ${ MAIL_APP_NAME } notenda er dulkóðun sjálfvirk. Til að senda til notenda sem ekki eru með ${ MAIL_APP_NAME_TWO } þarf að setja lykilorð áður en sent er."
+        "Þegar sent er til annarra ${ MAIL_APP_NAME } notenda er dulritun sjálfvirk. Til að senda til notenda sem ekki eru með ${ MAIL_APP_NAME_TWO } þarf að setja lykilorð áður en sent er."
       ]
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
         "Auktu geymsluplássið þitt í ${ bundleStorage } á hvern notanda"
+      ],
+      "Support for ${ n } custom email domain": [
+        "Stuðningur við ${ n } sérsniðið tölvupóstlén",
+        "Stuðningur við ${ n } sérsniðin tölvupóstlén"
       ]
     },
     "Placeholder": {
@@ -1250,9 +1563,36 @@
         "Lykilorð"
       ]
     },
+    "saml: Error": {
+      "Sign in wasn't successfully completed.": [
+        "Innskráning tókst ekki."
+      ]
+    },
     "sso": {
       "Sign in": [
         "Skrá inn"
+      ],
+      "Sign in to your organization": [
+        "Skráðu þig inn á stofnunina þína"
+      ],
+      "You'll be redirected to your third-party SSO provider.": [
+        "Þér verður vísað áfram til SSO-þjónustuveitanda þriðja aðila þíns."
+      ]
+    },
+    "storage_split: feature": {
+      "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
+        "Geymsla fyrir gögn sem ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } og ${ PASS_SHORT_APP_NAME } búa til"
+      ],
+      "Up to ${ totalStorageSize } Drive storage": [
+        "Allt að ${ totalStorageSize } af Drive-geymslu"
+      ],
+      "Up to ${ totalStorageSize } Mail storage": [
+        "Allt að ${ totalStorageSize } af Mail-geymslu"
+      ]
+    },
+    "storage_split: info": {
+      "For all ${ BRAND_NAME } services": [
+        "Fyrir alla ${ BRAND_NAME } þjónustu"
       ]
     },
     "Success": {
@@ -1264,6 +1604,15 @@
       ]
     },
     "Title": {
+      "Account restricted": [
+        "Notandaaðgangur takmarkaður"
+      ],
+      "Account temporarily locked": [
+        "Notandaaðgangur tímabundið læstur"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
         "Mennskupróf"
       ],
@@ -1275,11 +1624,14 @@
       ],
       "Two-factor authentication": [
         "Tveggja-þrepa auðkenning"
+      ],
+      "Verify it’s you": [
+        "Staðfestu að það sért þú"
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Lykilorð verður að innihalda að lágmarki ${ MIN_PASSWORD_LENGTH } stafi",
+        "Lykilorð verður að innihalda að lágmarki ${ MIN_PASSWORD_LENGTH } staf",
         "Lykilorð verður að innihalda að lágmarki ${ MIN_PASSWORD_LENGTH } stafi"
       ],
       "Try a shorter username (${ n } character max)": [

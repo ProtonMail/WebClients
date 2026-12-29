@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Reiniciar y perfilar ahora\" reiniciará la aplicación de inmediato y registrará un perfil de inicio.\n\n\"Perfilar en el próximo inicio\" realizará el perfil la próxima vez que abras la aplicación. Usa esto para medir la velocidad de inicio después de un reinicio."
+        "«Reiniciar y perfilar ahora» reiniciará la aplicación de inmediato y registrará un perfil de startup.\n\n«Perfilar en el próximo inicio» realizará el perfil la próxima vez que abras la aplicación. Usa esto para medir la velocidad de startup después de un reinicio."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Acerca de ${ MAIL_APP_NAME }"
@@ -38,7 +38,7 @@
         "Cerrar la ventana"
       ],
       "Collect startup performance data": [
-        "Recolectar información sobre el rendimiento de inicio"
+        "Recopilar datos de rendimiento de startup"
       ],
       "Copy": [
         "Copiar"
@@ -47,25 +47,25 @@
         "Cortar"
       ],
       "Delete": [
-        "Borrar"
+        "Eliminar"
       ],
       "Disable": [
-        "Deshabilitar"
+        "Desactivar"
       ],
       "Disable Hardware Acceleration": [
-        "Desactivar Aceleración por Hardware"
+        "Desactivar la aceleración de hardware"
       ],
       "Enable": [
-        "Habilitar"
+        "Activar"
       ],
       "Enable diagnostic logs": [
-        "Habilitar registros de diagnóstico"
+        "Activar registros de diagnóstico"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
         "Activar registros de diagnóstico del motor Chromium."
       ],
       "Enable Hardware Acceleration": [
-        "Habilitar la aceleración de hardware"
+        "Activar la aceleración de hardware"
       ],
       "Force Reload": [
         "Forzar la recarga"
@@ -77,7 +77,7 @@
         "Ocultar ${ MAIL_APP_NAME }"
       ],
       "Hide Others": [
-        "Esconder otros"
+        "Ocultar otros"
       ],
       "Minimize": [
         "Minimizar"
@@ -128,16 +128,16 @@
         "Mostrar los registros"
       ],
       "Speech": [
-        "Dictar"
+        "Voz"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "Lanzar ${ MAIL_APP_NAME } al inicio de sesión"
       ],
       "Start Speaking": [
-        "Empieza a hablar"
+        "Empezar a hablar"
       ],
       "Stop Speaking": [
-        "Deja de hablar"
+        "Dejar de hablar"
       ],
       "Switch to ${ appName }": [
         "Cambiar a ${ appName }"
@@ -146,7 +146,7 @@
         "Estos registros nos ayudan a diagnosticar problemas. La aplicación se reiniciará para aplicar el cambio."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Esto medirá cuánto tiempo tarda en iniciar la aplicación y guardará un reporte en la carpeta de registros."
+        "Esto medirá cuánto tiempo tarda en iniciar la aplicación y guardará un informe en la carpeta de registros."
       ],
       "Toggle Full Screen": [
         "Activar la pantalla completa"
@@ -161,7 +161,7 @@
         "Versión ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Cuando se habilita la aceleración por hardware, la aplicación usa el hardware gráfico dedicado de tu dispositivo para el renderizado. Esto puede causar problemas de compatibilidad en algunos sistemas."
+        "Cuando se activa la aceleración de hardware, la aplicación usa el hardware gráfico dedicado de tu dispositivo para el renderizado. Esto puede causar problemas de compatibilidad en algunos sistemas."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
         "Sin aceleración por hardware, la aplicación usa el renderizado por software en lugar de tu tarjeta gráfica. Puedes notar animaciones más lentas y un mayor uso de la CPU."
@@ -178,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Desactivar Aceleración por Hardware"
+        "Desactivar la aceleración de hardware"
       ],
       "Enable Hardware Acceleration": [
-        "Habilitar la aceleración de hardware"
+        "Activar la aceleración de hardware"
       ],
       "Services": [
         "Servicios"
@@ -201,13 +201,13 @@
         "Guardar la imagen como…"
       ],
       "Speech": [
-        "Dictar"
+        "Habla"
       ],
       "Start Speaking": [
-        "Empieza a hablar"
+        "Empezar a hablar"
       ],
       "Stop Speaking": [
-        "Deja de hablar"
+        "Dejar de hablar"
       ]
     },
     "Context Menu": {
@@ -246,13 +246,13 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "No se puede establecer una conexión."
+        "No se puede establecer una conexión"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Verifica tu conexión a internet o la configuración de tu red. Si el problema persiste, comunícate con el servicio de atención al cliente."
+        "Comprueba tu conexión a Internet o los ajustes de red. Si el problema persiste, ponte en contacto con atención al cliente."
       ],
       "Try again": [
-        "Volver a intentar"
+        "Reintentar"
       ]
     },
     "loading screen": {

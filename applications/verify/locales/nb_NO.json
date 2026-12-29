@@ -24,7 +24,7 @@
         "Avvis"
       ],
       "Dismiss notification": [
-        "Lukk varsel"
+        "Avvis varsel"
       ],
       "Edit email address": [
         "Rediger e-postadresse"
@@ -33,7 +33,7 @@
         "Rediger telefonnummer"
       ],
       "Edit sign-in details": [
-        "Rediger påloggingsinformasjon"
+        "Rediger detaljer for pålogging"
       ],
       "Forgot password?": [
         "Glemt passord?"
@@ -42,7 +42,7 @@
         "Få verifiseringskode"
       ],
       "More info": [
-        "Mer info"
+        "Mer informasjon"
       ],
       "More info: ${ safeTitle }": [
         "Mer informasjon: ${ safeTitle }"
@@ -83,7 +83,7 @@
         "Ta e-postproduktiviteten til nye nivåer. La ${ BRAND_NAME } Scribe hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Ta e-postproduktiviteten til nye nivåer. La ${ LUMO_SHORT_APP_NAME } Scribe hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
+        "Ta e-postproduktiviteten til nye nivåer. La ${ LUMO_SHORT_APP_NAME } hjelpe deg med å skrive, svare på og korrekturlese e-postene dine."
       ]
     },
     "BF2024: Deal details": {
@@ -164,7 +164,7 @@
         "Barbados"
       ],
       "Belarus": [
-        "Hviterussland"
+        "Belarus"
       ],
       "Belgium": [
         "Belgia"
@@ -185,7 +185,7 @@
         "Bolivia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Bonaire Sint Eustatius og Saba"
+        "Bonaire, Sint Eustatius og Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosnia-Hercegovina"
@@ -200,7 +200,7 @@
         "Brasil"
       ],
       "British Indian Ocean Territory": [
-        "Britisk Indiske hav-territorium"
+        "Britisk Indiahavsterritorium"
       ],
       "Brunei Darussalam": [
         "Brunei Darussalam"
@@ -209,7 +209,7 @@
         "Bulgaria"
       ],
       "Burkina Faso": [
-        "Bukina Faso"
+        "Burkina Faso"
       ],
       "Burundi": [
         "Burundi"
@@ -245,7 +245,7 @@
         "Christmasøya"
       ],
       "Cocos (Keeling) Islands": [
-        "Cocosøyene (Keeling)"
+        "Kokosøyene (Keeling)"
       ],
       "Colombia": [
         "Colombia"
@@ -257,7 +257,7 @@
         "Republikken Kongo"
       ],
       "Congo, Democratic Republic of the": [
-        "Kongo, Den demokratiske republikken"
+        "Den demokratiske republikken Kongo"
       ],
       "Cook Islands": [
         "Cookøyene"
@@ -344,7 +344,7 @@
         "Fransk Polynesia"
       ],
       "French Southern Territories": [
-        "Franske sørlige territorier"
+        "De franske sørterritorier"
       ],
       "Gabon": [
         "Gabon"
@@ -497,7 +497,7 @@
         "Litauen"
       ],
       "Luxembourg": [
-        "Luxemburg"
+        "Luxembourg"
       ],
       "Macao": [
         "Macao"
@@ -527,7 +527,7 @@
         "Martinique"
       ],
       "Mauritania": [
-        "Mauretania"
+        "Mauritania"
       ],
       "Mauritius": [
         "Mauritius"
@@ -557,7 +557,7 @@
         "Marokko"
       ],
       "Mozambique": [
-        "Mozambik"
+        "Mosambik"
       ],
       "Myanmar": [
         "Myanmar"
@@ -671,13 +671,13 @@
         "Saint Kitts og Nevis"
       ],
       "Saint Lucia": [
-        "Saint-Lucia"
+        "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
         "Saint-Martin (fransk del)"
       ],
       "Saint Pierre and Miquelon": [
-        "St. Pierre og Miquelon"
+        "Saint-Pierre og Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Saint Vincent og Grenadinene"
@@ -710,7 +710,7 @@
         "Singapore"
       ],
       "Sint Maarten": [
-        "Saint-Martin"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Slovakia"
@@ -815,7 +815,7 @@
         "Ukraina"
       ],
       "United Arab Emirates": [
-        "Forente Arabiske Emirater"
+        "De forente arabiske emirater"
       ],
       "United Kingdom": [
         "Storbritannia"
@@ -876,19 +876,19 @@
         "E-post er ikke gyldig"
       ],
       "Enter 6 digits": [
-        "Skriv inn 6 sifre"
+        "Angi 6 sifre"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Skriv inn brukernavnet ditt uten domenet (@eksempel.com)"
+        "Angi brukernavnet ditt uten domenet (@eksempel.no)"
       ],
       "Incorrect backup password. Please try again.": [
-        "Feil reservepassord. Forsøk igjen."
+        "Feil reservepassord. Vennligst prøv igjen."
       ],
       "Incorrect password. Please try again.": [
-        "Feil passord. Prøv igjen."
+        "Feil passord. Vennligst prøv igjen."
       ],
       "Incorrect second password. Please try again.": [
-        "Feil andre passord. Prøv på nytt."
+        "Andre passord er feil. Vennligst prøv igjen."
       ],
       "Invalid verification code": [
         "Ugyldig verifiseringskode"
@@ -921,13 +921,13 @@
         "Ukjent feil"
       ],
       "Username must begin with a letter or digit": [
-        "Brukernavn må begynne med en bokstav eller ett tall"
+        "Brukernavn må begynne med en bokstav eller et tall"
       ],
       "Username must end with a letter or digit": [
-        "Brukernavn må ende med en bokstav eller ett tall"
+        "Brukernavn må ende med en bokstav eller et tall"
       ],
       "We couldn’t send a verification code using this method.": [
-        "Vi kunne ikke sende en bekreftelseskode med denne metoden."
+        "Vi kunne ikke sende en verifiseringskode med denne metoden."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Feil gjenopprettingsfrase. Prøv igjen eller bruk en annen gjenopprettingsmetode."
@@ -938,24 +938,24 @@
         "Feil: ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
-        "Oppdater siden eller forsøk igjen senere."
+        "Vennligst oppdater siden eller forsøk igjen senere."
       ],
       "Something went wrong": [
         "Noe gikk galt"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Vi kunne ikke laste denne siden. Oppdater siden eller undersøk internettforbindelsen din."
+        "Vi kunne ikke laste denne siden. Vennligst oppdater siden eller sjekk internettforbindelsen."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Prøv igjen."
+        "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Vennligst prøv igjen."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Vennligst prøv igjen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+        "Denne nettleseren støtter ikke sikkerhetsnøkler. Vennligst prøv en annen nettleser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
@@ -983,7 +983,7 @@
     "file size format": {
       "byte": [
         "byte",
-        "bytes"
+        "byte"
       ],
       "GB": [
         "GB"
@@ -1000,24 +1000,24 @@
     },
     "file size format, long": {
       "Byte": [
-        "Byte",
-        "Bytes"
+        "byte",
+        "byte"
       ],
       "Gigabyte": [
-        "Gigabyte",
-        "Gigabytes"
+        "gigabyte",
+        "gigabyte"
       ],
       "Kilobyte": [
-        "Kilobyte",
-        "Kilobytes"
+        "kilobyte",
+        "kilobyte"
       ],
       "Megabyte": [
-        "Megabyte",
-        "Megabytes"
+        "megabyte",
+        "megabyte"
       ],
       "Terabyte": [
         "Terabyte",
-        "Terabytes"
+        "Terabyte"
       ]
     },
     "Font face option": {
@@ -1025,7 +1025,7 @@
         "Systemstandard"
       ],
       "Theme font": [
-        "Temaskrifttype"
+        "Temaets skrifttype"
       ]
     },
     "Font size option": {
@@ -1079,7 +1079,7 @@
         "Før du ber om en ny verifiseringskode, sjekk søppelpostmappen din og sjekk at ${ strong } er riktig adresse."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klikk \"be om ny kode\" for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du \"rediger\" for å rette det opp."
+        "Klikk «Be om ny kode» for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du «Rediger» for å rette det opp."
       ],
       "Country code": [
         "Landskode"
@@ -1094,43 +1094,43 @@
         "Rediger e-postadresse"
       ],
       "Enter code": [
-        "Skriv inn koden"
+        "Angi kode"
       ],
       "Enter the code from your authenticator app": [
-        "Skriv inn koden fra autentiseringsappen"
+        "Angi koden fra autentiseringsappen"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Skriv inn verifiseringskoden som ble sendt til ${ destinationText }."
+        "Angi verifiseringskoden som ble sendt til ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Skriv inn verifiseringskode. Siffer ${ digit }."
+        "Angi verifiseringskode. Siffer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Skriv inn ditt eget passord (som organisasjonsadministrator)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Skriv inn ditt eget passord (som betrodd kontakt)."
+        "Angi ditt eget passord (som klarert kontakt)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
         "For ytterligere informasjon og for å fjerne restriksjoner, logg inn på ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Hvis du har problemer med å opprette kontoen din, kan du be om en invitasjon, så svarer vi innen én virkedag."
+        "Hvis du har problemer med å opprette kontoen din, vennligst be om en invitasjon, så svarer vi innen én virkedag."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Hvis du tror vi har gjort en feil, kan du ${ contactLink }."
+        "Hvis du tror vi har gjort en feil, vennligst ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Hvis du ikke finner e-posten i innboksen, sjekk søppelpostmappen din."
+        "Hvis du ikke finner e-posten i innboksen, vennligst sjekk søppelpostmappen din."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Hvis du har mistet tilgangen til autentiseringsappen din, kan du bruke én av de 16 reservekodene for gjenoppretting som du fikk da du konfigurerte tofaktorautentisering. ${ learnMoreLink }"
+        "Hvis du har mistet tilgangen til autentiseringsappen din, kan du bruke én av de 16 sikkerhetskopikodene for gjenoppretting som du fikk da du konfigurerte tofaktorautentisering. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Mistet internettilkobling"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Loading": [
         "Laster"
@@ -1139,22 +1139,22 @@
         "Ingen resultater funnet"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Serverne er utilgjengelige. Prøv på nytt om noen få minutter."
+        "Tjenerne er utilgjengelige. Vennligst prøv igjen om noen få minutter."
       ],
       "Session timed out": [
         "Økten ble tidsavbrutt"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
+        "For å bekjempe søppelpost og misbruk, vennligst bekreft at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
+        "For å bidra til å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "For å fjerne begrensninger kan du oppgradere til en betalt plan."
+        "For å fjerne begrensninger kan du oppgradere til et betalt abonnement."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "Vi har planer designet spesielt for brukere som deg som trenger mer enn én e-postadresse."
+        "Vi har abonnementer utformet spesielt for brukere som deg som trenger mer enn én e-postadresse."
       ],
       "We'll send a new verification code to ${ strong }": [
         "Vi vil sende en ny verifiseringskode til ${ strong }"
@@ -1166,10 +1166,10 @@
         "Ønsker du å motta en ny verifiseringskode?"
       ],
       "You can now return to the application to continue": [
-        "Du kan nå gå tilbake til programmet for å fortsette"
+        "Du kan nå gå tilbake til applikasjonen for å fortsette"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "${ BRAND_NAME }-kontoen din er for øyeblikket suspendert. Etter 28 dager blir ikke e-poster lenger levert til innboksen din, dine Drive-delekoblinger blir blokkert, og du kan ikke laste opp nye filer. For å gjenoppta normal tjeneste, betal eventuelle forfalte fakturaer."
+        "${ BRAND_NAME }-kontoen din er for øyeblikket suspendert. Etter 28 dager blir ikke e-poster lenger levert til innboksen din, Drive-delingslenkene dine blir blokkert, og du kan ikke laste opp nye filer. For å gjenoppta normal tjeneste må du vennligst betale eventuelle forfalte fakturaer."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -1207,10 +1207,10 @@
         "Verifiseringskode"
       ],
       "Your password (admin)": [
-        "Ditt passord (admin)"
+        "Passord (administrator)"
       ],
       "Your password (trusted contact)": [
-        "Passordet ditt (betrodd kontakt)"
+        "Passordet ditt (klarert kontakt)"
       ]
     },
     "Link": {
@@ -1218,18 +1218,18 @@
         "kontakt oss"
       ],
       "Learn more": [
-        "Les mer"
+        "Finn ut mer"
       ],
       "Request an invite": [
         "Be om en invitasjon"
       ],
       "terms of service": [
-        "brukervilkår"
+        "bruksvilkår"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Hold din innboks organisert med mapper"
+        "Hold innboksen din organisert med mapper"
       ]
     },
     "new_plans: Action": {
@@ -1277,20 +1277,20 @@
         "${ n } meldinger per dag"
       ],
       "${ options }-day file version history": [
-        "${ options }-dag filversjonshistorikk",
+        "${ options }-dags filversjonshistorikk",
         "${ options }-dagers filversjonshistorikk"
       ],
       "${ size } attachment size": [
         "${ size } vedleggsstørrelse"
       ],
       "${ size } of secure storage per user": [
-        "${ size } med sikker lagringsplass per bruker"
+        "${ size } med sikker lagring per bruker"
       ],
       "${ size } storage": [
-        "${ size } lagringsplass"
+        "${ size } lagring"
       ],
       "${ size } storage per user": [
-        "${ size } lagringsplass per bruker"
+        "${ size } lagring per bruker"
       ],
       "1 TB secure storage": [
         "1 TB sikker lagring"
@@ -1302,19 +1302,19 @@
         "10 flere premiumfunksjoner"
       ],
       "10-year file version history": [
-        "10-års filversjonshistorikk"
+        "10 års filversjonshistorikk"
       ],
       "15 GB storage": [
-        "15 GB lagringsplass"
+        "15 GB lagring"
       ],
       "200 GB of storage": [
-        "200 GB lagringsplass"
+        "200 GB lagring"
       ],
       "Advanced account protection": [
         "Avansert kontobeskyttelse"
       ],
       "All ${ BRAND_NAME } products and features": [
-        "Alle ${ BRAND_NAME }-produkter og tjenester"
+        "Alle produkter og funksjoner fra ${ BRAND_NAME }"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
         "Alle grunnleggende ${ BRAND_NAME }-tjenester (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
@@ -1323,7 +1323,7 @@
         "Slett automatisk elementer i søppelpost og papirkurv"
       ],
       "Auto-reply": [
-        "Autosvar"
+        "Auto-svar"
       ],
       "Automatic email forwarding": [
         "Automatisk videresending av e-post"
@@ -1347,7 +1347,7 @@
         "Tilpasset og sikker bedrifts-e-post"
       ],
       "Custom email domains": [
-        "Egendefinerte e-postdomener"
+        "Tilpassede e-postdomener"
       ],
       "Data retention policies": [
         "Retningslinjer for dataoppbevaring"
@@ -1356,7 +1356,7 @@
         "Skrivebordsapp"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch importassistent"
+        "Easy Switch-importassistent"
       ],
       "Email client support (via IMAP/SMTP)": [
         "Støtte for e-postklienter (via IMAP/SMTP)"
@@ -1365,7 +1365,7 @@
         "E-postgrupper"
       ],
       "Encrypted contact details": [
-        "Kryptert kontaktinformasjon"
+        "Krypterte kontaktdetaljer"
       ],
       "End-to-end encryption": [
         "Ende-til-ende-kryptering"
@@ -1386,7 +1386,7 @@
         "Passordbeskyttede e-poster"
       ],
       "Private photo backup": [
-        "Privat sikkerhetskopiering av bilder"
+        "Privat sikkerhetskopi av bilder"
       ],
       "Proofread and refine your emails": [
         "Korrekturles og finjuster e-postene dine"
@@ -1437,15 +1437,15 @@
         "Ubegrenset antall meldinger per dag"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Opptil ${ totalStorageSize } lagringsplass"
+        "Opptil ${ totalStorageSize } lagring"
       ]
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 egendefinert e-postdomene"
+        "1 tilpasset e-postdomene"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Opprett flere e-postadresser for dine nettbaserte identiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer, alexnyheter@${ domain2 } for nyhetsabonnement."
+        "Opprett flere e-postadresser for dine nettbaserte identiteter, f.eks. kari.handel@${ domain } for handlekontoer, kari.nyheter@${ domain2 } for nyhetsabonnement."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "Lagringsplass er delt mellom ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }."
@@ -1459,22 +1459,22 @@
         "${ DRIVE_APP_NAME }: Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for egendefinerte e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
+        "${ MAIL_APP_NAME }: Sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for tilpassede e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Få tilgang til ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } fra skrivebordets bekvemmelighet."
+        "Få tilgang til ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } enkelt fra skrivebordet."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Adresser har full mulighet for sending og mottak. En bruker kan ha flere adresser tilordnet; en enkelt adresse kan imidlertid ikke tilordnes flere brukere."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Lar deg sette opp automatiske svar (autosvar) for dine innkommende meldinger"
+        "Lar deg konfigurere automatiske svar (auto-svar) for dine innkommende meldinger"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Fjern automatisk e-poster som er eldre enn 30 dager, fra papirkurven og søppelposten."
+        "Tøm automatisk papirkurv og søppelpost for meldinger eldre enn 30 dager."
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Videresend automatisk e-postmeldinger sendt til ${ MAIL_APP_NAME }-kontoen din til en hvilken som helst annen e-postadresse."
@@ -1483,13 +1483,13 @@
         "Massesending av salgsfremmende eller programmatisk e-post støttes for øyeblikket ikke. Vi anbefaler at du bruker en dedikert e-postleverandør for dette brukstilfellet."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Velg egendefinerte tidspunkter for å bli påminnet om en e-postmelding eller for når meldingen skal ankomme."
+        "Velg tilpassede tidspunkter for å bli påminnet om en e-post eller for at meldingen skal ankomme."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "Opprett flere e-postadresser for dine nettbaserte identiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer, JohnNews@${ domain } for nyhetsabonnement"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
+        "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familiemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
       ],
       "Email everyone in a group with a single email address": [
         "Send e-post til alle i en gruppe med én enkelt e-postadresse"
@@ -1498,19 +1498,19 @@
         "Sikrer at du mottar alle e-postmeldinger som sendes til domenet ditt, selv om e-postadressen ikke eksisterer, ikke lenger eksisterer eller har en skrivefeil."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-støtte er begrenset til bruk av skrivebordsapper (eks. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME }-Bridge. Skybasert IMAP-integrering er for tiden ikke støttet."
+        "IMAP-støtte er begrenset til bruk av skrivebordsapper (f.eks. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Skybaserte IMAP-integrasjoner støttes for tiden ikke."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
         "Etiketter er enkle merker du kan legge til i meldinger for å gjøre dem enklere å finne eller bruke filtre på."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Tilpass e-postsignaturen din med logoer, bilder, ikoner for sosiale medier, koblinger til kontaktinformasjonen din og mer."
+        "Tilpass e-postsignaturen din med logoer, bilder, ikoner for sosiale medier, lenker til kontaktdetaljene dine og mer."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Forhindrer at meldinger åpnes av ${ BRAND_NAME } eller tredjeparter. De eneste som kan lese meldingene, er avsenderen og den tiltenkte mottakeren."
       ],
       "Quickly set up out-of-office messages": [
-        "Raskt sette opp fraværsmeldinger"
+        "Konfigurer raskt fraværsmeldinger"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Overfør raskt e-post, kalendere eller kontakter fra hvilken som helst leverandør"
@@ -1522,28 +1522,28 @@
         "Lagre kontaktenes detaljer på en sikker måte, for eksempel telefonnummer, adresse, bursdag og personlige notater. Nulltilgangskryptering sikrer at selv ${ BRAND_NAME } ikke får tilgang til dem."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Send e-post til store grupper raskt og enkelt ved å opprette så mange kontaktgrupper du trenger (opptil 100 kontakter per gruppe)."
+        "Send e-post til store grupper raskt og enkelt ved å opprette så mange kontaktgrupper som du trenger (opptil 100 kontakter per gruppe)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Sett opp filtre for automatisk å svare på, sortere og / eller merke e-postene dine"
+        "Konfigurer filtre som automatisk svarer på, sorterer og/eller setter etiketter på e-postene dine"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Del filene eller mappene dine med hvem som helst ved å bruke sikre og delbare koblinger."
+        "Del filene eller mappene dine med hvem som helst ved å bruke sikre og delbare lenker"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP tillater tredjepartstjenester eller enheter å sende e-post gjennom ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsplass er delt over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
+        "Lagringsplass er delt på tvers av ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "Lagringsplass er delt mellom ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } og ${ DRIVE_APP_NAME }. Administratorer kan tildele ulike lagringsmengder til brukere i deres organisasjon"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsplass er delt mellom brukere over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
+        "Lagringsplass er delt mellom brukere på tvers av ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } og ${ PASS_APP_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Bruk dine egendefinerte e-post-domeneadresser, f.eks., deg@dittnavn.no."
+        "Bruk egne tilpassede e-postdomeneadresser, f.eks. deg@dittnavn.no."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Når du sender til andre ${ MAIL_APP_NAME }-brukere, skjer krypteringen automatisk. Sending til brukere som ikke er ${ MAIL_APP_NAME_TWO }-brukere krever at du angir et passord før sending."
@@ -1551,11 +1551,11 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Øk lagringsplassen din til totalt ${ bundleStorage } per bruker"
+        "Øk lagringsplassen din til ${ bundleStorage } per bruker"
       ],
       "Support for ${ n } custom email domain": [
-        "Støtte for ${ n } egendefinert e-postdomene",
-        "Støtte for ${ n } egendefinerte e-postdomener"
+        "Støtte for ${ n } tilpasset e-postdomene",
+        "Støtte for ${ n } tilpassede e-postdomener"
       ]
     },
     "Placeholder": {
@@ -1576,12 +1576,12 @@
         "Logg på organisasjonen"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du blir omdirigert til din tredjeparts SSO-leverandør."
+        "Du blir omdirigert til SSO-leverandøren din hos en tredjepart."
       ]
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "Lagringsplass for data generert av ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, og ${ PASS_SHORT_APP_NAME }."
+        "Lagring for data generert av ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } og ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "Opptil ${ totalStorageSize } lagringsplass for Drive"

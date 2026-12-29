@@ -88,7 +88,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "${ MAIL_APP_NAME }-app för stationär dator"
+        "${ MAIL_APP_NAME }-skrivbordsapp"
       ],
       "Use your own email domain": [
         "Använd din egen e-postdomän"
@@ -185,7 +185,7 @@
         "Bolivia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Karibiska Nederländerna"
+        "Bonaire, Sint Eustatius och Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosnien och Hercegovina"
@@ -314,7 +314,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Swaziland"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiopien"
@@ -398,7 +398,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard- och McDonaldsöarna"
+        "Heard- och McDonaldöarna"
       ],
       "Holy See (Vatican City State)": [
         "Heliga stolen (Vatikanstaten)"
@@ -650,7 +650,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumänien"
@@ -677,7 +677,7 @@
         "Saint Martin (franska delen)"
       ],
       "Saint Pierre and Miquelon": [
-        "Saint Pierre och Miquelon"
+        "Saint-Pierre och Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Saint Vincent och Grenadinerna"
@@ -728,7 +728,7 @@
         "Sydafrika"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "Sydgeorgien och södra sandwichöarna"
+        "Sydgeorgien och Sydsandwichöarna"
       ],
       "South Korea": [
         "Sydkorea"
@@ -821,7 +821,7 @@
         "Storbritannien"
       ],
       "United States": [
-        "Förenta Staterna"
+        "Förenta staterna"
       ],
       "United States Minor Outlying Islands": [
         "Förenta staternas mindre öar i Oceanien och Västindien"
@@ -845,7 +845,7 @@
         "Brittiska Jungfruöarna"
       ],
       "Virgin Islands, U.S.": [
-        "Jungfruöarna, USA"
+        "Amerikanska Jungfruöarna"
       ],
       "Wallis and Futuna": [
         "Wallis och Futuna"
@@ -868,7 +868,7 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Försenad faktura"
+        "Förfallen faktura"
       ]
     },
     "Error": {
@@ -876,22 +876,22 @@
         "E-post är inte giltig"
       ],
       "Enter 6 digits": [
-        "Ange 6 siffror"
+        "Ange 6 siffror."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Ange ditt användarnamn utan domänen (@example.com)"
+        "Ange ditt användarnamn utan domänen (@exempel.se)"
       ],
       "Incorrect backup password. Please try again.": [
         "Felaktigt reservlösenord. Försök igen."
       ],
       "Incorrect password. Please try again.": [
-        "Felaktigt lösenord. Försök igen."
+        "Lösenordet är fel. Försök igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Felaktigt andra lösenord. Försök igen."
+        "Andra lösenordet är fel. Försök igen."
       ],
       "Invalid verification code": [
-        "Ogiltig verifieringskod"
+        "Verifieringskoden är ogiltig."
       ],
       "Not a valid number": [
         "Inte ett giltigt nummer"
@@ -900,7 +900,7 @@
         "Lösenorden matchar inte"
       ],
       "Request timed out": [
-        "Förfrågan gjorde timeout"
+        "Förfrågan tog för lång tid."
       ],
       "The email addresses do not match": [
         "E-postadresserna matchar inte"
@@ -909,22 +909,22 @@
         "Detta fält överskrider det maximala antalet ${ maximumLength } tecken."
       ],
       "This field is required": [
-        "Detta fält är obligatoriskt"
+        "Detta fält är obligatoriskt."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Detta fält kräver minst ${ minimumLength } tecken."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Prova använda endast bokstäver, siffror och _.-"
+        "Använd bara bokstäver, siffror och _.-"
       ],
       "Unknown error": [
         "Okänt fel"
       ],
       "Username must begin with a letter or digit": [
-        "Användarnamn måste börja med en bokstav eller siffra"
+        "Användarnamn måste börja med en bokstav eller siffra."
       ],
       "Username must end with a letter or digit": [
-        "Användarnamn måste sluta med en bokstav eller siffra"
+        "Användarnamn måste sluta med en bokstav eller siffra."
       ],
       "We couldn’t send a verification code using this method.": [
         "Vi kunde inte skicka en verifieringskod med den här metoden."
@@ -955,7 +955,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -963,7 +963,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Infoga en säkerhetsnyckel länkat till ditt ${ BRAND_NAME }-konto."
+        "Infoga en säkerhetsnyckel som är länkad till ditt ${ BRAND_NAME }-konto."
       ],
       "Security key": [
         "Säkerhetsnyckel"
@@ -972,7 +972,7 @@
         "Väntar du fortfarande?"
       ],
       "Touch your security key to continue.": [
-        "Tryck din säkerhetsnyckel för att fortsätta."
+        "Tryck på din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -1012,7 +1012,7 @@
         "Kilobyte"
       ],
       "Megabyte": [
-        "Kilobyte",
+        "Megabyte",
         "Megabyte"
       ],
       "Terabyte": [
@@ -1059,7 +1059,7 @@
         "Manuell"
       ],
       "No verification method available": [
-        "Ingen verifieringsmetod tillgänglig"
+        "Ingen verifieringsmetod är tillgänglig."
       ],
       "SMS": [
         "SMS"
@@ -1079,7 +1079,7 @@
         "Innan du begär en ny verifieringskod, kontrollera din skräppostmapp och kontrollera att ${ strong } är rätt adress."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klicka på \"Begär ny kod\" för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på \"Redigera\" för att korrigera det."
+        "Klicka på ”Begär ny kod” för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på ”Redigera” för att korrigera det."
       ],
       "Country code": [
         "Landskod"
@@ -1124,10 +1124,10 @@
         "Om du inte hittar e-postmeddelandet i din inkorg, kontrollera din skräppostmapp."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
+        "Om du har förlorat åtkomst till din autentiseringsapp kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "Internetanslutning förlorades"
+        "Internetanslutningen bröts"
       ],
       "Learn more": [
         "Lär dig mer"
@@ -1139,10 +1139,10 @@
         "Inga resultat hittades"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servrarna kan inte nås. Försök igen om några minuter"
+        "Servrarna kan inte nås. Försök igen om några minuter."
       ],
       "Session timed out": [
-        "Session timeout"
+        "Sessionen har gått ut"
       ],
       "To fight spam and abuse, please verify you are human.": [
         "För att bekämpa skräppost och missbruk, verifiera att du är människa."
@@ -1166,10 +1166,10 @@
         "Vill du få en ny verifieringskod?"
       ],
       "You can now return to the application to continue": [
-        "Du kan nu gå tillbaka till applikationen för att fortsätta"
+        "Du kan nu gå tillbaka till applikationen för att fortsätta."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delade länkar från Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
+        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delningslänkar i Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
       ],
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
@@ -1186,7 +1186,7 @@
         "Autentiseringsapp"
       ],
       "Code is 6 digits without spaces": [
-        "Kod är 6 siffror utan mellanslag"
+        "Koden är 6 siffror utan mellanslag."
       ],
       "Email address": [
         "E-postadress"
@@ -1284,7 +1284,7 @@
         "${ size } bilagestorlek"
       ],
       "${ size } of secure storage per user": [
-        "${ size } lagringsutrymme per användare"
+        "${ size } säkert lagringsutrymme per användare"
       ],
       "${ size } storage": [
         "${ size } lagringsutrymme"
@@ -1320,10 +1320,10 @@
         "Alla grundläggande tjänster för ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Ta automatiskt bort skräppost och papperskorg"
+        "Ta automatiskt bort från Skräppost och Papperskorg"
       ],
       "Auto-reply": [
-        "Automatiskt svar"
+        "Autosvar"
       ],
       "Automatic email forwarding": [
         "Automatisk vidarebefordran av e-post"
@@ -1365,7 +1365,7 @@
         "E-postgrupper"
       ],
       "Encrypted contact details": [
-        "Krypterade kontaktdetaljer"
+        "Krypterade kontaktuppgifter"
       ],
       "End-to-end encryption": [
         "End-to-end-kryptering"
@@ -1386,7 +1386,7 @@
         "Lösenordsskyddade e-postmeddelanden"
       ],
       "Private photo backup": [
-        "Privat säkerhetskopiering av foto"
+        "Privat säkerhetskopiering av foton"
       ],
       "Proofread and refine your emails": [
         "Korrekturläs och finjustera din e-post"
@@ -1401,7 +1401,7 @@
         "Spara tid på att skicka e-post"
       ],
       "Schedule and snooze emails for any time": [
-        "Schemalägg och snooza e-post när som helst"
+        "Schemalägg och skjut upp e-post när som helst"
       ],
       "Secure file storage and sharing": [
         "Säker fillagring och delning"
@@ -1453,28 +1453,28 @@
     },
     "new_plans: tooltip": {
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade dokument."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
+        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
+        "${ MAIL_APP_NAME }: säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias m.m."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade kalkylblad."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Kom åt ${ MAIL_APP_NAME } och ${ CALENDAR_APP_NAME } bekvämt från ditt skrivbord"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "Adresser har full sändnings- och mottagningsförmåga. En användare kan ha flera adresser tilldelade till dem. En enda adress kan dock inte tilldelas till flera användare."
+        "Adresser har full sändnings- och mottagningsförmåga. En användare kan ha flera adresser tilldelade. En enda adress kan dock inte tilldelas flera användare."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Låter dig ställa in automatiska svar (autosvar) för dina inkommande meddelanden"
+        "Låter dig konfigurera automatiska svar (autosvar) för dina inkommande meddelanden"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Rensa automatiskt bort meddelanden äldre än 30 dagar från papperskorg och skräppost"
+        "Rensa automatiskt bort meddelanden äldre än 30 dagar från Papperskorg och Skräppost"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Vidarebefordra automatiskt e-post som skickats till ditt ${ MAIL_APP_NAME }-konto till valfri annan e-postadress."
@@ -1486,10 +1486,10 @@
         "Välj anpassade tider för att bli påmind om ett e-postmeddelande eller för att ditt meddelande ska komma fram"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Skapa flera e-postadresser för dina onlineidentiteter, t.ex. JohnShopper@${ domain } för shoppingkonton, JohnNews@${ domain } för nyhetsprenumerationer"
+        "Skapa flera e-postadresser för dina onlineidentiteter, t.ex. KimShopping@${ domain } för shoppingkonton, KimNyheter@${ domain } för nyhetsprenumerationer."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Skapa upp till ${ n } e-postadresser/alias som du kan tilldela familjemedlemmar. Använd dem för onlineidentiteter, t.ex. JohnShopper@${ domain } för shoppingkonton."
+        "Skapa upp till ${ n } e-postadresser/alias som du kan tilldela familjemedlemmar. Använd dem för onlineidentiteter, t.ex. KimShoppare@${ domain } för shoppingkonton."
       ],
       "Email everyone in a group with a single email address": [
         "Skicka e-post till alla i en grupp med en enda e-postadress"
@@ -1501,34 +1501,34 @@
         "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Etiketter är enkla märken som du kan lägga till i meddelanden för att göra dem lättare att hitta eller att tillämpa filter på"
+        "Etiketter är enkla märken som du kan lägga till i meddelanden för att göra dem lättare att hitta eller att tillämpa filter på."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personifiera din e-postsignatur med loggor bilder, ikoner för sociala medier, länkar till dina kontaktuppgifter och mer"
+        "Anpassa din e-postsignatur med loggor, bilder, ikoner för sociala medier, länkar till dina kontaktuppgifter m.m."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Förhindrar meddelanden från åtkomst av ${ BRAND_NAME } eller tredje part. De enda som kan läsa meddelandena är avsändaren och den tilltänkta mottagaren."
+        "Förhindrar att meddelanden läses av ${ BRAND_NAME } eller tredje part. De enda som kan läsa meddelandena är avsändaren och den avsedda mottagaren."
       ],
       "Quickly set up out-of-office messages": [
-        "Ange smidigt frånvaromeddelanden"
+        "Konfigurera frånvaromeddelanden snabbt"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "För över din e-post, kalendrar eller kontakter snabbt från vilken leverantör som helst"
+        "För över din e-post, kalendrar eller kontakter snabbt från vilken leverantör som helst."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Lagra dina kontaktdetaljer, såsom telefonnummer, adresser, födelsedagar och personliga anteckningar på ett säkert sätt. Noll-åtkomst-kryptering säkerställer att inte ens ${ BRAND_NAME } kan få tillgång till dem."
+        "Lagra dina kontaktdetaljer, såsom telefonnummer, adresser, födelsedagar och personliga anteckningar, på ett säkert sätt. Nollåtkomstkryptering säkerställer att inte ens ${ BRAND_NAME } kan få åtkomst till dem."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
         "Skicka e-post till stora grupper snabbt och enkelt genom att skapa så många kontaktgrupper du behöver (upp till 100 kontakter per grupp)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Ställ in filter för att automatisk svara, sortera och/eller etikettera din e-post"
+        "Konfigurera filter för att automatiskt svara på, sortera och/eller etikettera dina e-postmeddelanden."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Dela dina filer eller mappar med vem som helst genom att använda säkra, delningsbara länkar"
+        "Dela dina filer eller mappar med vem som helst genom att använda säkra, delningsbara länkar."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP tillåter tjänster från tredje part eller enheter att skicka e-post via ${ MAIL_APP_NAME }."
@@ -1537,13 +1537,13 @@
         "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } och ${ DRIVE_APP_NAME }. Administratörer kan allokera olika mängder lagringsutrymme till användare i deras organisation"
+        "Lagringsutrymme delas mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } och ${ DRIVE_APP_NAME }. Administratörer kan allokera olika mängder lagringsutrymme till användare i deras organisation."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Lagringsutrymme delas mellan användare mellan ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
+        "Lagringsutrymme delas mellan användare i ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } och ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Använd dina egna anpassade e-postdomänadresser, t.ex. du@dittnamn.com"
+        "Använd dina egna anpassade e-postdomänadresser, t.ex. du@dittnamn.se."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "När du skickar till andra ${ MAIL_APP_NAME }-användare sker kryptering automatiskt. För att skicka till icke ${ MAIL_APP_NAME_TWO }-användare måste du ställa in ett lösenord innan du skickar."
@@ -1565,7 +1565,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Inloggning lyckades inte slutföras."
+        "Inloggningen slutfördes inte."
       ]
     },
     "sso": {
@@ -1576,7 +1576,7 @@
         "Logga in på din organisation"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du kommer omdirigeras till din tredjeparts SSO-leverantör."
+        "Du kommer omdirigeras till din SSO-leverantör från tredje part."
       ]
     },
     "storage_split: feature": {
@@ -1600,7 +1600,7 @@
         "Kod skickad till ${ methodTo }"
       ],
       "Verification successful": [
-        "Verifiering lyckades"
+        "Verifieringen lyckades."
       ]
     },
     "Title": {
@@ -1635,8 +1635,8 @@
         "Lösenord måste innehålla minst ${ MIN_PASSWORD_LENGTH } tecken"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)",
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)"
+        "Prova ett kortare användarnamn (max ${ n } tecken)",
+        "Prova ett kortare användarnamn (max ${ n } tecken)"
       ]
     }
   }

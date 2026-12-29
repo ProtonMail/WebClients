@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Animate code change": [
-        "Kod değişimi canlandırılsın"
+        "Kod değişimini canlandır"
       ],
       "Automatic backups": [
         "Otomatik yedekleme"
@@ -30,7 +30,7 @@
         "${ issuer } (${ name }) kopyala"
       ],
       "Create": [
-        "Ekle"
+        "Oluştur"
       ],
       "Dismiss": [
         "Yok say"
@@ -71,13 +71,13 @@
         "Onayla"
       ],
       "Continue anyway": [
-        "Yine de ilerle"
+        "Yine de devam"
       ],
       "Continue anyways": [
-        "Yine de ilerle"
+        "Yine de devam"
       ],
       "Create a free account": [
-        "Ücretsiz hesap açın"
+        "Ücretsiz hesap aç"
       ],
       "Create a new vault": [
         "Yeni bir kasa oluştur"
@@ -122,7 +122,7 @@
         "Önceki yedekleri sil"
       ],
       "Report an issue": [
-        "Sorun bildireceğim"
+        "Sorun bildir"
       ],
       "Reset": [
         "Sıfırla"
@@ -157,7 +157,7 @@
     },
     "authenticator-2025:Description": {
       "You will need this password to unlock ${ AUTHENTICATOR_APP_NAME } every time it restarts.": [
-        "${ AUTHENTICATOR_APP_NAME } her yeniden başlatıldığında bu parola sorulacak."
+        "${ AUTHENTICATOR_APP_NAME } her yeniden başlatıldığında kilidini açmak için bu parolaya ihtiyacınız olacak."
       ],
       "Your import file is protected by a password. Please enter the password to proceed.": [
         "İçe aktarma dosyanız bir parola ile korunuyor. İlerlemek için lütfen parolayı yazın."
@@ -165,7 +165,7 @@
     },
     "authenticator-2025:Error": {
       "An unknown error occured. Please contact us to resolve this issue.": [
-        "Bilinmeyen bir sorun çıktı. Lütfen bu sorunu çözmek için bizimle görüşün."
+        "Bilinmeyen bir hata oluştu. Lütfen bu sorunu çözmek için bizimle görüşün."
       ],
       "Authentication canceled": [
         "Kimlik doğrulaması iptal edildi"
@@ -174,16 +174,16 @@
         "Biyometrik kimlik doğrulanamadı (Kod: ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
-        "Güvenli depolama anahtarı oluşturulamadı. Bunun yerine bir parola uygulama kilidi oluşturmayı deneyebilirsiniz"
+        "Güvenli depolama alanı anahtarı oluşturulamadı. Bunun yerine bir parola uygulama kilidi oluşturmayı deneyebilirsiniz."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Bu klasör kullanılamaz. Lütfen kullanıcınızın giriş klasöründeki (${ home }) bir klasörü seçin"
+        "Bu klasör kullanılamaz. Lütfen kullanıcınızın giriş klasöründeki (${ home }) bir klasörü seçin."
       ],
       "Codes from file \"${ filename }\" could not be imported": [
-        "Kodlar \"${ filename }\" dosyasından içe aktarılamadı"
+        "Kodlar \"${ filename }\" dosyasından içe aktarılamadı."
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
-        "Veri tabanı aktarılamadı. Sorun sürerse, lütfen müşteri destek ekibi ile görüşün."
+        "Veritabanı geçişi yapılamadı. Sorun sürerse, lütfen müşteri desteği ile görüşün."
       ],
       "Failed to create export": [
         "Dışa aktarım oluşturulamadı"
@@ -195,7 +195,7 @@
         "Ögelerin sıralaması değiştirilemedi"
       ],
       "Migration failed after updating ${ AUTHENTICATOR_APP_NAME }. You can try again, or backup your data and reset the app to continue.": [
-        "${ AUTHENTICATOR_APP_NAME } güncellendikten sonra aktarım tamamlanamadı. Yeniden deneyebilir ya da ilerlemek için verilerinizi yedekleyip uygulamayı sıfırlayabilirsiniz."
+        "${ AUTHENTICATOR_APP_NAME } güncellendikten sonra aktarım tamamlanamadı. Yeniden deneyebilirsiniz ya da ilerlemek için verilerinizi yedekleyip uygulamayı sıfırlayabilirsiniz."
       ],
       "Passwords do not match": [
         "Parola ile onayı aynı değil"
@@ -204,7 +204,7 @@
         "Uygulama depolama alanı anahtarınıza erişemedi."
       ],
       "Unable to access your secure storage key due to a system issue.": [
-        "Sistem sorunu nedeniyle güvenli depolama alanı anahtarınıza erişilemedi"
+        "Sistem sorunu nedeniyle güvenli depolama alanı anahtarınıza erişilemedi."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
         "Sistem sınırlaması nedeniyle güvenli depolama alanı anahtarınız oluşturulamadı."
@@ -255,7 +255,7 @@
         "Kod düzenlendi ancak eşitlenemedi"
       ],
       "Code reordered but could not be synced": [
-        "Kodun sıralaması değiştirildi ancak eşitlenemedi"
+        "Kodun sıralaması değiştirildi ancak eşitlenemedi."
       ],
       "Export created": [
         "Dışa aktarma oluşturuldu"
@@ -273,19 +273,19 @@
         "Uzak ögeler güncellenemedi"
       ],
       "Importing codes from ${ paths.length } files...": [
-        "Kodlar ${ paths.length } dosyalarından içe aktarılıyor..."
+        "Kodlar ${ paths.length } dosyadan içe aktarılıyor..."
       ],
       "Importing codes...": [
         "Kodlar içe aktarılıyor..."
       ],
       "Last backup: ${ lastBackupDateDisplay }.": [
-        "Son yedekleme: ${ lastBackupDateDisplay }"
+        "Son yedek: ${ lastBackupDateDisplay }."
       ],
       "Lock updated": [
         "Kilit güncellendi"
       ],
       "New version ${ latestVersion.version } is available": [
-        "${ latestVersion.version } sürümü yayınlanmış"
+        "Yeni ${ latestVersion.version } sürümü mevcut"
       ],
       "One-time code copied": [
         "Tek kullanımlık kod kopyalandı"
@@ -294,16 +294,16 @@
         "Günlük yedeklerden yalnızca son ${ BACKUP_MAX_AMOUNT } tanesi saklanır."
       ],
       "Plain text": [
-        "Düz yazı"
+        "Düz metin"
       ],
       "Please go to ${ settingsPath }.": [
         "Lütfen ${ settingsPath } bölümüne gidin."
       ],
       "Please import your data manually for now.": [
-        "Lütfen verilerinizi şimdi el ile içe aktarın."
+        "Lütfen verilerinizi şimdilik el ile içe aktarın."
       ],
       "Settings > 2FAS Backup > Export": [
-        "Ayarlar > 2FAS yedekleme > Dışa aktar"
+        "Ayarlar > 2FAS yedek > Dışa aktar"
       ],
       "Settings > Data > Export codes": [
         "Ayarlar > Veriler > Kodları dışa aktar"
@@ -324,7 +324,7 @@
         "Eşitleme kapalı"
       ],
       "Sync enabled": [
-        "Eşitleme açık"
+        "Eşitleme açık."
       ],
       "This will create a 2fas file that you can use here.": [
         "Bu işlem burada kullanabileceğiniz bir 2fas dosyası oluşturur."
@@ -336,10 +336,10 @@
         "Bu işlem burada kullanabileceğiniz bir ya da birkaç kare kod oluşturur."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
-        "Ne yazık ki, Authy uygulaması henüz verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Authy ile görüşün."
+        "Ne yazık ki, Authy uygulaması henüz verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Authy ile iletişime geçmeyi düşünün."
       ],
       "Unfortunately, Microsoft Authenticator doesn’t currently support exporting data from their app. Consider contacting Microsoft to request this feature.": [
-        "Ne yazık ki, Microsoft Authenticator henüz verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Microsoft ile görüşün."
+        "Ne yazık ki, Microsoft Authenticator henüz uygulamasından verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Microsoft ile görüşmeyi düşünebilirsiniz."
       ],
       "ZIP": [
         "ZIP"
@@ -469,7 +469,7 @@
         "kilidi kapat"
       ],
       "enable lock": [
-        "kilidi aç"
+        "kilidi kullanıma al"
       ]
     },
     "authenticator-2025:Title": {
@@ -480,13 +480,13 @@
         "Parola oluştur"
       ],
       "Delete \"${ displayName }\"": [
-        "\"${ displayName }\" silinsin mi ?"
+        "\"${ displayName }\" silinsin mi?"
       ],
       "Edit code": [
         "Kodu düzenle"
       ],
       "Encrypted backup is now available": [
-        "Şifrelenmiş yedek kullanılabilir"
+        "Şifrelenmiş yedek artık kullanılabilir"
       ],
       "Import codes from ${ provider }": [
         "Kodları ${ provider } üzerinden içe aktar"
@@ -507,7 +507,7 @@
         "Ayarlar"
       ],
       "Sign up": [
-        "Hesap açın"
+        "Hesap aç"
       ],
       "Storage key issue": [
         "Depolama alanı anahtarı sorunu"
@@ -530,7 +530,7 @@
         "İçe aktarılacak bir şey yok."
       ],
       "Resetting your storage key will erase any local data that hasn’t been synced.": [
-        "Depolama anahtarınızı sıfırlamak eşitlenmemiş tüm yerel verileri siler."
+        "Depolama alanı anahtarınızı sıfırlamak eşitlenmemiş tüm yerel verileri siler."
       ],
       "Wrong password. You have ${ remainingCount } attempt left, after that, your data will be erased.": [
         "Parola yanlış. ${ remainingCount } deneme hakkınız kaldı. Bunlar bittiğinde verileriniz silinir.",
@@ -551,7 +551,7 @@
         "10 başarısız denemeden sonra verileriniz silinir."
       ],
       "Your local data is encrypted on-disk, but the encryption key is not securely stored on your system. For better protection, set up secure storage or create an app password.": [
-        "Yerel verileriniz diskte şifrelenmiş durumda ancak şifreleme anahtarı sisteminizde güvenli şekilde saklanmıyor. Daha iyi koruma için güvenli depolama alanını ayarlayın veya bir uygulama parolası oluşturun."
+        "Yerel verileriniz diskte şifrelenmiş durumda ancak şifreleme anahtarı sisteminizde güvenli şekilde depolanmıyor. Daha iyi koruma için güvenli depolama alanını ayarlayın veya bir uygulama parolası oluşturun."
       ]
     },
     "Error": {
@@ -576,7 +576,7 @@
         "Lütfen sayfayı yenileyin ya da bir süre sonra yeniden deneyin."
       ],
       "Something went wrong": [
-        "Bir şeyler ters gitti"
+        "Bir sorun oluştu."
       ]
     },
     "Info": {
@@ -675,18 +675,18 @@
         "Gizli anahtar boş olamaz"
       ],
       "Title cannot be empty": [
-        "Başlık boş olamaz"
+        "Başlık boş olamaz."
       ]
     },
     "Warning": {
       "Database cannot be backed up.": [
-        "Veri tabanı yedeklenemedi."
+        "Veri tabanı yedeklenemez."
       ],
       "No backup location selected.": [
         "Herhangi bir yedekleme konumu seçilmemiş."
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
-        "Bu işlem şifrelenmemiş bir yedek oluşturacak ve aktarım sorununu çözmek için uygulamayı sıfırlayacak. Sıfırlama tamamlandıktan sonra verilerinizi yedek dosyasından geri yüklemeniz gerekecek. İşlem tamamlandığında yedek dosyasını silin."
+        "Bu işlem şifrelenmemiş bir yedek oluşturacak ve aktarım sorununu çözmek için uygulamayı sıfırlayacak. Sıfırlama tamamlandıktan sonra verilerinizi yedek dosyasından içe aktarmanız gerekecek. İşlem tamamlandığında yedek dosyasını silin."
       ]
     }
   }

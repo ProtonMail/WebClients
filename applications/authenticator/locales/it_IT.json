@@ -12,7 +12,7 @@
         "Backup automatici"
       ],
       "Backup and reset": [
-        "Backup e reimpostazione"
+        "Esegui il backup e reimposta"
       ],
       "Cancel": [
         "Annulla"
@@ -24,7 +24,7 @@
         "Conferma"
       ],
       "Confirm reset": [
-        "Conferma il ripristino"
+        "Conferma reimpostazione"
       ],
       "Copy ${ issuer } (${ name })": [
         "Copia ${ issuer } (${ name })"
@@ -62,7 +62,7 @@
         "Cambia cartella"
       ],
       "Clear search": [
-        "Cancella ricerca"
+        "Pulisci ricerca"
       ],
       "Close": [
         "Chiudi"
@@ -80,7 +80,7 @@
         "Crea un account gratuito"
       ],
       "Create a new vault": [
-        "Crea un nuovo portafoglio"
+        "Crea una nuova cassaforte"
       ],
       "Create new code": [
         "Crea un nuovo codice"
@@ -92,7 +92,7 @@
         "Modifica"
       ],
       "Got it": [
-        "Annulla"
+        "Ho capito"
       ],
       "How to update ${ AUTHENTICATOR_APP_NAME } on Linux": [
         "Come aggiornare ${ AUTHENTICATOR_APP_NAME } su Linux"
@@ -113,13 +113,13 @@
         "Apri le impostazioni"
       ],
       "Please try again or reset to create a new one.": [
-        "Riprova o reimposta per crearne uno nuovo."
+        "Riprova o reimposta per crearne una nuova."
       ],
       "Please try again.": [
-        "Si prega di riprovare."
+        "Riprova."
       ],
       "Remove previous backups": [
-        "Rimuovere backup precedenti"
+        "Rimuovi backup precedenti"
       ],
       "Report an issue": [
         "Segnala un problema"
@@ -160,7 +160,7 @@
         "Avrai bisogno di questa password per sbloccare ${ AUTHENTICATOR_APP_NAME } ogni volta che si riavvia."
       ],
       "Your import file is protected by a password. Please enter the password to proceed.": [
-        "Il tuo file di importazione è protetto da una password. Per favore, inserisci la password per procedere."
+        "Il file di importazione è protetto da una password. Inserisci la password per procedere."
       ]
     },
     "authenticator-2025:Error": {
@@ -168,16 +168,16 @@
         "Si è verificato un errore sconosciuto. Contattaci per risolvere questo problema."
       ],
       "Authentication canceled": [
-        "Autenticazione cancellata"
+        "Autenticazione annullata"
       ],
       "Biometric authentication failure (Code: ${ code })": [
-        "Autenticazione biometrica non riuscita (Codice: ${ code })"
+        "Autenticazione biometrica non riuscita (codice: ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
         "Impossibile generare la chiave di archiviazione sicura. Puoi provare a creare un blocco app con password invece."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Non puoi usare questa cartella. Scegli una cartella nella directory home del tuo utente (${ home })"
+        "Non puoi usare questa cartella. Scegli una cartella nella directory home del tuo utente (${ home })."
       ],
       "Codes from file \"${ filename }\" could not be imported": [
         "Impossibile importare i codici dal file \"${ filename }\""
@@ -186,7 +186,7 @@
         "Migrazione del database non riuscita. Se il problema persiste, contatta l'assistenza clienti."
       ],
       "Failed to create export": [
-        "Impossibile creare la riunione"
+        "Impossibile creare l'esportazione"
       ],
       "Failed to import due to wrong password. Please try again.": [
         "Impossibile importare a causa della password sbagliata. Riprova."
@@ -237,7 +237,7 @@
         "Scegli ${ plainTextBold }, questo creerà un file TXT che puoi usare qui."
       ],
       "Choose ${ zipTextBold }, this will create a zip file that you can use here.": [
-        "Scegli ${ zipTextBold }, questo creerà un file TXT che puoi usare qui."
+        "Scegli ${ zipTextBold }, questo creerà un file zip che puoi usare qui."
       ],
       "Code added": [
         "Codice aggiunto"
@@ -255,7 +255,7 @@
         "Codice modificato ma non è stato possibile sincronizzarlo"
       ],
       "Code reordered but could not be synced": [
-        "Codice riordinato ma non è stato possibile sincronizzarlo"
+        "Codice riordinato ma non è stato possibile sincronizzarlo."
       ],
       "Export created": [
         "Esportazione creata"
@@ -264,10 +264,10 @@
         "Sincronizzazione degli elementi locali con il remoto non riuscita"
       ],
       "Failed to add code.": [
-        "Impossibile aggiungere codice."
+        "Impossibile aggiungere il codice."
       ],
       "Failed to edit code": [
-        "Impossibile modificare codice"
+        "Impossibile modificare il codice"
       ],
       "Failed updating remote items": [
         "Impossibile aggiornare gli elementi remoti"
@@ -276,7 +276,7 @@
         "Importazione dei codici da ${ paths.length } file in corso…"
       ],
       "Importing codes...": [
-        "Importati codici..."
+        "Importazione codici..."
       ],
       "Last backup: ${ lastBackupDateDisplay }.": [
         "Ultimo backup: ${ lastBackupDateDisplay }."
@@ -294,16 +294,16 @@
         "Vengono conservati solo gli ultimi ${ BACKUP_MAX_AMOUNT } backup giornalieri."
       ],
       "Plain text": [
-        "Testo semplice"
+        "Testo normale"
       ],
       "Please go to ${ settingsPath }.": [
         "Vai a ${ settingsPath }."
       ],
       "Please import your data manually for now.": [
-        "Per favore, importa i tuoi dati manualmente per ora."
+        "Importa i tuoi dati manualmente per ora."
       ],
       "Settings > 2FAS Backup > Export": [
-        "Impostazioni > Backup 2FAS > Esportare"
+        "Impostazioni > Backup 2FAS > Esporta"
       ],
       "Settings > Data > Export codes": [
         "Impostazioni > Dati > Esporta codici"
@@ -312,7 +312,7 @@
         "Impostazioni > Esporta"
       ],
       "Settings > Import & Export > Export": [
-        "Impostazioni > Importare ed Esportare > Esportare"
+        "Impostazioni > Importa ed esporta > Esporta"
       ],
       "Settings > Transfer accounts > Export accounts": [
         "Impostazioni > Trasferisci account > Esporta account"
@@ -321,7 +321,7 @@
         "Impostazioni > Trasferisci account > Esporta account su file"
       ],
       "Sync disabled": [
-        "Sincronizzazione disabilata"
+        "Sincronizzazione disattivata"
       ],
       "Sync enabled": [
         "Sincronizzazione abilitata"
@@ -330,7 +330,7 @@
         "Questo creerà un file 2fas che puoi usare qui."
       ],
       "This will create a Json file that you can use here.": [
-        "Questo creerà un file Json che puoi usare qui."
+        "Questo creerà un file JSON che puoi usare qui."
       ],
       "This will create one or more QR codes that you can use here.": [
         "Questo creerà uno o più codici QR che puoi usare qui."
@@ -342,7 +342,7 @@
         "Purtroppo, Microsoft Authenticator al momento non supporta l'esportazione dei dati dalla sua app. Ti consigliamo di contattare Microsoft per richiedere questa funzionalità."
       ],
       "ZIP": [
-        "CAP"
+        "ZIP"
       ]
     },
     "authenticator-2025:Label": {
@@ -359,13 +359,13 @@
         "Aggiungi"
       ],
       "Advanced options": [
-        "Mostra le opzioni avanzate"
+        "Opzioni avanzate"
       ],
       "Algorithm": [
         "Algoritmo"
       ],
       "App lock": [
-        "Blocco applicazioni"
+        "Blocco app"
       ],
       "Appearance": [
         "Aspetto"
@@ -374,7 +374,7 @@
         "Automatico"
       ],
       "Backup folder": [
-        "Cartella per il Backup"
+        "Cartella per il backup"
       ],
       "Backups": [
         "Backup"
@@ -386,7 +386,7 @@
         "Incorniciato"
       ],
       "Dark": [
-        "Scura"
+        "Scuro"
       ],
       "Digit style": [
         "Stile cifre"
@@ -419,10 +419,10 @@
         "Caricamento dei dati dell'account..."
       ],
       "Manage your data": [
-        "Gestisci i tuoi dati"
+        "Gestisci i dati"
       ],
       "None": [
-        "Nessuna azione"
+        "Nessuno"
       ],
       "Once deleted, this code cannot be recovered.": [
         "Una volta eliminato, questo codice non può essere recuperato."
@@ -431,7 +431,7 @@
         "Password"
       ],
       "Plain": [
-        "Plain"
+        "Semplice"
       ],
       "Secret": [
         "Segreto"
@@ -443,7 +443,7 @@
         "Sicurezza"
       ],
       "Support": [
-        "Assistenza"
+        "Supporto"
       ],
       "Theme": [
         "Tema"
@@ -469,7 +469,7 @@
         "disattiva blocco"
       ],
       "enable lock": [
-        "abilita blocco"
+        "attiva blocco"
       ]
     },
     "authenticator-2025:Title": {
@@ -480,7 +480,7 @@
         "Crea una password"
       ],
       "Delete \"${ displayName }\"": [
-        "Eliminare \"${ displayName }\""
+        "Elimina \"${ displayName }\""
       ],
       "Edit code": [
         "Modifica codice"
@@ -489,7 +489,7 @@
         "Il backup crittografato è ora disponibile"
       ],
       "Import codes from ${ provider }": [
-        "Importa da ${ provider }"
+        "Importa i codici da ${ provider }"
       ],
       "Log in": [
         "Accedi"
@@ -510,7 +510,7 @@
         "Registrati"
       ],
       "Storage key issue": [
-        "Problema chiave di archiviazione"
+        "Problema con la chiave di archiviazione"
       ],
       "Unlock ${ AUTHENTICATOR_APP_NAME }": [
         "Sblocca ${ AUTHENTICATOR_APP_NAME }"
@@ -518,10 +518,10 @@
     },
     "authenticator-2025:Warning": {
       "Automatic backup was disabled due to missing backup folder (${ backupDirectory })": [
-        "Il backup automatico è stato disattivato a causa della cartella di backup mancante (${ backupDirectory })"
+        "Il backup automatico è stato disattivato a causa della cartella di backup mancante (${ backupDirectory })."
       ],
       "For enhanced security, un-encrypted automatic backup has been disabled. You can re-enable it in the Settings.": [
-        "Per maggiore sicurezza, il backup automatico non crittografato è stato disattivato. Puoi riattivarlo nelle Impostazioni."
+        "Per maggiore sicurezza, il backup automatico non crittografato è stato disattivato. Puoi riattivarlo nelle impostazioni."
       ],
       "If you continue without setting up a secure storage key, your data will still be encrypted locally, but the key will be saved less securely.": [
         "Se continui senza configurare una chiave di archiviazione sicura, i tuoi dati saranno comunque crittografati localmente, ma la chiave sarà salvata in modo meno sicuro."
@@ -541,11 +541,11 @@
         "Hai ${ backupsCount } backup precedenti sul tuo dispositivo che possono essere rimossi."
       ],
       "You have ${ remainingCount } attempt left - after that, your data will be erased.": [
-        "Password errata. Ti resta ${ remainingCount } tentativo; dopo di quello, i tuoi dati saranno cancellati.",
+        "Ti resta ${ remainingCount } tentativo; dopo di quello, i tuoi dati saranno cancellati.",
         "Ti restano ${ remainingCount } tentativi; dopo di questi, i tuoi dati saranno cancellati."
       ],
       "You have entered a wrong password.": [
-        "Hai inserito una password sbagliata."
+        "Password errata."
       ],
       "Your data will be erased after 10 failed attempts.": [
         "I tuoi dati verranno cancellati dopo 10 tentativi falliti."
@@ -559,10 +559,10 @@
         "Password di backup errata. Riprova."
       ],
       "Incorrect password. Please try again.": [
-        "Password errata. Per favore riprova."
+        "Password errata. Riprova."
       ],
       "Incorrect second password. Please try again.": [
-        "Password secondaria errata. Riprova."
+        "Seconda password non corretta. Riprova."
       ],
       "Request timed out": [
         "Timeout della richiesta"
@@ -593,13 +593,13 @@
         "Proteggi i tuoi account con un ulteriore livello di sicurezza."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "I server sono irraggiungibili. Riprova tra qualche minuto"
+        "I server sono irraggiungibili. Riprova tra qualche minuto."
       ],
       "Session timed out": [
         "Sessione scaduta"
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
-        "Il testo che stai provando a incollare è più lungo della lunghezza massima di ${ maxLength } caratteri."
+        "Il testo che stai provando a incollare è più lungo della lunghezza massima consentita di ${ maxLength } caratteri."
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "Hai raggiunto la lunghezza massima consentita di ${ maxLength } caratteri."
@@ -667,7 +667,7 @@
         "Imposta una password di backup"
       ],
       "Set export password": [
-        "Imposta la password aggiuntiva"
+        "Imposta la password di esportazione"
       ]
     },
     "Validation": {
@@ -675,7 +675,7 @@
         "Il segreto non può essere vuoto"
       ],
       "Title cannot be empty": [
-        "Il titolo non può essere vuoto"
+        "Il titolo non può essere vuoto."
       ]
     },
     "Warning": {

@@ -60,7 +60,7 @@
         "${ file.name } bifogad"
       ],
       "${ file.name } ready to send": [
-        "${ file.name } färdig att skicka"
+        "${ file.name } är färdig att skicka"
       ],
       "${ name } joined the meeting": [
         "${ name } gick med i mötet"
@@ -127,7 +127,7 @@
         "Grupprummen stängs om mindre än en minut"
       ],
       "Connection lost. Reconnecting…": [
-        "Anslutning förlorad. Återansluter …"
+        "Anslutningen bröts. Återansluter…"
       ],
       "Dark ${ BRAND_NAME } background applied": [
         "Mörk ${ BRAND_NAME }-bakgrund tillämpad"
@@ -142,16 +142,16 @@
         "Ljus ${ BRAND_NAME }-bakgrund tillämpad"
       ],
       "Live captions allowed for this meeting": [
-        "Undertexter i realtid tillåtna för det här mötet"
+        "Textning i realtid är tillåten för det här mötet"
       ],
       "Live captions turned off": [
-        "Textning i realtid avstängd"
+        "Textning i realtid är avstängd"
       ],
       "Live captions turned off for this meeting": [
-        "Undertexter i realtid avstängda för det här mötet"
+        "Textning i realtid är avstängd för det här mötet"
       ],
       "Live captions turned on": [
-        "Textning i realtid på"
+        "Textning i realtid är på"
       ],
       "Mountain landscape background applied": [
         "Bakgrund med bergslandskap tillämpad"
@@ -175,7 +175,7 @@
         "Inspelning stoppad"
       ],
       "Screen share started": [
-        "Skärmdelning startad"
+        "Skärmdelning har startat"
       ],
       "Screen share started by ${ name }": [
         "Skärmdelning startad av ${ name }"
@@ -190,13 +190,13 @@
         "Mötet kommer sluta om 1 minut"
       ],
       "The meeting will close in 15 seconds": [
-        "Mötet kommer stänga om 15 sekunder"
+        "Mötet stängs om 15 sekunder."
       ],
       "The meeting will close in 30 seconds": [
-        "Mötet kommer stänga om 30 sekunder"
+        "Mötet stängs om 30 sekunder."
       ],
       "The meeting will end in 1 minute": [
-        "Mötet kommer sluta om 1 minut"
+        "Mötet slutar om 1 minut."
       ],
       "The meeting will end in 10 minutes": [
         "Mötet kommer sluta om 10 minuter"
@@ -241,7 +241,7 @@
         "${ newMentionCount } nya omnämnanden"
       ],
       "${ newMessageCount } new": [
-        "${ newMessageCount } ny",
+        "${ newMessageCount } nytt",
         "${ newMessageCount } nya"
       ],
       "Add account": [
@@ -332,7 +332,7 @@
         "Stäng förhandsgranskning"
       ],
       "Close reply composer": [
-        "Stäng svarsfönstret"
+        "Stäng svarsförfattaren"
       ],
       "Close this banner": [
         "Stäng denna banner"
@@ -392,7 +392,7 @@
         "Neka ${ participantName }"
       ],
       "Desync audio output": [
-        "Ljudutmatning ur synk"
+        "Ta ljudutmatningen ur synk"
       ],
       "Details": [
         "Detaljer"
@@ -407,7 +407,7 @@
         "Inaktivera väntrum"
       ],
       "Discard": [
-        "Avfärda"
+        "Kasta"
       ],
       "Dismiss": [
         "Avfärda"
@@ -446,7 +446,7 @@
         "Ladda ner loggar"
       ],
       "Download now": [
-        "Ladda ner nu"
+        "Ladda ner"
       ],
       "Download participant report": [
         "Ladda ner deltagarrapport"
@@ -485,10 +485,10 @@
         "Exportera bild"
       ],
       "Fail audio output pin": [
-        "Stift för ljudutgång vid fel"
+        "Låt ljudutgångens pin misslyckas"
       ],
       "Fit to window": [
-        "Passa till fönster"
+        "Anpassa till fönster"
       ],
       "Forgot password?": [
         "Glömt lösenord?"
@@ -498,6 +498,9 @@
       ],
       "Gallery": [
         "Galleri"
+      ],
+      "Generate a new meeting link": [
+        "Generera en ny möteslänk"
       ],
       "Generate a new meeting link.": [
         "Generera en ny möteslänk."
@@ -509,7 +512,7 @@
         "Skaffa verifieringskod"
       ],
       "Getting ready...": [
-        "Förbereder …"
+        "Förbereder…"
       ],
       "Go to today": [
         "Gå till idag"
@@ -545,7 +548,7 @@
         "Gå med i ${ roomLabel }"
       ],
       "Join and leave sounds": [
-        "Gå med och lämna ljud"
+        "Ljud när deltagare går med eller lämnar"
       ],
       "Join from ${ MEET_APP_NAME } app": [
         "Gå med från ${ MEET_APP_NAME }-app"
@@ -557,7 +560,7 @@
         "Gå med i möte"
       ],
       "Join with a link": [
-        "Gå med med en länk"
+        "Gå med via en länk"
       ],
       "Kick out": [
         "Sparka ut"
@@ -593,7 +596,7 @@
         "Markera som favorit"
       ],
       "Meeting debug": [
-        "Felsökning av möte"
+        "Felsök möte"
       ],
       "Meeting info": [
         "Mötesinfo"
@@ -659,7 +662,7 @@
         "Öppna länk"
       ],
       "Open mention from ${ senderName } in chat": [
-        "Öppet omnämnande från ${ senderName } i chatt"
+        "Öppna omnämnande från ${ senderName } i chatt"
       ],
       "Open picture-in-picture": [
         "Öppna bild-i-bild"
@@ -686,7 +689,7 @@
         "Spelar tillbaka..."
       ],
       "Playing sound...": [
-        "Spelar ljud …"
+        "Spelar ljud…"
       ],
       "Preview logs": [
         "Förhandsgranska loggar"
@@ -701,7 +704,7 @@
         "Räck upp handen"
       ],
       "Re-apply audio output": [
-        "Återapplicera ljudutmatning"
+        "Tillämpa ljudutgång igen"
       ],
       "React with ${ emoji }": [
         "Reagera med ${ emoji }"
@@ -717,19 +720,19 @@
         "Spela in"
       ],
       "Recording": [
-        "Spelar in"
+        "Inspelning"
       ],
       "Recording your microphone...": [
-        "Spelar in din mikrofon …"
+        "Spelar in din mikrofon…"
       ],
       "Refer a friend": [
-        "Hänvisa en vän"
+        "Värva en vän"
       ],
       "Refresh audio and video tracks": [
         "Uppdatera ljud- och videospår"
       ],
       "Refresh page": [
-        "Uppdatera sida"
+        "Uppdatera sidan"
       ],
       "Refresh screen share track": [
         "Uppdatera spår för skärmdelning"
@@ -854,7 +857,7 @@
         "Visa ${ hiddenReplyCount } tidigare svar"
       ],
       "Show captions": [
-        "Visa textning i realtid"
+        "Visa textning"
       ],
       "Show options": [
         "Visa alternativ"
@@ -864,6 +867,9 @@
       ],
       "Show preview": [
         "Visa förhandsgranskning"
+      ],
+      "Show preview anyway": [
+        "Visa förhandsgranskning ändå"
       ],
       "Show timezones": [
         "Visa tidszoner"
@@ -911,13 +917,13 @@
         "Starta inspelning"
       ],
       "Start Recording Track Stats": [
-        "Starta spela in spårningsstatistik"
+        "Starta inspelning av spårstatistik"
       ],
       "Start your own meeting": [
         "Starta ditt eget möte"
       ],
       "Starting…": [
-        "Startar …"
+        "Startar…"
       ],
       "Stay in meeting": [
         "Stanna i möte"
@@ -932,7 +938,7 @@
         "Stoppa inspelning och ladda ner video"
       ],
       "Stop Recording Track Stats": [
-        "Sluta spela in spårningsstatistik"
+        "Sluta spela in spårstatistik"
       ],
       "Stop sharing": [
         "Sluta dela"
@@ -953,7 +959,7 @@
         "Testa högtalare"
       ],
       "The current link will stop working.": [
-        "Nuvarande länken kommer sluta fungera."
+        "Den nuvarande länken kommer att sluta fungera."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Slå på/av ${ LUMO_SHORT_APP_NAME }"
@@ -974,7 +980,7 @@
         "Uppgradera"
       ],
       "Upgrade now": [
-        "Uppgradera nu"
+        "Uppgradera"
       ],
       "Upload another image": [
         "Ladda upp en annan bild"
@@ -1013,7 +1019,7 @@
         "Visa"
       ],
       "View ${ presenterName }’s presentation": [
-        "Visa ${ presenterName }s presentation"
+        "Visa presentationen från ${ presenterName }"
       ],
       "View invoice": [
         "Visa faktura"
@@ -1054,12 +1060,12 @@
     },
     "Action for camera": {
       "Continue without it": [
-        "Fortsätt utan det"
+        "Fortsätt utan den"
       ]
     },
     "Action for microphone": {
       "Continue without it": [
-        "Fortsätt utan det"
+        "Fortsätt utan den"
       ]
     },
     "Action: Sheets": {
@@ -1086,7 +1092,7 @@
         "Bakgrunder"
       ],
       "Blur background": [
-        "Bakgrundsoskärpa"
+        "Gör bakgrunden suddig"
       ],
       "Close": [
         "Stäng"
@@ -1101,7 +1107,7 @@
         "Kopiera möteslänk"
       ],
       "Debug": [
-        "Felsökning"
+        "Felsök"
       ],
       "Go to dashboard": [
         "Gå till adminpanel"
@@ -1110,7 +1116,7 @@
         "Inkommande video"
       ],
       "Join and leave sounds": [
-        "Gå med och lämna ljud"
+        "Ljud när deltagare går med eller lämnar"
       ],
       "Leave Meeting": [
         "Lämna möte"
@@ -1140,7 +1146,7 @@
         "Öppna deltagarsökning"
       ],
       "Participant host control options": [
-        "Kontrollalternativ för deltagarvärd"
+        "Värdkontrollalternativ för deltagare"
       ],
       "Rotate camera": [
         "Rotera kamera"
@@ -1152,7 +1158,7 @@
         "Egenvy"
       ],
       "Stop recording and download.": [
-        "Stoppa inspelning och ladda ner."
+        "Stoppa inspelningen och ladda ner."
       ],
       "Toggle chat": [
         "Slå på/av chatt"
@@ -1238,12 +1244,12 @@
     },
     "Browser": {
       "${ appName } Desktop application": [
-        "Applikation för stationär dator ${ appName }"
+        "${ appName }-skrivbordsappen"
       ]
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "${ LUMO_SHORT_APP_NAME } problem"
+        "${ LUMO_SHORT_APP_NAME }-problem"
       ],
       "Admin Console problem": [
         "Problem med administratörskonsolen"
@@ -1288,7 +1294,7 @@
         "Problem med e-post"
       ],
       "Manual setup problem": [
-        "Problem med manuell installation"
+        "Problem med manuell konfiguration"
       ],
       "Meet problem": [
         "Problem med Meet"
@@ -1341,7 +1347,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Mimimera"
+        "Fäll ihop"
       ],
       "Expand": [
         "Expandera"
@@ -1361,7 +1367,7 @@
         "koppar"
       ],
       "enzian": [
-        "lila"
+        "gentiana"
       ],
       "fern": [
         "ormbunke"
@@ -1376,7 +1382,7 @@
         "oliv"
       ],
       "pacific": [
-        "stilla havet"
+        "havsblå"
       ],
       "pickle": [
         "gurka"
@@ -1495,7 +1501,7 @@
         "Bolivia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Karibiska Nederländerna"
+        "Bonaire, Sint Eustatius och Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosnien och Hercegovina"
@@ -1624,7 +1630,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Swaziland"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiopien"
@@ -1708,7 +1714,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard- och McDonaldsöarna"
+        "Heard- och McDonaldöarna"
       ],
       "Holy See (Vatican City State)": [
         "Heliga stolen (Vatikanstaten)"
@@ -1960,7 +1966,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumänien"
@@ -1987,7 +1993,7 @@
         "Saint Martin (franska delen)"
       ],
       "Saint Pierre and Miquelon": [
-        "Saint Pierre och Miquelon"
+        "Saint-Pierre och Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Saint Vincent och Grenadinerna"
@@ -2038,7 +2044,7 @@
         "Sydafrika"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "Sydgeorgien och södra sandwichöarna"
+        "Sydgeorgien och Sydsandwichöarna"
       ],
       "South Korea": [
         "Sydkorea"
@@ -2131,7 +2137,7 @@
         "Storbritannien"
       ],
       "United States": [
-        "Förenta Staterna"
+        "Förenta staterna"
       ],
       "United States Minor Outlying Islands": [
         "Förenta staternas mindre öar i Oceanien och Västindien"
@@ -2155,7 +2161,7 @@
         "Brittiska Jungfruöarna"
       ],
       "Virgin Islands, U.S.": [
-        "Jungfruöarna, USA"
+        "Amerikanska Jungfruöarna"
       ],
       "Wallis and Futuna": [
         "Wallis och Futuna"
@@ -2178,12 +2184,12 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Försenad faktura"
+        "Förfallen faktura"
       ]
     },
     "Description": {
       "Encrypting with Messaging Layer Security (MLS)": [
-        "Kryptering med Messaging Layer Security (MLS)"
+        "Krypterar med Messaging Layer Security (MLS)"
       ],
       "Rotating group encryption key for best security": [
         "Roterar gruppens krypteringsnyckel för bästa säkerhet"
@@ -2197,7 +2203,7 @@
     },
     "Display name": {
       "Loading…": [
-        "Laddar …"
+        "Laddar…"
       ]
     },
     "emergency_access": {
@@ -2213,7 +2219,7 @@
         "Ett fel uppstod"
       ],
       "Background blur failed. Turn it off and on again.": [
-        "Bakgrundsoskärpa misslyckades. Slå av den och på den igen."
+        "Bakgrundsoskärpa fungerade inte. Stäng av den och slå på den igen."
       ],
       "Background blur isn’t supported in this browser": [
         "Bakgrundsoskärpa stöds inte i den här webbläsaren"
@@ -2222,28 +2228,28 @@
         "Bakgrundseffekter stöds inte i denna webbläsare"
       ],
       "Background failed. Pick it again.": [
-        "Bakgrund misslyckades. Välj den igen."
+        "Bakgrunden fungerade inte. Välj den igen."
       ],
       "Background limit reached. Remove one to add another.": [
-        "Bakgrundsgräns nådd. Ta bort en för att lägga till en ny."
+        "Bakgrundsgränsen har nåtts. Ta bort en för att lägga till en ny."
       ],
       "Background not added. Check your connection and try again.": [
-        "Bakgrund lades inte till. Kolla din anslutning och försök igen."
+        "Bakgrunden lades inte till. Kontrollera anslutningen och försök igen."
       ],
       "Background not added. Try again.": [
         "Bakgrund lades inte till. Försök igen."
       ],
       "Background not removed. Check your connection and try again.": [
-        "Bakgrund togs inte bort. Kolla din anslutning och försök igen."
+        "Bakgrund togs inte bort. Kontrollera din anslutning och försök igen."
       ],
       "Background not removed. Try again.": [
-        "Bakgrund togs inte bort. Försök igen."
+        "Bakgrunden togs inte bort. Försök igen."
       ],
       "Background not saved in this browser.": [
-        "Bakgrund sparades inte i denna webbläsare."
+        "Det gick inte att spara bakgrunden i den här webbläsaren."
       ],
       "Backgrounds didn’t load. You can’t add new ones right now.": [
-        "Bakgrunder lades inte till. Du kan inte lägga till nya just nu."
+        "Bakgrunderna laddades inte. Du kan inte lägga till nya just nu."
       ],
       "Bookmark password is not available": [
         "Lösenord för bokmärke är inte tillgängligt"
@@ -2258,34 +2264,34 @@
         "Grupprummen kunde inte öppnas. Försök igen."
       ],
       "Camera and microphone didn’t start. Try turning them on again.": [
-        "Kamera och mikrofon startade inte. Försök slå på dem igen."
+        "Kamera och mikrofon startade inte. Försök att slå på dem igen."
       ],
       "Camera blocked": [
         "Kameran är blockerad"
       ],
       "Camera didn’t start. Try turning it on again.": [
-        "Kamera startade inte. Försök slå på den igen."
+        "Kameran startade inte. Försök slå på den igen."
       ],
       "Cannot add photo to album without a valid name": [
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ner en mapp"
+        "Det går inte att ladda ner en mapp"
       ],
       "Cannot move item without a valid name, please rename the item first": [
-        "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
+        "Det går inte att flytta objektet utan ett giltigt namn. Byt namn på objektet först."
       ],
       "Cannot share root folder": [
         "Kan inte dela rotmapp"
       ],
       "Cannot verify the author of this file": [
-        "Kan inte verifiera författaren för denna fil"
+        "Det går inte att verifiera författaren till den här filen."
       ],
       "Cannot verify who uploaded this file": [
         "Kan inte verifiera vem som laddade upp denna fil"
       ],
       "Caption language not changed. Try again.": [
-        "Språket för bildtexten har inte ändrats."
+        "Undertextspråket har inte ändrats. Försök igen."
       ],
       "Character limit reached. Remove some text to add a mention.": [
         "Teckengränsen har nåtts. Ta bort lite text för att kunna lägga till ett omnämnande."
@@ -2303,70 +2309,70 @@
         "Anslutningen avbröts. Textningen återupptas när anslutningen har upprättats igen."
       ],
       "Copy operation aborted": [
-        "Kopieringsåtgärd avbröts"
+        "Kopieringsåtgärden avbröts."
       ],
       "Copying item to a non-folder is not allowed": [
-        "Kopiering av objekt till utanför en mapp är inte tillåtet"
+        "Det är inte tillåtet att kopiera ett objekt till något som inte är en mapp."
       ],
       "Could not download the file": [
-        "Kunde inte ladda ner filen"
+        "Det gick inte att ladda ner filen"
       ],
       "Could not find an available name": [
         "Kunde inte hitta ett tillgängligt namn"
       ],
       "Could not load sharing details": [
-        "Kunde inte ladda delningsdetaljer"
+        "Det gick inte att ladda delningsdetaljer."
       ],
       "Could not load the image preview: ${ message }": [
-        "Kunde inte ladda förhandsbilden: ${ message }"
+        "Det gick inte att läsa in förhandsgranskningen av bilden: ${ message }"
       ],
       "Could not read part of this file: ${ message }": [
-        "Kunde inte läsa del av denna fil: ${ message }"
+        "Det gick inte att läsa en del av filen: ${ message }."
       ],
       "Could not unlock the parent folder": [
-        "Kunde inte låsa upp den överordnade mappen"
+        "Det gick inte att låsa upp den överordnade mappen."
       ],
       "Could not unlock this item": [
-        "Kunde inte låsa upp detta objekt"
+        "Det gick inte att låsa upp detta objekt."
       ],
       "Couldn’t admit participant. Try again.": [
-        "Kunde inte tillåta deltagare. Försök igen."
+        "Det gick inte att släppa in deltagaren. Försök igen."
       ],
       "Couldn’t admit participants. Try again.": [
-        "Kunde inte tillåta deltagare. Försök igen."
+        "Det gick inte att släppa in deltagare. Försök igen."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Kunde inte neka deltagare. Försök igen."
+        "Det gick inte att neka deltagaren. Försök igen."
       ],
       "Couldn’t play the recording on this speaker.": [
-        "Kunde inte spela upp inspelningen på denna högtalare."
+        "Det gick inte att spela upp inspelningen på denna högtalare."
       ],
       "Couldn’t play the test sound on this speaker.": [
-        "Kunde inte spela upp testljudet på denna högtalare."
+        "Det gick inte att spela upp testljudet på denna högtalare."
       ],
       "Couldn’t prepare the recording": [
-        "Kunde inte förbereda inspelningen"
+        "Det gick inte att förbereda inspelningen"
       ],
       "Couldn’t start the microphone test.": [
-        "Kunde inte starta mikrofontestet."
+        "Det gick inte att starta mikrofontestet."
       ],
       "Couldn’t upload the file.": [
-        "Kunde inte ladda upp filen."
+        "Det gick inte att ladda upp filen."
       ],
       "Creating documents in non-folders is not allowed": [
         "Upprättande av dokument utanför mappar är inte tillåtet"
       ],
       "Creating files in non-folders is not allowed": [
-        "Upprättande av mappar utanför mappar är inte tillåtet"
+        "Det är inte tillåtet att skapa filer i något som inte är en mapp."
       ],
       "Creating folders in non-folders is not allowed": [
-        "Upprättande av mappar utanför mappar är inte tillåtet"
+        "Det är inte tillåtet att skapa mappar i något som inte är en mapp."
       ],
       "Device not found": [
         "Enhet hittades inte"
       ],
       "Download failed. Try again.": [
-        "Nedladdning misslyckades. Försök igen."
+        "Det gick inte att ladda ner. Försök igen."
       ],
       "Email is not valid": [
         "E-post är inte giltig"
@@ -2375,7 +2381,7 @@
         "Sluttid måste vara efter starttid"
       ],
       "Enter 6 digits": [
-        "Ange 6 siffror"
+        "Ange 6 siffror."
       ],
       "Enter a date": [
         "Ange ett datum"
@@ -2393,73 +2399,73 @@
         "Ange ett heltal i minuter, eller lämna fältet tomt"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Ange ditt användarnamn utan domänen (@example.com)"
+        "Ange ditt användarnamn utan domänen (@exempel.se)"
       ],
       "Event not deleted. Try again.": [
-        "Händelse togs inte bort. Försök igen."
+        "Händelsen togs inte bort. Försök igen."
       ],
       "Expiration date cannot be in the past": [
         "Utgångsdatum kan inte vara i det förflutna"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
-        "Misslyckades avkryptera innehållsnyckel: ${ message }"
+        "Det gick inte att avkryptera bokmärkesnyckeln: ${ message }"
       ],
       "Failed to decrypt bookmark name: ${ message }": [
-        "Misslyckades avkryptera bokmärksnamn: ${ message }"
+        "Det gick inte att avkryptera bokmärkets namn: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Kunde inte avkryptera lösenord för bokmärke: ${ message }"
+        "Det gick inte att avkryptera bokmärkets lösenord: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
-        "Misslyckades avkryptera innehållsnyckel: ${ message }"
+        "Det gick inte att avkryptera innehållsnyckeln: ${ message }"
       ],
       "Failed to decrypt item name: ${ message }": [
-        "Kunde inte dekryptera objekt: ${ message }"
+        "Det gick inte att avkryptera objektnamnet: ${ message }"
       ],
       "Failed to decrypt node key: ${ message }": [
-        "Misslyckades avkryptera nodnyckel: ${ message }"
+        "Det gick inte att avkryptera nodnyckeln: ${ message }."
       ],
       "Failed to decrypt revision metadata": [
-        "Misslyckades att avkryptera revisionsmetadata"
+        "Det gick inte att avkryptera revisionsmetadata."
       ],
       "Failed to decrypt session key": [
-        "Misslyckades att avkryptera sessionsnyckel"
+        "Det gick inte att avkryptera sessionsnyckeln."
       ],
       "Failed to get invitee keys": [
-        "Misslyckades med att hämta nycklar för den inbjudne"
+        "Det gick inte att hämta nycklar för den inbjudna."
       ],
       "Failed to get inviter keys": [
-        "Misslyckades med att hämta inbjudningsnycklar"
+        "Det gick inte att hämta inbjudarens nycklar."
       ],
       "Failed to join meeting. Please try again.": [
-        "Misslyckades att gå med i möte. Försök igen."
+        "Det gick inte att gå med i mötet. Försök igen."
       ],
       "Failed to load the membership": [
-        "Misslyckades med att ladda medlemsskapet"
+        "Det gick inte att ladda medlemskapet"
       ],
       "Failed to load the membership data": [
-        "Misslyckades med att ladda medlemskapsdatan"
+        "Det gick inte att ladda medlemskapsdatan"
       ],
       "Failed to load the STL preview": [
-        "Misslyckades att ladda STL-förhandsgranskningen"
+        "Det gick inte att ladda STL-förhandsgranskningen."
       ],
       "Failed to rotate personal meeting link": [
-        "Misslyckades att rotera personlig möteslänk"
+        "Det gick inte att rotera den personliga möteslänken."
       ],
       "Failed to verify invitation": [
-        "Misslyckades med att verifiera inbjudan"
+        "Det gick inte att verifiera inbjudan."
       ],
       "Failed to verify membership": [
-        "Misslyckades med att bekräfta medlemsskapet"
+        "Det gick inte att verifiera medlemskapet"
       ],
       "Feedback not sent. Try again.": [
-        "Feedback skickades inte. Försök igen."
+        "Feedbacken skickades inte. Försök igen."
       ],
       "File download failed due to empty response": [
-        "Filnedladdning misslyckades på grund av tomt svar"
+        "Det gick inte att ladda ner filen på grund av ett tomt svar."
       ],
       "File has no revision": [
-        "Fil har ingen version"
+        "Filen har ingen version."
       ],
       "Host not changed. Try again.": [
         "Värd ändrades inte. Försök igen."
@@ -2468,22 +2474,22 @@
         "Om du tror att detta var ett misstag, försök gå med på nytt."
       ],
       "Image preview not found": [
-        "Förhandsvisning av bild hittades inte"
+        "Bildens förhandsvisning hittades inte."
       ],
       "Incorrect backup password. Please try again.": [
         "Felaktigt reservlösenord. Försök igen."
       ],
       "Incorrect password. Please try again.": [
-        "Felaktigt lösenord. Försök igen."
+        "Lösenordet är fel. Försök igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Felaktigt andra lösenord. Försök igen."
+        "Andra lösenordet är fel. Försök igen."
       ],
       "Invalid URL": [
         "Ogiltig URL"
       ],
       "Invalid verification code": [
-        "Ogiltig verifieringskod"
+        "Verifieringskoden är ogiltig."
       ],
       "Invitation not found": [
         "Inbjudan hittades inte"
@@ -2492,7 +2498,7 @@
         "Objekt hittades inte"
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Äldre publik länk kan inte uppdateras. Vänligen återskapa en ny publik länk."
+        "Äldre publik länk kan inte uppdateras. Återskapa en ny publik länk."
       ],
       "Link removed": [
         "Länk borttagen"
@@ -2501,10 +2507,10 @@
         "Liveundertexter startade inte. Aktivera dem för att försöka igen."
       ],
       "Live captions failed": [
-        "Liveundertexter misslyckades"
+        "Liveundertexterna fungerar inte"
       ],
       "Live captions failed. Turn them on to try again.": [
-        "Liveundertexter misslyckades. Aktivera dem för att försöka igen."
+        "Liveundertexter fungerade inte. Slå på dem för att försöka igen."
       ],
       "Live captions not updated. Try again.": [
         "Liveundertexter uppdaterades inte. Försök igen."
@@ -2516,43 +2522,43 @@
         "Liveundertexter stoppades. Aktivera dem för att försöka igen."
       ],
       "Meeting full": [
-        "Möte är fullt"
+        "Mötet är fullt"
       ],
       "Meeting link not found": [
         "Möteslänk hittades inte"
       ],
       "Meeting not created. Try again.": [
-        "Möte skapades inte. Försök igen."
+        "Det gick inte att skapa mötet. Försök igen."
       ],
       "Meeting not locked. Try again.": [
-        "Möte låstes inte. Försök igen."
+        "Det gick inte att låsa mötet. Försök igen."
       ],
       "Meeting not unlocked. Try again.": [
-        "Möte låstes inte upp. Försök igen."
+        "Mötet låstes inte upp. Försök igen."
       ],
       "Meeting not updated. Try again.": [
-        "Möte uppdaterades inte. Försök igen."
+        "Mötet uppdaterades inte. Försök igen."
       ],
       "Message not sent. Check your connection and try again.": [
-        "Meddelande skickades inte. Kolla din anslutning och försök igen."
+        "Meddelandet skickades inte. Kontrollera anslutningen och försök igen."
       ],
       "Message too long. Remove some text and try again.": [
-        "Meddelande är för långt. Ta bort lite text och försök igen."
+        "Meddelandet är för långt. Ta bort lite text och försök igen."
       ],
       "Microphone blocked": [
-        "Mikrofon är blockerad"
+        "Mikrofonen är blockerad"
       ],
       "Microphone blocked. Allow it in your browser settings.": [
-        "Mikrofon är blockerad. Tillåt det i dina webbläsarinställningar."
+        "Mikrofonen är blockerad. Tillåt den i dina webbläsarinställningar."
       ],
       "Microphone didn’t start. Try turning it on again.": [
-        "Mikrofon startade inte. Försök slå på den igen."
+        "Mikrofonen startade inte. Försök att slå på den igen."
       ],
       "Microphone not detected": [
         "Mikrofon hittades inte"
       ],
       "Missing inviter email": [
-        "Saknar e-post för inbjudan"
+        "Inbjudarens e-post saknas."
       ],
       "Missing signature": [
         "Signatur saknas"
@@ -2564,7 +2570,7 @@
         "Flyttningsåtgärd avbröts"
       ],
       "Moving item to a non-folder is not allowed": [
-        "Flytt av objekt till utanför en mapp är inte tillåtet"
+        "Det är inte tillåtet att flytta ett objekt till något som inte är en mapp."
       ],
       "Moving root item is not allowed": [
         "Att flytta rotobjekt är inte tillåtet"
@@ -2586,13 +2592,13 @@
         "Ingen mikrofon upptäcktes"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
-        "Brusreducering kunde inte läsas in för mikrofontestet, så inspelningen spelas upp utan den."
+        "Det gick inte att läsa in brusreduceringen för mikrofontestet, så inspelningen spelas upp utan den."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
         "Brusreducering slutade fungera och stängdes av. Slå på den igen i ljudinställningar."
       ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
-        "Brusreducering stängdes av eftersom din enhet körs långsamt. Slå på den igen i ljudinställningar."
+        "Brusreducering stängdes av eftersom din enhet körs långsamt. Slå på den igen i ljudinställningarna."
       ],
       "Not a valid number": [
         "Inte ett giltigt nummer"
@@ -2601,22 +2607,22 @@
         "Inte tillräckligt lagringsutrymme i din ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
-        "Inte tillräckligt med lagringsutrymme för att spela in. Frigör utrymme och försök igen."
+        "Det finns inte tillräckligt med lagringsutrymme för att spela in. Frigör utrymme och försök igen."
       ],
       "Not sent. Check your connection.": [
-        "Inte skickat. Kontrollera din anslutning."
+        "Det gick inte att skicka. Kontrollera anslutningen."
       ],
       "Only admins can convert external invitations": [
-        "Endast administratörer kan konvertera externa inbjudningar"
+        "Endast admin kan konvertera externa inbjudningar."
       ],
       "Only part of the meeting was recorded.": [
         "Endast en del av mötet spelades in."
       ],
       "Operation aborted": [
-        "Åtgärd avbröts"
+        "Åtgärden avbröts."
       ],
       "Operation failed, try again later": [
-        "Åtgärd misslyckades, försök igen senare"
+        "Åtgärden misslyckades. Försök igen senare."
       ],
       "Part of the file appears to be corrupted": [
         "Del av filen verkar vara skadad"
@@ -2628,10 +2634,10 @@
         "Klistra in den fullständiga möteslänken"
       ],
       "Personal meeting not created.": [
-        "Personligt möte har inte skapats."
+        "Det gick inte att skapa det personliga mötet."
       ],
       "Photo is already in the target album": [
-        "Foto är redan i målalbum"
+        "Fotot finns redan i målalbumet."
       ],
       "Photo not found": [
         "Foto hittades inte"
@@ -2640,37 +2646,37 @@
         "Välj en JPEG, PNG eller WebP-bild."
       ],
       "Picture-in-picture failed. Try again.": [
-        "Bild-i-bild misslyckades. Försök igen."
+        "Bild-i-bild fungerade inte. Försök igen."
       ],
       "Reaction not sent. Try again.": [
-        "Reaktion skickades inte. Försök igen."
+        "Reaktionen skickades inte. Försök igen."
       ],
       "Recording didn’t start. Try again.": [
-        "Inspelning påbörjades inte. Försök igen."
+        "Inspelningen påbörjades inte. Försök igen."
       ],
       "Recording not deleted. Try again.": [
-        "Inspelning togs inte bort. Försök igen."
+        "Det gick inte att ta bort inspelningen. Försök igen."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
         "Inspelningen avbröts eftersom den inte kunde sparas. Vi har behållit det som spelades in fram till denna punkt."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
-        "Inspelning stoppades oväntat. Starta en ny inspelning för att fortsätta."
+        "Inspelningen stoppades oväntat. Starta en ny inspelning för att fortsätta."
       ],
       "Renaming root item is not allowed": [
-        "Byta namn på root objekt är inte tillåtet"
+        "Att byta namn på rotobjekt är inte tillåtet."
       ],
       "Request aborted": [
-        "Åtgärd avbruten"
+        "Förfrågan avbruten"
       ],
       "Request timed out": [
-        "Förfrågan gjorde timeout"
+        "Förfrågan tog för lång tid."
       ],
       "Room name not updated. Try again.": [
-        "Rumsnamn uppdaterades inte. Försök igen."
+        "Rumsnamnet uppdaterades inte. Försök igen."
       ],
       "Room not deleted. Try again.": [
-        "Rum togs inte bort. Försök igen."
+        "Det gick inte att ta bort rummet. Försök igen."
       ],
       "Screen share is not supported on mobile browsers": [
         "Skärmdelning stöds inte på mobila webbläsare"
@@ -2685,25 +2691,25 @@
         "Inställning sparades inte. Försök igen."
       ],
       "Signature is missing": [
-        "Signatur saknas"
+        "Signaturen saknas."
       ],
       "Signature verification failed": [
         "Signaturverifiering misslyckades"
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Signaturverifiering misslyckades: ${ errorMessage }"
+        "Det gick inte att verifiera signaturen: ${ errorMessage }."
       ],
       "Signature verification for ${ signatureType } failed": [
         "Signaturverifiering för ${ signatureType } misslyckades"
       ],
       "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
-        "Signaturverifiering för ${ signatureType } misslyckades: ${ errorMessage }"
+        "Det gick inte att verifiera signaturen för ${ signatureType }: ${ errorMessage }"
       ],
       "Some file data failed to upload. Please try again.": [
-        "Viss fildata kunde inte laddas upp. Vänligen pröva igen."
+        "Det gick inte att ladda upp en del fildata. Försök igen."
       ],
       "Some file parts failed to upload. Please try again.": [
-        "Några fildelar misslyckades att laddas upp. Försök igen."
+        "Det gick inte att ladda upp vissa delar av filen. Försök igen."
       ],
       "Some invitations could not be loaded": [
         "Några inbjudningar kunde inte laddas"
@@ -2736,7 +2742,7 @@
         "Värden släppte inte in dig i tid. Skicka en ny begäran om att gå med."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "Den här länken kan vara inkomplett eller ha gått ut. Kolla den, eller påbörja ett nytt möte."
+        "Den här länken kan vara ofullständig eller ha löpt ut. Kontrollera den eller starta ett nytt möte."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
         "Mötet kunde inte avslutas. Kontrollera din anslutning och försök igen."
@@ -2760,22 +2766,22 @@
         "Detta fält överskrider det maximala antalet ${ maximumLength } tecken."
       ],
       "This field is required": [
-        "Detta fält är obligatoriskt"
+        "Detta fält är obligatoriskt."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Detta fält kräver minst ${ minimumLength } tecken."
       ],
       "This file has missing crypto material": [
-        "Den här filen har saknat kryptomaterial"
+        "Den här filen saknar kryptomaterial."
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ner"
+        "Denna fil har ingen version tillgänglig att ladda ner."
       ],
       "This file is too big. Files can be up to ${ maxSize }.": [
         "Denna fil är för stor. Filer kan vara upp till ${ maxSize }."
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
-        "Denna filen är för stor. Välj en som är under ${ maxMegabytes } MB."
+        "Den här filen är för stor. Välj en som är under ${ maxMegabytes } MB."
       ],
       "This file name is too long. Rename the image and try again.": [
         "Detta filnamn är för långt. Byt namn på bilden och försök igen."
@@ -2790,13 +2796,13 @@
         "Den här bilden är för stor. Välj en som är högst ${ maxEdge } pixlar bred och hög."
       ],
       "This item has no image preview": [
-        "Detta objekt har ingen bild förhandsgranskning"
+        "Detta objekt har ingen bildförhandsgranskning."
       ],
       "This item is no longer shared": [
         "Detta objekt är inte delat längre"
       ],
       "This item is not shared": [
-        "Detta objekt är inte delat"
+        "Detta objekt är inte delat."
       ],
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar måste värden avsluta mötet och starta om det."
@@ -2805,16 +2811,16 @@
         "Detta meddelande är för långt. Förkorta det och försök igen."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "För att dela din skärm, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+        "För att dela skärm tillåter du det i webbläsarinställningarna och går sedan med i samtalet igen."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "För att använda dem, tillåt dem i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+        "För att använda dem måste du tillåta dem i webbläsarinställningarna och sedan gå med i samtalet igen."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "För att använda din kamera, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+        "För att använda kameran behöver du tillåta den i webbläsarens inställningar och sedan gå med i samtalet igen."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
-        "För att använda din mikrofon, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+        "För att använda din mikrofon, tillåt den i dina webbläsarinställningar och gå sedan med i samtalet igen."
       ],
       "Too many attempts. Wait a moment and try again.": [
         "För många försök. Vänta en stund och försök igen."
@@ -2823,13 +2829,13 @@
         "För många meddelanden. Vänta en stund och försök igen."
       ],
       "Too many server errors, please try again later": [
-        "För många serverfel, försök igen senare"
+        "För många serverfel. Försök igen senare."
       ],
       "Too many server requests, please try again later": [
         "För många serverförfrågningar, försök igen senare"
       ],
       "Try using only letters, numerals, and _.-": [
-        "Prova använda endast bokstäver, siffror och _.-"
+        "Använd bara bokstäver, siffror och _.-"
       ],
       "Turn live captions off and on again.": [
         "Slå på och av liveundertexter igen."
@@ -2838,28 +2844,28 @@
         "Okänt fel"
       ],
       "Username must begin with a letter or digit": [
-        "Användarnamn måste börja med en bokstav eller siffra"
+        "Användarnamn måste börja med en bokstav eller siffra."
       ],
       "Username must end with a letter or digit": [
-        "Användarnamn måste sluta med en bokstav eller siffra"
+        "Användarnamn måste sluta med en bokstav eller siffra."
       ],
       "Verification keys are not available": [
         "Verifieringsnycklar är inte tillgängliga"
       ],
       "Verification keys for ${ signatureType } are not available": [
-        "Verifieringsnycklar för ${ signatureType } är inte tillgängliga"
+        "Verifieringsnycklar för ${ signatureType } är inte tillgängliga."
       ],
       "Wait for the attached file to be sent": [
-        "Vänta på den bifogade filen att skickas"
+        "Vänta tills den bifogade filen har skickats"
       ],
       "Waiting room setting not saved. Try again.": [
-        "Väntrumsinställning sparades inte. Försök igen."
+        "Väntrumsinställningen sparades inte. Försök igen."
       ],
       "We couldn’t send a verification code using this method.": [
         "Vi kunde inte skicka en verifieringskod med den här metoden."
       ],
       "Whiteboard could not be opened. Try again.": [
-        "Whiteboard kunde inte öppnas. Försök igen."
+        "Det gick inte att öppna whiteboarden. Försök igen."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Fel återställningsfras. Försök igen eller använd en annan återställningsmetod."
@@ -2889,18 +2895,18 @@
         "Din webbläsare har slut på lagringsutrymme. Vi har sparat inspelningen fram till denna punkt."
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
-        "Din enhets klocka verkar inte vara synkroniserad. Kontrollera din systemtid och försök igen."
+        "Klockan på enheten verkar inte vara synkroniserad. Kontrollera systemtiden och försök igen."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
-        "Du skickar filer för fort. Vänta ett ögonblick och försök igen."
+        "Filer skickas för fort. Vänta ett ögonblick och försök igen."
       ]
     },
     "Error message": {
       "App currently unavailable": [
-        "App är för närvarande inte tillgänglig"
+        "Appen är för närvarande inte tillgänglig"
       ],
       "Error: ${ errorMessage }": [
         "Fel: ${ errorMessage }"
@@ -2937,7 +2943,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -2945,7 +2951,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Infoga en säkerhetsnyckel länkat till ditt ${ BRAND_NAME }-konto."
+        "Infoga en säkerhetsnyckel som är länkad till ditt ${ BRAND_NAME }-konto."
       ],
       "Security key": [
         "Säkerhetsnyckel"
@@ -2954,7 +2960,7 @@
         "Väntar du fortfarande?"
       ],
       "Touch your security key to continue.": [
-        "Tryck din säkerhetsnyckel för att fortsätta."
+        "Tryck på din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -2994,7 +3000,7 @@
         "Kilobyte"
       ],
       "Megabyte": [
-        "Kilobyte",
+        "Megabyte",
         "Megabyte"
       ],
       "Terabyte": [
@@ -3056,7 +3062,7 @@
     },
     "Headline": {
       "${ createAnActionAction } or ${ signInAction } to access your personal room and create new rooms": [
-        "${ createAnActionAction } eller ${ signInAction } för att komma åt ditt personliga rum och skapa nya rum"
+        "${ createAnActionAction } eller ${ signInAction } för att få åtkomst till ditt personliga rum och skapa nya rum"
       ],
       "${ createAnActionAction } or ${ signInAction } to schedule meetings": [
         "${ createAnActionAction } eller ${ signInAction } för att schemalägga möten"
@@ -3079,7 +3085,7 @@
         "Manuell"
       ],
       "No verification method available": [
-        "Ingen verifieringsmetod tillgänglig"
+        "Ingen verifieringsmetod är tillgänglig."
       ],
       "SMS": [
         "SMS"
@@ -3109,7 +3115,7 @@
         "${ hiddenParticipantTitle }. Möte fullt"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "${ LUMO_SHORT_APP_NAME } emojireaktioner är inte tillgänliga för dig ännu"
+        "${ LUMO_SHORT_APP_NAME } emojireaktioner är inte tillgängliga för dig ännu"
       ],
       "${ maxParticipants } participant limit reached": [
         "Gränsen på ${ maxParticipants } deltagare har uppnåtts"
@@ -3118,7 +3124,7 @@
         "${ MEET_APP_NAME } behöver åtkomst så att andra kan se och höra dig under samtalet. Du kan stänga av kameran eller mikrofonen när som helst."
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME } behöver kameraåtkomst så att andra kan se dig under samtalet. Du kan stänga av det när som helst."
+        "${ MEET_APP_NAME } behöver kameraåtkomst så att andra kan se dig under samtalet. Du kan stänga av kameran när som helst."
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
         "${ MEET_APP_NAME } behöver mikrofonåtkomst så att andra kan höra dig under samtalet. Du kan stänga av den när som helst."
@@ -3144,7 +3150,7 @@
         "${ participantCount } deltagare är anslutna, medan den säkra gruppen har ${ mlsMemberCountText }. Detta kan hända tillfälligt efter att någon anslutit sig till eller lämnat."
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
-        "${ participantName } och ${ otherParticipantsCount } andra spelar in"
+        "${ participantName } och ${ otherParticipantsCount } till spelar in"
       ],
       "${ participantName } is recording": [
         "${ participantName } spelar in"
@@ -3153,7 +3159,7 @@
         "${ participantName } gick med"
       ],
       "${ participantName } left": [
-        "${ participantName } kvar"
+        "${ participantName } lämnade"
       ],
       "${ participantName } moved to ${ roomLabel }": [
         "${ participantName } flyttades till ${ roomLabel }"
@@ -3219,7 +3225,7 @@
         "En VPN, ett webbläsartillägg eller ett arbets- eller skolnätverk orsakar ofta detta."
       ],
       "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
-        "En VPN, en brandvägg eller ditt nätverk kan blockera det, eller så kan vår tjänst vara upptagen."
+        "Ett VPN, en brandvägg eller ditt nätverk kan blockera det, eller så kan vår tjänst vara upptagen."
       ],
       "Adding ${ name }": [
         "Lägger till ${ name }"
@@ -3228,13 +3234,13 @@
         "Släpp in"
       ],
       "Admitting": [
-        "Tillåter"
+        "Släpper in"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Avancerat läge: finjustera varje oskärpekonstant och välj sedan ”Använd” för att återskapa förhandsvisningen. Manuella inställningar har företräde framför värden från filen eller Unleash-inställningar."
+        "Avancerat läge: finjustera varje oskärpekonstant och välj sedan ”Tillämpa” för att återskapa förhandsvisningen. Manuella inställningar har företräde framför värden från filen eller Unleash-inställningar."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
-        "Efter uppdatering, din Mac kan komma att fråga efter ett lösenord. Skriv lösenordet du använder för att låsa upp din Mac, klicka sedan på Tillåt Alltid för att fortsätta vara inloggad. ${ learnMore }"
+        "Efter uppdateringen kan din Mac komma att fråga efter ett lösenord. Skriv lösenordet som du använder för att låsa upp din Mac och klicka sedan på Tillåt alltid för att fortsätta vara inloggad. ${ learnMore }"
       ],
       "All your changes will be lost.": [
         "Alla dina ändringar kommer att gå förlorade."
@@ -3255,13 +3261,13 @@
         "Godkänn deltagare innan de kan gå med"
       ],
       "Are you sure you want to discard your changes?": [
-        "Är du säker på att du vill ignorera dina ändringar?"
+        "Vill du verkligen kasta dina ändringar?"
       ],
       "Are you sure you want to leave?": [
-        "Är du säker på att du vill lämna?"
+        "Vill du verkligen lämna?"
       ],
       "Are you sure you want to stop recording?": [
-        "Är du säker på att du vill stoppa inspelning?"
+        "Vill du verkligen stoppa inspelningen?"
       ],
       "Ask the host to unlock it so you can join.": [
         "Be värden låsa upp det så du kan gå med."
@@ -3273,7 +3279,7 @@
         "Ljudet slutade fungera. Du kan inte höra andra och de kan inte höra dig."
       ],
       "Author is not provided on public link": [
-        "Författare är inte angiven på offentlig länk"
+        "Författare har inte angetts för den offentliga länken."
       ],
       "Available with a paid plan": [
         "Tillgänglig med ett betalt paket"
@@ -3300,7 +3306,7 @@
         "Genom att fortsätta i mötet bekräftar och samtycker du till att bli inspelad."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "Genom att ansluta godkänner du våra ${ termsLink } och ${ privacyLink }."
+        "Genom att ansluta godkänner du våra ${ termsLink } och vår ${ privacyLink }."
       ],
       "camera": [
         "kamera"
@@ -3309,10 +3315,10 @@
         "Kameraeffekter"
       ],
       "Camera is starting": [
-        "Kamera startar"
+        "Kameran startar"
       ],
       "Captions on": [
-        "Undertexter i realtid på"
+        "Textning på"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "Ändringarna är redo. Tillämpa för att bygga om förhandsgranskningen med de nya konstanterna."
@@ -3327,7 +3333,7 @@
         "Kontrollera ditt Wi-Fi eller din mobildata och försök sedan igen."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klicka på \"Begär ny kod\" för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på \"Redigera\" för att korrigera det."
+        "Klicka på ”Begär ny kod” för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på ”Redigera” för att korrigera det."
       ],
       "Connect a camera or check your system settings.": [
         "Anslut en kamera eller kontrollera dina systeminställningar."
@@ -3339,7 +3345,7 @@
         "Anslutning förlorad"
       ],
       "Connection lost. Reconnecting…": [
-        "Anslutning förlorad. Återansluter …"
+        "Anslutningen bröts. Återansluter…"
       ],
       "Connection lost. The whiteboard is read-only until you reconnect.": [
         "Anslutningen avbröts. Whiteboarden är skrivskyddad tills du återansluter."
@@ -3348,10 +3354,10 @@
         "Kopierat till urklipp"
       ],
       "Could not access the camera.": [
-        "Kunde inte komma åt kameran."
+        "Kunde inte få åtkomst till kameran."
       ],
       "Could not load the file": [
-        "Kunde inte ladda filen"
+        "Det gick inte att ladda filen"
       ],
       "Could not start recording.": [
         "Kunde inte starta inspelning."
@@ -3381,7 +3387,7 @@
         "Standard - ${ systemDefault.label }"
       ],
       "Default - System Default": [
-        "Standard - Systemstandard"
+        "Standard - systemstandard"
       ],
       "Delete event": [
         "Ta bort händelse"
@@ -3390,7 +3396,7 @@
         "Ta bort rum"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+        "Rabatter beräknas på det ordinarie månadspriset. Din prenumeration förnyas till ordinarie årspriset när faktureringscykeln löper ut."
       ],
       "Download current logs": [
         "Ladda ner nuvarande loggar"
@@ -3405,13 +3411,13 @@
         "Aktivera kameran för att förhandsgranska den anpassade bakgrunden."
       ],
       "End Meeting for everyone?": [
-        "Avsluta möte för alla?"
+        "Avsluta mötet för alla?"
       ],
       "End the meeting for everyone?": [
         "Avsluta mötet för alla?"
       ],
       "End to end encrypted chat": [
-        "End-to-end-krypterat chatt"
+        "End-to-end-krypterad chatt"
       ],
       "End-to-end encryption is active for audio and video.": [
         "End-to-end-kryptering är aktiv för ljud och video."
@@ -3444,13 +3450,13 @@
         "Ange ditt eget lösenord (som betrodd kontakt)."
       ],
       "Epoch ${ epoch }": [
-        "Epok ${ epoch }"
+        "Epoch ${ epoch }"
       ],
       "Epoch ${ previousEpoch } → ${ epoch }": [
-        "Epok ${ previousEpoch } → ${ epoch }"
+        "Epoch ${ previousEpoch } → ${ epoch }"
       ],
       "Error at epoch ${ epoch }": [
-        "Fel på epok ${ epoch }"
+        "Fel vid Epoch ${ epoch }"
       ],
       "Event deleted": [
         "Händelsen borttagen"
@@ -3468,19 +3474,19 @@
         "Löper ut om ${ formattedCountdown }"
       ],
       "Failed to apply background blur": [
-        "Misslyckades att tillämpa bakgrundsoskärpa"
+        "Det gick inte att tillämpa bakgrundsoskärpa"
       ],
       "Failed to apply custom background": [
-        "Misslyckades att tillämpa anpassad bakgrund"
+        "Det gick inte att tillämpa den anpassade bakgrunden."
       ],
       "Failed to update meeting name": [
-        "Misslyckades att uppdatera mötesnamn"
+        "Det gick inte att uppdatera mötesnamnet."
       ],
       "Failed to update meeting schedule": [
-        "Misslyckades att uppdatera mötesschema"
+        "Det gick inte att uppdatera mötesschemat."
       ],
       "File no longer available": [
-        "Fil är inte längre tillgänglig"
+        "Filen är inte längre tillgänglig"
       ],
       "Free meeting": [
         "Gratis möte"
@@ -3498,7 +3504,7 @@
         "Skaffa ${ protonMeet }-appen för stationär dator"
       ],
       "Get the best experience with the ${ protonMeet } desktop app": [
-        "Få den bästa upplevelsen med ${ protonMeet }-appen för stationär dator"
+        "Få den bästa upplevelsen med ${ protonMeet }-skrivbordsappen"
       ],
       "Get the desktop app": [
         "Skaffa appen för stationär dator"
@@ -3510,7 +3516,7 @@
         "Värden har ett annat möte som pågår"
       ],
       "Host has disabled live captions for this meeting.": [
-        "Värden har inaktiverat textning i realtid för det här mötet."
+        "Värden har inaktiverat undertexter i realtid för det här mötet."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "Håll ditt eget säkra möte. Starta ett samtal i ${ MEET_APP_NAME } och dela länken för att bjuda in vem som helst att gå med. Enkelt, säkert och gratis."
@@ -3522,7 +3528,7 @@
         "Om du inte hittar e-postmeddelandet i din inkorg, kontrollera din skräppostmapp."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
+        "Om du har förlorat åtkomst till din autentiseringsapp kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
       "In a breakout room": [
         "I ett grupprum"
@@ -3537,16 +3543,16 @@
         "Inkommande video av"
       ],
       "Internet connection lost": [
-        "Internetanslutning förlorades"
+        "Internetanslutningen bröts"
       ],
       "Joined ${ roomNameLabel }": [
-        "Gick med ${ roomNameLabel }"
+        "Gick med i ${ roomNameLabel }"
       ],
       "Learn more": [
         "Lär dig mer"
       ],
       "Leave meeting and stop sharing?": [
-        "Lämna möte och sluta dela?"
+        "Lämna mötet och sluta dela?"
       ],
       "Leaving the meeting will stop your screen sharing.": [
         "Att lämna mötet kommer stoppa din skärmdelning."
@@ -3573,7 +3579,7 @@
         "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading captions…": [
-        "Laddar textning i realtid"
+        "Laddar textning…"
       ],
       "Loading meeting details...": [
         "Laddar mötesdetaljer …"
@@ -3585,34 +3591,37 @@
         "Laddar förhandsgranskning"
       ],
       "Loading recordings…": [
-        "Laddar inspelningar …"
+        "Laddar inspelningar…"
+      ],
+      "Loading video…": [
+        "Laddar video…"
       ],
       "Loading...": [
         "Laddar …"
       ],
       "Loading…": [
-        "Laddar …"
+        "Laddar…"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
       ],
       "Loop an uploaded video or your live camera through background blur.": [
-        "Låt en uppladdad video eller din livekamera löpa genom en bakgrundssuddning."
+        "Låt en uppladdad video eller din livekamera löpa genom bakgrundsoskärpan."
       ],
       "Lower participant's hand": [
-        "Sänk deltagares hand"
+        "Sänk deltagarens hand"
       ],
       "Meet without restrictions": [
         "Möte utan begränsningar"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Möte utan begränsningar. Uppgradera för att ta bort tidsgränsen på 1 timme och bjud in upp till 100 deltagare."
+        "Möte utan begränsningar. Uppgradera för att ta bort tidsgränsen på 1 timme och ha upp till 100 deltagare."
       ],
       "Meeting almost full": [
         "Möte nästan fullt"
       ],
       "Meeting ended": [
-        "Möte slutat"
+        "Mötet har avslutats"
       ],
       "Meeting full": [
         "Möte fullt"
@@ -3627,7 +3636,7 @@
         "Möteslänk"
       ],
       "Meeting locked. No new participants can join.": [
-        "Möte låst. Inga nya deltagare kan gå med."
+        "Mötet är låst. Inga nya deltagare kan gå med."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
         "Mötesinspelningar stöds inte i Firefox."
@@ -3642,7 +3651,7 @@
         "Möte upplåst. Deltagare kan gå med igen."
       ],
       "Meeting will end in ${ timeLeft }": [
-        "Möte kommer avslutas om ${ timeLeft }"
+        "Mötet avslutas om ${ timeLeft }"
       ],
       "Member": [
         "Medlem"
@@ -3666,13 +3675,13 @@
         "Mikrofoneffekter"
       ],
       "Microphone is starting": [
-        "Mikrofon startar"
+        "Mikrofonen startar"
       ],
       "More options": [
         "Fler alternativ"
       ],
       "Moving to ${ roomLabel }…": [
-        "Flyttar till ${ roomLabel } …"
+        "Flyttar till ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Stäng av mikrofon"
@@ -3741,7 +3750,7 @@
         "Endast möten du skapat visas här"
       ],
       "Open the window you want to share, then try again.": [
-        "Öppna förnstret du vill dela, försök sedan igen."
+        "Öppna fönstret du vill dela, försök sedan igen."
       ],
       "Optional": [
         "Valfritt"
@@ -3749,14 +3758,17 @@
       "Other accounts": [
         "Andra konton"
       ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "Andra kan redan se din skärm. Om du visar din förhandsgranskning kan det uppstå en oändlig spegelegel-effekt."
+      ],
       "Others will hear you. You can turn it off anytime.": [
-        "Andra kommer att höra dig. Du kan stänga av det när som helst."
+        "Andra kommer att höra dig. Du kan stänga av den när som helst."
       ],
       "Others will see you. You can turn it off anytime.": [
         "Andra kommer att se dig. Du kan stänga av det när som helst."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
-        "Våra end-to-end-krypterade möten skyddar din integritet och möjliggör ett genuint fritt uttryck."
+        "Våra end-to-end-krypterade möten skyddar integriteten och möjliggör ett genuint fritt uttryck."
       ],
       "Page ${ displayPage } of ${ totalPages }": [
         "Sida ${ displayPage } av ${ totalPages }"
@@ -3765,13 +3777,13 @@
         "Deltagare"
       ],
       "Participant counts don’t match": [
-        "Deltagarantal matchar inte"
+        "Deltagarantalen matchar inte"
       ],
       "Participants are spread evenly across the rooms.": [
         "Deltagarna är jämnt fördelade över rummen."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
-        "Deltagare kan aktivera undertexter i realtid. Slå på dina egna under Display."
+        "Deltagare kan aktivera undertexter i realtid. Slå på dina egna under Visning."
       ],
       "Participants can’t use live captions": [
         "Deltagare kan inte använda undertexter i realtid"
@@ -3822,10 +3834,10 @@
         "Presenterar"
       ],
       "Preview failed to be loaded": [
-        "Förhandsgranskning misslyckades att laddas"
+        "Det gick inte att ladda förhandsgranskningen"
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "Förhandsgranskning för denna filtyp stöds för närvarande inte i denna webbläsare."
+        "Förhandsgranskning av denna filtyp stöds för närvarande inte i denna webbläsare."
       ],
       "Preview for this file type is not supported": [
         "Förhandsgranskning för denna filtyp stöds inte"
@@ -3858,7 +3870,7 @@
         "Återansluter …"
       ],
       "Record your meetings": [
-        "Spela in dina möten"
+        "Spela in möten"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
         "Spela in ditt råa kameraflöde och produktionens bakgrundsoskärpa sida vid sida. Om du stoppar laddas båda klippen ner."
@@ -3873,7 +3885,7 @@
         "Inspelning pågår"
       ],
       "Recording will begin and attendees will be notified.": [
-        "Inspelning kommer starta och deltagare kommer att aviseras."
+        "Inspelningen kommer att börja och deltagarna kommer att aviseras."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
         "Inspelningar lagras lokalt i din webbläsare. Ladda ner dem som du vill behålla, de tas automatiskt bort efter 30 dagar."
@@ -3888,7 +3900,7 @@
         "Uppdatera spår för skärmdelning"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
-        "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
+        "Att uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Rejecting": [
         "Avisar"
@@ -3897,10 +3909,10 @@
         "Återställ"
       ],
       "Returning to the main room…": [
-        "Återvänder till huvudrummet …"
+        "Återvänder till huvudrummet…"
       ],
       "Room deleted": [
-        "Rum borttaget"
+        "Rummet borttaget"
       ],
       "Run your live camera through the custom background processor. Upload an image to use as the background.": [
         "Kör din livekamera genom processorn för anpassad bakgrund. Ladda upp en bild som ska användas som bakgrund."
@@ -3945,13 +3957,13 @@
         "Skickade en fil"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servrarna kan inte nås. Försök igen om några minuter"
+        "Servrarna kan inte nås. Försök igen om några minuter."
       ],
       "Session timed out": [
-        "Session timeout"
+        "Sessionen har gått ut"
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Ställ in ett permanent mötesrum för ditt team eller klienter"
+        "Konfigurera ett permanent mötesrum för ditt team eller klienter"
       ],
       "Set your device’s date and time to update automatically, then try again.": [
         "Ställ in din enhet så att datum och tid uppdateras automatiskt, och försök sedan igen."
@@ -3960,7 +3972,7 @@
         "Dela skärm"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Dela den här länken för att bjuda in andra. Du hittar den också när som helst under Mötesinformation i menyn Fler alternativ."
+        "Dela den här länken för att bjuda in andra. Du hittar den också när som helst under Mötesinfo i menyn Fler alternativ."
       ],
       "Show live captions?": [
         "Visa textning i realtid?"
@@ -3981,7 +3993,7 @@
         "Val av högtalare är inte tillgängligt i denna webbläsare. Använd dina systeminställningar för att välja en annan högtalare."
       ],
       "Starting camera…": [
-        "Startar kamera …"
+        "Startar kamera…"
       ],
       "Stop sharing your screen": [
         "Sluta dela din skärm"
@@ -3993,13 +4005,13 @@
         "supportteam"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Systeminställningar → Integritet och säkerhet → Skärm- och systemljudinspelning"
+        "Systeminställningar → Integritet och säkerhet → Skärminspelning"
       ],
       "Thank you for hosting a premium meeting.": [
         "Tack för att du var värd för ett premiummöte."
       ],
       "Thank you for joining.": [
-        "Tack för att du går med."
+        "Tack för att du deltog."
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Textningstjänsten använder ljudet från mötet. Textningen är endast synlig för dig och sparas inte."
@@ -4008,7 +4020,7 @@
         "Antalet nedladdningar inkluderar både faktiska nedladdningar och tillfällen när filer förhandsgranskas."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Den krypterade datan är något större på grund av överbelastningen av krypteringen och signaturerna, som säkerställer säkerheten för dina data."
+        "Den krypterade datan är något större på grund av merutrymmet från krypteringen och signaturerna, som säkerställer säkerheten för dina data."
       ],
       "The host has another meeting in progress.": [
         "Värden har ett annat pågående möte."
@@ -4065,7 +4077,7 @@
         "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar, be värden att avsluta mötet och starta det igen."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Det här mötet har nått tidsgränsen för ett kostnadsfritt paket. Uppgradera för att förlänga din möteslängd i framtida samtal."
+        "Det här mötet har nått tidsgränsen för ett Free-paket. Uppgradera för att förlänga din möteslängd i framtida samtal."
       ],
       "This meeting reached the time limit.": [
         "Mötet nådde tidsgränsen."
@@ -4083,10 +4095,10 @@
         "Detta kommer avsluta mötet för alla deltagare."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Detta kommer logga ut dig på alla konton som du för närvarande är inloggad på."
+        "Detta loggar ut dig från alla konton som för närvarande är inloggade."
       ],
       "Time is up for ${ meetingName }": [
-        "Tid är slut för ${ meetingName }"
+        "Tiden är ute för ${ meetingName }"
       ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
         "För att skapa ett rum behöver du **ett gratis ${ BRAND_NAME }-konto** så vi kan spara rummet. Detta tar bara några sekunder."
@@ -4098,7 +4110,7 @@
         "För att hjälpa dig att hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "För att gå med, använd en annan webbläsare eller enhet, eller ${ MEET_APP_NAME } appen på din telefon."
+        "För att delta använder du en annan webbläsare eller enhet, eller ${ MEET_APP_NAME }-appen på din telefon."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
         "För att förflytta dig, dra med handverktyget eller håll nere mellanslagstangenten medan du drar."
@@ -4158,7 +4170,7 @@
         "Uppgradera för att ta bort 1-timmarsgränsen och hoppa över nedräkningen. Njut av möten på upp till 24 timmar."
       ],
       "Upload an image to preview it as the background.": [
-        "Ladda upp en bild för att förhandsgranska den som bakgrunden."
+        "Ladda upp en bild för att förhandsgranska den som bakgrund."
       ],
       "View ": [
         "Visa "
@@ -4167,7 +4179,7 @@
         "Virtuell bakgrund initieras"
       ],
       "Wait a few minutes in case it’s on our side": [
-        "Vänta några minuter, utifall att det ligger hos oss"
+        "Vänta några minuter ifall det ligger hos oss."
       ],
       "Waiting for speech…": [
         "Väntar på tal..."
@@ -4215,7 +4227,7 @@
         "Du kan avsluta mötet för alla när du har anslutit igen."
       ],
       "You can now return to the application to continue": [
-        "Du kan nu gå tillbaka till applikationen för att fortsätta"
+        "Du kan nu gå tillbaka till applikationen för att fortsätta."
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Du kan spara upp till ${ max } av dina egna bakgrunder."
@@ -4233,7 +4245,7 @@
         "Du lämnade mötet"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
-        "Du behöver ett betalt ${ MEET_SHORT_APP_NAME }- eller Workspace-paket för denna funktion. Kontakta din organisationsadministratör för att uppgradera."
+        "Du behöver ett betalt ${ MEET_SHORT_APP_NAME }- eller Workspace-paket för denna funktion. Kontakta organisationens admin för att uppgradera."
       ],
       "You were removed from ${ meetingName }": [
         "Du togs bort från ${ meetingName }"
@@ -4248,7 +4260,7 @@
         "Du har blivit inbjuden att delta i ett säkert möte. Bekräfta ditt namn och klicka nedan för att ansluta."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delade länkar från Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
+        "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delningslänkar i Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
       ],
       "Your always available meeting room": [
         "Ditt alltid åtkomliga mötesrum"
@@ -4292,7 +4304,7 @@
         "Ctrl"
       ],
       "Delete": [
-        "Ta bort"
+        "Delete"
       ],
       "Shift": [
         "Shift"
@@ -4323,7 +4335,7 @@
         "Suddgummi"
       ],
       "Frame tool": [
-        "Rutverktyg"
+        "Ramverktyg"
       ],
       "Hand": [
         "Hand"
@@ -4332,7 +4344,7 @@
         "Laserpekare"
       ],
       "Line": [
-        "Rad"
+        "Linje"
       ],
       "Rectangle": [
         "Rektangel"
@@ -4454,7 +4466,7 @@
         "Klientversion"
       ],
       "Code is 6 digits without spaces": [
-        "Kod är 6 siffror utan mellanslag"
+        "Koden är 6 siffror utan mellanslag."
       ],
       "Connection Quality": [
         "Anslutningskvalitet"
@@ -4466,7 +4478,7 @@
         "Kopiera inbjudningslänk"
       ],
       "Create meeting options": [
-        "Skapa mötesalternativ"
+        "Alternativ för att skapa möte"
       ],
       "Created": [
         "Skapad"
@@ -4517,7 +4529,7 @@
         "Sluttid"
       ],
       "Ended": [
-        "Avslutad"
+        "Avslutat"
       ],
       "Every day": [
         "Varje dag"
@@ -4529,7 +4541,7 @@
         "Varje vecka"
       ],
       "Every weekday": [
-        "Varje veckdag"
+        "Varje vardag"
       ],
       "Every year": [
         "Varje år"
@@ -4538,10 +4550,10 @@
         "alla"
       ],
       "Fill": [
-        "Fyll"
+        "Fyllning"
       ],
       "Google Calendar": [
-        "Google Kalender"
+        "Google Calendar"
       ],
       "Hide password": [
         "Dölj lösenord"
@@ -4562,7 +4574,7 @@
         "Senast använt"
       ],
       "Leave meeting options": [
-        "Lämna mötesalternativ"
+        "Alternativ för att lämna mötet"
       ],
       "Let our AI help with this request": [
         "Låt vår AI hjälpa till med denna förfrågan"
@@ -4631,7 +4643,7 @@
         "Operativsystemets version"
       ],
       "Outlook Calendar": [
-        "Outlook-kalender"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Deltagarkontroller"
@@ -4712,7 +4724,7 @@
         "Timer i minuter"
       ],
       "Track SID": [
-        "Spåra SID"
+        "Spår-SID"
       ],
       "unknown": [
         "okänd"
@@ -4759,7 +4771,7 @@
     },
     "Link": {
       "clearing your browser cache": [
-        "rensar din webbläsares cache"
+        "rensa din webbläsares cache"
       ],
       "download": [
         "ladda ner"
@@ -4809,7 +4821,7 @@
         "Cowboy"
       ],
       "Encrypt": [
-        "Krypterad"
+        "Kryptera"
       ],
       "Gaming": [
         "Spel"
@@ -4860,7 +4872,7 @@
         "Sitt"
       ],
       "Slay": [
-        "Stanna"
+        "Slay"
       ],
       "Sleepy": [
         "Sömnig"
@@ -4878,10 +4890,10 @@
         "Det här är bra"
       ],
       "Watch left": [
-        "Titta vänster"
+        "Titta åt vänster"
       ],
       "Watch right": [
-        "Titta höger"
+        "Titta åt höger"
       ],
       "Write": [
         "Skriv"
@@ -4928,29 +4940,29 @@
         "Upprepas dagligen"
       ],
       "Repeats every ${ interval } day": [
-        "Upprepas ${ interval } om dagen",
-        "Upprepas var ${ interval }:e dag"
+        "Upprepas med ${ interval } dags mellanrum",
+        "Upprepas med ${ interval } dagars mellanrum"
       ],
       "Repeats every ${ interval } month on the ${ ordinalDay }": [
-        "Upprepas varje ${ interval } månad på den ${ ordinalDay }",
-        "Upprepas varje ${ interval } månader på den ${ ordinalDay }"
+        "Upprepas med ${ interval } månads mellanrum den ${ ordinalDay }",
+        "Upprepas med ${ interval } månaders mellanrum den ${ ordinalDay }"
       ],
       "Repeats every ${ interval } week on ${ weekdayName }": [
-        "Upprepas varje ${ interval } vecka på den ${ weekdayName }",
-        "Upprepas varje ${ interval } veckor på den ${ weekdayName }"
+        "Upprepas med ${ interval } veckas mellanrum på ${ weekdayName }",
+        "Upprepas med ${ interval } veckors mellanrum på ${ weekdayName }"
       ],
       "Repeats every ${ interval } year on ${ monthDay }": [
-        "Upprepas vart ${ interval }:e år den ${ monthDay }",
-        "Upprepas vart ${ interval } år den ${ monthDay }"
+        "Upprepas med ${ interval } års mellanrum den ${ monthDay }",
+        "Upprepas med ${ interval } års mellanrum den ${ monthDay }"
       ],
       "Repeats every ${ weekdayName }": [
         "Upprepas varje ${ weekdayName }"
       ],
       "Repeats every weekday": [
-        "Upprepas varje veckodag"
+        "Upprepas varje vardag"
       ],
       "Repeats every year on ${ monthDay }": [
-        "Upprepas varje år på (${ monthDay }"
+        "Upprepas varje år på ${ monthDay }"
       ],
       "Repeats monthly": [
         "Upprepas månadsvis"
@@ -4973,8 +4985,8 @@
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ interval } week on ${ weekdayList }": [
-        "Upprepas varje ${ interval } vecka på ${ weekdayList }",
-        "Upprepas varje ${ interval } veckor på ${ weekdayList }"
+        "Upprepas med ${ interval } veckas mellanrum på ${ weekdayList }",
+        "Upprepas med ${ interval } veckors mellanrum på ${ weekdayList }"
       ],
       "Repeats every ${ weekdayList }": [
         "Upprepas varje ${ weekdayList }"
@@ -4991,7 +5003,7 @@
         "Länk kopierad till urklipp"
       ],
       "Link couldn’t be copied. Copy it from My rooms.": [
-        "Länk kunde inte kopieras. Kopiera den från Mina rum."
+        "Det gick inte att kopiera länken. Kopiera den från Mina rum."
       ],
       "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
         "Rum skapades, men länken kunde inte kopieras. Kopiera den från Mina rum."
@@ -5016,7 +5028,7 @@
         "Alltid"
       ],
       "Audio was breaking up": [
-        "Ljud avbröts"
+        "Ljudet hackade"
       ],
       "I couldn't hear others": [
         "Jag kunde inte höra andra"
@@ -5040,7 +5052,7 @@
         "Andra kunde inte se min video"
       ],
       "The presentation was blurry": [
-        "Presentation var suddig"
+        "Presentationen var suddig"
       ],
       "Video quality was poor": [
         "Videokvaliteten var dålig"
@@ -5054,28 +5066,28 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Icke-privata användare kan befordras till admin när de har inställningsnycklar"
+        "Icke-privata användare kan befordras till admin när de har konfigurerat nycklar."
       ],
       "Organization key does not exist.": [
-        "Organisationsnyckel finns inte."
+        "Organisationsnyckeln finns inte."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Organisationsnyckel måste aktiveras för att ge administratörsrättigheter"
+        "Organisationsnyckeln måste aktiveras för att ge adminrättigheter."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Åtkomst nekad, administratörsrättigheter har begränsats."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Privata användare kan befordras till admin när de har loggat in för första gången"
+        "Privata användare kan befordras till admin när de har loggat in för första gången."
       ],
       "The organization key must be activated first.": [
         "Organisationsnyckeln måste aktiveras först."
       ],
       "You must delete all groups before generating a new organization key": [
-        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel"
+        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel"
+        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel."
       ],
       "You need access to the organization key to perform this operation.": [
         "Du behöver åtkomst till organisationsnyckeln för att utföra denna åtgärd."
@@ -5086,10 +5098,10 @@
         "Ett sätt att kontakta dig"
       ],
       "Add a caption...": [
-        "Lägg till en bildtext …"
+        "Lägg till en bildtext…"
       ],
       "E.g., ": [
-        "T.ex., "
+        "T.ex. "
       ],
       "Enter time": [
         "Ange tid"
@@ -5113,7 +5125,7 @@
         "Beskriv problemet och inkludera eventuella felmeddelanden"
       ],
       "Reply...": [
-        "Svara …"
+        "Svara…"
       ],
       "Room name, e.g. team sync, project update, etc": [
         "Namn på rum, t.ex. teamsynkronisering, projektuppdatering etc."
@@ -5156,7 +5168,7 @@
     },
     "Role": {
       "Organization Admin": [
-        "Organisationsadministratör"
+        "Organisationsadmin"
       ],
       "Security Admin": [
         "Säkerhetsadministratör"
@@ -5172,7 +5184,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Inloggning lyckades inte slutföras."
+        "Inloggningen slutfördes inte."
       ]
     },
     "Select search results": {
@@ -5194,7 +5206,7 @@
         "${ gracePeriodHoursRemaining } timmar"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } är nu tillgängligt."
+        "${ passwordReset } är nu tillgänglig."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
         "Om du loggar ut innan du återställer ditt lösenord kan du förlora åtkomsten till ditt konto."
@@ -5203,7 +5215,7 @@
         "Om du loggar ut utan att återställa ditt lösenord kan du förlora åtkomst till ditt konto."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Du kommer att kunna återställa ditt lösenord i ${ boldTimeLeft }."
+        "Du kommer att kunna återställa ditt lösenord om ${ boldTimeLeft }."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5254,7 +5266,7 @@
         "Logga in på din organisation"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du kommer omdirigeras till din tredjeparts SSO-leverantör."
+        "Du kommer omdirigeras till din SSO-leverantör från tredje part."
       ]
     },
     "Status": {
@@ -5287,7 +5299,7 @@
         "Problem rapporterat"
       ],
       "Verification successful": [
-        "Verifiering lyckades"
+        "Verifieringen lyckades."
       ]
     },
     "Suffix": {
@@ -5338,7 +5350,7 @@
         "Tillåt skärminspelning"
       ],
       "Are you sure you want to close the preview?": [
-        "Är du säker på att du vill stänga förhandsgranskningen?"
+        "Vill du verkligen stänga förhandsgranskningen?"
       ],
       "Are you sure?": [
         "Är du säker?"
@@ -5350,7 +5362,7 @@
         "Ljud och video är blockerade"
       ],
       "Audio Output Testing": [
-        "Testning av ljudutmatning"
+        "Testning av ljudutgång"
       ],
       "Available Cameras": [
         "Tillgängliga kameror"
@@ -5380,10 +5392,10 @@
         "Webbläsare stöds inte"
       ],
       "Camera and microphone are blocked": [
-        "Kamera och mikrofon är blockerade"
+        "Kameran och mikrofonen är blockerade"
       ],
       "Camera is blocked": [
-        "Kamera är blockerad"
+        "Kameran är blockerad"
       ],
       "Can’t connect to the call": [
         "Kan inte ansluta till samtalet"
@@ -5398,16 +5410,16 @@
         "Chatt"
       ],
       "Clear whiteboard?": [
-        "Rensa whiteboard?"
+        "Rensa whiteboarden?"
       ],
       "Constants": [
         "Konstanter"
       ],
       "Couldn’t join the meeting": [
-        "Kunde inte gå med i mötet"
+        "Det gick inte att gå med i mötet"
       ],
       "Couldn’t start the meeting": [
-        "Kunde inte starta mötet"
+        "Det gick inte att starta mötet"
       ],
       "Create new room": [
         "Skapa nytt rum"
@@ -5425,10 +5437,10 @@
         "Ta bort inspelning?"
       ],
       "Display": [
-        "Visa"
+        "Visning"
       ],
       "End meeting for everyone?": [
-        "Avsluta möte för alla?"
+        "Avsluta mötet för alla?"
       ],
       "Epoch": [
         "Epoch"
@@ -5473,23 +5485,23 @@
         "Gå med i ett möte"
       ],
       "Join meeting": [
-        "Gå med i möte"
+        "Gå med i mötet"
       ],
       "Join request expired": [
         "Anslutningsbegäran har löpt ut"
       ],
       "Joined at epoch ${ log.epoch }": [
-        "Gick med på epoch ${ log.epoch }"
+        "Gick med vid epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
-        "Går med i möte med ${ participantCount } annan deltagare …",
-        "Går med i möte med ${ participantCount } andra deltagare …"
+        "Går med i ett möte med ${ participantCount } annan deltagare…",
+        "Går med i ett möte med ${ participantCount } andra deltagare…"
       ],
       "Keyboard shortcuts": [
         "Tangentbordsgenvägar"
       ],
       "Launching Meeting...": [
-        "Startar möte …"
+        "Startar möte..."
       ],
       "Leave and delete the whiteboard?": [
         "Lämna och ta bort whiteboarden?"
@@ -5513,7 +5525,7 @@
         "Mötet redigerat"
       ],
       "Meeting locked": [
-        "Möte låstes"
+        "Mötet är låst"
       ],
       "Message from the host": [
         "Meddelande från värden"
@@ -5522,7 +5534,7 @@
         "Messaging Layer Security"
       ],
       "Microphone is blocked": [
-        "Mikrofon är blockerad"
+        "Mikrofonen är blockerad"
       ],
       "Minicalendar": [
         "Minikalender"
@@ -5549,7 +5561,7 @@
         "Öppna extern länk"
       ],
       "Participant counts don’t match": [
-        "Deltagarantal matchar inte"
+        "Deltagarantalen matchar inte"
       ],
       "Participants": [
         "Deltagare"
@@ -5564,7 +5576,7 @@
         "Personligt mötesrum"
       ],
       "Preparing your recording…": [
-        "Förbereder din inspelning …"
+        "Inspelningen förbereds…"
       ],
       "Preview": [
         "Förhandsgranska"
@@ -5600,10 +5612,10 @@
         "Schemalägg ett möte"
       ],
       "Screen share failed": [
-        "Skärmdelning misslyckades"
+        "Det gick inte att dela skärmen"
       ],
       "Screen share is blocked": [
-        "Skärmdelning är blockerad"
+        "Skärmdelningen är blockerad"
       ],
       "Secure meeting": [
         "Säkert möte"
@@ -5621,7 +5633,7 @@
         "Specialerbjudande"
       ],
       "Starting meeting as the first participant…": [
-        "Startar möte som den första deltagaren …"
+        "Startar möte som den första deltagaren…"
       ],
       "Stop recording": [
         "Stoppa inspelning"
@@ -5678,7 +5690,7 @@
         "Dina ändringar är inte synkroniserade än"
       ],
       "Your recording is ready": [
-        "Din inspelning är redo"
+        "Inspelningen är redo"
       ],
       "You’re offline": [
         "Du är offline"
@@ -5691,7 +5703,7 @@
     },
     "Tooltip": {
       "Generate a new meeting link. The current link will stop working.": [
-        "Generera en ny möteslänk. Nuvarande länken kommer sluta fungera."
+        "Generera en ny möteslänk. Den nuvarande länken kommer att sluta fungera."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Omedelbar AI-assistans, mänsklig expert nära till hands!"
@@ -5714,7 +5726,7 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Administratörer kan inte komma åt privata användares data och kan inte återställa deras lösenord."
+        "Admin kan inte få åtkomst till privata användares data och kan inte återställa deras lösenord."
       ]
     },
     "user_modal": {
@@ -5722,10 +5734,13 @@
         "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Uppgradera till en stödd version för att använda administratörroller."
+        "Uppgradera till ett paket som stöder adminroller."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Du kan inte ändra rollen Organisationsadmin när du är inloggad som en annan användare. Logga in på ditt eget konto för att ändra den."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
+        "Du kan inte ändra dina egna roller. Be en annan admin att ändra dem."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
@@ -5737,18 +5752,18 @@
         "Lösenord måste innehålla minst ${ MIN_PASSWORD_LENGTH } tecken"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)",
-        "Prova ett kortare användarnamn (max ${ n } antal tecken)"
+        "Prova ett kortare användarnamn (max ${ n } tecken)",
+        "Prova ett kortare användarnamn (max ${ n } tecken)"
       ]
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Wallet-problem"
+        "Plånboksproblem"
       ]
     },
     "Warning": {
       "Connection is taking longer than expected": [
-        "Anslutning tar längre tid än väntat"
+        "Anslutningen tar längre tid än väntat"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Rapporter är inte end-to-end-krypterade, skicka ingen känslig information."

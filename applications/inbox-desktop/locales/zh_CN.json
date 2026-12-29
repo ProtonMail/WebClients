@@ -62,13 +62,13 @@
         "启用诊断日志"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
-        "启用 Chromium 引擎的诊断日志"
+        "启用 Chromium 引擎的诊断日志。"
       ],
       "Enable Hardware Acceleration": [
         "启用硬件加速"
       ],
       "Force Reload": [
-        "全部重新加载"
+        "强制重新加载"
       ],
       "Help and feedback": [
         "帮助和反馈"
@@ -92,7 +92,7 @@
         "粘贴并匹配样式"
       ],
       "Profile app startup": [
-        "应用启动时分析"
+        "分析应用启动性能"
       ],
       "Profile on next launch": [
         "下次启动时分析"
@@ -131,13 +131,13 @@
         "语音"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
-        "在启动时登录 ${ MAIL_APP_NAME }"
+        "登录时启动 ${ MAIL_APP_NAME }"
       ],
       "Start Speaking": [
-        "开始说话"
+        "开始朗读"
       ],
       "Stop Speaking": [
-        "停止说话"
+        "停止朗读"
       ],
       "Switch to ${ appName }": [
         "切换到 ${ appName }"
@@ -195,7 +195,7 @@
         "复制链接"
       ],
       "Emoji and Symbols": [
-        "表情和符号"
+        "表情与符号"
       ],
       "Save image as…": [
         "将图像另存为…"
@@ -204,10 +204,10 @@
         "语音"
       ],
       "Start Speaking": [
-        "开始说话"
+        "开始朗读"
       ],
       "Stop Speaking": [
-        "停止说话"
+        "停止朗读"
       ]
     },
     "Context Menu": {
@@ -233,7 +233,7 @@
         "全选"
       ],
       "Undo": [
-        "撤消"
+        "撤销"
       ]
     },
     "Error dialog": {

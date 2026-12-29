@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Authenticate": [
-        "Authenticeren"
+        "Verifiëren"
       ],
       "Cancel": [
         "Annuleren"
@@ -24,22 +24,22 @@
         "Negeren"
       ],
       "Dismiss notification": [
-        "Melding sluiten"
+        "Melding negeren"
       ],
       "Edit email address": [
-        "Wijzig e-mailadres"
+        "E-mailadres bewerken"
       ],
       "Edit phone number": [
-        "Wijzig telefoonnummer"
+        "Telefoonnummer bewerken"
       ],
       "Edit sign-in details": [
-        "Bewerk aanmeldgegevens"
+        "Inloggegevens bewerken"
       ],
       "Forgot password?": [
         "Wachtwoord vergeten?"
       ],
       "Get verification code": [
-        "Krijg verificatie code"
+        "Verificatiecode aanvragen"
       ],
       "More info": [
         "Meer informatie"
@@ -54,7 +54,7 @@
         "Nieuwe code aanvragen"
       ],
       "Resend code": [
-        "Verstuur code opnieuw"
+        "Code opnieuw versturen"
       ],
       "Search countries": [
         "Zoek landen"
@@ -63,7 +63,7 @@
         "Andere methode proberen"
       ],
       "Use authentication code": [
-        "Authenticatiecode gebruiken"
+        "Verificatiecode gebruiken"
       ],
       "Use recovery code": [
         "Herstelcode gebruiken"
@@ -72,7 +72,7 @@
         "Verifiëren"
       ],
       "Verify account": [
-        "Verifieer account"
+        "Account verifiëren"
       ],
       "View invoice": [
         "Factuur bekijken"
@@ -96,7 +96,7 @@
     },
     "Cancellation upsell": {
       "Cloud storage and sharing for large files": [
-        "Cloud opslag en het delen van grote bestanden"
+        "Cloudopslag en het delen van grote bestanden"
       ]
     },
     "Country name": {
@@ -113,7 +113,7 @@
         "Algerije"
       ],
       "American Samoa": [
-        "Amerikaans Samoa"
+        "Amerikaans-Samoa"
       ],
       "Andorra": [
         "Andorra"
@@ -155,7 +155,7 @@
         "Bahama's"
       ],
       "Bahrain": [
-        "Bahrain"
+        "Bahrein"
       ],
       "Bangladesh": [
         "Bangladesh"
@@ -194,13 +194,13 @@
         "Botswana"
       ],
       "Bouvet Island": [
-        "Bouvet Eiland"
+        "Bouveteiland"
       ],
       "Brazil": [
         "Brazilië"
       ],
       "British Indian Ocean Territory": [
-        "Brits Indische Oceaan Territorium"
+        "Brits Indische Oceaanterritorium"
       ],
       "Brunei Darussalam": [
         "Brunei Darussalam"
@@ -212,7 +212,7 @@
         "Burkina Faso"
       ],
       "Burundi": [
-        "Boeroendi"
+        "Burundi"
       ],
       "Cambodia": [
         "Cambodja"
@@ -227,10 +227,10 @@
         "Kaapverdië"
       ],
       "Cayman Islands": [
-        "Kaaiman Eilanden"
+        "Kaaimaneilanden"
       ],
       "Central African Republic": [
-        "Centraal Afrikaanse Republiek"
+        "Centraal-Afrikaanse Republiek"
       ],
       "Chad": [
         "Tsjaad"
@@ -242,7 +242,7 @@
         "China"
       ],
       "Christmas Island": [
-        "Kersteiland"
+        "Christmaseiland"
       ],
       "Cocos (Keeling) Islands": [
         "Cocoseilanden"
@@ -260,7 +260,7 @@
         "Congo, Democratische Republiek"
       ],
       "Cook Islands": [
-        "Cook Eilanden"
+        "Cookeilanden"
       ],
       "Costa Rica": [
         "Costa Rica"
@@ -305,7 +305,7 @@
         "El Salvador"
       ],
       "Equatorial Guinea": [
-        "Equatoriaal Guinea"
+        "Equatoriaal-Guinea"
       ],
       "Eritrea": [
         "Eritrea"
@@ -314,7 +314,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Swaziland"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Ethiopië"
@@ -323,7 +323,7 @@
         "Falklandeilanden"
       ],
       "Faroe Islands": [
-        "Faeröer Eilanden"
+        "Faeröer"
       ],
       "Federated States of Micronesia": [
         "Federale Staten van Micronesië"
@@ -338,7 +338,7 @@
         "Frankrijk"
       ],
       "French Guiana": [
-        "Franse Guinee"
+        "Frans-Guyana"
       ],
       "French Polynesia": [
         "Frans-Polynesië"
@@ -398,7 +398,7 @@
         "Haïti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard- en MacDonaldeilanden"
+        "Heard- en McDonaldeilanden"
       ],
       "Holy See (Vatican City State)": [
         "Heilige Stoel (Vaticaanstad)"
@@ -407,7 +407,7 @@
         "Honduras"
       ],
       "Hong Kong": [
-        "Hong Kong"
+        "Hongkong"
       ],
       "Hungary": [
         "Hongarije"
@@ -521,7 +521,7 @@
         "Malta"
       ],
       "Marshall Islands": [
-        "Marshall Eilanden"
+        "Marshalleilanden"
       ],
       "Martinique": [
         "Martinique"
@@ -593,7 +593,7 @@
         "Niue"
       ],
       "Norfolk Island": [
-        "Norfolk eiland"
+        "Norfolkeiland"
       ],
       "North Korea": [
         "Noord-Korea"
@@ -674,7 +674,7 @@
         "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
-        "Sint Maarten (Frans deel)"
+        "Saint-Martin (Frans deel)"
       ],
       "Saint Pierre and Miquelon": [
         "Saint-Pierre en Miquelon"
@@ -692,7 +692,7 @@
         "Sao Tomé en Principe"
       ],
       "Saudi Arabia": [
-        "Saudi-Arabië"
+        "Saoedi-Arabië"
       ],
       "Senegal": [
         "Senegal"
@@ -710,7 +710,7 @@
         "Singapore"
       ],
       "Sint Maarten": [
-        "Sint-Maarten"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Slowakije"
@@ -767,7 +767,7 @@
         "Taiwan"
       ],
       "Tajikistan": [
-        "Tadjikistan"
+        "Tadzjikistan"
       ],
       "Tanzania": [
         "Tanzania"
@@ -803,7 +803,7 @@
         "Turkmenistan"
       ],
       "Turks and Caicos Islands": [
-        "De Turks- en Caicoseilanden"
+        "Turks- en Caicoseilanden"
       ],
       "Tuvalu": [
         "Tuvalu"
@@ -824,7 +824,7 @@
         "Verenigde Staten"
       ],
       "United States Minor Outlying Islands": [
-        "Amerikaanse ondergeschikte afgelegen eilanden"
+        "Kleinere afgelegen eilanden van de Verenigde Staten"
       ],
       "Uruguay": [
         "Uruguay"
@@ -842,10 +842,10 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Maagdeneilanden, Verenigd Koninkrijk"
+        "Britse Maagdeneilanden"
       ],
       "Virgin Islands, U.S.": [
-        "Maagdeneilanden, Verenigde Staten."
+        "Maagdeneilanden, Verenigde Staten"
       ],
       "Wallis and Futuna": [
         "Wallis en Futuna"
@@ -863,12 +863,12 @@
         "Zimbabwe"
       ],
       "Åland Islands": [
-        "Aland Eilanden"
+        "Ålandseilanden"
       ]
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Onbetaalde factuur"
+        "Achterstallige factuur"
       ]
     },
     "Error": {
@@ -876,10 +876,10 @@
         "E-mailadres is ongeldig"
       ],
       "Enter 6 digits": [
-        "Voer 6 cijfers in"
+        "Voer 6 cijfers in."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Voer uw gebruikersnaam in zonder het domein (@example.com)"
+        "Voer uw gebruikersnaam in zonder het domein (@voorbeeld.com)"
       ],
       "Incorrect backup password. Please try again.": [
         "Onjuist back-up wachtwoord. Probeer het opnieuw."
@@ -891,7 +891,7 @@
         "Onjuist tweede wachtwoord. Probeer het opnieuw."
       ],
       "Invalid verification code": [
-        "De ingevoerde code is ongeldig"
+        "De verificatiecode is ongeldig."
       ],
       "Not a valid number": [
         "Geen geldig getal"
@@ -900,7 +900,7 @@
         "Wachtwoorden komen niet overeen"
       ],
       "Request timed out": [
-        "Reactietijd verzoek overschreden"
+        "Time-out van het verzoek"
       ],
       "The email addresses do not match": [
         "De e-mailadressen komen niet overeen"
@@ -915,7 +915,7 @@
         "Dit veld vereist een minimum van ${ minimumLength } tekens."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Probeer enkel letters, nummers en _.- te gebruiken"
+        "Probeer enkel letters, cijfers en _.- te gebruiken"
       ],
       "Unknown error": [
         "Onbekende fout"
@@ -930,7 +930,7 @@
         "We konden via deze methode geen verificatiecode verzenden."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Verkeerde herstelzijn. Probeer opnieuw of probeer een andere herstelmethode."
+        "Verkeerde herstelzin. Probeer het opnieuw of gebruik een andere herstelmethode."
       ]
     },
     "Error message": {
@@ -938,18 +938,18 @@
         "Fout: ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
-        "Ververs de pagina of probeer het later opnieuw."
+        "Vernieuw de pagina of probeer het later opnieuw."
       ],
       "Something went wrong": [
-        "Er is iets fout gegaan"
+        "Er is iets misgegaan"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "We konden deze pagina niet laden. Ververs de pagina of controleer uw internetverbinding."
+        "We konden deze pagina niet laden. Vernieuw de pagina of controleer uw internetverbinding."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+        "Er is iets misgegaan bij de verificatie met uw beveiligingssleutel. Probeer het opnieuw."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Het verzoek voor de beveiligingssleutel is geannuleerd of verlopen. Probeer het opnieuw."
@@ -963,7 +963,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Plaats een beveiligingssleutel die is gekoppeld aan uw ${ BRAND_NAME }-account."
+        "Voeg een beveiligingssleutel in die is gekoppeld aan uw ${ BRAND_NAME }-account."
       ],
       "Security key": [
         "Beveiligingssleutel"
@@ -1012,7 +1012,7 @@
         "Kilobytes"
       ],
       "Megabyte": [
-        "Megabyt",
+        "Megabyte",
         "Megabytes"
       ],
       "Terabyte": [
@@ -1022,10 +1022,10 @@
     },
     "Font face option": {
       "System default": [
-        "Systeem standaard"
+        "Systeemstandaard"
       ],
       "Theme font": [
-        "Thema lettertype"
+        "Themalettertype"
       ]
     },
     "Font size option": {
@@ -1053,7 +1053,7 @@
         "CAPTCHA"
       ],
       "Email": [
-        "E-mailadres"
+        "E-mail"
       ],
       "Manual": [
         "Handmatig"
@@ -1067,13 +1067,13 @@
     },
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } Schrijfassistent"
+        "${ BRAND_NAME } Scribe-schrijfassistent"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Een telefoonnummer kan gebruikt worden ter verificatie van één ${ BRAND_NAME } account"
+        "Een telefoonnummer kan alleen worden gebruikt om één ${ BRAND_NAME }-account te verifiëren."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Controleer uw spammap en of ${ strong } het correcte e-mailadres is voordat u een nieuwe verificatiecode aanvraagt."
@@ -1085,25 +1085,25 @@
         "Landcode"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Het creëren van meerdere gratis accounts is niet toegestaan door onze ${ termsLink }."
+        "Het creëren van meerdere gratis accounts is niet toegestaan volgens onze ${ termsLink }."
       ],
       "Each code can only be used once": [
         "Elke code kan slechts één keer worden gebruikt"
       ],
       "Edit email address": [
-        "Wijzig e-mailadres"
+        "E-mailadres bewerken"
       ],
       "Enter code": [
         "Voer code in"
       ],
       "Enter the code from your authenticator app": [
-        "Voer de code van uw authenticatie app in"
+        "Voer de code van uw authenticatie-app in"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Vul de verificatiecode in die naar ${ destinationText } verzonden is."
+        "Voer de verificatiecode in die naar ${ destinationText } verzonden is."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Voer verificatiecode in. Cijfer ${ digit }."
+        "Voer de verificatiecode in. Cijfer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Voer uw eigen wachtwoord in (als organisatiebeheerder)."
@@ -1112,19 +1112,19 @@
         "Voer uw eigen wachtwoord in (als vertrouwd contact)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Voor meer informatie en het opheffen van beperkingen, meld u aan bij ${ mailLink }."
+        "Voor meer informatie en om beperkingen op te heffen, kunt u inloggen bij ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Als u problemen ondervindt met het aanmaken van uw account, vraag dan een uitnodiging aan. Wij reageren op uw verzoek binnen een werkdag."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Als u denkt dat we een fout hebben gemaakt, gelieve ${ contactLink }."
+        "Als u denkt dat we een fout hebben gemaakt, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Als u de e-mail niet in de inbox kan vinden, check dan uw map met spam."
+        "Als u de e-mail niet in uw inbox kunt vinden, controleer dan uw spammap."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Als u de toegang tot uw authenticator-app bent kwijtgeraakt, kunt u 1 van de 16 back-upherstelcodes gebruiken die u krijgt bij het instellen van tweefactorauthenticatie. ${ learnMoreLink }"
+        "Als u de toegang tot uw authenticatie-app bent kwijtgeraakt, kunt u 1 van de 16 back-upherstelcodes gebruiken die u krijgt bij het instellen van tweestapsverificatie. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Internetverbinding verbroken"
@@ -1139,37 +1139,37 @@
         "Geen resultaten gevonden"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "De servers zijn onbereikbaar, probeer het over enkele minuten opnieuw"
+        "De servers zijn onbereikbaar. Probeer het over enkele minuten opnieuw."
       ],
       "Session timed out": [
         "Sessie verlopen"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Bevestig dat u een natuurlijk persoon bent, om spam en misbruik tegen te gaan."
+        "Bevestig dat u een mens bent, om spam en misbruik tegen te gaan."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
+        "Bevestig dat u het echt bent voordat u doorgaat, om uw account veilig te helpen houden."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "Om beperkingen op te heffen, kunt u upgraden naar een betaald abonnement."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "We hebben plannen speciaal ontworpen voor gebruikers zoals u die meer dan één e-mailadres nodig hebben."
+        "We hebben abonnementen speciaal ontworpen voor gebruikers zoals u die meer dan één e-mailadres nodig hebben."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "We verzenden een nieuwe verificatiecode naar ${ strong }"
+        "We verzenden een nieuwe verificatiecode naar ${ strong }."
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Wilt u een nieuwe verificatiecode ontvangen of een alternatieve verificatiemethode kiezen?"
       ],
       "Would you like to receive a new verification code?": [
-        "Wil u graag een nieuwe verificatiecode ontvangen?"
+        "Wilt u graag een nieuwe verificatiecode ontvangen?"
       ],
       "You can now return to the application to continue": [
-        "U kunt nu teruggaan naar het programma om door te gaan"
+        "U kunt nu teruggaan naar de toepassing om door te gaan."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Uw ${ BRAND_NAME } account is momenteel opgeschort. Na 28 dagen zullen e-mails niet meer afgeleverd worden in uw postvak-in, de deelkoppelingen van uw Drive zullen worden geblokkeerd, en u zal geen nieuwe bestanden meer kunnen opladen. Om normale diensten te hervatten dient u alle achterstallige facturen te betalen."
+        "Uw ${ BRAND_NAME }-account is momenteel opgeschort. Na 28 dagen worden e-mails niet meer afgeleverd in uw inbox, worden de deelkoppelingen van uw Drive geblokkeerd en kunt u geen nieuwe bestanden meer uploaden. Betaal alle achterstallige facturen om de normale dienstverlening te hervatten."
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
@@ -1180,10 +1180,10 @@
     },
     "Label": {
       "${ BRAND_NAME } Account password": [
-        "${ BRAND_NAME } Account-wachtwoord"
+        "${ BRAND_NAME }-accountwachtwoord"
       ],
       "Authenticator app": [
-        "Authenticatie app"
+        "Authenticatie-app"
       ],
       "Code is 6 digits without spaces": [
         "Code is 6 cijfers zonder spaties"
@@ -1201,7 +1201,7 @@
         "Wachtwoord tonen"
       ],
       "Scrollable content": [
-        "Scrolbare inhoud"
+        "Scrollbare inhoud"
       ],
       "Verification code": [
         "Verificatiecode"
@@ -1239,7 +1239,7 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } Schrijfassistent"
+        "${ BRAND_NAME } Scribe-schrijfassistent"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
@@ -1277,8 +1277,8 @@
         "${ n } berichten per dag"
       ],
       "${ options }-day file version history": [
-        "${ options }-daagse bestand versiegeschiedenis",
-        "${ options }-daage bestand versiegeschiedenis"
+        "${ options }-daagse versiegeschiedenis van bestanden",
+        "${ options }-daagse versiegeschiedenis van bestanden"
       ],
       "${ size } attachment size": [
         "${ size } bijlagegrootte"
@@ -1287,10 +1287,10 @@
         "${ size } veilige opslag per gebruiker"
       ],
       "${ size } storage": [
-        "${ size } opslagruimte"
+        "${ size } opslag"
       ],
       "${ size } storage per user": [
-        "${ size } opslagruimte per gebruiker"
+        "${ size } opslag per gebruiker"
       ],
       "1 TB secure storage": [
         "1 TB veilige opslag"
@@ -1299,22 +1299,22 @@
         "10 e-mailadressen/aliassen"
       ],
       "10 more premium features": [
-        "10 meer premium functies"
+        "10 extra premiumfuncties"
       ],
       "10-year file version history": [
         "10-jarige bestandsversiegeschiedenis"
       ],
       "15 GB storage": [
-        "15 GB opslagruimte"
+        "15 GB opslag"
       ],
       "200 GB of storage": [
-        "200 GB opslagruimte"
+        "200 GB opslag"
       ],
       "Advanced account protection": [
         "Geavanceerde accountbeveiliging"
       ],
       "All ${ BRAND_NAME } products and features": [
-        "Alle ${ BRAND_NAME } producten en functies"
+        "Alle ${ BRAND_NAME }-producten en -functies"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
         "Alle basisdiensten van ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
@@ -1323,13 +1323,13 @@
         "Spam en Prullenbak automatisch verwijderen"
       ],
       "Auto-reply": [
-        "Automatisch beantwoorden"
+        "Automatisch antwoord"
       ],
       "Automatic email forwarding": [
         "Automatisch e-mail doorsturen"
       ],
       "Calendar sharing": [
-        "Agenda-delen"
+        "Delen van agenda's"
       ],
       "Catch-all": [
         "Catch-all"
@@ -1353,19 +1353,19 @@
         "Dataretentiebeleid"
       ],
       "Desktop app": [
-        "Desktop-app"
+        "Desktopapp"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch-importhulp"
+        "Easy Switch-importassistent"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "Ondersteuning van e-mailclient (via IMAP/SMTP)"
+        "Ondersteuning voor e-mailclients (via IMAP/SMTP)"
       ],
       "Email groups": [
         "E-mailgroepen"
       ],
       "Encrypted contact details": [
-        "Versleutelde contactpersoonsgegevens"
+        "Versleutelde contactgegevens"
       ],
       "End-to-end encryption": [
         "End-to-end versleuteling"
@@ -1377,16 +1377,16 @@
         "HTML-handtekeningen"
       ],
       "Online document editor": [
-        "Online document editor"
+        "Online documenteditor"
       ],
       "Password health": [
-        "Wachtwoordgezondheid"
+        "Wachtwoord gezondheid"
       ],
       "Password-protected Emails": [
         "E-mails met wachtwoordbeveiliging"
       ],
       "Private photo backup": [
-        "Privé foto back-up"
+        "Privéback-up van foto's"
       ],
       "Proofread and refine your emails": [
         "Controleer en verfijn uw e-mails"
@@ -1413,13 +1413,13 @@
         "Kort domein (@pm.me)"
       ],
       "SMTP submission": [
-        "SMTP-indiening"
+        "SMTP-verzending"
       ],
       "Support for up to 2 users": [
         "Ondersteuning voor maximaal 2 gebruikers"
       ],
       "Sync and backup all your files across devices": [
-        "Synchroniseer en back-up al uw bestanden op alle apparaten"
+        "Synchroniseer en maak een back-up van al uw bestanden op alle apparaten"
       ],
       "Unlimited filters": [
         "Onbeperkt aantal filters"
@@ -1442,7 +1442,7 @@
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 eigen e-maildomein"
+        "1 aangepast e-maildomein"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
         "Maak meerdere e-mailadressen aan voor uw online-identiteiten, zoals JohnShopper@${ domain } voor shoppingaccounts, JohnNieuws@${ domain2 } voor nieuwsabonnementen"
@@ -1453,16 +1453,16 @@
     },
     "new_plans: tooltip": {
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde documenten."
+        "${ DOCS_APP_NAME }: maak, bewerk en werk samen aan end-to-end versleutelde documenten."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Beveilig uw bestanden met versleutelde cloud-opslag. Inclusief automatisch synchroniseren, versleutelde bestandsdeling en meer."
+        "${ DRIVE_APP_NAME }: Beveilig uw bestanden met versleutelde cloudopslag. Inclusief automatisch synchroniseren, versleutelde bestandsdeling en meer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: Beveilig uw e-mails met end-to-end versleuteling. Dit is inclusief ondersteuning voor eigen e-mail domeinen, 15 e-mailadressen, ongelimiteerde hide-my-email aliassen en meer."
+        "${ MAIL_APP_NAME }: Beveilig uw e-mails met end-to-end versleuteling. Dit is inclusief ondersteuning voor aangepaste e-maildomeinen, 15 e-mailadressen, ongelimiteerde hide-my-email aliassen en meer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde spreadsheets."
+        "${ SHEETS_APP_NAME }: maak, bewerk en werk samen aan end-to-end versleutelde werkbladen."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Krijg toegang tot ${ MAIL_APP_NAME } en ${ CALENDAR_APP_NAME } via het gemak van uw desktop"
@@ -1471,7 +1471,7 @@
         "Adressen beschikken over alle functies voor verzenden en ontvangen. Aan één gebruiker kunnen meerdere adressen worden toegewezen; een adres kan echter niet aan meerdere gebruikers worden toegewezen."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Hiermee kunt u automatische antwoorden instellen voor uw ontvangen berichten"
+        "Hiermee kunt u automatisch antwoord (auto-reply) instellen voor uw inkomende berichten."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Verwijder automatisch berichten ouder dan 30 dagen uit de Prullenbak en Spam"
@@ -1486,34 +1486,34 @@
         "Kies aangepaste tijden om herinnerd te worden aan een e-mail of om uw bericht te ontvangen"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Maak meerdere e-mailadressen aan voor uw online identiteiten, zoals JohnShopper@${ domain } voor shoppingaccounts, JohnNieuws@${ domain } voor nieuwsabonnementen"
+        "Maak meerdere e-mailadressen aan voor uw online identiteiten, zoals JohnShopper@${ domain } voor shoppingaccounts, JohnNieuws@${ domain } voor nieuwsabonnementen."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JohnShopper@${ domain } voor shopping-accounts."
+        "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JanShopper@${ domain } voor shoppingaccounts."
       ],
       "Email everyone in a group with a single email address": [
         "E-mail iedereen in een groep met één e-mailadres"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Zorgt dat u alle e-mails ontvangt die naar uw domein worden verzonden, zelfs als het e-mailadres niet (meer) bestaat of een typfout bevat"
+        "Zorgt dat u alle e-mails ontvangt die naar uw domein worden verzonden, zelfs als het e-mailadres niet (meer) bestaat of een typfout bevat."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "IMAP-ondersteuning is beperkt tot het gebruik van desktop-apps (zoals Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. IMAP-integraties in de cloud worden op dit moment niet ondersteund."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Labels zijn simpele tags die u kunt toevoegen aan berichten zodat u ze makkelijker kunt vinden of filteren"
+        "Labels zijn simpele tags die u kunt toevoegen aan berichten zodat u ze makkelijker kunt vinden of filteren."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personaliseer uw e-mailhandtekening met een logo, afbeelding, pictogram van social media, koppeling naar uw contactgegevens en meer"
+        "Personaliseer uw e-mailhandtekening met logo's, afbeeldingen, socialmediapictogrammen, koppelingen naar uw contactgegevens en meer."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Voorkomt dat berichten worden gelezen door ${ BRAND_NAME } of derden. De enige personen die de berichten kunnen lezen, zijn de afzender en de beoogde ontvanger."
       ],
       "Quickly set up out-of-office messages": [
-        "Stel snel afwezigheidsberichten in"
+        "Stel snel afwezigheidsberichten in."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "Zet uw e-mails, agenda's of contactpersonen snel over van uw huidige provider"
+        "Zet uw e-mails, agenda's of contacten snel over van elke provider"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Beveilig uw bestanden met versleutelde cloudopslag. Inclusief automatische synchronisatie, versleuteld delen van bestanden en meer."
@@ -1522,36 +1522,36 @@
         "Sla de gegevens van uw contactpersonen, zoals telefoonnummer, adres, geboortedatum en persoonlijke notities, veilig op. Dankzij zero-access versleuteling heeft zelfs ${ BRAND_NAME } geen toegang tot deze gegevens."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Stuur snel en eenvoudig e-mails naar grote groepen door zoveel contactgroepen te maken als u wilt (tot 100 contactpersonen per groep)"
+        "Stuur snel en eenvoudig e-mails naar grote groepen door zoveel contactgroepen te maken als u wilt (tot 100 contactpersonen per groep)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Stel filters in om uw e-mails automatisch te beantwoorden, te sorteren en/of te labelen"
+        "Stel filters in om uw e-mails automatisch te beantwoorden, te sorteren en/of te labelen."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "Deel uw bestanden of mappen via veilige, deelbare koppelingen"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
-        "SMTP staat diensten of apparaten van derde partijen toe om e-mail to versturen via ${ MAIL_APP_NAME }."
+        "SMTP staat diensten of apparaten van derde partijen toe om e-mail te versturen via ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Opslagruimte wordt gedeeld over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } en ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Opslagruimte wordt gedeeld door ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } en ${ DRIVE_APP_NAME }. Beheerders kunnen afwijkende opslagruimte toewijzen aan gebruikers binnen de organisatie"
+        "Opslagruimte wordt gedeeld door ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } en ${ DRIVE_APP_NAME }. Beheerders kunnen verschillende hoeveelheden opslagruimte toewijzen aan gebruikers binnen de organisatie."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Opslagruimte wordt gedeeld tussen gebruikers over ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } en ${ PASS_APP_NAME }"
+        "Opslagruimte wordt gedeeld tussen gebruikers van ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } en ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Gebruik uw eigen e-mailadressen met een aangepast domein, zoals u@uwnaam.com"
+        "Gebruik uw eigen e-mailadressen met een aangepast domein, zoals u@uwnaam.com."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Berichten naar andere gebruikers van ${ MAIL_APP_NAME } worden automatisch versleuteld. Voor berichten naar ontvangers zonder ${ MAIL_APP_NAME_TWO } moet u een wachtwoord instellen voordat u het bericht verzendt."
+        "Berichten naar andere gebruikers van ${ MAIL_APP_NAME } worden automatisch versleuteld. Voor berichten naar ontvangers zonder ${ MAIL_APP_NAME_TWO } moet u een wachtwoord instellen voordat u ze verzendt."
       ]
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Boost uw opslagruimte uit naar ${ bundleStorage } per gebruiker"
+        "Breid uw opslagruimte uit tot ${ bundleStorage } per gebruiker"
       ],
       "Support for ${ n } custom email domain": [
         "Ondersteuning voor ${ n } aangepast e-maildomein",
@@ -1573,10 +1573,10 @@
         "Inloggen"
       ],
       "Sign in to your organization": [
-        "Aanmelden bij uw organisatie"
+        "Inloggen bij uw organisatie"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "U wordt doorgestuurd naar uw derde partij SSO-provider."
+        "U wordt doorgestuurd naar uw SSO-provider van derden."
       ]
     },
     "storage_split: feature": {
@@ -1584,7 +1584,7 @@
         "Opslag voor gegevens gegenereerd door ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } en ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "Tot ${ totalStorageSize } Drive opslag"
+        "Tot ${ totalStorageSize } Drive-opslag"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
         "Tot ${ totalStorageSize } Mail-opslag"
@@ -1614,10 +1614,10 @@
         "Captcha"
       ],
       "Human verification": [
-        "Persoonsverificatie"
+        "Verificatie menselijke gebruiker"
       ],
       "Invalid verification code": [
-        "De ingevoerde code is ongeldig"
+        "Ongeldige verificatiecode"
       ],
       "Request new code": [
         "Nieuwe code aanvragen"
@@ -1635,8 +1635,8 @@
         "Wachtwoord moet ten minste ${ MIN_PASSWORD_LENGTH } tekens bevatten"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Probeer een kortere gebruikersnaam (maximum ${ n } teken)",
-        "Probeer een kortere gebruikersnaam (maximum ${ n } tekens)"
+        "Probeer een kortere gebruikersnaam (maximaal ${ n } teken)",
+        "Probeer een kortere gebruikersnaam (maximaal ${ n } tekens)"
       ]
     }
   }

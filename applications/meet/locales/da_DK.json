@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } deltager mere",
+        "${ hiddenCount } deltagere mere"
+      ],
       "(opens in new tab)": [
         "(åbner i en ny fane)"
       ],
@@ -20,17 +24,20 @@
       "camera on": [
         "Kamera slået til"
       ],
+      "hand raised": [
+        "hånden rakt op"
+      ],
       "host": [
         "vært"
       ],
       "Meeting controls": [
-        "Møde-kontroller"
+        "Mødekontroller"
       ],
       "microphone muted": [
         "Mikrofon slået fra"
       ],
       "Microphone muted": [
-        "mikrofonen er slået fra"
+        "Mikrofonen er slået fra"
       ],
       "Microphone on": [
         "Mikrofonen er slået til"
@@ -38,28 +45,40 @@
       "microphone on": [
         "mikrofon slået til"
       ],
+      "Participants": [
+        "Deltagere"
+      ],
       "speaking": [
         "taler"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Din selvvisning. Brug piletasterne, eller tryk på den, for at flytte den til et andet hjørne."
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } er vedhæftet"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } er klar til afsendelse."
+      ],
       "${ name } joined the meeting": [
-        "${ name } deltager i mødet"
+        "${ name } har sluttet sig til mødet."
       ],
       "${ name } left the meeting": [
-        "${ name } forlod mødet"
+        "${ name } forlod mødet."
       ],
       "${ name } lowered their hand": [
-        "${ name } sænkede hånden"
+        "${ name } sænkede hånden."
       ],
       "${ name } mentioned you: ${ message }": [
         "${ name } nævnte dig: ${ message }"
       ],
       "${ name } raised their hand": [
-        "${ name } rakte hånden op"
+        "${ name } rakte hånden op."
       ],
       "${ name } reacted with ${ emoji }": [
-        "${ name } reagerede med ${ emoji }"
+        "${ name } reagerede med ${ emoji }."
       ],
       "${ name } says: ${ message }": [
         "${ name } siger: ${ message }"
@@ -68,38 +87,44 @@
         "${ name }: ${ message }"
       ],
       "${ suggestionCount } mention suggestion available": [
-        "${ suggestionCount } anbefaling til omtale er tilgængelig",
-        "${ suggestionCount } anbefalinger til omtale er tilgængelig"
+        "${ suggestionCount } omtaleforslag er tilgængeligt",
+        "${ suggestionCount } omtaleforslag er tilgængelige"
       ],
       "A participant joined the meeting": [
-        "En deltager tilsluttede sig mødet"
+        "En deltager tilsluttede sig mødet."
       ],
       "A participant left the meeting": [
-        "En deltager forlod mødet"
+        "En deltager forlod mødet."
       ],
       "A participant lowered their hand": [
-        "En deltager sænkede hånden"
+        "En deltager sænkede hånden."
       ],
       "A participant raised their hand": [
-        "En deltager ræk hånden op"
+        "En deltager rakte hånden op."
       ],
       "A participant reacted with ${ emoji }": [
-        "En deltager reagerede med ${ emoji }"
+        "En deltager reagerede med ${ emoji }."
       ],
       "Background effect turned off": [
-        "Baggrundseffekter slået fra"
+        "Baggrundseffekt slået fra"
       ],
       "Background removed": [
         "Baggrund fjernet"
       ],
       "Beach landscape background applied": [
-        "Stand-baggrund anvendt"
+        "Strandlandskabsbaggrund anvendt"
       ],
       "Blurred background applied": [
         "Sløret baggrund anvendt"
       ],
       "Blurred office background applied": [
-        "Sløret kontor-baggrund anvendt"
+        "Sløret kontorbaggrund anvendt"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Breakout-rum lukker om mindre end 10 sekunder"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Breakout-rum lukker om mindre end et minut"
       ],
       "Connection lost. Reconnecting…": [
         "Forbindelsen blev afbrudt. Genopretter forbindelse..."
@@ -108,10 +133,10 @@
         "Mørk ${ BRAND_NAME }-baggrund anvendt"
       ],
       "Disconnected from the meeting": [
-        "Forbindelsen til mødet blev afbrudt"
+        "Forbindelsen til mødet blev afbrudt."
       ],
       "Library background applied": [
-        "Biblioteks-baggrund anvendt"
+        "Biblioteksbaggrund anvendt"
       ],
       "Light ${ BRAND_NAME } background applied": [
         "Lys ${ BRAND_NAME }-baggrund anvendt"
@@ -129,13 +154,13 @@
         "Live undertekster er slået til"
       ],
       "Mountain landscape background applied": [
-        "Bjerg-baggrund anvendt"
+        "Bjerglandskabsbaggrund anvendt"
       ],
       "New chat message: ${ message }": [
-        "Ny chat-besked:${ message }"
+        "Ny chatbesked: ${ message }"
       ],
       "Now starting recording": [
-        "Begynder optagelse nu"
+        "Optagelsen starter nu."
       ],
       "Reconnected": [
         "Forbundet igen"
@@ -144,19 +169,19 @@
         "Optagelse gemt"
       ],
       "Recording started. By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Optagelse startet. Ved at fortsætte i mødet accepterer du og giver samtykke til at blive optaget."
+        "Optagelsen er startet. Ved at fortsætte i mødet accepterer du og giver samtykke til at blive optaget."
       ],
       "Recording stopped": [
-        "Optagelse stoppet"
+        "Optagelsen er stoppet."
       ],
       "Screen share started": [
-        "Skærmdeling startet"
+        "Skærmdeling er startet"
       ],
       "Screen share started by ${ name }": [
         "Skærmdeling startet af ${ name }"
       ],
       "Screen share stopped": [
-        "Skærmdeling standset"
+        "Skærmdelingen er stoppet."
       ],
       "Screen share stopped by ${ name }": [
         "Skærmdeling stoppet af ${ name }"
@@ -165,13 +190,13 @@
         "Mødet afsluttes om 1 minut"
       ],
       "The meeting will close in 15 seconds": [
-        "Mødet afsluttes om 15 sekunder"
+        "Mødet afsluttes om 15 sekunder."
       ],
       "The meeting will close in 30 seconds": [
-        "Mødet afsluttes om 30 sekunder"
+        "Mødet afsluttes om 30 sekunder."
       ],
       "The meeting will end in 1 minute": [
-        "Mødet afsluttes om 1 minut"
+        "Mødet afsluttes om 1 minut."
       ],
       "The meeting will end in 10 minutes": [
         "Mødet afsluttes om 10 minutter"
@@ -189,16 +214,22 @@
         "Du er den eneste deltager. Mødet afsluttes om 2 minutter, medmindre nogen træder ind."
       ],
       "You have been muted by the host": [
-        "Værten har slået din lyd fra"
+        "Værten har slået din lyd fra."
       ],
       "You were mentioned: ${ message }": [
         "Du blev nævnt: ${ message }"
       ],
       "Your camera has been turned off by the host": [
-        "Værten har slået dit kamera fra"
+        "Værten har slået dit kamera fra."
       ],
       "Your own background applied": [
-        "Din egen anvendte baggrund"
+        "Din egen baggrund anvendt"
+      ],
+      "You’re back in the main room": [
+        "Du er tilbage i hovedrummet"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du er i ${ roomLabel }."
       ]
     },
     "Action": {
@@ -234,8 +265,11 @@
       "Allow live captions": [
         "Tillad live undertekster"
       ],
+      "Allow whiteboard": [
+        "Tillad whiteboard"
+      ],
       "Anyone with the link can join immediately": [
-        "Enhver med linket kan tilslutte sig øjeblikkeligt"
+        "Enhver med linket kan tilslutte sig øjeblikkeligt."
       ],
       "Applied": [
         "Anvendt"
@@ -244,10 +278,13 @@
         "Anvend ændringer"
       ],
       "Assign ${ selectedParticipantName } as host": [
-        "Angiv ${ selectedParticipantName } som vært"
+        "Udpeg ${ selectedParticipantName } som vært"
       ],
       "Assign new host": [
-        "Angiv ny vært"
+        "Udpeg ny vært"
+      ],
+      "Attach a file": [
+        "Vedhæft en fil"
       ],
       "Attach screenshot(s)": [
         "Vedhæft skærmfoto(s)"
@@ -264,8 +301,14 @@
       "Blur background": [
         "Slør baggrund"
       ],
+      "Breakout rooms": [
+        "Breakout-rum"
+      ],
       "Cancel": [
-        "Annullér"
+        "Annuller"
+      ],
+      "Cancel upload": [
+        "Annuller upload"
       ],
       "Change password": [
         "Skift adgangskode"
@@ -276,8 +319,14 @@
       "Chat with us": [
         "Chat med os"
       ],
+      "Clear whiteboard": [
+        "Ryd whiteboard"
+      ],
       "Close": [
         "Luk"
+      ],
+      "Close breakout rooms": [
+        "Luk breakout-rum"
       ],
       "Close preview": [
         "Luk forhåndsvisning"
@@ -288,11 +337,20 @@
       "Close this banner": [
         "Luk dette banner"
       ],
+      "Close whiteboard": [
+        "Luk whiteboard"
+      ],
       "Continue": [
         "Fortsæt"
       ],
+      "Continue without it": [
+        "Fortsæt uden"
+      ],
+      "Continue without them": [
+        "Fortsæt uden dem"
+      ],
       "Copy address": [
-        "Kopier adresse"
+        "Kopiér adresse"
       ],
       "Copy invite link": [
         "Kopiér invitationslink"
@@ -322,28 +380,28 @@
         "Opret møde"
       ],
       "Debug overlay": [
-        "Debug overlay"
+        "Fejlfindings-overlay"
       ],
       "Delete": [
         "Slet"
       ],
       "Deny": [
-        "Afvis"
+        "Nægt"
       ],
       "Deny ${ participantName }": [
-        "Afvis ${ participantName }"
+        "Nægt ${ participantName }"
       ],
       "Desync audio output": [
-        "Afsynkroniser udgående lyd"
+        "Afsynkroniser lydudgang"
       ],
       "Details": [
         "Detaljer"
       ],
       "Disable ${ participantName }'s video": [
-        "Deaktiver ${ participantName }s video"
+        "Deaktiver video for ${ participantName }"
       ],
       "Disable camera": [
-        "Slå kamera fra"
+        "Deaktiver kamera"
       ],
       "Disable waiting room": [
         "Deaktiver venteværelse"
@@ -354,35 +412,41 @@
       "Dismiss": [
         "Afvis"
       ],
+      "Dismiss message from the host": [
+        "Afvis besked fra værten"
+      ],
       "Dismiss new mentions": [
-        "Skjul nye omtaler"
+        "Afvis nye omtaler"
       ],
       "Dismiss new messages": [
-        "Skjul nye beskeder"
+        "Afvis de nye beskeder"
       ],
       "Dismiss notification": [
-        "Luk notifikation"
+        "Afvis notifikation"
       ],
       "Don't show this again": [
         "Vis ikke igen"
       ],
       "Done": [
-        "Udført"
+        "Færdig"
       ],
       "Download": [
         "Download"
+      ],
+      "Download ${ attachment.name }": [
+        "Download ${ attachment.name }"
       ],
       "Download app": [
         "Download app"
       ],
       "Download local participant report": [
-        "Download lokal-deltagerrapport"
+        "Download lokal deltagerrapport"
       ],
       "Download logs": [
         "Download logfiler"
       ],
       "Download now": [
-        "Download nu"
+        "Download"
       ],
       "Download participant report": [
         "Download deltagerrapport"
@@ -394,19 +458,19 @@
         "Download rapport på rumniveau"
       ],
       "Edit": [
-        "Redigér"
+        "Rediger"
       ],
       "Edit email address": [
         "Rediger e-mailadresse"
       ],
       "Edit phone number": [
-        "Redigér telefonnummer"
+        "Rediger telefonnummer"
       ],
       "Edit sign-in details": [
         "Rediger login-detaljer"
       ],
       "Enable camera": [
-        "Slå kamera til"
+        "Aktivér kamera"
       ],
       "Enable waiting room": [
         "Aktivér venteværelse"
@@ -417,8 +481,11 @@
       "End meeting for all": [
         "Afslut møde for alle"
       ],
+      "Export image": [
+        "Eksportér billede"
+      ],
       "Fail audio output pin": [
-        "Fail lydudgang pin"
+        "Få lydudgangspin til at fejle"
       ],
       "Fit to window": [
         "Tilpas til vinduet"
@@ -459,6 +526,9 @@
       "Hide participants": [
         "Skjul deltagere"
       ],
+      "Hide preview": [
+        "Skjul forhåndsvisning"
+      ],
       "Hide timezones": [
         "Skjul tidszoner"
       ],
@@ -470,6 +540,9 @@
       ],
       "Join": [
         "Deltag"
+      ],
+      "Join ${ roomLabel }": [
+        "Deltag i ${ roomLabel }"
       ],
       "Join and leave sounds": [
         "Lyde ved til- og fraslutning"
@@ -511,7 +584,7 @@
         "Lås møde"
       ],
       "Log audio output state": [
-        "Log lydudgang state"
+        "Log lydudgangens tilstand"
       ],
       "Lower hand": [
         "Sænk hånden"
@@ -520,7 +593,7 @@
         "Markér som favorit"
       ],
       "Meeting debug": [
-        "Debug møde"
+        "Fejlfind mødet"
       ],
       "Meeting info": [
         "Mødeinfo"
@@ -529,7 +602,7 @@
         "Mødetimer"
       ],
       "Minimize preview": [
-        "Minimér forhåndsvisning"
+        "Minimer forhåndsvisning"
       ],
       "Mirror self view": [
         "Spejlvend selvvisning"
@@ -552,6 +625,9 @@
       "Move": [
         "Flyt"
       ],
+      "Move ${ participantName }": [
+        "Flyt ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Slå lyd fra for ${ participantName }"
       ],
@@ -573,23 +649,38 @@
       "Open": [
         "Åbn"
       ],
+      "Open ${ name }": [
+        "Åbn ${ name }"
+      ],
+      "Open breakout rooms": [
+        "Åbn breakout-rum"
+      ],
       "Open link": [
         "Åbn link"
       ],
       "Open mention from ${ senderName } in chat": [
         "Åbn omtale fra ${ senderName } i chatten"
       ],
+      "Open picture-in-picture": [
+        "Åbn billede-i-billede"
+      ],
+      "Open whiteboard": [
+        "Åbn whiteboard"
+      ],
       "Participants": [
         "Deltagere"
       ],
       "Participants join after you approve them": [
-        "Deltagere tilslutter sig efter du har godkendt dem"
+        "Deltagerne tilslutter sig, efter at du har godkendt dem."
       ],
       "Paste": [
         "Sæt ind"
       ],
       "Pause": [
-        "Pause"
+        "Sæt på pause"
+      ],
+      "Play ${ name }": [
+        "Afspil ${ name }"
       ],
       "Playing back...": [
         "Afspiller..."
@@ -598,7 +689,7 @@
         "Afspiller lyd..."
       ],
       "Preview logs": [
-        "Preview logfiler"
+        "Forhåndsvis logfiler"
       ],
       "Previous month": [
         "Forrige måned"
@@ -610,7 +701,7 @@
         "Ræk hånden op"
       ],
       "Re-apply audio output": [
-        "Anvend udgående lyd igen"
+        "Anvend lydudgang igen"
       ],
       "React with ${ emoji }": [
         "Reager med ${ emoji }"
@@ -626,19 +717,19 @@
         "Optag"
       ],
       "Recording": [
-        "Optager"
+        "Optagelse"
       ],
       "Recording your microphone...": [
         "Optager din mikrofon..."
       ],
       "Refer a friend": [
-        "Henvis en ven"
+        "Anbefal en ven"
       ],
       "Refresh audio and video tracks": [
         "Opdatér lyd- og videostreams"
       ],
       "Refresh page": [
-        "Opdater side"
+        "Opdater siden"
       ],
       "Refresh screen share track": [
         "Opdater skærmdelingsspor"
@@ -647,7 +738,7 @@
         "Opdater siden"
       ],
       "refresh the page": [
-        "opdatér siden"
+        "Opdater siden"
       ],
       "Rejoin meeting": [
         "Deltag i mødet igen"
@@ -657,6 +748,9 @@
       ],
       "Remove ${ name }": [
         "Fjern ${ name }"
+      ],
+      "Remove attachment": [
+        "Fjern vedhæftning"
       ],
       "Remove from favorites": [
         "Fjern fra favoritter"
@@ -687,7 +781,7 @@
         "Nulstil til standardindstillinger"
       ],
       "Restore": [
-        "Gendan"
+        "Genopret"
       ],
       "Resume": [
         "Genoptag"
@@ -696,7 +790,10 @@
         "Prøv igen"
       ],
       "Return to dashboard": [
-        "Tilbage til kontrolpanel"
+        "Tilbage til kontrolpanelet"
+      ],
+      "Return to main room": [
+        "Tilbage til hovedrummet"
       ],
       "Room": [
         "Rum"
@@ -731,6 +828,9 @@
       "Send reply": [
         "Send svar"
       ],
+      "Send to all rooms": [
+        "Send til alle rum"
+      ],
       "Set as album cover": [
         "Indstil som albumcover"
       ],
@@ -749,6 +849,10 @@
       "Sharing options": [
         "Delemuligheder"
       ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Vis ${ hiddenReplyCount } tidligere svar",
+        "Vis ${ hiddenReplyCount } tidligere svar"
+      ],
       "Show captions": [
         "Vis undertekster"
       ],
@@ -759,7 +863,10 @@
         "Vis deltagere"
       ],
       "Show preview": [
-        "Vis en forhåndsvisning"
+        "Vis forhåndsvisning"
+      ],
+      "Show preview anyway": [
+        "Vis forhåndsvisning alligevel"
       ],
       "Show timezones": [
         "Vis tidszoner"
@@ -774,7 +881,7 @@
         "Log ud af alle konti"
       ],
       "Simulate output device loss": [
-        "Simuler tab af udgående lydenhed"
+        "Simuler tab af udgangsenhed"
       ],
       "Simulate reconnection": [
         "Simulér genoprettelse af forbindelsen"
@@ -792,7 +899,7 @@
         "Særtilbud"
       ],
       "Start an instant meeting": [
-        "Start et hurtigt møde"
+        "Start et øjeblikkeligt møde"
       ],
       "Start meeting": [
         "Start møde"
@@ -807,7 +914,7 @@
         "Start optagelse"
       ],
       "Start Recording Track Stats": [
-        "Start med at optage sporingsstatistik"
+        "Start optagelsen af sporstatistik"
       ],
       "Start your own meeting": [
         "Start dit eget møde"
@@ -816,7 +923,7 @@
         "Starter…"
       ],
       "Stay in meeting": [
-        "Bliv i møde"
+        "Bliv i mødet"
       ],
       "Stop receiving video": [
         "Stop indgående video"
@@ -828,7 +935,7 @@
         "Stop optagelse og download video"
       ],
       "Stop Recording Track Stats": [
-        "Stop optagelse af sporingsstatistik"
+        "Stop optagelsen af sporstatistik"
       ],
       "Stop sharing": [
         "Stop deling"
@@ -840,7 +947,7 @@
         "Skift eller tilføj konto"
       ],
       "Tap to unblock audio playback": [
-        "Tryk for at afspille lyd"
+        "Tryk for at låse op for lydafspilning"
       ],
       "Test microphone": [
         "Test mikrofon"
@@ -870,7 +977,7 @@
         "Opgradér"
       ],
       "Upgrade now": [
-        "Opgradér nu"
+        "Opgradér"
       ],
       "Upload another image": [
         "Upload et andet billede"
@@ -908,11 +1015,23 @@
       "View": [
         "Vis"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Se præsentationen fra ${ presenterName }"
+      ],
       "View invoice": [
         "Vis faktura"
       ],
       "View security details": [
-        "Vis sikkerhedsoplysninger"
+        "Vis sikkerhedsdetaljer"
+      ],
+      "View the presentation": [
+        "Se præsentationen"
+      ],
+      "View whiteboard": [
+        "Se whiteboard"
+      ],
+      "View your presentation": [
+        "Se din præsentation"
       ],
       "Virtual backgrounds": [
         "Virtuelle baggrunde"
@@ -926,6 +1045,9 @@
       "Waiting room enabled": [
         "Venteværelse aktiveret"
       ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
       "Zoom in": [
         "Zoom ind"
       ],
@@ -933,14 +1055,32 @@
         "Zoom ud"
       ]
     },
+    "Action for camera": {
+      "Continue without it": [
+        "Fortsæt uden kamera"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Fortsæt uden den"
+      ]
+    },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "Åbn i ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi af ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Tillad live undertekster"
+      ],
+      "Allow whiteboard": [
+        "Tillad whiteboard"
       ],
       "Audio settings": [
         "Lydindstillinger"
@@ -991,7 +1131,7 @@
         "Spejlvend selvvisning"
       ],
       "More options": [
-        "Flere indstillinger"
+        "Flere muligheder"
       ],
       "Noise cancellation": [
         "Støjdæmpning"
@@ -1003,7 +1143,7 @@
         "Åbn deltagersøgning"
       ],
       "Participant host control options": [
-        "Deltagerværts kontrolindstillinger"
+        "Værtskontrolmuligheder for deltager"
       ],
       "Rotate camera": [
         "Rotér kamera"
@@ -1038,12 +1178,12 @@
     },
     "Apps dropdown": {
       "${ BRAND_NAME } applications": [
-        "${ BRAND_NAME } applikationer"
+        "${ BRAND_NAME }-applikationer"
       ]
     },
     "Aria": {
       "Assign host": [
-        "Angiv vært"
+        "Tildel vært"
       ],
       "Audio settings": [
         "Lydindstillinger"
@@ -1052,10 +1192,10 @@
         "Baggrunde"
       ],
       "Blur and personal": [
-        "Sløret og personlig"
+        "Sløring og personlige baggrunde"
       ],
       "Chat": [
-        "Samtale"
+        "Chat"
       ],
       "Chat messages": [
         "Chatbeskeder"
@@ -1073,7 +1213,7 @@
         "Mødelokaler"
       ],
       "Microphone input level": [
-        "Indgående lydniveau for mikrofonen"
+        "Mikrofonens indgangsniveau"
       ],
       "Participants": [
         "Deltagere"
@@ -1108,6 +1248,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME }-problem"
       ],
+      "Admin Console problem": [
+        "Problem med Admin Console"
+      ],
       "Application problem": [
         "Applikationsproblem"
       ],
@@ -1118,16 +1261,16 @@
         "Bridge-problem"
       ],
       "Calendar problem": [
-        "Kalender-problem"
+        "Kalenderproblem"
       ],
       "Connection problem": [
         "Forbindelsesproblem"
       ],
       "Contacts problem": [
-        "Kontakt-problem"
+        "Kontaktproblem"
       ],
       "Custom domain problem": [
-        "Brugerdomæne-problem"
+        "Brugerdomæneproblem"
       ],
       "Docs problem": [
         "Docs-problem"
@@ -1136,7 +1279,7 @@
         "Drive-problem"
       ],
       "Feature request": [
-        "Anmodning om funktionalitet"
+        "Anmodning om funktion"
       ],
       "Import / export problem": [
         "Import-/eksportproblem"
@@ -1148,7 +1291,7 @@
         "Mail-problem"
       ],
       "Manual setup problem": [
-        "Problem med manuel opsætning"
+        "Problem med manuel konfiguration"
       ],
       "Meet problem": [
         "Meet-problem"
@@ -1163,7 +1306,7 @@
         "Betalingsproblem"
       ],
       "Sheets problem": [
-        "Regnearksproblem"
+        "Problem med Sheets"
       ],
       "Sign in problem": [
         "Log ind-problem"
@@ -1175,7 +1318,7 @@
         "Tilmeldingsproblem"
       ],
       "Slow speed problem": [
-        "Lav hastighed problem"
+        "Lavhastighedsproblem"
       ],
       "Speed problem": [
         "Hastighedsproblem"
@@ -1190,7 +1333,7 @@
         "VPN-problem"
       ],
       "Website access problem": [
-        "Adgangsproblem på websted"
+        "Problem med adgang til websteder"
       ]
     },
     "Checkout row": {
@@ -1230,13 +1373,13 @@
         "skov"
       ],
       "ocean": [
-        "ocean"
+        "hav"
       ],
       "olive": [
         "oliven"
       ],
       "pacific": [
-        "stillehav"
+        "Stillehavet"
       ],
       "pickle": [
         "syltet agurk"
@@ -1257,7 +1400,7 @@
         "rev"
       ],
       "sahara": [
-        "sahara"
+        "Sahara"
       ],
       "slateblue": [
         "skiferblå"
@@ -1298,7 +1441,7 @@
         "Antarktis"
       ],
       "Antigua and Barbuda": [
-        "Antigua og Barbudas"
+        "Antigua og Barbuda"
       ],
       "Argentina": [
         "Argentina"
@@ -1310,7 +1453,7 @@
         "Aruba"
       ],
       "Ascension Island": [
-        "Ascension Island"
+        "Ascensionøen"
       ],
       "Australia": [
         "Australien"
@@ -1370,7 +1513,7 @@
         "Brasilien"
       ],
       "British Indian Ocean Territory": [
-        "Britiske territorium i Det Indiske Ocean"
+        "Det Britiske Territorium i Det Indiske Ocean"
       ],
       "Brunei Darussalam": [
         "Brunei Darussalam"
@@ -1388,7 +1531,7 @@
         "Cambodja"
       ],
       "Cameroon": [
-        "Cameroon"
+        "Cameroun"
       ],
       "Canada": [
         "Canada"
@@ -1415,7 +1558,7 @@
         "Juleøen"
       ],
       "Cocos (Keeling) Islands": [
-        "Cocos (Keeling)-øerne"
+        "Cocosøerne (Keelingøerne)"
       ],
       "Colombia": [
         "Colombia"
@@ -1427,7 +1570,7 @@
         "Congo"
       ],
       "Congo, Democratic Republic of the": [
-        "Congo, Demokratiske Republik"
+        "Congo, Den Demokratiske Republik"
       ],
       "Cook Islands": [
         "Cookøerne"
@@ -1463,7 +1606,7 @@
         "Dominica"
       ],
       "Dominican Republic": [
-        "Dominikanske Republik"
+        "Den Dominikanske Republik"
       ],
       "Ecuador": [
         "Ecuador"
@@ -1496,7 +1639,7 @@
         "Færøerne"
       ],
       "Federated States of Micronesia": [
-        "Mikronesien"
+        "Mikronesiens Føderale Stater"
       ],
       "Fiji": [
         "Fiji"
@@ -1568,7 +1711,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Heard Island og McDonald Islands"
+        "Heard- og McDonaldøerne"
       ],
       "Holy See (Vatican City State)": [
         "Den Hellige Stol (Vatikanstaten)"
@@ -1577,7 +1720,7 @@
         "Honduras"
       ],
       "Hong Kong": [
-        "Hong Kong"
+        "Hongkong"
       ],
       "Hungary": [
         "Ungarn"
@@ -1670,7 +1813,7 @@
         "Luxembourg"
       ],
       "Macao": [
-        "Macau"
+        "Macao"
       ],
       "Madagascar": [
         "Madagaskar"
@@ -1820,7 +1963,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumænien"
@@ -1844,7 +1987,7 @@
         "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
-        "Saint Martin (franske del)"
+        "Saint Martin (fransk del)"
       ],
       "Saint Pierre and Miquelon": [
         "Saint Pierre og Miquelon"
@@ -1889,7 +2032,7 @@
         "Slovenien"
       ],
       "Solomon Islands": [
-        "Salomon-øerne"
+        "Salomonøerne"
       ],
       "Somalia": [
         "Somalia"
@@ -1898,7 +2041,7 @@
         "Sydafrika"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "Sydgeorgien og de sydlige Sandwichøer"
+        "Sydgeorgien og Sydsandwichøerne"
       ],
       "South Korea": [
         "Sydkorea"
@@ -1991,7 +2134,7 @@
         "Storbritannien"
       ],
       "United States": [
-        "Amerika"
+        "Amerikas Forenede Stater"
       ],
       "United States Minor Outlying Islands": [
         "Amerikas mindre fjerntliggende øer"
@@ -2012,10 +2155,10 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Jomfruøerne, britiske"
+        "Britiske Jomfruøer"
       ],
       "Virgin Islands, U.S.": [
-        "Jomfruøerne (de amerikanske, USVI)"
+        "Amerikanske Jomfruøer"
       ],
       "Wallis and Futuna": [
         "Wallis og Futuna"
@@ -2046,18 +2189,18 @@
         "Krypterer med Messaging Layer Security (MLS)"
       ],
       "Rotating group encryption key for best security": [
-        "Fornyer gruppekrypteringsnøgle for optimal sikkerhed"
+        "Roterer gruppekrypteringsnøglen for optimal sikkerhed"
       ],
       "Try a different name.": [
         "Prøv et andet navn."
       ],
       "You'll see people here when they join the meeting.": [
-        "Her vil du kunne se personer når de tilslutter sig mødet."
+        "Her vil du kunne se personer, når de tilslutter sig mødet."
       ]
     },
     "Display name": {
       "Loading…": [
-        "Indlæser..."
+        "Indlæser…"
       ]
     },
     "emergency_access": {
@@ -2067,13 +2210,13 @@
     },
     "Error": {
       "A message is required when reporting copyright infringement or stolen data": [
-        "Det kræver en besked for at oprette en rapport om krænkelse af ophavsretten eller stjålet data"
+        "Der kræves en besked, når du rapporterer krænkelse af ophavsretten eller stjålne data."
       ],
       "An error occurred": [
-        "Der opstod en fejl"
+        "Der opstod en fejl."
       ],
       "Background blur failed. Turn it off and on again.": [
-        "Baggrundssløring mislykkedes. Slå det fra og til igen."
+        "Baggrundssløringen kunne ikke startes. Slå den fra og til igen."
       ],
       "Background blur isn’t supported in this browser": [
         "Baggrundssløring understøttes ikke i denne browser"
@@ -2082,7 +2225,7 @@
         "Baggrundseffekter understøttes ikke i denne browser"
       ],
       "Background failed. Pick it again.": [
-        "Baggrunden mislykkedes. Vælg den igen."
+        "Baggrunden kunne ikke indlæses. Vælg den igen."
       ],
       "Background limit reached. Remove one to add another.": [
         "Du har nået det maksimale antal baggrunde. Fjern en for at tilføje en anden."
@@ -2106,10 +2249,19 @@
         "Baggrunde blev ikke indlæst. Du kan ikke tilføje nye lige nu."
       ],
       "Bookmark password is not available": [
-        "Adgangskoden for bogmærket er ikke tilgængeligt"
+        "Adgangskoden til bogmærket er ikke tilgængelig."
+      ],
+      "Breakout rooms are already open": [
+        "Breakout-rummene er allerede åbne"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Breakout-rummene kunne ikke lukkes. Prøv igen."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Breakout-rummene kunne ikke åbnes. Prøv igen."
       ],
       "Camera and microphone didn’t start. Try turning them on again.": [
-        "Kameraet og mikrofon startede ikke. Prøv at slå dem til igen."
+        "Kameraet og mikrofonen startede ikke. Prøv at slå dem til igen."
       ],
       "Camera blocked": [
         "Kamera blokeret"
@@ -2118,22 +2270,22 @@
         "Kameraet startede ikke. Prøv at slå det til igen."
       ],
       "Cannot add photo to album without a valid name": [
-        "Kan ikke tilføj et foto til et album uden et gyldigt navn"
+        "Kan ikke tilføje et foto til et album uden et gyldigt navn."
       ],
       "Cannot download a folder": [
-        "Kan ikke downloade en mappe"
+        "Du kan ikke downloade en mappe."
       ],
       "Cannot move item without a valid name, please rename the item first": [
-        "Kan ikke flytte et element uden et gyldigt navn – omdøb det først"
+        "Du kan ikke flytte et element uden et gyldigt navn. Omdøb elementet først."
       ],
       "Cannot share root folder": [
-        "Kan ikke dele rodmappen"
+        "Du kan ikke dele rodmappen."
       ],
       "Cannot verify the author of this file": [
         "Kan ikke bekræfte forfatteren af filen"
       ],
       "Cannot verify who uploaded this file": [
-        "Kan ikke bekræfte hvem, der uploadede filen"
+        "Kan ikke bekræfte, hvem der uploadede denne fil."
       ],
       "Caption language not changed. Try again.": [
         "Sproget for undertekster er ikke ændret. Prøv igen."
@@ -2145,7 +2297,7 @@
         "Du har nået det maksimale antal tegn. Fjern noget tekst for at tilføje en emoji."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
-        "Chatten er ikke tilgængelig. Genindlæs siden for at bruge den igen."
+        "Chatten er ikke tilgængelig. Opdater siden for at bruge den igen."
       ],
       "Check your audio settings and try again.": [
         "Kontrollér dine lydindstillinger og prøv igen."
@@ -2154,19 +2306,22 @@
         "Forbindelsen gik tabt. Undertekster starter igen så snart du er forbundet igen."
       ],
       "Copy operation aborted": [
-        "Kopiering afbrudt"
+        "Kopieringen blev afbrudt."
       ],
       "Copying item to a non-folder is not allowed": [
-        "Kopiering af et element til udenfor en mappe er ikke tilladt"
+        "Kopiering af et element til andet end en mappe er ikke tilladt"
+      ],
+      "Could not download the file": [
+        "Filen kunne ikke downloades."
       ],
       "Could not find an available name": [
-        "Kunne ikke finde et tilgængeligt navn"
+        "Kunne ikke finde et tilgængeligt navn."
       ],
       "Could not load sharing details": [
-        "Kunne ikke indlæse oplysninger om deling"
+        "Kunne ikke indlæse detaljer om deling"
       ],
       "Could not load the image preview: ${ message }": [
-        "Kunne ikke indlæse forhåndsvisningen: ${ message }"
+        "Kunne ikke indlæse billedforhåndsvisningen: ${ message }"
       ],
       "Could not read part of this file: ${ message }": [
         "Kunne ikke læse en del af denne fil: ${ message }"
@@ -2181,16 +2336,16 @@
         "Deltageren kunne ikke lukkes ind. Prøv igen."
       ],
       "Couldn’t admit participants. Try again.": [
-        "Deltagere kunne ikke lukkes ind. Prøv igen."
+        "Deltagerne kunne ikke lukkes ind. Prøv igen."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Deltageren kunne ikke afvises. Prøv igen."
+        "Deltageren kunne ikke nægtes adgang. Prøv igen."
       ],
       "Couldn’t play the recording on this speaker.": [
-        "Kunne ikke afspille optagelsen på denne højtaler."
+        "Kunne ikke afspille optagelsen på denne højttaler."
       ],
       "Couldn’t play the test sound on this speaker.": [
-        "Kunne ikke afspille testlyden på denne højtaler."
+        "Kunne ikke afspille testlyden på denne højttaler."
       ],
       "Couldn’t prepare the recording": [
         "Optagelsen kunne ikke forberedes"
@@ -2198,17 +2353,20 @@
       "Couldn’t start the microphone test.": [
         "Kunne ikke starte test af mikrofonen."
       ],
+      "Couldn’t upload the file.": [
+        "Filen kunne ikke uploades."
+      ],
       "Creating documents in non-folders is not allowed": [
-        "Oprettelse af dokumenter udenfor mapper er ikke tilladt"
+        "Oprettelse af dokumenter uden for mapper er ikke tilladt."
       ],
       "Creating files in non-folders is not allowed": [
-        "Oprettelse af filer udenfor mapper er ikke tilladt"
+        "Det er ikke tilladt at oprette filer uden for mapper."
       ],
       "Creating folders in non-folders is not allowed": [
-        "Oprettelse af mapper udenfor mapper er ikke tilladt"
+        "Det er ikke tilladt at oprette mapper i noget, der ikke er en mappe."
       ],
       "Device not found": [
-        "Enheden blev ikke fundet"
+        "Enheden blev ikke fundet."
       ],
       "Download failed. Try again.": [
         "Download mislykkedes. Prøv igen."
@@ -2217,10 +2375,10 @@
         "E-mail er ikke gyldig"
       ],
       "End time must be after start time": [
-        "Sluttidspunktet skal være efter starttidspunktet"
+        "Sluttidspunktet skal være efter starttidspunktet."
       ],
       "Enter 6 digits": [
-        "Indtast 6 cifre"
+        "Indtast 6 cifre."
       ],
       "Enter a date": [
         "Indtast en dato"
@@ -2228,17 +2386,23 @@
       "Enter a meeting name": [
         "Indtast et mødenavn"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Indtast et tal fra 1 til ${ maxRooms }."
+      ],
       "Enter a time": [
         "Indtast et tidspunkt"
       ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Indtast et helt antal minutter, eller lad feltet være tomt"
+      ],
       "Enter your username without the domain (@example.com)": [
-        "Indtast dit brugernavn uden domænet (@example.com)"
+        "Indtast dit brugernavn uden domænet (@eksempel.dk)"
       ],
       "Event not deleted. Try again.": [
         "Begivenheden er ikke slettet. Prøv igen."
       ],
       "Expiration date cannot be in the past": [
-        "Udløbsdatoen kan ikke være i fortiden"
+        "Udløbsdatoen kan ikke være i fortiden."
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Kunne ikke dekryptere bogmærkets nøgle: ${ message }"
@@ -2259,16 +2423,16 @@
         "Kunne ikke dekryptere knudens nøgle: ${ message }"
       ],
       "Failed to decrypt revision metadata": [
-        "Kunne ikke dekryptere revision metadata"
+        "Kunne ikke dekryptere revisionens metadata."
       ],
       "Failed to decrypt session key": [
-        "Kunne ikke dekryptere sessionsnøgle"
+        "Det lykkedes ikke at dekryptere sessionsnøglen."
       ],
       "Failed to get invitee keys": [
         "Kunne ikke hente de inviteredes nøgler"
       ],
       "Failed to get inviter keys": [
-        "Kunne ikke hente invitationsnøgler"
+        "Kunne ikke hente inviterens nøgler."
       ],
       "Failed to join meeting. Please try again.": [
         "Kunne ikke tilslutte mødet. Prøv igen."
@@ -2280,22 +2444,22 @@
         "Indlæsning af medlemsdata mislykkedes"
       ],
       "Failed to load the STL preview": [
-        "Indlæsning af STL-forhåndsvisningen mislykkedes"
+        "Indlæsning af STL-forhåndsvisningen mislykkedes."
       ],
       "Failed to rotate personal meeting link": [
-        "Kunne ikke forny personligt mødelink"
+        "Det lykkedes ikke at forny det personlige mødelink."
       ],
       "Failed to verify invitation": [
-        "Kunne ikke bekræfte invitationen"
+        "Kunne ikke bekræfte invitationen."
       ],
       "Failed to verify membership": [
         "Bekræftelse af medlemskab mislykkedes"
       ],
       "Feedback not sent. Try again.": [
-        "Feedbacken er ikke sent. Prøv igen."
+        "Feedbacken er ikke sendt. Prøv igen."
       ],
       "File download failed due to empty response": [
-        "Kunne ikke downloade på grund af tomt svar"
+        "Download af filen mislykkedes på grund af et tomt svar."
       ],
       "File has no revision": [
         "Filen har ingen revisioner"
@@ -2304,46 +2468,46 @@
         "Værten er ikke ændret. Prøv igen."
       ],
       "If you think this was a mistake, try joining again.": [
-        "Hvis du tror det er en fejl, så prøv at tilslutte mødet igen."
+        "Hvis du tror det er en fejl, så prøv at tilslutte dig mødet igen."
       ],
       "Image preview not found": [
-        "Forhåndsvisning ikke fundet"
+        "Kunne ikke finde forhåndsvisningen af billedet."
       ],
       "Incorrect backup password. Please try again.": [
-        "Forkert backupadgangskode. Prøv igen."
+        "Backupadgangskoden er forkert. Prøv igen."
       ],
       "Incorrect password. Please try again.": [
-        "Forkert adgangskode. Prøv venligst igen."
+        "Adgangskoden er forkert. Prøv igen."
       ],
       "Incorrect second password. Please try again.": [
-        "Forkert anden adgangskode. Prøv igen."
+        "Den anden adgangskode er forkert. Prøv igen."
       ],
       "Invalid URL": [
         "Ugyldig URL"
       ],
       "Invalid verification code": [
-        "Ugyldig verifikationskode"
+        "Bekræftelseskoden er ugyldig."
       ],
       "Invitation not found": [
-        "Invitation ikke fundet"
+        "Invitationen blev ikke fundet."
       ],
       "Item not found": [
-        "Element ikke fundet"
+        "Elementet blev ikke fundet."
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
-        "Legacy offentlige links kan ikke opdateres. Opret et nyt offentligt link."
+        "Ældre offentlige links kan ikke opdateres. Opret et nyt offentligt link."
       ],
       "Link removed": [
         "Link fjernet"
       ],
       "Live captions didn’t start. Turn them on to try again.": [
-        "Live undertekster startede ikke. Slå dem til for at prøve igen."
+        "Live-undertekster startede ikke. Slå dem til for at prøve igen."
       ],
       "Live captions failed": [
-        "Live undertekster mislykkedes"
+        "Live-undertekster mislykkedes"
       ],
       "Live captions failed. Turn them on to try again.": [
-        "Live undertekster mislykkedes. Slå dem til for at prøve igen."
+        "Live-underteksterne kunne ikke startes. Slå dem til for at prøve igen."
       ],
       "Live captions not updated. Try again.": [
         "Live undertekster er ikke opdateret. Prøv igen."
@@ -2352,7 +2516,7 @@
         "Live undertekster sat på pause"
       ],
       "Live captions stopped. Turn them on to try again.": [
-        "Live undertekster stoppede. Slå dem til for at prøve igen."
+        "Live-undertekster stoppede. Slå dem til for at prøve igen."
       ],
       "Meeting full": [
         "Mødet er fuldt"
@@ -2364,7 +2528,7 @@
         "Mødet er ikke oprettet. Prøv igen."
       ],
       "Meeting not locked. Try again.": [
-        "Mødet ikke er ikke låst. Prøv igen."
+        "Mødet er ikke låst. Prøv igen."
       ],
       "Meeting not unlocked. Try again.": [
         "Mødet er ikke låst op. Prøv igen."
@@ -2391,29 +2555,29 @@
         "Ingen mikrofon fundet"
       ],
       "Missing inviter email": [
-        "Mangler invitations-e-mail"
+        "Der mangler e-mail fra den inviterende part."
       ],
       "Missing signature": [
         "Manglende signatur"
       ],
       "Missing signature for ${ signatureType }": [
-        "Mangler signatur for ${ signatureType }"
+        "Der mangler en signatur for ${ signatureType }."
       ],
       "Move operation aborted": [
-        "Flytning afbrudt"
+        "Flytningen blev afbrudt."
       ],
       "Moving item to a non-folder is not allowed": [
-        "Flytning af et element til udenfor en mappe er ikke tilladt"
+        "Det er ikke tilladt at flytte et element til andet end en mappe."
       ],
       "Moving root item is not allowed": [
-        "Flytning af rodelementet er ikke tilladt"
+        "Flytning af rodelementet er ikke tilladt."
       ],
       "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
         "Navnet må højst være på ${ MAX_NODE_NAME_LENGTH } tegn",
         "Navnet må højst være på ${ MAX_NODE_NAME_LENGTH } tegn"
       ],
       "Name must not be empty": [
-        "Navnet må ikke være tomt"
+        "Navnet må ikke være tomt."
       ],
       "No camera detected": [
         "Intet kamera fundet"
@@ -2424,11 +2588,20 @@
       "No microphone detected": [
         "Ingen mikrofon fundet"
       ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Støjreduktion kunne ikke indlæses til mikrofontesten, så optagelsen afspilles uden støjreduktion."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Støjreduktionen holdt op med at virke og blev slået fra. Slå den til igen i lydindstillingerne."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
-        "Støjreduktion blev slået fra fordi din enhed kører langsomt. Slå det til igen i lydindstillinger."
+        "Støjreduktion blev slået fra, fordi din enhed kører langsomt. Slå den til igen i lydindstillingerne."
       ],
       "Not a valid number": [
         "Ikke et gyldigt nummer"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Der er ikke nok lagerplads i din ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Der er ikke nok lagerplads til at optage. Frigør plads og prøv igen."
@@ -2437,16 +2610,16 @@
         "Ikke sendt. Kontrollér din forbindelse."
       ],
       "Only admins can convert external invitations": [
-        "Kun admins kan konvertere eksterne invitationer"
+        "Kun admins kan konvertere eksterne invitationer."
       ],
       "Only part of the meeting was recorded.": [
         "Kun en del af mødet blev optaget."
       ],
       "Operation aborted": [
-        "Handling afbrudt"
+        "Handlingen blev afbrudt."
       ],
       "Operation failed, try again later": [
-        "Handlingen mislykkedes, prøv igen sere"
+        "Handlingen mislykkedes. Prøv igen senere."
       ],
       "Part of the file appears to be corrupted": [
         "En del af filen er tilsyneladende beskadiget"
@@ -2457,17 +2630,20 @@
       "Paste the full meeting link": [
         "Indsæt det komplette mødelink"
       ],
+      "Personal meeting not created.": [
+        "Det personlige møde er ikke oprettet."
+      ],
       "Photo is already in the target album": [
-        "Fotoet er allerede i destinationsalbummet"
+        "Fotoet er allerede i destinationsalbummet."
       ],
       "Photo not found": [
-        "Foto ikke fundet"
+        "Fotoet blev ikke fundet."
       ],
       "Pick a JPEG, PNG or WebP image.": [
-        "Vælg et billede i JPEG-, PNG-, eller WebP-format."
+        "Vælg et billede i JPEG-, PNG- eller WebP-format."
       ],
       "Picture-in-picture failed. Try again.": [
-        "Billede-i-billede-tilstand mislykkedes. Prøv igen."
+        "Billede-i-billede kunne ikke åbnes. Prøv igen."
       ],
       "Reaction not sent. Try again.": [
         "Reaktionen er ikke sendt. Prøv igen."
@@ -2482,16 +2658,16 @@
         "Optagelsen blev stoppet, fordi den ikke kunne gemmes. Vi har gemt den hidtidige optagelse."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
-        "Mødet stoppede uventet. Start en ny optagelse for at fortsætte."
+        "Optagelsen stoppede uventet. Start en ny optagelse for at fortsætte."
       ],
       "Renaming root item is not allowed": [
-        "Omdøbning af rodelementet er ikke tilladt"
+        "Omdøbning af rodelementet er ikke tilladt."
       ],
       "Request aborted": [
-        "Forespørgsel afbrudt"
+        "Forespørgslen blev afbrudt."
       ],
       "Request timed out": [
-        "Forespørgsel fik timeout"
+        "Forespørgslen fik timeout."
       ],
       "Room name not updated. Try again.": [
         "Navnet på rummet er ikke opdateret. Prøv igen."
@@ -2500,70 +2676,85 @@
         "Rummet er ikke slettet. Prøv igen."
       ],
       "Screen share is not supported on mobile browsers": [
-        "Skærmdeling understøttes ikke på mobile browsere"
+        "Skærmdeling understøttes ikke på mobile browsere."
       ],
       "Screen share is not supported on your device": [
-        "Skærmdeling understøttes ikke på din enhed"
+        "Skærmdeling understøttes ikke på din enhed."
+      ],
+      "Send or remove the attached file first": [
+        "Send eller fjern den vedhæftede fil først."
       ],
       "Setting not saved. Try again.": [
         "Indstillingen er ikke gemt. Prøv igen."
       ],
       "Signature is missing": [
-        "Signaturen mangler"
+        "Signaturen mangler."
       ],
       "Signature verification failed": [
-        "Bekræftelse af signatur mislykkedes"
+        "Bekræftelse af signatur mislykkedes."
       ],
       "Signature verification failed: ${ errorMessage }": [
-        "Signaturbekræftelse mislykkedes: ${ errorMessage }"
+        "Signaturbekræftelsen mislykkedes: ${ errorMessage }"
       ],
       "Signature verification for ${ signatureType } failed": [
-        "Signaturbekræftelse for ${ signatureType } mislykkedes"
+        "Signaturbekræftelse for ${ signatureType } mislykkedes."
       ],
       "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
         "Signaturbekræftelse for ${ signatureType } mislykkedes: ${ errorMessage }"
       ],
       "Some file data failed to upload. Please try again.": [
-        "Noget fildata kunne ikke uploades. Prøv igen."
+        "Nogle fildata kunne ikke uploades. Prøv igen."
       ],
       "Some file parts failed to upload. Please try again.": [
         "Nogle fildele kunne ikke uploades. Prøv igen."
       ],
       "Some invitations could not be loaded": [
-        "Nogle invitationer kunne ikke indlæses"
+        "Nogle invitationer kunne ikke indlæses."
       ],
       "Some items could not be loaded": [
-        "Nogle elementer kunne ikke indlæses"
+        "Nogle elementer kunne ikke indlæses."
       ],
       "Something went wrong": [
-        "Noget gik galt"
+        "Noget gik galt."
       ],
       "Something went wrong while saving it.": [
         "Noget gik galt med at gemme den."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "Noget gik galt. ${ refresh } venligst siden for at fortsætte. Ser du fortsat denne fejlmeddelelse, bedes du kontakte vores ${ supportTeam }."
+        "Noget gik galt. ${ refresh } for at fortsætte. Hvis du stadig ser denne fejlmeddelelse, så kontakt vores ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "Et eller andet gik galt. Prøv igen."
+        "Noget gik galt. Prøv igen."
       ],
       "The email addresses do not match": [
         "E-mailadresserne stemmer ikke overens"
+      ],
+      "The file is empty": [
+        "Filen er tom."
       ],
       "The host didn’t admit you": [
         "Værten gav dig ikke adgang"
       ],
       "The host didn’t admit you in time. Send a new request to join.": [
-        "Værten gav dig ikke adgang i tide. Send en ny anmodning om at tilslutte."
+        "Værten gav dig ikke adgang i tide. Send en ny anmodning om at deltage."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "Linket er muligvis ufærdigt eller er udløbet. Kontrollér det eller start et nyt møde."
       ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Mødet kunne ikke afsluttes. Tjek din forbindelse, og prøv igen."
+      ],
+      "The message could not be sent. Try again.": [
+        "Beskeden kunne ikke sendes. Prøv igen."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Deltageren kunne ikke flyttes. Prøv igen."
+      ],
       "The selected microphone is no longer available.": [
-        "Det valgte mikrofon er ikke længere tilgængeligt."
+        "Den valgte mikrofon er ikke længere tilgængelig."
       ],
       "The uploaded file does not match the original. Please try again.": [
-        "Den uploadede fil matcher ikke den originale. Prøv igen."
+        "Den uploadede fil svarer ikke til originalen. Prøv igen."
       ],
       "This emoji can’t be used as a reaction. Pick another one.": [
         "Denne emoji kan ikke bruges som reaktion. Vælg en anden."
@@ -2572,16 +2763,19 @@
         "Dette felt overskrider det maksimale antal tegn på ${ maximumLength }."
       ],
       "This field is required": [
-        "Feltet er påkrævet"
+        "Feltet er påkrævet."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Dette felt kræver minimum ${ minimumLength } tegn."
       ],
       "This file has missing crypto material": [
-        "Denne fil mangler krypto-materiale"
+        "Denne fil mangler kryptomateriale."
       ],
       "This file has no version available to download": [
         "Filen har ingen versioner, der kan downloades"
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Filen er for stor. Filer kan være op til ${ maxSize }."
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Denne fil er for stor. Vælg en anden under ${ maxMegabytes } MB."
@@ -2590,16 +2784,16 @@
         "Filnavnet er for langt. Omdøb billedet og prøv igen."
       ],
       "This file version could not be uploaded": [
-        "Denne filversion kunne ikke uploades"
+        "Denne filversion kunne ikke uploades."
       ],
       "This image can’t be opened. Pick another one.": [
         "Dette billede kan ikke åbnes. Vælg et andet."
       ],
       "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
-        "Dette billede er for stort. Vælg et op til ${ maxEdge } pixels bredt og højt."
+        "Dette billede er for stort. Vælg et billede på op til ${ maxEdge } pixels i bredden og højden."
       ],
       "This item has no image preview": [
-        "Dette element har ingen forhåndsvisning"
+        "Dette element har ingen billedforhåndsvisning."
       ],
       "This item is no longer shared": [
         "Dette element er ikke længere delt"
@@ -2607,29 +2801,41 @@
       "This item is not shared": [
         "Dette element er ikke delt"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Dette møde kræver den nyeste version af ${ MEET_APP_NAME }. Genindlæs siden, og prøv igen. Hvis det ikke virker, skal værten afslutte mødet og starte det igen."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Denne besked er for lang. Gør den kortere og prøv igen."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Giv adgang i dine browserindstillinger for at dele din skærm, og forlad og tilslut mødet igen derefter."
+        "For at dele din skærm skal du tillade det i browserindstillingerne og derefter deltage i opkaldet igen."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Giv adgang i dine browserindstillinger for at bruge dem, og forlad og tilslut mødet igen derefter."
+        "Giv adgang i dine browserindstillinger for at bruge dem, og tilslut dig derefter mødet igen."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Giv adgang i dine browserindstillinger for bruge dit kamera, og forlad og tilslut mødet igen derefter."
+        "For at bruge dit kamera skal du tillade det i browserindstillingerne og derefter deltage i opkaldet igen."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
-        "Giv adgang i dine browserindstillinger for bruge din mikrofon, og forlad og tilslut mødet igen derefter."
+        "For at bruge mikrofonen skal du tillade den i browserindstillingerne og derefter deltage i opkaldet igen."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Der har været for mange forsøg. Vent et øjeblik og prøv igen."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "For mange beskeder. Vent et øjeblik, og prøv igen."
       ],
       "Too many server errors, please try again later": [
-        "For mange serverfejl, prøv igen senere"
+        "Der er for mange serverfejl. Prøv igen senere."
       ],
       "Too many server requests, please try again later": [
-        "For mange serverforespørgsler, prøv igen senere"
+        "For mange serverforespørgsler. Prøv igen senere."
       ],
       "Try using only letters, numerals, and _.-": [
         "Prøv kun at bruge bogstaver, tal og _.-"
       ],
       "Turn live captions off and on again.": [
-        "Slå live undertekster fra og prøv igen."
+        "Slå live undertekster fra og til igen."
       ],
       "Unknown error": [
         "Ukendt fejl"
@@ -2644,7 +2850,10 @@
         "Bekræftelsesnøgler er ikke tilgængelige"
       ],
       "Verification keys for ${ signatureType } are not available": [
-        "Bekræftelsesnøgler til ${ signatureType } er ikke tilgængelige"
+        "Bekræftelsesnøgler til ${ signatureType } er ikke tilgængelige."
+      ],
+      "Wait for the attached file to be sent": [
+        "Vent på, at den vedhæftede fil bliver sendt."
       ],
       "Waiting room setting not saved. Try again.": [
         "Indstillingen for venteværelset er ikke gemt. Prøv igen."
@@ -2652,29 +2861,32 @@
       "We couldn’t send a verification code using this method.": [
         "Vi kunne ikke sende en bekræftelseskode ved hjælp af denne metode."
       ],
+      "Whiteboard could not be opened. Try again.": [
+        "Whiteboardet kunne ikke åbnes. Prøv igen."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Forkert gendannelsessætning. Prøv igen eller brug en anden gendannelsesmetode."
+        "Gendannelsessætningen er forkert. Prøv igen eller brug en anden gendannelsesmetode."
       ],
       "You can create public links for your own files only": [
-        "Du kan kun oprette et offentligt link for dine egne filer"
+        "Du kan kun oprette offentlige links til dine egne filer."
       ],
       "You can only leave items that are shared with you": [
-        "Du kan kun forlade elementer, som er delt med dig"
+        "Du kan kun forlade elementer, som er delt med dig."
       ],
       "You can only upload a new version to a file": [
-        "Du kan kun uploade en ny version af en fil"
+        "Du kan kun uploade en ny version af en fil."
       ],
       "You can send feedback only for meetings you joined.": [
-        "Du kan kun indsende feedback for møder du deltog i."
+        "Du kan kun sende feedback for møder, du deltog i."
       ],
       "You can update a public link for your own files only": [
-        "Du kan kun opdatere et offentligt link for dine egne filer"
+        "Du kan kun opdatere et offentligt link til dine egne filer."
       ],
       "You do not have access to this item": [
         "Du har ikke adgang til dette element"
       ],
       "You do not have access to this shared item": [
-        "Du har ikke adgang til dette delte element"
+        "Du har ikke adgang til dette delte element."
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "Din browser løb tør for lagerplads. Vi gemte optagelsen indtil dette tidspunkt."
@@ -2684,6 +2896,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon er optaget. Luk andre apps eller faner, der bruger den, og prøv igen."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Du sender filer for hurtigt. Vent et øjeblik, og prøv igen."
       ]
     },
     "Error message": {
@@ -2700,7 +2915,7 @@
         "Åbn i browseren"
       ],
       "Please refresh the page or try again later.": [
-        "Opdater venligst siden eller prøv igen senere."
+        "Opdater siden eller prøv igen senere."
       ],
       "Something went wrong": [
         "Noget gik galt"
@@ -2714,12 +2929,12 @@
     },
     "Error notification in the bug report modal when the user upload file": {
       "No image selected": [
-        "Intet billede valgt"
+        "Der er ikke valgt noget billede."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Noget gik galt ved godkendelsen med din sikkerhedsnøgle. Prøv venligst igen."
+        "Noget gik galt ved godkendelsen med din sikkerhedsnøgle. Prøv igen."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
@@ -2787,7 +3002,7 @@
       ],
       "Terabyte": [
         "Terabyte",
-        "Terabyte"
+        "Terabytes"
       ]
     },
     "Font face option": {
@@ -2850,10 +3065,13 @@
         "${ createAnActionAction } eller ${ signInAction } for at planlægge møder"
       ],
       "Talk in total ${ privacyWord }": [
-        "Samlet taletid ${ privacyWord }"
+        "Tal i fuld ${ privacyWord }"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2884,11 +3102,17 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: forhåndsvisning i lav opløsning"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } og ${ secondSpeakerName } er de aktive talere"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Mødet er næsten fuldt"
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Mødet er fuldt"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Emoji-reaktioner fra ${ LUMO_SHORT_APP_NAME } er ikke tilgængelige for dig endnu."
       ],
       "${ maxParticipants } participant limit reached": [
         "${ maxParticipants }-deltagergrænsen er nået"
@@ -2903,7 +3127,7 @@
         "${ MEET_APP_NAME } skal bruge adgang til mikrofonen så andre kan høre dig i opkaldet. Du kan slå det fra når som helst."
       ],
       "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
-        "${ MEET_APP_NAME } skal have tilladelse til at optage skærmen, så du kan dele din skærm under opkaldet. Efter du har givet tilladelse vil macOS bede dig om at åbne appen igen."
+        "${ MEET_APP_NAME } skal have tilladelse til at optage skærmen, så du kan dele din skærm under opkaldet. Efter du har givet tilladelse, vil macOS bede dig om at åbne appen igen."
       ],
       "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
         "${ MEET_APP_NAME } kræver WebAssembly, hvilket er slået fra eller ikke tilgængeligt i din browser. Slå det til eller brug en anden browser."
@@ -2933,6 +3157,12 @@
       ],
       "${ participantName } left": [
         "${ participantName } forlod mødet"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } blev flyttet til ${ roomLabel }."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } startede whiteboardet."
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (dig) præsenterer"
@@ -2968,10 +3198,13 @@
         "${ waitingRoomParticipantsCount } personer venter"
       ],
       "(You)": [
-        "(Dig)"
+        "(dig)"
       ],
       "1 reply draft": [
-        "1 kladde til svar"
+        "1 udkast til svar"
+      ],
+      "A participant is presenting": [
+        "En deltager præsenterer"
       ],
       "A participant joined": [
         "En deltager tilsluttede sig"
@@ -2979,20 +3212,29 @@
       "A participant left": [
         "En deltager forlod mødet"
       ],
+      "A participant started the whiteboard": [
+        "En deltager har startet whiteboardet"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan kun bruges til at bekræfte én ${ BRAND_NAME }-konto"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "En VPN, en browserudvidelse eller et netværk på arbejdspladsen eller skolen er ofte årsagen."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "En VPN, en firewall eller dit netværk kan blokere det, eller vores service kan være optaget."
       ],
       "Adding ${ name }": [
         "Tilføjer ${ name }"
       ],
       "Admit": [
-        "Tillad"
+        "Luk ind"
       ],
       "Admitting": [
         "Lukker ind"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Avanceret tilstand: Indstil hver sløringskonstant, og tryk derefter på Anvend for at oprette forhåndsvisningen igen. Overrides prioriteres højere end fil- og Unleash-værdier."
+        "Avanceret tilstand: Indstil hver sløringskonstant, og tryk derefter på Anvend for at oprette forhåndsvisningen igen. Tilsidesættelser har højere prioritet end fil- og Unleash-værdier."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Mac vil muligvis bede om en adgangskode efter opdateringen. Indtast adgangskoden, som du bruger til at låse op for din Mac, og vælg derefter Tillad altid for at forblive logget ind. ${ learnMore }"
@@ -3001,22 +3243,22 @@
         "Alle dine ændringer vil gå tabt."
       ],
       "Allow camera access to preview your background": [
-        "Tillad adgang til kameraet for at forhåndsvise din baggrund"
+        "Tillad adgang til kameraet for at forhåndsvise din baggrund."
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anonym ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
-        "Enhver med linket kan tilslutte sig øjeblikkeligt"
+        "Enhver med linket kan tilslutte sig øjeblikkeligt."
       ],
       "App didn't open?": [
         "Åbnede appen ikke?"
       ],
       "Approve participants before they can join": [
-        "Godkend deltagere før de kan deltage"
+        "Godkend deltagere før de kan deltage."
       ],
       "Are you sure you want to discard your changes?": [
-        "Er du sikker på at du vil kassere dine ændringer?"
+        "Er du sikker på, at du vil kassere dine ændringer?"
       ],
       "Are you sure you want to leave?": [
         "Er du sikker på, du vil forlade mødet?"
@@ -3034,19 +3276,31 @@
         "Lyden stoppede med at fungere. Du kan ikke høre andre og andre kan ikke høre dig."
       ],
       "Author is not provided on public link": [
-        "Forfatter er ikke angivet på offentligt link"
+        "Forfatteren er ikke angivet på et offentligt link."
       ],
       "Available with a paid plan": [
         "Tilgængeligt med et betalt abonnement"
       ],
       "Background blur initializing": [
-        "Aktiverer baggrundssløring"
+        "Baggrundssløring initialiseres"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baseret på din forespørgsel kan en AI-assistent muligvis bede dig om flere oplysninger eller give dig en løsning, før du bliver overført til en menneskelig rådgiver. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Før du anmoder om en ny bekræftelseskode, bør du tjekke din spam-mappe samt kontrollere, at ${ strong } er den korrekte adresse."
+        "Før du anmoder om en ny bekræftelseskode, skal du tjekke din spammappe og kontrollere, at ${ strong } er den korrekte adresse."
+      ],
+      "Breakout rooms are closing": [
+        "Breakout-rummene lukker"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Breakout-rummene lukker om ${ countdown }."
+      ],
+      "Breakout rooms opened": [
+        "Grupperummene er åbnet."
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Ved at fortsætte i mødet anerkender du og samtykker til at blive optaget."
+        "Ved at fortsætte i mødet anerkender du, at du bliver optaget, og samtykker til det."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
         "Ved at deltage accepterer du vores ${ termsLink } og ${ privacyLink }."
@@ -3058,13 +3312,13 @@
         "Kameraeffekter"
       ],
       "Camera is starting": [
-        "Kameraet bliver slået til"
+        "Kameraet er ved at starte"
       ],
       "Captions on": [
         "Undertekster slået til"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
-        "Ændringerne er klar. Anvend dem for at oprette forhåndsvisningen igen med de nye konstanter."
+        "Ændringerne er klare. Anvend dem for at oprette forhåndsvisningen igen med de nye konstanter."
       ],
       "Chat with everyone": [
         "Chat med alle"
@@ -3072,20 +3326,35 @@
       "Check that you copied the full meeting link and try again.": [
         "Kontrollér at du kopierede hele mødelinket og prøv igen."
       ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Tjek din Wi-Fi eller mobildata, og prøv igen."
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Klik på \"Anmod om ny kode\" for at få en ny bekræftelseskode sendt til ${ strong }. Hvis dette telefonnummer er forkert, skal du klikke på \"Redigér\" for at rette det."
+        "Klik på ”Anmod om ny kode” for at få en ny bekræftelseskode sendt til ${ strong }. Hvis dette telefonnummer er forkert, skal du klikke på ”Redigér” for at rette det."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Forbind et kamera, eller tjek systemindstillinger."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Forbind en mikrofon, eller tjek systemindstillinger."
       ],
       "Connection lost": [
         "Forbindelse afbrudt"
       ],
       "Connection lost. Reconnecting…": [
-        "Forbindelsen blev afbrudt. Genopretter forbindelse..."
+        "Forbindelsen blev afbrudt. Genopretter forbindelse…"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Forbindelsen blev afbrudt. Whiteboardet er skrivebeskyttet, indtil du opretter forbindelse igen."
       ],
       "Copied to clipboard": [
         "Kopieret til udklipsholder"
       ],
       "Could not access the camera.": [
         "Kunne ikke få adgang til kameraet."
+      ],
+      "Could not load the file": [
+        "Filen kunne ikke indlæses."
       ],
       "Could not start recording.": [
         "Kunne ikke starte optagelsen."
@@ -3124,7 +3393,7 @@
         "Slet rum"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatter beregnes ud fra den normale månedspris. Dit abonnement fornyes til den årlige standardpris når faktureringsperioden udløber."
+        "Rabatter beregnes ud fra den normale månedspris. Dit abonnement fornyes til den årlige standardpris, når faktureringsperioden udløber."
       ],
       "Download current logs": [
         "Download aktuelle logs"
@@ -3148,13 +3417,13 @@
         "End-to-end-krypteret chat"
       ],
       "End-to-end encryption is active for audio and video.": [
-        "End-to-end kryptering er aktiv for lyd og video."
+        "End-to-end-kryptering er aktiv for lyd og video."
       ],
       "End-to-end encryption is active for screen share": [
-        "End-to-end kryptering er aktiv for skærmdeling"
+        "End-to-end-kryptering er aktiv for skærmdeling"
       ],
       "End-to-end encryption is active for this chat.": [
-        "End-to-end kryptering er aktiv for denne chat."
+        "End-to-end-kryptering er aktiv for denne chat."
       ],
       "enter": [
         "indtast"
@@ -3163,7 +3432,7 @@
         "Indtast kode"
       ],
       "Enter the code from your authenticator app": [
-        "Indtast koden fra din godkendelsesapp"
+        "Indtast koden fra din Godkender-app"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Indtast den bekræftelseskode, der blev sendt til ${ destinationText }."
@@ -3172,7 +3441,7 @@
         "Indtast bekræftelseskode. Ciffer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Indtast din egen adgangskode (som organisationsadministrator)."
+        "Indtast din egen adgangskode (som organisationsadmin)."
       ],
       "Enter your own password (as trusted contact).": [
         "Indtast din egen adgangskode (som betroet kontakt)."
@@ -3184,13 +3453,19 @@
         "Epoch ${ previousEpoch } → ${ epoch }"
       ],
       "Error at epoch ${ epoch }": [
-        "Fejl ved epoch ${ epoch }"
+        "Fejl ved Epoch ${ epoch }"
       ],
       "Event deleted": [
         "Begivenhed slettet"
       ],
       "Everyone has been disconnected from the call.": [
         "Alle er blevet afbrudt fra opkaldet."
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Alle i mødet kan bruge whiteboardet."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Alt på whiteboardet slettes for alle i mødet."
       ],
       "Expires in ${ formattedCountdown }": [
         "Udløber om ${ formattedCountdown }"
@@ -3202,10 +3477,13 @@
         "Kunne ikke anvende den brugerdefinerede baggrund"
       ],
       "Failed to update meeting name": [
-        "Det lykkedes ikke at opdatere mødenavnet"
+        "Det lykkedes ikke at opdatere mødenavnet."
       ],
       "Failed to update meeting schedule": [
-        "Kunne ikke opdatere mødeplanen"
+        "Mødeplanen kunne ikke opdateres."
+      ],
+      "File no longer available": [
+        "Filen er ikke længere tilgængelig."
       ],
       "Free meeting": [
         "Gratis møde"
@@ -3219,14 +3497,20 @@
       "Get a secure meeting link then add it to your calendar": [
         "Få et sikkert mødelink, og tilføj det derefter til din kalender"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Få ${ protonMeet }-desktopappen"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Få den bedste oplevelse med ${ protonMeet } skrivebordsappen"
+      ],
+      "Get the desktop app": [
+        "Få desktop-appen"
       ],
       "Host": [
         "Vært"
       ],
       "Host has another meeting in progress": [
-        "Værten er i gang med et andet møde"
+        "Værten er i gang med et andet møde."
       ],
       "Host has disabled live captions for this meeting.": [
         "Værten har slået live undertekster fra i dette møde."
@@ -3235,13 +3519,19 @@
         "Afhold dit eget sikre møde. Start et opkald i ${ MEET_APP_NAME }, og del linket for at invitere andre med. Enkelt, sikkert og gratis."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Hvis du har problemer med at oprette din konto, bedes du anmode om en invitation. Så vil vi svare inden for en arbejdsdag."
+        "Hvis du har problemer med at oprette din konto, så anmod om en invitation, og vi svarer inden for en arbejdsdag."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Hvis du ikke kan se mailen i din indbakke, bedes du tjekke din spammappe."
+        "Hvis du ikke finder e-mailen i din indbakke, så tjek din spammappe."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Hvis du har mistet adgangen til din godkender-app kan du bruge 1 af de 16 gendannelseskoder, som du fik da du satte to-faktor-godkendelses op. ${ learnMoreLink }"
+        "Hvis du har mistet adgangen til din godkender-app, kan du bruge 1 af de 16 backup-gendannelseskoder, som du fik, da du konfigurerede tofaktorgodkendelse. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "I et breakout-rum"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "I et breakout-rum · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "I Firefox åbner du ${ configPage } og sætter ${ preference } til ${ value }."
@@ -3250,10 +3540,10 @@
         "Indgående video slået fra"
       ],
       "Internet connection lost": [
-        "Internetforbindelse mistet"
+        "Internetforbindelsen er afbrudt."
       ],
       "Joined ${ roomNameLabel }": [
-        "Tilmeldte sig ${ roomNameLabel }"
+        "Tilsluttede sig ${ roomNameLabel }"
       ],
       "Learn more": [
         "Få mere at vide"
@@ -3262,7 +3552,7 @@
         "Forlad mødet og stop deling?"
       ],
       "Leaving the meeting will stop your screen sharing.": [
-        "Hvis du forlader mødet stopper din skærmdeling."
+        "Hvis du forlader mødet, stopper din skærmdeling."
       ],
       "Left ${ roomNameLabel }": [
         "Forlod ${ roomNameLabel }"
@@ -3271,7 +3561,7 @@
         "Forlod du ved en fejl?"
       ],
       "Link copied to clipboard": [
-        "Link kopieret til udklipsholder"
+        "Linket er kopieret til udklipsholderen."
       ],
       "Loading": [
         "Indlæser"
@@ -3279,11 +3569,14 @@
       "Loading ${ appName }": [
         "Indlæser ${ appName }"
       ],
+      "Loading attachment": [
+        "Indlæser vedhæftning"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Indlæser kalender, vent venligst. Du vil blive omdirigeret til vores planlægningsplatform Calendly i en ny fane."
+        "Indlæser kalender, vent. Du vil blive omdirigeret til vores planlægningsplatform Calendly i en ny fane."
       ],
       "Loading captions…": [
-        "Indlæser undertekster..."
+        "Indlæser undertekster…"
       ],
       "Loading meeting details...": [
         "Indlæser mødedetaljer..."
@@ -3295,7 +3588,10 @@
         "Indlæser forhåndsvisning"
       ],
       "Loading recordings…": [
-        "Indlæser optagelser..."
+        "Indlæser optagelser…"
+      ],
+      "Loading video…": [
+        "Indlæser video…"
       ],
       "Loading...": [
         "Indlæser..."
@@ -3304,10 +3600,10 @@
         "Indlæser…"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
-        "Logfiler hjælper os med at forstå hvad der skete før problemer opstod. De inkluderer handlinger og appen og fejlmeddelelser, men intet beskedindhold."
+        "Logger hjælper os med at forstå, hvad der skete, før problemet opstod. De inkluderer handlinger i appen og fejlbeskeder, men intet beskedindhold."
       ],
       "Loop an uploaded video or your live camera through background blur.": [
-        "Loop en uploadet video eller dit live kamera gennem baggrundssløring."
+        "Loop en uploadet video eller dit live-kamera gennem baggrundssløring."
       ],
       "Lower participant's hand": [
         "Tag deltagerens hånd ned"
@@ -3331,7 +3627,7 @@
         "Mødet er fuldt (${ maxParticipants } deltagere)"
       ],
       "Meeting is decrypting...": [
-        "Mødet dekrypteres..."
+        "Mødet dekrypteres…"
       ],
       "Meeting link": [
         "Mødelink"
@@ -3349,7 +3645,7 @@
         "Mødetiden er opbrugt"
       ],
       "Meeting unlocked. Participants can join again.": [
-        "Møde låst op. Deltagere kan tilslutte sig igen."
+        "Mødet er låst op. Deltagerne kan tilslutte sig igen."
       ],
       "Meeting will end in ${ timeLeft }": [
         "Mødet slutter om ${ timeLeft }"
@@ -3366,6 +3662,9 @@
       "Message from ${ participantName }": [
         "Besked fra ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Beskeden er sendt til alle rum."
+      ],
       "microphone": [
         "mikrofon"
       ],
@@ -3373,10 +3672,13 @@
         "Mikrofoneffekter"
       ],
       "Microphone is starting": [
-        "Mikrofonen bliver slået til"
+        "Mikrofonen er ved at starte"
       ],
       "More options": [
         "Flere muligheder"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Flytter til ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Slå mikrofonen fra"
@@ -3405,14 +3707,17 @@
       "No microphone detected": [
         "Ingen mikrofon registreret"
       ],
+      "No one can use the whiteboard": [
+        "Ingen kan bruge whiteboardet."
+      ],
       "No publications": [
         "Ingen publikationer"
       ],
       "No recordings found on this device.": [
-        "Ingen optagelser fundet på denne enhed."
+        "Der er ikke fundet nogen optagelser på denne enhed."
       ],
       "No remote participants": [
-        "Ingen fjern-deltagere"
+        "Ingen fjerndeltagere"
       ],
       "No results found": [
         "Ingen resultater fundet"
@@ -3424,7 +3729,7 @@
         "Ingen højttaler registreret"
       ],
       "notify everyone here": [
-        "giv besked til alle"
+        "giv alle besked her"
       ],
       "Now using ${ first } and ${ second }.": [
         "Bruger nu ${ first } og ${ second }."
@@ -3435,8 +3740,11 @@
       "Now using ${ first }.": [
         "Bruger nu ${ first }."
       ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "På et netværk på arbejdspladsen eller skolen skal du bede IT om at tillade opkald i ${ MEET_APP_NAME }."
+      ],
       "Only meetings you created appear here": [
-        "Kun møder oprettet af dig vises her"
+        "Kun møder oprettet af dig vises her."
       ],
       "Open the window you want to share, then try again.": [
         "Åbn det vindue du vil dele, og prøv derefter igen."
@@ -3447,8 +3755,17 @@
       "Other accounts": [
         "Andre konti"
       ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "Andre kan allerede se din skærm. Hvis du viser forhåndsvisningen, kan det skabe en uendelig spejleffekt."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Andre vil høre dig. Du kan slå det fra når som helst."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Andre kan se dig. Du kan slå det fra når som helst."
+      ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
-        "Vores end-to-end krypterede møder beskytter privatliv og giver muligheden til at udtrykke sig frit."
+        "Vores end-to-end-krypterede møder beskytter privatlivet og giver mulighed for at udtrykke sig helt frit."
       ],
       "Page ${ displayPage } of ${ totalPages }": [
         "Side ${ displayPage } af ${ totalPages }"
@@ -3459,17 +3776,20 @@
       "Participant counts don’t match": [
         "Antallet af deltagere matcher ikke"
       ],
+      "Participants are spread evenly across the rooms.": [
+        "Deltagerne fordeles jævnt på rummene."
+      ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Deltagere kan slå live undertekster til. Slå dine egne til under Visning."
       ],
       "Participants can’t use live captions": [
-        "Deltagere kan ikke have live undertekster"
+        "Deltagere kan ikke bruge live undertekster."
       ],
       "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
-        "Deltagere viser hvem der er forbundet lige nu. MLS-medlemmer viser hvem der er inkluderet i mødets sikkerhedsgruppe. Disse tal kan variere kortvarigt, men forskellen har varet i længere tid end forventet."
+        "Deltagere viser, hvem der er forbundet lige nu. MLS-medlemmer viser, hvem der er inkluderet i mødets sikkerhedsgruppe. Disse tal kan variere kortvarigt, men forskellen har varet i længere tid end forventet."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
-        "Indsæt dit ${ MEET_APP_NAME }-link for at deltage i et sikkert møde"
+        "Indsæt dit ${ MEET_APP_NAME }-link for at deltage i et sikkert møde."
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "${ downloadLink } og installer appen, og klik derefter på Deltag i ${ MEET_APP_NAME }-appen igen."
@@ -3478,10 +3798,19 @@
         "Bed ejeren om at invitere dig direkte til dokumentet."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
-        "Aktivér adgang til din ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for den bedste oplevelse."
+        "Aktivér adgang til ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for den bedste oplevelse."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Aktivér adgangen til dit kamera for at få den bedste oplevelse."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Aktivér adgangen til din mikrofon og dit kamera for at få den bedste oplevelse."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Aktivér adgangen til din mikrofon for at få den bedste oplevelse."
       ],
       "Please open the document to view it.": [
-        "Åbn venligst dokumentet for at se det."
+        "Åbn dokumentet for at se det."
       ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Opdater ${ MEET_APP_NAME } for at fortsætte med at bruge appen. ${ downloadUpdate }"
@@ -3496,16 +3825,16 @@
         "Dårlig forbindelse"
       ],
       "Premium meeting": [
-        "Premium møde"
+        "Premiummøde"
       ],
       "Presenting": [
-        "Fremlægger"
+        "Præsenterer"
       ],
       "Preview failed to be loaded": [
         "Forhåndsvisning kunne ikke indlæses"
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "Forhåndsvisning for denne filtype understøttes i øjeblikket ikke i denne browser."
+        "Forhåndsvisning af denne filtype understøttes i øjeblikket ikke i denne browser."
       ],
       "Preview for this file type is not supported": [
         "Forhåndsvisning af denne filtype er ikke understøttet"
@@ -3517,7 +3846,7 @@
         "Forhåndsvisning ikke tilgængelig"
       ],
       "privacy": [
-        "privatlivsbeskyttelse"
+        "privatliv"
       ],
       "Public sharing of documents is not yet supported.": [
         "Offentlig deling af dokumenter understøttes ikke endnu."
@@ -3532,22 +3861,22 @@
         "Forbundet igen"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Det virkede ikke at genoprette forbindelsen. Kontrollér din internetforbindelse, og tilslut igen."
+        "Det lykkedes ikke at genoprette forbindelsen. Kontrollér din internetforbindelse, og tilslut igen."
       ],
       "Reconnecting…": [
         "Genopretter forbindelsen…"
       ],
       "Record your meetings": [
-        "Optag dine møder"
+        "Optag møder"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Optag med dit blotte kamera, og din baggrundssløring side om side. Begge klip downloades når optagelsen stoppes."
+        "Optag dit RAW-kamerafeed og baggrundssløringen fra produktion side om side. Begge klip downloades, når optagelsen stoppes."
       ],
       "Recording": [
         "Optager"
       ],
       "Recording deleted": [
-        "Optagelse slettet"
+        "Optagelsen er slettet."
       ],
       "Recording in progress": [
         "Optagelse i gang"
@@ -3556,7 +3885,7 @@
         "Optagelsen starter, og deltagerne underrettes."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Optagelser opbevares lokalt i din browser. Download dem du gerne vil beholde, da de slettes automatisk efter 30 dage."
+        "Optagelser lagres lokalt i din browser. Download dem, du vil beholde; de slettes automatisk efter 30 dage."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "Gendannelsesoplysninger vil forblive på denne enhed, medmindre du vælger at slette dem."
@@ -3574,13 +3903,16 @@
         "Afviser"
       ],
       "Restore": [
-        "Gendan"
+        "Genopret"
+      ],
+      "Returning to the main room…": [
+        "Vender tilbage til hovedrummet…"
       ],
       "Room deleted": [
         "Rum slettet"
       ],
       "Run your live camera through the custom background processor. Upload an image to use as the background.": [
-        "Kør dit live kamera igennem den brugerdefinerede baggrundsprocessor. Upload et billede til at bruge som baggrund."
+        "Kør dit live-kamera igennem den brugerdefinerede baggrundsprocessor. Upload et billede til at bruge som baggrund."
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Planlæg dit næste møde. Opret en konto for at planlægge møder med din kalender."
@@ -3592,7 +3924,7 @@
         "Vælg en mikrofon"
       ],
       "Select a participant to assign as the new host before you go: ": [
-        "Vælg en deltager, der skal angives som ny vært, før du forlader mødet: "
+        "Vælg en deltager, der skal udpeges som ny vært, før du går: "
       ],
       "Select a speaker": [
         "Vælg en højttaler"
@@ -3607,25 +3939,28 @@
         "Den valgte mikrofon og det valgte kamera er blevet frakoblet."
       ],
       "Selected microphone and speaker have disconnected.": [
-        "Den valgte mikrofon og højtaler er blevet frakoblet."
+        "Den valgte mikrofon og højttaler er blevet frakoblet."
       ],
       "Selected microphone has disconnected.": [
         "Den valgte mikrofon er blevet frakoblet."
       ],
       "Selected speaker and camera have disconnected.": [
-        "Den valgte højtaler og det valgte kamera er blevet frakoblet."
+        "Den valgte højttaler og det valgte kamera er blevet frakoblet."
       ],
       "Selected speaker has disconnected.": [
-        "Den valgte højtaler er blevet frakoblet."
+        "Den valgte højttaler er blevet frakoblet."
+      ],
+      "Sent a file": [
+        "Sendte en fil"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servere er utilgængelige. Prøv igen om nogle få minutter"
+        "Serverne er utilgængelige. Prøv igen om nogle få minutter."
       ],
       "Session timed out": [
-        "Session er udløbet"
+        "Sessionen er udløbet."
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Opret et permanent mødelokale til dit team eller dine kunder"
+        "Konfigurer et permanent mødelokale til dit team eller dine kunder"
       ],
       "Set your device’s date and time to update automatically, then try again.": [
         "Indstil din enheds dato og tid til at opdatere automatisk, og prøv derefter igen."
@@ -3634,13 +3969,16 @@
         "Del skærm"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Del dette link for at invitere andre. Du kan også finde det under \"Mødeinfo\" i menuen \"Flere muligheder\" når som helst."
+        "Del dette link for at invitere andre. Du kan også altid finde det under Mødeinfo i menuen Flere muligheder."
       ],
       "Show live captions?": [
         "Vis live undertekster?"
       ],
       "Sign in": [
         "Log ind"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Log ind og deltag i opkaldet igen for at dele filer"
       ],
       "Something went wrong. Please try again.": [
         "Noget gik galt. Prøv igen."
@@ -3649,7 +3987,7 @@
         "Sorter efter"
       ],
       "Speaker selection isn’t available in this browser. Use your system settings to choose a different speaker.": [
-        "Du kan ikke vælge højtalere i denne browser. Brug dine systemindstillinger til at vælge en anden højtaler."
+        "Du kan ikke vælge højttaler i denne browser. Brug dine systemindstillinger til at vælge en anden højttaler."
       ],
       "Starting camera…": [
         "Starter kamera…"
@@ -3658,28 +3996,28 @@
         "Stop deling af din skærm"
       ],
       "Successfully deleted meeting": [
-        "Møde slettet"
+        "Mødet er slettet."
       ],
       "support team": [
         "supportteam"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Systemindstillinger → Anonymitet og sikkerhed → Optagelse af skærm"
+        "Systemindstillinger → Privatliv og sikkerhed → Skærmoptagelse"
       ],
       "Thank you for hosting a premium meeting.": [
-        "Tak for at afholde et premium-møde."
+        "Tak for at afholde et premiummøde."
       ],
       "Thank you for joining.": [
         "Tak for at deltage."
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
-        "Tjenesten, der genererer undertekster, anvender mødelyden. Undertekster er kun synlige for dig, og gemmes ikke."
+        "Tjenesten, der genererer undertekster, anvender mødelyden. Undertekster er kun synlige for dig og gemmes ikke."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
         "Antallet af downloads omfatter både faktiske downloads og tilfælde, hvor filer forhåndsvises."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "De krypterede data er en smule større på grund af overheadomkostningerne ved krypteringen og signaturerne, som garanterer sikkerheden for dine data."
+        "De krypterede data er en smule større på grund af overhead fra krypteringen og signaturerne, som sikrer, at dine data er sikre."
       ],
       "The host has another meeting in progress.": [
         "Værten er i gang med et andet møde."
@@ -3690,6 +4028,15 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Værten er ikke med i mødet lige nu. Antallet af deltagere passer igen så snart værten tilslutter sig."
       ],
+      "The host turned off the whiteboard for this meeting": [
+        "Værten har slået whiteboardet fra til dette møde."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Mødet afsluttes for alle deltagere, og whiteboardet slettes."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Whiteboardet er fuldt. Slet nogle figurer for at tilføje nye."
+      ],
       "This browser does not support previewing PDF documents. Please download the file.": [
         "Denne browser understøtter ikke forhåndsvisning af PDF-dokumenter. Download filen."
       ],
@@ -3699,11 +4046,20 @@
       "This conversation started before you joined.": [
         "Denne samtale startede, før du tilsluttede dig."
       ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Filen er over ${ limit } og kan ikke downloades i opkaldet."
+      ],
       "This file is too large to preview": [
         "Denne fil er for stor til forhåndsvisning"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
-        "Denne chat er end-to-end krypteret, og beskeder forsvinder når opkaldet afsluttes."
+        "Denne chat er end-to-end-krypteret, og beskeder forsvinder, når opkaldet afsluttes."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Dette er for stort til at føje til whiteboardet. Prøv at tilføje mindre ad gangen."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Linket åbner i en ny fane. Fortsæt kun, hvis du stoler på webstedet."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Dette møde er tidsbegrænset. Opkaldet afbrydes snart."
@@ -3714,11 +4070,14 @@
       "This meeting is being recorded": [
         "Dette møde optages"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Dette møde kræver den nyeste version af ${ MEET_APP_NAME }. Genindlæs siden, og prøv igen. Hvis det ikke virker, skal du bede værten om at afslutte mødet og starte det igen."
+      ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Dette møde har nået tidsgrænsen for det gratis abonnement. Opgrader for at forlænge mødetiden i fremtidige møder."
+        "Dette møde har nået tidsgrænsen for et Free-abonnement. Opgrader for at forlænge mødetiden i fremtidige opkald."
       ],
       "This meeting reached the time limit.": [
-        "Dette mødet har nået tidsgrænsen."
+        "Dette møde har nået tidsgrænsen."
       ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
         "Denne optagelse slettes permanent fra denne enhed. Handlingen kan ikke fortrydes."
@@ -3733,22 +4092,25 @@
         "Dette vil afslutte mødet for alle deltagere."
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "Dette vil logge dig ud af alle kontoer, der i øjeblikket er logget ind."
+        "Dette vil logge dig ud af alle konti, der i øjeblikket er logget ind."
       ],
       "Time is up for ${ meetingName }": [
         "Tiden er gået for ${ meetingName }"
       ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
-        "For at oprette et møderum, skal du bruge **en gratis ${ BRAND_NAME }-konto** så vi kan gemme rummet. Det tager kun et nogle sekunder."
+        "For at oprette et møderum, skal du bruge **en gratis ${ BRAND_NAME }-konto** så vi kan gemme rummet. Det tager kun et par sekunder."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "For at bekæmpe spam og misbrug bedes du bekræfte, at du er et menneske."
+        "For at bekæmpe spam og misbrug skal du bekræfte, at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+        "For at hjælpe med at holde din konto sikker, bekræft at det virkelig er dig, før du fortsætter."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "Brug en anden browser, enhed eller ${ MEET_APP_NAME }-appen til din mobil for at tilslutte."
+        "For at deltage skal du bruge en anden browser eller enhed eller ${ MEET_APP_NAME }-appen på din telefon."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Du kan flytte rundt ved at trække med håndværktøjet eller holde Mellemrum nede, mens du trækker"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "For at planlægge en begivenhed, skal du bruge **en gratis ${ BRAND_NAME }-konto**, så vi kan gemme begivenheden. Det tager kun et par sekunder."
@@ -3757,10 +4119,22 @@
         "For at bruge dit personlige mødelokale, skal du have **en gratis ${ BRAND_NAME }-konto**. Det tager kun et par sekunder."
       ],
       "Today — ${ absoluteDate }": [
-        "I dag — ${ absoluteDate }"
+        "I dag – ${ absoluteDate }"
       ],
       "Tomorrow — ${ absoluteDate }": [
-        "I morgen — ${ absoluteDate }"
+        "I morgen – ${ absoluteDate }"
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Prøv et andet netværk, for eksempel din telefons hotspot."
+      ],
+      "Try these:": [
+        "Prøv disse:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Slå VPN eller proxy fra"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Slå browserudvidelser fra, for eksempel annonceblokkere."
       ],
       "Turn off camera": [
         "Slå kamera fra"
@@ -3775,10 +4149,10 @@
         "ubegrænset møde"
       ],
       "Unlock ${ unlimitedMeeting } and premium features": [
-        "Lås op for ${ unlimitedMeeting } og premium-funktioner"
+        "Lås op for ${ unlimitedMeeting } og premiumfunktioner"
       ],
       "Unmute microphone": [
-        "Slå mikrofon til"
+        "Slå mikrofonen til"
       ],
       "Unsaved changes": [
         "Ikke-gemte ændringer"
@@ -3799,16 +4173,19 @@
         "Vis "
       ],
       "Virtual background initializing": [
-        "Aktiverer virtuel baggrund"
+        "Virtuel baggrund indlæses"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Vent et par minutter, hvis det er på vores side"
       ],
       "Waiting for speech…": [
-        "Venter på at der bliver talt..."
+        "Venter på, at der bliver talt…"
       ],
       "Waiting for the host to admit you. The host has been notified that you're waiting.": [
-        "Venter på at værten giver dig adgang. Værten er blevet underrettet om at du venter."
+        "Venter på at værten giver dig adgang. Værten er blevet underrettet om, at du venter."
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
-        "Venter på at værten starter. Du bliver tilsluttet når værten starter mødet, og giver dig adgang."
+        "Venter på at værten starter. Du bliver tilsluttet, når værten starter mødet og giver dig adgang."
       ],
       "Waiting since ${ receivedTime }": [
         "Ventet siden ${ receivedTime }"
@@ -3817,7 +4194,7 @@
         "Advarsel"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Vi vil sende en ny verifikationskode til ${ strong }"
+        "Vi vil sende en ny bekræftelseskode til ${ strong }."
       ],
       "Week": [
         "Uge"
@@ -3832,16 +4209,19 @@
         "Vil du gerne modtage en ny bekræftelseskode eller bruge en alternativ bekræftelsesmetode?"
       ],
       "Would you like to receive a new verification code?": [
-        "Ønsker du at modtage en ny verifikationskode?"
+        "Ønsker du at modtage en ny bekræftelseskode?"
       ],
       "Yesterday — ${ absoluteDate }": [
-        "I går — ${ absoluteDate }"
+        "I går – ${ absoluteDate }"
       ],
       "You": [
-        "Du"
+        "dig"
       ],
       "You are almost there": [
-        "Du er der næsten"
+        "Du er næsten der"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Du kan afslutte mødet for alle, når du igen har forbindelse."
       ],
       "You can now return to the application to continue": [
         "Du kan nu vende tilbage til applikationen for at fortsætte"
@@ -3850,7 +4230,7 @@
         "Du kan gemme op til ${ max } af dine egne baggrunde."
       ],
       "You have too many meetings in progress": [
-        "Du har for mange igangværende møder"
+        "Du har for mange igangværende møder."
       ],
       "You joined": [
         "Du tilsluttede dig"
@@ -3862,7 +4242,7 @@
         "Du forlod mødet"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
-        "Du skal bruge en betalt ${ MEET_SHORT_APP_NAME } eller et Workspace-abonnement for at bruge denne funktion. Kontakt din organisationsadministrator for at opgradere."
+        "Du skal bruge et betalt ${ MEET_SHORT_APP_NAME }- eller Workspace-abonnement for at bruge denne funktion. Kontakt din organisationsadmin for at opgradere."
       ],
       "You were removed from ${ meetingName }": [
         "Du blev fjernet fra ${ meetingName }"
@@ -3883,7 +4263,7 @@
         "Dit altid tilgængelige mødelokale"
       ],
       "Your camera is still starting": [
-        "Dit kamera bliver stadig slået til"
+        "Dit kamera er stadig ved at starte"
       ],
       "Your email will only be used for this one-time verification.": [
         "Din e-mail vil kun blive brugt til denne engangsbekræftelse."
@@ -3892,10 +4272,108 @@
         "Dit møde er klar"
       ],
       "Your microphone is still starting": [
-        "Din mikrofon bliver stadig slået til"
+        "Din mikrofon er stadig ved at starte"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Dit telefonnummer vil kun blive anvendt til denne engangsbekræftelse."
+      ],
+      "You’re here": [
+        "Du er her"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du er i ${ roomLabel }."
+      ],
+      "You’re sharing your screen": [
+        "Du deler din skærm"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Du er den sidste, der er tilbage i mødet. Når du forlader mødet, slettes whiteboardet."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Du er den sidste med whiteboardet. Når du forlader mødet, slettes det."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Delete"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } eller ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Pil"
+      ],
+      "Delete": [
+        "Slet"
+      ],
+      "Diamond": [
+        "Rombe"
+      ],
+      "Draw": [
+        "Tegn"
+      ],
+      "Ellipse": [
+        "Ellipse"
+      ],
+      "Eraser": [
+        "Viskelæder"
+      ],
+      "Frame tool": [
+        "Rammeværktøj"
+      ],
+      "Hand": [
+        "Hånd"
+      ],
+      "Laser pointer": [
+        "Laserpointer"
+      ],
+      "Line": [
+        "Linje"
+      ],
+      "Rectangle": [
+        "Rektangel"
+      ],
+      "Redo": [
+        "Omgør"
+      ],
+      "Select all": [
+        "Vælg alle"
+      ],
+      "Selection": [
+        "Markering"
+      ],
+      "Text": [
+        "Tekst"
+      ],
+      "Undo": [
+        "Fortryd"
+      ],
+      "Zoom in": [
+        "Zoom ind"
+      ],
+      "Zoom out": [
+        "Zoom ud"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Handlinger"
+      ],
+      "Tools": [
+        "Værktøjer"
       ]
     },
     "Label": {
@@ -3903,7 +4381,7 @@
         "Adgangskode til ${ BRAND_NAME }-kontoen"
       ],
       "${ BRAND_NAME } username": [
-        "${ BRAND_NAME } brugernavn"
+        "${ BRAND_NAME }-brugernavn"
       ],
       "${ length }/${ maxLength } characters": [
         "${ length }/${ maxLength } tegn"
@@ -3924,8 +4402,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Tillad deltagere at vende tilbage til hovedrummet"
+      ],
       "Anyone with the link can join": [
         "Alle med linket kan deltage"
+      ],
+      "Assignment": [
+        "Tildeling"
       ],
       "Attach screenshot(s)": [
         "Vedhæft skærmfoto(s)"
@@ -3937,25 +4421,34 @@
         "Lyd: ${ microphoneLabel }"
       ],
       "Authenticator app": [
-        "Godkendelsesapp"
+        "Godkender-app"
       ],
       "Auto-detect": [
         "Registrer automatisk"
       ],
+      "Automatic": [
+        "Automatisk"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatisk billede-i-billede"
+      ],
       "Beach landscape background": [
-        "Strand-baggrund"
+        "Strandlandskabsbaggrund"
       ],
       "Blurred (next)": [
         "Sløret (næste)"
       ],
       "Blurred office background": [
-        "Sløret kontor-baggrund"
+        "Sløret kontorbaggrund"
+      ],
+      "Breakout room": [
+        "Breakout-rum"
       ],
       "Browser": [
         "Browser"
       ],
       "Browser version": [
-        "Browser-version"
+        "Browserversion"
       ],
       "Camera Active": [
         "Kamera aktivt"
@@ -3982,7 +4475,7 @@
         "Kopiér invitationslink"
       ],
       "Create meeting options": [
-        "Opret mødeindstillinger"
+        "Valgmuligheder for mødeoprettelse"
       ],
       "Created": [
         "Oprettet"
@@ -3997,7 +4490,7 @@
         "Slet"
       ],
       "Delete recovery-related information.": [
-        "Slet gendannelsesrelaterede oplysninger."
+        "Slet gendannelsesrelaterede oplysninger"
       ],
       "Disabled": [
         "Deaktiveret"
@@ -4006,13 +4499,16 @@
         "Gentages ikke"
       ],
       "Don’t show this message again": [
-        "Vis ikke igen"
+        "Vis ikke denne besked igen"
       ],
       "Download .ics": [
         "Download .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "Downloader ${ attachment.name }"
+      ],
       "Email address": [
-        "E-mail"
+        "E-mailadresse"
       ],
       "Emoji picker": [
         "Emoji-vælger"
@@ -4042,7 +4538,7 @@
         "Hver uge"
       ],
       "Every weekday": [
-        "Hver ugedag"
+        "Hver hverdag"
       ],
       "Every year": [
         "Hvert år"
@@ -4050,8 +4546,11 @@
       "everyone": [
         "alle"
       ],
+      "Fill": [
+        "Udfyldning"
+      ],
       "Google Calendar": [
-        "Google Kalender"
+        "Google Calendar"
       ],
       "Hide password": [
         "Skjul adgangskode"
@@ -4072,13 +4571,13 @@
         "Senest brugt"
       ],
       "Leave meeting options": [
-        "Forlad mødeindstillinger"
+        "Valgmuligheder for at forlade mødet"
       ],
       "Let our AI help with this request": [
         "Lad vores AI hjælpe med denne forespørgsel"
       ],
       "Library background": [
-        "Biblioteks-baggrund"
+        "Biblioteksbaggrund"
       ],
       "Light ${ BRAND_NAME } background": [
         "Lys ${ BRAND_NAME }-baggrund"
@@ -4089,8 +4588,14 @@
       "Live captions": [
         "Live undertekster"
       ],
+      "Main room": [
+        "Hovedrum"
+      ],
       "Manage recordings": [
         "Administrer optagelser"
+      ],
+      "Manual": [
+        "Manuel"
       ],
       "Meeting ID": [
         "Møde-ID"
@@ -4099,28 +4604,34 @@
         "Mødelink"
       ],
       "Mention a participant": [
-        "Nævn en deltager"
+        "Omtal en deltager"
       ],
       "Message": [
         "Besked"
+      ],
+      "Message to all rooms": [
+        "Besked til alle rum"
       ],
       "Microphone Active": [
         "Mikrofon aktiv"
       ],
       "Monday to Friday": [
-        "Mandag til fredag"
+        "mandag til fredag"
       ],
       "More options": [
         "Flere muligheder"
       ],
       "Mountain landscape background": [
-        "Bjerg-baggrund"
+        "Bjerglandskabsbaggrund"
       ],
       "Muted": [
-        "Lydløs"
+        "Dæmpet"
       ],
       "Name": [
         "Navn"
+      ],
+      "Number of rooms": [
+        "Antal rum"
       ],
       "Operating system": [
         "Operativsystem"
@@ -4129,13 +4640,13 @@
         "Operativsystemversion"
       ],
       "Outlook Calendar": [
-        "Outlook-kalender"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Deltagerkontroller"
       ],
       "Participants join after you approve them": [
-        "Deltagere tilslutter sig efter du har godkendt dem"
+        "Deltagere tilslutter sig, efter at du har godkendt dem."
       ],
       "Phone number": [
         "Telefonnummer"
@@ -4159,10 +4670,16 @@
         "Gentag begivenhed"
       ],
       "Reply": [
-        "Besvar"
+        "Svar"
       ],
       "Reveal password": [
         "Vis adgangskode"
+      ],
+      "Room ${ roomNumber }": [
+        "Rum ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Navn på rum ${ roomNumber }"
       ],
       "Save my name on this device": [
         "Gem mit navn på denne enhed"
@@ -4200,6 +4717,9 @@
       "System information": [
         "Systemoplysninger"
       ],
+      "Timer in minutes": [
+        "Varighed i minutter"
+      ],
       "Track SID": [
         "Spor SID"
       ],
@@ -4209,8 +4729,11 @@
       "Uploaded image": [
         "Uploadet billede"
       ],
+      "Uploading ${ file.name }": [
+        "Uploader ${ file.name }"
+      ],
       "Use live camera feed": [
-        "Brug live kamera"
+        "Brug live-kamerafeed"
       ],
       "Use simple selfie segmentation": [
         "Brug simpel selfie-segmentering"
@@ -4219,7 +4742,7 @@
         "Brug venteværelset med et betalt abonnement"
       ],
       "Verification code": [
-        "Verifikationskode"
+        "Bekræftelseskode"
       ],
       "Video": [
         "Video"
@@ -4230,6 +4753,12 @@
       "What happened?": [
         "Hvad skete der?"
       ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
+      "Whiteboard menu": [
+        "Whiteboardmenu"
+      ],
       "Your password (admin)": [
         "Din adgangskode (admin)"
       ],
@@ -4239,7 +4768,7 @@
     },
     "Link": {
       "clearing your browser cache": [
-        "rydder din browser-cache"
+        "rydning af din browser-cache"
       ],
       "download": [
         "download"
@@ -4268,7 +4797,7 @@
         "Advarsel"
       ],
       "Browse folders": [
-        "Søg i mapper"
+        "Gennemse mapper"
       ],
       "Cash": [
         "Kontanter"
@@ -4307,7 +4836,7 @@
         "Mild panik"
       ],
       "Mind blown": [
-        "Mind blown"
+        "Hjernen eksploderer"
       ],
       "Nine lives": [
         "Ni liv"
@@ -4328,10 +4857,10 @@
         "Trist"
       ],
       "Schrödinger in a box": [
-        "Schrödinger inden i rummet"
+        "Schrödinger i en kasse"
       ],
       "Schrödinger out of the box": [
-        "Schrödinger udenfor rummet"
+        "Schrödinger ude af boksen"
       ],
       "Search": [
         "Søg"
@@ -4355,7 +4884,7 @@
         "Tænke"
       ],
       "This is fine": [
-        "\"This is fine\""
+        "Det er helt fint"
       ],
       "Watch left": [
         "Se til venstre"
@@ -4369,13 +4898,13 @@
     },
     "meet": {
       "Create and copy link": [
-        "Opret og kopiér link"
+        "Opret og kopiér linket"
       ],
       "Create new room": [
         "Opret nyt rum"
       ],
       "Meeting rooms can be used at any time": [
-        "Møderum kan bruges når som helst"
+        "Møderum kan bruges når som helst."
       ],
       "Save and copy link": [
         "Gem og kopier link"
@@ -4383,7 +4912,7 @@
     },
     "meet_2025": {
       "Since you are the only participant in this meeting, the meeting will automatically close. Do you want to stay in this meeting?": [
-        "Da du er den eneste deltager i dette møde, vil mødet automatisk lukke. Ønsker du at blive i dette møde?"
+        "Da du er den eneste deltager i dette møde, vil mødet automatisk lukke. Vil du blive i dette møde?"
       ]
     },
     "meet_2025 Action": {
@@ -4405,22 +4934,22 @@
         "${ startDateLabel }, ${ startTimeLabel } til ${ endTimeLabel }"
       ],
       "Repeats daily": [
-        "Gentages dagligt"
+        "Gentages dagligt."
       ],
       "Repeats every ${ interval } day": [
-        "Gentages ${ interval } om dagen",
+        "Gentages hver ${ interval } dag",
         "Gentages hver ${ interval }. dag"
       ],
       "Repeats every ${ interval } month on the ${ ordinalDay }": [
-        "Gentages ${ interval } gang om måneden den ${ ordinalDay }",
+        "Gentages hver ${ interval }. måned den ${ ordinalDay }",
         "Gentages hver ${ interval }. måned den ${ ordinalDay }"
       ],
       "Repeats every ${ interval } week on ${ weekdayName }": [
-        "Gentages ${ interval } gang om ugen hver ${ weekdayName }",
-        "Gentages hver ${ interval }. uge hver ${ weekdayName }"
+        "Gentages med ${ interval } uges mellemrum på ${ weekdayName }.",
+        "Gentages med ${ interval } ugers mellemrum på ${ weekdayName }."
       ],
       "Repeats every ${ interval } year on ${ monthDay }": [
-        "Gentages ${ interval } gang om året den ${ monthDay }",
+        "Gentages hvert ${ interval } år den ${ monthDay }",
         "Gentages hvert ${ interval }. år den ${ monthDay }"
       ],
       "Repeats every ${ weekdayName }": [
@@ -4439,10 +4968,10 @@
         "Gentages den ${ ordinalDay } hver måned"
       ],
       "Repeats weekly": [
-        "Gentages ugentligt"
+        "Gentages ugentligt."
       ],
       "Repeats yearly": [
-        "Gentages årligt"
+        "Gentages årligt."
       ],
       "Today · ${ monthDay }": [
         "I dag · ${ monthDay }"
@@ -4453,11 +4982,11 @@
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ interval } week on ${ weekdayList }": [
-        "Gentages ${ interval } gang om ugen ${ weekdayList }",
-        "Gentages hver ${ interval }. uge ${ weekdayList }"
+        "Gentages hver ${ interval } uge på ${ weekdayList }",
+        "Gentages hver ${ interval }. uge på ${ weekdayList }"
       ],
       "Repeats every ${ weekdayList }": [
-        "Gentages hver ${ weekdayList }"
+        "Gentages hver ${ weekdayList }."
       ]
     },
     "Notification": {
@@ -4468,16 +4997,22 @@
         "Kopieret til udklipsholder"
       ],
       "Link copied to clipboard": [
-        "Link kopieret til udklipsholder"
+        "Linket er kopieret til udklipsholderen."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Linket kunne ikke kopieres. Kopiér det fra Mine rum."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Rummet er oprettet, men linket kunne ikke kopieres. Kopiér det fra Mine rum."
       ],
       "Room name updated": [
-        "Rumnavn opdateret"
+        "Rumnavnet er opdateret."
       ],
       "Successfully rotated your personal meeting": [
-        "Dit personlige møde blev fornyet."
+        "Dit personlige møde er fornyet."
       ],
       "Thanks! Your feedback has been submitted.": [
-        "Tak. Din feedback er nu indsendt."
+        "Tak. Din feedback er indsendt."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4486,6 +5021,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Altid"
+      ],
       "Audio was breaking up": [
         "Lyden hakkede"
       ],
@@ -4501,6 +5039,9 @@
       "I couldn't see the presentation": [
         "Jeg kunne ikke se præsentationen"
       ],
+      "Never": [
+        "Aldrig"
+      ],
       "Others couldn't hear me": [
         "Andre kunne ikke høre mig"
       ],
@@ -4512,23 +5053,29 @@
       ],
       "Video quality was poor": [
         "Videokvaliteten var dårlig"
+      ],
+      "When I share my screen": [
+        "Når jeg deler min skærm"
+      ],
+      "When I switch tabs": [
+        "Når jeg skifter fane"
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Ikke-private brugere kan forfremmes til admin, når de har opsætningsnøgler"
+        "Ikke-private brugere kan forfremmes til admin, når de har konfigureret nøgler."
       ],
       "Organization key does not exist.": [
         "Organisationsnøglen findes ikke."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Organisationsnøgle skal aktiveres for at give administratorrettigheder"
+        "Organisationsnøglen skal aktiveres for at give administratorrettigheder."
       ],
       "Permission denied, administrator privileges have been restricted.": [
-        "Tilladelse nægtet, administratorrettigheder er blevet begrænset."
+        "Tilladelse nægtet. Administratorrettigheder er blevet begrænset."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Private brugere kan blive forfremmet til administrator, når de har logget ind for første gang"
+        "Private brugere kan blive forfremmet til admin, når de har logget ind for første gang."
       ],
       "The organization key must be activated first.": [
         "Organisationsnøglen skal først aktiveres."
@@ -4537,7 +5084,7 @@
         "Du skal slette alle grupper, før du genererer en ny organisationsnøgle."
       ],
       "You must privatize all users before generating a new organization key": [
-        "Du skal privatisere alle brugere, før du genererer en ny organisationsnøgle"
+        "Du skal privatisere alle brugere, før du genererer en ny organisationsnøgle."
       ],
       "You need access to the organization key to perform this operation.": [
         "Du skal have adgang til organisationsnøglen for at udføre denne handling."
@@ -4547,14 +5094,17 @@
       "A way to contact you": [
         "En måde at kontakte dig på"
       ],
+      "Add a caption...": [
+        "Tilføj en billedtekst..."
+      ],
       "E.g., ": [
-        "F.eks., "
+        "F.eks. "
       ],
       "Enter time": [
         "Indtast tidspunkt"
       ],
       "Enter your name to join": [
-        "Indtast dit navn for at tilslutte dig"
+        "Indtast dit navn for at deltage"
       ],
       "Find...": [
         "Søg..."
@@ -4569,7 +5119,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
+        "Beskriv problemet, og angiv eventuelle fejlbeskeder"
       ],
       "Reply...": [
         "Svar..."
@@ -4601,13 +5151,13 @@
         "indholdsnøgle"
       ],
       "hash key": [
-        "hash-nøgle"
+        "hashnøgle"
       ],
       "key": [
         "nøgle"
       ],
       "membership": [
-        "medlemsskab"
+        "medlemskab"
       ],
       "name": [
         "navn"
@@ -4631,7 +5181,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Indlogningen var ikke gennemført."
+        "Log ind blev ikke gennemført."
       ]
     },
     "Select search results": {
@@ -4680,7 +5230,7 @@
         "Åbn i ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Åbn i ${ appName } (Beta)"
+        "Åbn i ${ appName } (beta)"
       ]
     },
     "Sort option": {
@@ -4699,7 +5249,7 @@
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "Gå til abonnementer"
+        "Gå til abonnementsplaner"
       ],
       "Upgrade": [
         "Opgradér"
@@ -4729,15 +5279,15 @@
     },
     "Subtitle": {
       "This system agent creates live captions. It is not a participant and cannot send messages.": [
-        "Denne systemagent skriver live undertekster. Den er ikke en deltager, og kan ikke sende beskeder."
+        "Denne systemagent skriver live undertekster. Den er ikke en deltager og kan ikke sende beskeder."
       ]
     },
     "Success": {
       "Assigned new host": [
-        "Ny vært angivet"
+        "Ny vært er udpeget."
       ],
       "Code sent to ${ methodTo }": [
-        "Kode sendt til ${ methodTo }"
+        "Koden er sendt til ${ methodTo }."
       ],
       "Email address copied to clipboard": [
         "E-mailadresse kopieret til udklipsholder"
@@ -4746,7 +5296,7 @@
         "Problem indberettet"
       ],
       "Verification successful": [
-        "Bekræftelse gennemført"
+        "Bekræftelsen lykkedes."
       ]
     },
     "Suffix": {
@@ -4773,7 +5323,7 @@
     },
     "Title": {
       "Account restricted": [
-        "Kontoen har begrænsninger"
+        "Kontoen er begrænset"
       ],
       "Account temporarily locked": [
         "Konto midlertidigt låst"
@@ -4803,10 +5353,13 @@
         "Er du sikker?"
       ],
       "Assign a new host": [
-        "Angiv en ny vært"
+        "Udpeg en ny vært"
+      ],
+      "Audio and video are blocked": [
+        "Lyd og video er blokeret"
       ],
       "Audio Output Testing": [
-        "Test af udgående lyd"
+        "Test af lydudgang"
       ],
       "Available Cameras": [
         "Tilgængelige kameraer"
@@ -4821,13 +5374,16 @@
         "Baggrund"
       ],
       "Background blur preview": [
-        "Forhåndvisning af baggrundssløring"
+        "Forhåndsvisning af baggrundssløring"
       ],
       "Backgrounds": [
         "Baggrunde"
       ],
       "Blur and personal": [
-        "Sløret og personlig"
+        "Sløring og personlige baggrunde"
+      ],
+      "Breakout rooms": [
+        "Grupperum"
       ],
       "Browser not supported": [
         "Browseren understøttes ikke"
@@ -4838,14 +5394,20 @@
       "Camera is blocked": [
         "Kameraet er blokeret"
       ],
+      "Can’t connect to the call": [
+        "Kan ikke oprette forbindelse til opkaldet"
+      ],
       "Can’t join from this browser": [
-        "Kan ikke tilslutte fra denne browser"
+        "Kan ikke deltage fra denne browser"
       ],
       "Captcha": [
         "Captcha"
       ],
       "Chat": [
         "Chat"
+      ],
+      "Clear whiteboard?": [
+        "Vil du rydde whiteboardet?"
       ],
       "Constants": [
         "Konstanter"
@@ -4866,13 +5428,16 @@
         "Dato"
       ],
       "Debug Overlay": [
-        "Fejldebug-overlay"
+        "Fejlfind-overlay"
       ],
       "Delete recording?": [
         "Slet optagelse?"
       ],
       "Display": [
         "Visning"
+      ],
+      "End meeting for everyone?": [
+        "Afslut mødet for alle?"
       ],
       "Epoch": [
         "Epoch"
@@ -4881,7 +5446,7 @@
         "Epoch ${ prevLog.epoch } → ${ log.epoch }"
       ],
       "Error at epoch ${ log.epoch }": [
-        "Fejl ved epoch ${ log.epoch }"
+        "Fejl ved Epoch ${ log.epoch }"
       ],
       "Firefox can’t record your screen": [
         "Firefox kan ikke optage din skærm"
@@ -4923,7 +5488,7 @@
         "Anmodning om tilslutning udløb"
       ],
       "Joined at epoch ${ log.epoch }": [
-        "Tilmeldt ved epoch ${ log.epoch }"
+        "Tilsluttet ved Epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
         "Tilslutter møde med ${ participantCount } anden deltager…",
@@ -4934,6 +5499,9 @@
       ],
       "Launching Meeting...": [
         "Starter møde..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Vil du forlade mødet og slette whiteboardet?"
       ],
       "Local Participant": [
         "Lokal deltager"
@@ -4956,6 +5524,9 @@
       "Meeting locked": [
         "Mødet er låst"
       ],
+      "Message from the host": [
+        "Besked fra værten"
+      ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
       ],
@@ -4968,14 +5539,23 @@
       "MLS members": [
         "MLS-medlemmer"
       ],
+      "No camera detected": [
+        "Intet kamera fundet"
+      ],
+      "No microphone detected": [
+        "Ingen mikrofon fundet"
+      ],
       "No one is waiting": [
-        "Der er ingen der venter"
+        "Der er ingen, der venter"
       ],
       "No results found": [
         "Ingen resultater fundet"
       ],
       "No screen or window found": [
         "Der blev ikke fundet nogle skærme eller vinduer"
+      ],
+      "Open external link": [
+        "Åbn eksternt link"
       ],
       "Participant counts don’t match": [
         "Antallet af deltagere matcher ikke"
@@ -4993,7 +5573,7 @@
         "Personligt mødelokale"
       ],
       "Preparing your recording…": [
-        "Forbereder din optagelse"
+        "Forbereder din optagelse…"
       ],
       "Preview": [
         "Forhåndsvisning"
@@ -5017,7 +5597,7 @@
         "Optagelser"
       ],
       "Remote Participants": [
-        "Fjern-deltagere"
+        "Fjerndeltagere"
       ],
       "Report a problem": [
         "Anmeld et problem"
@@ -5074,7 +5654,16 @@
         "Åbn dette regneark i ${ SHEETS_APP_NAME } eller download det for at forhåndsvise det."
       ],
       "Two-factor authentication": [
-        "To-faktor-godkendelse"
+        "Tofaktorgodkendelse"
+      ],
+      "Update required": [
+        "Opdatering påkrævet"
+      ],
+      "Use your camera?": [
+        "Vil du bruge dit kamera?"
+      ],
+      "Use your microphone?": [
+        "Vil du bruge din mikrofon?"
       ],
       "Verify it’s you": [
         "Bekræft at det er dig"
@@ -5099,6 +5688,9 @@
       ],
       "Your recording is ready": [
         "Din optagelse er klar"
+      ],
+      "You’re offline": [
+        "Du er offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5123,7 +5715,7 @@
         "Tilbagevendende møde"
       ],
       "Stop sharing your screen to change this setting": [
-        "Stop skærmdeling for at ændre denne indstilling"
+        "Stop skærmdeling for at ændre denne indstilling."
       ],
       "You can generate a new meeting link once per day.": [
         "Du kan generere et nyt mødelink én gang om dagen."
@@ -5131,7 +5723,7 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "Administratorer kan ikke tilgå private brugeres data eller nulstille deres adgangskode."
+        "Administratorer kan ikke få adgang til private brugeres data eller nulstille deres adgangskode."
       ]
     },
     "user_modal": {
@@ -5139,13 +5731,16 @@
         "Denne bruger får administratorrettigheder næste gang de logger ind."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Opgrader til en understøttet plan for at bruge administratorroller."
+        "Opgrader til et understøttet abonnement for at bruge adminroller."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Du kan ikke ændre rollen som organisationsadmin, mens du er logget ind som en anden bruger. Log ind på din egen konto for at ændre den."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Du kan ikke ændre dine egne roller. Bed en anden administrator om at ændre dem."
+        "Du kan ikke ændre dine egne roller. Bed en anden admin om at ændre dem."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Du vil kunne tildele roller når brugeren har accepteret invitationen."
+        "Du vil kunne tildele roller, når brugeren har accepteret invitationen."
       ]
     },
     "Validation": {
@@ -5160,21 +5755,21 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problem med wallet"
+        "Problem med Wallet"
       ]
     },
     "Warning": {
       "Connection is taking longer than expected": [
-        "Opretning af forbindelsen tager længere tid end forventet"
+        "Forbindelsen tager længere tid end forventet"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Fejlrapporter er ikke end-to-end krypterede. Send derfor ikke følsomme oplysninger."
+        "Rapporter er ikke end-to-end-krypterede. Send derfor ikke følsomme oplysninger."
       ],
       "Trying another route…": [
         "Prøver en anden rute..."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Vi er desværre ikke online i øjeblikket. Udfyld venligst formularen nedenfor for at beskrive dit problem. Så vil vi se på det og vende tilbage, når vi er tilbage online."
+        "Vi er desværre ikke online i øjeblikket. Udfyld formularen nedenfor for at beskrive dit problem. Så vil vi se på det og vende tilbage, når vi er tilbage online."
       ]
     }
   }

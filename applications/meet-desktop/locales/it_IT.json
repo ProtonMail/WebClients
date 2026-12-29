@@ -12,10 +12,10 @@
         "Dimensione attuale"
       ],
       "Clear application data": [
-        "Cancella i dati dell'applicazione"
+        "Pulisci i dati dell'applicazione"
       ],
       "Close Window": [
-        "Chiudi Finestra"
+        "Chiudi finestra"
       ],
       "Copy": [
         "Copia"
@@ -36,7 +36,7 @@
         "Nascondi altri"
       ],
       "Minimize": [
-        "Minimizza"
+        "Riduci a icona"
       ],
       "Paste": [
         "Incolla"
@@ -45,10 +45,10 @@
         "Incolla e abbina stile"
       ],
       "Quit": [
-        "Chiudi"
+        "Esci"
       ],
       "Quit ${ MEET_APP_NAME }": [
-        "Chiudi ${ MEET_APP_NAME }"
+        "Esci da ${ MEET_APP_NAME }"
       ],
       "Redo": [
         "Ripeti"
@@ -57,7 +57,7 @@
         "Ricarica"
       ],
       "Select All": [
-        "Seleziona Tutto"
+        "Seleziona tutto"
       ],
       "Show All": [
         "Mostra tutto"
@@ -72,13 +72,13 @@
         "Avvia ${ MEET_APP_NAME } all'accesso"
       ],
       "Start Speaking": [
-        "Avvia riproduzione"
+        "Avvia lettura"
       ],
       "Stop Speaking": [
-        "Interrompi riproduzione"
+        "Interrompi lettura"
       ],
       "Toggle Developer Tools": [
-        "Apri gli strumenti di sviluppo"
+        "Attiva/Disattiva gli strumenti di sviluppo"
       ],
       "Toggle Full Screen": [
         "Attiva/disattiva schermo intero"
@@ -106,7 +106,7 @@
         "Annulla"
       ],
       "Clear application data": [
-        "Cancella i dati dell'applicazione"
+        "Pulisci i dati dell'applicazione"
       ],
       "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
         "Questa operazione rimuove tutti i dati associati all'app. L'app verrà chiusa e dovrai accedere di nuovo per utilizzarla."
@@ -131,7 +131,7 @@
     },
     "Error dialog": {
       "Due to an error, the app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "A causa di un errore, l'app verrà chiusa. Prova a eseguirlo nuovamente e, se il problema persiste, contattaci. Le informazioni sull'errore sono reperibili nel registro dell'applicazione."
+        "A causa di un errore, l'app verrà chiusa. Prova a eseguirla nuovamente e, se il problema persiste, contattaci. Le informazioni sull'errore sono reperibili nel log dell'applicazione."
       ],
       "Unexpected error": [
         "Si è verificato un errore imprevisto"
@@ -192,7 +192,7 @@
         "Chiudi"
       ],
       "Display ${ screenNumber }": [
-        "Visualizza ${ screenNumber }"
+        "Schermo ${ screenNumber }"
       ],
       "Entire screen": [
         "Schermo intero"
@@ -216,7 +216,7 @@
         "Condividi l'audio di sistema"
       ],
       "Share your screen": [
-        "Condividi il tuo schermo"
+        "Condividi lo schermo"
       ],
       "Show advanced options": [
         "Mostra opzioni avanzate"
@@ -225,7 +225,7 @@
         "I partecipanti potranno vedere solo quest'applicazione, anche se cambi finestra."
       ],
       "Viewers see your entire screen, including apps and notifications.": [
-        "I partecipanti potranno vedere il tuo schermo, incluse app e notifiche."
+        "I partecipanti potranno vedere l'intero schermo, incluse app e notifiche."
       ]
     },
     "Unload warning": {
@@ -244,10 +244,10 @@
     },
     "Update prompt": {
       "${ MEET_APP_NAME } update": [
-        "Aggiorna ${ MEET_APP_NAME }"
+        "Aggiornamento di ${ MEET_APP_NAME }"
       ],
       "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
-        "È stata scaricata una nuova versione di ${ MEET_APP_NAME }. Riavvia l'applicazione per installare gli aggiornamenti."
+        "È stata scaricata una nuova versione di ${ MEET_APP_NAME }. Riavvia l'applicazione per applicare gli aggiornamenti."
       ],
       "Later": [
         "Più tardi"

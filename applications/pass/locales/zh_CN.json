@@ -4,26 +4,6 @@
     "language": "zh_CN"
   },
   "contexts": {
-    "Account Settings - Info": {
-      "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 ${ remainingCount } 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 1 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到潜在的 ${ name } 泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
-      ],
-      "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的信息至少涉及一次数据泄露。请开启 ${ DARK_WEB_MONITORING_NAME } 查看详情并采取措施。${ link }"
-      ]
-    },
     "Action": {
       "Accept": [
         "接受"
@@ -87,9 +67,6 @@
       ],
       "Advanced options": [
         "高级选项"
-      ],
-      "Apply lifetime coupon code": [
-        "使用终身优惠券代码"
       ],
       "Authenticate": [
         "身份验证"
@@ -193,9 +170,6 @@
       "Copy email": [
         "复制电子邮件"
       ],
-      "Copy expiration date": [
-        "复制到期日期"
-      ],
       "Copy forwarding address": [
         "复制转发地址"
       ],
@@ -213,9 +187,6 @@
       ],
       "Copy password": [
         "复制密码"
-      ],
-      "Copy security code": [
-        "复制安全代码"
       ],
       "Copy to clipboard": [
         "复制到剪贴板"
@@ -381,9 +352,6 @@
       ],
       "Generating secure link...": [
         "正在生成安全链接..."
-      ],
-      "Get ${ PASS_APP_NAME }": [
-        "开通 ${ PASS_APP_NAME }"
       ],
       "Get mobile and desktop apps": [
         "获取移动端和桌面端应用"
@@ -772,9 +740,6 @@
       "Try again": [
         "重试"
       ],
-      "Try again.": [
-        "重试."
-      ],
       "Try for free": [
         "免费试用"
       ],
@@ -949,9 +914,6 @@
       "Keep your info more secure and private with these guides and tips.": [
         "使用这些指南和技巧，让您的信息更安全、更私密。"
       ],
-      "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "我们的顶尖安全体系，由人工智能技术驱动，专为寻求高标准安全防护的用户而生。${ learnMoreLink }"
-      ],
       "Set up 2FA for more security": [
         "设置 2FA 以获得更多安全"
       ],
@@ -1022,9 +984,6 @@
       "A biometric unlock check is already in progress.": [
         "生物识别解锁检查正在进行中。"
       ],
-      "A desktop unlock check is already in progress.": [
-        "桌面解锁检查正在进行中。"
-      ],
       "A domain ownership must be verified first.": [
         "必须首先验证域名所有权。"
       ],
@@ -1039,9 +998,6 @@
       ],
       "An error occurred while resuming your session": [
         "恢复会话时发生错误"
-      ],
-      "Authentication error": [
-        "认证错误"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
         "身份验证失败。请确认您的 ${ BRAND_NAME } 密码以继续导出"
@@ -1210,9 +1166,6 @@
       ],
       "Failed to delete the mailbox": [
         "删除邮箱失败"
-      ],
-      "Failed to edit user's access.": [
-        "修改用户权限失败。"
       ],
       "Failed to load access tokens": [
         "无法加载访问令牌"
@@ -1409,9 +1362,6 @@
       "Secure link could not be opened.": [
         "无法打开安全链接。"
       ],
-      "Servers are unreachable. Please try unlocking ${ PASS_SHORT_APP_NAME } in a few minutes.": [
-        "服务器暂时无法访问。请在几分钟后重试解锁 ${ PASS_SHORT_APP_NAME }。"
-      ],
       "Settings update failed": [
         "设置更新失败"
       ],
@@ -1444,9 +1394,6 @@
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
         "${ PASS_APP_NAME } 电脑版应处于登录状态！"
-      ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
       ],
       "The session has expired. Please sign in again.": [
         "登录状态已过期，请重新登录。"
@@ -1642,9 +1589,6 @@
       ],
       "${ count } view": [
         "${ count } 次查看"
-      ],
-      "${ count }/${ maxReads } view": [
-        "${ count }/${ maxReads } 视图"
       ],
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount } 已转发"
@@ -1905,7 +1849,7 @@
         "已复制到剪贴板"
       ],
       "Copied to clipboard (expires in ${ timeoutDurationHumanReadable })": [
-        "已复制到剪贴板（将在 ${ timeoutDurationHumanReadable } 后过期）"
+        "已复制到剪贴板（将在 ${ timeoutDurationHumanReadable } 过期）"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
         "复制下方的 Markdown 并将其发送给您的 AI 代理。注意，令牌仅显示一次！"
@@ -1955,9 +1899,6 @@
       "Didn't receive the code?": [
         "没有收到验证码？"
       ],
-      "Disabling auto-lock": [
-        "禁用自动锁定"
-      ],
       "Disabling auto-lock failed": [
         "禁用自动锁定失败"
       ],
@@ -1996,9 +1937,6 @@
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
         "发送到别名的邮件会转发到您的邮箱。一个别名可以拥有多个邮箱：这对您和朋友共享一个别名非常有用。"
-      ],
-      "Emptying trash...": [
-        "正在清空回收站..."
       ],
       "Enable ${ PASS_SHORT_APP_NAME } beta": [
         "启用 ${ PASS_SHORT_APP_NAME } 测试版"
@@ -2103,7 +2041,7 @@
         "全量数据同步以提升应用性能，感谢您的耐心等待。"
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
-        "生成的密码将会保留${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS }周。"
+        "生成的密码将在 ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 周内存储。"
       ],
       "Get the most out of ${ PASS_APP_NAME } by creating a vault for each team or project.": [
         "为每个团队或项目创建独立保险库，充分发掘 ${ PASS_APP_NAME } 的价值。"
@@ -2116,9 +2054,6 @@
       ],
       "High Priority": [
         "首要优先顺序"
-      ],
-      "How does monitoring work?": [
-        "监测原理是什么？"
       ],
       "Identity confirmed": [
         "身份已确认"
@@ -2229,7 +2164,7 @@
         "退出任何现有会话："
       ],
       "Logging you out...": [
-        "正在退出账户..."
+        "正在将您注销..."
       ],
       "Low Priority": [
         "较低优先顺序"
@@ -2304,7 +2239,7 @@
         "不推荐"
       ],
       "Offline mode": [
-        "脱机模式"
+        "离线模式"
       ],
       "Offline mode could not be enabled at the moment": [
         "暂时无法启用脱机模式"
@@ -2486,9 +2421,6 @@
       "Press Enter to copy": [
         "按回车键以复制"
       ],
-      "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "由 ${ PROTON_SENTINEL_LINK }（我们的高级账户保护方案）提供保护"
-      ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
         "按字段排序（标题优先，然后是用户名或邮箱、网站、备注）和匹配精度（精确匹配、开头匹配、包含匹配）。"
       ],
@@ -2533,9 +2465,6 @@
       ],
       "Restoring items from trash": [
         "正在从回收站中恢复项目"
-      ],
-      "Restoring trashed items...": [
-        "正在还原回收站中的项目..."
       ],
       "Scan to download": [
         "扫描以下载"
@@ -2656,9 +2585,6 @@
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
         "导出的文件将使用 PGP 加密，需要一个强大的口令。"
-      ],
-      "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "使用 ${ PASS_APP_NAME } 时需要输入额外密码。它是 ${ BRAND_NAME } 密码之外的附加密码。"
@@ -2795,9 +2721,6 @@
       "Updated item": [
         "已更新项目"
       ],
-      "Updating vault organization...": [
-        "正在更新保险库组织..."
-      ],
       "Upgrade Now to Unlock Premium Features": [
         "立即升级以解锁高级功能"
       ],
@@ -2809,9 +2732,6 @@
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "升级您的套餐即可创建访问令牌并通过编程方式使用 ${ PASS_APP_NAME }。"
-      ],
-      "User's access removed": [
-        "用户权限已被撤销"
       ],
       "User's access successfully updated": [
         "用户访问权限成功更新"
@@ -2918,9 +2838,6 @@
       "You may need to grant accessibility permission to ${ PASS_APP_NAME }.": [
         "您可能需要授予 ${ PASS_APP_NAME } 辅助功能权限。"
       ],
-      "You need a vault with edit permission before you can import items.": [
-        "在导入项目之前，您需要拥有一个具备编辑权限的加密库。"
-      ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
         "由于您所在的群组 ${ groupName } 的访问权限已被移除，您不再能够访问某些保险库或项目。"
       ],
@@ -2968,9 +2885,6 @@
       ],
       "Your files will be encrypted and then saved": [
         "文件会加密保存"
-      ],
-      "Your information was found on ${ displayedDate }": [
-        "您的信息在 ${ displayedDate } 找到"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "您的组织要求您确保您对 ${ PASS_APP_NAME }的访问"
@@ -3029,9 +2943,6 @@
       ],
       "${ repliedCount } reply": [
         "${ repliedCount } 回复"
-      ],
-      "${ secureLinksCount } secure link": [
-        "${ secureLinksCount }安全链接"
       ],
       "${ usageCount } login": [
         "${ usageCount } 登录项目"
@@ -3224,9 +3135,6 @@
       ],
       "Choose unlock method": [
         "选择解锁方式"
-      ],
-      "Choose your preferred look and feel.": [
-        "请选择您喜欢的外观"
       ],
       "City": [
         "城市"
@@ -3562,7 +3470,7 @@
         "IP 地址"
       ],
       "Issuing Authority": [
-        "签发机关"
+        "颁发机构"
       ],
       "Issuing Country": [
         "签发国家/地区"
@@ -3745,7 +3653,7 @@
         "备注"
       ],
       "Offline mode": [
-        "脱机模式"
+        "离线模式"
       ],
       "Old-New": [
         "旧 - 新"
@@ -3997,7 +3905,7 @@
         "SSH 密钥"
       ],
       "SSN": [
-        "社会保险号码（SSN）"
+        "社会保险号码 (SSN)"
       ],
       "Starts with": [
         "开头为"
@@ -4075,7 +3983,7 @@
         "总导入项目数： "
       ],
       "Total items: ": [
-        "总计： "
+        "总计："
       ],
       "TOTP": [
         "TOTP"
@@ -4785,9 +4693,6 @@
       ]
     },
     "Title": {
-      "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } 个地址"
-      ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
@@ -4974,9 +4879,6 @@
       "Enter coupon code": [
         "输入优惠券代码"
       ],
-      "Enter your ${ BRAND_NAME } password": [
-        "输入您的${ BRAND_NAME }密码"
-      ],
       "Enter your backup password": [
         "输入您的备份密码"
       ],
@@ -4997,9 +4899,6 @@
       ],
       "Get mobile and desktop apps": [
         "获取移动和桌面应用"
-      ],
-      "Get Started": [
-        "立即体验"
       ],
       "Hidden vaults": [
         "隐藏保险库"
@@ -5063,9 +4962,6 @@
       ],
       "Manage vault access": [
         "管理保险库访问"
-      ],
-      "Mark as resolved?": [
-        "标记为已解决?"
       ],
       "Member limit": [
         "成员上限"
@@ -5331,9 +5227,6 @@
       "Visible vaults": [
         "可视化保险库"
       ],
-      "Want to learn more?": [
-        "想详细了解？"
-      ],
       "Weak password": [
         "弱密码"
       ],
@@ -5370,16 +5263,8 @@
       "Your vault is empty": [
         "您的保险库是空的"
       ],
-      "Your welcome gift": [
-        "您的新人礼包"
-      ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "您将永久删除 ${ aliasCount } 个别名。"
-      ]
-    },
-    "Title_cloned_item": {
-      "copy": [
-        "复制"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5552,9 +5437,6 @@
       "Extra password should have at least 8 characters": [
         "额外密码至少要有 8 个字符"
       ],
-      "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "自动填充失败，请确保 ${ PASS_APP_NAME } 具有必要的权限并重试 (${ error })。"
-      ],
       "Failed to load breaches.": [
         "加载泄露信息失败"
       ],
@@ -5605,9 +5487,6 @@
       ],
       "No results": [
         "未找到任何结果"
-      ],
-      "No secure links matching": [
-        "没有匹配的安全连接"
       ],
       "No shared items matching": [
         "没有匹配的共享项目"

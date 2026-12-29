@@ -6,19 +6,19 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Обнаружены ${ name } и ${ remainingCount } других потенциальных утечек. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
+        "Обнаружены ${ name } и другие потенциальные утечки, их количество — ${ remainingCount }. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Обнаружена ${ name } и еще 1 потенциальная утечка. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
+        "Обнаружены ${ name } и ещё 1 потенциальная утечка. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Обнаружена потенциальная утечка данных ${ name }. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
+        "Обнаружена потенциальная утечка ${ name }. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "Обнаружена потенциальная утечка из ${ name }. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Обнаружена потенциальная утечка с ${ name }. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
+        "Обнаружена потенциальная утечка из ${ name }. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "Ваша информация была обнаружена как минимум в одной утечке данных. Включите ${ DARK_WEB_MONITORING_NAME }, чтобы просмотреть информацию и принять меры. ${ link }"
@@ -38,7 +38,7 @@
         "Аккаунт"
       ],
       "Account settings": [
-        "Настройки учётной записи"
+        "Настройки аккаунта"
       ],
       "Add": [
         "Добавить"
@@ -68,7 +68,7 @@
         "Добавить почтовый ящик"
       ],
       "Add more": [
-        "И ещё"
+        "Добавить ещё"
       ],
       "Add new item": [
         "Добавить новый элемент"
@@ -83,13 +83,13 @@
         "Панель администратора"
       ],
       "Advanced": [
-        "Продвинутые"
+        "Дополнительно"
       ],
       "Advanced options": [
         "Расширенные настройки"
       ],
       "Apply lifetime coupon code": [
-        "Применить пожизненный код купона"
+        "Применить код пожизненного купона"
       ],
       "Authenticate": [
         "Аутентификация"
@@ -128,13 +128,13 @@
         "Изменить"
       ],
       "Change email": [
-        "Изменить e-mail"
+        "Изменить электронную почту"
       ],
       "Check DNS": [
-        "Проверить DNS-"
+        "Проверить DNS"
       ],
       "Check settings": [
-        "Проверьте настройки"
+        "Проверить настройки"
       ],
       "Choose a file or drag it here": [
         "Выберите файл или перетащите его сюда"
@@ -142,8 +142,14 @@
       "Clear": [
         "Очистить"
       ],
+      "Clear item type filter": [
+        "Очистить фильтр по типу элемента"
+      ],
       "Clear search": [
         "Очистить поиск"
+      ],
+      "Clear sort filter": [
+        "Очистить фильтр сортировки"
       ],
       "Close": [
         "Закрыть"
@@ -156,6 +162,9 @@
       ],
       "Collapse": [
         "Свернуть"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "Свернуть оповещения Pass Monitor"
       ],
       "Confirm": [
         "Подтвердить"
@@ -170,7 +179,7 @@
         "Продолжить"
       ],
       "Continue offline": [
-        "Продолжить оффлайн"
+        "Продолжить офлайн"
       ],
       "Copy": [
         "Копировать"
@@ -182,7 +191,7 @@
         "Скопировать номер карты"
       ],
       "Copy email": [
-        "Скопировать эл. почту"
+        "Скопировать адрес электронной почты"
       ],
       "Copy expiration date": [
         "Скопировать срок действия"
@@ -263,7 +272,7 @@
         "Создать хранилище"
       ],
       "Creating vault": [
-        "Сохранение хранилища"
+        "Создание хранилища"
       ],
       "Custom section": [
         "Пользовательский раздел"
@@ -293,7 +302,7 @@
         "Удалить хранилище"
       ],
       "Deselect": [
-        "Снять выделение"
+        "Отменить выбор"
       ],
       "Disable alias": [
         "Отключить псевдоним"
@@ -309,6 +318,9 @@
       ],
       "Dismiss": [
         "Отклонить"
+      ],
+      "Dismiss notification": [
+        "Отклонить уведомление"
       ],
       "Do not show again": [
         "Больше не показывать"
@@ -338,7 +350,7 @@
         "Изменить"
       ],
       "Edit vault": [
-        "Редактировать хранилище"
+        "Изменить хранилище"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Включить ${ DARK_WEB_MONITORING_NAME }"
@@ -352,8 +364,11 @@
       "Expand": [
         "Развернуть"
       ],
+      "Expand Pass Monitor alerts": [
+        "Развернуть оповещения Pass Monitor"
+      ],
       "Export": [
-        "Экспорт"
+        "Экспортировать"
       ],
       "Fill password": [
         "Заполнить пароль"
@@ -368,7 +383,7 @@
         "Сгенерировать защищенную ссылку"
       ],
       "Generated passwords": [
-        "Generated passwords"
+        "Сгенерированные пароли"
       ],
       "Generating secure link...": [
         "Создание защищенной ссылки..."
@@ -391,6 +406,9 @@
       "Go back": [
         "Назад"
       ],
+      "Go to today": [
+        "Перейти к сегодняшнему дню"
+      ],
       "Got it": [
         "Понятно"
       ],
@@ -401,7 +419,7 @@
         "Скрыть пароли"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
-        "Как экспортировать или данные из${ PROVIDER_INFO_MAP[form.values.provider].title }?"
+        "Как экспортировать данные из ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
       ],
       "How to use ${ PASS_APP_NAME }": [
         "Как использовать ${ PASS_APP_NAME }"
@@ -428,7 +446,7 @@
         "Пригласить других"
       ],
       "Join our Reddit": [
-        "Присоединяйтесь к нам на Reddit"
+        "Присоединиться к нам на Reddit"
       ],
       "Join shared vault": [
         "Присоединиться к общему хранилищу"
@@ -479,10 +497,10 @@
         "Управлять доступом к хранилищу"
       ],
       "Manually sync your data": [
-        "Синхронизировать ваши данные вручную"
+        "Синхронизировать данные вручную"
       ],
       "Mark as resolved": [
-        "Отметить как устраненную"
+        "Пометить как устранённую"
       ],
       "Maximum views": [
         "Максимум просмотров"
@@ -527,13 +545,13 @@
         "Нет"
       ],
       "No expired links": [
-        "Ссылок с испеченным срока действия нет"
+        "Ссылок с истёкшим сроком действия нет"
       ],
       "Not now": [
         "Не сейчас"
       ],
       "OK": [
-        "OK"
+        "ОК"
       ],
       "Open item": [
         "Открыть элемент"
@@ -545,7 +563,7 @@
         "Открыть список выбора платформы"
       ],
       "Open the browser again": [
-        "Откройте браузер снова"
+        "Открыть браузер снова"
       ],
       "Organize vaults": [
         "Управление хранилищами"
@@ -584,7 +602,7 @@
         "Перегенерировать"
       ],
       "Reject": [
-        "Отказать"
+        "Отклонить"
       ],
       "Reject invitation": [
         "Отклонить приглашение"
@@ -600,6 +618,9 @@
       ],
       "Remove all expired links (${ inactiveLinkCount })": [
         "Удалить все ссылки с истекшим сроком действия (${ inactiveLinkCount })"
+      ],
+      "Remove expiration date": [
+        "Удалить срок действия"
       ],
       "Remove link": [
         "Удалить ссылку"
@@ -620,7 +641,7 @@
         "Повторно отправить код"
       ],
       "Resend code (in ${ remaining }s)": [
-        "Повторно отправить код (в ${ remaining }с)"
+        "Повторно отправить код (через ${ remaining } с.)"
       ],
       "Resend invitation": [
         "Отправить повторное приглашение"
@@ -650,13 +671,16 @@
         "Повторить"
       ],
       "Right click and download this CSV": [
-        "Щелкните правой кнопкой мыши и загрузите этот CSV"
+        "Щёлкните правой кнопкой мыши и скачайте этот CSV"
       ],
       "Save": [
         "Сохранить"
       ],
       "Saving": [
         "Сохранение"
+      ],
+      "Scan QR code from the current page": [
+        "Сканировать QR-код с текущей страницы"
       ],
       "Section name": [
         "Название раздела"
@@ -679,11 +703,17 @@
       "Set access level": [
         "Установить уровень доступа"
       ],
+      "Set expiration": [
+        "Установить срок действия"
+      ],
       "Set expiration time": [
-        "Установите срок действия"
+        "Установить срок действия"
       ],
       "Set extra password": [
         "Установить дополнительный пароль"
+      ],
+      "Set up offline access": [
+        "Настроить офлайн-доступ"
       ],
       "Setup 2FA": [
         "Настроить двухфакторную аутентификацию"
@@ -718,8 +748,11 @@
       "Show more": [
         "Показать больше"
       ],
+      "Show passwords": [
+        "Показать пароли"
+      ],
       "Sign in in the app instead": [
-        "Вместо этого войдите в приложение"
+        "Войти через приложение"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "Войти с ${ BRAND_NAME }"
@@ -773,7 +806,7 @@
         "Корзина"
       ],
       "Try again": [
-        "Попробовать снова"
+        "Повторить"
       ],
       "Try again.": [
         "Повторите попытку."
@@ -809,7 +842,7 @@
         "Улучшить сейчас"
       ],
       "Upgrade now to share with more people": [
-        "Улучшите тарифы сейчас, чтобы поделиться с большим количеством людей"
+        "Улучшите тариф сейчас, чтобы поделиться с большим количеством людей"
       ],
       "Use ${ label } theme": [
         "Использовать тему ${ label }"
@@ -830,7 +863,7 @@
         "Посмотреть историю"
       ],
       "View item history": [
-        "Посмотреть историю элементов"
+        "Посмотреть историю элемента"
       ],
       "View older history": [
         "Просмотреть более раннюю историю"
@@ -839,7 +872,7 @@
         "С другими пользователями ${ BRAND_NAME }"
       ],
       "Write us on X/Twitter": [
-        "Напишите нам в X/Twitter"
+        "Написать нам в X/Twitter"
       ],
       "Yes": [
         "Да"
@@ -853,7 +886,7 @@
         "Активность"
       ],
       "Activity details could not be loaded.": [
-        "Не удалось загрузить подробности активности."
+        "Не удалось загрузить информацию об активности."
       ],
       "Folder": [
         "Папка"
@@ -871,6 +904,14 @@
     "Browser": {
       "${ appName } Desktop application": [
         "Приложение ${ appName } для ПК"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "При перемещении элемента в другое хранилище его защищённые ссылки будут стёрты.",
+        "При перемещении элементов в другое хранилище их защищённые ссылки будут стёрты.",
+        "При перемещении элементов в другое хранилище их защищённые ссылки будут стёрты.",
+        "При перемещении элементов в другое хранилище их защищённые ссылки будут стёрты."
       ]
     },
     "Button": {
@@ -892,38 +933,47 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "ещё ${ count }",
+        "ещё ${ count }",
+        "ещё ${ count }",
+        "ещё ${ count }"
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } доступен с ${ unlimited }. Улучшите тариф для немедленного доступа."
+        "${ DARK_WEB_MONITORING_NAME } доступен в тарифе ${ unlimited }. Улучшите тариф для немедленного доступа."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } доступен в платном тарифе. Улучшите тариф, чтобы получить немедленный доступ."
+        "${ DARK_WEB_MONITORING_NAME } доступен на платном тарифе. Улучшите тариф, чтобы получить немедленный доступ."
       ],
       "${ total } other login uses the same password": [
         "${ total } другое имя пользователя использует тот же пароль",
-        "${ total } других имен пользователей используют тот же пароль",
-        "${ total } других имен пользователей используют тот же пароль",
-        "${ total } других имен пользователей используют тот же пароль"
+        "${ total } других имени пользователя используют тот же пароль",
+        "${ total } других имён пользователей используют тот же пароль",
+        "${ total } других имени пользователя используют тот же пароль"
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
-        "Двухфакторная идентификация добавляет еще один уровень безопасности к вашим именам пользователей. ${ PASS_APP_NAME } делает двухфакторную идентификацию проще, сохраняя и автоматически заполняя ваши коды двухфакторной идентификации."
+        "2FA добавляет ещё один уровень безопасности к вашим именам пользователей. ${ PASS_APP_NAME } делает 2FA проще, сохраняя и автоматически заполняя ваши коды 2FA."
       ],
       "Add the following CNAME DNS records to your domain.": [
         "Добавьте следующие записи DNS CNAME к вашему домену."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "Добавьте следующую запись MX DNS к вашему домену. Обратите внимание, что в конце целевых адресов есть точка (.). Если ваш регистратор домена не разрешает эту точку, удалите ее при добавлении записи DNS."
+        "Добавьте следующую запись MX DNS к вашему домену. Обратите внимание, что в конце целевых адресов есть точка (.). Если ваш регистратор домена не разрешает эту точку, удалите её при добавлении записи DNS."
       ],
       "Add the following TXT DNS record to your domain.": [
         "Добавьте следующую запись TXT DNS к вашему домену."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
-        "Псевдоним электронной почты работает так же, как и адрес электронной почты, но при этом уменьшает количество спама и сохраняет в тайне ваш реальный адрес электронной почты и вашу личность."
+        "Псевдоним электронной почты работает так же, как и адрес электронной почты, но при этом уменьшает количество спама и сохраняет в тайне ваш реальный адрес электронной почты и ваши личные данные."
       ],
       "Change these passwords immediately": [
         "Немедленно смените эти пароли"
       ],
       "Change your passwords": [
-        "Измените ваши пароли"
+        "Измените пароли"
+      ],
+      "Check if you're reusing passwords": [
+        "Проверьте, нет ли повторяющихся паролей"
       ],
       "Check if your passwords have been exposed": [
         "Проверьте, не раскрыты ли ваши пароли"
@@ -932,13 +982,13 @@
         "Проверка ${ compromised.progress.completed } из ${ compromised.progress.total }"
       ],
       "Create unique passwords": [
-        "Создать уникальный пароль"
+        "Создайте уникальные пароли"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM } - это метод аутентификации электронной почты, предназначенный для предотвращения подделки писем. Настоятельно рекомендуется настроить DKIM, чтобы снизить вероятность попадания ваших писем в папку «Спам» получателя."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM } — это метод аутентификации электронной почты, предназначенный для предотвращения спуфинга писем. Настоятельно рекомендуется настроить DKIM, чтобы снизить вероятность попадания ваших писем в папку «Спам» получателя."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } предназначен для защиты домена от несанкционированного использования, известного как подделка электронной почты. Построенная на основе SPF и DKIM, политика DMARC указывает принимающему почтовому серверу, что делать, если ни один из этих методов аутентификации не проходит."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } предназначен для защиты домена от несанкционированного использования, известного как спуфинг электронной почты. Построенная на основе SPF и DKIM, политика DMARC указывает принимающему почтовому серверу, что делать, если ни один из этих методов аутентификации не проходит."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "Получите уведомление о том, что ваш адрес электронной почты, пароль или другие личные данные подверглись утечке."
@@ -950,31 +1000,31 @@
         "Если вы используете поддомен, например subdomain.domain.com, вам нужно использовать ${ domainKeyExampleSubdomain } в качестве домена. То есть, если вашим доменом является mail.domain.com, в качестве домена следует ввести ${ domainKeyExampleMail }."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
-        "Если вы используете Cloudflare, убедитесь, что не выбрали опцию Proxy."
+        "Если вы используете Cloudflare, убедитесь, что опция «Прокси» не выбрана."
       ],
       "Keep your info more secure and private with these guides and tips.": [
-        "Обеспечьте защищенность и конфиденциальность своей информации с помощью этих руководств и советов."
+        "Сделайте информацию более защищённой и конфиденциальной с помощью этих руководств и советов."
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "Наше передовое средство безопасности на основе искусственного интеллекта, предназначенное для пользователей, желающих обеспечить надежную защиту своих учетных записей. ${ learnMoreLink }"
+        "Наше передовое средство безопасности на основе искусственного интеллекта, предназначенное для пользователей, желающих обеспечить повышенную защиту своих аккаунтов. ${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
-        "Настройте двухфакторную идентификацию для повышения безопасности"
+        "Настройте двухфакторную аутентификацию для повышения безопасности"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
         "Некоторые регистраторы DNS могут потребовать полный путь к записи, в этом случае используйте ${ domain } в качестве значения домена."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "Некоторые регистраторы доменов (Namecheap, Cloudflare и др.) также могут использовать @ для корневого домена."
+        "Некоторые регистраторы доменов (Namecheap, Cloudflare и другие) также могут использовать @ для корневого домена."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF ${ WIKIPEDIA_LINK_SPF } - это метод проверки подлинности электронной почты, предназначенный для обнаружения подделки адреса отправителя во время доставки письма. Настройка SPF настоятельно рекомендуется для снижения вероятности попадания ваших писем в папку «Спам» получателя."
+        "SPF ${ WIKIPEDIA_LINK_SPF } — это метод аутентификации электронной почты, предназначенный для обнаружения подделки адреса отправителя во время доставки письма. Настройка SPF настоятельно рекомендуется для снижения вероятности попадания ваших писем в папку «Спам» получателя."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Начните отслеживать утечки данных, связанные с аккаунтами, созданными с помощью вашего адреса электронной почты и псевдонимов hide-my-email."
+        "Начните мониторинг утечек данных, связанных с аккаунтами, созданными с помощью вашего адреса электронной почты и псевдонимов hide-my-email."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
-        "Темная паутина - это скрытая часть Интернета, где можно купить и продать украденную персональную информацию, например, личные данные."
+        "Тёмная паутина — это скрытая часть интернета, где можно купить и продать украденную персональную информацию, например, личные данные."
       ],
       "These items remain at risk": [
         "Эти элементы остаются под угрозой"
@@ -986,22 +1036,22 @@
         "Этот аккаунт уязвим, посетите службу и смените пароль."
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
-        "Этот логин обнаружен в утечке данных. Перейдите на сайт сервиса и смените пароль."
+        "Этот пароль для входа обнаружен в утечке данных. Перейдите на сайт сервиса и смените пароль."
       ],
       "This login uses the same password as another item.": [
         "Этот логин использует тот же пароль, что и другой элемент."
       ],
       "This service offers 2FA. Enable it for added account security.": [
-        "Эта служба предлагает двухфакторную аутентификацию. Включите ее, чтобы обеспечить дополнительную безопасность аккаунта."
+        "Эта служба предлагает двухфакторную аутентификацию. Включите её, чтобы обеспечить дополнительную безопасность аккаунта."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Чтобы проверить право собственности на домен, добавьте следующую запись TXT. Некоторые регистраторы доменов (Namecheap, Cloudflare и т. д.) могут использовать @ для корневого домена."
+        "Чтобы проверить право собственности на домен, добавьте следующую запись TXT. Некоторые регистраторы доменов (Namecheap, Cloudflare и другие) могут использовать @ для корневого домена."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Разблокируйте расширенные функции безопасности и подробные журналы для защиты вашего присутствия в Интернете."
+        "Разблокируйте расширенные функции безопасности и подробные журналы для защиты вашего присутствия в интернете."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "С помощью ${ PASS_SHORT_APP_NAME } Monitor вы сможете опережать угрозы, получая мгновенные уведомления о том, что ваши учетные данные раскрыты. Разблокируйте расширенные функции безопасности и подробные журналы, чтобы защитить свое присутствие в Интернете."
+        "С помощью ${ PASS_SHORT_APP_NAME } Monitor вы сможете опережать угрозы, получая мгновенные уведомления в случае компрометации ваших учётных данных. Разблокируйте расширенные функции безопасности и подробные журналы, чтобы защитить своё присутствие в интернете."
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
         "Ваши адреса электронной почты стали известны как минимум в одном случае утечки данных."
@@ -1016,8 +1066,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "Не удалось вовремя получить ответ от ${ PASS_APP_NAME }."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } не отвечает."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
-        "${ provider } не может быть обработан. ${ errorDetail }"
+        "Не удалось разобрать файл ${ provider }. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Проверка биометрической разблокировки уже выполняется."
       ],
       "A desktop unlock check is already in progress.": [
         "Проверка разблокировки на компьютере уже выполняется."
@@ -1029,7 +1088,7 @@
         "В данный момент псевдоним не может быть обновлен. Повторите попытку позже"
       ],
       "Alias options could not be resolved": [
-        "Параметры псевдонима не могут быть определены"
+        "Не удалось определить параметры псевдонима"
       ],
       "An error occured during the import process": [
         "Произошла ошибка во время процесса импорта"
@@ -1059,10 +1118,10 @@
         "Биометрическая аутентификация не удалась."
       ],
       "Biometric lock credentials do not match.": [
-        "Учетные данные биометрической блокировки не совпадают."
+        "Учётные данные биометрической блокировки не совпадают."
       ],
       "Biometric lock credentials not found.": [
-        "Учетные данные биометрической блокировки не найдены."
+        "Учётные данные биометрической блокировки не найдены."
       ],
       "Biometric lock is not configured.": [
         "Биометрическая блокировка не настроена."
@@ -1073,38 +1132,41 @@
       "Cannot send invitation at the moment": [
         "Невозможно отправить приглашение в данный момент",
         "Невозможно отправить приглашения в данный момент",
-        "Невозможно отправить приглашения в данный момент",
+        "Невозможно отправить приглашений в данный момент",
         "Невозможно отправить приглашения в данный момент"
       ],
       "Cannot send invitations at the moment": [
-        "Не могу отправлять приглашения в данный момент"
+        "Невозможно отправить приглашения в данный момент"
       ],
       "Could not confirm this invite at the moment": [
-        "Не могу подтвердить приглашение в данный момент."
+        "Не удалось подтвердить это приглашение в данный момент."
       ],
       "Could not leave item.": [
-        "Не удалось покинуть элемент"
+        "Не удалось покинуть элемент."
       ],
       "Could not leave vault.": [
         "Не удалось покинуть хранилище."
       ],
       "Could not load recommendations at the moment.": [
-        "В данный момент не удается загрузить рекомендации."
+        "В данный момент не удаётся загрузить рекомендации."
       ],
       "Could not open created vault": [
-        "Не могу открыть созданное хранилище"
+        "Не удалось открыть созданное хранилище"
       ],
       "Could not open invited vault": [
-        "Не могу открыть приглашенное хранилище"
+        "Не удалось открыть приглашённое хранилище"
       ],
       "Could not open updated vault": [
-        "Не могу открыть обновлённое хранилище"
+        "Не удалось открыть обновлённое хранилище"
       ],
       "Could not resolve share members": [
-        "Не удалось сопоставить членов общего доступа"
+        "Не удалось определить участников общего доступа"
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Не удалось получить приглашения пользователей для хранилища «${ vaultName }»."
+      ],
+      "Could not scan this page.": [
+        "Не удалось сканировать эту страницу."
       ],
       "Could not validate addresses at the moment.": [
         "Не удалось проверить адреса в данный момент."
@@ -1116,7 +1178,7 @@
         "В файле CSV отсутствуют ожидаемые заголовки: ${ missingHeaders }"
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "Сбой при расшифровке файл экспорта ${ PASS_APP_NAME }. ${ errorDetail }"
+        "Сбой при расшифровке файла экспорта ${ PASS_APP_NAME }. ${ errorDetail }"
       ],
       "Deleting item failed": [
         "Ошибка при удалении элемента"
@@ -1134,19 +1196,19 @@
         "Обнаружено ${ errors.length } повреждённых строк в csv"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Домен не может быть проверен. Пожалуйста, убедитесь, что вы добавили правильные записи DNS"
+        "Не удалось проверить домен. Убедитесь, что добавлены правильные записи DNS."
       ],
       "Editing item failed": [
-        "Ошибка при редактировании элемента"
+        "Не удалось изменить элемент"
       ],
       "Email is not valid": [
-        "Эл. почта недействительна"
+        "Некорректный адрес электронной почты"
       ],
       "Empty CSV file": [
         "Пустой файл CSV"
       ],
       "Emptying trash failed": [
-        "Ошибка при шифровании корзины"
+        "Не удалось очистить корзину"
       ],
       "Encrypted communication with ${ PASS_APP_NAME } desktop app failed.": [
         "Ошибка зашифрованного соединения с десктопным приложением ${ PASS_APP_NAME }."
@@ -1155,7 +1217,7 @@
         "Зашифрованный JSON не поддерживается"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Введите ваше имя пользователя без домена (@example.com)"
+        "Введите имя пользователя без домена (@example.com)."
       ],
       "Error reporting problem": [
         "Ошибка при сообщении о проблеме"
@@ -1236,13 +1298,13 @@
         "Не удалось загрузить настройки домена."
       ],
       "Failed to load item history": [
-        "Не удалось загрузить историю элементов"
+        "Не удалось загрузить историю элемента"
       ],
       "Failed to load token actions": [
         "Не удалось загрузить действия токена"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "Сбой при перемещении всех элементов из \"${ payload.content.name }\""
+        "Не удалось переместить все элементы из \"${ payload.content.name }\""
       ],
       "Failed to move folder": [
         "Не удалось переместить папку"
@@ -1254,7 +1316,7 @@
         "Не удалось переместить элементы в Корзину"
       ],
       "Failed to pin item": [
-        "Сбой при закреплении элемента"
+        "Не удалось закрепить элемент"
       ],
       "Failed to remove user's access.": [
         "Не удалось удалить доступ пользователя."
@@ -1284,13 +1346,13 @@
         "Не удалось синхронизировать псевдонимы"
       ],
       "Failed to transfer this vault's ownership.": [
-        "Сбой при передаче владения хранилищем."
+        "Не удалось передать право владения этим хранилищем."
       ],
       "Failed to unpin item": [
-        "Сбой при откреплении элемента"
+        "Не удалось открепить элемент"
       ],
       "Failed to update catch-all setting.": [
-        "Не удалось обновить настройки универсального домена."
+        "Не удалось обновить настройку универсального адреса."
       ],
       "Failed to update default domain": [
         "Не удалось обновить домен по умолчанию"
@@ -1303,6 +1365,9 @@
       ],
       "Failed to update folder": [
         "Не удалось обновить папку"
+      ],
+      "Failed to update members' access expiration.": [
+        "Не удалось обновить срок действия доступа участников."
       ],
       "Failed to update monitoring settings": [
         "Не удалось обновить настройки мониторинга"
@@ -1325,6 +1390,9 @@
       "Failed updating monitoring status for this email address": [
         "Не удалось обновить состояние мониторинга для этого адреса электронной почты"
       ],
+      "Failed updating monitoring status for this item": [
+        "Не удалось обновить статус мониторинга для этого элемента"
+      ],
       "File could not be parsed": [
         "Файл не может быть обработан"
       ],
@@ -1338,40 +1406,40 @@
         "Не удалось выполнить импорт для хранилища «${ vaultData.name }»: ${ errorMessage }"
       ],
       "Importing items failed": [
-        "Сбой импорта элементов"
+        "Не удалось импортировать элементы"
       ],
       "Inactive secure links could not be removed.": [
-        "Не удалось удалить неактивные защитные ссылки."
+        "Не удалось удалить неактивные защищенные ссылки."
       ],
       "Incorrect backup password. Please try again.": [
-        "Неверный пароль резервной копии. Попробуйте еще раз."
+        "Неверный резервный пароль. Повторите попытку."
       ],
       "Incorrect password. Please try again.": [
-        "Неверный пароль. Пожалуйста, попробуйте снова."
+        "Неверный пароль. Повторите попытку."
       ],
       "Incorrect second password. Please try again.": [
-        "Неверный второй пароль. Попробуйте еще раз."
+        "Неверный второй пароль. Повторите попытку."
       ],
       "Invalid password manager": [
         "Неверный менеджер паролей"
       ],
       "Invitation could not be accepted": [
-        "Приглашение не может быть принято"
+        "Не удалось принять приглашение"
       ],
       "Invitation could not be rejected": [
-        "Приглашение не может быть отклонено"
+        "Не удалось отклонить приглашение"
       ],
       "Item content cannot exceed 40KB": [
-        "Содержимое элемента не может превышать 40 Кбайт"
+        "Содержимое элемента не может превышать 40KB"
       ],
       "Item creation failed": [
-        "Ошибка при создании элемента"
+        "Не удалось создать элемент"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "LastPass экспортирует поврежденный CSV-файл, если любое поле содержит неожиданные запятые, кавычки или несколько строк"
+        "LastPass экспортирует повреждённый CSV-файл, если какое-либо из полей элементов содержит неожиданные запятые, кавычки или несколько строк"
       ],
       "Moving item failed": [
-        "Ошибка при перемещении элемента"
+        "Не удалось переместить элемент"
       ],
       "Name is required": [
         "Требуется имя"
@@ -1383,10 +1451,10 @@
         "Ошибка сети"
       ],
       "Not a valid number": [
-        "Номер недействителен"
+        "Некорректное число"
       ],
       "Passphrase is incorrect": [
-        "Неверная парольная фраза"
+        "Неверная кодовая фраза"
       ],
       "Passwords do not match": [
         "Пароли не совпадают"
@@ -1394,17 +1462,23 @@
       "PIN codes do not match": [
         "PIN-коды не совпадают"
       ],
+      "Regex invalid": [
+        "Неверное регулярное выражение"
+      ],
+      "Regex unsafe": [
+        "Небезопасное регулярное выражение"
+      ],
       "Request timed out": [
         "Время запроса истекло"
       ],
       "Requesting alias options failed": [
-        "Сбой при запросе параметров псевдонимов"
+        "Не удалось запросить параметры псевдонимов"
       ],
       "Restoring item failed": [
         "Ошибка при восстановлении элемента"
       ],
       "Restoring trashed items failed": [
-        "Сбой восстановления элементов из корзины."
+        "Не удалось восстановить элементы из корзины."
       ],
       "Secure link could not be created.": [
         "Не удалось создать защищенную ссылку."
@@ -1413,7 +1487,7 @@
         "Не удалось открыть защищенную ссылку."
       ],
       "Servers are unreachable. Please try unlocking ${ PASS_SHORT_APP_NAME } in a few minutes.": [
-        "Серверы недоступны. Пожалуйста, попробуйте разблокировать ${ PASS_SHORT_APP_NAME } через несколько минут."
+        "Серверы недоступны. Попробуйте разблокировать ${ PASS_SHORT_APP_NAME } через несколько минут."
       ],
       "Settings update failed": [
         "Ошибка при обновлении настроек"
@@ -1422,13 +1496,13 @@
         "Проверка подписи не удалась"
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
-        "Некоторые хранилища больше недоступны из-за сброса пароля. Восстановите ключи вашего аккаунта, чтобы вновь получить доступ. ${ reactivateLink }"
+        "Некоторые хранилища больше недоступны из-за сброса пароля. Повторно активируйте ключи аккаунта, чтобы снова получить доступ. ${ reactivateLink }"
       ],
       "Something went wrong": [
         "Что-то пошло не так"
       ],
       "Something went wrong. Please sign in again.": [
-        "Что-то пошло не так. Пожалуйста, войдите снова."
+        "Что-то пошло не так. Войдите снова."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "Десктопное приложение ${ PASS_APP_NAME } не ответило вовремя."
@@ -1458,19 +1532,19 @@
         "Произошла ошибка при удалении защищенной ссылки. Повторите попытку через несколько минут."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "Длина этого поля превысила максимальные ${ maximumLength } символов."
+        "Длина этого поля не может превышать ${ maximumLength } символов."
       ],
       "This field is required": [
         "Это обязательное поле"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "Минимальная длина для этого поля ${ minimumLength } символов."
+        "Для этого поля требуется не менее ${ minimumLength } символов."
       ],
       "This invite is no longer available": [
         "Это приглашение больше недоступно"
       ],
       "Too many failed attempts. Please sign in again.": [
-        "Слишком много неудачных попыток. Пожалуйста, войдите снова."
+        "Слишком много неудачных попыток. Войдите снова."
       ],
       "Trashing item failed": [
         "Ошибка при перемещении элемента в корзину"
@@ -1479,10 +1553,10 @@
         "Попробуйте связаться с владельцем ссылки."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Попробуйте, используя только буквы, цифры и _.-"
+        "Попробуйте использовать только буквы, цифры и _.-"
       ],
       "Unable to generate an OTP code for this item": [
-        "Невозможно сгенерировать OTP-код для этого элемента"
+        "Не удалось сгенерировать OTP-код для этого элемента"
       ],
       "Unable to sync": [
         "Невозможно синхронизировать"
@@ -1515,16 +1589,16 @@
         "Сбой при обновлении хранилища \"${ payload.content.name }\""
       ],
       "Username must begin with a letter or digit": [
-        "Имя пользователя должно начинаться с буквы или цифры"
+        "Имя пользователя должно начинаться с буквы или цифры."
       ],
       "Username must end with a letter or digit": [
-        "Имя пользователя должно заканчиваться буквой или цифрой"
+        "Имя пользователя должно заканчиваться буквой или цифрой."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
         "Сбой при создании хранилища \"${ payload.content.name }\""
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "Хранилище \"${ vaultData.name }\" не может быть создано"
+        "Не удалось создать хранилище «${ vaultData.name }»"
       ],
       "Vault name does not match": [
         "Название хранилища не совпадает"
@@ -1533,7 +1607,7 @@
         "Мы столкнулись с проблемой при запуске ${ PASS_SHORT_APP_NAME }. Если проблема сохранится, обратитесь за помощью в нашу службу поддержки клиентов."
       ],
       "Wrong backup password": [
-        "Неверный пароль резервной копии"
+        "Неверный резервный пароль"
       ],
       "Wrong extra password": [
         "Неверный дополнительный пароль"
@@ -1545,13 +1619,13 @@
         "Неверный PIN-код. Попробуйте снова."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Неправильная фраза для восстановления пароля. Попробуйте снова или используйте другой метод восстановления."
+        "Неверная фраза восстановления. Повторите попытку или используйте другой способ восстановления."
       ],
       "Wrong second password": [
         "Неверный второй пароль"
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
-        "Вы сейчас не в сети. Пожалуйста, возобновите подключение, чтобы разблокировать ${ PASS_SHORT_APP_NAME }."
+        "Вы сейчас не в сети. Возобновите подключение, чтобы разблокировать ${ PASS_SHORT_APP_NAME }."
       ],
       "Your DNS is not correctly set. The MX record we obtain is:": [
         "Ваша DNS настроена неправильно. Запись MX, которую мы получаем, следующая:"
@@ -1560,7 +1634,7 @@
         "Ваша DNS настроена неправильно. Запись TXT, которую мы получаем, следующая:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "Ваш PIN был удален другим клиентом ${ PASS_APP_NAME }"
+        "Ваш PIN-код был удалён другим клиентом ${ PASS_APP_NAME }"
       ]
     },
     "Error message": {
@@ -1576,7 +1650,7 @@
     },
     "Feature": {
       "Integrated 2FA authenticator": [
-        "Интегрированная двухфакторная аутентификация"
+        "Встроенный аутентификатор двухфакторной аутентификации"
       ],
       "Unlimited hide-my-email aliases": [
         "Неограниченное количество псевдонимов hide-my-email"
@@ -1590,7 +1664,7 @@
         "байт",
         "байта",
         "байтов",
-        "байтов"
+        "байта"
       ],
       "GB": [
         "ГБ"
@@ -1607,28 +1681,28 @@
     },
     "file size format, long": {
       "Byte": [
-        "Байт",
-        "Байта",
-        "Байтов",
-        "Байтов"
+        "байт",
+        "байта",
+        "байтов",
+        "байта"
       ],
       "Gigabyte": [
         "Гигабайт",
-        "Гигабайт",
-        "Гигабайт",
-        "Гигабайтов"
+        "Гигабайта",
+        "Гигабайтов",
+        "Гигабайта"
       ],
       "Kilobyte": [
-        "Килобайт",
-        "Килобайта",
-        "Килобайтов",
-        "Килобайтов"
+        "килобайт",
+        "килобайта",
+        "килобайтов",
+        "килобайта"
       ],
       "Megabyte": [
         "Мегабайт",
+        "Мегабайта",
         "Мегабайтов",
-        "Мегабайтов",
-        "Мегабайтов"
+        "Мегабайта"
       ],
       "Terabyte": [
         "Терабайт",
@@ -1650,16 +1724,16 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "Элемент \"${ payload.itemName }\" был отклонен"
+        "Элемент «${ payload.itemName }» отменён"
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "Обновление \"${ payload.itemName }\" было отклонено"
+        "Обновление «${ payload.itemName }» отменено"
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } заблокировано",
         "${ blockedEmailsCount } заблокированы",
-        "${ blockedEmailsCount } заблокированы",
-        "${ blockedEmailsCount } заблокированы"
+        "${ blockedEmailsCount } заблокировано",
+        "${ blockedEmailsCount } заблокировано"
       ],
       "${ count } time": [
         "${ count } раз",
@@ -1675,15 +1749,18 @@
       ],
       "${ count }/${ maxReads } view": [
         "${ count }/${ maxReads } просмотр",
+        "${ count }/${ maxReads } просмотра",
         "${ count }/${ maxReads } просмотров",
-        "${ count }/${ maxReads } просмотров",
-        "${ count }/${ maxReads } просмотров"
+        "${ count }/${ maxReads } просмотра"
       ],
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount } переслано",
         "${ forwardedEmailsCount } пересланы",
-        "${ forwardedEmailsCount } пересланы",
-        "${ forwardedEmailsCount } пересланы"
+        "${ forwardedEmailsCount } переслано",
+        "${ forwardedEmailsCount } переслано"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } выбрано"
       ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "Пользователь ${ inviterEmail } хочет поделиться элементом с группой, которой вы управляете."
@@ -1698,13 +1775,16 @@
         "${ memberCount } участник",
         "${ memberCount } участника",
         "${ memberCount } участников",
-        "${ memberCount } участников"
+        "${ memberCount } участника"
       ],
       "${ n } item": [
         "${ n } элемент",
         "${ n } элемента",
         "${ n } элементов",
         "${ n } элементов"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } хочет разблокировать расширение браузера"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } всегда будет доступно"
@@ -1722,28 +1802,28 @@
         "${ PASS_APP_NAME } будет импортировать только имена пользователей, заметки, кредитные карты и личные данные."
       ],
       "${ PASS_APP_NAME } will use the SSH keys saved in your vaults.": [
-        "${ PASS_APP_NAME } будет использовать SSH-ключи, сохраненные в ваших хранилищах."
+        "${ PASS_APP_NAME } будет использовать SSH-ключи, сохранённые в хранилищах."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
-        "Офлайн-режим ${ PASS_SHORT_APP_NAME } включен."
+        "Офлайн-режим ${ PASS_SHORT_APP_NAME } включён."
       ],
       "${ payload.count } invite successfully sent": [
         "${ payload.count } приглашение успешно отправлено",
         "${ payload.count } приглашения успешно отправлены",
-        "${ payload.count } приглашения успешно отправлены",
-        "${ payload.count } приглашения успешно отправлены"
+        "${ payload.count } приглашений успешно отправлено",
+        "${ payload.count } приглашения успешно отправлено"
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
-        "${ PROTON_SENTINEL_NAME } успешно отключен"
+        "${ PROTON_SENTINEL_NAME } успешно отключён"
       ],
       "${ PROTON_SENTINEL_NAME } successfully enabled": [
-        "${ PROTON_SENTINEL_NAME } успешно включен"
+        "${ PROTON_SENTINEL_NAME } успешно включён"
       ],
       "${ repliedEmailsCount } sent": [
         "${ repliedEmailsCount } отправлено",
         "${ repliedEmailsCount } отправлены",
-        "${ repliedEmailsCount } отправлены",
-        "${ repliedEmailsCount } отправлены"
+        "${ repliedEmailsCount } отправлено",
+        "${ repliedEmailsCount } отправлено"
       ],
       "${ row.breachCount } breach detected": [
         "Обнаружена ${ row.breachCount } утечка",
@@ -1760,14 +1840,23 @@
       "(Empty)": [
         "(Пусто)"
       ],
+      "2FA secret key added.": [
+        "Секретный ключ 2FA добавлен."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 дней, чтобы попробовать платные функции бесплатно. Только в течение первой недели использования ${ BRAND_NAME }."
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
-        "Контакт создан для каждого адреса электронной почты, который отправляет или получает письма от ${ aliasEmail }."
+        "Контакт создаётся для каждого адреса электронной почты, который отправляет электронные письма на ${ aliasEmail } или получает электронные письма от него."
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "Доступна новая версия ${ PASS_APP_NAME }. Обновите ее, чтобы насладиться последними функциями и исправлениями ошибок."
+        "Доступна новая версия ${ PASS_APP_NAME }. Обновите её, чтобы воспользоваться новыми функциями и исправлениями ошибок."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Технически грамотный пользователь всё равно сможет извлечь их со своего устройства, поэтому меняйте пароли при удалении доступа."
+      ],
+      "Access expires in ${ remaining }": [
+        "Доступ истекает через ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Доступ успешно подтверждён"
@@ -1776,7 +1865,7 @@
         "Для доступа к ${ PASS_APP_NAME } всегда потребуется ваш пароль ${ BRAND_NAME }."
       ],
       "Access to ${ PASS_APP_NAME } will always require your backup password.": [
-        "Для доступа к ${ PASS_APP_NAME } всегда потребуется пароль резервной копии ."
+        "Для доступа к ${ PASS_APP_NAME } всегда потребуется резервный пароль."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
         "Для доступа к ${ PASS_APP_NAME } всегда потребуется дополнительный пароль."
@@ -1788,7 +1877,7 @@
         "Для доступа к ${ PASS_APP_NAME } потребуется ваш отпечаток пальца или PIN-код устройства."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Срок действия токена доступа \"${ action.token.Name }\" уже истек. В случае удаления он больше не будет отображаться."
+        "Срок действия токена доступа «${ action.token.Name }» уже истёк. В случае удаления он больше не будет отображаться."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
         "Токен доступа «${ action.token.Name }» немедленно прекратит работу. Это действие нельзя отменить."
@@ -1797,13 +1886,13 @@
         "Токены доступа, используемые совместно с ${ passCliLink }, позволяют автоматизировать CI/CD или предоставить вашему ИИ-агенту ограниченный доступ к тому, что ему необходимо для выполнения работы."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "Добавьте способ оплаты, чтобы ваша подписка сохранялась после окончания пробного периода."
+        "Добавьте способ оплаты, чтобы подписка продолжала действовать после окончания пробной версии."
       ],
       "Add your custom email address to monitor:": [
         "Добавьте свой пользовательский адрес электронной почты для мониторинга:"
       ],
       "Admin": [
-        "Админ"
+        "Администратор"
       ],
       "After confirming, you will need to accept a permission prompt for ${ PASS_APP_NAME }.": [
         "После подтверждения вам потребуется принять запрос на разрешение для ${ PASS_APP_NAME }."
@@ -1811,11 +1900,14 @@
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "После успешного импорта данных вы можете удалить файл CSV, содержащий ваши пароли, для безопасности."
       ],
+      "Alert restored": [
+        "Оповещение восстановлено"
+      ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "Псевдоним успешно отключен. Вы больше не будете получать электронные письма, отправленные на ${ item.aliasEmail }"
+        "Псевдоним успешно отключён. Вы больше не будете получать электронные письма, отправленные на ${ item.aliasEmail }"
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "Псевдоним успешно включен. Теперь вы можете получать электронные письма, отправленные на ${ item.aliasEmail }"
+        "Псевдоним успешно включён. Теперь вы можете получать электронные письма, отправленные на ${ item.aliasEmail }"
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
         "Синхронизация псевдонимов между вашими аккаунтами ${ BRAND_NAME } и SimpleLogin активна."
@@ -1824,10 +1916,10 @@
         "Псевдонимы в корзине будут продолжать пересылать письма. Если вы хотите прекратить получение писем на этот адрес, отключите его."
       ],
       "Aliases out of sync (${ aliasCount })": [
-        "Псевдонимы не синхронизируются (${ aliasCount })"
+        "Псевдонимы не синхронизированы (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Псевдонимы с пользовательскими доменами не отслеживаются, добавьте их в качестве пользовательского электронного адреса для мониторинга."
+        "Псевдонимы с пользовательскими доменами не отслеживаются, добавьте их в качестве пользовательского адреса электронной почты для мониторинга."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Все псевдонимы, использующие почтовый ящик ${ emailJSX }, также будут удалены."
@@ -1836,31 +1928,31 @@
         "Все утечки по этому адресу были устранены"
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
-        "Все текущие утечки будут отмечены как устраненные. В случае будущих утечек данных вы будете уведомлены."
+        "Все текущие утечки будут отмечены как устранённые. В случае будущих утечек данных вы будете уведомлены."
       ],
       "All inactive secure links were removed": [
         "Все неактивные защищенные ссылки были удалены"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Все элементы из \"${ payload.content.name }\" успешно удалены"
+        "Все элементы из \"${ payload.content.name }\" успешно перемещены"
       ],
       "All items successfully moved": [
         "Все элементы успешно перемещены"
       ],
       "All trashed items permanently deleted": [
-        "Все элементы из корзины удалены безвозвратно"
+        "Все элементы из Корзины удалены безвозвратно"
       ],
       "All trashed items successfully restored": [
         "Все элементы из корзины успешно восстановлены"
       ],
       "An item previously shared with you was removed.": [
-        "Элемент, которым с вами ранее поделились, был удален."
+        "Элемент, которым с вами ранее поделились, был удалён."
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
         "Вы уверены, что хотите удалить ${ emailJSX } из своих почтовых ящиков?"
       ],
       "Are you sure you want to remove the link?": [
-        "Вы уверены, что хотите удалить ссылку?"
+        "Удалить ссылку?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
         "Автоматически созданные псевдонимы автоматически принадлежат следующему почтовому ящику (ящикам):"
@@ -1872,13 +1964,13 @@
         "автоматически"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Прежде чем экспортировать данные в этом формате, откройте настройки Safari -> вкладку \"Общие\" -> отключите опцию \"Открывать безопасные файлы после загрузки\". Это предотвратит неправильное извлечение Safari экспортированного файла."
+        "Прежде чем экспортировать данные в этом формате, откройте настройки Safari -> вкладку «Общие» -> отключите опцию «Открывать безопасные файлы после загрузки». Это предотвратит неправильное извлечение экспортированного файла в Safari."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "От 60 (1 час) до 525600 (1 год)"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Блокировка биометрических данных успешно зарегистрирована. Используйте ее для разблокировки ${ PASS_APP_NAME }"
+        "Биометрическая блокировка успешно зарегистрирована. Используйте её для разблокировки ${ PASS_APP_NAME }"
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
         "Биометрические данные будут отключены и должны быть снова активированы."
@@ -1890,7 +1982,7 @@
         "Перенесите свои существующие пароли в ${ PASS_APP_NAME }."
       ],
       "Bring your own domain and you don't have to buy yet another email hosting solution.": [
-        "Заведите собственный домен, и вам не придется покупать еще один хостинг электронной почты."
+        "Заведите собственный домен, и вам не придётся покупать ещё один хостинг электронной почты."
       ],
       "Built in 2FA authenticator": [
         "Встроенный двухфакторный аутентификатор"
@@ -1902,22 +1994,22 @@
         "Можно просмотреть"
       ],
       "Can create, edit, and delete items in this vault.": [
-        "Можно создавать, редактировать и удалять элементы в этом хранилище."
+        "Можно создавать, изменять и удалять элементы в этом хранилище."
       ],
       "Can create, edit, and delete this item.": [
-        "Можно создавать, редактировать и удалять этот элемент."
+        "Можно создавать, изменять и удалять этот элемент."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Можно предоставить и отменить доступ к этому элементу, а также удалить его."
+        "Можно предоставить и отозвать доступ к этому элементу, а также удалить его."
       ],
       "Can grant and revoke access to this item.": [
-        "Можно предоставить и отменить доступ к этому элементу."
+        "Можно предоставить и отозвать доступ к этому элементу."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "Может представлять и отзывать доступ к этому хранилищу, и удалять его."
+        "Может предоставлять и отзывать доступ к этому хранилищу, а также удалять его."
       ],
       "Can grant and revoke access to this vault.": [
-        "Может представлять и отзывать доступ к этому хранилищу."
+        "Может предоставлять и отзывать доступ к этому хранилищу."
       ],
       "Can view items in this vault.": [
         "Может просматривать элементы в этом хранилище."
@@ -1928,17 +2020,26 @@
       "Canceled by user": [
         "Отменено пользователем"
       ],
+      "Check ignored": [
+        "Проверка игнорирована"
+      ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "Проверка ${ compromised.progress.completed } из ${ compromised.progress.total } паролей"
       ],
       "Choose how you want to sign in": [
-        "Выбери способ входа"
+        "Выберите способ входа"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Выберите хранилища для «${ token.Name }» и назначьте роль «Наблюдатель» или «Редактор» для каждого. Доступ с ролью «Управляющий» (если есть) отображается только для чтения."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Подтвердите дополнительный пароль, чтобы продолжить его удаление."
       ],
       "Congratulations, your access has been confirmed": [
-        "Congratulations, your access has been confirmed"
+        "Поздравляем, ваш доступ подтверждён"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Обратитесь к администратору, чтобы создавать токены доступа и использовать ${ PASS_APP_NAME } программно."
       ],
       "Copied to clipboard": [
         "Скопировано в буфер обмена"
@@ -1947,19 +2048,19 @@
         "Скопировано в буфер обмена (истекает через ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Скопируйте разметку ниже и отправьте ее своему ИИ-агенту. Токен показывается в первый и последний раз."
+        "Скопируйте Markdown ниже и отправьте его своему ИИ-агенту. Токен показывается в первый и последний раз."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Скопируйте этот токен сейчас. Из соображений безопасности он больше не будет показан."
       ],
       "Coupon successfully applied!": [
-        "Купон успешно применен!"
+        "Купон успешно применён!"
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "Создайте токен для интеграции ${ PASS_APP_NAME } со своими скриптами и инструментами."
       ],
       "Create contact illustration": [
-        "Создайте иллюстрацию контакта"
+        "Иллюстрация создания контакта"
       ],
       "Created ${ createdDate }": [
         "Создано: ${ createdDate }"
@@ -1969,6 +2070,9 @@
       ],
       "Created item": [
         "Создан элемент"
+      ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV — удобный формат для просмотра данных. Однако из-за его простоты некоторые данные не будут включены (настраиваемые поля, структура папок и т. д.). Для полного экспорта рекомендуем использовать другой формат."
       ],
       "Current version": [
         "Текущая версия"
@@ -1980,10 +2084,10 @@
         "Отображаемое имя по умолчанию для псевдонимов, созданных с помощью ${ domainDisplay }, если оно не перезаписано отображаемым именем псевдонима."
       ],
       "Deleted item": [
-        "Элемент удален"
+        "Элемент удалён"
       ],
       "Deleted items will be moved here first": [
-        "Удаленные элементы будут сначала перемещены сюда"
+        "Удалённые элементы будут сначала перемещены сюда"
       ],
       "Deleting \"${ payload.content.name }\"": [
         "Удаление \"${ payload.content.name }\""
@@ -1995,10 +2099,10 @@
         "Отключено вашей организацией"
       ],
       "Disabling auto-lock": [
-        "Отключение автоматической блокировки"
+        "Отключение автоблокировки"
       ],
       "Disabling auto-lock failed": [
-        "Не удалось отключить автоматическую блокировку"
+        "Не удалось отключить автоблокировку"
       ],
       "DNS changes could take up to 24 hours to update.": [
         "Обновление DNS может занять до 24 часов."
@@ -2010,22 +2114,22 @@
         "Скачайте pass-cli по ссылке ${ passCliLink }."
       ],
       "Drop file here to upload": [
-        "Переместите файл сюда, чтобы скачать"
+        "Переместите файл сюда, чтобы загрузить"
       ],
       "Drop to import": [
-        "Импортировать"
+        "Отпустите, чтобы импортировать"
       ],
       "Editor": [
         "Редактор"
       ],
       "Email address successfully deleted from monitoring": [
-        "Адрес электронной почты успешно удален из мониторинга"
+        "Адрес электронной почты успешно удалён из мониторинга"
       ],
       "Email address successfully excluded from monitoring": [
-        "Адрес электронной почты успешно исключен из мониторинга"
+        "Адрес электронной почты успешно исключён из мониторинга"
       ],
       "Email address successfully included in monitoring": [
-        "Адрес электронной почты успешно включен в мониторинг"
+        "Адрес электронной почты успешно включён в мониторинг"
       ],
       "Email headers illustration": [
         "Иллюстрация заголовков писем"
@@ -2034,7 +2138,7 @@
         "Отправьте электронное письмо на этот адрес, и будет казаться, что оно отправлено, например, с адреса ${ exampleEmail }."
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "Письма, отправленные на ваши псевдонимы, пересылаются на ваши почтовые ящики. Псевдоним может иметь более одного почтового ящика: это полезно для совместного использования псевдонима вами и вашими друзьями."
+        "Электронные письма, отправленные на ваши псевдонимы, пересылаются на ваши почтовые ящики. Псевдоним может иметь более одного почтового ящика: это удобно, чтобы поделиться псевдонимом с друзьями."
       ],
       "Emptying trash...": [
         "Очистка корзины..."
@@ -2049,10 +2153,10 @@
         "Включите офлайн-режим, чтобы иметь возможность получить доступ к своим данным в ${ PASS_SHORT_APP_NAME } в случае потери интернет-соединения или недоступности серверов ${ BRAND_NAME }."
       ],
       "Enabling biometrics auto-lock": [
-        "Включение автоматической блокировки биометрических данных"
+        "Включение биометрической автоблокировки"
       ],
       "Enabling biometrics lock failed": [
-        "Включение блокировки биометрических данных не удалось"
+        "Не удалось включить биометрическую блокировку"
       ],
       "Enabling desktop auto-lock": [
         "Включение автоблокировки на десктопе"
@@ -2061,13 +2165,13 @@
         "Включение режима офлайн..."
       ],
       "Enabling password auto-lock": [
-        "Включение автоматической блокировки паролем"
+        "Включение автоблокировки паролем"
       ],
       "Enabling password lock failed": [
-        "Включение блокировки паролем не удалось"
+        "Не удалось включить блокировку паролем"
       ],
       "Enabling PIN auto-lock": [
-        "Включение автоматической блокировки PIN-кодом"
+        "Включение автоблокировки PIN-кодом"
       ],
       "Enter the address you want to email.": [
         "Введите адрес, на который вы хотите отправить электронное письмо."
@@ -2079,13 +2183,13 @@
         "Введите дополнительный пароль"
       ],
       "Enter your PIN code": [
-        "Введите свой PIN-код"
+        "Введите PIN-код"
       ],
       "Every action this agent token has performed, newest first.": [
         "Каждое действие, выполненное этим токеном агента, начиная с самых новых."
       ],
       "Every time your alias receives an email from someone, a new contact is automatically created.": [
-        "Каждый раз, когда ваш псевдоним получает письмо от кого-то, новый контакт создается автоматически."
+        "Каждый раз, когда ваш псевдоним получает электронное письмо от кого-то, новый контакт создаётся автоматически."
       ],
       "Expired on ${ formattedDate }": [
         "Срок действия истек ${ formattedDate }"
@@ -2093,17 +2197,20 @@
       "Expires in": [
         "Истекает через"
       ],
+      "Expires in ${ remaining }": [
+        "Истекает через ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Истекает ${ formattedDate }"
       ],
       "Exporting your data...": [
-        "Экспорт ваших данных..."
+        "Экспорт данных..."
       ],
       "Extra password successfully created": [
         "Дополнительный пароль успешно создан"
       ],
       "Extra password successfully removed": [
-        "Дополнительный пароль успешно удален"
+        "Дополнительный пароль успешно удалён"
       ],
       "Failed updating your vault organization": [
         "Не удалось обновить организацию вашего хранилища"
@@ -2118,7 +2225,7 @@
         "Папка \"${ payload.folder.name }\" создана"
       ],
       "Folder \"${ payload.folder.name }\" moved": [
-        "Папка \"${ payload.folder.name }\" перемещена"
+        "Папка «${ payload.folder.name }» перемещена"
       ],
       "Folder deleted": [
         "Папка удалена"
@@ -2130,7 +2237,7 @@
         "Выполните эти шаги, чтобы импортировать данные с помощью стандартного CSV:"
       ],
       "For security reasons, this action requires identity verification.": [
-        "По соображениям безопасности это действие требует проверки личных данных"
+        "По соображениям безопасности это действие требует проверки личных данных."
       ],
       "For security reasons, you need to confirm access to this shared vault": [
         "В целях безопасности вам необходимо подтвердить доступ к этому общему хранилищу",
@@ -2139,10 +2246,13 @@
         "В целях безопасности вам необходимо подтвердить доступ к этим общим хранилищам"
       ],
       "For security reasons, your access needs to be confirmed": [
-        "По причинам безопасности, ваш доступ должен быть подтверждён"
+        "По соображениям безопасности необходимо подтвердить получение доступа."
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "Адрес пересылки скопирован в буфер обмена. Отправьте письмо на этот адрес, и ${ Email } получит его."
+      ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Выполняется полная синхронизация данных для повышения производительности приложения. Спасибо за терпение."
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Сгенерированные пароли будут храниться в течение ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недели.",
@@ -2157,7 +2267,7 @@
         "Получите неограниченное количество псевдонимов, наслаждайтесь эксклюзивными функциями и поддержите нас, подписавшись на Pass Plus."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
-        "Получите неограниченное количество псевдонимов, пользуйтесь эксклюзивными функциями и откройте все премиальные сервисы ${ BRAND_NAME }, перейдя на ${ unlimited }."
+        "Получите неограниченное количество псевдонимов, пользуйтесь эксклюзивными функциями и откройте все платные сервисы ${ BRAND_NAME }, перейдя на ${ unlimited }."
       ],
       "Here's how it works:": [
         "Вот как это работает:"
@@ -2178,16 +2288,16 @@
         "Импортировано ${ date }"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "В ${ PASS_SHORT_APP_NAME } заметка элемента шифруется с помощью ключа шифрования элемента, и только пользователи, имеющие доступ к элементу, могут просмотреть заметку. Даже ${ BRAND_NAME } или SimpleLogin не смогут ее увидеть."
+        "В ${ PASS_SHORT_APP_NAME } заметка элемента шифруется с помощью ключа шифрования элемента, и только пользователи, имеющие доступ к элементу, могут просмотреть заметку. Даже ${ BRAND_NAME } или SimpleLogin не смогут её увидеть."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
-        "Установите ${ PASS_APP_NAME } для ${ browser.title }, чтобы быстро автозаполнять логины."
+        "Установите ${ PASS_APP_NAME } для ${ browser.title }, чтобы быстро автозаполнять имена пользователей."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins. ": [
-        "Установите ${ PASS_APP_NAME } для ${ browser.title }, чтобы быстро автозаполнять логины. "
+        "Установите ${ PASS_APP_NAME } для ${ browser.title }, чтобы быстро автозаполнять имена пользователей. "
       ],
       "Internet connection lost": [
-        "Подключение к Интернету потеряно"
+        "Подключение к интернету потеряно"
       ],
       "Invitation sent": [
         "Приглашение отправлено"
@@ -2199,7 +2309,7 @@
         "Приглашение успешно удалено"
       ],
       "Invite successfully resent": [
-        "Приглашение успешно переотправлено"
+        "Приглашение отправлено повторно"
       ],
       "invites the group ${ name } to access items in": [
         "приглашает группу ${ name } получить доступ к элементам в"
@@ -2207,8 +2317,11 @@
       "invites you to access items in": [
         "приглашает вас получить доступ к элементам в"
       ],
+      "iOS and Android Apps": [
+        "Приложения для iOS и Android"
+      ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Похоже, вы уже вошли в ${ PASS_APP_NAME }. Если вы пытаетесь войти с другого аккаунта, пожалуйста, сначала выйдите из расширения."
+        "Похоже, вы уже вошли в ${ PASS_APP_NAME }. Если вы пытаетесь войти в другой аккаунт, сначала выйдите из расширения."
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
         "Элемент \"${ payload.item.data.metadata.name }\" создан"
@@ -2223,19 +2336,19 @@
         "Элемент перемещён в Корзину"
       ],
       "Item permanently deleted": [
-        "Элемент удален окончательно"
+        "Элемент удалён навсегда"
       ],
       "Item restored": [
         "Элемент восстановлен"
       ],
       "Item sharing: ${ itemAccessCount } user": [
-        "Совместное использование элемента ${ itemAccessCount } пользователем",
-        "Совместное использование элемента ${ itemAccessCount } пользователями",
-        "Совместное использование элемента ${ itemAccessCount } пользователями",
-        "Совместное использование элемента ${ itemAccessCount } пользователями"
+        "Совместное использование элемента: ${ itemAccessCount } пользователь",
+        "Совместное использование элемента: ${ itemAccessCount } пользователя",
+        "Совместное использование элемента: ${ itemAccessCount } пользователей",
+        "Совместное использование элемента: ${ itemAccessCount } пользователя"
       ],
       "Item successfully excluded from monitoring": [
-        "Элемент успешно удален из мониторинга"
+        "Элемент успешно исключён из мониторинга"
       ],
       "Item successfully included in monitoring": [
         "Элемент успешно включён в мониторинг"
@@ -2244,22 +2357,25 @@
         "Элемент успешно перемещён"
       ],
       "Item successfully pinned": [
-        "Элемент закреплен"
+        "Элемент закреплён"
       ],
       "Item successfully unpinned": [
-        "Элемент откреплен"
+        "Элемент откреплён"
+      ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Сохраняйте доступ к данным ${ PASS_SHORT_APP_NAME }, когда вы офлайн или когда серверы ${ BRAND_NAME } недоступны."
       ],
       "Latest breach on ${ formattedDate }": [
         "Последняя утечка ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "Узнайте, что делать ${ dataLeakedLink }"
+        "Узнайте, что делать, ${ dataLeakedLink }"
       ],
       "Leaving item...": [
-        "Покидание элемента..."
+        "Покидаем элемент..."
       ],
       "Leaving vault...": [
-        "Покидаю хранилище..."
+        "Выход из хранилища..."
       ],
       "Let's get you started by creating your first item": [
         "Давайте начнём с создания вашего первого элемента"
@@ -2288,11 +2404,17 @@
       "Medium Priority": [
         "Средний приоритет"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Участники потеряют доступ ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Срок действия доступа участников обновлён"
+      ],
       "Monitoring settings successfully updated": [
         "Настройки мониторинга успешно обновлены"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Более чем просто менеджер паролей, ${ PASS_APP_NAME } защищает ваш пароль и ваш личный адрес электронной почты с помощью псевдонимов электронной почты. Работая на технологии, лежащей в основе ${ MAIL_APP_NAME }, ваши данные защищены конечным шифрованием и доступны только вам."
+        "Больше, чем просто менеджер паролей, ${ PASS_APP_NAME } защищает ваш пароль и личный адрес электронной почты с помощью псевдонимов электронной почты. Благодаря той же технологии, что лежит в основе ${ MAIL_APP_NAME }, ваши данные зашифрованы сквозным методом и доступны только вам."
       ],
       "Move ${ count } item": [
         "Переместить ${ count } элемент",
@@ -2301,16 +2423,19 @@
         "Переместить ${ count } элементов"
       ],
       "Moved item to trash": [
-        "Элемент перемещен в Корзину"
+        "Элемент перемещён в Корзину"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
         "Перемещение всех элементов из \"${ payload.content.name }\""
+      ],
+      "Moving an item to another vault will erase its secure links.": [
+        "При перемещении элемента в другое хранилище его защищённые ссылки будут стёрты."
       ],
       "Moving items": [
         "Перемещение элементов"
       ],
       "Moving items to another vault will erase their secure links.": [
-        "Перемещение элементов в другое хранилище удалит их защищённые ссылки."
+        "Перемещение элементов в другое хранилище сотрёт их защищённые ссылки."
       ],
       "Moving items to trash": [
         "Перемещение элементов в Корзину"
@@ -2336,11 +2461,17 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "В ${ PASS_SHORT_APP_NAME } не найдено SSH-ключей. Создайте элементы SSH-ключей для использования с агентом."
       ],
+      "No vault access": [
+        "Нет доступа к хранилищам"
+      ],
       "No vaults available.": [
         "Нет доступных хранилищ."
       ],
       "None": [
         "Ничего"
+      ],
+      "None of your saved passwords have appeared in a known data breach.": [
+        "Ни один из сохранённых паролей не обнаружен в известных утечках данных."
       ],
       "None selected": [
         "Ничего не выбрано"
@@ -2349,16 +2480,31 @@
         "Не рекомендуется"
       ],
       "Offline mode": [
-        "Офлайновый режим"
+        "Режим офлайн"
       ],
       "Offline mode could not be enabled at the moment": [
-        "Включение офлайнового режима в данный момент невозможно"
+        "Сейчас не удалось включить офлайн-режим."
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "Для онлайн-доступа к ${ PASS_APP_NAME } потребуется PIN-код. Вы выйдете из системы после 3 неудачных попыток."
       ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Будет перемещён только ${ count } элемент в папке «${ folderName }». Элементы в подпапках перемещать не будем.",
+        "Будут перемещены только ${ count } элемента в папке «${ folderName }». Элементы в подпапках перемещать не будем.",
+        "Будет перемещено только ${ count } элементов в папке «${ folderName }». Элементы в подпапках перемещать не будем.",
+        "Будет перемещено только ${ count } элемента в папке «${ folderName }». Элементы в подпапках перемещать не будем."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Будет перемещён только ${ count } элемент. Элементы в папках перемещать не будем.",
+        "Будут перемещены только ${ count } элемента. Элементы в папках перемещать не будем.",
+        "Будет перемещено только ${ count } элементов. Элементы в папках перемещать не будем.",
+        "Будет перемещено только ${ count } элемента. Элементы в папках перемещать не будем."
+      ],
       "Only aliases are shown": [
         "Отображаются только псевдонимы"
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Применяется только к участникам, не являющимся администраторами. Администраторы сохраняют доступ бессрочно."
       ],
       "Only cards are shown": [
         "Отображаются только карты"
@@ -2376,13 +2522,16 @@
         "Отображаются только заметки"
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
-        "Отображаются только токены, срок действия которых истек за последние 30 дней. Более старые токены удаляются автоматически."
+        "Отображаются только токены, срок действия которых истёк за последние 30 дней. Более старые токены удаляются автоматически."
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Откройте настройки Safari для расширения и убедитесь, что разрешения сайта включены для доменов ${ BRAND_NAME }"
       ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Необязательно. Выберите хранилища и назначьте роль для каждого: «Наблюдатель» имеет доступ только для чтения; «Редактор» может создавать, изменять и удалять элементы, но не может делиться хранилищами или управлять участниками. Это можно изменить позже."
+      ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
-        "Наши предупреждения приоритизируют безопасность. Если вы не узнаёте ничего из скомпрометированных данных, вы можете смело игнорировать этот отчёт."
+        "Наши предупреждения отдают приоритет безопасности. Если вы не узнаёте ничего из скомпрометированных данных, вы можете спокойно проигнорировать этот отчёт."
       ],
       "Owner": [
         "Владелец"
@@ -2399,11 +2548,14 @@
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Блокировка паролем успешно выполнена. Используйте его для разблокировки ${ PASS_APP_NAME }"
       ],
+      "Passwords hidden": [
+        "Пароли скрыты"
+      ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
-        "Пароли, старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недели, автоматически удаляются из истории.",
-        "Пароли, старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель, автоматически удаляются из истории.",
-        "Пароли, старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель, автоматически удаляются из истории.",
-        "Пароли, старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель, автоматически удаляются из истории."
+        "Пароли старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недели автоматически удаляются из истории.",
+        "Пароли старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель автоматически удаляются из истории.",
+        "Пароли старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель автоматически удаляются из истории.",
+        "Пароли старше ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } недель автоматически удаляются из истории."
       ],
       "Paused": [
         "Приостановлено"
@@ -2421,61 +2573,61 @@
         "Проверьте папку Спам или попробуйте повторно отправить код."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
-        "Подтвердите ваш пароль ${ BRAND_NAME } чтобы включить офлайновый режим"
+        "Подтвердите пароль ${ BRAND_NAME }, чтобы включить режим офлайн."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
         "Подтвердите ваш пароль ${ BRAND_NAME } для экспорта ваших данных ${ PASS_APP_NAME }"
       ],
       "Please confirm your backup password": [
-        "Подтвердите пароль резервной копии"
+        "Подтвердите резервный пароль."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Подтвердите пароль резервной копии для автоматической блокировки с помощью биометрических данных."
+        "Подтвердите резервный пароль, чтобы включить автоблокировку с помощью биометрии."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Подтвердите ваш пароль резервной копии для автоматической блокировки вашим паролем."
+        "Подтвердите резервный пароль, чтобы включить автоблокировку с помощью пароля."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Подтвердите пароль резервной копии, чтобы включить автономный режим"
+        "Подтвердите резервный пароль, чтобы включить офлайн-режим."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "Пожалуйста, подтвердите пароль резервной копии для экспорта данных ${ PASS_APP_NAME }"
+        "Подтвердите резервный пароль, чтобы экспортировать данные ${ PASS_APP_NAME }."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
-        "Подтвердите пароль резервной копии, чтобы отменить текущую блокировку."
+        "Подтвердите резервный пароль, чтобы отменить текущую блокировку."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Подтвердите пароль резервной копии, чтобы обновить время автоматической блокировки."
+        "Подтвердите резервный пароль, чтобы обновить время автоблокировки."
       ],
       "Please confirm your extra password": [
         "Подтвердите дополнительный пароль"
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "Подтвердите дополнительный пароль для автоматической блокировки с помощью биометрических данных."
+        "Подтвердите дополнительный пароль для автоблокировки с помощью биометрии."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "Подтвердите свой дополнительный пароль, чтобы автоматическая блокировка осуществлялась с помощью вашего дополнительного пароля."
+        "Подтвердите дополнительный пароль, чтобы включить автоблокировку с помощью этого пароля."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Подтвердите дополнительный пароль, чтобы включить автономный режим"
+        "Подтвердите дополнительный пароль, чтобы включить офлайн-режим."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
         "Подтвердите свой дополнительный пароль, чтобы экспортировать данные ${ PASS_APP_NAME }."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "Подтвердите дополнительный пароль, чтобы разблокировать текущую блокировку."
+        "Подтвердите дополнительный пароль, чтобы отключить текущую блокировку."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Подтвердите свой дополнительный пароль, чтобы обновить время автоматической блокировки."
+        "Подтвердите дополнительный пароль, чтобы обновить время автоблокировки."
       ],
       "Please confirm your password": [
-        "Подтвердите ваш пароль"
+        "Подтвердите пароль"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Подтвердите свой пароль для автоматической блокировки с помощью биометрических данных"
+        "Подтвердите пароль для автоблокировки с помощью биометрических данных."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
-        "Подтвердите свой пароль для автоматической блокировки с помощью пароля."
+        "Подтвердите свой пароль для автоблокировки с помощью пароля."
       ],
       "Please confirm your password in order to unregister your current lock.": [
         "Подтвердите свой пароль, чтобы отменить текущую блокировку."
@@ -2484,25 +2636,25 @@
         "Подтвердите свой пароль, чтобы обновить время автоблокировки."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "Подтвердите PIN-код, чтобы отменить выполнение вашей текущей блокировки."
+        "Подтвердите PIN-код, чтобы снять текущую блокировку."
       ],
       "Please confirm your PIN code to edit this setting.": [
-        "Пожалуйста, подтвердите ваш PIN-код, чтобы изменить эту настройку."
+        "Подтвердите PIN-код, чтобы изменить эту настройку."
       ],
       "Please confirm your second password": [
         "Подтвердите ваш второй пароль"
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
-        "Для автоматической блокировки с помощью биометрии подтвердите второй пароль."
+        "Для автоблокировки с помощью биометрии подтвердите второй пароль."
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
         "Для автоблокировки с помощью пароля подтвердите второй пароль."
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "Чтобы включить автономный режим, подтвердите второй пароль."
+        "Чтобы включить режим офлайн, подтвердите второй пароль."
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "Пожалуйста, подтвердите ваш второй пароль для экспорта данных ${ PASS_APP_NAME }"
+        "Подтвердите второй пароль для экспорта данных ${ PASS_APP_NAME }."
       ],
       "Please confirm your second password in order to unregister your current lock.": [
         "Чтобы отключить текущую блокировку, подтвердите второй пароль."
@@ -2511,49 +2663,49 @@
         "Чтобы обновить время автоблокировки, подтвердите второй пароль."
       ],
       "Please consider leaving a review.": [
-        "Пожалуйста, подумайте о том, чтобы оставить отзыв."
+        "Подумайте, не оставить ли отзыв."
       ],
       "Please contact your administrator": [
         "Обратитесь к своему администратору"
       ],
       "Please do not close this window": [
-        "Пожалуйста, не закрывайте это окно."
+        "Не закрывайте это окно."
       ],
       "Please enter your current PIN code to continue": [
-        "Пожалуйста, введите свой текущий PIN-код для продолжения"
+        "Введите текущий PIN-код, чтобы продолжить."
       ],
       "Please follow the steps below to set up your domain.": [
         "Следуйте инструкциям ниже, чтобы настроить домен."
       ],
       "Please keep this window open while your data is being imported. This process may take a few minutes.": [
-        "Не закрывайте это окно, пока импортируются ваши данные. Этот процесс может занять несколько минут."
+        "Не закрывайте это окно, пока импортируются данные. Этот процесс может занять несколько минут."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Пожалуйста, убедитесь, что ранее активное окно — это то место, куда вы хотите применить автонабор, а курсор находится в поле ввода имени пользователя."
+        "Убедитесь, что ранее активное окно — это то место, куда вы хотите применить автонабор, а курсор находится в поле ввода имени пользователя."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
-        "Обратите внимание, что после удаления псевдоним не может быть восстановлен. Возможно, вы хотите отключить псевдоним вместо этого?"
+        "Обратите внимание, что после удаления псевдоним невозможно восстановить. Возможно, вы хотите вместо этого отключить псевдоним?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Обратите внимание, что после удаления псевдоним невозможно восстановить. Псевдоним уже отключен и не будет пересылать электронные письма в ваш почтовый ящик."
+        "Обратите внимание, что после удаления псевдоним невозможно восстановить. Псевдоним уже отключён и не будет пересылать электронные письма в ваш почтовый ящик."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "Используйте полный путь к домену, например moy-domen.com или moy-subdomen.moy-domen.com, если вы используете поддомен."
       ],
       "Press Enter to copy": [
-        "Нажмите Ввод чтобы скопировать"
+        "Нажмите Ввод, чтобы скопировать"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
         "Защищено ${ PROTON_SENTINEL_LINK }, нашей передовой программой защиты аккаунтов"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
-        "Сортировка по полям (сначала название, затем имя пользователя или эл. почта, веб-сайт, заметки) и по точности совпадения (точное соответствие, начинается с, содержит)."
+        "Сортировка по полям (сначала название, затем имя пользователя или электронная почта, веб-сайт, заметки) и по точности совпадения (точное соответствие, начинается с, содержит)."
       ],
       "Read item": [
-        "Прочесть элемент"
+        "Элемент прочитан"
       ],
       "Reconnect": [
-        "Возобновить соединение"
+        "Переподключиться"
       ],
       "Reconnecting": [
         "Переподключение"
@@ -2571,7 +2723,7 @@
         "Регистрация дополнительного пароля..."
       ],
       "Registering PIN lock failed": [
-        "Выполнение блокировки PIN-кодом не удалась"
+        "Не удалось настроить блокировку PIN-кодом"
       ],
       "Removing all inactive secure links...": [
         "Удаление всех неактивных защищенных ссылок..."
@@ -2583,7 +2735,7 @@
         "Удаление защищенной ссылки..."
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "Сброс истории приведет к окончательному удалению всех прошлых версий элементов и не может быть отменен."
+        "Сброс истории безвозвратно удалит все прошлые версии элемента, и это действие нельзя будет отменить."
       ],
       "Restored item from trash": [
         "Элемент восстановлен из Корзины"
@@ -2594,8 +2746,11 @@
       "Restoring trashed items...": [
         "Восстановление элементов из корзины..."
       ],
+      "Scan to download": [
+        "Отсканируйте, чтобы скачать"
+      ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Отсканируйте, чтобы загрузить приложение ${ PASS_APP_NAME } для iOS и Android"
+        "Отсканируйте, чтобы скачать ${ PASS_APP_NAME } для iOS и Android"
       ],
       "Secure links": [
         "Защищенные ссылки"
@@ -2604,13 +2759,13 @@
         "Подробнее"
       ],
       "Select destination vault": [
-        "Выберите целевое хранилище:"
+        "Выберите целевое хранилище"
       ],
       "Select vault to share": [
         "Выберите хранилище, чтобы им поделиться"
       ],
       "Select where you want your imported vaults to be saved.": [
-        "Выберите куда вы хотите сохранить импортированные хранилища."
+        "Выберите, куда сохранить импортированные хранилища."
       ],
       "Selected items permanently deleted": [
         "Выбранные элементы удалены безвозвратно"
@@ -2619,7 +2774,7 @@
         "Выбранные элементы успешно перемещены в Корзину"
       ],
       "Selected items successfully restored from trash": [
-        "Выбранные элементы успешно восстановлены из корзины"
+        "Выбранные элементы успешно восстановлены из Корзины"
       ],
       "Servers are unreachable": [
         "Серверы недоступны"
@@ -2637,37 +2792,52 @@
         "Настройки успешно обновлены"
       ],
       "Share aliases with others by adding their inbox as a forwarding mailbox.": [
-        "Поделитесь псевдонимами с другими людьми, добавив их почтовый ящик в качестве пересылающего."
+        "Поделитесь псевдонимами с другими людьми, добавив их почтовый ящик в качестве ящика для пересылки."
       ],
       "Share your logins and secure notes, with up to 10 people": [
-        "Обменивайтесь своими логинами и защищенными заметками с 10 людьми."
+        "Делитесь именами пользователя и защищёнными заметками не более чем с 10 людьми."
       ],
       "Shared item invitation": [
-        "Приглашение для общего предмета"
+        "Приглашение к элементу общего доступа"
+      ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "Войдите и подтвердите вход в только что открывшемся окне браузера. ${ PASS_APP_NAME } автоматически подхватит вход, как только закончите."
       ],
       "Sign in to your account": [
-        "Войдите в свой аккаунт"
+        "Войдите в аккаунт"
       ],
       "Signing you in": [
         "Выполняется вход"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "Заметки SimpleLogin хранятся в одном месте с адресом псевдонима, и хотя они защищены шифрованием в состоянии покоя, они не зашифрованы E2E, то есть любой, кто имеет доступ к базе данных SimpleLogin, может их прочитать."
+        "Заметка SimpleLogin хранится в одном месте с адресом псевдонима, и хотя она защищена шифрованием в состоянии покоя, сквозное шифрование не применяется, то есть любой, кто имеет доступ к базе данных SimpleLogin, может её прочитать."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Просто используйте ${ emailBold } в следующий раз, когда вам понадобится псевдоним: он будет ${ automaticallyBold } создан при первом получении письма. Чтобы получить более точное управление, вы также можете определить ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "У некоторых участников установлен срок действия доступа."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "Для запуска ${ PASS_APP_NAME } в офлайн-режиме потребуется пароль ${ BRAND_NAME }."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "Для запуска ${ PASS_APP_NAME } в офлайн-режиме потребуется резервный пароль."
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
         "Для запуска приложения ${ PASS_APP_NAME } в режиме офлайн потребуется ваш дополнительный пароль."
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Для запуска ${ PASS_APP_NAME } офлайн потребуется второй пароль."
+      ],
       "Successfully exported all your items": [
-        "Все ваши элементы успешно экспортированы"
+        "Все элементы экспортированы"
       ],
       "Successfully left the item": [
-        "Элемент успешно покинут"
+        "Вы покинули элемент"
       ],
       "Successfully left the vault": [
-        "Хранилище успешно покинуто"
+        "Вы вышли из хранилища"
       ],
       "Successfully synced all vaults": [
         "Все хранилища успешно синхронизированы"
@@ -2675,11 +2845,14 @@
       "Suggested": [
         "Рекомендуется"
       ],
+      "Switch to another folder or create an item in this folder": [
+        "Перейдите в другую папку или создайте элемент в этой папке."
+      ],
       "Switch to another vault or create an item in this vault": [
-        "Переход в другое хранилище или создание элемента в этом хранилище"
+        "Перейдите в другое хранилище или создайте элемент в этом хранилище"
       ],
       "Syncing your vaults…": [
-        "Синхронизация ваших хранилищ..."
+        "Синхронизация хранилищ…"
       ],
       "Tap the icon ${ gearIcon } to customize the alias the way you want.": [
         "Коснитесь значка ${ gearIcon }, чтобы настроить псевдоним так, как вы хотите."
@@ -2688,7 +2861,7 @@
         "Протестируйте токен, выполнив вход и выведя список хранилищ:"
       ],
       "Thank you, the problem has been reported": [
-        "Спасибо, отчет о проблеме отправлен"
+        "Спасибо, отчёт о проблеме отправлен"
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
         "Агент должен будет указывать причину для каждого выполняемого им действия, и каждое действие будет записываться в журнал аудита, который вы сможете просмотреть. После создания токена вы получите инструкции для копирования и вставки в своего ИИ-агента."
@@ -2700,13 +2873,13 @@
         "Экспорт будет содержать только те хранилища, которые принадлежат вам."
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "Экспортированный файл будет зашифрован с помощью PGP и требует надежной парольной фразы."
+        "Экспортированный файл будет зашифрован с помощью PGP и требует надёжной кодовой фразы."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Утечка информации произошла из сторонней службы. Информация о вашем аккаунте ${ BRAND_NAME } остается защищенной и зашифрованной. ${ learnMoreLink }"
+        "Раскрытая информация утекла из стороннего сервиса. Информация о вашем аккаунте ${ BRAND_NAME } остаётся защищённой и зашифрованной. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
-        "Дополнительный пароль потребуется для использования ${ PASS_APP_NAME }. Он действует как дополнительный пароль поверх вашего пароля ${ BRAND_NAME }."
+        "Дополнительный пароль потребуется для использования ${ PASS_APP_NAME }. Он действует как дополнительный пароль поверх пароля ${ BRAND_NAME }."
       ],
       "The folder is already here": [
         "Папка уже здесь"
@@ -2715,7 +2888,7 @@
         "Следующий ${ totalIgnored } элемент не может быть импортирован:",
         "Следующие ${ totalIgnored } элемента не могут быть импортированы:",
         "Следующие ${ totalIgnored } элементов не могут быть импортированы:",
-        "Следующие ${ totalIgnored } элементов не могут быть импортированы:"
+        "Следующие ${ totalIgnored } элемента не могут быть импортированы:"
       ],
       "The group is invited to a vault.": [
         "Группа приглашена в хранилище."
@@ -2727,7 +2900,7 @@
         "Вход в систему не был вовремя подтверждён."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
-        "Текст, который вы пытаетесь вставить, длиннее разрешенного максимального количества символов ${ maxLength }."
+        "Текст, который вы пытаетесь вставить, длиннее разрешённого максимального количества символов ${ maxLength }."
       ],
       "The user did not accept the invitation yet.": [
         "Пользователь ещё не принял приглашение."
@@ -2736,19 +2909,28 @@
         "Затем вы можете перейти на страницу ${ url }, чтобы скопировать инструкции для отправки вашему ИИ-агенту."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Экспорт не будет зашифрован, и кто угодно, кто получит доступ к вашему экспортированному файлу, сможет увидеть ваши пароли. Для безопасности, пожалуйста, удалите его после использования."
+        "Экспорт будет незашифрованным, и любой, у кого будет доступ к экспортированному файлу, сможет увидеть пароли. Для безопасности удалите файл после использования."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
-        "Эта функция в настоящее время является экспериментальной на Linux. Пожалуйста, убедитесь, что ваша система обновлена."
+        "Эта функция в настоящее время является экспериментальной в Linux. Убедитесь, что система обновлена."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Эта функция не поддерживается в вашем тарифе. Обратитесь к администратору, чтобы получить доступ."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Эта функция не поддерживается в вашем тарифе. Улучшите тариф, чтобы открыть её для вашей организации."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Для работы этой функции требуется, чтобы десктопное приложение ${ PASS_APP_NAME } было установлено и запущено во время настройки."
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
-        "В настоящее время этот элемент ни с кем совместно не используется. Предложите людям поделиться им с другими."
+        "Доступ к этому элементу сейчас никому не предоставлен. Пригласите других пользователей, чтобы поделиться с ними элементом."
       ],
       "This mailbox will use your previous email.": [
         "Этот почтовый ящик будет использовать ваш предыдущий адрес электронной почты."
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Это касается только наблюдателей: редакторы и администраторы всегда видят пароли."
       ],
       "This operation is irreversible.": [
         "Эта операция необратима."
@@ -2763,13 +2945,13 @@
         "В настоящее время эта опция недоступна на вашем устройстве."
       ],
       "This setting is disabled on the organization level": [
-        "Этот параметр отключен на уровне организации"
+        "Этот параметр отключён на уровне организации"
       ],
       "This setting is enforced by your organization": [
         "Этот параметр устанавливается вашей организацией"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
-        "Это хранилище в данный момент не является общим с кем-либо. Пригласите людей, чтобы поделиться им с другими."
+        "Доступ к этому хранилищу пока никому не предоставлен. Пригласите людей, чтобы поделиться хранилищем с другими."
       ],
       "This version will be added to the history as the newest version.": [
         "Эта версия будет добавлена в историю как новейшая версия."
@@ -2778,7 +2960,7 @@
         "Это отклонит устройство **${ name }**, которое пыталось войти в ваш аккаунт ${ BRAND_NAME } **${ date }**."
       ],
       "This will reload the application.": [
-        "Это приведет к перезапуску приложения."
+        "Это приведёт к перезапуску приложения."
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
         "Чтобы продолжать получать электронные письма, перенесите эти псевдонимы в другой почтовый ящик:"
@@ -2796,19 +2978,22 @@
         "Для настройки разблокировки по биометрии ${ PASS_APP_NAME } требуется новое разрешение для браузера."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
-        "Чтобы настроить разблокировку по биометрии, для ${ PASS_APP_NAME } требуется новое разрешение браузера. После того как вы примете его, расширение перезагрузится. Пожалуйста, откройте эту страницу заново после этого."
+        "Чтобы настроить разблокировку по биометрии, для ${ PASS_APP_NAME } требуется новое разрешение браузера. После того как вы примете его, расширение перезагрузится. После этого откройте эту страницу заново."
       ],
       "Trusted by over 50,000 business users and 100 million accounts around the world.": [
-        "Доверие более 50 000 компаний и 100 миллионов аккаунтов по всему миру."
+        "Нам доверяют более 50 000 бизнес-пользователей и 100 миллионов аккаунтов по всему миру."
       ],
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public.": [
         "Тестируйте новые функции, обновления и продукты ${ BRAND_NAME } до их публичного релиза."
       ],
       "Unable to copy to clipboard": [
-        "Не могу скопировать в буфер обмена"
+        "Не удалось скопировать в буфер обмена."
       ],
       "Unconfigured": [
         "Ненастроенный"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Безлимитные псевдонимы, 2FA, мониторинг теневого интернета"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Неограниченное количество псевдонимов hide-my-email и расширенное управление псевдонимами"
@@ -2817,7 +3002,7 @@
         "Разблокировать ${ PASS_SHORT_APP_NAME } с помощью биометрических данных"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your ${ BRAND_NAME } password": [
-        "Разблокируйте ${ PASS_SHORT_APP_NAME } с вашим паролем ${ BRAND_NAME }"
+        "Разблокируйте ${ PASS_SHORT_APP_NAME } с помощью пароля ${ BRAND_NAME }"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
         "Разблокируйте ${ PASS_SHORT_APP_NAME } с помощью резервного пароля"
@@ -2828,11 +3013,20 @@
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Разблокируйте ${ PASS_SHORT_APP_NAME } с помощью второго пароля"
       ],
+      "unlock the browser extension": [
+        "разблокировать расширение браузера"
+      ],
       "Unpinning item...": [
         "Открепление элемента..."
       ],
       "Unverified": [
-        "Не подтвержденный"
+        "Неподтверждённый"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Обновлено ${ updated } из ${ payload.targetCount } участника",
+        "Обновлено ${ updated } из ${ payload.targetCount } участников",
+        "Обновлено ${ updated } из ${ payload.targetCount } участников",
+        "Обновлено ${ updated } из ${ payload.targetCount } участников"
       ],
       "Updated item": [
         "Элемент обновлен"
@@ -2841,28 +3035,31 @@
         "Обновление организации хранилища..."
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Улучшите сейчас, чтобы получить платне функции"
+        "Улучшите сейчас, чтобы получить платные функции"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
-        "Улучшите тарифный план до ${ PASS_APP_NAME } Plus, чтобы создавать токены доступа и использовать ${ PASS_APP_NAME } программно."
+        "Улучшите тариф до ${ PASS_APP_NAME } Plus, чтобы создавать токены доступа и использовать ${ PASS_APP_NAME } программно."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "Перейдите на платный план, чтобы создать несколько хранилищ."
+        "Улучшите тариф, чтобы создать несколько хранилищ."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Улучшите тариф, чтобы создавать токены доступа и использовать ${ PASS_APP_NAME } программно."
       ],
       "User's access removed": [
-        "Доступ пользователя удален"
+        "Доступ пользователя удалён"
       ],
       "User's access successfully updated": [
-        "Доступ пользователя обновлен"
+        "Доступ пользователя обновлён"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "Хранилище \"${ payload.content.name }\" успешно удалено"
+        "Хранилище «${ payload.content.name }» успешно удалено"
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "Хранилище \"${ payload.share.content.name }\" успешно создано"
+        "Хранилище «${ payload.share.content.name }» успешно создано"
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "Хранилище \"${ payload.share.content.name }\" успешно обновлено"
+        "Хранилище «${ payload.share.content.name }» успешно обновлено"
       ],
       "Vault \"${ share.content.name }\" was removed.": [
         "Хранилище «${ share.content.name }» было удалено."
@@ -2874,25 +3071,28 @@
         "Организация хранилища успешно обновлена"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "Совместное использование хранилища ${ vaultMembersCount } пользователем",
-        "Совместное использование хранилища ${ vaultMembersCount } пользователями",
-        "Совместное использование хранилища ${ vaultMembersCount } пользователями",
-        "Совместное использование хранилища ${ vaultMembersCount } пользователями"
+        "Совместное использование хранилища: ${ vaultMembersCount } участник",
+        "Совместное использование хранилища: ${ vaultMembersCount } участника",
+        "Совместное использование хранилища: ${ vaultMembersCount } участников",
+        "Совместное использование хранилища: ${ vaultMembersCount } участника"
       ],
       "Verification code sent.": [
-        "Код подтверждения отправлен"
+        "Код подтверждения отправлен."
       ],
       "Viewer": [
         "Читатель"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Наблюдатели по-прежнему могут использовать автозаполнение. Однако они не могут видеть или копировать пароли."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "У нас возникли проблемы при синхронизации данных со средствами локального хранения. Пожалуйста, убедитесь, что у вас достаточно места на диске, чтобы ${ PASS_SHORT_APP_NAME } работал без сбоев."
+        "У нас возникли проблемы с синхронизацией данных в локальное хранилище. Убедитесь, что на диске достаточно места, чтобы ${ PASS_SHORT_APP_NAME } работал без сбоев."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
-        "Мы обнаружили, что у вас есть псевдоним ${ aliasCount }, который присутствует в SimpleLogin, но отсутствует в ${ PASS_APP_NAME }. Не хотите ли вы его импортировать?",
-        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонима, которые присутствует в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?",
-        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонимов, которые присутствует в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?",
-        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонимов, которые присутствует в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?"
+        "Мы обнаружили, что у вас есть ${ aliasCount } псевдоним, который присутствует в SimpleLogin, но отсутствует в ${ PASS_APP_NAME }. Не хотите ли вы его импортировать?",
+        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?",
+        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?",
+        "Мы обнаружили, что у вас есть ${ aliasCount } псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Не хотите ли вы их импортировать?"
       ],
       "Week": [
         "Неделя"
@@ -2901,13 +3101,19 @@
         "Мы отправили код подтверждения на ${ email }. Введите его ниже:"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "При создании или изменении имени пользователя в ${ PASS_APP_NAME } ввод 'имени пользователя' всегда будет виден."
+        "При создании или редактировании имени пользователя в ${ PASS_APP_NAME } поле «Имя пользователя» всегда будет видно."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Когда режим включен, вы по-прежнему можете получить доступ к своим данным в ${ PASS_SHORT_APP_NAME } при потере интернет-соединения или недоступности серверов ${ BRAND_NAME }."
+        "Когда режим включён, вы по-прежнему можете получить доступ к своим данным в ${ PASS_SHORT_APP_NAME } при потере интернет-соединения или недоступности серверов ${ BRAND_NAME }."
+      ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "При перемещении элементов между хранилищами сохраним до 50 последних изменений, внесённых в каждый элемент."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "При отправке письма с этого псевдонима в письме в качестве отправителя будет указан ${ emailSender }."
+      ],
+      "When should members lose access?": [
+        "Когда участники должны потерять доступ?"
       ],
       "You are about to create:": [
         "Вы собираетесь создать:"
@@ -2916,7 +3122,7 @@
         "Вы также можете задать PIN-код для разблокировки ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Теперь вы можете использовать свой пароль ${ BRAND_NAME } для доступа к ${ PASS_SHORT_APP_NAME } в офлайновом режиме."
+        "Теперь вы можете использовать свой пароль ${ BRAND_NAME } для доступа к ${ PASS_SHORT_APP_NAME } в режиме офлайн."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Теперь вы можете использовать свой резервный пароль, чтобы получить доступ к ${ PASS_SHORT_APP_NAME } в режиме офлайн"
@@ -2927,26 +3133,29 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Теперь вы можете использовать свой второй пароль, чтобы получить доступ к ${ PASS_SHORT_APP_NAME } в режиме офлайн"
       ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Настроить офлайн-доступ можно в любой момент в настройках ${ PASS_APP_NAME }"
+      ],
       "You cannot change the mailboxes for this alias.": [
         "Вы не можете изменить почтовые ящики для этого псевдонима."
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
-        "У вас есть ${ aliasCount } псевдоним, который присутствует в SimpleLogin, но отсутствует в ${ PASS_APP_NAME }. Не хотите ли вы синхронизировать его?",
-        "У вас есть ${ aliasCount } псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите ли вы синхронизировать их?",
-        "У вас есть ${ aliasCount } псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите ли вы синхронизировать их?",
-        "У вас есть ${ aliasCount } псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите ли вы синхронизировать их?"
+        "У вас есть ${ aliasCount } псевдоним, который присутствует в SimpleLogin, но отсутствует в ${ PASS_APP_NAME }. Хотите синхронизировать его?",
+        "У вас есть ${ aliasCount } псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите синхронизировать их?",
+        "У вас есть ${ aliasCount } псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите синхронизировать их?",
+        "У вас есть ${ aliasCount } псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в ${ PASS_APP_NAME }. Хотите синхронизировать их?"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
         "У вас остался ${ daysRemaining } день, чтобы опробовать эти и другие платные функции.",
         "У вас осталось ${ daysRemaining } дня, чтобы опробовать эти и другие платные функции.",
         "У вас осталось ${ daysRemaining } дней, чтобы опробовать эти и другие платные функции.",
-        "У вас осталось ${ daysRemaining } дней, чтобы опробовать эти и другие платные функции."
+        "У вас осталось ${ daysRemaining } дня, чтобы опробовать эти и другие платные функции."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "Вы превысили количество хранилищ, включенных в вашу подписку. Элементы можно перемещать только в первые два хранилища. Чтобы переместить экспонаты между всеми хранилищами, обновите подписку."
+        "Вы превысили количество хранилищ, включённых в вашу подписку. Элементы можно перемещать только в первые два хранилища. Чтобы переместить элементы между всеми хранилищами, улучшите подписку."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "Вы превысили количество хранилищ, включенных в вашу подписку. Новые элементы могут быть созданы только в первых двух хранилищах. Чтобы создать новые элементы во всех хранилищах, обновите подписку."
+        "Вы превысили количество хранилищ, включённых в вашу подписку. Новые элементы можно создавать только в первых двух хранилищах. Чтобы создать новые элементы во всех хранилищах, улучшите подписку."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
         "Вы достигли лимита на количество псевдонимов, которые можно создать. Создавайте неограниченное количество псевдонимов, улучшив свою подписку."
@@ -2955,10 +3164,10 @@
         "Вы достигли предела количества кредитных карт, которые вы можете создать. Создайте неограниченное количество кредитных карт при улучшении подписки."
       ],
       "You have reached the limit of vaults you can create.": [
-        "Вы достигли предельного количества сейфов, которое вам можно создать."
+        "Вы достигли предела количества хранилищ, которые можно создать."
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
-        "Вы достигли максимально разрешенной длины в ${ maxLength } символов."
+        "Вы достигли максимально разрешённой длины в ${ maxLength } символов."
       ],
       "You may close this tab.": [
         "Вы можете закрыть эту вкладку."
@@ -2970,19 +3179,19 @@
         "Чтобы импортировать элементы, необходимо иметь хранилище с правами изменения."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
-        "Вы больше не имеете доступа к некоторым хранилищам или элементам, поскольку доступ вашей группы ${ groupName } был удален."
+        "Вы больше не имеете доступа к некоторым хранилищам или элементам, поскольку доступ вашей группы ${ groupName } был удалён."
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
-        "Теперь вы имеете доступ к «Item ${ itemName }», поскольку вашей группе ${ groupName } был предоставлен доступ."
+        "Теперь у вас есть доступ к элементу «${ itemName }», поскольку вашей группе ${ groupName } был предоставлен доступ."
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "Теперь вы имеете доступ к «Vault ${ vaultName }», поскольку вашей группе ${ groupName } был предоставлен доступ."
+        "Теперь у вас есть доступ к хранилищу «${ vaultName }», поскольку вашей группе ${ groupName } был предоставлен доступ."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "После проверки домена вы сможете настроить параметры домена (универсальные почтовые псевдонимы, отображаемое имя по умолчанию для псевдонимов и т. д.)."
+        "После проверки домена вы сможете изменить настройки домена (универсальные псевдонимы электронной почты, отображаемое имя по умолчанию для псевдонимов и т. д.)."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
-        "Вы выйдете из системы и должны будете заново войти в нее на всех остальных устройствах."
+        "Вы выйдете из системы, и вам придётся заново войти на всех остальных устройствах."
       ],
       "You will be notified of data breaches for these email addresses.": [
         "Вы будете получать уведомления об утечках данных по этим адресам электронной почты."
@@ -2997,19 +3206,22 @@
         "Вы больше не будете получать уведомления об утечках данных на этот адрес электронной почты."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "Вы больше не будете иметь доступ к общему доступу, 2FA и другим дополнительным функциям в ${ PASS_APP_NAME }"
+        "Вы больше не сможете пользоваться общим доступом, двухфакторной аутентификацией и другими дополнительными функциями в ${ PASS_APP_NAME }"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Общий доступ, двухфакторная аутентификация, кредитная карта и другие расширенные функции в ${ PASS_APP_NAME } будут больше недоступны"
+        "Общий доступ, двухфакторная аутентификация, кредитная карта и другие дополнительные функции в ${ PASS_APP_NAME } будут больше недоступны."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
-        "Вы будете использовать этот ПИН-код, чтобы разблокировать ${ PASS_APP_NAME }, когда он автоматически заблокируется после бездействия."
+        "Этот PIN-код понадобится, чтобы разблокировать ${ PASS_APP_NAME }, когда приложение автоматически заблокируется после периода бездействия."
       ],
       "You're invited to a vault.": [
-        "You're invited to a vault."
+        "Вас пригласили в хранилище."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Доступ будет удалён ${ expirationDate }."
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "Доступ к Вашему аккаунту ограничен, так как ваша организация ввела двухфакторную аутентификацию. Пожалуйста, включите двухфакторную аутентификацию в настройках Вашего аккаунта или свяжитесь с администратором."
+        "Доступ к аккаунту ограничен, так как организация ввела двухфакторную аутентификацию. Включите двухфакторную аутентификацию в настройках аккаунта или свяжитесь с администратором."
       ],
       "your domain": [
         "ваш домен"
@@ -3027,10 +3239,10 @@
         "В вашей организации запрещено использование ключей доступа, хранящихся в ${ PASS_APP_NAME }"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
-        "Ваша организация требует, чтобы вы обеспечили защищенный доступ к ${ PASS_APP_NAME }"
+        "Ваша организация требует, чтобы вы обеспечили защищённый доступ к ${ PASS_APP_NAME }"
       ],
       "Your session could not be authorized.": [
-        "Ваш сеанс не может быть авторизован."
+        "Не удалось авторизовать сеанс."
       ]
     },
     "Keyboard key": {
@@ -3052,7 +3264,7 @@
         "${ blockedCount } блокировка",
         "${ blockedCount } блокировки",
         "${ blockedCount } блокировок",
-        "${ blockedCount } блокировок"
+        "${ blockedCount } блокировки"
       ],
       "${ config.options.length } character": [
         "${ config.options.length } символ",
@@ -3070,7 +3282,7 @@
         "${ count } элемент",
         "${ count } элемента",
         "${ count } элементов",
-        "${ count } элементов"
+        "${ count } элемента"
       ],
       "${ days } day": [
         "${ days } день",
@@ -3082,7 +3294,7 @@
         "${ forwardCount } пересылка",
         "${ forwardCount } пересылки",
         "${ forwardCount } пересылок",
-        "${ forwardCount } пересылок"
+        "${ forwardCount } пересылки"
       ],
       "${ forwardedEmails }, ${ repliedEmails }, ${ blockedEmails }, in the last 14 days.": [
         "${ forwardedEmails }, ${ repliedEmails }, ${ blockedEmails }, за последние 14 дней."
@@ -3093,6 +3305,9 @@
         "${ hours } часов",
         "${ hours } часов"
       ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } символов"
+      ],
       "${ minutes } minute": [
         "${ minutes } минута",
         "${ minutes } минуты",
@@ -3100,13 +3315,13 @@
         "${ minutes } минут"
       ],
       "${ months } month": [
-        "${ months } месяц",
+        "${ months } месяц",
         "${ months } месяца",
         "${ months } месяцев",
-        "${ months } месяцев"
+        "${ months } месяца"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "Монитор ${ PASS_SHORT_APP_NAME }"
+        "Мониторинг ${ PASS_SHORT_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } version": [
         "Версия ${ PASS_SHORT_APP_NAME }"
@@ -3115,7 +3330,7 @@
         "${ repliedCount } ответ",
         "${ repliedCount } ответа",
         "${ repliedCount } ответов",
-        "${ repliedCount } ответов"
+        "${ repliedCount } ответа"
       ],
       "${ secureLinksCount } secure link": [
         "${ secureLinksCount } защищенная ссылка",
@@ -3125,15 +3340,15 @@
       ],
       "${ usageCount } login": [
         "${ usageCount } имя пользователя",
-        "${ usageCount } имени пользователей",
-        "${ usageCount } имен пользователей",
-        "${ usageCount } имен пользователей"
+        "${ usageCount } имени пользователя",
+        "${ usageCount } имён пользователей",
+        "${ usageCount } имени пользователя"
       ],
       "${ years } year": [
         "${ years } год",
         "${ years } года",
         "${ years } лет",
-        "${ years } лет"
+        "${ years } года"
       ],
       "1 day": [
         "1 день"
@@ -3163,7 +3378,7 @@
         "15 минут"
       ],
       "15 seconds": [
-        "15 секунд"
+        "15 секунд"
       ],
       "2 minutes": [
         "2 минуты"
@@ -3175,7 +3390,7 @@
         "Секретный ключ двухфакторной аутентификации (TOTP)"
       ],
       "2FA token (TOTP)": [
-        "Токен 2ФА (TOTP)"
+        "Токен 2FA (TOTP)"
       ],
       "30 days": [
         "30 дней"
@@ -3195,6 +3410,12 @@
       "A-Z": [
         "А-Я"
       ],
+      "Access expires": [
+        "Срок действия доступа"
+      ],
+      "Access settings": [
+        "Настройки доступа"
+      ],
       "Access tokens": [
         "Токены доступа"
       ],
@@ -3205,7 +3426,7 @@
         "Номер счёта"
       ],
       "Account Type": [
-        "Тип аккаунта"
+        "Тип счёта"
       ],
       "Add a payment method": [
         "Добавить способ оплаты"
@@ -3223,7 +3444,7 @@
         "Адрес"
       ],
       "Address details": [
-        "Информация о адресе"
+        "Информация об адресе"
       ],
       "Advanced": [
         "Дополнительно"
@@ -3235,7 +3456,7 @@
         "Адрес псевдонима"
       ],
       "Alias address (disabled)": [
-        "Адрес псевдонима (отключен)"
+        "Адрес псевдонима (отключён)"
       ],
       "Aliases": [
         "Псевдонимы"
@@ -3246,6 +3467,9 @@
       "All items": [
         "Все элементы"
       ],
+      "Allow viewers to see passwords": [
+        "Разрешить просмотр паролей"
+      ],
       "Alphabetical": [
         "По алфавиту"
       ],
@@ -3253,7 +3477,7 @@
         "Всегда показывать поле имени пользователя"
       ],
       "API Credential": [
-        "Учетные данные API"
+        "Учётные данные API"
       ],
       "API Key": [
         "Ключ API"
@@ -3262,10 +3486,10 @@
         "Журналы приложения"
       ],
       "Auto-lock after": [
-        "Автоматическая блокировка через"
+        "Автоблокировка через"
       ],
       "Backup password": [
-        "Пароль резервной копии"
+        "Резервный пароль"
       ],
       "Bank Account": [
         "Банковский счёт"
@@ -3307,7 +3531,7 @@
         "Карты"
       ],
       "Catch-All": [
-        "Прием всей почты домена"
+        "Универсальный"
       ],
       "Check": [
         "Проверить"
@@ -3319,7 +3543,7 @@
         "Выберите способ разблокировки"
       ],
       "Choose your preferred look and feel.": [
-        "Выбирайте предпочтительный внешний вид и настроение."
+        "Выберите предпочтительный внешний вид и оформление."
       ],
       "City": [
         "Город"
@@ -3343,7 +3567,7 @@
         "Контакт создан ${ time } назад."
       ],
       "Contact details": [
-        "Информация контакта"
+        "Контактная информация"
       ],
       "Contacts": [
         "Контакты"
@@ -3355,10 +3579,10 @@
         "Страна"
       ],
       "Country or Region": [
-        "Страна или область"
+        "Страна или регион"
       ],
       "County": [
-        "Страна"
+        "Округ"
       ],
       "Create a credit card": [
         "Создать кредитную карту"
@@ -3391,13 +3615,16 @@
         "Создано"
       ],
       "Credit cards": [
-        "Банковские карты"
+        "Кредитные карты"
       ],
       "Crypto Wallet": [
         "Криптокошелёк"
       ],
       "Custom": [
         "Свой вариант"
+      ],
+      "Custom date…": [
+        "Пользовательская дата…"
       ],
       "Custom expiration (minutes)": [
         "Пользовательский срок действия (в минутах)"
@@ -3421,7 +3648,7 @@
         "Устройство"
       ],
       "Display": [
-        "Показать"
+        "Отображение"
       ],
       "Display name": [
         "Отображаемое имя"
@@ -3460,16 +3687,19 @@
         "Электронная почта (новый псевдоним)"
       ],
       "Email address": [
-        "Адрес эл. почты"
+        "Адрес электронной почты"
       ],
       "Email or username": [
         "Эл. почта или имя пользователя"
+      ],
+      "Email suggestions": [
+        "Подсказки адресов электронной почты"
       ],
       "Empty trash": [
         "Очистить корзину"
       ],
       "Enable offline access": [
-        "Включить офлайновый доступ"
+        "Включить офлайн-доступ"
       ],
       "Enter email or username": [
         "Введите адрес электронной почты или имя пользователя"
@@ -3484,10 +3714,10 @@
         "Срок действия"
       ],
       "Expired": [
-        "Истекло"
+        "Срок действия истек"
       ],
       "Expired tokens (${ expired.length })": [
-        "Токены с истекшим сроком действия (${ expired.length })"
+        "Токены с истёкшим сроком действия (${ expired.length })"
       ],
       "Expires in": [
         "Истекает через"
@@ -3499,7 +3729,7 @@
         "Экспорт"
       ],
       "Extra email addresses": [
-        "Дополнительных адресов эл. почты"
+        "Дополнительные адреса электронной почты"
       ],
       "Extra fields": [
         "Дополнительные поля"
@@ -3517,7 +3747,7 @@
         "Название поля"
       ],
       "File attachments": [
-        "Вложенные файлы"
+        "Файловые вложения"
       ],
       "File format": [
         "Формат файла"
@@ -3538,13 +3768,13 @@
         "Папки"
       ],
       "For a one-off sharing": [
-        "Для разового обмена"
+        "Для разового общего доступа"
       ],
       "For security reasons, ${ PASS_SHORT_APP_NAME } automatically locks itself after 10 minutes of inactivity.": [
-        "В целях безопасности, ${ PASS_SHORT_APP_NAME } автоматически блокируется после 10 минут бездействия."
+        "В целях безопасности ${ PASS_SHORT_APP_NAME } автоматически блокируется после 10 минут бездействия."
       ],
       "Forwards to": [
-        "Переслать"
+        "Пересылать на"
       ],
       "Free": [
         "Free"
@@ -3568,10 +3798,10 @@
         "Начать"
       ],
       "Get the extension for your browser.": [
-        "Получить расширение для браузера."
+        "Получите расширение для браузера."
       ],
       "Hidden": [
-        "Скрыто"
+        "Скрытое"
       ],
       "Hide password": [
         "Скрыть пароль"
@@ -3598,7 +3828,7 @@
         "Как разблокировать ${ PASS_SHORT_APP_NAME }"
       ],
       "https://example.com": [
-        "https://primer.com"
+        "https://example.com"
       ],
       "IBAN": [
         "IBAN"
@@ -3625,7 +3855,19 @@
         "Импортировано из: "
       ],
       "Imported on : ": [
-        "Дата импорта : "
+        "Дата импорта: "
+      ],
+      "In 1 day": [
+        "Через 1 день"
+      ],
+      "In 1 month": [
+        "Через 1 месяц"
+      ],
+      "In 1 week": [
+        "Через 1 неделю"
+      ],
+      "In the past week": [
+        "За последнюю неделю"
       ],
       "Include numbers": [
         "Включить числа"
@@ -3637,7 +3879,7 @@
         "Информация"
       ],
       "Instagram handle": [
-        "Ссылка на Instagram"
+        "Имя пользователя в Instagram"
       ],
       "Install and continue": [
         "Установить и продолжить"
@@ -3676,7 +3918,7 @@
         "Тип ключа"
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "Комбинация клавиш: ${ shortcut }"
+        "Сочетание клавиш: ${ shortcut }"
       ],
       "Language": [
         "Язык"
@@ -3703,7 +3945,7 @@
         "Подробнее"
       ],
       "License": [
-        "Лицензия"
+        "Водительское удостоверение"
       ],
       "License Key": [
         "Лицензионный ключ"
@@ -3742,7 +3984,7 @@
         "Назначить всех менеджерами"
       ],
       "Make all viewers": [
-        "Заставьте всех зрителями"
+        "Сделать всех наблюдателями"
       ],
       "Make it your own.": [
         "Сделайте всё по-своему."
@@ -3754,7 +3996,7 @@
         "Заболевания"
       ],
       "Medical Record": [
-        "Медицинская документация"
+        "Медицинская карта"
       ],
       "Medications": [
         "Лекарственные препараты"
@@ -3777,6 +4019,9 @@
       "Middle name": [
         "Отчество"
       ],
+      "Mixed": [
+        "Разные"
+      ],
       "Modified": [
         "Изменено"
       ],
@@ -3784,7 +4029,7 @@
         "Более одного месяца"
       ],
       "Most recent": [
-        "Самые новые"
+        "Недавние"
       ],
       "Name": [
         "Имя"
@@ -3808,7 +4053,7 @@
         "Никогда не заполнять на этом точном URL"
       ],
       "New email": [
-        "Новое письмо"
+        "Новый адрес электронной почты"
       ],
       "New vault": [
         "Новое хранилище"
@@ -3904,7 +4149,7 @@
         "Личная информация"
       ],
       "Personal website": [
-        "Личный сайт"
+        "Личный веб-сайт"
       ],
       "Personalize": [
         "Персонализация"
@@ -3961,7 +4206,7 @@
         "Открытый ключ"
       ],
       "Rate us": [
-        "Оцените нас"
+        "Оценить нас"
       ],
       "Recent": [
         "Недавние"
@@ -3970,13 +4215,13 @@
         "Номер записи"
       ],
       "Reddit handle": [
-        "Имя на Reddit"
+        "Имя пользователя Reddit"
       ],
       "Regular expression": [
         "Регулярное выражение"
       ],
       "Relevant": [
-        "По соответствию"
+        "По релевантности"
       ],
       "Remove link": [
         "Удалить ссылку"
@@ -3995,6 +4240,9 @@
       ],
       "Routing Number": [
         "Маршрутный номер"
+      ],
+      "Scrollable content": [
+        "Прокручиваемое содержимое"
       ],
       "Second password": [
         "Второй пароль"
@@ -4015,10 +4263,13 @@
         "Код безопасности"
       ],
       "See member and permission overview": [
-        "Просмотр всех участников и их прав доступа"
+        "Просмотр участников и прав доступа"
       ],
       "Seed Phrase": [
         "Сид-фраза"
+      ],
+      "Select a date": [
+        "Выберите дату"
       ],
       "Select a domain": [
         "Выбрать домен"
@@ -4054,22 +4305,22 @@
         "Поделиться"
       ],
       "Share ID": [
-        "Поделиться ID"
+        "ID общего доступа"
       ],
       "Shared": [
         "В общем доступе"
       ],
       "Shared by me": [
-        "Я поделился"
+        "Вы поделились"
       ],
       "Shared link": [
         "Общая ссылка"
       ],
       "Shared with me": [
-        "В общем доступе со мной"
+        "Со мной поделились"
       ],
       "Show website favicons": [
-        "Показать значки сайтов"
+        "Показать значки веб-сайтов"
       ],
       "Social security": [
         "Социальное страхование"
@@ -4111,7 +4362,7 @@
         "Адрес улицы, абонентский ящик"
       ],
       "Strong": [
-        "Надежный"
+        "Надёжный"
       ],
       "Suffix": [
         "Суффикс"
@@ -4126,7 +4377,7 @@
         "Синхронизировать псевдонимы с SimpleLogin"
       ],
       "Target:": [
-        "Цель:"
+        "Назначение:"
       ],
       "Tax number": [
         "Налоговый номер"
@@ -4237,7 +4488,7 @@
         "Используется в"
       ],
       "Useful for permanent sharing": [
-        "Полезно для постоянного обмена"
+        "Полезно для постоянного общего доступа"
       ],
       "Username": [
         "Имя пользователя"
@@ -4258,7 +4509,7 @@
         "Хранилища"
       ],
       "View details": [
-        "Просмотреть детали"
+        "Просмотреть информацию"
       ],
       "View logs": [
         "Просмотр журналов"
@@ -4303,7 +4554,7 @@
         "Рабочий номер телефона"
       ],
       "X handle": [
-        "Дескриптор Х"
+        "Имя пользователя X"
       ],
       "Yahoo account": [
         "Аккаунт Yahoo"
@@ -4321,7 +4572,7 @@
         "Ваши пароли. Везде."
       ],
       "ZIP": [
-        "Почтовый индекс"
+        "ZIP"
       ],
       "ZIP or Postal code": [
         "ZIP-код или почтовый индекс"
@@ -4359,7 +4610,7 @@
         "Правило соответствия «Начинается с»"
       ],
       "Exact (sub) domain matching rule": [
-        "Правило точного соответствия (под) домена"
+        "Правило точного соответствия (под)домена"
       ],
       "Exact URL matching rule": [
         "Правило точного соответствия URL"
@@ -4396,6 +4647,9 @@
       "Enterprise policies": [
         "Политики организации"
       ],
+      "File attachment": [
+        "Вложение файлов"
+      ],
       "Folders and subfolders": [
         "Папки и подпапки"
       ],
@@ -4414,13 +4668,13 @@
     },
     "Notification": {
       "${ reason } has been disabled": [
-        "${ reason } был отключен"
+        "${ reason } был отключён"
       ],
       "${ reason } has been enabled": [
-        "${ reason } был включен"
+        "${ reason } был включён"
       ],
       "Access token deleted": [
-        "Токен доступа удален"
+        "Токен доступа удалён"
       ]
     },
     "Option": {
@@ -4454,19 +4708,19 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "\"${ file.name }\" не может быть загружен."
+        "Не удалось загрузить «${ file.name }»."
       ],
       "\"${ filename }\" could not be imported.": [
-        "\"${ filename }\" не может быть импортирован."
+        "Не удалось импортировать «${ filename }»."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "\"${ filename }\" слишком велик для загрузки. Максимально допустимый размер составляет (${ maxFileSizeInMB })"
+        "«${ filename }» слишком велик для загрузки. Максимально допустимый размер составляет (${ maxFileSizeInMB })."
       ],
       "${ filesCount } file": [
         "${ filesCount } файл",
         "${ filesCount } файла",
         "${ filesCount } файлов",
-        "${ filesCount } файлов"
+        "${ filesCount } файла"
       ],
       "Attachments": [
         "Вложения"
@@ -4490,7 +4744,7 @@
         "Скачать файл"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
-        "Из-за ограничения в Firefox, ${ PASS_APP_NAME } необходимо снова открыть в новом окне, прежде чем вы сможете загрузить файлы."
+        "Из-за ограничения в Firefox ${ PASS_APP_NAME } необходимо снова открыть в новом окне, прежде чем вы сможете загрузить файлы."
       ],
       "Exporting files": [
         "Экспорт файлов"
@@ -4505,7 +4759,7 @@
         "Вложенные файлы"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Если эта функция включена, при экспорте будут скачаны все файлы. Это может занять некоторое время в зависимости от вашего подключения к Интернету."
+        "Если эта функция включена, при экспорте будут скачаны все файлы. Это может занять некоторое время в зависимости от вашего подключения к интернету."
       ],
       "If your data contains file attachments, they will not be imported.": [
         "Если ваши данные содержат файловые вложения, они не будут импортированы."
@@ -4517,13 +4771,13 @@
         "Недостаточно свободного места в хранилище для выбранных файлов."
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
-        "После удаления этот файл все еще можно восстановить из истории элемента."
+        "После удаления этот файл всё ещё можно восстановить из истории элемента."
       ],
       "Open new window to upload files": [
         "Открыть новое окно для загрузки файлов"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Подождите пока скачиваются ваши файлы."
+        "Подождите, пока скачиваются ваши файлы."
       ],
       "Remove all files": [
         "Удалить все файлы"
@@ -4544,10 +4798,10 @@
         "Файл, который вы пытаетесь импортировать, пуст"
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
-        "Эта функция не поддерживается в вашем тарифном плане. ${ upgradeLink }"
+        "Эта функция не поддерживается в вашем тарифе. ${ upgradeLink }"
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Эта функция не поддерживается в вашем тарифном плане. Обратитесь к администратору, чтобы получить доступ."
+        "Эта функция не поддерживается в вашем тарифе. Обратитесь к администратору, чтобы получить доступ."
       ],
       "Total files: ": [
         "Всего файлов: "
@@ -4556,10 +4810,10 @@
         "Всего импортированных файлов: "
       ],
       "Upgrade to support file attachments": [
-        "Улучшите тариф для поддержки вложений файлов"
+        "Улучшить тариф, чтобы поддерживать вложения"
       ],
       "Upload files from your device.": [
-        "Загрузить файлы с устройства."
+        "Загрузите файлы с устройства."
       ],
       "You can attach files to items for a better organization": [
         "Вы можете прикреплять файлы к элементам для лучшей организации"
@@ -4588,10 +4842,10 @@
         "Добавьте секретный ключ 2FA"
       ],
       "Add hidden text": [
-        "Добавить скрытый текст"
+        "Добавьте скрытый текст"
       ],
       "Add note": [
-        "Добавить заметку"
+        "Добавьте заметку"
       ],
       "Add password": [
         "Добавить пароль"
@@ -4606,10 +4860,10 @@
         "Добавить SSID"
       ],
       "Add text": [
-        "Добавить текст"
+        "Добавьте текст"
       ],
       "Alias Display Name": [
-        "Введите отображаемое имя"
+        "Отображаемое имя псевдонима"
       ],
       "Coupon": [
         "Купон"
@@ -4648,13 +4902,13 @@
         "Полное имя"
       ],
       "me@example.com": [
-        "ya@primer.com"
+        "ivan@primer.ru"
       ],
       "MM/YY": [
         "ММ/ГГ"
       ],
       "my-domain.com": [
-        "moy-domen.com"
+        "moy-domen.ru"
       ],
       "Name displayed in emails": [
         "Имя, отображаемое в электронных письмах"
@@ -4669,10 +4923,10 @@
         "Выберите хранилище"
       ],
       "Please describe the problem and include any error messages": [
-        "Пожалуйста, опишите проблему и добавьте все возникавшие сообщения об ошибках"
+        "Опишите проблему и добавьте сообщения об ошибках"
       ],
       "Retype \"${ name }\" to confirm deletion": [
-        "Введите \"${ name }\", чтобы подтвердить удаление"
+        "Введите «${ name }» ещё раз, чтобы подтвердить удаление"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Искать ${ pluralItemType } в ${ vaultName }"
@@ -4702,12 +4956,12 @@
         "Без названия"
       ],
       "Used on ${ url }": [
-        "Использовать на ${ url }"
+        "Используется на ${ url }"
       ]
     },
     "Result": {
       "Enter a URL to check if it matches the current rule": [
-        "Введите URL, чтобы проверить, соответствует ли он текущему правилу"
+        "Введите URL, чтобы проверить, соответствует ли он текущему правилу."
       ],
       "This URL will be blocked from autofill": [
         "Этот URL будет заблокирован для автозаполнения"
@@ -4724,21 +4978,21 @@
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Обнаружены другие потенциальные утечки ${ name } и ${ remainingCount }. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
+        "Обнаружены ${ name } и ещё потенциальные утечки (${ remainingCount }). Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Обнаружена ${ name } и еще 1 потенциальная утечка. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
+        "Обнаружены ${ name } и ещё 1 потенциальная утечка. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Обнаружена потенциальная утечка ${ name }. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Ваша информация была обнаружена как минимум в одной утечке данных. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра подробностей. ${ link }"
+        "Ваша информация была обнаружена как минимум в одной утечке данных. Включите ${ DARK_WEB_MONITORING_NAME } для просмотра информации. ${ link }"
       ]
     },
     "sso": {
       "Approve or deny it now": [
-        "Одобрить или отклонить сейчас"
+        "Одобрить или запретить сейчас"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Введите код подтверждения, который мы отправили на другое устройство."
@@ -4762,7 +5016,7 @@
         "Вход отклонен"
       ],
       "Sign-in rejection failure": [
-        "Ошибка отказа входа"
+        "Не удалось отклонить вход"
       ],
       "Sign-in requested on another device. Was it you?": [
         "Запрос входа на другом устройстве. Это были вы?"
@@ -4805,7 +5059,7 @@
         "Агент"
       ],
       "Expired": [
-        "Срок действия истек"
+        "Срок действия истёк"
       ],
       "Expiring soon": [
         "Скоро истекает"
@@ -4828,7 +5082,7 @@
         "Контакт успешно создан"
       ],
       "Contact successfully deleted": [
-        "Контакт успешно удален"
+        "Контакт успешно удалён."
       ],
       "Contact successfully unblocked": [
         "Контакт успешно разблокирован"
@@ -4846,7 +5100,7 @@
         "Владение доменом подтверждено. Теперь вы можете настроить запись MX."
       ],
       "Domain successfully deleted": [
-        "Domain sucessfully deleted."
+        "Домен успешно удалён."
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
         "Домен успешно проверен. Ваш домен может начать получать электронные письма и создавать псевдонимы"
@@ -4882,18 +5136,18 @@
         "SSH-агент успешно остановлен"
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "У хранилищ не может быть больше ${ targetMaxMembers } пользователя",
-        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей",
-        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей",
-        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей"
+        "У хранилищ не может быть больше ${ targetMaxMembers } пользователя.",
+        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей.",
+        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей.",
+        "У хранилищ не может быть больше ${ targetMaxMembers } пользователей."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Письмо с подтверждением отправлено. Проверьте свой почтовый ящик, чтобы подтвердить его подлинность."
+        "Письмо с подтверждением отправлено. Проверьте почтовый ящик, чтобы подтвердить его."
       ]
     },
     "Theme": {
       "Automatic": [
-        "Автоматический"
+        "Автоматическая"
       ],
       "Dark": [
         "Тёмная"
@@ -4939,15 +5193,21 @@
         "${ minutes } минута",
         "${ minutes } минуты",
         "${ minutes } минут",
-        "${ minutes } минута"
+        "${ minutes } минуты"
       ]
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } адресов"
+        "Адреса ${ BRAND_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "Монитор ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access expiration": [
+        "Срок действия доступа"
+      ],
+      "Access tokens are not included in your plan": [
+        "Токены доступа не входят в тариф"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Для использования токенов доступа требуется тариф ${ PASS_APP_NAME } Plus"
@@ -4986,10 +5246,10 @@
         "Псевдонимы"
       ],
       "Auto create/on the fly alias": [
-        "Автоматическое создание/псевдонимы на лету"
+        "Автоматическое создание псевдонимов на лету"
       ],
       "Auto-lock update": [
-        "Обновление авто-блокировки"
+        "Обновление автоблокировки"
       ],
       "Blocked addresses": [
         "Заблокированные адреса"
@@ -5031,10 +5291,10 @@
         "Подтвердить личные данные"
       ],
       "Confirm PIN code": [
-        "Подтвердите ПИН-код"
+        "Подтвердите PIN-код"
       ],
       "Confirm your email": [
-        "Подтвердите свою электронную почту"
+        "Подтвердите электронную почту"
       ],
       "Contacts": [
         "Контакты"
@@ -5097,7 +5357,7 @@
         "Удалить домен"
       ],
       "Delete folder \"${ name }\"?": [
-        "Удалить папку \"${ name }\"?"
+        "Удалить папку «${ name }»?"
       ],
       "Delete mailbox": [
         "Удалить почтовый ящик"
@@ -5106,7 +5366,7 @@
         "Удалить этот элемент?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Удалить хранилище \"${ name }\"?"
+        "Удалить хранилище «${ name }»?"
       ],
       "Did you know?": [
         "Вы знали?"
@@ -5133,13 +5393,13 @@
         "Наслаждаетесь ${ PASS_APP_NAME }?"
       ],
       "Enter coupon code": [
-        "Введите код с купона"
+        "Введите код купона"
       ],
       "Enter your ${ BRAND_NAME } password": [
         "Введите ваш пароль ${ BRAND_NAME }"
       ],
       "Enter your backup password": [
-        "Введите пароль резервной копии"
+        "Введите резервный пароль"
       ],
       "Enter your extra password": [
         "Введите дополнительный пароль"
@@ -5155,6 +5415,9 @@
       ],
       "Folder options": [
         "Параметры папки"
+      ],
+      "Get mobile and desktop apps": [
+        "Мобильные и настольные приложения"
       ],
       "Get mobile apps": [
         "Получить мобильные приложения"
@@ -5172,16 +5435,16 @@
         "История"
       ],
       "Import - ${ date }": [
-        "Импорт - ${ date }"
+        "Импорт — ${ date }"
       ],
       "Import to vault(s)": [
         "Импорт в хранилище"
       ],
       "Import your data": [
-        "Импортируйте свои данные"
+        "Импортировать данные"
       ],
       "Importing your data": [
-        "Импорт ваших данных"
+        "Импорт данных"
       ],
       "Inactive 2FA": [
         "Неактивная двухфакторная аутентификация"
@@ -5196,7 +5459,7 @@
         "Элемент"
       ],
       "Keep your subscription active": [
-        "Сохраните свою подписку"
+        "Поддержите подписку активной"
       ],
       "Last autofill": [
         "Последнее автозаполнение"
@@ -5226,7 +5489,7 @@
         "Управлять доступом к хранилищу"
       ],
       "Mark as resolved?": [
-        "Отметить как устраненную?"
+        "Пометить как устранённую?"
       ],
       "Member limit": [
         "Ограничение количества участников"
@@ -5237,11 +5500,20 @@
       "Minicalendar": [
         "Миникалендарь"
       ],
+      "Missing 2FA": [
+        "Нет двухфакторной аутентификации"
+      ],
       "Modified": [
         "Изменено"
       ],
       "Move \"${ folderName }\" to": [
-        "Переместить \"${ folderName }\" в"
+        "Переместить «${ folderName }» в"
+      ],
+      "Move ${ count } item to ${ target }": [
+        "Переместить ${ count } элемент в ${ target }",
+        "Переместить ${ count } элемента в ${ target }",
+        "Переместить ${ count } элементов в ${ target }",
+        "Переместить ${ count } элемента в ${ target }"
       ],
       "Move ${ trashedItemsCount } item to trash?": [
         "Переместить ${ trashedItemsCount } элемент в Корзину?",
@@ -5250,7 +5522,7 @@
         "Переместить ${ trashedItemsCount } элементов в Корзину?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Переместить все элементы в \"${ target }\"?"
+        "Переместить все элементы в «${ target }»?"
       ],
       "Move all items?": [
         "Переместить все элементы?"
@@ -5274,10 +5546,10 @@
         "Нет исключенных элементов"
       ],
       "No inactive 2FAs": [
-        "Нет неактивных двухфакторных идентификаций"
+        "Нет неактивных двухфакторных аутентификаций"
       ],
       "No insecure passwords": [
-        "Никаких ненадежных паролей"
+        "Нет ненадёжных паролей"
       ],
       "No items selected": [
         "Элементы не выбраны"
@@ -5291,6 +5563,9 @@
       "No shared secure links": [
         "Нет общих защищенных ссылок"
       ],
+      "Not included in your plan": [
+        "Не входит в тариф"
+      ],
       "Open pagination": [
         "Открыть нумерацию страниц"
       ],
@@ -5298,13 +5573,16 @@
         "Управление хранилищами"
       ],
       "Our welcome gift to you": [
-        "Our welcome gift to you"
+        "Наш приветственный подарок"
+      ],
+      "Pass Monitor": [
+        "Pass Monitor"
       ],
       "Passkey": [
         "Ключ доступа"
       ],
       "Password Health": [
-        "Здоровье пароля"
+        "Надёжность паролей"
       ],
       "Pause monitoring?": [
         "Приостановить мониторинг?"
@@ -5316,7 +5594,7 @@
         "Ожидается подтверждение доступа"
       ],
       "Pending access to the shared data": [
-        "Pending access to the shared data"
+        "Ожидается доступ к общим данным"
       ],
       "Perform autotype?": [
         "Выполнить автонабор?"
@@ -5328,10 +5606,10 @@
         "Закреплено (${ items.length })"
       ],
       "Please note that once deleted, the alias can't be restored.": [
-        "Обратите внимание, что после удаления псевдоним не может быть восстановлен.",
-        "Обратите внимание, что после удаления псевдонимы не могут быть восстановлены.",
-        "Обратите внимание, что после удаления псевдонимы не могут быть восстановлены.",
-        "Обратите внимание, что после удаления псевдонимы не могут быть восстановлены."
+        "Обратите внимание, что после удаления псевдоним невозможно восстановить.",
+        "Обратите внимание, что после удаления псевдонимы невозможно восстановить.",
+        "Обратите внимание, что после удаления псевдонимы невозможно восстановить.",
+        "Обратите внимание, что после удаления псевдонимы невозможно восстановить."
       ],
       "Previous": [
         "Назад"
@@ -5361,7 +5639,7 @@
         "Сбросить историю для этого элемента?"
       ],
       "Resolved breaches": [
-        "Устраненные утечки"
+        "Устранённые утечки"
       ],
       "Restore this version?": [
         "Восстановить эту версию?"
@@ -5382,7 +5660,7 @@
         "Повторно используемые пароли"
       ],
       "Review and share": [
-        "Review and share"
+        "Проверьте и поделитесь"
       ],
       "Secure your data": [
         "Защитите свои данные"
@@ -5390,32 +5668,38 @@
       "Select the default domain for aliases": [
         "Выберите домен по умолчанию для псевдонимов"
       ],
+      "Set expiration time": [
+        "Установить срок действия"
+      ],
       "Set extra password": [
         "Установить дополнительный пароль"
       ],
       "Set up 2FA for better security": [
-        "Настройте двухфакторную идентификацию для повышения безопасности"
+        "Настройте двухфакторную аутентификацию для повышения безопасности"
       ],
       "Set up 2FA for more security": [
-        "Настройте двухфакторную идентификацию для повышения безопасности"
+        "Настройте двухфакторную аутентификацию для повышения безопасности"
+      ],
+      "Set up offline access": [
+        "Настроить офлайн-доступ"
       ],
       "Settings": [
         "Настройки"
       ],
       "Share vaults with your team": [
-        "Делитесь хранилищами со своей командой"
+        "Поделиться хранилищами с командой"
       ],
       "Share with": [
         "Поделиться с"
       ],
       "Shared item invitation": [
-        "Приглашение на общий элемент"
+        "Приглашение к общему элементу"
       ],
       "Shared via": [
         "Совместное использование через"
       ],
       "Sign in timed out": [
-        "Время ожидания на вход истекло"
+        "Время ожидания входа истекло"
       ],
       "Signing you in": [
         "Выполняется вход"
@@ -5433,19 +5717,19 @@
         "Состояние"
       ],
       "Stay safer online": [
-        "Будьте в безопасности в Интернете"
+        "Будьте в безопасности в интернете"
       ],
       "Suggestions": [
         "Рекомендации"
       ],
       "Switch to": [
-        "Переключить на"
+        "Переключиться на"
       ],
       "Sync alias": [
         "Синхронизировать псевдонимы"
       ],
       "Sync your aliases from SimpleLogin": [
-        "Синхронизировать псевдонимы с SimpleLogin"
+        "Синхронизировать псевдонимы из SimpleLogin"
       ],
       "Test a URL against this rule": [
         "Протестировать URL на соответствие этому правилу"
@@ -5459,11 +5743,26 @@
       "Unlock ${ brandNameJSX }": [
         "Разблокировать ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Открыть Pass Plus"
+      ],
       "Unverified": [
-        "Неподтвержденный"
+        "Неподтверждённый"
       ],
       "Update available": [
         "Доступно обновление"
+      ],
+      "Upgrade to check for compromised passwords": [
+        "Улучшите тариф, чтобы проверять пароли на компрометацию."
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Улучшите тариф, чтобы проверить неактивные 2FA"
+      ],
+      "Upgrade to check for reused passwords": [
+        "Улучшите тариф, чтобы проверить повторяющиеся пароли"
+      ],
+      "Upgrade your plan": [
+        "Улучшить тариф"
       ],
       "URL matching": [
         "Соответствие URL"
@@ -5475,7 +5774,7 @@
         "Хранилище предоставлено группе под вашим управлением"
       ],
       "Vault shared with you": [
-        "Хранилище, предоставленное вам"
+        "Хранилище, которым с вами поделились"
       ],
       "Visible vaults": [
         "Видимые хранилища"
@@ -5484,7 +5783,7 @@
         "Хотите узнать больше?"
       ],
       "Weak password": [
-        "Слабый Пароль"
+        "Слабый пароль"
       ],
       "Weak passwords": [
         "Слабые пароли"
@@ -5499,7 +5798,7 @@
         "Что такое Dark Web?"
       ],
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
-        "В чем разница между заметкой ${ PASS_SHORT_APP_NAME } и заметкой SimpleLogin?"
+        "В чём разница между заметкой ${ PASS_SHORT_APP_NAME } и заметкой SimpleLogin?"
       ],
       "You don't have any vaults": [
         "У вас нет хранилищ"
@@ -5508,7 +5807,7 @@
         "Ваша подписка на ${ planName } закончится в ${ endDate }"
       ],
       "Your exposed information": [
-        "Ваша раскрытая информация"
+        "Раскрытая информация"
       ],
       "Your folder is empty": [
         "Папка пуста"
@@ -5517,10 +5816,10 @@
         "Ваш новый токен доступа"
       ],
       "Your vault is empty": [
-        "Ваше хранилище пусто"
+        "Хранилище пусто"
       ],
       "Your welcome gift": [
-        "Ваш приветственный подарок"
+        "Приветственный подарок"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Вы собираетесь навсегда удалить ${ aliasCount } псевдоним.",
@@ -5560,28 +5859,28 @@
         "Дублированный URL"
       ],
       "Field name is required": [
-        "Имя поля является обязательным"
+        "Необходимо указать имя поля."
       ],
       "OTP secret or URI is invalid": [
         "Секрет OTP или URI недействительны"
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Пароль должен включать по меньшей мере ${ MIN_PASSWORD_LENGTH } символ",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов",
-        "Пароль должен содержать хотя бы $${ MIN_PASSWORD_LENGTH } символов"
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символ.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символа.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символов.",
+        "Пароль должен содержать хотя бы ${ MIN_PASSWORD_LENGTH } символа."
       ],
       "Section name cannot be empty": [
         "Название раздела не может быть пустым"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знак)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знака)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)",
-        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)"
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знак).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знака).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знаков).",
+        "Попробуйте более короткое имя пользователя (максимум ${ n } знака)."
       ],
       "URL already exists": [
-        "URL уже существует"
+        "URL уже существует."
       ],
       "URL cannot be empty": [
         "URL не может быть пустым"
@@ -5602,8 +5901,32 @@
       "${ BRAND_NAME } password is required": [
         "Необходим пароль ${ BRAND_NAME }"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } папка была объединена с родительской папкой, так как был достигнут максимальный уровень вложенности.",
+        "${ count } папки были объединены с родительскими папками, так как был достигнут максимальный уровень вложенности.",
+        "${ count } папок были объединены с родительскими папками, так как был достигнут максимальный уровень вложенности.",
+        "${ count } папки были объединены с родительскими папками, так как был достигнут максимальный уровень вложенности."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } папка не была импортирована, так как в её родительской папке достигнут максимум подпапок. Её элементы импортированы в ближайшую доступную папку.",
+        "${ count } папки не были импортированы, так как в их родительской папке достигнут максимум подпапок. Их элементы импортированы в ближайшую доступную папку.",
+        "${ count } папок не были импортированы, так как в их родительской папке достигнут максимум подпапок. Их элементы импортированы в ближайшую доступную папку.",
+        "${ count } папки не были импортированы, так как в их родительской папке достигнут максимум подпапок. Их элементы импортированы в ближайшую доступную папку."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } папка не была импортирована, так как в этом хранилище достигнут лимит папок. Её элементы импортированы в ближайшую доступную папку.",
+        "${ count } папки не были импортированы, так как в этом хранилище достигнут лимит папок. Их элементы импортированы в ближайшую доступную папку.",
+        "${ count } папок не были импортированы, так как в этом хранилище достигнут лимит папок. Их элементы импортированы в ближайшую доступную папку.",
+        "${ count } папки не были импортированы, так как в этом хранилище достигнут лимит папок. Их элементы импортированы в ближайшую доступную папку."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "Не удалось создать ${ failed } папку. Её элементы импортированы в ближайшую доступную папку.",
+        "Не удалось создать ${ failed } папки. Их элементы импортированы в ближайшую доступную папку.",
+        "Не удалось создать ${ failed } папок. Их элементы импортированы в ближайшую доступную папку.",
+        "Не удалось создать ${ failed } папки. Их элементы импортированы в ближайшую доступную папку."
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
-        "Режим «${ modeLabelStong }» обеспечивает мощный контроль, но одна ошибка может привести к тому, что автозаполнение сработает и заполнит данные на мошеннических или фишинговых сайтах."
+        "${ modeLabelStong } обеспечивает мощный контроль, но одна ошибка может привести к тому, что автозаполнение сработает и заполнит данные на мошеннических или фишинговых веб-сайтах."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
         "Офлайн-режим ${ PASS_SHORT_APP_NAME } выключен."
@@ -5614,6 +5937,9 @@
       "A description of the problem is required": [
         "Требуется описание проблемы"
       ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Токен доступа создан, но некоторые разрешения на хранилища не удалось применить. Чтобы повторить попытку, выберите «Управление доступом к хранилищам»."
+      ],
       "Addresses already invited.": [
         "Адреса уже приглашены."
       ],
@@ -5621,7 +5947,7 @@
         "Псевдонимы в корзине будут продолжать пересылать письма."
       ],
       "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
-        "Все элементы в этой папке, включая ее подпапки, будут удалены. Отменить это действие невозможно."
+        "Все элементы в этой папке, включая её подпапки, будут удалены. Отменить это действие невозможно."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
         "Все ваши элементы, попавшие в корзину, будут удалены безвозвратно. Отменить это действие невозможно."
@@ -5648,7 +5974,7 @@
         "Вы уверены, что хотите безвозвратно удалить этот элемент?"
       ],
       "At least one email address is required": [
-        "Требуется хотя бы один адрес электронной почты"
+        "Требуется хотя бы один адрес электронной почты."
       ],
       "Cannot contain a dot at the beginning": [
         "Не может содержать точку в начале"
@@ -5660,10 +5986,10 @@
         "Не удалось получить почтовые ящики для этого псевдонима в данный момент"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "Внимание: Если вы потеряете этот пароль, вы не сможете получить доступ к своему аккаунту ${ PASS_APP_NAME }."
+        "Внимание: если вы потеряете этот пароль, то не сможете получить доступ к аккаунту ${ PASS_APP_NAME }."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "Не могу создать хранилище \"${ vaultName }\""
+        "Не удалось создать хранилище «${ vaultName }»"
       ],
       "Could not send invitations to the following addresses:": [
         "Не удалось отправить приглашения на следующие адреса:"
@@ -5672,7 +5998,7 @@
         "Купон не может быть пустым"
       ],
       "Coupon could not be applied.": [
-        "Купон не могут быть применен."
+        "Купон не удалось применить."
       ],
       "Delete alias": [
         "Удалить псевдоним"
@@ -5681,7 +6007,7 @@
         "Домен не может быть пустым"
       ],
       "Duplicate email addresses.": [
-        "Дублирование адресов электронной почты."
+        "Повторяющиеся адреса электронной почты."
       ],
       "Email cannot be empty": [
         "Электронная почта не может быть пустой"
@@ -5705,7 +6031,7 @@
         "Дополнительный пароль должен содержать не менее 8 символов"
       ],
       "Failed to autotype. Please make sure ${ PASS_APP_NAME } has the necessary permissions and try again (${ error }).": [
-        "Не удалось выполнить автозаполнение. Убедитесь, что у приложения ${ PASS_APP_NAME } есть необходимые разрешения, и попробуйте еще раз (${ error })."
+        "Не удалось выполнить автозаполнение. Убедитесь, что у приложения ${ PASS_APP_NAME } есть необходимые разрешения, и повторите попытку (${ error })."
       ],
       "Failed to load breaches.": [
         "Не удалось загрузить утечки."
@@ -5723,19 +6049,19 @@
         "Недействительный код"
       ],
       "Invalid email": [
-        "Недействительная электронная почта"
+        "Неверный адрес электронной почты"
       ],
       "Invalid email addresses.": [
         "Недействительные адреса электронной почты."
       ],
       "Inviting email addresses outside organization is not allowed.": [
-        "Приглашение адресов электронной почты из вне организации запрещено."
+        "Приглашение адресов электронной почты за пределами организации запрещено."
       ],
       "Maximum length is ${ maxLength } character": [
         "Максимальная длина ${ maxLength } символ",
         "Максимальная длина ${ maxLength } символа",
         "Максимальная длина ${ maxLength } символов",
-        "Максимальная длина ${ maxLength } символов"
+        "Максимальная длина ${ maxLength } символа"
       ],
       "Missing alias prefix": [
         "Отсутствует префикс псевдонима"
@@ -5760,6 +6086,9 @@
       ],
       "No password manager selected": [
         "Не выбран менеджер паролей"
+      ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "QR-код не найден. Убедитесь, что он виден на странице, и повторите попытку."
       ],
       "No results": [
         "Нет результатов"
@@ -5789,7 +6118,7 @@
         "Убедитесь, что расширение правильно установлено и включено."
       ],
       "Please contact us to investigate the issue": [
-        "Пожалуйста, свяжитесь с нами для изучения проблемы"
+        "Свяжитесь с нами, чтобы мы могли разобраться в проблеме."
       ],
       "Please note that once deleted, aliases can't be restored": [
         "Обратите внимание, что после удаления псевдонимы не могут быть восстановлены."
@@ -5798,13 +6127,13 @@
         "Обновите расширение до последней версии"
       ],
       "Please verify your email address in order to use email aliases": [
-        "Пожалуйста, подтвердите свой адрес электронной почты, чтобы использовать псевдонимы электронной почты"
+        "Подтвердите адрес электронной почты, чтобы использовать псевдонимы электронной почты."
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
-        "Удаление дополнительного пароля приведет вас к выходу со всех устройств и завершению всех активных сеансов."
+        "Удаление дополнительного пароля приведёт к выходу из системы на всех устройствах и завершению всех активных сеансов."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Отчеты отправляются без сквозного шифрования. Пожалуйста, не указывайте никакой конфиденциальной информации."
+        "Отчёты не зашифрованы сквозным методом. Не отправляйте конфиденциальную информацию."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "Некоторые элементы в настоящее время совместно используются. При их удалении доступ к ним будет закрыт для всех остальных пользователей."
@@ -5813,7 +6142,7 @@
         "Некоторые элементы в настоящее время совместно используются. Если переместить их в другое хранилище, доступ к ним будет закрыт для всех остальных пользователей."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "Что-то пошло не так при запуске ${ PASS_APP_NAME }. Пожалуйста, попробуйте обновить или перезагрузить расширение"
+        "Что-то пошло не так при запуске ${ PASS_APP_NAME }. Попробуйте обновить или перезагрузить расширение."
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
         "Для работы SSH-агента требуется использование SSH-ключей, которые недоступны в вашем тарифном плане."
@@ -5822,7 +6151,7 @@
         "Префикс псевдонима не может быть длиннее 40 символов"
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
-        "Этот псевдоним \"${ aliasEmail }\" в настоящее время используется в логине \"${ relatedLoginName }\"."
+        "Этот псевдоним «${ aliasEmail }» в настоящее время используется в логине «${ relatedLoginName }»."
       ],
       "This email address will no longer be monitored for data breaches.": [
         "Этот адрес электронной почты больше не будет отслеживаться на предмет утечек."
@@ -5836,6 +6165,9 @@
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "В настоящее время этот элемент совместно используется. Если переместить его в другое хранилище, доступ к нему будет закрыт для всех остальных пользователей."
       ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Этот QR-код не является кодом 2FA. Откройте страницу с QR-кодом для настройки 2FA и повторите попытку."
+      ],
       "Title is required": [
         "Название обязательно"
       ],
@@ -5843,13 +6175,13 @@
         "Слишком много попыток"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "Transfer ownership of this vault to ${ email }?"
+        "Передать право владения этим хранилищем пользователю ${ email }?"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Не могу войти в ${ PASS_APP_NAME }. ${ additionalMessage }"
+        "Не удалось войти в ${ PASS_APP_NAME }. ${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
-        "Хранилище \"${ name }\" и все его элементы будут безвозвратно удалены. Отменить это действие невозможно."
+        "Хранилище «${ name }» и все его элементы будут безвозвратно удалены. Отменить это действие невозможно."
       ],
       "Vault name is required": [
         "Требуется название хранилища"
@@ -5858,10 +6190,10 @@
         "Требуется код подтверждения"
       ],
       "You can't move a folder into itself or its subfolders": [
-        "Вы не можете переместить папку саму в себя или в её подпапки"
+        "Нельзя переместить папку в неё саму или в её подпапки"
       ],
       "You have reached the limit of members who can access this item.": [
-        "Вы достигли предела количества пользователей, которые могут получить доступ к этому элементу."
+        "Вы достигли предела количества участников, которые могут получить доступ к этому элементу."
       ],
       "You have reached the limit of members who can access this vault.": [
         "Вы достигли предела количества пользователей, которые могут получить доступ к этому хранилищу."
@@ -5873,16 +6205,16 @@
         "Вы достигли предела количества пользователей в этом хранилище. ${ upgradeLink }"
       ],
       "You have reached the limit of vaults you can have in your plan.": [
-        "Вы достигли предела количества хранилищ, которые могут быть в вашем плане."
+        "Вы достигли предела количества хранилищ в вашем тарифе."
       ],
       "You have unsaved changes.": [
-        "У вас есть несохраненные изменения."
+        "У вас есть несохранённые изменения."
       ],
       "You must select at least one mailbox": [
         "Вы должны выбрать хотя бы один почтовый ящик"
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
-        "Вы потеряете доступ к этому элементу и информации о нем. Вы хотите продолжить?"
+        "Вы потеряете доступ к этому элементу и информации о нём. Вы хотите продолжить?"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "У вас больше не будет доступа к этому хранилищу. Чтобы присоединиться снова, вам понадобится новое приглашение."
@@ -5906,13 +6238,13 @@
         "Ваша организация не разрешает совместное использование отдельных элементов"
       ],
       "Your session could not be authorized.": [
-        "Ваш сеанс не может быть авторизован."
+        "Не удалось авторизовать сеанс."
       ],
       "Your session could not be resumed.": [
-        "Ваш сеанс не может быть возобновлён."
+        "Не удалось возобновить сеанс."
       ],
       "Your session is inactive.": [
-        "Ваша сессия неактивна."
+        "Сеанс неактивен."
       ],
       "Your session was locked.": [
         "Ваш сеанс заблокирован."
@@ -5921,7 +6253,7 @@
         "Вы не можете создавать больше хранилищ, чем разрешает ваша подписка."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "Ваша подписка не позволяет создавать несколько хранилищ. Все элементы будут импортированы в ваше первое хранилище. Для импорта в несколько хранилищ обновите подписку."
+        "Ваша подписка не позволяет создавать несколько хранилищ. Все элементы будут импортированы в ваше первое хранилище. Для импорта в несколько хранилищ улучшите подписку."
       ]
     }
   }

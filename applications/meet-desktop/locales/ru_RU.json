@@ -9,10 +9,10 @@
         "О ${ MEET_APP_NAME }"
       ],
       "Actual Size": [
-        "Исходный размер"
+        "Фактический размер"
       ],
       "Clear application data": [
-        "Удаление данных приложения"
+        "Очистить данные приложения"
       ],
       "Close Window": [
         "Закрыть окно"
@@ -27,13 +27,13 @@
         "Удалить"
       ],
       "Force Reload": [
-        "Принудительная перезагрузка"
+        "Перезагрузить принудительно"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "Скрыть ${ MEET_APP_NAME }"
       ],
       "Hide Others": [
-        "Скрыть другие"
+        "Скрыть остальные"
       ],
       "Minimize": [
         "Свернуть"
@@ -42,10 +42,10 @@
         "Вставить"
       ],
       "Paste and Match Style": [
-        "Вставить и подобрать стиль"
+        "Вставить и применить стиль"
       ],
       "Quit": [
-        "Выйти"
+        "Завершить"
       ],
       "Quit ${ MEET_APP_NAME }": [
         "Выйти из ${ MEET_APP_NAME }"
@@ -72,10 +72,10 @@
         "Запускать ${ MEET_APP_NAME } при входе"
       ],
       "Start Speaking": [
-        "Начать говорить"
+        "Начать чтение"
       ],
       "Stop Speaking": [
-        "Закончить говорить"
+        "Остановить чтение"
       ],
       "Toggle Developer Tools": [
         "Переключить инструменты разработчика"
@@ -87,7 +87,7 @@
         "Отменить"
       ],
       "Zoom": [
-        "Приблизить"
+        "Увеличить"
       ],
       "Zoom In": [
         "Увеличить масштаб"
@@ -101,18 +101,29 @@
         "Службы"
       ]
     },
+    "Clear application data prompt": {
+      "Cancel": [
+        "Отмена"
+      ],
+      "Clear application data": [
+        "Очистить данные приложения"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "Это удалит все данные, связанные с этим приложением. Приложение закроется, и, чтобы продолжить им пользоваться, потребуется снова войти."
+      ]
+    },
     "Download warning": {
       "A recording is still being saved": [
-        "Запись все еще сохраняется"
+        "Запись всё ещё сохраняется"
       ],
       "Continue downloading": [
         "Продолжить скачивание"
       ],
       "If you quit now, the file may be incomplete or empty. Quit anyway?": [
-        "Если вы выйдете сейчас, файл может оказаться неполным или пустым. Все равно выйти?"
+        "Если вы выйдете сейчас, файл может оказаться неполным или пустым. Всё равно выйти?"
       ],
       "Quit anyway": [
-        "Все равно выйти"
+        "Всё равно выйти"
       ],
       "Recording download in progress": [
         "Выполняется скачивание записи"
@@ -128,18 +139,18 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "Не удалось установить соединение"
+        "Не удалось установить подключение"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Проверьте подключение к Интернету или настройки сети. Если проблема не будет устранена, обратитесь в службу поддержки."
+        "Проверьте подключение к интернету или настройки сети. Если проблема не будет устранена, обратитесь в поддержку клиентов."
       ],
       "Try again": [
-        "Попробовать снова"
+        "Повторить"
       ]
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "Загрузка ${ title }"
+        "Загрузка ${ title }…"
       ]
     },
     "Menu": {
@@ -150,15 +161,76 @@
         "Файл"
       ],
       "View": [
-        "Посмотреть"
+        "Вид"
       ],
       "Window": [
         "Окно"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "Разрешить запись экрана"
+      ],
+      "Cancel": [
+        "Отмена"
+      ],
+      "Open System Settings": [
+        "Открыть «Системные настройки»"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "Чтобы поделиться экраном, разрешите приложению Proton Meet доступ в разделе «Системные настройки» > «Конфиденциальность и безопасность» > «Запись экрана и системного звука»."
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "Встроенный"
+      ],
+      "Cancel": [
+        "Отмена"
+      ],
+      "Close": [
+        "Закрыть"
+      ],
+      "Display ${ screenNumber }": [
+        "Экран ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "Весь экран"
+      ],
+      "External": [
+        "Внешний"
+      ],
+      "Hide advanced options": [
+        "Скрыть дополнительные параметры"
+      ],
+      "Just one app": [
+        "Только одно приложение"
+      ],
+      "No windows available to share": [
+        "Нет окон, которыми можно поделиться."
+      ],
+      "Share": [
+        "Поделиться"
+      ],
+      "Share system audio": [
+        "Поделиться системным звуком"
+      ],
+      "Share your screen": [
+        "Поделиться экраном"
+      ],
+      "Show advanced options": [
+        "Показать дополнительные параметры"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "Зрители видят только это приложение, даже если вы переключаете окна."
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "Зрители видят весь экран, включая приложения и уведомления."
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Внесенные изменения могут не сохраниться."
+        "Внесённые изменения могут не сохраниться."
       ],
       "Leave": [
         "Оставить"
@@ -168,6 +240,20 @@
       ],
       "Stay": [
         "Остаться"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "Обновление ${ MEET_APP_NAME }"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "Загружена новая версия ${ MEET_APP_NAME }. Перезапустите приложение, чтобы применить обновления."
+      ],
+      "Later": [
+        "Позже"
+      ],
+      "Restart": [
+        "Перезапустить"
       ]
     }
   }

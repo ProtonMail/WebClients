@@ -5,31 +5,8 @@
   },
   "contexts": {
     "account": {
-      "Forwarding will start soon. New emails will appear in your inbox.": [
-        "转发将很快开始。 新邮件将出现在您的收件箱中。"
-      ],
       "Mail forward stopped": [
         "邮件转发已停止"
-      ]
-    },
-    "Account Settings - Info": {
-      "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 ${ remainingCount } 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 1 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到潜在的 ${ name } 泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
-      ],
-      "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的信息至少涉及一次数据泄露。请开启 ${ DARK_WEB_MONITORING_NAME } 查看详情并采取措施。${ link }"
       ]
     },
     "Action": {
@@ -91,7 +68,7 @@
         "添加备注"
       ],
       "Add payment method": [
-        "添加付款方式"
+        "添加支付方式"
       ],
       "Add people or groups to share": [
         "添加人员或群组进行共享"
@@ -519,9 +496,6 @@
       "Get mobile and desktop apps": [
         "获取移动端和桌面端应用"
       ],
-      "Get secure storage for ${ simplePriceString }": [
-        "获取 ${ simplePriceString } 的安全存储"
-      ],
       "Get the apps": [
         "获取应用"
       ],
@@ -560,9 +534,6 @@
       ],
       "Got it": [
         "知道了"
-      ],
-      "Grid layout": [
-        "网格布局"
       ],
       "Help and feedback": [
         "帮助和反馈"
@@ -1192,7 +1163,7 @@
         "重试"
       ],
       "Try another method": [
-        "更换验证方式"
+        "尝试其他验证方式"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "保存失败，请重试。失败原因：${ saveError }"
@@ -1635,7 +1606,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -1684,9 +1655,6 @@
       ],
       "Payments problem": [
         "支付问题"
-      ],
-      "Sheets problem": [
-        "表格问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -3118,7 +3086,7 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "软件缺陷或质量问题"
+        "Bug 或质量问题"
       ],
       "I do not wish to share": [
         "我不希望分享"
@@ -3148,10 +3116,10 @@
         "其他原因（请评论）"
       ],
       "Subscription is too expensive": [
-        "费用过高"
+        "订阅费太高了"
       ],
       "Switching to a different provider": [
-        "打算改用其他邮箱"
+        "改用其他提供商"
       ],
       "Temporary need, may come back in the future": [
         "临时需要退订，以后可能会重新开通"
@@ -3192,7 +3160,7 @@
         "${ count } 个文件夹"
       ],
       "${ itemCount } item": [
-        "${ itemCount } 个项目"
+        "${ itemCount } 项"
       ]
     },
     "drive:action": {
@@ -3218,12 +3186,6 @@
       "2 TB of storage to share": [
         "2 TB 共享存储空间"
       ],
-      "2 user accounts": [
-        "2 个用户账户"
-      ],
-      "All premium features from your current plan": [
-        "您当前套餐的所有付费版服务器功能"
-      ],
       "Only": [
         "仅"
       ]
@@ -3239,9 +3201,6 @@
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
         "使用 ${ BRAND_NAME } Duo 获得 4 倍存储空间"
-      ],
-      "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "使用 ${ BRAND_NAME } Duo 分享您的套餐"
       ]
     },
     "Edit billing address form note": {
@@ -3345,9 +3304,6 @@
       ],
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
-      ],
-      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
-        "${ DRIVE_APP_NAME } 已更新。请刷新页面。"
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }，或查看我们的${ statusPageLink }"
@@ -3537,9 +3493,6 @@
       ],
       "Expiration date cannot be in the past": [
         "过期日期不能是过去的时间"
-      ],
-      "External invitations are temporarily disabled.": [
-        "外部邀请暂时被禁用。"
       ],
       "Failed to change permissions settings": [
         "更改权限设置失败"
@@ -3949,9 +3902,6 @@
       "The amount due has changed. Please try again.": [
         "应付金额已更改，请重试。"
       ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "文件夹名称无效，请更改。"
       ],
@@ -4014,9 +3964,6 @@
       ],
       "This label name is not available. Please choose a different name.": [
         "标签名称不可用，请重新填写。"
-      ],
-      "This message may contain some links URL that cannot be properly opened by your current browser.": [
-        "此邮件含有浏览器不能打开的链接."
       ],
       "Too many server errors, please try again later": [
         "服务器错误过多，请稍后重试"
@@ -4183,9 +4130,6 @@
       ],
       "An unexpected error occurred. Import must be restarted.": [
         "出现意外错误，需重新开始导入。"
-      ],
-      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
-        "文件 ${ formattedFilename } 中的日程数已超过 ${ MAX_IMPORT_EVENTS }。"
       ],
       "Your file ${ formattedFilename } has an invalid method and cannot be imported.": [
         "您的文件 ${ formattedFilename } 包含一个无效的 method 属性，无法导入。"
@@ -4576,9 +4520,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font size option": {
@@ -5198,10 +5139,10 @@
         "**Kill switch**：当 VPN 意外断开时，立即阻断互联网连接，防止数据泄漏。"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
       ],
       "1 device per user": [
         "1 设备/用户"
@@ -5587,9 +5528,6 @@
       "Drop files here": [
         "将文件拖放到此处"
       ],
-      "Drop files here to upload or click on the upload button": [
-        "将文件拖放到此处进行上传或单击上传按钮"
-      ],
       "Drop to import": [
         "拖至此处即可导入"
       ],
@@ -5678,7 +5616,7 @@
         "他人与您共享的文件和文件夹将显示在此处"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计上限 100 GB，文件数量上限 100,000 个，单文件大小上限 50 GB"
+        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计最多 100 GB，最多 100,000 个文件，单个文件最大 50 GB"
       ],
       "Folder will not be uploaded": [
         "文件夹将不会上传"
@@ -5922,9 +5860,6 @@
       ],
       "Loading ${ appName }": [
         "正在加载 ${ appName }"
-      ],
-      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
       ],
       "Loading folder": [
         "正在加载文件夹"
@@ -6232,9 +6167,6 @@
       "Preview for this file type is currently not supported on this browser.": [
         "此浏览器当前不支持此文件类型的预览。"
       ],
-      "Preview for this file type is not supported": [
-        "此文件类型暂不支持预览"
-      ],
       "Preview of documents is not yet supported.": [
         "暂不支持文档预览。"
       ],
@@ -6301,9 +6233,6 @@
       "Requested item doesn't exist anymore": [
         "请求的项目已不存在"
       ],
-      "Restore": [
-        "还原"
-      ],
       "Restore Photos": [
         "恢复照片"
       ],
@@ -6315,9 +6244,6 @@
       ],
       "Running diagnostics...": [
         "正在运行诊断..."
-      ],
-      "Saving...": [
-        "保存中..."
       ],
       "Scan the QR code with your mobile device": [
         "请使用移动设备扫描二维码"
@@ -6378,9 +6304,6 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "选择向该地址发送邮件的首选格式。"
-      ],
-      "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
-        "请选择要导入的日历。每份日历导入后将在您的账户中对应生成一份新日历，具体日历数量受您账户等级的限制。"
       ],
       "Sep": [
         "9 月"
@@ -6493,20 +6416,14 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "感谢您成为订阅用户，安全浏览即刻开启。"
       ],
-      "that": [
-        "那个"
-      ],
       "The albums you create are shown here.": [
         "您创建的相册将在此显示。"
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "下载次数是在线预览和实际下载的总次数。"
+        "下载计数包括实际下载和预览文件时的实例。"
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
-      ],
-      "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
       ],
       "The owner of this address has disabled end-to-end encryption. To be able to send encrypted emails to this address, the owner must re-enable end-to-end encryption.": [
         "此收件人已停用端到端加密。要能够向此收件人发送加密电子邮件，该收件人必须重新启用端到端加密。"
@@ -6611,7 +6528,7 @@
         "此操作将用此文件夹替换现有的文件夹或文件"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "此操作将退出当前登录的所有账户。"
+        "这将使您从当前登录的所有账户中登出。"
       ],
       "Time": [
         "时间"
@@ -6643,9 +6560,6 @@
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "要给联系人重新签名，我们需要对照您账户中可用的密钥列表来检查每一位联系人。如果找不到匹配项，您的联系人将使用主密钥重新签名。"
       ],
-      "To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.": [
-        "恢复数据需要重新激活数据创建时使用的通讯录密钥，这意味着您必须持有生成该密钥时的账户密码。"
-      ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "开启地址密钥验证前，您需要先信任其若干个公钥，包括您要用于发送邮件的密钥。这样可以防止其密钥被伪造。"
       ],
@@ -6659,10 +6573,10 @@
         "存储空间总量"
       ],
       "Total supported domains": [
-        "自有域名总数"
+        "支持的域总数"
       ],
       "Total VPN connections": [
-        "VPN 同时在线设备总数"
+        "VPN连接总数"
       ],
       "Tracking": [
         "追踪中"
@@ -6714,9 +6628,6 @@
       ],
       "Upgrade anytime to bring over the rest": [
         "随时升级以迁移剩余内容"
-      ],
-      "Upgrade now to get premium features, products and storage at a special price": [
-        "现在升级账户可获得更大存储空间、更多功能，还能享受优惠"
       ],
       "Upgrade or clear space anytime to bring over the rest": [
         "随时升级或清理空间以迁移剩余内容"
@@ -6815,7 +6726,7 @@
         "部分照片无法添加到您的相册"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我们将在新的浏览器标签页中重定向至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
+        "我们将在新的浏览器标签页中跳转至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "我们将在新标签页中为您打开 PayPal 完成支付，如果您使用了弹窗屏蔽插件，请将其关闭后再继续。"
@@ -6872,7 +6783,7 @@
         "您想重新获取验证码还是更换验证方式？"
       ],
       "Would you like to receive a new verification code?": [
-        "要重新发送验证码吗？"
+        "要重新获取验证码吗？"
       ],
       "Would you like to restore your files?": [
         "是否要恢复您的文件？"
@@ -6941,7 +6852,7 @@
         "您最多可保留 ${ MAX_CALENDARS_FREE } 份日历。降级前请删除所有共享日历链接，并移除所有使用您共享的日历的 ${ BRAND_NAME } 用户。"
       ],
       "You can now return to the application to continue": [
-        "您现在可以返回到应用程序以继续"
+        "您现在可以返回应用继续操作"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "您可以开启通知功能，以便在新邮件到达此文件夹时获得提醒。"
@@ -6995,7 +6906,7 @@
         "将您的访问权限更改为查看者后，您将无法再共享“${ fileName }”。所有者或具有共享权限的编辑者可以恢复您的编辑权限，您无法自行撤消此更改！"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -7049,7 +6960,7 @@
         "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的邮箱将只会用于此一次性验证。"
+        "您的邮箱仅用于本次一次性验证。"
       ],
       "Your files are being re-indexed. You can keep searching - results may be incomplete until it finishes. We'll let you know when it's done.": [
         "您的文件正在重新索引。您可以继续搜索，但在完成之前结果可能不完整。完成后我们会通知您。"
@@ -7084,9 +6995,6 @@
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "您的 Google Drive 可能为空，或仅包含不受支持的文件。"
       ],
-      "Your information was found on ${ displayedDate }": [
-        "您的信息在 ${ displayedDate } 找到"
-      ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
         "您的网络服务提供商能够监控您的在线活动，有时甚至会出售您的数据，更可能限制您访问特定网站的能力。"
       ],
@@ -7112,7 +7020,7 @@
         "您的密码已泄露："
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "您的电话号码将只会用于此一次性验证。"
+        "您的电话号码仅用于本次一次性验证。"
       ],
       "Your physical location is visible and can be used to restrict your access to the internet.": [
         "您的实际地理位置可能被他人获取，进而用于限制您访问互联网。"
@@ -7326,6 +7234,9 @@
       "Attach screenshot(s)": [
         "截图"
       ],
+      "Audio": [
+        "音频"
+      ],
       "Authenticator app": [
         "身份验证应用"
       ],
@@ -7390,7 +7301,7 @@
         "客户端版本"
       ],
       "Code is 6 digits without spaces": [
-        "验证码是无空格的六位数"
+        "验证码为 6 位数字，不含空格"
       ],
       "Colors": [
         "颜色"
@@ -7423,7 +7334,7 @@
         "侵犯权利"
       ],
       "Could you please let us know which provider?": [
-        "您能告诉我们是哪一款邮箱吗？"
+        "请告知我们是哪一个提供商？"
       ],
       "Could you please specify which streaming service?": [
         "您能具体说明是哪家视频平台吗？"
@@ -7500,6 +7411,9 @@
       "Duplicate found": [
         "发现重复"
       ],
+      "Duration": [
+        "持续时间"
+      ],
       "Editor": [
         "编辑者"
       ],
@@ -7575,6 +7489,9 @@
       "Folder name": [
         "文件夹名称"
       ],
+      "Format": [
+        "格式"
+      ],
       "From: ${ fromEmail }": [
         "发件人：${ fromEmail }"
       ],
@@ -7607,9 +7524,6 @@
       ],
       "Include application logs in bug report": [
         "在问题反馈中包含应用日志"
-      ],
-      "Include message and file name in invite email": [
-        "在邀请电子邮件中包含邮件和文件名"
       ],
       "Index kinds": [
         "索引类型"
@@ -7767,6 +7681,9 @@
       "Photo": [
         "照片"
       ],
+      "Playback settings": [
+        "播放设置"
+      ],
       "Please provide full details to help us take appropriate action": [
         "请尽可能提供全部细节来让我们更好地做出决定"
       ],
@@ -7914,6 +7831,9 @@
       "Toolbar": [
         "工具栏"
       ],
+      "Unavailable": [
+        "不可用"
+      ],
       "Unlock drive": [
         "解锁云端硬盘"
       ],
@@ -7943,6 +7863,9 @@
       ],
       "Very Dissatisfied": [
         "很不满意"
+      ],
+      "Video": [
+        "视频"
       ],
       "Viewer": [
         "查看者"
@@ -8042,13 +7965,13 @@
     },
     "Limit of calendars reached": {
       "To add a new calendar, remove an existing one.": [
-        "需要先删除一份现有日历才能添加新日历。"
+        "要添加新日历，请删除现有日历。"
       ],
       "To add a new calendar, remove another calendar or upgrade your ${ BRAND_NAME } plan to a ${ MAIL_SHORT_APP_NAME } paid plan.": [
-        "如需继续添加日历，请先删除一份现有日历，或开通付费 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 账户。"
+        "若要添加新日历，请删除另一个日历或将您的 ${ BRAND_NAME } 计划升级到 ${ MAIL_SHORT_APP_NAME } 付费计划。"
       ],
       "You've reached the maximum number of calendars available in your plan.": [
-        "您的日历数量已达到当前账户等级的上限。"
+        "您已达到计划中可用日历的最大数量。"
       ]
     },
     "Link": {
@@ -8170,9 +8093,6 @@
       "Almost there": [
         "即将准备就绪"
       ],
-      "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
-        "已创建的日历数量: ${ createdCalendarCount } / ${ calendarsToBeCreated }"
-      ],
       "Connecting to your email provider": [
         "正在连接到您的邮件提供商"
       ],
@@ -8255,25 +8175,25 @@
         "包含："
       ],
       "Limited image generation": [
-        "有限的图像生成"
+        "图像生成次数有限"
       ],
       "Limited messages and chat history": [
-        "有限的消息和聊天记录"
+        "消息和聊天记录数量有限"
       ],
       "Limited Skills, Projects, and scheduled tasks": [
-        "有限的技能、项目和计划任务"
+        "技能、项目和计划任务数量有限"
       ],
       "Maximum image generation": [
-        "图像生成数量上限最高"
+        "图像生成次数最多"
       ],
       "Maximum Skills and Projects": [
-        "技能与项目数量上限最高"
+        "技能和项目数量最多"
       ],
       "More image generation": [
         "更多图像生成"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "更多的技能、项目和计划任务"
+        "更多技能、项目和计划任务"
       ],
       "More usage": [
         "更多用量"
@@ -8292,16 +8212,16 @@
     },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ itemsToImportCount } 文件夹中导入所有邮件并将它们标记为"
       ],
       "Import all messages from ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ itemsToImportCount } 标签中导入所有消息并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ selectedItemsToImportCount }/${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 文件夹导入所有来自 ${ itemsToImportCount } 的所有邮件并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ selectedItemsToImportCount }/${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 标签中导入所有来自 ${ itemsToImportCount } 标签的消息并将它们标记为"
       ]
     },
     "mail_signup_2024: Info": {
@@ -8454,9 +8374,6 @@
       "Animated Portable Network Graphics": [
         "动态可移植网络图形"
       ],
-      "Apple Installer Package": [
-        "苹果安装程序包"
-      ],
       "Archive document": [
         "归档文档"
       ],
@@ -8489,9 +8406,6 @@
       ],
       "Comma-separated values (CSV)": [
         "逗号分隔值 (CSV)"
-      ],
-      "Electronic publication (EPUB)": [
-        "电子出版物（EPUB）"
       ],
       "Flash Video": [
         "Flash 视频"
@@ -8559,9 +8473,6 @@
       "Opus audio": [
         "Opus 音频"
       ],
-      "Portable Network Graphics (PNG)": [
-        "Portable Network Graphics (PNG)"
-      ],
       "RAR archive": [
         "RAR 归档"
       ],
@@ -8585,9 +8496,6 @@
       ],
       "TrueType Font": [
         "TrueType 字体"
-      ],
-      "Unknown file": [
-        "未知文件格式"
       ],
       "Video file": [
         "视频文件"
@@ -8869,7 +8777,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "Double hop"
+        "双向连接"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -8902,7 +8810,7 @@
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、 ${ CALENDAR_SHORT_APP_NAME }和 ${ DRIVE_SHORT_APP_NAME } 的免费功能"
       ],
       "Fully refundable for 30 days": [
-        "30 天内无理由全额退款"
+        "支持 30 天无条件全额退款"
       ],
       "GDPR data processing agreement": [
         "GDPR 数据处理协议"
@@ -8962,7 +8870,7 @@
         "优先享受客服"
       ],
       "Priority support & live chat": [
-        "优先与客服实时沟通"
+        "优先客服支持与实时在线聊天"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
         "私人 AI 聊天 (${ LUMO_APP_NAME })"
@@ -9019,7 +8927,7 @@
         "代替用户登录"
       ],
       "SMTP submission": [
-        "SMTP 投递邮件"
+        "提交 SMTP"
       ],
       "Split tunneling (Android and Windows)": [
         "线路分离（支持 Android 与 Windows）"
@@ -9040,7 +8948,7 @@
         "经 Tor 连接 VPN"
       ],
       "Two-factor authentication": [
-        "双重验证"
+        "双因素身份验证"
       ],
       "Unlimited devices": [
         "无设备数量限制"
@@ -9525,9 +9433,6 @@
       "\"${ fileName }\" shared": [
         "“${ fileName }”已共享"
       ],
-      "\"${ name }\" deleted permanently": [
-        "\"${ name }\" 已永久删除"
-      ],
       "\"${ name }\" moved to trash": [
         "\"${ name }\" 已移动到回收站"
       ],
@@ -9551,6 +9456,9 @@
       ],
       "${ errors.length } item failed to be trashed": [
         "${ errors.length } 个项目移至回收站失败"
+      ],
+      "${ failedCount } item failed to be recovered": [
+        "${ failedCount } 个项目恢复失败"
       ],
       "${ numberOfItems } copied item moved to trash": [
         "已复制的 ${ numberOfItems } 项已移至回收站"
@@ -9584,9 +9492,6 @@
       ],
       "${ removed } photo have been removed from \"${ albumName }\"": [
         "${ removed } 张照片已从“${ albumName }”中移除"
-      ],
-      "Access for the member removed": [
-        "已删除成员的访问权限"
       ],
       "Access updated": [
         "访问权限已更新"
@@ -9668,9 +9573,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "设置已更新，编辑者无法更改权限或共享。"
-      ],
-      "Share invitation accepted successfully": [
-        "已成功接受共享邀请"
       ],
       "Share invitation declined": [
         "分享邀请被拒绝"
@@ -10280,7 +10182,7 @@
         "计费国家/地区"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Card number": [
         "卡号"
@@ -10328,7 +10230,7 @@
         "使用 ${ IDEAL_WERO_BRAND_NAME } 付款"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "您需要提供付款方式，以便试用期结束后激活订阅。"
+        "您需要提供支付方式，以便试用期结束后激活订阅。"
       ],
       "Plan switch is incompatible for the following reasons:": [
         "套餐切换不兼容，原因如下："
@@ -10403,10 +10305,10 @@
         "您已订阅此套餐，您可以在 ${ subscriptionPlatform } 上更改您的订阅。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
-        "您即将被重定向至 PayPal 以验证付款。"
+        "您即将跳转至 PayPal 验证您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "您即将被重定向以验证付款"
+        "您即将跳转以验证您的付款。"
       ],
       "Your payment is still being processed": [
         "您的付款正在处理中"
@@ -10459,7 +10361,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "积分将添加到账户余额"
+        "抵扣金将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -10576,7 +10478,7 @@
         "该密钥用于加密发往此联系人的邮件"
       ],
       "This key is used to encrypt messages to this contact on older apps": [
-        "该密钥用于在旧版应用中加密加密发往此联系人的邮件"
+        "该密钥用于在旧版应用中加密发往此联系人的邮件"
       ],
       "We recommend that you \"untrust\" this key.": [
         "建议您不再信任此密钥。"
@@ -10653,9 +10555,6 @@
       ],
       "Main street 12": [
         "主要街道 12"
-      ],
-      "Message": [
-        "邮件"
       ],
       "Name": [
         "名称"
@@ -10885,7 +10784,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -10897,7 +10796,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取积分。"
+        "邀请朋友，获取抵扣金。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -10915,10 +10814,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取积分"
+        "开始赚取抵扣金"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 积分！"
+        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -11080,11 +10979,6 @@
         "取消密码重置？"
       ]
     },
-    "session_recovery:cancelled:info": {
-      "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
-        "密码重置请求已取消 (${ user.Email })。如果您未发出此请求，则为 ${ changePasswordLink }。"
-      ]
-    },
     "session_recovery:cancelled:link": {
       "change your password now": [
         "立即更改您的密码"
@@ -11193,9 +11087,6 @@
       ],
       "Don't show this offer again": [
         "不再显示此活动"
-      ],
-      "Special offer": [
-        "限时特惠"
       ]
     },
     "specialoffer: Action, Unlimited is a plan name": {
@@ -11218,9 +11109,6 @@
       ]
     },
     "specialoffer: Deal details": {
-      "All paid Mail and Calendar features": [
-        "享受 Mail 与 Calendar 的所有付费功能"
-      ],
       "High speed VPN": [
         "高速 VPN"
       ],
@@ -11238,9 +11126,6 @@
       ],
       "Secure cloud storage": [
         "安全的云存储"
-      ],
-      "Secure streaming": [
-        "安全看视频"
       ]
     },
     "specialoffer: Footer": {
@@ -11261,9 +11146,6 @@
       "Get unlimited aliases": [
         "获取无限量邮箱别名"
       ],
-      "Go to subscription plans": [
-        "查看账户等级"
-      ],
       "Guard against threats": [
         "防范威胁"
       ],
@@ -11275,9 +11157,6 @@
       ],
       "Unblock streaming content": [
         "解锁流媒体内容"
-      ],
-      "Upgrade": [
-        "升级账户"
       ],
       "Upgrade for ${ pricingTitle }": [
         "升级仅需 ${ pricingTitle }"
@@ -11582,9 +11461,6 @@
       ],
       "${ planMaxSpace } total storage": [
         "${ planMaxSpace } 总存储空间"
-      ],
-      "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } 包含 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME } 的所有高级功能，内置全方位隐私保护，您可以放心使用，无需担心数据与身份安全受到任何威胁。"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } 为您提供所有应用程序、所有功能、新版本的早期访问权限，以及控制数据及其安全性所需的一切。"
@@ -12328,6 +12204,9 @@
       "Continue with partial import?": [
         "继续以部分导入进行吗？"
       ],
+      "Copy ${ count } item": [
+        "复制 ${ count } 个项目"
+      ],
       "Coupon": [
         "优惠券"
       ],
@@ -12539,7 +12418,7 @@
         "在手机上获取 ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
       ],
       "Get full access to ${ CALENDAR_APP_NAME }": [
         "获取 ${ CALENDAR_APP_NAME } 的完整访问权限"
@@ -12573,9 +12452,6 @@
       ],
       "High security for your account": [
         "您的账户非常安全"
-      ],
-      "Hm, we couldn't find that one": [
-        "额，我们找不到那个"
       ],
       "How does it all work?": [
         "这一切是如何运作的呢？"
@@ -12756,9 +12632,6 @@
       ],
       "Organization setup": [
         "组织设置"
-      ],
-      "Original size": [
-        "原始尺寸"
       ],
       "Original size in bytes": [
         "原始字节大小"
@@ -13036,9 +12909,6 @@
       "Untitled spreadsheet ${ date }": [
         "无标题电子表格 ${ date }"
       ],
-      "Upgrade complete!": [
-        "升级完成！"
-      ],
       "Upgrade to ${ planName }": [
         "升级至 ${ planName }"
       ],
@@ -13076,7 +12946,7 @@
         "正在验证您的银行卡..."
       ],
       "Verifying your payment...": [
-        "正在确认支付..."
+        "验证您的支付……"
       ],
       "Version history": [
         "版本历史"
@@ -13282,9 +13152,6 @@
       "Load image": [
         "加载图像"
       ],
-      "Message and file name are stored with zero access encryption when included in the email": [
-        "消息和文件名包含在电子邮件中时，将以零访问加密存储"
-      ],
       "Not all information listed here was exposed for all users.": [
         "并非所有用户都能查看此处列出的全部信息。"
       ],
@@ -13474,7 +13341,7 @@
         "Hide-my-email 别名"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "新增 ${ BRAND_NAME } 服务，无需额外付费"

@@ -21,10 +21,10 @@
         "Continuer"
       ],
       "Dismiss": [
-        "Annuler"
+        "Fermer"
       ],
       "Dismiss notification": [
-        "Ignorer la notification"
+        "Fermer la notification"
       ],
       "Edit email address": [
         "Modifier l'adresse e-mail"
@@ -80,10 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Améliorez la productivité de vos e-mails. Laissez ${ BRAND_NAME } Scribe vous aider à rédiger, répondre et corriger vos e-mails."
+        "Améliorez la productivité de vos messages. Laissez ${ BRAND_NAME } Scribe vous aider à rédiger vos messages, à y répondre et à les corriger."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Améliorez la productivité de vos e-mails. Laissez ${ LUMO_SHORT_APP_NAME } vous aider à rédiger, répondre et corriger vos e-mails."
+        "Faites passer la productivité de vos messages au niveau supérieur. Laissez ${ LUMO_SHORT_APP_NAME } vous aider à rédiger vos messages, à y répondre et à les relire."
       ]
     },
     "BF2024: Deal details": {
@@ -91,12 +91,12 @@
         "Application de bureau ${ MAIL_APP_NAME }"
       ],
       "Use your own email domain": [
-        "Utilisez vos propres domaines de messagerie"
+        "Utilisez votre propre domaine de messagerie"
       ]
     },
     "Cancellation upsell": {
       "Cloud storage and sharing for large files": [
-        "Stockage cloud et partage de vos fichiers"
+        "Espace de stockage cloud et partage de fichiers volumineux"
       ]
     },
     "Country name": {
@@ -170,7 +170,7 @@
         "Belgique"
       ],
       "Belize": [
-        "Bélize"
+        "Belize"
       ],
       "Benin": [
         "Bénin"
@@ -257,7 +257,7 @@
         "Congo"
       ],
       "Congo, Democratic Republic of the": [
-        "Congo - République démocratique du Congo"
+        "République démocratique du Congo"
       ],
       "Cook Islands": [
         "Îles Cook"
@@ -380,7 +380,7 @@
         "Guam"
       ],
       "Guatemala": [
-        "Guatémala"
+        "Guatemala"
       ],
       "Guernsey": [
         "Guernesey"
@@ -560,7 +560,7 @@
         "Mozambique"
       ],
       "Myanmar": [
-        "Myanmar/Birmanie"
+        "Myanmar"
       ],
       "Namibia": [
         "Namibie"
@@ -662,7 +662,7 @@
         "Rwanda"
       ],
       "Saint Barthélemy": [
-        "Saint-Barthélémy"
+        "Saint-Barthélemy"
       ],
       "Saint Helena": [
         "Sainte-Hélène"
@@ -680,7 +680,7 @@
         "Saint-Pierre-et-Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
-        "Saint-Vincent et les Grenadines"
+        "Saint-Vincent-et-les-Grenadines"
       ],
       "Samoa": [
         "Samoa"
@@ -692,7 +692,7 @@
         "Sao Tomé-et-Principe"
       ],
       "Saudi Arabia": [
-        "Arabie Saoudite"
+        "Arabie saoudite"
       ],
       "Senegal": [
         "Sénégal"
@@ -710,7 +710,7 @@
         "Singapour"
       ],
       "Sint Maarten": [
-        "Saint-Martin"
+        "Saint-Martin (partie néerlandaise)"
       ],
       "Slovakia": [
         "Slovaquie"
@@ -776,7 +776,7 @@
         "Thaïlande"
       ],
       "Timor-Leste": [
-        "Timor oriental"
+        "Timor-Leste"
       ],
       "Togo": [
         "Togo"
@@ -836,7 +836,7 @@
         "Vanuatu"
       ],
       "Venezuela": [
-        "Vénézuéla"
+        "Venezuela"
       ],
       "Vietnam": [
         "Vietnam"
@@ -851,7 +851,7 @@
         "Wallis-et-Futuna"
       ],
       "Western Sahara": [
-        "Sahara Occidental"
+        "Sahara occidental"
       ],
       "Yemen": [
         "Yémen"
@@ -868,7 +868,7 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Facture impayée"
+        "Facture en retard"
       ]
     },
     "Error": {
@@ -879,13 +879,13 @@
         "Saisissez 6 chiffres."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Saisissez votre nom d'utilisateur sans le domaine (@example.com)"
+        "Saisissez votre nom d'utilisateur sans le domaine (@example.com)."
       ],
       "Incorrect backup password. Please try again.": [
         "Le mot de passe de secours n'est pas correct. Veuillez réessayer."
       ],
       "Incorrect password. Please try again.": [
-        "Le mot de passe n'est pas correct. Réessayez."
+        "Le mot de passe n'est pas correct. Veuillez réessayer."
       ],
       "Incorrect second password. Please try again.": [
         "Le second mot de passe n'est pas correct. Veuillez réessayer."
@@ -909,13 +909,13 @@
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."
       ],
       "This field is required": [
-        "Ce champ est nécessaire."
+        "Ce champ est obligatoire."
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Ce champ nécessite un minimum de ${ minimumLength } caractères."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Essayez d'utiliser uniquement des lettres, des chiffres et ces signes : _ . -"
+        "Essayez d'utiliser uniquement des lettres, des chiffres et les caractères _.-"
       ],
       "Unknown error": [
         "Erreur inconnue"
@@ -935,13 +935,13 @@
     },
     "Error message": {
       "Error: ${ errorMessage }": [
-        "Erreur : ${ errorMessage }"
+        "Erreur : ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
         "Nous vous invitons à actualiser la page ou à réessayer plus tard."
       ],
       "Something went wrong": [
-        "Une erreur s'est produite."
+        "Une erreur s'est produite"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Nous n'avons pas pu charger cette page. Actualisez la page ou vérifiez votre connexion internet."
@@ -969,7 +969,7 @@
         "Clé de sécurité"
       ],
       "Still waiting?": [
-        "Vous attendez toujours ?"
+        "Vous attendez toujours ?"
       ],
       "Touch your security key to continue.": [
         "Touchez votre clé de sécurité pour continuer."
@@ -1012,8 +1012,8 @@
         "Kilooctets"
       ],
       "Megabyte": [
-        "Megaoctet",
-        "Megaoctets"
+        "Mégaoctet",
+        "Mégaoctets"
       ],
       "Terabyte": [
         "Téraoctet",
@@ -1022,7 +1022,7 @@
     },
     "Font face option": {
       "System default": [
-        "Thème par défaut"
+        "Police par défaut du système"
       ],
       "Theme font": [
         "Police du thème"
@@ -1076,13 +1076,13 @@
         "Un numéro de téléphone ne peut être utilisé que pour vérifier un seul compte ${ BRAND_NAME }."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Avant de demander un nouveau code de vérification, nous vous recommandons de vérifier votre dossier indésirables/spam et de vous assurer que l'adresse ${ strong } est correcte."
+        "Avant de demander un nouveau code de vérification, vérifiez votre dossier indésirables/spam et assurez-vous que l'adresse ${ strong } est correcte."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Cliquez sur Demander un nouveau code pour envoyer un nouveau code de vérification à ${ strong }. Si ce numéro de téléphone n'est pas correct, cliquez sur Modifier pour le corriger."
+        "Cliquez sur « Demander un nouveau code » pour qu'un nouveau code de vérification soit envoyé à ${ strong }. Si ce numéro de téléphone n'est pas correct, cliquez sur « Modifier » pour le corriger."
       ],
       "Country code": [
-        "Indicatif du pays"
+        "Code du pays"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
         "La création de plusieurs comptes gratuits n'est pas autorisée par nos ${ termsLink }."
@@ -1103,13 +1103,13 @@
         "Saisissez le code de vérification qui a été envoyé à ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Saisissez le code de vérification. Entrez ${ digit }."
+        "Saisissez le code de vérification. Chiffre ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Entrez votre propre mot de passe (en tant qu'administrateur de l'organisation)."
+        "Saisissez votre propre mot de passe (en tant qu'admin de l'organisation)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Saisissez votre propre mot de passe (en tant que contacts de confiance)."
+        "Saisissez votre propre mot de passe (en tant que contact de confiance)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
         "Pour plus d'informations et retirer les restrictions, veuillez vous connecter à ${ mailLink }."
@@ -1139,7 +1139,7 @@
         "Aucun résultat n'a été trouvé."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Les serveurs sont inaccessibles, nous vous invitons à réessayer dans quelques minutes."
+        "Les serveurs sont inaccessibles. Nous vous invitons à réessayer dans quelques minutes."
       ],
       "Session timed out": [
         "La session a expiré."
@@ -1148,7 +1148,7 @@
         "Pour lutter contre les messages indésirables/spam et les abus, nous vous invitons à prouver que vous n'êtes pas un robot."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Pour garantir la sécurité de votre compte, veuillez confirmer que c'est bien vous avant de continuer."
+        "Pour contribuer à sécuriser votre compte, veuillez confirmer que c'est bien vous avant de continuer."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "Pour lever ces restrictions, vous pouvez passer à un abonnement payant."
@@ -1169,13 +1169,13 @@
         "Vous pouvez maintenant revenir à l'application pour continuer."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Votre compte ${ BRAND_NAME } est suspendu. Au bout de 28 jours, les messages ne seront plus envoyés dans votre boite de réception, vos liens de partage Drive seront bloqués et vous ne pourrez plus télécharger de nouveaux fichiers. Pour retrouver un service normal, nous vous invitons à régler toutes les factures en retard."
+        "Votre compte ${ BRAND_NAME } est suspendu. Au bout de 28 jours, les messages ne seront plus envoyés dans votre boite de réception, vos liens de partage Drive seront bloqués et vous ne pourrez plus importer de nouveaux fichiers. Pour retrouver un service normal, nous vous invitons à régler toutes les factures en retard."
       ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "Votre numéro de téléphone ne sera utilisé que pour cette vérification."
+        "Votre numéro de téléphone ne sera utilisé que pour cette vérification unique."
       ]
     },
     "Label": {
@@ -1207,10 +1207,10 @@
         "Code de vérification"
       ],
       "Your password (admin)": [
-        "Votre mot de passe (admin)"
+        "Mot de passe (admin)"
       ],
       "Your password (trusted contact)": [
-        "Votre mot de passe (contacts de confiance)"
+        "Votre mot de passe (contact de confiance)"
       ]
     },
     "Link": {
@@ -1234,7 +1234,7 @@
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "Je choisis ${ planTitle }"
+        "Obtenir ${ planTitle }"
       ]
     },
     "new_plans: feature": {
@@ -1277,11 +1277,11 @@
         "${ n } messages par jour"
       ],
       "${ options }-day file version history": [
-        "Historique des versions de fichiers datant de ${ options } jour",
-        "Historique des versions de fichiers datant de ${ options } jours"
+        "Historique des versions de fichiers sur ${ options } jour",
+        "Historique des versions de fichiers sur ${ options } jours"
       ],
       "${ size } attachment size": [
-        "${ size } de pièces jointes"
+        "${ size } par pièce jointe"
       ],
       "${ size } of secure storage per user": [
         "${ size } d'espace de stockage sécurisé par utilisateur"
@@ -1320,7 +1320,7 @@
         "Tous les services de base de ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Suppression automatique des indésirables/spam et de la corbeille"
+        "Suppression automatique des indésirables/spam et de la Corbeille"
       ],
       "Auto-reply": [
         "Réponse automatique"
@@ -1365,7 +1365,7 @@
         "Groupes d'e-mails"
       ],
       "Encrypted contact details": [
-        "Chiffrement des informations de contact"
+        "Informations du contact chiffrées"
       ],
       "End-to-end encryption": [
         "Chiffrement de bout en bout"
@@ -1445,24 +1445,24 @@
         "1 domaine de messagerie personnalisé"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Créez différentes adresses selon vos activités, comme « SebShopping@${ domain } » pour les achats et « SebNews@${ domain2 } » pour les abonnements à des sites d'informations par exemple."
+        "Créez plusieurs adresses e-mail pour vos identités en ligne, par exemple « SebShopping@${ domain } » pour les comptes d'achat et « SebNews@${ domain2 } » pour les abonnements à l'actualité."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "Espace de stockage partagé entre ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } et ${ DRIVE_APP_NAME }."
+        "L'espace de stockage est partagé entre ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } et ${ DRIVE_APP_NAME }."
       ]
     },
     "new_plans: tooltip": {
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } : Créez, modifiez et collaborez sur des documents chiffrés de bout en bout."
+        "${ DOCS_APP_NAME } : Créez, modifiez et collaborez sur des documents chiffrés de bout en bout."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME } : Sécurisez vos fichiers grâce à un espace de stockage chiffré comprenant entre autre la synchronisation automatique, le partage de fichiers chiffrés,"
+        "${ DRIVE_APP_NAME } : Sécurisez vos fichiers grâce à un espace de stockage cloud chiffré. Comprend la synchronisation automatique, le partage de fichiers chiffrés…"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME } : sécurisez vos messages grâce au chiffrement de bout en bout. Comprend la prise en charge des domaines de messagerie personnalisés, 15 adresses e-mail, un nombre illimité d'alias « hide-my-email » et bien d'autres fonctionnalités."
+        "${ MAIL_APP_NAME } : sécurisez vos messages grâce au chiffrement de bout en bout. Comprend la prise en charge des domaines de messagerie personnalisés, 15 adresses e-mail, un nombre illimité d'alias « hide-my-email »…"
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } : Créez, modifiez et collaborez sur des feuilles de calcul chiffrées de bout en bout."
+        "${ SHEETS_APP_NAME } : Créez, modifiez et collaborez sur des feuilles de calcul chiffrées de bout en bout."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Accédez en toute simplicité à ${ MAIL_APP_NAME } et ${ CALENDAR_APP_NAME } directement depuis votre ordinateur."
@@ -1474,7 +1474,7 @@
         "Configurez des réponses automatiques pour vos messages entrants."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Supprime automatiquement les messages se trouvant dans les dossiers Corbeille et Indésirables/spam depuis plus de 30 jours."
+        "Supprime automatiquement les messages de plus de 30 jours présents dans la Corbeille et les indésirables/spam."
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Transférez automatiquement les messages envoyés à votre compte ${ MAIL_APP_NAME } vers toute autre adresse e-mail."
@@ -1486,25 +1486,25 @@
         "Personnalisez le moment du rappel ou de l'envoi d'un message."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Créez différentes adresses selon vos activités, comme « SebShopping@${ domain } » pour les achats et « SebNews@${ domain } » pour les abonnements à des sites d'informations par exemple."
+        "Créez plusieurs adresses e-mail pour vos identités en ligne, par exemple « SebShopping@${ domain } » pour les achats et « SebNews@${ domain } » pour les abonnements à l'actualité."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Créez jusqu'à ${ n } adresses e-mail/alias et attribuez-les aux membres de votre famille. Utilisez-les pour vos identités en ligne, comme « SebShopping@${ domain } » pour tous vos achats en ligne."
+        "Créez jusqu'à ${ n } adresses e-mail/alias et attribuez-les aux membres de votre famille. Utilisez-les pour vos identités en ligne, comme « SebShopping@${ domain } » pour vos comptes d'achats en ligne."
       ],
       "Email everyone in a group with a single email address": [
         "Envoyez un message à chaque membre d'un groupe depuis une seule adresse e-mail."
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Recevez tous les messages envoyés à votre domaine, y compris ceux envoyés à une adresse qui n'existe pas (ou plus) ou contenant une faute de frappe."
+        "Recevez tous les messages envoyés à votre domaine, y compris ceux envoyés à une adresse e-mail qui n'existe pas (ou plus) ou qui comporte une faute de frappe."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "La prise en charge IMAP est limitée à l'utilisation des applications de bureau (comme Outlook, Apple Mail, Thunderbird) via l'application ${ MAIL_APP_NAME } Bridge. Les intégrations IMAP basées sur le Cloud ne sont actuellement pas prises en charge."
+        "La prise en charge IMAP est limitée à l'utilisation des applications de bureau (comme Outlook, Apple Mail, Thunderbird) via l'application ${ MAIL_APP_NAME } Bridge. Les intégrations IMAP basées sur le cloud ne sont actuellement pas prises en charge."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
         "Vous pouvez ajouter des labels à vos messages pour les retrouver plus facilement ou pour y appliquer des filtres."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personnalisez votre signature d'e-mail avec des logos, images, icônes de réseaux sociaux, liens vers vos coordonnées…"
+        "Personnalisez votre signature d'e-mail avec des logos, images, icônes de réseaux sociaux, liens vers vos informations de contact…"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Empêche l'accès aux messages par ${ BRAND_NAME } ou par des tiers, les seules personnes pouvant lire les messages étant l'expéditeur et le destinataire."
@@ -1543,19 +1543,19 @@
         "Espace de stockage partagé entre les utilisateurs sur ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } et ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Utilisez vos adresses e-mail personnalisées à partir de votre propre nom de domaine (vous@votrenom.com)."
+        "Utilisez vos adresses e-mail personnalisées à partir de votre propre nom de domaine (vous@votrenom.fr)."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Quand vous envoyez un message à une personne qui utilise ${ MAIL_APP_NAME }, le chiffrement est automatique. Pour envoyer un message chiffré à une personne qui n'utilise pas ${ MAIL_APP_NAME_TWO }, il faut définir un mot de passe avant l'envoi."
+        "Quand vous envoyez un message à d'autres utilisateurs de ${ MAIL_APP_NAME }, le chiffrement est automatique. Pour envoyer un message à des utilisateurs qui n'utilisent pas ${ MAIL_APP_NAME_TWO }, il faut définir un mot de passe avant l'envoi."
       ]
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Augmentez votre espace de stockage pour un total de ${ bundleStorage } par utilisateur."
+        "Augmentez votre espace de stockage jusqu'à ${ bundleStorage } par utilisateur."
       ],
       "Support for ${ n } custom email domain": [
-        "Prise en charge pour ${ n } domaine de messagerie personnalisé",
-        "Prise en charge pour ${ n } domaines de messagerie personnalisés"
+        "Prise en charge de ${ n } domaine de messagerie personnalisé",
+        "Prise en charge de ${ n } domaines de messagerie personnalisés"
       ]
     },
     "Placeholder": {
@@ -1573,10 +1573,10 @@
         "Se connecter"
       ],
       "Sign in to your organization": [
-        "Connectez-vous à votre organisation."
+        "Se connecter à votre organisation"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Vous allez être redirigé vers votre service tiers d'authentification unique."
+        "Redirection vers votre fournisseur SSO tiers."
       ]
     },
     "storage_split: feature": {
@@ -1584,10 +1584,10 @@
         "Espace de stockage pour les données générées par ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } et ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "Jusqu'à ${ totalStorageSize } d'espace de stockage total pour Drive"
+        "Jusqu'à ${ totalStorageSize } d'espace de stockage pour Drive"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "Jusqu'à ${ totalStorageSize } d'espace de stockage total pour Mail"
+        "Jusqu'à ${ totalStorageSize } d'espace de stockage pour Mail"
       ]
     },
     "storage_split: info": {

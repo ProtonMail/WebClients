@@ -6,10 +6,10 @@
   "contexts": {
     "Action": {
       "Authenticate": [
-        "Asesteb"
+        "Sesteb"
       ],
       "Cancel": [
-        "Sefsex"
+        "Bṭel"
       ],
       "Change password": [
         "Snifel awal uffir"
@@ -21,31 +21,34 @@
         "Kemmel"
       ],
       "Dismiss": [
-        "Zgel"
+        "Kkes"
+      ],
+      "Dismiss notification": [
+        "Kkes aseɣḍef"
       ],
       "Edit email address": [
-        "Ẓreg tansa imayl"
+        "Ẓreg tansa n yimayl"
       ],
       "Edit phone number": [
         "Ẓreg uṭṭun n tiliɣri"
       ],
       "Edit sign-in details": [
-        "Ẓreg ttfaṣil n tuqqna"
+        "Ẓreg isalen n tuqqna"
       ],
       "Forgot password?": [
-        "Tettud awal uffir?"
+        "Tettuḍ awal uffir?"
       ],
       "Get verification code": [
-        "Awi tangalt n usentem"
+        "Awi tangalt n usenqed"
       ],
       "More info": [
         "Ugar n telɣut"
       ],
       "More info: ${ safeTitle }": [
-        "Ugar n telɣut: ${ safeTitle }"
+        "Ugar n telɣut : ${ safeTitle }"
       ],
       "Refresh the page": [
-        "Smiren asebter"
+        "Smer asebter"
       ],
       "Request new code": [
         "Suter tangalt tamaynut"
@@ -60,19 +63,40 @@
         "Ɛreḍ tarrayt nniḍen"
       ],
       "Use authentication code": [
-        "Seqdec tangalt n usesteb"
+        "Seqdec tangalt n usekles"
       ],
       "Use recovery code": [
-        "Seqdec tangalt n tririt"
+        "Seqdec ungal n tririt"
       ],
       "Verify": [
         "Senqed"
       ],
       "Verify account": [
-        "Selken amiḍan"
+        "Senqed amiḍan"
       ],
       "View invoice": [
         "Wali tafaturt"
+      ]
+    },
+    "Assistant toggle": {
+      "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
+        "Awi tazizt n yimayl ɣer yiswiren imaynuten. Ad k·m tall·y ${ BRAND_NAME } Asefru akken ad tiraḍ, ad terrḍ ɣef yimaylen-ik·im yernu ad tsenqdeḍ."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "Sali tazmert n umahil s yimayl ɣer yiswiren imaynuten. Ad yɛiwen-k·m ${ LUMO_SHORT_APP_NAME } ad taruḍ imaylen-ik·im, ad terrḍ ɣef yimaylen-ik·im yernu ad tsenqdeḍ imaylen-ik·im."
+      ]
+    },
+    "BF2024: Deal details": {
+      "${ MAIL_APP_NAME } desktop app": [
+        "Asnas n desktop n ${ MAIL_APP_NAME }"
+      ],
+      "Use your own email domain": [
+        "Seqdec taɣult-ik·im n yimayl"
+      ]
+    },
+    "Cancellation upsell": {
+      "Cloud storage and sharing for large files": [
+        "Aklas n usigna d ubeṭṭu i yifaylen imeqranen"
       ]
     },
     "Country name": {
@@ -101,7 +125,7 @@
         "Angiya"
       ],
       "Antarctica": [
-        "Antaṛktic"
+        "Antaṛktik"
       ],
       "Antigua and Barbuda": [
         "Antiga d Barbuda"
@@ -125,7 +149,7 @@
         "Ustriya"
       ],
       "Azerbaijan": [
-        "Tazerbiǧanit"
+        "Azerbaǧan"
       ],
       "Bahamas": [
         "Bahamas"
@@ -155,7 +179,7 @@
         "Bermuda"
       ],
       "Bhutan": [
-        "Bhutan"
+        "Butan"
       ],
       "Bolivia": [
         "Bulivya"
@@ -170,19 +194,19 @@
         "Butswana"
       ],
       "Bouvet Island": [
-        "Tigzirin Buvet"
+        "Tigzirin n Buvet"
       ],
       "Brazil": [
         "Brizil"
       ],
       "British Indian Ocean Territory": [
-        "Timura n ugaraw ahendi abṛitani"
+        "Timura n Ugaraw Ahendi Abṛitani"
       ],
       "Brunei Darussalam": [
         "Brunay Darussalam"
       ],
       "Bulgaria": [
-        "Tabulgarit"
+        "Bulgarya"
       ],
       "Burkina Faso": [
         "Burkina Fasu"
@@ -191,7 +215,7 @@
         "Burundi"
       ],
       "Cambodia": [
-        "Cambudya"
+        "Kambudya"
       ],
       "Cameroon": [
         "Kamirun"
@@ -200,13 +224,13 @@
         "Kanada"
       ],
       "Cape Verde": [
-        "Aqerru azegzaw"
+        "Kap Verd"
       ],
       "Cayman Islands": [
         "Tigzirin n Kayman"
       ],
       "Central African Republic": [
-        "Tigduda n Tefriqt Talemmast"
+        "Tagduda n Tefriqt Talemmast"
       ],
       "Chad": [
         "Čad"
@@ -218,10 +242,10 @@
         "Cin"
       ],
       "Christmas Island": [
-        "Tigzrin n Kristmaṣ"
+        "Tigzirin n Kristmaṣ"
       ],
       "Cocos (Keeling) Islands": [
-        "Tigzirin n kuku (Kiling)"
+        "Tigzirin n Kuku (Kiling)"
       ],
       "Colombia": [
         "Kulumbi"
@@ -233,7 +257,7 @@
         "Kungu"
       ],
       "Congo, Democratic Republic of the": [
-        "Kungu, Tagelda Tagdudant n"
+        "Kungu, Tagdudant Tadimukraṭit"
       ],
       "Cook Islands": [
         "Tigzirin n Kuk"
@@ -242,7 +266,7 @@
         "Kusta Rika"
       ],
       "Croatia": [
-        "Karwaṣya"
+        "Kruwatya"
       ],
       "Cuba": [
         "Kuba"
@@ -269,7 +293,7 @@
         "Duminik"
       ],
       "Dominican Republic": [
-        "Tigduda Taduminikit"
+        "Tagduda Taduminikit"
       ],
       "Ecuador": [
         "Ikwaṭur"
@@ -296,13 +320,13 @@
         "Ityupya"
       ],
       "Falkland Islands": [
-        "Tigzirin n Fankland"
+        "Tigzirin n Falkland"
       ],
       "Faroe Islands": [
-        "Tigzirin n Faṛwi"
+        "Tigzirin n Farwi"
       ],
       "Federated States of Micronesia": [
-        "Iwanaken Idduklen n Mikrunizya"
+        "Iwunak Idduklen n Mikrunizya"
       ],
       "Fiji": [
         "Fiji"
@@ -314,13 +338,13 @@
         "Fransa"
       ],
       "French Guiana": [
-        "Γana tafransist"
+        "Guyana tafransist"
       ],
       "French Polynesia": [
-        "Pulinizya Tafṛansist"
+        "Pulinizya Tafransist"
       ],
       "French Southern Territories": [
-        "Lexlawi n Unẓul n Fransa"
+        "Timura n Unẓul n Fransa"
       ],
       "Gabon": [
         "Gabun"
@@ -365,7 +389,7 @@
         "Ginya"
       ],
       "Guinea-Bissau": [
-        "Ginya bisaw"
+        "Ginya-Bisaw"
       ],
       "Guyana": [
         "Guyana"
@@ -374,10 +398,10 @@
         "Hayti"
       ],
       "Heard Island and McDonald Islands": [
-        "Tigzirin n Hird d Tigzirin n MakDunald"
+        "Tigzirin n Hird d Tigzirin n Makḍunalḍ"
       ],
       "Holy See (Vatican City State)": [
-        "Aserf Agwerram (Awanek n Iγrem n Vatikan)"
+        "Aserf Aɣerram (Awanek n Yiɣrem n Vatikan)"
       ],
       "Honduras": [
         "Hunduṛas"
@@ -446,13 +470,13 @@
         "Kuwayt"
       ],
       "Kyrgyzstan": [
-        "Kirigistan"
+        "Kirgizistan"
       ],
       "Laos": [
         "Lawus"
       ],
       "Latvia": [
-        "Litunya"
+        "Liṭṭunya"
       ],
       "Lebanon": [
         "Lubnan"
@@ -533,7 +557,7 @@
         "Merruk"
       ],
       "Mozambique": [
-        "Muzumbik"
+        "Muzambik"
       ],
       "Myanmar": [
         "Myanmar"
@@ -542,7 +566,7 @@
         "Namibya"
       ],
       "Nauru": [
-        "Tanurwant"
+        "Nawru"
       ],
       "Nepal": [
         "Nipal"
@@ -557,7 +581,7 @@
         "Ziland Tamaynut"
       ],
       "Nicaragua": [
-        "Nikaṛagwa"
+        "Nikaragwa"
       ],
       "Niger": [
         "Nijer"
@@ -569,7 +593,7 @@
         "Niyu"
       ],
       "Norfolk Island": [
-        "Tigzirtn n Nuṛfulk"
+        "Tigzirt n Nuṛfulk"
       ],
       "North Korea": [
         "Kuriya n Ugafa"
@@ -578,13 +602,13 @@
         "Masidunya n Ugafa"
       ],
       "Northern Mariana Islands": [
-        "Tigzirin n Maryan Ufella"
+        "Tigzirin n Maryan n Ugafa"
       ],
       "Norway": [
         "Nuṛwij"
       ],
       "Oman": [
-        "Uman"
+        "Ɛuman"
       ],
       "Pakistan": [
         "Pakistan"
@@ -593,13 +617,13 @@
         "Palawu"
       ],
       "Palestine": [
-        "Filasṭin"
+        "Falasṭin"
       ],
       "Panama": [
         "Panama"
       ],
       "Papua New Guinea": [
-        "Ɣinya Tamaynut Tapaput"
+        "Papwa Ɣinya Tamaynut"
       ],
       "Paraguay": [
         "Paragway"
@@ -611,7 +635,7 @@
         "Filipin"
       ],
       "Pitcairn": [
-        "Pitkaṛn"
+        "Pitkern"
       ],
       "Poland": [
         "Pulund"
@@ -626,7 +650,7 @@
         "Qaṭar"
       ],
       "Reunion": [
-        "Timlilit"
+        "Ṛiyunyun"
       ],
       "Romania": [
         "Ṛumanya"
@@ -644,7 +668,7 @@
         "Sant Ilina"
       ],
       "Saint Kitts and Nevis": [
-        "San-Kitt d Nivis"
+        "San Kitts d Nivis"
       ],
       "Saint Lucia": [
         "Sant Lusi"
@@ -653,10 +677,10 @@
         "San Maṛtan (aḥric afṛansis)"
       ],
       "Saint Pierre and Miquelon": [
-        "San-Pyir-d-Miklun"
+        "San-Pyir d Miklun"
       ],
       "Saint Vincent and the Grenadines": [
-        "San-Vansun-d-grinadin"
+        "San Vansun d Grinadin"
       ],
       "Samoa": [
         "Samwa"
@@ -677,7 +701,7 @@
         "Ṣirbya"
       ],
       "Seychelles": [
-        "Sicil"
+        "Seychelles"
       ],
       "Sierra Leone": [
         "Sirra Lyun"
@@ -686,7 +710,7 @@
         "Singapur"
       ],
       "Sint Maarten": [
-        "San Maṛtan"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Sluvakya"
@@ -701,10 +725,10 @@
         "Ṣumal"
       ],
       "South Africa": [
-        "Tafriqt n Unẓul"
+        "Tafriqt n Wenẓul"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "Tigzirin n Jyuṛjya n Unzul akked Sandwič n Unẓul"
+        "Jyuṛjya n Unẓul d Tigzirin n Sandwič n Unẓul"
       ],
       "South Korea": [
         "Kuriya n Unẓul"
@@ -788,7 +812,7 @@
         "Uganda"
       ],
       "Ukraine": [
-        "Ukran"
+        "Ukranya"
       ],
       "United Arab Emirates": [
         "Tigeldunin Yedduklen Taɛrabin"
@@ -797,10 +821,10 @@
         "Tagelda Yedduklen"
       ],
       "United States": [
-        "Iwanaken-Yeddukklen-N-Temrikt"
+        "Iwunak Yeddukklen n Temrikt"
       ],
       "United States Minor Outlying Islands": [
-        "Tigzirin timecṭaḥ ibeɛden n Marikan"
+        "Tigzirin timecṭaḥ tibeɛden n Marikan"
       ],
       "Uruguay": [
         "Urugway"
@@ -818,10 +842,10 @@
         "Vyiṭnam"
       ],
       "Virgin Islands, British": [
-        "Tigzirin n VirGin, Briṭan"
+        "Tigzirin n Virǧin, Briṭan"
       ],
       "Virgin Islands, U.S.": [
-        "Tigzirin n VirGin, Marikan."
+        "Tigzirin n Virgin, Marikan"
       ],
       "Wallis and Futuna": [
         "Wallis d Futuna"
@@ -839,12 +863,12 @@
         "Zimbabwi"
       ],
       "Åland Islands": [
-        "Tigzirin n Aland"
+        "Tigzirin n Åland"
       ]
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "Tafaturt ur nettwaxelleṣ ara"
+        "Tafatuṛt iɛeddan tallit"
       ]
     },
     "Error": {
@@ -852,13 +876,22 @@
         "Imayl mačči d ameɣtu"
       ],
       "Enter 6 digits": [
-        "Sekcem 6 n izwilen"
+        "Sekcem 6 n yizwilen"
+      ],
+      "Enter your username without the domain (@example.com)": [
+        "Sekcem isem-ik·im n useqdac war uḥric (@example.com)"
+      ],
+      "Incorrect backup password. Please try again.": [
+        "Password n uḥraz ur yelhi ara. Ttxil-k·m ɛreḍ tikkelt niḍen."
       ],
       "Incorrect password. Please try again.": [
-        "Awal uffir n tebbaḍt d arameɣtu. Ttxil ɛreḍ tikkelt-nniḍen."
+        "Awal uffir mačči d ameɣtu. Ttxil-k·m ɛreḍ tikkelt niḍen."
+      ],
+      "Incorrect second password. Please try again.": [
+        "Password wis sin mačči d azedgan. Ttxil-k·m ɛreḍ tikkelt niḍen."
       ],
       "Invalid verification code": [
-        "Tangalt n usentem mačči d tameɣtut"
+        "Tangalt n usenqed mačči d tameɣtut"
       ],
       "Not a valid number": [
         "Mačči d uṭṭun ameɣtu"
@@ -867,13 +900,22 @@
         "Awalen uffiren ur menṭaḍen ara"
       ],
       "Request timed out": [
-        "Akud n usuter yemmut"
+        "Yekfa akud n usuter"
+      ],
+      "The email addresses do not match": [
+        "Tansiwin n yimayl ur mṣadan ara"
+      ],
+      "This field exceeds the maximum of ${ maximumLength } characters.": [
+        "Annar-a yezḍa ɣef ufella n ${ maximumLength } n yisekkilen."
       ],
       "This field is required": [
-        "Urti-agi ilaq"
+        "Annar-agi ilaq"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "Urti-a isra ma drus ${ minimumLength } n yizamulen."
+        "Annar-a isra ma drus ${ minimumLength } n yizamulen."
+      ],
+      "Try using only letters, numerals, and _.-": [
+        "Ɛreḍ ad tseqdceḍ kan isekkilen, imḍanen d _.-"
       ],
       "Unknown error": [
         "Tuccḍa tarussint"
@@ -884,44 +926,73 @@
       "Username must end with a letter or digit": [
         "Isem n useqdac ilaq ad yekfu s usekkil neɣ s umḍan"
       ],
+      "We couldn’t send a verification code using this method.": [
+        "Ur nezmir ara ad nazen tangalt n usenqed s tarrayt-a."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Tafyirt n tririt teɣleḍ. Ɛreḍ tikkelt-nniḍen neɣ seqdec tarrayt-nniḍen n tririt."
+        "Tanfalit n terrir teɣleḍ. Ɛreḍ tikkelt-nniḍen neɣ seqdec tarrayt-nniḍen n terrir."
       ]
     },
     "Error message": {
       "Error: ${ errorMessage }": [
-        "Tuccḍa: ${ errorMessage }"
+        "Tuccḍa : ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
-        "Ttxil-k smiren asebter neɣ εreḍ ticki."
+        "Ttxil-k·m smer asebter neɣ ɛreḍ tikkelt niḍen ticki."
       ],
       "Something went wrong": [
         "Yella wayen yeḍran"
+      ],
+      "We couldn't load this page. Please refresh the page or check your internet connection.": [
+        "Ur nezmir ara ad d-nessali asebter-a. Ttxil-k·m smer asebter-a neɣ senqed tuqqna-ik·im ɣer internet."
+      ]
+    },
+    "fido2: Error": {
+      "Something went wrong authenticating with your security key. Please try again.": [
+        "Tuccḍa deg usekles s tsarut-ik·im n tɣellist. Ttxil-k·m ɛreḍ tikkelt niḍen."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Asutter n tefyirt n tɣellist yettwabṭel neɣ yekfa wakud-is. Ttxil-k·m ɛreḍ tikkelt niḍen."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Iminig-a ur yessefrak ara tisura n tɣellist. Ttxil-k·m ɛreḍ iminig niḍen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Ibenk-ik·im ur yezmir ara ad ikemmel asutter n tefyirt n tɣellist. Ɛreḍ tikkelt niḍen neɣ seqdec tarrayt nniḍen n ukecm."
       ]
     },
     "fido2: Info": {
+      "Insert a security key linked to your ${ BRAND_NAME } Account.": [
+        "Ger tasarut n tɣellist teqqnen ɣer umiḍan-ik·im n ${ BRAND_NAME }."
+      ],
       "Security key": [
-        "Tasarutt n tɣellist"
+        "Tasarut n tɣellist"
+      ],
+      "Still waiting?": [
+        "Mazal tettṛǧuḍ?"
+      ],
+      "Touch your security key to continue.": [
+        "Tam taɣbalut-ik·im n tɣellist akken ad tkemmleḍ."
       ]
     },
     "fido2: Label": {
       "Security key": [
-        "Tasarutt n tɣellist"
+        "Tasarut n tɣellist"
       ]
     },
     "file size format": {
       "byte": [
-        "ibiten",
+        "ibit",
         "ibiten"
       ],
       "GB": [
-        "GAṬ"
+        "GB"
       ],
       "KB": [
-        "KAṬ"
+        "KB"
       ],
       "MB": [
-        "KAṬ"
+        "MB"
       ],
       "TB": [
         "TAṬ"
@@ -931,11 +1002,27 @@
       "Byte": [
         "Ibit",
         "Ibiten"
+      ],
+      "Gigabyte": [
+        "Gigabayt",
+        "Gigabayten"
+      ],
+      "Kilobyte": [
+        "Kilubayt",
+        "Kilubayten"
+      ],
+      "Megabyte": [
+        "Megabayt",
+        "Megabayten"
+      ],
+      "Terabyte": [
+        "Terabayt",
+        "Terabayten"
       ]
     },
     "Font face option": {
       "System default": [
-        "Anagraw amezwar"
+        "Anagraw amezwer"
       ],
       "Theme font": [
         "Tasefsit n usentel"
@@ -955,10 +1042,13 @@
         "Meqqer aṭas"
       ],
       "Very small": [
-        "Wezzil aṭas"
+        "Meẓẓi aṭas"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Isnasen n ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -976,11 +1066,17 @@
       ]
     },
     "Info": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "${ BRAND_NAME } Asefru amedraw n tira"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+        "Amedraw n tira ${ LUMO_SHORT_APP_NAME }"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Uṭṭun n tiliɣri yezmer ad yettuseqdec i usenqed yiwen kan n umiḍan ${ BRAND_NAME }"
+        "Uṭṭun n tiliɣri yezmer ad yettuseqdec kan i usenqed n yiwen n umiḍan ${ BRAND_NAME }"
+      ],
+      "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
+        "Send ad tesutreḍ tangalt n usenqed tamaynut, senqed akaram-ik·im n spam yernu senqed dakken ${ strong } d tansa tusridt."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Tekki ɣef \"Suter tangalt tamaynut\" akken tangalt n usenqed tamaynut ad tettwaznen ɣer ${ strong }. Ma uṭṭun-agi n tilifun ur yeɣti ara, tekki ɣef \"Ẓreg\" akken ad t-seɣtiḍ."
@@ -988,26 +1084,50 @@
       "Country code": [
         "Tangalt n tmurt"
       ],
+      "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
+        "Ur yermiḍ ara ${ termsLink } nneɣ asnulfu n ddeqs n yimiḍanen n sers."
+      ],
+      "Each code can only be used once": [
+        "Yal tangalt tettwaseqdec yiwet n tikkelt kan"
+      ],
       "Edit email address": [
         "Ẓreg tansa n yimayl"
       ],
+      "Enter code": [
+        "Sekcem tangalt"
+      ],
       "Enter the code from your authenticator app": [
-        "Sekcem tangalt seg usnas-ik n usesteb"
+        "Sekcem tangalt seg usnas-ik·im n usesteb"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Sekcem tangalt n usenged i yettwaznen ɣer ${ destinationText }."
+        "Sekcem tangalt n usenqed i tettwaznen ɣer ${ destinationText }."
+      ],
+      "Enter verification code. Digit ${ digit }.": [
+        "Sekcem tangalt n usenqed. Azwil ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Sekcem awal-ik uffir (am unedbal n tkebbanit)"
+        "Sekcem awal-ik·im uffir am unemhal n tuddsa."
+      ],
+      "Enter your own password (as trusted contact).": [
+        "Sekcem awal uffir-ik·im (d tamessiwt tettwaman)."
+      ],
+      "For additional information and to remove restrictions, please login at ${ mailLink }.": [
+        "I ugar n yisallen d ukkes n iḥbula, ttxil-k·m kcem ɣer ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Ma tufiḍ ugur deg usnulfu n umiḍan-inek/m, ttxil-k/m suter tinnubga ad d-nerr deg yiwen n wass uxeddim."
+        "Ma tufiḍ ugur deg usnulfu n umiḍan-ik·im, ttxil-k·m suter tinubgiwin, ad d-nerr deg yiwen n wass n uxeddim."
+      ],
+      "If you believe we made a mistake, please ${ contactLink }.": [
+        "Ma tɣileḍ d akken nceḍḍa, ttxil-k·m ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Ma ur tufiḍ ara imayl deg tnaka n urmas, ttxil-k/m wali deg ukaram n ispamen."
+        "Ma ur tufiḍ ara imayl deg tnaka n unermas, ttxil-k·m wali deg ukaram n spam."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Ma terriḍ anekcum ɣer usnas n usesteb, tzemreḍ ad tesqedceḍ 1 seg 16 n yingalen n tririt n usekles i d-yettwafknen mi tsbeddeḍ asesteb s sin yiferdisen. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "Tuqqna internet truḥ"
+        "Tuqqna n internet truḥ"
       ],
       "Learn more": [
         "Issin ugar"
@@ -1018,29 +1138,50 @@
       "No results found": [
         "Ulac igmaḍ"
       ],
+      "Servers are unreachable. Please try again in a few minutes": [
+        "Iqeddacen ur nettwaṣel ara ɣur-sen. Ttxil-k·m ɛreḍ tikkelt niḍen deg kra n tisdatin"
+      ],
       "Session timed out": [
         "Yemmed wakud n tɣimit"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Akken ad nennaɣ mgal ispament, senqed ma yella kečč d amdan."
+        "Akken ad nennaɣ mgal spam d useqdec n diri, ttxil-k·m senqed ma yella d amdan."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Akken ad tɛawneḍ deg uḥrez n umiḍan-ik·im, wekked belli d kečč·kemm s tidet qbel ad tkemmleḍ."
+      ],
+      "To remove restrictions, you can upgrade to a paid plan.": [
+        "Akken ad tekkeḍ iḥbula, tzemreḍ ad tsaliḍ aswir ɣer uɣawas n lexlaṣ."
+      ],
+      "We have plans designed specifically for users like you who need more than one email address.": [
+        "Nesɛa iɣawasen yettwaseklen ladɣa i yimseqdacen am kečč·kemm i yeḥwaǧen ugar n tansa n yimayl."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Ad nazen tangalt tamaynutt n uselken ɣer ${ strong }"
+        "Ad nazen tangalt n usenqed tamaynut ɣer ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Tebɣiḍ ad d-teṭṭfeḍ tangalt n usenqed tamaynut neɣ ad tesqedceḍ ttawil n usenqed nniḍen?"
       ],
       "Would you like to receive a new verification code?": [
-        "Tebɣiḍ ad teṭṭfeḍ tangalt tamaynutt n uselken ?"
+        "Tebɣiḍ ad d-teṭṭfeḍ tangalt n usenqed tamaynut ?"
+      ],
+      "You can now return to the application to continue": [
+        "Tzemreḍ tura ad tuɣaleḍ ɣer usnas akken ad tkemmleḍ."
+      ],
+      "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
+        "Amiḍan-ik·im n ${ BRAND_NAME } yettwasḥeb tura. Deffir n 28 n wussan, imaylen ur tettwaznent ara daɣen ɣer tnaka-ik·im n unermas, isɣewnen n beṭṭu n Tasarut-ik·im ad ttugedlent, ur tzemreḍ ara daɣen ad tsaliḍ ifuyla imaynuten. Akken ad yekemmel umeẓlu amagnu, ttxil-k·m lexleṣ tifatuṛin iɛeddan tallit."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Imayl-ik ad yettwaseqdec kan tikkelt deg usenqed-agi."
+        "Imayl-ik·im ad yettwaseqdec kan i usenqed-agi n tikkelt yiwet."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "Uṭṭun-ik n tiliɣṛi ad yettwaseqdec kan tikkelt deg usenqed-agi."
+        "Uṭṭun-ik·im n tiliɣri ad yettwaseqdec kan i usenqed-agi n tikkelt yiwet."
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Awal uffir n umiḍan ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
         "Asnas n usesteb"
       ],
@@ -1048,7 +1189,7 @@
         "Tangalt tesɛa 6 n yizwilen war tallunt"
       ],
       "Email address": [
-        "Tansa imayl"
+        "Tansa n yimayl"
       ],
       "Hide password": [
         "Ffer awal uffir"
@@ -1059,11 +1200,17 @@
       "Reveal password": [
         "Sken awal uffir"
       ],
+      "Scrollable content": [
+        "Agbur yettwazizel"
+      ],
       "Verification code": [
         "Tangalt n usenqed"
       ],
       "Your password (admin)": [
-        "Awal-ik uffir (anedbal)"
+        "Awal-ik·im uffir (anemhal)"
+      ],
+      "Your password (trusted contact)": [
+        "Awal uffir-ik·im (tamessiwt tettwaman)"
       ]
     },
     "Link": {
@@ -1074,15 +1221,15 @@
         "Issin ugar"
       ],
       "Request an invite": [
-        "Suter tinubga"
+        "Suter tinubgiwin"
       ],
       "terms of service": [
-        "tiwtilin n useqdec"
+        "tiwtilin n umeẓlu"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Eǧǧ tanaka-k n urmas teddes s yikaramen."
+        "Eǧǧ tanaka-k·m n unermas teddes s yikaramen."
       ]
     },
     "new_plans: Action": {
@@ -1091,85 +1238,188 @@
       ]
     },
     "new_plans: feature": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "${ BRAND_NAME } Asefru tallalt n tira"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amedraw n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ n } custom email domain": [
-        "${ n } taɣult n yimaylen udmawanen",
-        "${ n } tiɣula n yimaylen udmawanen"
+        "${ n } n tɣult n yimayl tudmawant",
+        "${ n } n tɣula n yimaylen tudmawanin"
       ],
       "${ n } email address": [
-        "${ n } tansa n yimayl",
-        "${ n } tansiwin n yimayl"
+        "${ n } n tensa n yimayl",
+        "${ n } n tensiwin n yimayl/ismawen-is"
       ],
       "${ n } email address per user": [
-        "${ n } tansa n yimayl i useqdac",
-        "${ n } tansiwin n yimayl i useqdac"
+        "${ n } n tensa n yimayl i umseqdac",
+        "${ n } n tensiwin n yimayl i umseqdac"
       ],
       "${ n } filter": [
-        "${ n } yimsizdeg",
-        "${ n } yimsizedgen"
+        "${ n } n umsizdeg",
+        "${ n } n yimsizdegen"
       ],
       "${ n } folder": [
         "${ n } n ukaram",
-        "${ n } n ikaramen"
+        "${ n } n yikaramen"
       ],
       "${ n } folder and label": [
-        "${ n } ukaram d tebzimt",
-        "${ n } yikaramen d tebzimin"
+        "${ n } n ukaram d tebzimt",
+        "${ n } n yikaramen d tebzimin"
       ],
       "${ n } label": [
-        "${ n } tebzimt",
-        "${ n } tebzimin"
+        "${ n } n tebzimt",
+        "${ n } n tebzimin"
       ],
       "${ n } message per day": [
-        "${ n } n yiznen i wass",
-        "${ n } n yiznan i ass"
+        "${ n } n yizen i wass",
+        "${ n } n yiznan i wass"
+      ],
+      "${ options }-day file version history": [
+        "Amazray n lqem n ufaylu i ${ options } n wass",
+        "Amazray n lqem n ufaylu i ${ options } n wussan"
       ],
       "${ size } attachment size": [
-        "${ size } teɣzi n yimeddayen"
+        "${ size } teɣzi n umsedday"
+      ],
+      "${ size } of secure storage per user": [
+        "${ size } n uklas aɣelsan i umseqdac"
       ],
       "${ size } storage": [
-        "${ size } n uḥraz"
+        "${ size } n uklas"
       ],
       "${ size } storage per user": [
-        "${ size } uḥraz i aseqdac"
+        "${ size } n uklas i umseqdac"
+      ],
+      "1 TB secure storage": [
+        "Aklas yettwaḍman n 1 TAṬ"
       ],
       "10 email addresses/aliases": [
-        "10 n tansiwin n yimayl/mefferismawen"
+        "10 n tansiwin n yimayl/ismawen-is"
+      ],
+      "10 more premium features": [
+        "10 n temahilin premium nniḍen"
+      ],
+      "10-year file version history": [
+        "Amazray n lqem n ufaylu n 10 n yiseggasen"
       ],
       "15 GB storage": [
-        "15 GAṬ n uḥraz"
+        "15 GB n uklas"
+      ],
+      "200 GB of storage": [
+        "200 GB n uklas"
+      ],
+      "Advanced account protection": [
+        "Twaḍsa n umiḍan tettwaddem"
+      ],
+      "All ${ BRAND_NAME } products and features": [
+        "Akk ifarisen d timahilin n ${ BRAND_NAME }"
+      ],
+      "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
+        "Akk imeẓla n tazwart n ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
+      ],
+      "Auto-delete Spam and Trash": [
+        "Tukksa tawurmant n spam d yiḍumman"
       ],
       "Auto-reply": [
         "Tiririt tawurmant"
       ],
+      "Automatic email forwarding": [
+        "Assiweḍ awurman n yimayl"
+      ],
       "Calendar sharing": [
-        "Beṭṭu n uwitay"
+        "Beṭṭu n uɣawas"
       ],
       "Catch-all": [
-        "Ṭṭef kullec"
+        "Ṭṭef akk"
+      ],
+      "Collaborate and share large files": [
+        "Xedem akked wiyaḍ, bḍu ifayluten imeqqranen"
       ],
       "Contact groups": [
-        "Igrawen n urmas"
+        "Igrawen n yinermisen"
       ],
       "Contact groups management": [
         "Asefrek n yigrawen n yinermisen"
       ],
+      "Custom and secure business email": [
+        "Imayl udmawan d aɣelsan n umɣer"
+      ],
       "Custom email domains": [
         "Tiɣula n yimayl tudmawanin"
       ],
+      "Data retention policies": [
+        "Tisrtiyin n uḥraz n yisefka"
+      ],
+      "Desktop app": [
+        "Asnas n tnarit"
+      ],
       "Easy Switch import assistant": [
-        "Amallal n usserṛeḥ Easy Switch"
+        "Import Assistant n Easy Switch"
+      ],
+      "Email client support (via IMAP/SMTP)": [
+        "Tallalt n umsaɣ s yimayl (s IMAP/SMTP)"
+      ],
+      "Email groups": [
+        "Igrawen n yimayl"
       ],
       "Encrypted contact details": [
-        "Talqayt n unermis awgelhan"
+        "Isefka n unermis yettwawgelhen"
       ],
       "End-to-end encryption": [
         "Awgelhen seg yixef ɣer yixef"
       ],
+      "Generate emails with a prompt": [
+        "Snulfu-d imaylen s usuter"
+      ],
       "HTML signatures": [
         "Izmulen n HTML"
       ],
+      "Online document editor": [
+        "Amaẓrag n takarḍa s tuqqna"
+      ],
+      "Password health": [
+        "Tazmert n password"
+      ],
+      "Password-protected Emails": [
+        "Imaylen yettwaḥerzen s wawal uffir"
+      ],
+      "Private photo backup": [
+        "Asekles uslig n tugniwin"
+      ],
+      "Proofread and refine your emails": [
+        "Senqed yerna sleḥ imaylen-ik·im"
+      ],
+      "Quickly craft replies": [
+        "Snulfu-d tirar s wudem arurad"
+      ],
+      "Recover previous file versions": [
+        "Ssuɣal lqem yezrin n ufaylu"
+      ],
+      "Save time emailing": [
+        "Ssexsi akud deg uzen n yimayl"
+      ],
+      "Schedule and snooze emails for any time": [
+        "Aɣawas d talles n yimaylen i yal akud"
+      ],
+      "Secure file storage and sharing": [
+        "Aklas aɣelsan d ubeṭṭu n yifaylu"
+      ],
+      "Share files with no size limit": [
+        "Bḍu ifayluen s war talast n teɣzi"
+      ],
+      "Short domain (@pm.me)": [
+        "Taɣult tameẓẓyant (@pm.me)"
+      ],
       "SMTP submission": [
         "Assuter n SMTP"
+      ],
+      "Support for up to 2 users": [
+        "Tallalt i yimseqdacen ar 2"
+      ],
+      "Sync and backup all your files across devices": [
+        "Sadaɣ d sekles akk ifayluen-ik·im deg yibenken"
       ],
       "Unlimited filters": [
         "Imsizedgen war tilas"
@@ -1178,43 +1428,171 @@
         "Ikaramen war tilas"
       ],
       "Unlimited folders, labels, and filters": [
-        "Ikaramen, tibzimin, d yimsizedgen war tilas"
+        "Ikaramen, tibzimin d yimsizedgen war tilas"
       ],
       "Unlimited labels": [
         "Tibzimin war tilas"
       ],
       "Unlimited messages per day": [
-        "War talast n yiznan i wass"
+        "War tilas n yiznan i wass"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Alamma d ${ totalStorageSize } n uḥraz"
+        "Alamma d ${ totalStorageSize } n uklas"
       ]
     },
     "new_plans: feature info": {
+      "1 custom email domain": [
+        "1 n tɣult n yimayl tudmawant"
+      ],
+      "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
+        "Snulfu-d aṭas n tansiwin n yimayl i tamagin-ik·im s tuqqna, amedya JohnShopper@${ domain } i yimiḍanen n tiɣin, JohnNews@${ domain2 } i tjerridt n yisallen"
+      ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "Tallunt n uḥraz tettwabḍa gar ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } d ${ DRIVE_APP_NAME }"
+        "Tallunt n uklas tettwabḍa gar ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } d ${ DRIVE_APP_NAME }"
+      ]
+    },
+    "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Snulfu, ẓreg, ttekki deg yismal yettwawgelhen seg yixef ɣer yixef."
+      ],
+      "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "${ DRIVE_APP_NAME }: Ḥrez ifayluen-ik·im s uklas n usigna yettwawgelhen. Yesɛa amsadaɣ awurman, beṭṭu n yifayluen yettwawgelhen, d wayen nniḍen."
+      ],
+      "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
+        "${ MAIL_APP_NAME }: Ḥrez imaylen-ik·im s wawgelhen seg yixef ɣer yixef. Yegber tallalt i tiɣulin n yimayl tidmawanin, i 15 n tansiwin n yimayl, i yimeffrisen n hide-my-email war tilisa, d wugar."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Snulfu, ẓreg, ttekki deg tferkiyin n uwgelhen seg yixef ɣer yixef."
+      ],
+      "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
+        "Anekcum ɣer ${ MAIL_APP_NAME } d ${ CALENDAR_APP_NAME } seg tnarit-ik·im s wudem afessas"
+      ],
+      "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
+        "Tansiwin sɛant tazmert tummidt n uzen d uqbal. Yezmer umseqdac ad isɛu aṭṭas n tansiwin i yettunefkent ; maca tansa yiwet ur tezmir ara ad tettunefk i waṭṭas n yimseqdacen."
+      ],
+      "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
+        "Yessireg ad tesbeddeḍ tiriritin tiwurmanin (tiririt tawurmant) i yiznan-ik·im i d-kecmen."
+      ],
+      "Automatically clear out messages older than 30 days from Trash and Spam": [
+        "Sfaḍ iznan iɛeddan 30 n wussan seg yiḍumman d spam s wudem awurman"
+      ],
+      "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
+        "Ssiweḍ awurman imaylen yettwaznen ɣer umiḍan-ik·im ${ MAIL_APP_NAME } ɣer tansa n yimayl-nniḍen."
+      ],
+      "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
+        "Tura ur yettwassebɣen ara uzen n yimayl s ṭṭas i yisallen n uzzuzzer niɣ i yisallen iwurmanen. Nesumer ad tseqdec amessukkes n tmeẓla n yimayl yettwafernen i useqdec-agi."
+      ],
+      "Choose custom times to be reminded about an email or for your message to arrive": [
+        "Fren akuden udmawanen i usmekti ɣef yimayl neɣ i wawweḍ n yizen-ik·im"
+      ],
+      "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
+        "Snulfu-d aṭṭas n tansiwin n yimayl i timagiten-ik·im s tuqqna, amedya, JohnShopper@${ domain } i yimiḍanen n tazzengezt, JohnNews@${ domain } i tajerridt n yisallen"
+      ],
+      "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
+        "Snulfu-d alamma d ${ n } n tensiwin n yimayl/ismawen-is i tzemreḍ ad tent-tebḍu ɣef yimallalen n twacult. Sseqdec-tent i tmagiwin s tuqqna, amedya, JohnShopper@${ domain } i yimiḍanen n tiɣin."
+      ],
+      "Email everyone in a group with a single email address": [
+        "Azen imayl i akk wid yellan deg ugraw s yiwen n tansa n yimayl"
+      ],
+      "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
+        "Yessḥeqqeq belli teqbeḍ akk imaylen i yettwazenen ɣer uḥric-ik·im, ula ma ur tella ara tansa n yimayl, ur tella ara tura, niɣ ɣur-s tuccḍa n tira."
+      ],
+      "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
+        "Tallalt n IMAP tella kan s useqdec n yisnasen n uselkim (am Outlook, Apple Mail, Thunderbird) s ${ MAIL_APP_NAME } Bridge. Isduklen n IMAP n usigna tura ur ttwassebɣen ara."
+      ],
+      "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
+        "Tibzimin d tikebbutin tifesḥin i tzemreḍ ad ternuḍ ɣer yiznan akken ad ttwaafen fesḥa niɣ ad tesnasḍ imsizden ɣur-sen."
+      ],
+      "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
+        "Xdem azmul-ik·im n yimayl d udmawan s yiluguten, tugniwin, tignatin n yimidiya imeẓlayen, iseɣwiyen ɣer yisefka-ik·im n unermis, d wiyiḍ."
+      ],
+      "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
+        "Yessewḥel anekcum ɣer yiznan i ${ BRAND_NAME } niɣ i tlasin n niḍen. Imdanen kan i yezmiren ad ɣren yiznan d amazan d umsaɣ i yettwaqṣed."
+      ],
+      "Quickly set up out-of-office messages": [
+        "Sbedd s zzerb iznan n tuffɣa n uxeddim"
+      ],
+      "Quickly transfer your emails, calendars or contacts from any provider": [
+        "S zzerb, sɛeddi imaylen-ik·im, iɣawasen-ik·im neɣ inermisen-ik·im seg yal amseddaɣ"
+      ],
+      "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "Ḥrez ifayluen-ik·im s uklas n usigna yettwawgelhen. Yejmet amsadaf awurman, beṭṭu n yifayluen yettwawgelhen, d wiyaḍ."
+      ],
+      "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
+        "Sekles s tɣellist isefka n yinermisen-ik·im, am uṭṭun n ttilifun, tansa, azemz n tlalit, d timawin tudmawanin. Awgelhen n unekcum uzerwal yessḥeqqeq belli ula d ${ BRAND_NAME } ur yezmir ara ad yekcem ɣer-sen."
+      ],
+      "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
+        "Azen imaylen ɣer yigrawen meqqren s zzerb d fessḥa s usnulfu n waṭṭas n yigrawen n yinermisen i tebɣiḍ (alama 100 n yinermisen i kuč agraw)."
+      ],
+      "Set up filters to automatically reply to, sort, and/or label your emails": [
+        "Sbedd imsizden i tiririt tawurmant ɣer yimaylen-ik·im, i usferrek-nsen d/niɣ i usekcem n tebzimin ɣur-sen."
+      ],
+      "Share your files or folders with anyone by using secure, shareable links": [
+        "Bḍu ifuyla-ik·im neɣ ikaramen-ik·im d yal amdan s yiseɣwanen n tɣellist yettwabḍun"
+      ],
+      "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
+        "SMTP yefk tazmert i yimeẓla neɣ ibenken n yiḍen ad aznen imayl s ${ MAIL_APP_NAME }."
+      ],
+      "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "Tallunt n uklas tettwaqsam deg ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } d ${ PASS_APP_NAME }"
+      ],
+      "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
+        "Tallunt n uklas tettwabḍu gar ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, d ${ DRIVE_APP_NAME }. Inemhalen zemren ad ferrqen aklas yemgaraden i yimseqdacen deg tuddsa-nsen."
+      ],
+      "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "Tallunt n uklas tettwaqsam gar yiseqdacen deg ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } d ${ PASS_APP_NAME }"
+      ],
+      "Use your own custom email domain addresses, e.g., you@yourname.com": [
+        "Seqdec tansiwin-ik·im n taɣult n yimayl tudmawant, amedya, you@yourname.com"
+      ],
+      "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
+        "Mi tceggɛeḍ ɣer yiseqdacen nniḍen n ${ MAIL_APP_NAME }, awgelhen yetteddu s wudem awurman. Mi tceggɛeḍ ɣer yiseqdacen ur llin ara n ${ MAIL_APP_NAME_TWO }, ilaq ad tessrumeḍ awal uffir qbel ad tceggɛeḍ."
       ]
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Snerni tallunt-ik n uḥraz i usemday n ${ bundleStorage } i useqdac"
+        "Snerni tallunt-ik·im n uklas ɣer ${ bundleStorage } i umseqdac"
       ],
       "Support for ${ n } custom email domain": [
-        "Asefrek i ${ n } taɣult n yimayl udmawan",
-        "Asefrek i ${ n } tiɣula n yimayl udmawan"
+        "Tallalt i ${ n } n taɣult n yimayl tudmawant",
+        "Tallalt i ${ n } n tiɣula n yimayl tudmawanin"
       ]
     },
     "Placeholder": {
       "Password": [
-        "Awal ufir"
+        "Awal uffir"
+      ]
+    },
+    "saml: Error": {
+      "Sign in wasn't successfully completed.": [
+        "Ur yettwakemmel ara ukccem akken iwata."
       ]
     },
     "sso": {
       "Sign in": [
-        "Qqen"
+        "Kcem"
       ],
       "Sign in to your organization": [
-        "Kcem ɣer tkebbanit-ik"
+        "Kcem ɣer tuddsa-k·m"
+      ],
+      "You'll be redirected to your third-party SSO provider.": [
+        "Ad tettwasefneḍ ɣer umfurn-ik·im n SSO n wis kraḍ."
+      ]
+    },
+    "storage_split: feature": {
+      "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
+        "Aklas i yisefka i d-yettwarnan sɣur ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } d ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Up to ${ totalStorageSize } Drive storage": [
+        "Alamma d ${ totalStorageSize } n uklas n Tasarut"
+      ],
+      "Up to ${ totalStorageSize } Mail storage": [
+        "Alamma d ${ totalStorageSize } n uklas n Mail"
+      ]
+    },
+    "storage_split: info": {
+      "For all ${ BRAND_NAME } services": [
+        "I meṛṛa n yimeẓla n ${ BRAND_NAME }"
       ]
     },
     "Success": {
@@ -1226,23 +1604,39 @@
       ]
     },
     "Title": {
+      "Account restricted": [
+        "Amiḍan yettwasekles"
+      ],
+      "Account temporarily locked": [
+        "Amiḍan yettwacḍel kra n wakud"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "Asenqed b-umdan"
+        "Tazwara n yiman n wudem"
       ],
       "Invalid verification code": [
-        "Tangalt n usentem mačči d tameɣtut"
+        "Tangalt n usenqed mačči d tameɣtut"
       ],
       "Request new code": [
-        "Suter tangalt tamaynutt"
+        "Suter tangalt tamaynut"
       ],
       "Two-factor authentication": [
-        "Asesteb s snat n tarrayin"
+        "Asesteb s sin yiferdisen"
+      ],
+      "Verify it’s you": [
+        "Senqed d kečč·kem"
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Awal uffir ilaq ad isɛu ma drus ${ MIN_PASSWORD_LENGTH } n usekkil",
         "Awal uffir ilaq ad isɛu ma drus ${ MIN_PASSWORD_LENGTH } n yisekkilen"
+      ],
+      "Try a shorter username (${ n } character max)": [
+        "Ɛreḍ isem n useqdac iqeṣṣen (${ n } n usekkil d afellay)",
+        "Ɛreḍ isem n useqdac iqeṣṣen (${ n } n yisekkilen d afellay)"
       ]
     }
   }

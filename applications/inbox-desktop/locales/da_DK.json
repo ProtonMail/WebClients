@@ -6,10 +6,10 @@
   "contexts": {
     "Action": {
       "Cancel": [
-        "Annullér"
+        "Annuller"
       ],
       "Open external url": [
-        "Åbn eksternt link"
+        "Åbn ekstern URL"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
         "Protokollen ${ parsedProtocol } er ikke tilladt. Vil du åbne den eksterne URL?"
@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Genstart og profilér nu\" vil genstarte appen med det samme og registrere en opstartsprofil.\n\n\"Profilér ved næste opstart\" vil profilere næste gang, du åbner appen. Brug dette til at måle opstartshastigheden efter en genstart."
+        "”Genstart og profilér nu” vil genstarte appen med det samme og registrere en opstartsprofil.\n\n”Profilér ved næste opstart” vil profilere næste gang, du åbner appen. Brug dette til at måle opstartshastigheden efter en genstart."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Om ${ MAIL_APP_NAME }"
@@ -29,7 +29,7 @@
         "Annuller"
       ],
       "Check spelling while typing": [
-        "Stavekontrol mens du skriver"
+        "Stavekontrol, mens du skriver"
       ],
       "Clear application data": [
         "Ryd applikationsdata"
@@ -38,7 +38,7 @@
         "Luk vindue"
       ],
       "Collect startup performance data": [
-        "Indsaml data om systemets ydeevne ved opstart"
+        "Indsaml data om opstartens ydeevne"
       ],
       "Copy": [
         "Kopier"
@@ -53,19 +53,19 @@
         "Deaktiver"
       ],
       "Disable Hardware Acceleration": [
-        "Deaktiver Hardwareacceleration"
+        "Deaktiver hardwareacceleration"
       ],
       "Enable": [
         "Aktivér"
       ],
       "Enable diagnostic logs": [
-        "Aktivér diagnostiske log-filer"
+        "Aktivér diagnostiske logfiler"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
         "Aktivér diagnostiske logfiler fra Chromium-motoren."
       ],
       "Enable Hardware Acceleration": [
-        "Aktivér Hardwareacceleration"
+        "Aktivér hardwareacceleration"
       ],
       "Force Reload": [
         "Tving genindlæsning"
@@ -101,10 +101,10 @@
         "Afslut"
       ],
       "Quit ${ MAIL_APP_NAME }": [
-        "Afslut ${ MAIL_APP_NAME }l"
+        "Afslut ${ MAIL_APP_NAME }"
       ],
       "Redo": [
-        "Om igen"
+        "Omgør"
       ],
       "Reload": [
         "Genindlæs"
@@ -143,7 +143,7 @@
         "Skift til ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Disse logs hjælper os med at diagnosticere problemer. Appen genstarter for at anvende ændringen."
+        "Disse logfiler hjælper os med at diagnosticere problemer. Appen genstarter for at anvende ændringen."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
         "Dette vil måle, hvor lang tid det tager for appen at starte, og gemme en rapport i din logmappe."
@@ -161,7 +161,7 @@
         "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Når hardwareacceleration er aktiveret bruger appen din enheds dedikerede grafikhardware til at rendere. Dette kan skabe problemer med kompatibiliteten på nogle enheder."
+        "Når hardwareacceleration er aktiveret, bruger appen din enheds dedikerede grafikhardware til at rendere. Dette kan skabe problemer med kompatibiliteten på nogle systemer."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
         "Uden hardwareacceleration bruger appen softwarerendering i stedet for dit grafikkort. Det kan betyde langsommere animationer og højere CPU-forbrug."
@@ -178,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Deaktiver Hardwareacceleration"
+        "Deaktiver hardwareacceleration"
       ],
       "Enable Hardware Acceleration": [
-        "Aktivér Hardwareacceleration"
+        "Aktivér hardwareacceleration"
       ],
       "Services": [
         "Tjenester"
@@ -195,7 +195,7 @@
         "Kopiér link"
       ],
       "Emoji and Symbols": [
-        "Emojis og symboler"
+        "Emoji og symboler"
       ],
       "Save image as…": [
         "Gem billede som…"
@@ -204,21 +204,21 @@
         "Tale"
       ],
       "Start Speaking": [
-        "Start med at tale"
+        "Start tale"
       ],
       "Stop Speaking": [
-        "Stop med at tale"
+        "Stop tale"
       ]
     },
     "Context Menu": {
       "Copy": [
-        "Kopier"
+        "Kopiér"
       ],
       "Cut": [
         "Klip"
       ],
       "Look Up “${ text }”": [
-        "Slå \"${ text }\" op"
+        "Slå ”${ text }” op"
       ],
       "Paste": [
         "Indsæt"
@@ -238,7 +238,7 @@
     },
     "Error dialog": {
       "${ MAIL_APP_NAME } - Unexpected error": [
-        "${ MAIL_APP_NAME } - Uventet fejl"
+        "${ MAIL_APP_NAME } – Uventet fejl"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
         "På grund af en fejl lukkes ${ MAIL_APP_NAME }-appen ned. Prøv at starte den igen, og kontakt os, hvis problemet fortsætter. Oplysninger om fejlen kan findes i applikationsloggen."
@@ -249,7 +249,7 @@
         "Kan ikke oprette forbindelse"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Tjek din internetforbindelse eller netværksindstillinger. Hvis problemet fortsætter, bedes du kontakte kundesupport."
+        "Tjek din internetforbindelse eller netværksindstillinger. Hvis problemet fortsætter, kontakt kundesupport."
       ],
       "Try again": [
         "Prøv igen"

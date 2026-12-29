@@ -36,7 +36,7 @@
         "Verwerfen"
       ],
       "Dismiss notification": [
-        "Benachrichtigung schließen"
+        "Benachrichtigung verwerfen"
       ],
       "Export data without password": [
         "Daten ohne Passwort exportieren"
@@ -62,7 +62,7 @@
         "Ordner ändern"
       ],
       "Clear search": [
-        "Suche löschen"
+        "Suche entfernen"
       ],
       "Close": [
         "Schließen"
@@ -174,13 +174,13 @@
         "Biometrische Authentifizierung fehlgeschlagen (Code: ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
-        "Kann keinen sicheren Speicherschlüssel generieren. Du kannst stattdessen versuchen, eine Passwort-App-Sperre zu erstellen."
+        "Kann keinen sicheren Speicherschlüssel generieren. Du kannst stattdessen versuchen, eine App-Sperre mit Passwort zu erstellen."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
         "Diesen Ordner kannst du nicht verwenden. Bitte wähle einen Ordner im Home-Verzeichnis deines Benutzers (${ home })."
       ],
       "Codes from file \"${ filename }\" could not be imported": [
-        "Codes aus der Datei \"${ filename }\" konnten nicht importiert werden."
+        "Codes aus der Datei „${ filename }“ konnten nicht importiert werden."
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
         "Datenbankmigration fehlgeschlagen. Wenn das Problem weiterhin besteht, kontaktiere bitte den Kundensupport."
@@ -198,13 +198,13 @@
         "Migration fehlgeschlagen, nachdem du ${ AUTHENTICATOR_APP_NAME } aktualisiert hast. Du kannst es erneut versuchen oder deine Daten sichern und die App zurücksetzen, um fortzufahren."
       ],
       "Passwords do not match": [
-        "Die Passwörter stimmen nicht überein"
+        "Die Passwörter stimmen nicht überein."
       ],
       "The app couldn’t access your storage key.": [
         "Die App konnte nicht auf deinen Speicherschlüssel zugreifen."
       ],
       "Unable to access your secure storage key due to a system issue.": [
-        "Aufgrund eines Systemproblems kann nicht auf deinen sicheren Speicherschlüssel zugriffen werden."
+        "Aufgrund eines Systemproblems kann nicht auf deinen sicheren Speicherschlüssel zugegriffen werden."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
         "Wir konnten deinen sicheren Speicherschlüssel aufgrund einer Systembeschränkung nicht erstellen."
@@ -261,7 +261,7 @@
         "Export erstellt"
       ],
       "Failed syncing local items to remote": [
-        "Fehler beim Synchronisieren lokaler Einträge mit den externen"
+        "Fehler beim Synchronisieren lokaler Einträge mit dem Remote-Konto"
       ],
       "Failed to add code.": [
         "Code konnte nicht hinzugefügt werden."
@@ -303,16 +303,16 @@
         "Bitte importiere deine Daten vorerst manuell."
       ],
       "Settings > 2FAS Backup > Export": [
-        "Einstellungen > 2FAS Sicherung > Exportieren"
+        "Einstellungen > 2FAS-Sicherung > Exportieren"
       ],
       "Settings > Data > Export codes": [
-        "Einstellungen > Daten > Exportcodes"
+        "Einstellungen > Daten > Codes exportieren"
       ],
       "Settings > Export": [
         "Einstellungen > Exportieren"
       ],
       "Settings > Import & Export > Export": [
-        "Einstellungen > Importieren & Exportieren > Exportieren"
+        "Einstellungen > Importieren und Exportieren > Exportieren"
       ],
       "Settings > Transfer accounts > Export accounts": [
         "Einstellungen > Konten übertragen > Konten exportieren"
@@ -419,7 +419,7 @@
         "Laden der Kontodaten..."
       ],
       "Manage your data": [
-        "Deine Daten verwalten"
+        "Daten verwalten"
       ],
       "None": [
         "Keine"
@@ -480,7 +480,7 @@
         "Passwort erstellen"
       ],
       "Delete \"${ displayName }\"": [
-        "\"${ displayName }\" löschen"
+        "„${ displayName }“ löschen"
       ],
       "Edit code": [
         "Code bearbeiten"
@@ -542,10 +542,10 @@
       ],
       "You have ${ remainingCount } attempt left - after that, your data will be erased.": [
         "Du hast noch ${ remainingCount } Versuch übrig – danach werden deine Daten gelöscht.",
-        "Du hast noch ${ remainingCount } Versuche übrig - danach werden deine Daten gelöscht."
+        "Du hast noch ${ remainingCount } Versuche übrig – danach werden deine Daten gelöscht."
       ],
       "You have entered a wrong password.": [
-        "Du hast ein falsches Passwort eingegeben."
+        "Das Passwort ist falsch."
       ],
       "Your data will be erased after 10 failed attempts.": [
         "Deine Daten werden nach 10 fehlgeschlagenen Versuchen gelöscht."
@@ -562,7 +562,7 @@
         "Ungültiges Passwort. Bitte versuche es erneut."
       ],
       "Incorrect second password. Please try again.": [
-        "Falsches zusätzliches Passwort. Bitte versuche es erneut."
+        "Falsches zweites Passwort. Bitte versuche es erneut."
       ],
       "Request timed out": [
         "Zeitüberschreitung bei der Anfrage"
@@ -573,10 +573,10 @@
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Aktualisiere die Seite oder versuche es später erneut."
+        "Bitte aktualisiere die Seite oder versuche es später erneut."
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
       ]
     },
     "Info": {
@@ -593,7 +593,7 @@
         "Schütze deine Konten mit einer zusätzlichen Sicherheitsebene."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut"
+        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut."
       ],
       "Session timed out": [
         "Zeitüberschreitung der Sitzung"
@@ -664,7 +664,7 @@
         "Noch keine Codes"
       ],
       "Set backup password": [
-        "Sicherungspasswort festlegen"
+        "Backup-Passwort festlegen"
       ],
       "Set export password": [
         "Export-Passwort festlegen"
@@ -672,10 +672,10 @@
     },
     "Validation": {
       "Secret cannot be empty": [
-        "Geheimnis darf nicht leer sein"
+        "Geheimnis darf nicht leer sein."
       ],
       "Title cannot be empty": [
-        "Titel darf nicht leer sein"
+        "Titel darf nicht leer sein."
       ]
     },
     "Warning": {

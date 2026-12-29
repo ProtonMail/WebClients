@@ -9,7 +9,7 @@
         "Peruuta"
       ],
       "Open external url": [
-        "Avaa ulkoinen linkki"
+        "Avaa ulkoinen URL"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
         "Protokollaa ${ parsedProtocol } ei sallita. Haluatko avata ulkoisen URL-osoitteen?"
@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "”Käynnistä uudelleen ja profiloi nyt” käynnistää sovelluksen uudelleen välittömästi ja tallentaa käynnistysprofiilin.\n\n”Profiloi seuraavassa käynnistyksessä” profiloi sovelluksen, kun avaatte sen seuraavan kerran. Käyttäkää tätä mitataksenne käynnistysnopeutta tietokoneen uudelleenkäynnistyksen jälkeen."
+        "\"Käynnistä uudelleen ja profiloi nyt\" käynnistää sovelluksen uudelleen välittömästi ja tallentaa käynnistysprofiilin.\n\n\"Profiloi seuraavassa käynnistyksessä\" profiloi sovelluksen, kun avaat sen seuraavan kerran. Käytä tätä mitataksesi käynnistysnopeutta tietokoneen uudelleenkäynnistyksen jälkeen."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Tietoja sovelluksesta ${ MAIL_APP_NAME }"
@@ -98,10 +98,10 @@
         "Profiloi seuraavassa käynnistyksessä"
       ],
       "Quit": [
-        "Sulje"
+        "Lopeta"
       ],
       "Quit ${ MAIL_APP_NAME }": [
-        "Sulje ${ MAIL_APP_NAME }"
+        "Lopeta ${ MAIL_APP_NAME }"
       ],
       "Redo": [
         "Tee uudelleen"
@@ -117,6 +117,9 @@
       ],
       "Select All": [
         "Valitse kaikki"
+      ],
+      "Set as default email app": [
+        "Aseta oletussähköpostisovellukseksi"
       ],
       "Show All": [
         "Näytä kaikki"
@@ -143,16 +146,16 @@
         "Nämä lokit auttavat meitä diagnosoimaan ongelmia. Sovellus käynnistyy uudelleen muutoksen käyttöönottamiseksi."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Tämä mittaa, kuinka kauan sovelluksen käynnistyminen kestää, ja tallentaa raportin lokikansioonne."
+        "Tämä mittaa, kuinka kauan sovelluksen käynnistyminen kestää, ja tallentaa raportin lokikansioon."
       ],
       "Toggle Full Screen": [
-        "Koko näyttö päälle / pois"
+        "Koko näyttö päälle tai pois"
       ],
       "Undo": [
         "Kumoa"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
-        "Poista ${ MAIL_APP_NAME }"
+        "Poista ${ MAIL_APP_NAME } -sovelluksen asennus"
       ],
       "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
         "Versio ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
@@ -215,7 +218,7 @@
         "Leikkaa"
       ],
       "Look Up “${ text }”": [
-        "Hae sanaa ”${ text }”"
+        "Hae sanaa \"${ text }\""
       ],
       "Paste": [
         "Liitä"
@@ -246,7 +249,7 @@
         "Yhteyttä ei voida muodostaa"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Tarkista Internet-yhteytesi tai verkkoasetuksesi. Jos ongelma jatkuu, ota yhteyttä asiakaspalveluun."
+        "Tarkista internet-yhteytesi tai verkkoasetuksesi. Jos ongelma jatkuu, ota yhteyttä asiakaspalveluun."
       ],
       "Try again": [
         "Yritä uudelleen"

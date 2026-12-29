@@ -9,10 +9,10 @@
         "Annulla"
       ],
       "Open external url": [
-        "Apri url esterno"
+        "Apri URL esterno"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
-        "Il protocollo ${ parsedProtocol } non è consentito. Vuoi aprire l'url esterno?"
+        "Il protocollo ${ parsedProtocol } non è consentito. Vuoi aprire l'URL esterno?"
       ]
     },
     "App menu": {
@@ -32,10 +32,10 @@
         "Controlla l'ortografia durante la digitazione"
       ],
       "Clear application data": [
-        "Cancella i dati dell'applicazione"
+        "Pulisci i dati dell'applicazione"
       ],
       "Close Window": [
-        "Chiudi Finestra"
+        "Chiudi finestra"
       ],
       "Collect startup performance data": [
         "Raccogli dati sulle prestazioni di startup"
@@ -71,7 +71,7 @@
         "Forza la ricarica"
       ],
       "Help and feedback": [
-        "Aiuto e Feedback"
+        "Aiuto e feedback"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "Nascondi ${ MAIL_APP_NAME }"
@@ -80,7 +80,7 @@
         "Nascondi altri"
       ],
       "Minimize": [
-        "Minimizza"
+        "Riduci a icona"
       ],
       "OK": [
         "OK"
@@ -98,7 +98,7 @@
         "Profila al prossimo avvio"
       ],
       "Quit": [
-        "Chiudi"
+        "Esci"
       ],
       "Quit ${ MAIL_APP_NAME }": [
         "Chiudi ${ MAIL_APP_NAME }"
@@ -116,10 +116,10 @@
         "Riavvia con logging"
       ],
       "Select All": [
-        "Seleziona Tutto"
+        "Seleziona tutto"
       ],
       "Set as default email app": [
-        "Imposta come app di posta elettronica predefinita"
+        "Imposta come app email predefinita"
       ],
       "Show All": [
         "Mostra tutto"
@@ -131,13 +131,13 @@
         "Voce"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
-        "Avvia ${ MAIL_APP_NAME } all'accesso"
+        "Avvia ${ MAIL_APP_NAME } al login"
       ],
       "Start Speaking": [
-        "Avvia riproduzione"
+        "Avvia lettura"
       ],
       "Stop Speaking": [
-        "Interrompi riproduzione"
+        "Interrompi lettura"
       ],
       "Switch to ${ appName }": [
         "Passa a ${ appName }"
@@ -146,7 +146,7 @@
         "Questi log ci aiutano a diagnosticare i problemi. L'app si riavvierà per applicare la modifica."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "In questo modo misurerai quanto tempo impiega l'app ad avviarsi e salverai un report nella tua cartella dei log."
+        "Questo misurerà quanto tempo impiega l'app ad avviarsi e salverà un report nella cartella dei log."
       ],
       "Toggle Full Screen": [
         "Attiva/disattiva schermo intero"
@@ -158,7 +158,7 @@
         "Disinstalla ${ MAIL_APP_NAME }"
       ],
       "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
-        "Versione ${ version } (${ buildInfo })${ pkg.config.copyright }"
+        "Versione ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "Quando l'accelerazione hardware è attivata, l'app usa l'hardware grafico dedicato del tuo dispositivo per il rendering. Questo può causare problemi di compatibilità su alcuni sistemi."
@@ -230,7 +230,7 @@
         "Ripeti"
       ],
       "Select All": [
-        "Seleziona Tutto"
+        "Seleziona tutto"
       ],
       "Undo": [
         "Annulla"
@@ -279,7 +279,7 @@
     },
     "Title": {
       "About ${ MAIL_APP_NAME }": [
-        "Approposito di ${ MAIL_APP_NAME }"
+        "Informazioni su ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {

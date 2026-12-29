@@ -5,14 +5,30 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "კიდევ ${ hiddenCount } მონაწილე",
+        "კიდევ ${ hiddenCount } მონაწილე"
+      ],
       "(opens in new tab)": [
         "(იხსნება ახალ ჩანართში)"
+      ],
+      "Camera off": [
+        "კამერა გამორთულია"
       ],
       "camera off": [
         "კამერა გამორთულია"
       ],
+      "Camera on": [
+        "კამერა ჩართულია"
+      ],
       "camera on": [
         "კამერა ჩართულია"
+      ],
+      "hand raised": [
+        "ხელი აწეულია"
+      ],
+      "host": [
+        "მასპინძელი"
       ],
       "Meeting controls": [
         "შეხვედრის კონტროლი"
@@ -20,31 +36,59 @@
       "microphone muted": [
         "მიკროფონი დადუმებულია"
       ],
+      "Microphone muted": [
+        "მიკროფონი დადუმებულია"
+      ],
+      "Microphone on": [
+        "მიკროფონი ჩართულია"
+      ],
       "microphone on": [
         "მიკროფონი ჩართულია"
+      ],
+      "Participants": [
+        "მონაწილეები"
+      ],
+      "speaking": [
+        "ლაპარაკობს"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "თქვენი თვითხედი. სხვა კუთხეში გადასატანად გამოიყენეთ ისრის ღილაკები ან შეეხეთ მას."
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } დაერთო"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } გასაგზავნად მზადაა"
+      ],
       "${ name } joined the meeting": [
         "${ name } შემოუერთდა შეხვედრას"
       ],
       "${ name } left the meeting": [
-        "${ name }-მა დატოვა შეხვედრა"
+        "${ name } შეხვედრიდან გავიდა"
       ],
       "${ name } lowered their hand": [
-        "${ name }-მა ხელი ჩამოწია"
+        "${ name } ხელი ჩამოწია"
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } გახსენათ: ${ message }"
       ],
       "${ name } raised their hand": [
-        "${ name }-მა ხელი აიწია"
+        "${ name } ხელი ასწია"
       ],
       "${ name } reacted with ${ emoji }": [
-        "${ name }-მა გამოხატა რეაქცია: ${ emoji }"
+        "${ name } გამოეხმაურა რეაქციით: ${ emoji }"
       ],
       "${ name } says: ${ message }": [
         "${ name } ამბობს: ${ message }"
       ],
       "${ name }: ${ message }": [
         "${ name }: ${ message }"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "${ suggestionCount } ხსენების შემოთავაზება ხელმისაწვდომია",
+        "${ suggestionCount } ხსენების შემოთავაზება ხელმისაწვდომია"
       ],
       "A participant joined the meeting": [
         "მონაწილე შემოუერთდა შეხვედრას"
@@ -56,19 +100,70 @@
         "მონაწილემ ხელი ჩამოწია"
       ],
       "A participant raised their hand": [
-        "მონაწილემ ხელი აიწია"
+        "მონაწილემ ხელი ასწია"
       ],
       "A participant reacted with ${ emoji }": [
         "მონაწილემ გამოხატა რეაქცია: ${ emoji }"
       ],
+      "Background effect turned off": [
+        "ფონის ეფექტი გამოირთო"
+      ],
+      "Background removed": [
+        "ფონი წაიშალა"
+      ],
+      "Beach landscape background applied": [
+        "პლაჟის პეიზაჟის ფონი გამოყენებულია"
+      ],
+      "Blurred background applied": [
+        "ბუნდოვანი ფონი გამოყენებულია"
+      ],
+      "Blurred office background applied": [
+        "გაბუნდოვნებული ოფისის ფონი გამოყენებულია"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "ბრეიკაუტ ოთახები 10 წამზე ნაკლებ დროში დაიხურება"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "ბრეიკაუტ ოთახები ერთ წუთზე ნაკლებ დროში დაიხურება"
+      ],
       "Connection lost. Reconnecting…": [
         "კავშირი გაწყდა. მიმდინარეობს თავიდან დაკავშირება…"
+      ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "მუქი ${ BRAND_NAME } ფონი გამოყენებულია"
+      ],
+      "Disconnected from the meeting": [
+        "შეხვედრასთან კავშირი გაწყდა"
+      ],
+      "Library background applied": [
+        "ბიბლიოთეკის ფონი გამოყენებულია"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "ღია ${ BRAND_NAME } ფონი გამოყენებულია"
+      ],
+      "Live captions allowed for this meeting": [
+        "ამ შეხვედრისთვის პირდაპირი სუბტიტრები ნებადართულია."
+      ],
+      "Live captions turned off": [
+        "პირდაპირი სუბტიტრები გამოირთო."
+      ],
+      "Live captions turned off for this meeting": [
+        "ამ შეხვედრისთვის პირდაპირი სუბტიტრები გამოირთო."
+      ],
+      "Live captions turned on": [
+        "პირდაპირი სუბტიტრები ჩაირთო."
+      ],
+      "Mountain landscape background applied": [
+        "მთის პეიზაჟის ფონი გამოყენებულია"
       ],
       "New chat message: ${ message }": [
         "ახალი ჩატის შეტყობინება: ${ message }"
       ],
       "Now starting recording": [
-        "ახლა იწყება ჩაწერა"
+        "იწყება ჩაწერა"
+      ],
+      "Reconnected": [
+        "კავშირი აღდგა"
       ],
       "Recording saved": [
         "ჩანაწერი შენახულია"
@@ -77,19 +172,19 @@
         "ჩაწერა დაიწყო. შეხვედრის გაგრძელებით თქვენ ადასტურებთ და ეთანხმებით ფაქტს, რომ გიწერენ."
       ],
       "Recording stopped": [
-        "ჩაწერა შეჩერებულია"
+        "ჩაწერა შეწყდა"
       ],
       "Screen share started": [
         "ეკრანის გაზიარება დაწყებულია"
       ],
       "Screen share started by ${ name }": [
-        "ეკრანის გაზიარება დაწყებულია ${ name }-ის მიერ"
+        "ეკრანის გაზიარება დაიწყო: ${ name }"
       ],
       "Screen share stopped": [
         "ეკრანის გაზიარება შეჩერებულია"
       ],
       "Screen share stopped by ${ name }": [
-        "ეკრანის გაზიარება შეჩერებულია ${ name }-ის მიერ"
+        "ეკრანის გაზიარება შეჩერდა: ${ name }"
       ],
       "The meeting will close in 1 minute": [
         "შეხვედრა დაიხურება 1 წუთში"
@@ -121,13 +216,29 @@
       "You have been muted by the host": [
         "თქვენ დაგადუმათ მასპინძელმა"
       ],
+      "You were mentioned: ${ message }": [
+        "თქვენ გახსენეს: ${ message }"
+      ],
       "Your camera has been turned off by the host": [
         "თქვენი კამერა გამორთო მასპინძელმა"
+      ],
+      "Your own background applied": [
+        "საკუთარი ფონი გამოყენებულია"
+      ],
+      "You’re back in the main room": [
+        "მთავარ ოთახში დაბრუნდით"
+      ],
+      "You’re in ${ roomLabel }": [
+        "თქვენ იმყოფებით: ${ roomLabel }"
       ]
     },
     "Action": {
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-ის მაღაზია"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } ახალი ხსენება",
+        "${ newMentionCount } ახალი ხსენება"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } ახალი",
@@ -139,6 +250,9 @@
       "Add another account": [
         "სხვა ანგარიშის დამატება"
       ],
+      "Add your own background": [
+        "საკუთარი ფონის დამატება"
+      ],
       "Admit ${ participantName }": [
         "დაუშვით ${ participantName }"
       ],
@@ -147,6 +261,12 @@
       ],
       "Allow access": [
         "წვდომის დაშვება"
+      ],
+      "Allow live captions": [
+        "პირდაპირი სუბტიტრების დაშვება"
+      ],
+      "Allow whiteboard": [
+        "თეთრი დაფის დაშვება"
       ],
       "Anyone with the link can join immediately": [
         "ნებისმიერს, ვისაც აქვს ბმული, შეუძლია პირდაპირ შემოუერთდეს"
@@ -158,31 +278,55 @@
         "ცვლილებების გამოყენება"
       ],
       "Assign ${ selectedParticipantName } as host": [
-        "${ selectedParticipantName }-ის მინიჭება მასპინძლად"
+        "მასპინძლად დანიშვნა: ${ selectedParticipantName }"
       ],
       "Assign new host": [
         "ახალი მასპინძლის მინიჭება"
       ],
+      "Attach a file": [
+        "ფაილის მიმაგრება"
+      ],
       "Attach screenshot(s)": [
-        "ეკრანის ანაბეჭდ(ებ)-ის მიბმა"
+        "ეკრანის ანაბეჭდ(ებ)ის მიბმა"
       ],
       "Authenticate": [
-        "ავთენტიკაცია"
+        "აუტენტიფიკაცია"
       ],
       "Back": [
         "უკან"
       ],
+      "Backgrounds and effects": [
+        "ფონები და ეფექტები"
+      ],
+      "Blur background": [
+        "ფონის გაბუნდოვნება"
+      ],
+      "Breakout rooms": [
+        "ბრეიკაუტ ოთახები"
+      ],
       "Cancel": [
         "გაუქმება"
+      ],
+      "Cancel upload": [
+        "ატვირთვის გაუქმება"
       ],
       "Change password": [
         "პაროლის შეცვლა"
       ],
+      "Chat": [
+        "ჩათი"
+      ],
       "Chat with us": [
         "დაგველაპარაკეთ"
       ],
+      "Clear whiteboard": [
+        "დაფის გასუფთავება"
+      ],
       "Close": [
         "დახურვა"
+      ],
+      "Close breakout rooms": [
+        "ბრეიკაუტ ოთახების დახურვა"
       ],
       "Close preview": [
         "გადახედვის დახურვა"
@@ -193,8 +337,17 @@
       "Close this banner": [
         "ამ ბანერის დახურვა"
       ],
+      "Close whiteboard": [
+        "თეთრი დაფის დახურვა"
+      ],
       "Continue": [
         "გაგრძელება"
+      ],
+      "Continue without it": [
+        "მის გარეშე გაგრძელება"
+      ],
+      "Continue without them": [
+        "კამერისა და მიკროფონის გარეშე გაგრძელება"
       ],
       "Copy address": [
         "მისამართის კოპირება"
@@ -226,6 +379,9 @@
       "Create meeting": [
         "შეხვედრის შექმნა"
       ],
+      "Debug overlay": [
+        "გამართვის ოვერლეი"
+      ],
       "Delete": [
         "წაშლა"
       ],
@@ -235,44 +391,62 @@
       "Deny ${ participantName }": [
         "უარყავით ${ participantName }"
       ],
+      "Desync audio output": [
+        "აუდიო გამომავლის დესინქრონიზაცია"
+      ],
       "Details": [
         "დეტალები"
       ],
       "Disable ${ participantName }'s video": [
-        "${ participantName }-ის ვიდეოს გამორთვა"
+        "ვიდეოს გამორთვა: ${ participantName }"
       ],
       "Disable camera": [
-        "კამერის გათიშვა"
+        "კამერის გამორთვა"
       ],
       "Disable waiting room": [
         "მოსაცდელი ოთახის გამორთვა"
       ],
       "Discard": [
-        "მოცილება"
+        "გადაგდება"
       ],
       "Dismiss": [
-        "მოცილება"
+        "დახურვა"
+      ],
+      "Dismiss message from the host": [
+        "მასპინძლის შეტყობინების დახურვა"
+      ],
+      "Dismiss new mentions": [
+        "ახალი ხსენებების დახურვა"
       ],
       "Dismiss new messages": [
         "ახალი შეტყობინებების დახურვა"
       ],
+      "Dismiss notification": [
+        "შეტყობინების დახურვა"
+      ],
       "Don't show this again": [
-        "ეს აღარ მაჩვენო"
+        "ეს აღარ მაჩვენოთ"
       ],
       "Done": [
         "მზადაა"
       ],
       "Download": [
-        "გადმოწერა"
+        "ჩამოტვირთვა"
+      ],
+      "Download ${ attachment.name }": [
+        "ჩამოტვირთეთ ${ attachment.name }"
+      ],
+      "Download app": [
+        "აპის ჩამოტვირთვა"
       ],
       "Download local participant report": [
-        "ლოკალური მონაწილის ანგარიშის გადმოწერა"
+        "ლოკალური მონაწილის ანგარიშის ჩამოტვირთვა"
       ],
       "Download logs": [
-        "ჟურნალის გადმოწერა"
+        "ჟურნალის ჩამოტვირთვა"
       ],
       "Download now": [
-        "ახლა გადმოწერა"
+        "ჩამოტვირთვა"
       ],
       "Download participant report": [
         "მონაწილის ანგარიშის ჩამოტვირთვა"
@@ -281,19 +455,19 @@
         "ჩანაწერის ჩამოტვირთვა"
       ],
       "Download room level report": [
-        "ოთახის დონის ანგარიშის გადმოწერა"
+        "ოთახის დონის ანგარიშის ჩამოტვირთვა"
       ],
       "Edit": [
-        "ჩასწორება"
+        "რედაქტირება"
       ],
       "Edit email address": [
-        "ელ-ფოსტის მისამართის ჩასწორება"
+        "ელფოსტის მისამართის რედაქტირება"
       ],
       "Edit phone number": [
-        "ტელეფონის ნომრის ჩასწორება"
+        "ტელეფონის ნომრის რედაქტირება"
       ],
       "Edit sign-in details": [
-        "შესვლის დეტალების ჩასწორება"
+        "შესვლის დეტალების რედაქტირება"
       ],
       "Enable camera": [
         "კამერის ჩართვა"
@@ -307,6 +481,12 @@
       "End meeting for all": [
         "შეხვედრის დასრულება ყველასთვის"
       ],
+      "Export image": [
+        "სურათის ექსპორტი"
+      ],
+      "Fail audio output pin": [
+        "აუდიო გამომავლის დამაგრების ჩაშლა"
+      ],
       "Fit to window": [
         "ფანჯარაში ჩატევა"
       ],
@@ -316,6 +496,9 @@
       "Full size": [
         "სრული ზომა"
       ],
+      "Gallery": [
+        "გალერეა"
+      ],
       "Generate a new meeting link.": [
         "ახალი შეხვედრის ბმულის გენერირება."
       ],
@@ -323,10 +506,16 @@
         "Meet Professional-ის მიღება"
       ],
       "Get verification code": [
-        "შემოწმების კოდის მიღება"
+        "დამოწმების კოდის მიღება"
+      ],
+      "Getting ready...": [
+        "მზადება..."
+      ],
+      "Go to today": [
+        "დღევანდელ დღეზე გადასვლა"
       ],
       "Help and feedback": [
-        "დახმარება და გამოხმაურება"
+        "დახმარება და უკუკავშირი"
       ],
       "Help and resources": [
         "დახმარება და რესურსები"
@@ -337,14 +526,32 @@
       "Hide participants": [
         "მონაწილეების დამალვა"
       ],
+      "Hide preview": [
+        "გადახედვის დამალვა"
+      ],
       "Hide timezones": [
         "დროის სარტყლების დამალვა"
+      ],
+      "Incoming video": [
+        "შემომავალი ვიდეო"
       ],
       "Insert emoji": [
         "ემოჯის ჩასმა"
       ],
       "Join": [
-        "შეუერთდით"
+        "შეერთება"
+      ],
+      "Join ${ roomLabel }": [
+        "შესვლა: ${ roomLabel }"
+      ],
+      "Join and leave sounds": [
+        "შემოერთებისა და გასვლის ხმები"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "შეერთება ${ MEET_APP_NAME } აპიდან"
+      ],
+      "Join in browser": [
+        "ბრაუზერში შეერთება"
       ],
       "Join meeting": [
         "შეხვედრასთან მიერთება"
@@ -356,7 +563,10 @@
         "გაგდება"
       ],
       "Kick out ${ participantName }": [
-        "${ participantName }-ის გაგდება"
+        "გაგდება: ${ participantName }"
+      ],
+      "Layout": [
+        "განლაგება"
       ],
       "Learn more": [
         "გაიგეთ მეტი"
@@ -367,8 +577,14 @@
       "Leave meeting": [
         "შეხვედრიდან გასვლა"
       ],
+      "Live captions": [
+        "პირდაპირი ტიტრები"
+      ],
       "Lock meeting": [
         "შეხვედრის დაბლოკვა"
+      ],
+      "Log audio output state": [
+        "აუდიო გამომავლის მდგომარეობის ჟურნალში ჩაწერა"
       ],
       "Lower hand": [
         "ხელის ჩამოშვება"
@@ -376,8 +592,20 @@
       "Mark as favorite": [
         "რჩეულად მონიშვნა"
       ],
+      "Meeting debug": [
+        "შეხვედრის გამართვა"
+      ],
+      "Meeting info": [
+        "შეხვედრის ინფორმაცია"
+      ],
+      "Meeting timer": [
+        "შეხვედრის ტაიმერი"
+      ],
       "Minimize preview": [
         "გადახედვის ჩაკეცვა"
+      ],
+      "Mirror self view": [
+        "საკუთარი ხედის სარკისებურად ჩვენება"
       ],
       "More info": [
         "მეტი ინფორმაცია"
@@ -391,11 +619,17 @@
       "More options for accounts": [
         "მეტი პარამეტრი ანგარიშებისთვის"
       ],
+      "More reactions": [
+        "მეტი რეაქცია"
+      ],
       "Move": [
         "გადატანა"
       ],
+      "Move ${ participantName }": [
+        "გადატანა: ${ participantName }"
+      ],
       "Mute ${ participantName }": [
-        "${ participantName }-ის დადუმება"
+        "დადუმება: ${ participantName }"
       ],
       "Next month": [
         "შემდეგი თვე"
@@ -403,17 +637,38 @@
       "Next page": [
         "შემდეგი გვერდი"
       ],
+      "No effect": [
+        "ეფექტის გარეშე"
+      ],
       "Noise cancellation": [
         "ხმაურის ჩახშობა"
       ],
       "Not now": [
-        "არა ახლა"
+        "მოგვიანებით"
       ],
       "Open": [
         "გახსნა"
       ],
+      "Open ${ name }": [
+        "გახსენით ${ name }"
+      ],
+      "Open breakout rooms": [
+        "ბრეიკაუტ ოთახების გახსნა"
+      ],
       "Open link": [
         "ბმულის გახსნა"
+      ],
+      "Open mention from ${ senderName } in chat": [
+        "გახსენით ხსენება ჩატში: ${ senderName }"
+      ],
+      "Open picture-in-picture": [
+        "სურათი სურათში გახსნა"
+      ],
+      "Open whiteboard": [
+        "დაფის გახსნა"
+      ],
+      "Participants": [
+        "მონაწილეები"
       ],
       "Participants join after you approve them": [
         "მონაწილეები შემოუერთდებიან მას შემდეგ, რაც მათ დაადასტურებთ"
@@ -424,6 +679,18 @@
       "Pause": [
         "შეჩერება"
       ],
+      "Play ${ name }": [
+        "დაუკარით ${ name }"
+      ],
+      "Playing back...": [
+        "დაკვრა მიმდინარეობს..."
+      ],
+      "Playing sound...": [
+        "ხმა იკვრება..."
+      ],
+      "Preview logs": [
+        "ჟურნალების გადახედვა"
+      ],
       "Previous month": [
         "წინა თვე"
       ],
@@ -433,12 +700,15 @@
       "Raise hand": [
         "ხელის აწევა"
       ],
+      "Re-apply audio output": [
+        "აუდიო გამომავლის ხელახლა გამოყენება"
+      ],
       "React with ${ emoji }": [
-        "რეაქცია ${ emoji }-ით"
+        "რეაქცია: ${ emoji }"
       ],
       "React with ${ emoji }, ${ identities.length } reaction": [
-        "რეაქცია ${ emoji }-ით, ${ identities.length } რეაქცია",
-        "რეაქცია ${ emoji }-ით, ${ identities.length } რეაქცია"
+        "რეაქცია: ${ emoji }, ${ identities.length } რეაქცია",
+        "რეაქცია: ${ emoji }, ${ identities.length } რეაქცია"
       ],
       "Receive video": [
         "ვიდეოს მიღება"
@@ -446,11 +716,20 @@
       "Record": [
         "ჩაწერა"
       ],
+      "Recording": [
+        "ჩაწერა"
+      ],
+      "Recording your microphone...": [
+        "მიკროფონი იწერება..."
+      ],
       "Refer a friend": [
-        "მიმართეთ მეგობარს"
+        "მოიწვიეთ მეგობარი"
       ],
       "Refresh audio and video tracks": [
         "აუდიო და ვიდეო ტრეკების განახლება"
+      ],
+      "Refresh page": [
+        "გვერდის განახლება"
       ],
       "Refresh screen share track": [
         "ეკრანის გაზიარების ტრეკის განახლება"
@@ -467,24 +746,30 @@
       "Reload": [
         "თავიდან ჩატვირთვა"
       ],
+      "Remove ${ name }": [
+        "ამოშლა: ${ name }"
+      ],
+      "Remove attachment": [
+        "დანართის ამოშლა"
+      ],
       "Remove from favorites": [
-        "წაშლა რჩეულებიდან"
+        "ამოშლა რჩეულებიდან"
       ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
-        "რეაქციის წაშლა ${ emoji }, ${ identities.length } რეაქცია",
-        "რეაქციის წაშლა ${ emoji }, ${ identities.length } რეაქცია"
+        "რეაქციის ამოშლა ${ emoji }, ${ identities.length } რეაქცია",
+        "რეაქციის ამოშლა ${ emoji }, ${ identities.length } რეაქცია"
       ],
       "Reply": [
-        "პასუხი"
+        "პასუხის გაცემა"
       ],
       "Report a problem": [
-        "პრობლემის შესახებ შეტყობინება"
+        "პრობლემის მოხსენება"
       ],
       "Request a call": [
         "ზარის შეკვეთა"
       ],
       "Request a feature": [
-        "თვისების მოთხოვნა"
+        "ფუნქციის მოთხოვნა"
       ],
       "Request new code": [
         "ახალი კოდის გამოთხოვა"
@@ -493,7 +778,7 @@
         "კოდის თავიდან გაგზავნა"
       ],
       "Reset to defaults": [
-        "ნაგულისხმევ პარამეტრებზე დაბრუნება"
+        "ნაგულისხმევ პარამეტრებზე გადატვირთვა"
       ],
       "Restore": [
         "აღდგენა"
@@ -502,10 +787,13 @@
         "გაგრძელება"
       ],
       "Retry": [
-        "თავიდან"
+        "ხელახლა ცდა"
       ],
       "Return to dashboard": [
         "დაბრუნება მართვის პანელზე"
+      ],
+      "Return to main room": [
+        "მთავარ ოთახში დაბრუნება"
       ],
       "Room": [
         "ოთახი"
@@ -517,7 +805,7 @@
         "შენახვა"
       ],
       "Schedule": [
-        "განრიგი"
+        "დაგეგმვა"
       ],
       "Schedule a meeting": [
         "შეხვედრის დაგეგმვა"
@@ -525,8 +813,14 @@
       "Schedule in ${ CALENDAR_APP_NAME }": [
         "დაგეგმვა ${ CALENDAR_APP_NAME }-ში"
       ],
+      "Screen share": [
+        "ეკრანის გაზიარება"
+      ],
       "Search countries": [
-        "ქვეყნების ძებნა"
+        "ქვეყნების ძიება"
+      ],
+      "Self view": [
+        "საკუთარი ხედი"
       ],
       "Send an encrypted message": [
         "დაშიფრული შეტყობინების გაგზავნა"
@@ -534,20 +828,33 @@
       "Send reply": [
         "პასუხის გაგზავნა"
       ],
+      "Send to all rooms": [
+        "ყველა ოთახში გაგზავნა"
+      ],
       "Set as album cover": [
         "ალბომის ყდად დაყენება"
       ],
       "Settings": [
-        "მორგება"
+        "პარამეტრები"
       ],
       "Share": [
         "გაზიარება"
+      ],
+      "Share screen": [
+        "ეკრანის გაზიარება"
       ],
       "Share via link": [
         "ბმულით გაზიარება"
       ],
       "Sharing options": [
-        "გაზიარების მორგება"
+        "გაზიარების პარამეტრები"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "${ hiddenReplyCount } ადრინდელი პასუხის ჩვენება",
+        "${ hiddenReplyCount } ადრინდელი პასუხის ჩვენება"
+      ],
+      "Show captions": [
+        "სუბტიტრების ჩვენება"
       ],
       "Show options": [
         "პარამეტრების ჩვენება"
@@ -557,6 +864,9 @@
       ],
       "Show preview": [
         "გადახედვის ჩვენება"
+      ],
+      "Show preview anyway": [
+        "მაინც გადახედვის ჩვენება"
       ],
       "Show timezones": [
         "დროის სარტყლების ჩვენება"
@@ -568,7 +878,10 @@
         "გასვლა"
       ],
       "Sign out of all accounts": [
-        "ყველა ანგარიშიდან გამოსვლა"
+        "ყველა ანგარიშიდან გასვლა"
+      ],
+      "Simulate output device loss": [
+        "გამომავალი მოწყობილობის დაკარგვის სიმულაცია"
       ],
       "Simulate reconnection": [
         "ხელახალი დაკავშირების სიმულაცია"
@@ -577,13 +890,22 @@
         "გამოტოვება"
       ],
       "Skip to main content": [
-        "მთავარ შინაარსზე გადასვლა"
+        "გამოტოვება და მთავარ შინაარსზე გადასვლა"
+      ],
+      "Speaker": [
+        "მოსაუბრე"
+      ],
+      "Special Offer": [
+        "სპეციალური შეთავაზება"
       ],
       "Start an instant meeting": [
         "მყისი შეხვედრის დაწყება"
       ],
       "Start meeting": [
         "შეხვედრის დაწყება"
+      ],
+      "Start meeting in browser": [
+        "შეხვედრის დაწყება ბრაუზერში"
       ],
       "Start new meeting": [
         "ახალი შეხვედრის დაწყება"
@@ -592,7 +914,7 @@
         "ჩაწერის დაწყება"
       ],
       "Start Recording Track Stats": [
-        "ტრეკის ვარსკვლავების ჩაწერის დაწყება"
+        "ტრეკის სტატისტიკის ჩაწერის დაწყება"
       ],
       "Start your own meeting": [
         "დაიწყეთ საკუთარი შეხვედრა"
@@ -613,25 +935,37 @@
         "ჩაწერის შეწყვეტა და ვიდეოს ჩამოტვირთვა"
       ],
       "Stop Recording Track Stats": [
-        "ტრეკის ვარსკვლავების ჩაწერის შეწყვეტა"
+        "ტრეკის სტატისტიკის ჩაწერის შეწყვეტა"
       ],
       "Stop sharing": [
         "გაზიარების შეწყვეტა"
       ],
       "Submit": [
-        "დამტკიცება"
+        "გაგზავნა"
       ],
       "Switch or add account": [
         "ანგარიშის დამატება ან გადართვა"
       ],
       "Tap to unblock audio playback": [
-        "დაატყაპუნეთ აუდიოს დაკვრის განბლოკვისთვის"
+        "შეეხეთ აუდიოს დაკვრის განსაბლოკად"
+      ],
+      "Test microphone": [
+        "მიკროფონის შემოწმება"
+      ],
+      "Test speakers": [
+        "დინამიკების შემოწმება"
       ],
       "The current link will stop working.": [
         "მიმდინარე ბმული მუშაობას შეწყვეტს."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "ჩართვა/გამორთვა: ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Transcription": [
+        "ტრანსკრიფცია"
+      ],
       "Try again": [
-        "კიდევ ცდა"
+        "ხელახლა ცდა"
       ],
       "Try another method": [
         "სხვა მეთოდის ცდა"
@@ -640,19 +974,25 @@
         "შენახვა კიდევ ერთხელ სცადეთ. შენახვის შეცდომის მიზეზი: ${ saveError }"
       ],
       "Upgrade": [
-        "ტარიფის აწევა"
+        "განახლება"
       ],
       "Upgrade now": [
-        "ტარიფის განახლება"
+        "პაკეტის განახლება"
+      ],
+      "Upload another image": [
+        "სხვა სურათის ატვირთვა"
       ],
       "Upload another video": [
         "სხვა ვიდეოს ატვირთვა"
+      ],
+      "Upload image": [
+        "სურათის ატვირთვა"
       ],
       "Upload video": [
         "ვიდეოს ატვირთვა"
       ],
       "Use authentication code": [
-        "ავთენტიკაციის კოდის გამოყენება"
+        "ავთენტიფიკაციის კოდის გამოყენება"
       ],
       "Use camera": [
         "კამერის გამოყენება"
@@ -675,8 +1015,26 @@
       "View": [
         "ნახვა"
       ],
+      "View ${ presenterName }’s presentation": [
+        "პრეზენტაციის ნახვა: ${ presenterName }"
+      ],
       "View invoice": [
         "ინვოისის ნახვა"
+      ],
+      "View security details": [
+        "უსაფრთხოების დეტალების ნახვა"
+      ],
+      "View the presentation": [
+        "პრეზენტაციის ნახვა"
+      ],
+      "View whiteboard": [
+        "დაფის ნახვა"
+      ],
+      "View your presentation": [
+        "თქვენი პრეზენტაციის ნახვა"
+      ],
+      "Virtual backgrounds": [
+        "ვირტუალური ფონები"
       ],
       "Waiting room": [
         "მოსაცდელი ოთახი"
@@ -687,6 +1045,9 @@
       "Waiting room enabled": [
         "მოსაცდელი ოთახი ჩართულია"
       ],
+      "Whiteboard": [
+        "თეთრი დაფა"
+      ],
       "Zoom in": [
         "გადიდება"
       ],
@@ -694,14 +1055,38 @@
         "დაპატარავება"
       ]
     },
+    "Action for camera": {
+      "Continue without it": [
+        "კამერის გარეშე გაგრძელება"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "მიკროფონის გარეშე გაგრძელება"
+      ]
+    },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "${ SHEETS_APP_NAME }-ში გახსნა"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copy of ${ translatedName }"
+      ]
+    },
     "Alt": {
+      "Allow live captions": [
+        "პირდაპირი სუბტიტრების დაშვება"
+      ],
+      "Allow whiteboard": [
+        "თეთრი დაფის დაშვება"
+      ],
       "Audio settings": [
         "აუდიო პარამეტრები"
+      ],
+      "Backgrounds": [
+        "ფონები"
       ],
       "Blur background": [
         "ფონის დაბინდვა"
@@ -710,7 +1095,7 @@
         "დახურვა"
       ],
       "Close search": [
-        "ძებნის დახურვა"
+        "ძიების დახურვა"
       ],
       "Copy link": [
         "ბმულის კოპირება"
@@ -718,14 +1103,32 @@
       "Copy meeting link": [
         "შეხვედრის ბმულის კოპირება"
       ],
+      "Debug": [
+        "გამართვა"
+      ],
       "Go to dashboard": [
-        "მთავარზე გადასვლა"
+        "მართვის პანელზე გადასვლა"
+      ],
+      "Incoming video": [
+        "შემომავალი ვიდეო"
+      ],
+      "Join and leave sounds": [
+        "შემოერთებისა და გასვლის ხმები"
       ],
       "Leave Meeting": [
         "შეხვედრიდან გასვლა"
       ],
+      "Live captions": [
+        "პირდაპირი ტიტრები"
+      ],
       "Lock meeting": [
         "შეხვედრის დაბლოკვა"
+      ],
+      "Meeting timer": [
+        "შეხვედრის ტაიმერი"
+      ],
+      "Mirror self view": [
+        "საკუთარი ხედის სარკისებურად ჩვენება"
       ],
       "More options": [
         "მეტი პარამეტრი"
@@ -734,10 +1137,10 @@
         "ხმაურის ჩახშობა"
       ],
       "Open chat message search": [
-        "ჩატის შეტყობინებების ძებნის გახსნა"
+        "ჩატის შეტყობინებების ძიების გახსნა"
       ],
       "Open participants search": [
-        "მონაწილეების ძებნის გახსნა"
+        "მონაწილეების ძიების გახსნა"
       ],
       "Participant host control options": [
         "მონაწილის ჰოსტის კონტროლის პარამეტრები"
@@ -747,6 +1150,9 @@
       ],
       "Save my name on this device": [
         "ჩემი სახელის შენახვა ამ მოწყობილობაზე"
+      ],
+      "Self view": [
+        "საკუთარი ხედი"
       ],
       "Stop recording and download.": [
         "შეწყვიტეთ ჩაწერა და ჩამოტვირთეთ."
@@ -782,6 +1188,12 @@
       "Audio settings": [
         "აუდიო პარამეტრები"
       ],
+      "Backgrounds": [
+        "ფონები"
+      ],
+      "Blur and personal": [
+        "ბუნდოვნება და პირადი ფონები"
+      ],
       "Chat": [
         "ჩატი"
       ],
@@ -791,11 +1203,17 @@
       "Device settings": [
         "მოწყობილობის პარამეტრები"
       ],
+      "Layouts": [
+        "განლაგებები"
+      ],
       "Meeting details": [
         "შეხვედრის დეტალები"
       ],
       "Meeting rooms": [
         "შეხვედრების ოთახები"
+      ],
+      "Microphone input level": [
+        "მიკროფონის შეყვანის დონე"
       ],
       "Participants": [
         "მონაწილეები"
@@ -804,13 +1222,16 @@
         "მონაწილეთა სია"
       ],
       "Primary navigation": [
-        "პირველადი ნავიგაცია"
+        "ძირითადი ნავიგაცია"
       ],
       "Settings": [
-        "მორგება"
+        "პარამეტრები"
       ],
       "Video settings": [
         "ვიდეოს პარამეტრები"
+      ],
+      "Virtual backgrounds": [
+        "ვირტუალური ფონები"
       ]
     },
     "Badge": {
@@ -818,9 +1239,17 @@
         "აქტიური"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } დესკტოპ აპლიკაცია"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME }-ის პრობლემა"
+      ],
+      "Admin Console problem": [
+        "ადმინისტრატორის კონსოლის პრობლემა"
       ],
       "Application problem": [
         "აპლიკაციის პრობლემა"
@@ -829,7 +1258,7 @@
         "ავთენტიკატორის პრობლემა"
       ],
       "Bridge problem": [
-        "ხიდის პრობლემა"
+        "Bridge-ის პრობლემა"
       ],
       "Calendar problem": [
         "კალენდრის პრობლემა"
@@ -841,7 +1270,7 @@
         "კონტაქტების პრობლემა"
       ],
       "Custom domain problem": [
-        "მომხმარებლის დომენის პრობლემა"
+        "საკუთარი დომენის პრობლემა"
       ],
       "Docs problem": [
         "Docs-ის პრობლემა"
@@ -853,7 +1282,7 @@
         "ფუნქციის მოთხოვნა"
       ],
       "Import / export problem": [
-        "შემოტანა / გატანის პრობლემა"
+        "იმპორტის / ექსპორტის პრობლემა"
       ],
       "Installation problem": [
         "დაყენების პრობლემა"
@@ -904,7 +1333,7 @@
         "VPN-ის პრობლემა"
       ],
       "Website access problem": [
-        "ვებგვერდთან წვდომის პრობლემა"
+        "ვებსაიტზე წვდომის პრობლემა"
       ]
     },
     "Checkout row": {
@@ -915,10 +1344,10 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "ჩაკეცვა"
+        "აკეცვა"
       ],
       "Expand": [
-        "ამოკეცვა"
+        "გაშლა"
       ]
     },
     "color": {
@@ -932,10 +1361,10 @@
         "კობალტისფერი"
       ],
       "copper": [
-        "სპილენძიფერი"
+        "სპილენძისფერი"
       ],
       "enzian": [
-        "ენიზანი"
+        "ენციანი"
       ],
       "fern": [
         "გვიმრა"
@@ -950,10 +1379,10 @@
         "ზეთისხილი"
       ],
       "pacific": [
-        "წყნარი ოკეანე"
+        "წყნარი ოკეანისფერი"
       ],
       "pickle": [
-        "კიტრი"
+        "მწნილისფერი"
       ],
       "pine": [
         "ფიჭვი"
@@ -968,13 +1397,13 @@
         "იისფერი"
       ],
       "reef": [
-        "მარჯნისფერი"
+        "რიფისფერი"
       ],
       "sahara": [
         "საჰარა"
       ],
       "slateblue": [
-        "მოცისფერო-ნაცრისფერი"
+        "მოცისფრო-ნაცრისფერი"
       ],
       "soil": [
         "მიწისფერი"
@@ -1084,7 +1513,7 @@
         "ბრაზილია"
       ],
       "British Indian Ocean Territory": [
-        "ბრიტანული ინდოეთის ოკეანის ტერიტორია"
+        "ბრიტანეთის ინდოეთის ოკეანის ტერიტორია"
       ],
       "Brunei Darussalam": [
         "ბრუნეი"
@@ -1093,7 +1522,7 @@
         "ბულგარეთი"
       ],
       "Burkina Faso": [
-        "ბურკინა ფასო"
+        "ბურკინა-ფასო"
       ],
       "Burundi": [
         "ბურუნდი"
@@ -1129,25 +1558,25 @@
         "შობის კუნძული"
       ],
       "Cocos (Keeling) Islands": [
-        "ქოქოსის კუნძულები"
+        "ქოქოსის (ქილინგის) კუნძულები"
       ],
       "Colombia": [
         "კოლუმბია"
       ],
       "Comoros": [
-        "კომოროსი"
+        "კომორის კუნძულები"
       ],
       "Congo": [
         "კონგო"
       ],
       "Congo, Democratic Republic of the": [
-        "კონგო, დემოკრატიული რესპუბლიკა"
+        "კონგოს დემოკრატიული რესპუბლიკა"
       ],
       "Cook Islands": [
         "კუკის კუნძულები"
       ],
       "Costa Rica": [
-        "კოსტა რიკა"
+        "კოსტა-რიკა"
       ],
       "Croatia": [
         "ხორვატია"
@@ -1186,7 +1615,7 @@
         "ეგვიპტე"
       ],
       "El Salvador": [
-        "ელ სალვადორი"
+        "სალვადორი"
       ],
       "Equatorial Guinea": [
         "ეკვატორული გვინეა"
@@ -1207,10 +1636,10 @@
         "ფოლკლენდის კუნძულები"
       ],
       "Faroe Islands": [
-        "ფაროს კუნძულები"
+        "ფარერის კუნძულები"
       ],
       "Federated States of Micronesia": [
-        "მიკრონეზიის ფედერალური შტატები"
+        "მიკრონეზიის ფედერაციული შტატები"
       ],
       "Fiji": [
         "ფიჯი"
@@ -1222,7 +1651,7 @@
         "საფრანგეთი"
       ],
       "French Guiana": [
-        "ფრანგული გუიანა"
+        "საფრანგეთის გვიანა"
       ],
       "French Polynesia": [
         "ფრანგული პოლინეზია"
@@ -1252,7 +1681,7 @@
         "საბერძნეთი"
       ],
       "Greenland": [
-        "გრინლანდია"
+        "გრენლანდია"
       ],
       "Grenada": [
         "გრენადა"
@@ -1267,7 +1696,7 @@
         "გვატემალა"
       ],
       "Guernsey": [
-        "გერნსი"
+        "გერნზი"
       ],
       "Guinea": [
         "გვინეა"
@@ -1291,7 +1720,7 @@
         "ჰონდურასი"
       ],
       "Hong Kong": [
-        "ჰონგ კონგი"
+        "ჰონგ-კონგი"
       ],
       "Hungary": [
         "უნგრეთი"
@@ -1456,7 +1885,7 @@
         "ნეპალი"
       ],
       "Netherlands": [
-        "ჰოლანდია"
+        "ნიდერლანდები"
       ],
       "New Caledonia": [
         "ახალი კალედონია"
@@ -1468,7 +1897,7 @@
         "ნიკარაგუა"
       ],
       "Niger": [
-        "ნიგერია"
+        "ნიგერი"
       ],
       "Nigeria": [
         "ნიგერია"
@@ -1480,10 +1909,10 @@
         "ნორფოლკის კუნძული"
       ],
       "North Korea": [
-        "ჩრდილო კორეა"
+        "ჩრდილოეთ კორეა"
       ],
       "North Macedonia": [
-        "ჩრდილოეთი მაკედონია"
+        "ჩრდილოეთ მაკედონია"
       ],
       "Northern Mariana Islands": [
         "ჩრდილოეთ მარიანას კუნძულები"
@@ -1546,16 +1975,16 @@
         "რუანდა"
       ],
       "Saint Barthélemy": [
-        "სენ-ბართელმი"
+        "სენ-ბართელემი"
       ],
       "Saint Helena": [
-        "სენტ ჰელენა"
+        "სენტ-ჰელენა"
       ],
       "Saint Kitts and Nevis": [
-        "სენტ კიტსი და ნევისი"
+        "სენტ-კიტსი და ნევისი"
       ],
       "Saint Lucia": [
-        "სანტა ლუჩია"
+        "სენტ-ლუსია"
       ],
       "Saint Martin (French Part)": [
         "სენტ მარტინი (ფრანგული ნაწილი)"
@@ -1564,13 +1993,13 @@
         "სენ-პიერი და მიკელონი"
       ],
       "Saint Vincent and the Grenadines": [
-        "სენტ ვინსენტი და გრენადინები"
+        "სენტ-ვინსენტი და გრენადინები"
       ],
       "Samoa": [
         "სამოა"
       ],
       "San Marino": [
-        "სან მარინო"
+        "სან-მარინო"
       ],
       "Sao Tome and Principe": [
         "სან-ტომე და პრინსიპი"
@@ -1588,7 +2017,7 @@
         "სეიშელი"
       ],
       "Sierra Leone": [
-        "სიერა ლეონე"
+        "სიერა-ლეონე"
       ],
       "Singapore": [
         "სინგაპური"
@@ -1618,7 +2047,7 @@
         "სამხრეთ კორეა"
       ],
       "South Ossetia": [
-        "სამაჩაბლო"
+        "სამხრეთ ოსეთი"
       ],
       "South Sudan": [
         "სამხრეთ სუდანი"
@@ -1627,7 +2056,7 @@
         "ესპანეთი"
       ],
       "Sri Lanka": [
-        "შრი ლანკა"
+        "შრი-ლანკა"
       ],
       "Sudan": [
         "სუდანი"
@@ -1729,7 +2158,7 @@
         "ბრიტანეთის ვირჯინის კუნძულები"
       ],
       "Virgin Islands, U.S.": [
-        "აშშ-ის ვირჯინის კუნძულები."
+        "აშშ-ის ვირჯინის კუნძულები"
       ],
       "Wallis and Futuna": [
         "უოლისი და ფუტუნა"
@@ -1752,15 +2181,15 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "ინვოისი გადაცილებულია"
+        "ვადაგადაცილებული ინვოისი"
       ]
     },
     "Description": {
       "Encrypting with Messaging Layer Security (MLS)": [
-        "შიფრვა Messaging Layer Security (MLS) მეშვეობით"
+        "დაშიფვრა Messaging Layer Security (MLS)-ის მეშვეობით"
       ],
       "Rotating group encryption key for best security": [
-        "უსაფრთხოებისთვის მიმდინარეობს ჯგუფის დაშიფვრის გასაღების განახლება"
+        "მიმდინარეობს ჯგუფის დაშიფვრის გასაღების როტაცია მაქსიმალური უსაფრთხოებისთვის."
       ],
       "Try a different name.": [
         "სცადეთ სხვა სახელი."
@@ -1780,32 +2209,272 @@
       ]
     },
     "Error": {
+      "A message is required when reporting copyright infringement or stolen data": [
+        "საავტორო უფლებების დარღვევის ან მოპარული მონაცემების შესახებ მოხსენებისას შეტყობინება სავალდებულოა"
+      ],
       "An error occurred": [
-        "ნაპოვნია შეცდომა"
+        "მოხდა შეცდომა"
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "ფონის დაბინდვა ვერ ამუშავდა. გამორთეთ და ხელახლა ჩართეთ."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "ამ ბრაუზერს ფონის დაბინდვის მხარდაჭერა არ აქვს"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "ფონის ეფექტები ამ ბრაუზერში არ არის მხარდაჭერილი"
+      ],
+      "Background failed. Pick it again.": [
+        "ფონი ვერ ჩაიტვირთა. აირჩიეთ ხელახლა."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "ფონების ლიმიტი ამოიწურა. ახლის დასამატებლად ამოშალეთ ერთი."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "ფონი არ დაემატა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+      ],
+      "Background not added. Try again.": [
+        "ფონი ვერ დაემატა. სცადეთ ხელახლა."
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "ფონი ვერ მოიხსნა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+      ],
+      "Background not removed. Try again.": [
+        "ფონის წაშლა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Background not saved in this browser.": [
+        "ფონი ამ ბრაუზერში არ შეინახა."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "ფონები არ ჩაიტვირთა. ახლა ახლის დამატება შეუძლებელია."
+      ],
+      "Bookmark password is not available": [
+        "სანიშნის პაროლი ხელმისაწვდომი არ არის"
+      ],
+      "Breakout rooms are already open": [
+        "ბრეიკაუტ ოთახები უკვე გახსნილია"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "ბრეიკაუტ ოთახების დახურვა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "ბრეიკაუტ ოთახების გახსნა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "კამერა და მიკროფონი არ ჩაირთო. სცადეთ ხელახლა ჩართვა."
+      ],
+      "Camera blocked": [
+        "კამერა დაბლოკილია"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "კამერა არ ჩაირთო. სცადეთ ხელახლა ჩართვა."
+      ],
+      "Cannot add photo to album without a valid name": [
+        "სწორი სახელის გარეშე ფოტოს ალბომში დამატება ვერ მოხერხდება."
+      ],
+      "Cannot download a folder": [
+        "საქაღალდის ჩამოტვირთვა შეუძლებელია"
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "ელემენტის გადატანა ვალიდური სახელის გარეშე შეუძლებელია. ჯერ გადაარქვით ელემენტს სახელი."
+      ],
+      "Cannot share root folder": [
+        "ძირითადი საქაღალდის გაზიარება შეუძლებელია"
+      ],
+      "Cannot verify the author of this file": [
+        "ამ ფაილის ავტორის დადასტურება შეუძლებელია"
+      ],
+      "Cannot verify who uploaded this file": [
+        "ვერ მოხერხდა იმის დადგენა, თუ ვინ ატვირთა ეს ფაილი."
+      ],
+      "Caption language not changed. Try again.": [
+        "სუბტიტრების ენა ვერ შეიცვალა. სცადეთ ხელახლა."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "სიმბოლოების ლიმიტი ამოიწურა. მენშენის დასამატებლად ამოშალეთ ტექსტის ნაწილი."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "სიმბოლოების ლიმიტი ამოიწურა. ემოჯის დასამატებლად ტექსტის ნაწილი ამოშალეთ."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "ჩატი მიუწვდომელია. ხელახლა გამოსაყენებლად განაახლეთ გვერდი."
+      ],
+      "Check your audio settings and try again.": [
+        "შეამოწმეთ აუდიოს პარამეტრები და სცადეთ ხელახლა."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "კავშირი გაწყდა. სუბტიტრები ისევ დაიწყება, როცა კავშირი აღდგება."
+      ],
+      "Copy operation aborted": [
+        "კოპირების ოპერაცია შეწყდა"
+      ],
+      "Copying item to a non-folder is not allowed": [
+        "ელემენტის კოპირება არასაქაღალდე ელემენტში დაუშვებელია."
+      ],
+      "Could not download the file": [
+        "ფაილის ჩამოტვირთვა ვერ მოხერხდა"
+      ],
+      "Could not find an available name": [
+        "ხელმისაწვდომი სახელი ვერ მოიძებნა."
+      ],
+      "Could not load sharing details": [
+        "გაზიარების დეტალების ჩატვირთვა ვერ მოხერხდა."
+      ],
+      "Could not load the image preview: ${ message }": [
+        "სურათის გადახედვის ჩატვირთვა ვერ მოხერხდა: ${ message }"
+      ],
+      "Could not read part of this file: ${ message }": [
+        "ამ ფაილის ნაწილის წაკითხვა ვერ მოხერხდა: ${ message }"
+      ],
+      "Could not unlock the parent folder": [
+        "მშობელი საქაღალდის განბლოკვა ვერ მოხერხდა."
+      ],
+      "Could not unlock this item": [
+        "ამ ელემენტის განბლოკვა ვერ მოხერხდა."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "მონაწილის დაშვება ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "მონაწილეების დაშვება ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "მონაწილის უარყოფა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "ამ დინამიკზე ჩანაწერის დაკვრა ვერ მოხერხდა."
+      ],
+      "Couldn’t play the test sound on this speaker.": [
+        "ამ დინამიკზე სატესტო ხმის დაკვრა ვერ მოხერხდა."
+      ],
+      "Couldn’t prepare the recording": [
+        "ჩაწერის მომზადება ვერ მოხერხდა"
+      ],
+      "Couldn’t start the microphone test.": [
+        "მიკროფონის შემოწმების დაწყება ვერ მოხერხდა."
+      ],
+      "Couldn’t upload the file.": [
+        "ფაილის ატვირთვა ვერ მოხერხდა."
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "დოკუმენტების შექმნა საქაღალდის გარეთ დაუშვებელია"
+      ],
+      "Creating files in non-folders is not allowed": [
+        "ფაილების არასაქაღალდეებში შექმნა დაუშვებელია"
+      ],
+      "Creating folders in non-folders is not allowed": [
+        "საქაღალდეების შექმნა არასაქაღალდე ელემენტებში დაუშვებელია."
+      ],
+      "Device not found": [
+        "მოწყობილობა ვერ მოიძებნა."
+      ],
+      "Download failed. Try again.": [
+        "ჩამოტვირთვა ვერ მოხერხდა. სცადეთ ხელახლა."
       ],
       "Email is not valid": [
         "ელფოსტა არასწორია"
       ],
+      "End time must be after start time": [
+        "დაწყების დროზე გვიან უნდა იყოს დასრულების დრო"
+      ],
       "Enter 6 digits": [
         "შეიყვანეთ 6 ციფრი"
+      ],
+      "Enter a date": [
+        "შეიყვანეთ თარიღი"
+      ],
+      "Enter a meeting name": [
+        "შეიყვანეთ შეხვედრის სახელი"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "შეიყვანეთ რიცხვი 1-დან ${ maxRooms } ჩათვლით"
+      ],
+      "Enter a time": [
+        "შეიყვანეთ დრო"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "შეიყვანეთ მთელი რიცხვი წუთებში ან დატოვეთ ცარიელი"
       ],
       "Enter your username without the domain (@example.com)": [
         "შეიყვანეთ თქვენი მომხმარებლის სახელი დომენის (@example.com) გარეშე"
       ],
+      "Event not deleted. Try again.": [
+        "ღონისძიების წაშლა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Expiration date cannot be in the past": [
+        "ვადის გასვლის თარიღი წარსულში ვერ იქნება"
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "სანიშნის გასაღების გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "სანიშნის სახელის გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt bookmark password: ${ message }": [
+        "სანიშნის პაროლის გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt content key: ${ message }": [
+        "კონტენტის გასაღების გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt item name: ${ message }": [
+        "ელემენტის სახელის გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt node key: ${ message }": [
+        "კვანძის გასაღების გაშიფვრა ვერ მოხერხდა: ${ message }"
+      ],
+      "Failed to decrypt revision metadata": [
+        "რევიზიის მეტამონაცემების გაშიფვრა ვერ მოხერხდა."
+      ],
       "Failed to decrypt session key": [
-        "სესიის გასაღების გაშიფვრა ჩავარდა"
+        "სესიის გასაღების გაშიფვრა ვერ მოხერხდა"
+      ],
+      "Failed to get invitee keys": [
+        "მოწვეულთა გასაღებების მიღება ვერ მოხერხდა"
+      ],
+      "Failed to get inviter keys": [
+        "მოწვევის ავტორის გასაღებების მიღება ვერ მოხერხდა."
       ],
       "Failed to join meeting. Please try again.": [
-        "შეხვედრაზე შეერთება ვერ მოხერხდა. გთხოვთ, თავიდან სცადოთ."
+        "შეხვედრაზე შეერთება ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Failed to load the membership": [
+        "წევრობის ჩატვირთვა ვერ მოხერხდა"
+      ],
+      "Failed to load the membership data": [
+        "წევრობის მონაცემების ჩატვირთვა ვერ მოხერხდა"
       ],
       "Failed to load the STL preview": [
-        "STL მინიატურის ჩატვირთვა ჩავარდა"
+        "STL-ის გადახედვის ჩატვირთვა ვერ მოხერხდა"
       ],
       "Failed to rotate personal meeting link": [
-        "პირადი შეხვედრის ბმულის განახლება ჩავარდა"
+        "პირადი შეხვედრის ბმულის განახლება ვერ მოხერხდა"
+      ],
+      "Failed to verify invitation": [
+        "მოწვევის დამოწმება ვერ მოხერხდა"
+      ],
+      "Failed to verify membership": [
+        "წევრობის გადამოწმება ვერ მოხერხდა"
+      ],
+      "Feedback not sent. Try again.": [
+        "უკუკავშირი არ გაიგზავნა. სცადეთ ხელახლა."
+      ],
+      "File download failed due to empty response": [
+        "ფაილის ჩამოტვირთვა ვერ მოხერხდა ცარიელი პასუხის გამო."
+      ],
+      "File has no revision": [
+        "ფაილს რევიზია არ აქვს."
+      ],
+      "Host not changed. Try again.": [
+        "მასპინძელი არ შეიცვალა. სცადეთ ხელახლა."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "თუ ფიქრობთ, რომ ეს შეცდომა იყო, სცადეთ ხელახლა შემოერთება."
+      ],
+      "Image preview not found": [
+        "სურათის გადახედვა ვერ მოიძებნა."
       ],
       "Incorrect backup password. Please try again.": [
-        "არასწორი მარქაფი პაროლი. თავიდან სცადეთ."
+        "არასწორი სარეზერვო პაროლი. სცადეთ ხელახლა."
       ],
       "Incorrect password. Please try again.": [
         "არასწორი პაროლი. თავიდან სცადეთ."
@@ -1817,40 +2486,281 @@
         "არასწორი URL"
       ],
       "Invalid verification code": [
-        "შემოწმების არასწორი კოდი"
+        "დამოწმების არასწორი კოდი"
+      ],
+      "Invitation not found": [
+        "მოწვევა ვერ მოიძებნა"
+      ],
+      "Item not found": [
+        "ელემენტი ვერ მოიძებნა."
+      ],
+      "Legacy public link cannot be updated. Please re-create a new public link.": [
+        "მოძველებული საჯარო ბმულის განახლება შეუძლებელია. ხელახლა შექმენით ახალი საჯარო ბმული."
+      ],
+      "Link removed": [
+        "ბმული ამოშლილია"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "პირდაპირი სუბტიტრები არ დაიწყო. ხელახლა ცდისთვის ჩართეთ ისინი."
+      ],
+      "Live captions failed": [
+        "პირდაპირი სუბტიტრები ვერ მუშაობს"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "ცოცხალი სუბტიტრები ვერ ამუშავდა. ჩართეთ, რომ ხელახლა სცადოთ."
+      ],
+      "Live captions not updated. Try again.": [
+        "ცოცხალი სუბტიტრები არ განახლდა. სცადეთ ხელახლა."
+      ],
+      "Live captions paused": [
+        "ცოცხალი სუბტიტრები შეჩერდა"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "პირდაპირი სუბტიტრები შეწყდა. ხელახლა სცადეთ ჩართვა."
+      ],
+      "Meeting full": [
+        "შეხვედრა სავსეა"
+      ],
+      "Meeting link not found": [
+        "შეხვედრის ბმული ვერ მოიძებნა"
+      ],
+      "Meeting not created. Try again.": [
+        "შეხვედრა არ შეიქმნა. სცადეთ ხელახლა."
+      ],
+      "Meeting not locked. Try again.": [
+        "შეხვედრა არ დაიბლოკა. სცადეთ ხელახლა."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "შეხვედრის განბლოკვა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Meeting not updated. Try again.": [
+        "შეხვედრა არ განახლდა. სცადეთ ხელახლა."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "შეტყობინება არ გაიგზავნა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "შეტყობინება ძალიან გრძელია. ამოშალეთ ტექსტის ნაწილი და სცადეთ ხელახლა."
+      ],
+      "Microphone blocked": [
+        "მიკროფონი დაბლოკილია"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "მიკროფონი დაბლოკილია. დაუშვით მისი გამოყენება ბრაუზერის პარამეტრებში."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "მიკროფონი არ ჩაირთო. სცადეთ ხელახლა ჩართვა."
+      ],
+      "Microphone not detected": [
+        "მიკროფონი ვერ მოიძებნა"
+      ],
+      "Missing inviter email": [
+        "მომწვევის ელფოსტა აკლია."
       ],
       "Missing signature": [
         "ხელმოწერა აკლია"
       ],
+      "Missing signature for ${ signatureType }": [
+        "აკლია ხელმოწერა: ${ signatureType }"
+      ],
+      "Move operation aborted": [
+        "გადატანის ოპერაცია შეწყდა"
+      ],
+      "Moving item to a non-folder is not allowed": [
+        "ელემენტის არასაქაღალდეში გადატანა დაუშვებელია"
+      ],
+      "Moving root item is not allowed": [
+        "ძირეული ელემენტის გადატანა დაუშვებელია."
+      ],
+      "Name must be ${ MAX_NODE_NAME_LENGTH } character long at most": [
+        "სახელი არ უნდა აღემატებოდეს ${ MAX_NODE_NAME_LENGTH } სიმბოლოს.",
+        "სახელი არ უნდა აღემატებოდეს ${ MAX_NODE_NAME_LENGTH } სიმბოლოს."
+      ],
+      "Name must not be empty": [
+        "სახელი არ უნდა იყოს ცარიელი."
+      ],
+      "No camera detected": [
+        "კამერა ვერ მოიძებნა"
+      ],
+      "No file data was received. Please try again.": [
+        "ფაილის მონაცემები არ მიღებულა. სცადეთ ხელახლა."
+      ],
+      "No microphone detected": [
+        "მიკროფონი ვერ მოიძებნა"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "ხმაურის ჩახშობა ვერ ჩაიტვირთა მიკროფონის ტესტისთვის, ამიტომ ჩანაწერი მის გარეშე დაუკრავს."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "ხმაურის გაუქმებამ მუშაობა შეწყვიტა და გამოირთო. ხელახლა ჩართეთ აუდიო პარამეტრებში."
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "ხმაურის გაუქმება გამოირთო, რადგან მოწყობილობა ნელა მუშაობს. ხელახლა ჩართეთ აუდიო პარამეტრებში."
+      ],
       "Not a valid number": [
         "არასწორი ნომერი"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "${ DRIVE_APP_NAME }-ის საცავში საკმარისი ადგილი არ არის."
+      ],
+      "Not enough storage space to record. Free up space and try again.": [
+        "ჩაწერისთვის საცავის ადგილი საკმარისი არ არის. გაათავისუფლეთ ადგილი და სცადეთ ხელახლა."
+      ],
+      "Not sent. Check your connection.": [
+        "არ გაიგზავნა. შეამოწმეთ კავშირი."
+      ],
+      "Only admins can convert external invitations": [
+        "გარე მოწვევების კონვერტირება მხოლოდ ადმინისტრატორებს შეუძლიათ"
+      ],
+      "Only part of the meeting was recorded.": [
+        "მხოლოდ შეხვედრის ნაწილი ჩაიწერა."
+      ],
+      "Operation aborted": [
+        "ოპერაცია შეწყდა."
+      ],
+      "Operation failed, try again later": [
+        "ოპერაცია ვერ შესრულდა, სცადეთ მოგვიანებით"
+      ],
+      "Part of the file appears to be corrupted": [
+        "ფაილის ნაწილი დაზიანებული ჩანს"
       ],
       "Passwords do not match": [
         "პაროლები არ ემთხვევა"
       ],
+      "Paste the full meeting link": [
+        "ჩასვით შეხვედრის სრული ბმული"
+      ],
+      "Personal meeting not created.": [
+        "პირადი შეხვედრა ვერ შეიქმნა."
+      ],
+      "Photo is already in the target album": [
+        "ფოტო უკვე სამიზნე ალბომშია."
+      ],
+      "Photo not found": [
+        "ფოტო ვერ მოიძებნა"
+      ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "აირჩიეთ JPEG, PNG ან WebP სურათი."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "სურათი სურათში ვერ გაიხსნა. სცადეთ ხელახლა."
+      ],
+      "Reaction not sent. Try again.": [
+        "რეაქცია არ გაიგზავნა. სცადეთ ხელახლა."
+      ],
+      "Recording didn’t start. Try again.": [
+        "ჩაწერა არ დაიწყო. სცადეთ ხელახლა."
+      ],
+      "Recording not deleted. Try again.": [
+        "ჩაწერა არ წაიშალა. სცადეთ ხელახლა."
+      ],
+      "Recording stopped because it could not be saved. We kept it up to this point.": [
+        "ჩაწერა შეწყდა, რადგან შენახვა ვერ მოხერხდა. ამ მომენტამდე ჩაწერილი შევინახეთ."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "ჩაწერა მოულოდნელად შეწყდა. გასაგრძელებლად დაიწყეთ ახალი ჩაწერა."
+      ],
+      "Renaming root item is not allowed": [
+        "ძირეული ელემენტის სახელის შეცვლა დაუშვებელია."
+      ],
+      "Request aborted": [
+        "მოთხოვნა შეწყდა"
+      ],
       "Request timed out": [
         "მოთხოვნის ვადა გავიდა"
+      ],
+      "Room name not updated. Try again.": [
+        "ოთახის სახელი არ განახლდა. სცადეთ ხელახლა."
+      ],
+      "Room not deleted. Try again.": [
+        "ოთახი არ წაიშალა. სცადეთ ხელახლა."
       ],
       "Screen share is not supported on mobile browsers": [
         "ეკრანის გაზიარება მობილურ ბრაუზერებზე მხარდაჭერილი არაა"
       ],
+      "Screen share is not supported on your device": [
+        "ეკრანის გაზიარება თქვენს მოწყობილობაზე არ არის მხარდაჭერილი."
+      ],
+      "Send or remove the attached file first": [
+        "ჯერ გაგზავნეთ ან ამოშალეთ დართული ფაილი"
+      ],
+      "Setting not saved. Try again.": [
+        "პარამეტრი ვერ შეინახა. სცადეთ ხელახლა."
+      ],
+      "Signature is missing": [
+        "ხელმოწერა აკლია."
+      ],
       "Signature verification failed": [
-        "ხელმოწერის შემოწმების შეცდომა"
+        "ხელმოწერის შემოწმება ვერ მოხერხდა"
+      ],
+      "Signature verification failed: ${ errorMessage }": [
+        "ხელმოწერის დამოწმება ვერ მოხერხდა: ${ errorMessage }"
+      ],
+      "Signature verification for ${ signatureType } failed": [
+        "ხელმოწერის დამოწმება ${ signatureType }-ისთვის ვერ მოხერხდა"
+      ],
+      "Signature verification for ${ signatureType } failed: ${ errorMessage }": [
+        "ხელმოწერის დამოწმება ${ signatureType }-ისთვის ვერ მოხერხდა: ${ errorMessage }"
+      ],
+      "Some file data failed to upload. Please try again.": [
+        "ფაილის ზოგიერთი მონაცემი ვერ აიტვირთა. სცადეთ ხელახლა."
+      ],
+      "Some file parts failed to upload. Please try again.": [
+        "ფაილის ზოგიერთი ნაწილის ატვირთვა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "Some invitations could not be loaded": [
+        "ზოგიერთი მოწვევის ჩატვირთვა ვერ მოხერხდა"
+      ],
+      "Some items could not be loaded": [
+        "ზოგიერთი ელემენტის ჩატვირთვა ვერ მოხერხდა."
       ],
       "Something went wrong": [
-        "რაღაც არასწორად წავიდა"
+        "მოხდა შეცდომა"
+      ],
+      "Something went wrong while saving it.": [
+        "მისი შენახვისას მოხდა შეცდომა."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "რაღაც არასწორად მუშაობს. გასაგრძელებლად ${ refresh }. თუ ჯერ კიდევ ხედავთ შეცდომის შეტყობინებას, დაუკავშირდით ჩვენს ${ supportTeam }."
+        "მოხდა შეცდომა. გასაგრძელებლად ${ refresh }. თუ ჯერ კიდევ ხედავთ შეცდომის შეტყობინებას, დაუკავშირდით ჩვენს ${ supportTeam }."
       ],
       "Something went wrong. Please try again.": [
-        "რაღაც არასწორად წავიდა. თავიდან სცადეთ."
+        "მოხდა შეცდომა. სცადეთ ხელახლა."
       ],
       "The email addresses do not match": [
         "ელფოსტის მისამართები არ ემთხვევა"
       ],
+      "The file is empty": [
+        "ფაილი ცარიელია"
+      ],
+      "The host didn’t admit you": [
+        "მასპინძელმა არ დაგიშვათ"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "მასპინძელმა დროულად არ შემოგიშვათ. გაგზავნეთ ახალი მოთხოვნა შეერთებისთვის."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "ბმული შესაძლოა არასრული ან ვადაგასული იყოს. შეამოწმეთ იგი ან დაიწყეთ ახალი შეხვედრა."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "შეხვედრის დასრულება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+      ],
+      "The message could not be sent. Try again.": [
+        "შეტყობინების გაგზავნა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "The participant could not be moved. Try again.": [
+        "მონაწილის გადატანა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
+      "The selected microphone is no longer available.": [
+        "არჩეული მიკროფონი აღარ არის ხელმისაწვდომი."
+      ],
+      "The uploaded file does not match the original. Please try again.": [
+        "ატვირთული ფაილი ორიგინალს არ ემთხვევა. სცადეთ ხელახლა."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "ამ ემოჯის რეაქციად გამოყენება არ შეიძლება. აირჩიეთ სხვა."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "ველი ${ maximumLength } დაშვებულ სიმბოლოს აჭარბებს."
+        "ველი აჭარბებს დაშვებულ მაქსიმუმს: ${ maximumLength } სიმბოლო."
       ],
       "This field is required": [
         "ეს ველი აუცილებელია"
@@ -1858,8 +2768,74 @@
       "This field requires a minimum of ${ minimumLength } characters.": [
         "ეს ველი მოითხოვს, მინიმუმ, ${ minimumLength } სიმბოლოს."
       ],
+      "This file has missing crypto material": [
+        "ამ ფაილს აკლია კრიპტოგრაფიული მასალა."
+      ],
+      "This file has no version available to download": [
+        "ამ ფაილს ჩამოსატვირთავად ხელმისაწვდომი ვერსია არ აქვს."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "ფაილი ძალიან დიდია. ფაილის მაქსიმალური ზომაა ${ maxSize }."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "ეს ფაილი ძალიან დიდია. აირჩიეთ ${ maxMegabytes } მბ-ზე ნაკლები ფაილი."
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "ფაილის სახელი ძალიან გრძელია. გადაარქვით სურათს სახელი და სცადეთ ხელახლა."
+      ],
+      "This file version could not be uploaded": [
+        "ფაილის ამ ვერსიის ატვირთვა ვერ მოხერხდა"
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "ეს სურათი ვერ გაიხსნა. აირჩიეთ სხვა."
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "ეს სურათი ძალიან დიდია. აირჩიეთ სურათი, რომლის სიგანე და სიმაღლე არ აღემატება ${ maxEdge } პიქსელს."
+      ],
+      "This item has no image preview": [
+        "ამ ელემენტს არ აქვს სურათის გადახედვა."
+      ],
+      "This item is no longer shared": [
+        "ეს ელემენტი აღარ არის გაზიარებული."
+      ],
+      "This item is not shared": [
+        "ეს ელემენტი არ არის გაზიარებული."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "ამ შეხვედრას სჭირდება ${ MEET_APP_NAME }-ის უახლესი ვერსია. გადატვირთეთ გვერდი და სცადეთ ხელახლა. თუ ეს არ დაგეხმარათ, ორგანიზატორმა უნდა დაასრულოს შეხვედრა და ხელახლა დაიწყოს."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "ეს შეტყობინება ძალიან გრძელია. შეამოკლეთ და სცადეთ ხელახლა."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "ეკრანის გასაზიარებლად დაუშვით ეკრანის გაზიარება ბრაუზერის პარამეტრებში და შემდეგ ხელახლა შეუერთდით ზარს."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "მათ გამოსაყენებლად დაუშვით ბრაუზერის პარამეტრებში, შემდეგ კვლავ შემოუერთდით ზარს."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "კამერის გამოსაყენებლად დაუშვით ის ბრაუზერის პარამეტრებში, შემდეგ კვლავ შეუერთდით ზარს."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "მიკროფონის გამოსაყენებლად დაუშვით მისი წვდომა ბრაუზერის პარამეტრებში, შემდეგ კი ხელახლა შემოუერთდით ზარს."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "ძალიან ბევრი მცდელობა. მოიცადეთ ცოტა ხანი და სცადეთ ხელახლა."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "ძალიან ბევრი შეტყობინება. დაელოდეთ ცოტა ხანს და სცადეთ ხელახლა."
+      ],
+      "Too many server errors, please try again later": [
+        "სერვერზე ძალიან ბევრი შეცდომაა, სცადეთ ხელახლა მოგვიანებით"
+      ],
+      "Too many server requests, please try again later": [
+        "სერვერზე ძალიან ბევრი მოთხოვნაა, სცადეთ მოგვიანებით."
+      ],
       "Try using only letters, numerals, and _.-": [
-        "სცადეთ გამოიყენოთ, მხოლოდ, ანბანის სიმბოლოები, ციფრები და _.-"
+        "სცადეთ გამოიყენოთ მხოლოდ ასოები, ციფრები და _.-"
+      ],
+      "Turn live captions off and on again.": [
+        "გამორთეთ ცოცხალი სუბტიტრები და ხელახლა ჩართეთ."
       ],
       "Unknown error": [
         "უცნობი შეცდომა"
@@ -1870,17 +2846,59 @@
       "Username must end with a letter or digit": [
         "მომხმარებლის სახელი ასოთი ან ციფრით უნდა მთავრდებოდეს"
       ],
+      "Verification keys are not available": [
+        "დამოწმების გასაღებები ხელმისაწვდომი არ არის."
+      ],
+      "Verification keys for ${ signatureType } are not available": [
+        "დამოწმების გასაღებები ${ signatureType }-ისთვის მიუწვდომელია"
+      ],
+      "Wait for the attached file to be sent": [
+        "დაელოდეთ დართული ფაილის გაგზავნას"
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "ლოდინის ოთახის პარამეტრი ვერ შეინახა. სცადეთ ხელახლა."
+      ],
       "We couldn’t send a verification code using this method.": [
         "ამ მეთოდით დამოწმების კოდი ვერ გავაგზავნეთ."
       ],
+      "Whiteboard could not be opened. Try again.": [
+        "თეთრი დაფის გახსნა ვერ მოხერხდა. სცადეთ ხელახლა."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "სცადეთ ხელახლა ან გამოიყენეთ აღდგენის სხვა მეთოდი."
+        "აღდგენის ფრაზა არასწორია. სცადეთ ხელახლა ან გამოიყენეთ აღდგენის სხვა მეთოდი."
+      ],
+      "You can create public links for your own files only": [
+        "საჯარო ბმულების შექმნა შეგიძლიათ მხოლოდ საკუთარი ფაილებისთვის."
+      ],
+      "You can only leave items that are shared with you": [
+        "მხოლოდ იმ ელემენტებიდან შეგიძლიათ გასვლა, რომლებიც თქვენთან არის გაზიარებული"
+      ],
+      "You can only upload a new version to a file": [
+        "ახალი ვერსიის ატვირთვა მხოლოდ ფაილზე შეგიძლიათ"
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "უკუკავშირის გაგზავნა მხოლოდ იმ შეხვედრებზე შეგიძლიათ, რომლებსაც შეუერთდით."
+      ],
+      "You can update a public link for your own files only": [
+        "საჯარო ბმულის განახლება მხოლოდ საკუთარი ფაილებისთვის შეგიძლიათ"
+      ],
+      "You do not have access to this item": [
+        "ამ ელემენტზე წვდომა არ გაქვთ."
+      ],
+      "You do not have access to this shared item": [
+        "ამ გაზიარებულ ელემენტზე წვდომა არ გაქვთ."
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "თქვენს ბრაუზერში ამოიწურა საცავის ადგილი. ჩვენ შევინახეთ ჩანაწერი ამ მომენტამდე."
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
-        "როგორც ჩანს, თქვენი მოწყობილობის საათი არ არის სინქრონიზებული. გთხოვთ, შეამოწმოთ თქვენი სისტემის დრო და სცადოთ თავიდან."
+        "როგორც ჩანს, მოწყობილობის საათი არ არის სინქრონიზებული. შეამოწმეთ სისტემის დრო და სცადეთ ხელახლა."
+      ],
+      "Your microphone is busy. Close other apps or tabs using it, then try again.": [
+        "მიკროფონი დაკავებულია. დახურეთ სხვა აპები ან ჩანართები, რომლებიც მას იყენებენ, და სცადეთ ხელახლა."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "ფაილებს ძალიან სწრაფად აგზავნით. ცოტა ხანს მოიცადეთ და სცადეთ ხელახლა."
       ]
     },
     "Error message": {
@@ -1891,7 +2909,7 @@
         "შეცდომა: ${ errorMessage }"
       ],
       "Oops, something went wrong": [
-        "უფს, რაღაც არასწორად წავიდა"
+        "უფს, მოხდა შეცდომა"
       ],
       "Open in browser": [
         "ბრაუზერში გახსნა"
@@ -1900,13 +2918,13 @@
         "განაახლეთ გვერდი ან მოგვიანებთ სცადეთ."
       ],
       "Something went wrong": [
-        "რაღაც არასწორად წავიდა"
+        "მოხდა შეცდომა"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "${ MAIL_APP_NAME } ან ${ CALENDAR_APP_NAME }-ს გამოსაყენებლად ვების ვერსიაზე გადაერთეთ."
+        "ვების ვერსიაზე გადაერთეთ, რომ გამოიყენოთ ${ MAIL_APP_NAME } ან ${ CALENDAR_APP_NAME }."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "ეს გვერდი ვერ ჩავტვირთეთ. განაახლეთ ეს გვერდი ან შეამოწმეთ თქვენი ინტერნეტკავშირი."
+        "ეს გვერდი ვერ ჩავტვირთეთ. განაახლეთ ეს გვერდი ან შეამოწმეთ ინტერნეტ-კავშირი."
       ]
     },
     "Error notification in the bug report modal when the user upload file": {
@@ -1916,7 +2934,16 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "თქვენი უსაფრთხოების გასაღებით ავტორიზაციისას მოხდა შეცდომა. გთხოვთ, სცადოთ თავიდან."
+        "უსაფრთხოების გასაღებით ავთენტიფიკაციისას მოხდა შეცდომა. სცადეთ ხელახლა."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "უსაფრთხოების გასაღების მოთხოვნა გაუქმდა ან დრო ამოიწურა. სცადეთ ხელახლა."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "ეს ბრაუზერი უსაფრთხოების გასაღებებს არ უჭერს მხარს. სცადეთ სხვა ბრაუზერი."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "თქვენმა მოწყობილობამ უსაფრთხოების გასაღების მოთხოვნა ვერ შეასრულა. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა მეთოდი."
       ]
     },
     "fido2: Info": {
@@ -1925,6 +2952,12 @@
       ],
       "Security key": [
         "უსაფრთხოების გასაღები"
+      ],
+      "Still waiting?": [
+        "ჯერ კიდევ ელით?"
+      ],
+      "Touch your security key to continue.": [
+        "გასაგრძელებლად შეეხეთ უსაფრთხოების გასაღებს."
       ]
     },
     "fido2: Label": {
@@ -1977,7 +3010,7 @@
         "სისტემის ნაგულისხმევი"
       ],
       "Theme font": [
-        "თემის ფონტი"
+        "თემის შრიფტი"
       ]
     },
     "Font size option": {
@@ -2026,82 +3059,143 @@
     },
     "Headline": {
       "${ createAnActionAction } or ${ signInAction } to access your personal room and create new rooms": [
-        "გაიარეთ ${ createAnActionAction } ან ${ signInAction }, რომ მიიღოთ წვდომა თქვენს პირად ოთახზე და შექმნათ ახალი ოთახები"
+        "${ createAnActionAction } ან ${ signInAction }, რომ მიიღოთ წვდომა თქვენს პირად ოთახზე და შექმნათ ახალი ოთახები"
       ],
       "${ createAnActionAction } or ${ signInAction } to schedule meetings": [
-        "გაიარეთ ${ createAnActionAction } ან ${ signInAction } შეხვედრების დასაგეგმად"
+        "${ createAnActionAction } ან ${ signInAction } შეხვედრების დასაგეგმად"
       ],
       "Talk in total ${ privacyWord }": [
-        "ისაუბრეთ სრულ ${ privacyWord } პირობებში"
+        "ისაუბრეთ სრული ${ privacyWord }"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } აპები"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
       "Email": [
-        "ელ-ფოსტა"
+        "ელფოსტა"
       ],
       "Manual": [
         "ხელით"
       ],
       "No verification method available": [
-        "შემოწმების არცერთი მეთოდი წვდომადი არაა"
+        "დამოწმების არცერთი მეთოდი ხელმისაწვდომი არ არის."
       ],
       "SMS": [
-        "SMS"
+        "SMS შეტყობინება"
       ]
     },
     "Info": {
       " and ": [
         " და "
       ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } პირს აქვს წვდომა, მაგრამ ზარში არ არის",
+        "${ count } პირს აქვს წვდომა, მაგრამ ზარში არ არის"
+      ],
       "${ fileName }: full-size image": [
         "${ fileName }: სრული ზომის გამოსახულება"
       ],
       "${ fileName }: low-resolution preview": [
-        "${ fileName }: დაბალი გაფართოების მინიატურა"
+        "${ fileName }: დაბალი გარჩევადობის გადახედვა"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } და ${ secondSpeakerName } აქტიური მომხსენებლები არიან"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. შეხვედრა თითქმის სავსეა"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. შეხვედრა სავსეა"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME }-ის ემოჯი რეაქციები ჯერ არ არის ხელმისაწვდომი"
       ],
       "${ maxParticipants } participant limit reached": [
         "${ maxParticipants } მონაწილის ლიმიტი მიღწეულია"
       ],
       "${ MEET_APP_NAME } needs access so others can see and hear you during the call. You can turn your camera or microphone off at any time.": [
-        "${ MEET_APP_NAME }-ს სჭირდება წვდომა, რათა სხვებმა შეძლონ თქვენი დანახვა და მოსმენა ზარის დროს. თქვენ შეგიძლიათ გამორთოთ თქვენი კამერა ან მიკროფონი ნებისმიერ დროს."
+        "${ MEET_APP_NAME } წვდომას საჭიროებს, რათა სხვებმა ზარის დროს შეძლონ თქვენი დანახვა და მოსმენა. კამერა ან მიკროფონი ნებისმიერ დროს შეგიძლიათ გამორთოთ."
       ],
       "${ MEET_APP_NAME } needs camera access so others can see you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME }-ს სჭირდება კამერასთან წვდომა, რათა სხვებმა შეძლონ თქვენი დანახვა ზარის დროს. თქვენ შეგიძლიათ გამორთოთ იგი ნებისმიერ დროს."
+        "${ MEET_APP_NAME } კამერაზე წვდომას საჭიროებს, რათა ზარის დროს სხვებმა შეძლონ თქვენი დანახვა. ნებისმიერ დროს შეგიძლიათ მისი გამორთვა."
       ],
       "${ MEET_APP_NAME } needs microphone access so others can hear you during the call. You can turn it off at any time.": [
-        "${ MEET_APP_NAME }-ს სჭირდება მიკროფონთან წვდომა, რათა სხვებმა შეძლონ თქვენი მოსმენა ზარის დროს. თქვენ შეგიძლიათ გამორთოთ იგი ნებისმიერ დროს."
+        "${ MEET_APP_NAME } მიკროფონზე წვდომას საჭიროებს, რათა ზარის დროს სხვებმა შეძლონ თქვენი მოსმენა. ნებისმიერ დროს შეგიძლიათ მისი გამორთვა."
+      ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "აპი ${ MEET_APP_NAME } საჭიროებს ეკრანის ჩაწერის წვდომას, რათა ზარის დროს ეკრანი გააზიაროთ. ნებართვის მიცემის შემდეგ macOS მოგთხოვთ, აპი ხელახლა გახსნათ."
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } საჭიროებს WebAssembly-ს, რომელიც გამორთულია ან ამ ბრაუზერში მიუწვდომელია. ჩართეთ ის ან გამოიყენეთ სხვა ბრაუზერი."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } საჭიროებს WebRTC-ს, რომელიც გამორთულია ან დაბლოკილია ამ ბრაუზერში. ჩართეთ ის, გამორთეთ მისი დამბლოკავი გაფართოებები ან გამოიყენეთ სხვა ბრაუზერი."
+      ],
+      "${ meetingName } has ended": [
+        "${ meetingName } დასრულდა"
+      ],
+      "${ mlsMemberCount } member": [
+        "${ mlsMemberCount } წევრი",
+        "${ mlsMemberCount } წევრი"
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "${ participantCount } მონაწილეა დაკავშირებული, ხოლო უსაფრთხო ჯგუფს ${ mlsMemberCountText } ჰყავს. ეს შეიძლება დროებით მოხდეს მაშინ, როცა ვინმე უერთდება ან ტოვებს.",
+        "${ participantCount } მონაწილეა დაკავშირებული, ხოლო უსაფრთხო ჯგუფს ${ mlsMemberCountText } ჰყავს. ეს შეიძლება დროებით მოხდეს მაშინ, როცა ვინმე უერთდება ან ტოვებს."
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
-        "${ participantName } და კიდევ ${ otherParticipantsCount } სხვა იწერს"
+        "${ participantName } და კიდევ ${ otherParticipantsCount } სხვა იწერენ"
       ],
       "${ participantName } is recording": [
         "${ participantName } იწერს"
       ],
+      "${ participantName } joined": [
+        "${ participantName } შემოუერთდა"
+      ],
+      "${ participantName } left": [
+        "${ participantName } გავიდა"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } გადავიდა: ${ roomLabel }"
+      ],
+      "${ participantName } started the whiteboard": [
+        "დაფა დაიწყო: ${ participantName }"
+      ],
       "${ presenterName } (you) is presenting": [
-        "${ presenterName } (თქვენ) წარმოგიდგენთ"
+        "${ presenterName } (თქვენ) წარადგენს"
       ],
       "${ presenterName } is presenting": [
-        "${ presenterName } წარმოგიდგენთ"
+        "${ presenterName } წარადგენს"
       ],
       "${ reactorNames } and others reacted with ${ emoji }": [
-        "${ reactorNames }-მა და სხვებმა გამოხატეს რეაქცია: ${ emoji }"
+        "რეაქცია ${ emoji }: ${ reactorNames } და სხვები"
       ],
       "${ reactorNames } reacted with ${ emoji }": [
-        "${ reactorNames }-მა გამოხატა რეაქცია: ${ emoji }"
+        "რეაქცია ${ emoji }: ${ reactorNames }"
       ],
       "${ replyCount } reply": [
         "${ replyCount } პასუხი",
         "${ replyCount } პასუხი"
       ],
+      "${ senderNameNode } mentioned you": [
+        "თქვენ გახსენათ: ${ senderNameNode }"
+      ],
+      "${ spotlightParticipantName } is the active speaker": [
+        "${ spotlightParticipantName } აქტიური მოსაუბრეა"
+      ],
       "${ totalParticipantCount } of up to ${ maxParticipants } participants": [
-        "${ totalParticipantCount } მაქსიმუმ ${ maxParticipants } მონაწილედან"
+        "${ totalParticipantCount } მაქსიმუმ ${ maxParticipants } მონაწილიდან"
       ],
       "${ totalParticipantCount } participant": [
         "${ totalParticipantCount } მონაწილე",
         "${ totalParticipantCount } მონაწილე"
+      ],
+      "${ waitingRoomParticipantsCount } person is waiting": [
+        "${ waitingRoomParticipantsCount } ადამიანი ელოდება",
+        "${ waitingRoomParticipantsCount } ადამიანი ელოდება"
       ],
       "(You)": [
         "(თქვენ)"
@@ -2109,17 +3203,62 @@
       "1 reply draft": [
         "1 პასუხის მონახაზი"
       ],
+      "A participant is presenting": [
+        "მონაწილე წარადგენს"
+      ],
+      "A participant joined": [
+        "მონაწილე შემოუერთდა"
+      ],
+      "A participant left": [
+        "მონაწილე გავიდა"
+      ],
+      "A participant started the whiteboard": [
+        "მონაწილემ დაფაზე მუშაობა დაიწყო"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "ტელეფონის ნომერი, მხოლოდ, ერთი ${ BRAND_NAME }-ის ანგარიშის გადასამოწმებლად შეგიძლიათ, გამოიყენოთ"
+        "ტელეფონის ნომრის გამოყენება მხოლოდ ერთი ${ BRAND_NAME } ანგარიშის დასამოწმებლად შეიძლება."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "ამას ხშირად იწვევს VPN, ბრაუზერის გაფართოება ან სამუშაო ან სასწავლო ქსელი."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "შესაძლოა, ხელს უშლიდეს VPN, ფაიერვოლი ან თქვენი ქსელი, ან ჩვენი სერვისი დატვირთული იყოს."
+      ],
+      "Adding ${ name }": [
+        "${ name } ემატება"
+      ],
+      "Admit": [
+        "შემოუშვით"
+      ],
+      "Admitting": [
+        "შემოშვება"
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "მოწინავე რეჟიმი: დააყენეთ ყველა blur-ის მუდმივა, შემდეგ გამოიყენეთ გადახედვის ხელახლა ასაშენებლად. გადაფარვები უპირატესობას იღებენ ფაილისა და Unleash-ის მნიშვნელობებზე."
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "განახლების შემდეგ Mac-მა შეიძლება პაროლი მოგთხოვოთ. შეიყვანეთ პაროლი, რომელსაც Mac-ის გასახსნელად იყენებთ, შემდეგ დააწკაპუნეთ „Always Allow“-ზე, რომ შესული დარჩეთ. ${ learnMore }"
       ],
       "All your changes will be lost.": [
         "ყველა თქვენი ცვლილება დაიკარგება."
       ],
+      "Allow camera access to preview your background": [
+        "ფონის გადახედვისთვის დაუშვით კამერაზე წვდომა."
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "ანონიმური ${ particle } ${ participantNumber }"
       ],
+      "Anyone with the link can join immediately": [
+        "ბმულის მქონე ნებისმიერ პირს შეუძლია დაუყოვნებლივ შემოერთება"
+      ],
+      "App didn't open?": [
+        "აპი არ გაიხსნა?"
+      ],
+      "Approve participants before they can join": [
+        "დაამტკიცეთ მონაწილეები შემოერთებამდე"
+      ],
       "Are you sure you want to discard your changes?": [
-        "გნებავთ თქვენი ცვლილებების გაუქმება?"
+        "ნამდვილად გსურთ თქვენი ცვლილებების გადაგდება?"
       ],
       "Are you sure you want to leave?": [
         "ნამდვილად გსურთ გასვლა?"
@@ -2127,38 +3266,95 @@
       "Are you sure you want to stop recording?": [
         "დარწმუნებული ხართ, რომ გსურთ ჩაწერის შეწყვეტა?"
       ],
+      "Ask the host to unlock it so you can join.": [
+        "სთხოვეთ მასპინძელს, გახსნას ის, რათა შეუერთდეთ."
+      ],
       "Attention required": [
         "საჭიროა ყურადღება"
       ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "აუდიო აღარ მუშაობს. სხვებს ვერ გაიგონებთ და ისინიც ვერ გაგიგონებენ."
+      ],
+      "Author is not provided on public link": [
+        "საჯარო ბმულზე ავტორი მითითებული არ არის."
+      ],
+      "Available with a paid plan": [
+        "ხელმისაწვდომია ფასიან პაკეტში"
+      ],
+      "Background blur initializing": [
+        "ფონის გაბუნდოვნება მზადდება"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "თქვენი მოთხოვნის მიხედვით, AI ასისტენტმა შესაძლოა მოგთხოვოთ დამატებითი ინფორმაცია ან შემოგთავაზოთ გადაწყვეტა, სანამ ადამიან მრჩეველთან გადაგამისამართებთ. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "შემოწმების ახალი კოდის მოთხოვნამდე შეამოწმეთ თქვენი სპამის საქაღალდე და რომ ${ strong } სწორი მისამართია."
+        "ახალი დამოწმების კოდის მოთხოვნამდე შეამოწმეთ სპამის საქაღალდე და შეამოწმეთ, რომ ${ strong } სწორი მისამართია."
+      ],
+      "Breakout rooms are closing": [
+        "ბრეიკაუტ ოთახები იხურება"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "ბრეიკაუტ ოთახების დახურვამდე რჩება ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "ბრეიკაუტ ოთახები გაიხსნა"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "ამ შეხვედრის გაგრძელებით თქვენ ადასტურებთ და ეთანხმებით ფაქტს, რომ გიწერენ."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
-        "შემოერთებით თქვენ ეთანხმებით ჩვენს ${ termsLink }-ს და ${ privacyLink }-ს."
+        "შემოერთებით ეთანხმებით შემდეგს: ჩვენი ${ termsLink } და ${ privacyLink }."
       ],
       "camera": [
         "კამერა"
+      ],
+      "Camera effects": [
+        "კამერის ეფექტები"
+      ],
+      "Camera is starting": [
+        "კამერა ირთვება"
+      ],
+      "Captions on": [
+        "სუბტიტრები ჩართულია"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "ცვლილებები მომზადებულია. გამოიყენეთ, რათა თავიდან შექმნათ გადახედვა ახალი კონსტანტებით."
       ],
       "Chat with everyone": [
-        "დაელალაპარაკეთ ყველას"
+        "დაელაპარაკეთ ყველას"
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "შეამოწმეთ, რომ შეხვედრის სრული ბმული დააკოპირეთ და სცადეთ ხელახლა."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "შეამოწმეთ Wi-Fi ან მობილური მონაცემები და შემდეგ სცადეთ ხელახლა."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "დააწკაპუნეთ \"ახალი კოდის გამოთხოვნაზე\" და თქვენ ${ strong }-ზე ახალი კოდი გამოგეგზავნებათ. თუ ტელეფონის ეს ნომერი არასწორია, ჩაასწორეთ ის."
+        "დააწკაპუნეთ „ახალი კოდის მოთხოვნაზე“, რათა ახალი დამოწმების კოდი გაიგზავნოს: ${ strong }. თუ ეს ტელეფონის ნომერი არასწორია, დააწკაპუნეთ „რედაქტირებაზე“ მის გამოსასწორებლად."
+      ],
+      "Connect a camera or check your system settings.": [
+        "დააკავშირეთ კამერა ან შეამოწმეთ სისტემის პარამეტრები."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "დააკავშირეთ მიკროფონი ან შეამოწმეთ სისტემის პარამეტრები."
+      ],
+      "Connection lost": [
+        "კავშირი გაწყდა"
       ],
       "Connection lost. Reconnecting…": [
         "კავშირი გაწყდა. მიმდინარეობს თავიდან დაკავშირება…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "კავშირი გაწყდა. დაფა მხოლოდ წაკითხვის რეჟიმშია, სანამ ხელახლა არ დაუკავშირდებით."
+      ],
       "Copied to clipboard": [
-        "დაკოპირდა გაცვლის ბაფერში"
+        "დაკოპირდა გაცვლის ბუფერში"
       ],
       "Could not access the camera.": [
         "კამერასთან წვდომა ვერ მოხერხდა."
+      ],
+      "Could not load the file": [
+        "ფაილის ჩატვირთვა ვერ მოხერხდა"
       ],
       "Could not start recording.": [
         "ჩაწერის დაწყება ვერ მოხერხდა."
@@ -2173,10 +3369,13 @@
         "შექმენით ანგარიში, რათა უმასპინძლოთ შეხვედრებს 50-მდე მონაწილესთან ერთად."
       ],
       "Created on ${ formattedDate }": [
-        "შეიქმნა ${ formattedDate }-ზე"
+        "შეიქმნა: ${ formattedDate }"
       ],
       "Custom combination": [
-        "მომხმარებლის კომბინაცია"
+        "მორგებული კომბინაცია"
+      ],
+      "Debug": [
+        "გამართვა"
       ],
       "Decrypting meetings...": [
         "შეხვედრების გაშიფვრა..."
@@ -2188,19 +3387,25 @@
         "ნაგულისხმევი - სისტემის ნაგულისხმევი"
       ],
       "Delete event": [
-        "მოვლენის წაშლა"
+        "ღონისძიების წაშლა"
       ],
       "Delete room": [
         "ოთახის წაშლა"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "ფასდაკლება გამოითვლება სტანდარტული თვიური ფასიდან. გადახდის ციკლის დასრულებისას გამოწერა განახლდება სტანდარტული წლიური ტარიფით."
+      ],
       "Download current logs": [
-        "მიმდინარე ჟურნალის გადმოწერა"
+        "მიმდინარე ჟურნალების ჩამოტვირთვა"
       ],
       "Each code can only be used once": [
         "თითოეული კოდის გამოყენება შესაძლებელია მხოლოდ ერთხელ"
       ],
       "Edit email address": [
-        "ელფოსტის მისამართის ჩასწორება"
+        "ელფოსტის მისამართის რედაქტირება"
+      ],
+      "Enable the camera to preview the custom background.": [
+        "ჩართეთ კამერა მორგებული ფონის გადახედვისთვის."
       ],
       "End Meeting for everyone?": [
         "დასრულდეს შეხვედრა ყველასთვის?"
@@ -2208,44 +3413,77 @@
       "End the meeting for everyone?": [
         "დასრულდეს შეხვედრა ყველასთვის?"
       ],
+      "End to end encrypted chat": [
+        "ბოლოდან ბოლომდე დაშიფრული ჩატი"
+      ],
       "End-to-end encryption is active for audio and video.": [
-        "გამჭოლი დაშიფვრა აქტიურია აუდიოსთვის და ვიდეოსთვის."
+        "ბოლოდან ბოლომდე დაშიფვრა მოქმედებს აუდიოსა და ვიდეოზე."
       ],
       "End-to-end encryption is active for screen share": [
-        "გამჭოლი დაშიფვრა ჩართულია ეკრანის გაზიარებისთვის"
+        "ბოლოდან ბოლომდე დაშიფვრა ჩართულია ეკრანის გაზიარებისთვის."
       ],
       "End-to-end encryption is active for this chat.": [
-        "ამ ჩატისთვის გამჭოლი დაშიფვრა ჩართულია."
+        "ამ ჩატისთვის ბოლოდან ბოლომდე დაშიფვრა ჩართულია."
+      ],
+      "enter": [
+        "Enter"
       ],
       "Enter code": [
         "შეიყვანეთ კოდი"
       ],
       "Enter the code from your authenticator app": [
-        "შეიყვანეთ კოდი თქვენი ავთენტიკატორი აპიდან"
+        "შეიყვანეთ კოდი აუტენტიფიკატორი აპლიკაციიდან"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "შეიყვანეთ ${ destinationText }-ზე გამოგზავნილი შემოწმების კოდი."
+        "შეიყვანეთ დამოწმების კოდი, რომელიც გაიგზავნა: ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
         "შეიყვანეთ დამოწმების კოდი. ციფრი ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "შეიყვანეთ თქვენი საკუთარი პაროლი (როგორც ორგანიზაციის ადმინმა)."
+        "შეიყვანეთ საკუთარი პაროლი (როგორც ორგანიზაციის ადმინისტრატორმა)."
       ],
       "Enter your own password (as trusted contact).": [
         "შეიყვანეთ თქვენი საკუთარი პაროლი (როგორც სანდო კონტაქტმა)."
       ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "შეცდომა: Epoch ${ epoch }"
+      ],
+      "Event deleted": [
+        "ღონისძიება წაიშალა"
+      ],
       "Everyone has been disconnected from the call.": [
         "ყველა გაითიშა ზარიდან."
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "შეხვედრაში ყველას შეუძლია თეთრი დაფის გამოყენება."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "დაფაზე არსებული ყველაფერი წაიშლება შეხვედრის ყველა მონაწილისთვის."
+      ],
+      "Expires in ${ formattedCountdown }": [
+        "ვადის გასვლამდე: ${ formattedCountdown }"
       ],
       "Failed to apply background blur": [
         "ფონის ბუნდოვნების გამოყენება ვერ მოხერხდა"
       ],
+      "Failed to apply custom background": [
+        "მორგებული ფონის გამოყენება ვერ მოხერხდა"
+      ],
       "Failed to update meeting name": [
-        "შეხვედრის სახელის განახლება ჩავარდა"
+        "შეხვედრის სახელის განახლება ვერ მოხერხდა"
       ],
       "Failed to update meeting schedule": [
-        "შეხვედრის განრიგის განახლება ჩავარდა"
+        "შეხვედრის განრიგის განახლება ვერ მოხერხდა"
+      ],
+      "File no longer available": [
+        "ფაილი აღარ არის ხელმისაწვდომი"
       ],
       "Free meeting": [
         "უფასო შეხვედრა"
@@ -2259,26 +3497,56 @@
       "Get a secure meeting link then add it to your calendar": [
         "მიიღეთ უსაფრთხო შეხვედრის ბმული და დაამატეთ იგი თქვენს კალენდარს"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "მიიღეთ ${ protonMeet } დესკტოპ აპი"
+      ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "მიიღეთ საუკეთესო გამოცდილება ${ protonMeet } დესკტოპ-აპით"
+      ],
+      "Get the desktop app": [
+        "მიიღეთ დესკტოპ აპი"
+      ],
       "Host": [
         "ჰოსტი"
+      ],
+      "Host has another meeting in progress": [
+        "მასპინძელს სხვა შეხვედრა მიმდინარეობს"
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "მასპინძელმა ამ შეხვედრისთვის პირდაპირი სუბტიტრები გამორთო."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "უმასპინძლეთ საკუთარ დაცულ შეხვედრას. დაიწყეთ ზარი ${ MEET_APP_NAME }-ში და გააზიარეთ ბმული, რომ მოიწვიოთ ნებისმიერი მსურველი. მარტივია, დაცული და უფასო."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "თუ გექმნებათ ანგარიშის შექმნის პრობლემა, გამოითხოვეთ მოსაწვევი და ჩვენ 1 სამუშაო დღეში გიპასუხებთ."
+        "თუ ანგარიშის შექმნა გიჭირთ, გამოითხოვეთ მოწვევა და ერთ სამუშაო დღეში გიპასუხებთ."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "თუ ვერ იპოვეთ ელფოსტა თქვენს საფოსტო ყუთში, გადაამოწმეთ სპამის საქაღალდეც."
+        "თუ ელფოსტა შემოსულებში ვერ იპოვეთ, გადაამოწმეთ სპამის საქაღალდეც."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "თუ აუტენტიფიკატორ აპლიკაციაზე წვდომა დაკარგეთ, შეგიძლიათ გამოიყენოთ 16 სარეზერვო აღდგენის კოდიდან 1, რომელიც ორფაქტორიანი აუტენტიფიკაციის აწყობისას მოგეცათ. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "ბრეიკაუტ ოთახში"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "ბრეიკაუტ ოთახში · ${ roomLabel }"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "Firefox-ში გახსენით ${ configPage } და დააყენეთ ${ preference } მნიშვნელობაზე ${ value }."
+      ],
+      "Incoming video off": [
+        "შემომავალი ვიდეო გამორთულია"
       ],
       "Internet connection lost": [
-        "ინტერნეტკავშირი დაკარგულია"
+        "ინტერნეტ-კავშირი გაწყდა"
       ],
       "Joined ${ roomNameLabel }": [
-        "შემოუერთდა ${ roomNameLabel }-ს"
+        "შემოუერთდა: ${ roomNameLabel }"
       ],
       "Learn more": [
-        "მეტის ნახვა"
+        "გაიგეთ მეტი"
       ],
       "Leave meeting and stop sharing?": [
         "გსურთ შეხვედრიდან გასვლა და გაზიარების შეწყვეტა?"
@@ -2293,7 +3561,7 @@
         "შეცდომით დატოვეთ?"
       ],
       "Link copied to clipboard": [
-        "ბმული დაკოპირდა გაცვლის ბაფერში"
+        "ბმული დაკოპირდა გაცვლის ბუფერში"
       ],
       "Loading": [
         "იტვირთება"
@@ -2301,8 +3569,17 @@
       "Loading ${ appName }": [
         "იტვირთება ${ appName }"
       ],
+      "Loading attachment": [
+        "დანართი იტვირთება"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "მიმდინარეობს კალენდრის ჩატვირთვა. მოითმინეთ. გადაგამისამართებთ ჩვენს დაგეგმვის პლატფორმაზე Calendly ახალ ჩანართში."
+      ],
+      "Loading captions…": [
+        "სუბტიტრები იტვირთება…"
+      ],
+      "Loading meeting details...": [
+        "შეხვედრის დეტალები იტვირთება..."
       ],
       "Loading meetings...": [
         "შეხვედრების ჩატვირთვა..."
@@ -2313,11 +3590,20 @@
       "Loading recordings…": [
         "მიმდინარეობს ჩანაწერების ჩატვირთვა…"
       ],
+      "Loading video…": [
+        "ვიდეო იტვირთება…"
+      ],
       "Loading...": [
         "ჩატვირთვა..."
       ],
       "Loading…": [
         "იტვირთება…"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "ჟურნალები გვეხმარება გავიგოთ, რა მოხდა პრობლემის წარმოშობამდე. ისინი მოიცავს აპის მოქმედებებსა და შეცდომების შეტყობინებებს, მაგრამ არ შეიცავს შეტყობინების შინაარსს."
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "ატვირთული ვიდეო ან პირდაპირი კამერა ფონის დაბინდვაზე ციკლურად გაატარეთ."
       ],
       "Lower participant's hand": [
         "მონაწილის ხელის ჩამოწევა"
@@ -2328,8 +3614,14 @@
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
         "შეხვდით ყოველგვარი შეზღუდვების გარეშე. განაახლეთ პაკეტი, რათა მოხსნათ 1-საათიანი ლიმიტი და უმასპინძლოთ 100-მდე მონაწილეს."
       ],
+      "Meeting almost full": [
+        "შეხვედრა თითქმის სავსეა"
+      ],
       "Meeting ended": [
         "შეხვედრა დასრულდა"
+      ],
+      "Meeting full": [
+        "შეხვედრა სავსეა"
       ],
       "Meeting full (${ maxParticipants } participants)": [
         "შეხვედრა შევსებულია (${ maxParticipants } მონაწილე)"
@@ -2341,34 +3633,52 @@
         "შეხვედრის ბმული"
       ],
       "Meeting locked. No new participants can join.": [
-        "შეხვედრა ჩაკეტეილია. ახალი მონაწილეები ვერ შევლენ."
+        "შეხვედრა ჩაკეტილია. ახალი მონაწილეები ვერ შევლენ."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
         "შეხვედრის ჩაწერა მხარდაჭერილი არ არის Firefox-ში."
+      ],
+      "Meeting recordings aren’t supported in Safari private mode.": [
+        "Safari-ის პირად რეჟიმში შეხვედრის ჩაწერა არ არის მხარდაჭერილი."
       ],
       "Meeting time is up": [
         "შეხვედრის დრო ამოიწურა"
       ],
       "Meeting unlocked. Participants can join again.": [
-        "შეხვედრა განბლოკილია. დამსწრეებს შეუძლიათ, შეუერთდნენ."
+        "შეხვედრა განბლოკილია. მონაწილეებს შეუძლიათ კვლავ შეუერთდნენ."
       ],
       "Meeting will end in ${ timeLeft }": [
-        "შეხვედრა დასრულდება ${ timeLeft } -ში"
+        "შეხვედრა დასრულდება ${ timeLeft }-ში"
       ],
       "Member": [
         "წევრი"
+      ],
+      "Mention from ${ senderName }": [
+        "ახსენება: ${ senderName }"
       ],
       "Message actions": [
         "ქმედებები შეტყობინებაზე"
       ],
       "Message from ${ participantName }": [
-        "შეტყობინება ${ participantName }-სგან"
+        "შეტყობინება გამომგზავნისგან: ${ participantName }"
+      ],
+      "Message sent to all rooms": [
+        "შეტყობინება გაიგზავნა ყველა ოთახში"
       ],
       "microphone": [
         "მიკროფონი"
       ],
       "Microphone effects": [
         "მიკროფონის ეფექტები"
+      ],
+      "Microphone is starting": [
+        "მიკროფონი ირთვება"
+      ],
+      "More options": [
+        "მეტი ოფცია"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "მიმდინარეობს გადატანა: ${ roomLabel }…"
       ],
       "Mute microphone": [
         "მიკროფონის დადუმება"
@@ -2389,13 +3699,16 @@
         "ახალი პასუხი"
       ],
       "No ${ microphoneLinkButton }${ andString }${ cameraLinkButton } detected.": [
-        "${ microphoneLinkButton }${ andString }${ cameraLinkButton } აღმოჩენილი არაა."
+        "${ microphoneLinkButton }${ andString }${ cameraLinkButton } ვერ მოიძებნა."
       ],
       "No camera detected": [
-        "კამერა აღმოჩენილი არაა"
+        "კამერა არ მოიძებნა"
       ],
       "No microphone detected": [
-        "მიკროფონი აღმოჩენილი არაა"
+        "მიკროფონი არ მოიძებნა"
+      ],
+      "No one can use the whiteboard": [
+        "თეთრი დაფის გამოყენება არავის შეუძლია."
       ],
       "No publications": [
         "პუბლიკაციების გარეშე"
@@ -2404,19 +3717,37 @@
         "ამ მოწყობილობაზე ჩანაწერები ვერ მოიძებნა."
       ],
       "No remote participants": [
-        "დაშორებული მონაწილეების გარეშე"
+        "დისტანციური მონაწილეები არ არიან"
       ],
       "No results found": [
-        "შედეგების გარეშე"
+        "შედეგები ვერ მოიძებნა"
       ],
       "No search results": [
-        "ძებნის შედეგების გარეშე"
+        "ძიების შედეგები არ არის"
       ],
       "No speaker detected": [
-        "დინამიკები აღმოჩენილი არაა"
+        "დინამიკი არ მოიძებნა"
+      ],
+      "notify everyone here": [
+        "ყველას აქ აცნობებს"
+      ],
+      "Now using ${ first } and ${ second }.": [
+        "გამოიყენება ${ first } და ${ second }."
+      ],
+      "Now using ${ first }, ${ second } and ${ third }.": [
+        "გამოიყენება ${ first }, ${ second } და ${ third }."
+      ],
+      "Now using ${ first }.": [
+        "გამოიყენება ${ first }."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "სამუშაო ან სასწავლო ქსელში სთხოვეთ IT-ს, რომ დაუშვას ${ MEET_APP_NAME } ზარები"
       ],
       "Only meetings you created appear here": [
-        "აქ გამოჩნდება, მხოლოდ, ის შეხვედრები, რომლებიც თქვენ შექმენით"
+        "აქ გამოჩნდება მხოლოდ ის შეხვედრები, რომლებიც თქვენ შექმენით"
+      ],
+      "Open the window you want to share, then try again.": [
+        "გახსენით ფანჯარა, რომლის გაზიარებაც გსურთ, შემდეგ კი სცადეთ ხელახლა."
       ],
       "Optional": [
         "არასავალდებულო"
@@ -2424,29 +3755,68 @@
       "Other accounts": [
         "სხვა ანგარიშები"
       ],
+      "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
+        "სხვები უკვე ხედავენ თქვენს ეკრანს. თქვენი გადახედვის ჩვენებამ შეიძლება შექმნას უსასრულო სარკის ეფექტი."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "სხვები მოგისმენენ. შეგიძლიათ ნებისმიერ დროს გამორთოთ."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "სხვები გნახავენ. შეგიძლიათ ნებისმიერ დროს გამორთოთ."
+      ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
-        "ჩვენი გამჭოლად დაშიფრული შეხვედრები იცავს კონფიდენციალობას და ის სრულად უფასოა."
+        "ჩვენი ბოლოდან ბოლომდე დაშიფრული შეხვედრები იცავს კონფიდენციალურობას და აძლიერებს ნამდვილად თავისუფალ გამოხატვას."
       ],
       "Page ${ displayPage } of ${ totalPages }": [
-        "გვერდი ${ displayPage } / ${ totalPages }-დან"
+        "გვერდი ${ displayPage } / ${ totalPages }"
       ],
       "Participant": [
-        "Მონაწილე"
+        "მონაწილე"
+      ],
+      "Participant counts don’t match": [
+        "მონაწილეთა რაოდენობა არ ემთხვევა"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "მონაწილეები ოთახებზე თანაბრად ნაწილდებიან."
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "მონაწილეებს შეუძლიათ პირდაპირი სუბტიტრების ჩართვა. საკუთარი ჩართეთ ჩვენების განყოფილებაში."
+      ],
+      "Participants can’t use live captions": [
+        "მონაწილეებს არ შეუძლიათ პირდაპირი სუბტიტრების გამოყენება"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "მონაწილეები აჩვენებს, თუ ვინ არის ამჟამად დაკავშირებული. MLS წევრები აჩვენებს, თუ ვინ შედის შეხვედრის უსაფრთხოების ჯგუფში. ეს რიცხვები შეიძლება მცირე ხნით განსხვავდებოდეს, მაგრამ ეს განსხვავება მოსალოდნელზე დიდხანს გაგრძელდა."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "ჩასვით თქვენი ${ MEET_APP_NAME }-ის ბმული, რომ შეუერთდეთ დაცულ შეხვედრას"
+      ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "აპის ${ downloadLink } და დაყენება გჭირდებათ, შემდეგ კვლავ დააჭირეთ „შეერთებას“ ${ MEET_APP_NAME } აპში."
       ],
       "Please ask the owner to directly invite you to the document.": [
         "სთხოვეთ მფლობელს, პირდაპირ მოგიწვიოთ დოკუმენტზე."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
-        "საუკეთესო გამოცდილებისთვის, გთხოვთ, ჩართოთ წვდომა თქვენს ${ microphoneLinkButton }${ andString }${ cameraLinkButton }-თან."
+        "საუკეთესო გამოცდილებისთვის ჩართეთ წვდომა: ${ microphoneLinkButton }${ andString }${ cameraLinkButton }."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "ჩართეთ კამერაზე წვდომა საუკეთესო გამოცდილებისთვის."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "ჩართეთ მიკროფონზე და კამერაზე წვდომა საუკეთესო გამოცდილებისთვის."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "ჩართეთ მიკროფონზე წვდომა საუკეთესო გამოცდილებისთვის."
       ],
       "Please open the document to view it.": [
         "გახსენით დოკუმენტი, რომ ნახოთ ის."
       ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "აპის გამოყენების გასაგრძელებლად განაახლეთ ${ MEET_APP_NAME }. ${ downloadUpdate }"
+      ],
       "Please use another browser or download the file.": [
-        "სცადეთ სხვა ბრაუზერი ან ფაილი გადმოწერეთ."
+        "გამოიყენეთ სხვა ბრაუზერი ან ჩამოტვირთეთ ფაილი."
       ],
       "Please wait till your changes are synced with the server.": [
         "მოითმინეთ, მიმდინარეობს თქვენი ცვლილებების სერვერთან სინქრონიზაცია."
@@ -2458,22 +3828,25 @@
         "პრემიუმ შეხვედრა"
       ],
       "Presenting": [
-        "წარმოგიდგენთ"
+        "პრეზენტაცია"
       ],
       "Preview failed to be loaded": [
-        "მინიატურის ჩატვირთვის შეცდომა"
+        "გადახედვის ჩატვირთვა ვერ მოხერხდა"
       ],
       "Preview for this file type is currently not supported on this browser.": [
-        "ამ ფაილის მინიატურის შექმნა, ამჟამად, ამ ბრაუზერში, მხარდაჭერილი არაა."
+        "ამ ტიპის ფაილის გადახედვა ამჟამად ამ ბრაუზერში მხარდაჭერილი არ არის."
       ],
       "Preview for this file type is not supported": [
-        "ფაილის ამ ტიპისთვის მინიატურის შექმნა მხარდაჭერილი არაა"
+        "ამ ტიპის ფაილის გადახედვა მხარდაჭერილი არ არის"
       ],
       "Preview of documents is not yet supported.": [
-        "დოკუმენტების მინიატურა ჯერ მხარდაჭერილი არაა."
+        "დოკუმენტების გადახედვა ჯერ მხარდაჭერილი არაა."
+      ],
+      "Preview unavailable": [
+        "გადახედვა მიუწვდომელია"
       ],
       "privacy": [
-        "კონფიდენციალობა"
+        "კონფიდენციალურობით"
       ],
       "Public sharing of documents is not yet supported.": [
         "დოკუმენტების საჯაროდ გაზიარება ჯერ მხარდაჭერილი არაა."
@@ -2484,6 +3857,15 @@
       "Reactions": [
         "რეაქციები"
       ],
+      "Reconnected": [
+        "კავშირი აღდგა"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "ხელახალი დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტ-კავშირი და შემდეგ ხელახლა შეუერთდით."
+      ],
+      "Reconnecting…": [
+        "ხელახლა დაკავშირება…"
+      ],
       "Record your meetings": [
         "ჩაწერეთ თქვენი შეხვედრები"
       ],
@@ -2491,7 +3873,7 @@
         "ჩაწერეთ თქვენი დაუმუშავებელი კამერის არხი და წარმოების ფონის ბუნდოვნება გვერდიგვერდ. შეჩერება ჩამოტვირთავს ორსავე კლიპს."
       ],
       "Recording": [
-        "ჩანაწერი"
+        "ჩაწერა"
       ],
       "Recording deleted": [
         "ჩანაწერი წაშლილია"
@@ -2506,7 +3888,7 @@
         "ჩანაწერები ინახება ლოკალურად თქვენს ბრაუზერში. ჩამოტვირთეთ ნებისმიერი მათგანი, რომლის შენახვაც გსურთ, ისინი ავტომატურად წაიშლება 30 დღის შემდეგ."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
-        "აღდგენის ინფორმაცია დარჩება ამ მოწყობილობაზე, თუ მას ხელით არ წაშლით."
+        "აღდგენის ინფორმაცია დარჩება ამ მოწყობილობაზე, თუ არ აირჩევთ მის წაშლას."
       ],
       "Refresh audio and video tracks": [
         "აუდიო და ვიდეო ტრეკების განახლება"
@@ -2517,8 +3899,20 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "ამ გვერდის განახლება ან ${ link } პრობლემების უმრავლესობას ავტომატურად წყვეტს."
       ],
+      "Rejecting": [
+        "უარყოფა"
+      ],
       "Restore": [
         "აღდგენა"
+      ],
+      "Returning to the main room…": [
+        "მთავარ ოთახში დაბრუნება…"
+      ],
+      "Room deleted": [
+        "ოთახი წაიშალა"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "გაატარეთ პირდაპირი კამერა მორგებული ფონის პროცესორში. ატვირთეთ სურათი, რომ ფონად გამოიყენოთ."
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "დაგეგმეთ თქვენი შემდეგი შეხვედრა. შექმენით ანგარიში, რათა დაგეგმოთ შეხვედრები თქვენი კალენდრის მეშვეობით."
@@ -2535,8 +3929,32 @@
       "Select a speaker": [
         "აირჩიეთ დინამიკი"
       ],
+      "Selected camera has disconnected.": [
+        "არჩეული კამერა გაითიშა."
+      ],
+      "Selected devices have disconnected.": [
+        "არჩეული მოწყობილობები გაითიშა."
+      ],
+      "Selected microphone and camera have disconnected.": [
+        "არჩეული მიკროფონი და კამერა გაითიშა."
+      ],
+      "Selected microphone and speaker have disconnected.": [
+        "არჩეული მიკროფონი და დინამიკი გაითიშა."
+      ],
+      "Selected microphone has disconnected.": [
+        "არჩეული მიკროფონი გაითიშა."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "არჩეული დინამიკი და კამერა გაითიშა."
+      ],
+      "Selected speaker has disconnected.": [
+        "არჩეული დინამიკი გაითიშა."
+      ],
+      "Sent a file": [
+        "გაიგზავნა ფაილი"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "სერვერი მიუწვდომელია. ცოტა ხანში სცადეთ"
+        "სერვერები მიუწვდომელია. რამდენიმე წუთში ხელახლა სცადეთ."
       ],
       "Session timed out": [
         "სესიის დრო გავიდა"
@@ -2544,11 +3962,26 @@
       "Set up a permanent meeting room for your team or clients": [
         "ააწყვეთ მუდმივი შეხვედრების ოთახი თქვენი გუნდისთვის ან კლიენტებისთვის"
       ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "დააყენეთ მოწყობილობის თარიღი და დრო ავტომატურ განახლებაზე, შემდეგ სცადეთ ხელახლა."
+      ],
       "Share screen": [
         "ეკრანის გაზიარება"
       ],
+      "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
+        "გააზიარეთ ეს ბმული სხვების მოსაწვევად. მისი ნახვა ასევე ნებისმიერ დროს შეგიძლიათ მეტი ოფციის მენიუში, შეხვედრის ინფორმაციაში."
+      ],
+      "Show live captions?": [
+        "ჩავრთოთ ცოცხალი სუბტიტრები?"
+      ],
       "Sign in": [
         "შესვლა"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "ფაილების გასაზიარებლად შედით და ხელახლა შემოუერთდით ზარს"
+      ],
+      "Something went wrong. Please try again.": [
+        "მოხდა შეცდომა. სცადეთ ხელახლა."
       ],
       "Sort by": [
         "დალაგების პირობა"
@@ -2563,10 +3996,13 @@
         "ეკრანის გაზიარების შეწყვეტა"
       ],
       "Successfully deleted meeting": [
-        "შეხვედრა წარმატებით წაიშალა"
+        "შეხვედრა წაიშალა"
       ],
       "support team": [
         "მხარდაჭერის გუნდი"
+      ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "სისტემის პარამეტრები → კონფიდენციალურობა და უსაფრთხოება → ეკრანის ჩაწერა"
       ],
       "Thank you for hosting a premium meeting.": [
         "გმადლობთ პრემიუმ შეხვედრის მასპინძლობისთვის."
@@ -2574,35 +4010,80 @@
       "Thank you for joining.": [
         "მადლობა შემოერთებისთვის."
       ],
+      "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
+        "სუბტიტრების სერვისი შეხვედრის აუდიოს იყენებს. სუბტიტრები მხოლოდ თქვენთვის არის ხილული და არ ინახება."
+      ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "გადმოწერების რიცხვი მოიცავს როგორც მიმდინარე გადმოწერებს, ასევე ფაილების წინასწარ გადახედვის შემთხვევებს."
+        "ჩამოტვირთვების რიცხვი მოიცავს როგორც ფაქტობრივ ჩამოტვირთვებს, ასევე ფაილების გადახედვის შემთხვევებს."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "დაშიფრული მონაცემები ოდნავ უფრო დიდია დაშიფვრისა და ხელმოწერების ზედმეტი ხარჯის გამო, რაც უზრუნველყოფს თქვენი მონაცემების უსაფრთხოებას."
       ],
+      "The host has another meeting in progress.": [
+        "მასპინძელს სხვა შეხვედრა მიმდინარეობს."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "მასპინძელმა მოგაცილათ ამ შეხვედრიდან. თუ ეს შეცდომით მოხდა, სთხოვეთ მასპინძელს, რომ თავიდან მოგიწვიოთ."
       ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "მასპინძელი ახლა შეხვედრაში არ არის. მონაწილეთა რაოდენობა ისევ დაემთხვევა, როცა მასპინძელი შეუერთდება."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "ჰოსტმა ამ შეხვედრისთვის თეთრი დაფა გამორთო."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "შეხვედრა დასრულდება ყველა მონაწილისთვის და დაფა წაიშლება."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "თეთრი დაფა სავსეა. ახალი ფიგურების დასამატებლად წაშალეთ რამდენიმე ფიგურა."
+      ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "ამ ბრაუზერს PDF-ის გადახედვის მხარდაჭერა არ გააჩნია. გადმოწერეთ ფაილი."
+        "ამ ბრაუზერს PDF-ის გადახედვის მხარდაჭერა არ გააჩნია. ჩამოტვირთეთ ფაილი."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "ეს ბრაუზერი არ უჭერს მხარს ბოლოდან ბოლომდე დაშიფვრას, რომელსაც ${ MEET_APP_NAME } ყოველი შეხვედრის დასაცავად იყენებს."
       ],
       "This conversation started before you joined.": [
         "ეს მიმოწერა თქვენს შემოერთებამდე დაიწყო."
       ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "ფაილი აღემატება ${ limit } ლიმიტს და მისი ჩამოტვირთვა ზარზე ვერ მოხერხდება."
+      ],
       "This file is too large to preview": [
-        "მინიატურისთვის ეს ფაილი მეტისმეტად დიდია"
+        "ეს ფაილი ძალიან დიდია გადახედვისთვის"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "ეს არის ბოლოდან ბოლომდე დაშიფრული ჩატი ეფემერული შეტყობინებებით, რომლებიც ქრება ზარის დასრულებისას."
       ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "ეს ძალიან დიდია დაფაზე დასამატებლად. სცადეთ ერთჯერადად ნაკლების დამატება."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "ეს ბმული ახალ ჩანართში გაიხსნება. გააგრძელეთ მხოლოდ მაშინ, თუ საიტს ენდობით."
+      ],
+      "This meeting has a time limit. This call will disconnect soon.": [
+        "ამ შეხვედრას დროის შეზღუდვა აქვს. ზარი მალე გაითიშება."
+      ],
+      "This meeting has a waiting room": [
+        "ამ შეხვედრას მოლოდინის ოთახი აქვს"
+      ],
       "This meeting is being recorded": [
         "ეს შეხვედრა იწერება"
       ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "ამ შეხვედრას სჭირდება ${ MEET_APP_NAME }-ის უახლესი ვერსია. გადატვირთეთ გვერდი და სცადეთ ხელახლა. თუ ეს არ დაგეხმარათ, სთხოვეთ ორგანიზატორს შეხვედრის დასრულება და ხელახლა დაწყება."
+      ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "ამ შეხვედრამ მიაღწია უფასო პაკეტის დროის ლიმიტს. განაახლეთ პაკეტი, რათა მომავალ ზარებზე გაზარდოთ თქვენი შეხვედრის ხანგრძლივობა."
+        "ამ შეხვედრამ მიაღწია Free პაკეტის დროის ლიმიტს. განაახლეთ პაკეტი, რათა მომავალ ზარებზე გაზარდოთ შეხვედრის ხანგრძლივობა."
+      ],
+      "This meeting reached the time limit.": [
+        "ამ შეხვედრამ დროის ლიმიტს მიაღწია."
       ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
-        "ეს ჩანაწერი სამუდამოდ წაიშლება ამ მოწყობილობიდან. ამ ქმედების დაბრუნება შეუძლებელია."
+        "ეს ჩანაწერი სამუდამოდ წაიშლება ამ მოწყობილობიდან. ამ მოქმედების გაუქმება შეუძლებელია."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "ეს ჩვეულებრივ კავშირის დაკარგვას ნიშნავს. თავისით უნდა გასწორდეს."
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
         "ეს დაასრულებს შეხვედრას ყველა მონაწილისთვის და შეწყვეტს თქვენი ეკრანის გაზიარებას."
@@ -2613,11 +4094,23 @@
       "This will sign you out of all accounts currently logged in.": [
         "ეს გამოგიყვანთ ყველა ანგარიშიდან, სადაც შესული ბრძანდებით."
       ],
+      "Time is up for ${ meetingName }": [
+        "${ meetingName }: დრო ამოიწურა"
+      ],
       "To create a room, you'll need **a free ${ BRAND_NAME } Account** so we can save the room. This only takes a few seconds.": [
         "ოთახის შესაქმნელად დაგჭირდებათ **უფასო ${ BRAND_NAME } ანგარიში**, რათა შევძლოთ ოთახის შენახვა. ამას მხოლოდ რამდენიმე წამი სჭირდება."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "სპამისაგან თავდასაცავად გთხოვთ, დაამტკიცოთ, რომ ადამიანი ხართ."
+        "სპამთან და ბოროტად გამოყენებასთან ბრძოლისთვის დაადასტურეთ, რომ ადამიანი ხართ."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "ანგარიშის უსაფრთხოების შესანარჩუნებლად, გაგრძელებამდე დაადასტურეთ, რომ ნამდვილად თქვენ ხართ."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "შესაერთებლად გამოიყენეთ სხვა ბრაუზერი ან მოწყობილობა, ან ${ MEET_APP_NAME } აპი ტელეფონზე."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "გადასაადგილებლად გადაათრიეთ ხელის ხელსაწყოთი ან გადათრევისას დააჭირეთ Space-ს"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "ღონისძიების დასაგეგმად დაგჭირდებათ **უფასო ${ BRAND_NAME } ანგარიში**, რათა შევძლოთ ღონისძიების შენახვა. ამას მხოლოდ რამდენიმე წამი სჭირდება."
@@ -2631,11 +4124,26 @@
       "Tomorrow — ${ absoluteDate }": [
         "ხვალ — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "სცადეთ სხვა ქსელი, მაგალითად, ტელეფონის ცხელი წერტილი"
+      ],
+      "Try these:": [
+        "სცადეთ ეს:"
+      ],
+      "Turn off any VPN or proxy": [
+        "გამორთეთ ნებისმიერი VPN ან პროქსი"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "გამორთეთ ბრაუზერის გაფართოებები, მაგალითად, რეკლამების ბლოკირებლები"
+      ],
       "Turn off camera": [
         "კამერის გამორთვა"
       ],
       "Turn on camera": [
         "კამერის ჩართვა"
+      ],
+      "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
+        "ჩართეთ Firefox: ${ settingsPath }. შემდეგ გადატვირთეთ Firefox და კვლავ შეუერთდით ზარს."
       ],
       "unlimited meeting": [
         "შეხვედრების შეუზღუდავი რაოდენობა"
@@ -2650,52 +4158,94 @@
         "შეუნახავი ცვლილებები"
       ],
       "Unsupported file": [
-        "ფაილის მხარდაჭერა არ არსებობს"
+        "მხარდაუჭერელი ფაილი"
       ],
       "Upgrade to record your meetings locally.": [
         "განაახლეთ პაკეტი თქვენი შეხვედრების ლოკალურად ჩასაწერად."
       ],
       "Upgrade to remove the 1-hour limit and skip the countdown. Enjoy meetings up to 24 hours.": [
-        "ასწიეთ სატარიფო გეგმა 1-საათიანი ლიმიტის მოსაცილებლად და ამ ათვლის გამოსატოვებლად. ისიამოვნეთ 24 საათამდე შეხვედრის დროით."
+        "განაახლეთ პაკეტი, რომ ამოშალოთ 1-საათიანი ლიმიტი და გამოტოვოთ ათვლა. ისიამოვნეთ 24 საათამდე შეხვედრის დროით."
+      ],
+      "Upload an image to preview it as the background.": [
+        "ატვირთეთ სურათი, რომ ფონად გადახედოთ."
       ],
       "View ": [
         "ნახვა "
+      ],
+      "Virtual background initializing": [
+        "ვირტუალური ფონი ინიციალიზდება"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "დაელოდეთ რამდენიმე წუთს, შესაძლოა, პრობლემა ჩვენს მხარესაა"
+      ],
+      "Waiting for speech…": [
+        "ველოდებით მეტყველებას…"
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "მასპინძლის მიერ შემოშვების მოლოდინში ხართ. მასპინძელს აცნობეს, რომ ელოდებით."
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "ველოდებით მასპინძელს, რომ დაიწყოს. შეხვედრას შეუერთდებით, როცა მასპინძელი შეხვედრას დაიწყებს და შემოგიშვებთ."
+      ],
+      "Waiting since ${ receivedTime }": [
+        "ლოდინის დაწყება: ${ receivedTime }"
       ],
       "Warning": [
         "გაფრთხილება"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "შემოწმების ახალი კოდი გაიგზავნება ${ strong }-ზე"
+        "ახალ დამოწმების კოდს გავაგზავნით: ${ strong }"
       ],
       "Week": [
         "კვირა"
       ],
       "Would you like to delete this event?": [
-        "გნებავთ ამ მოვლენის წაშლა?"
+        "გნებავთ ამ ღონისძიების წაშლა?"
       ],
       "Would you like to delete this room?": [
         "გნებავთ ამ ოთახის წაშლა?"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "გნებავთ შემოწმების ახალი კოდის მიღება, თუ შემოწმების ალტერნატიულ მეთოდს გამოიყენებთ?"
+        "გნებავთ ახალი დამოწმების კოდი მიიღოთ ან ალტერნატიული დამოწმების მეთოდი გამოიყენოთ?"
       ],
       "Would you like to receive a new verification code?": [
-        "გნებავთ შემოწმების ახალი კოდის მიღება?"
+        "გნებავთ ახალი დამოწმების კოდი მიიღოთ?"
       ],
       "Yesterday — ${ absoluteDate }": [
         "გუშინ — ${ absoluteDate }"
       ],
+      "You": [
+        "თქვენ"
+      ],
       "You are almost there": [
         "თითქმის მზად ბრძანდებით"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "ხელახლა დაკავშირების შემდეგ შეხვედრა ყველასთვის შეგიძლიათ დაასრულოთ."
+      ],
       "You can now return to the application to continue": [
-        "ახლა გასაგრძელებლად შეგიძლიათ, აპლიკაციაზე დაბრუნდეთ"
+        "გაგრძელებისთვის შეგიძლიათ აპლიკაციაში დაბრუნდეთ."
+      ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "შეგიძლიათ შეინახოთ მაქსიმუმ ${ max } საკუთარი ფონი."
+      ],
+      "You have too many meetings in progress": [
+        "ძალიან ბევრი შეხვედრა გაქვთ მიმდინარე"
+      ],
+      "You joined": [
+        "შემოუერთდით"
+      ],
+      "You left ${ meetingName }": [
+        "თქვენ დატოვეთ ${ meetingName }"
       ],
       "You left the meeting": [
         "თქვენ დატოვეთ შეხვედრა"
       ],
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
         "ამ ფუნქციისთვის გჭირდებათ ფასიანი ${ MEET_SHORT_APP_NAME } ან Workspace პაკეტი. განახლებისთვის დაუკავშირდით თქვენი ორგანიზაციის ადმინისტრატორს."
+      ],
+      "You were removed from ${ meetingName }": [
+        "თქვენ ამოგიღეს შეხვედრიდან: ${ meetingName }"
       ],
       "You were removed from the meeting": [
         "თქვენ მოგაცილეს შეხვედრიდან"
@@ -2704,34 +4254,144 @@
         "თქვენ დატოვებთ შეხვედრას. სხვები გააგრძელებენ."
       ],
       "You've been invited to join a secure meeting. Confirm your name and click below to enter.": [
-        "მოგიწვიეს უსაფრთხო შეხვედრაზე. დაადასტურეთ თქვენი სახელი და დააჭირეთ ქვემოთ შესასვლელად."
+        "მოგიწვიეს უსაფრთხო შეხვედრაზე. დაადასტურეთ თქვენი სახელი და შესასვლელად დააჭირეთ ქვემოთ მოცემულ ღილაკს."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "თქვენი ${ BRAND_NAME }-ის ანგარიში ამჟამად შეჩერებულია. 28 დღის შემდეგ ელფოსტებს ვეღარ მიიღებთ, დისკიდან გაზიარებული ბმულები დაიბლოკება და ახალ ფაილებს ვეღარ ატვირთავათ. ჩვენი სერვისების მოხმარების გასაგრძელებლად საჭიროა, გადაიხადოთ ყველა ვადაგადაცილებული ინვოისი."
+        "თქვენი ${ BRAND_NAME }-ის ანგარიში ამჟამად შეჩერებულია. 28 დღის შემდეგ ელფოსტებს ვეღარ მიიღებთ, დისკიდან გაზიარებული ბმულები დაიბლოკება და ახალ ფაილებს ვეღარ ატვირთავთ. ჩვენი სერვისების მოხმარების გასაგრძელებლად საჭიროა, გადაიხადოთ ყველა ვადაგადაცილებული ინვოისი."
       ],
       "Your always available meeting room": [
         "თქვენი მუდამ ხელმისაწვდომი შეხვედრების ოთახი"
       ],
+      "Your camera is still starting": [
+        "კამერა ჯერ კიდევ ირთვება."
+      ],
       "Your email will only be used for this one-time verification.": [
-        "თქვენი ელფოსტა, მხოლოდ, ერთხელ შესამოწმებლად იქნება გამოყენებული."
+        "თქვენი ელფოსტა მხოლოდ ამ ერთჯერადი დამოწმებისთვის იქნება გამოყენებული."
       ],
       "Your meeting is ready": [
-        "თქვენი შეხვედრა მზადაა"
+        "შეხვედრა მზადაა"
+      ],
+      "Your microphone is still starting": [
+        "მიკროფონი ჯერ კიდევ ირთვება."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "თქვენი ტელეფონის ნომერი, მხოლოდ, ერთხელ, შესამოწმებლად იქნება გამოყენებული."
+        "თქვენი ტელეფონის ნომერი მხოლოდ ამ ერთჯერადი დამოწმებისთვის იქნება გამოყენებული."
+      ],
+      "You’re here": [
+        "თქვენ აქ ხართ"
+      ],
+      "You’re in ${ roomLabel }": [
+        "იმყოფებით: ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "ეკრანს აზიარებთ"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "შეხვედრაში ბოლო მონაწილე ხართ. გასვლისას დაფა წაიშლება."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "თქვენ ხართ ბოლო, ვისაც დაფა აქვს. გასვლისას ის წაიშლება."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "წაშლა"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ან ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "ისარი"
+      ],
+      "Delete": [
+        "წაშლა"
+      ],
+      "Diamond": [
+        "რომბი"
+      ],
+      "Draw": [
+        "ხატვა"
+      ],
+      "Ellipse": [
+        "ელიფსი"
+      ],
+      "Eraser": [
+        "საშლელი"
+      ],
+      "Frame tool": [
+        "ჩარჩოს ხელსაწყო"
+      ],
+      "Hand": [
+        "ხელი"
+      ],
+      "Laser pointer": [
+        "ლაზერული მაჩვენებელი"
+      ],
+      "Line": [
+        "ხაზი"
+      ],
+      "Rectangle": [
+        "მართკუთხედი"
+      ],
+      "Redo": [
+        "გამეორება"
+      ],
+      "Select all": [
+        "ყველას არჩევა"
+      ],
+      "Selection": [
+        "მონიშვნა"
+      ],
+      "Text": [
+        "ტექსტი"
+      ],
+      "Undo": [
+        "დაბრუნება"
+      ],
+      "Zoom in": [
+        "მასშტაბის გაზრდა"
+      ],
+      "Zoom out": [
+        "მასშტაბის შემცირება"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "მოქმედებები"
+      ],
+      "Tools": [
+        "ხელსაწყოები"
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } ანგარიშის პაროლი"
+      ],
       "${ BRAND_NAME } username": [
-        "${ BRAND_NAME }-ის მომხმარებელი"
+        "${ BRAND_NAME } მომხმარებლის სახელი"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } სიმბოლო"
       ],
       "${ numberOfStars } star": [
         "${ numberOfStars } ვარსკვლავი",
         "${ numberOfStars } ვარსკვლავი"
       ],
       "Add optional details": [
-        "დაამატეთ დამატებითი დეტალები"
+        "დაამატეთ არასავალდებულო დეტალები"
       ],
       "Add to calendar": [
         "კალენდარში დამატება"
@@ -2739,20 +4399,50 @@
       "Advanced mode": [
         "გაფართოებული რეჟიმი"
       ],
+      "Agent": [
+        "აგენტი"
+      ],
+      "Allow participants to return to the main room": [
+        "მონაწილეებს მთავარ ოთახში დაბრუნების ნების დართვა"
+      ],
       "Anyone with the link can join": [
         "შემოსვლა შეუძლია ყველას, ვისაც აქვს ბმული"
       ],
+      "Assignment": [
+        "განაწილება"
+      ],
       "Attach screenshot(s)": [
-        "ეკრანის ანაბეჭდ(ებ)-ის მიბმა"
+        "ეკრანის ანაბეჭდ(ებ)ის მიბმა"
       ],
       "Audio": [
         "აუდიო"
       ],
+      "Audio: ${ microphoneLabel }": [
+        "აუდიო: ${ microphoneLabel }"
+      ],
       "Authenticator app": [
-        "ავთენტიკატორი აპი"
+        "აუტენტიფიკატორი აპლიკაცია"
+      ],
+      "Auto-detect": [
+        "ავტომატური ამოცნობა"
+      ],
+      "Automatic": [
+        "ავტომატური"
+      ],
+      "Automatic picture-in-picture": [
+        "ავტომატური სურათი-სურათში"
+      ],
+      "Beach landscape background": [
+        "პლაჟის პეიზაჟის ფონი"
       ],
       "Blurred (next)": [
         "დაბინდული (შემდეგი)"
+      ],
+      "Blurred office background": [
+        "გაბუნდოვნებული ოფისის ფონი"
+      ],
+      "Breakout room": [
+        "ბრეიკაუტ ოთახი"
       ],
       "Browser": [
         "ბრაუზერი"
@@ -2766,8 +4456,14 @@
       "Category": [
         "კატეგორია"
       ],
+      "Client": [
+        "კლიენტი"
+      ],
+      "Client version": [
+        "კლიენტის ვერსია"
+      ],
       "Code is 6 digits without spaces": [
-        "კოდი წარმოადგენს 6 ციფრს გამოტოვებების გარეშე"
+        "კოდი 6 ციფრისგან შედგება, ინტერვალების გარეშე."
       ],
       "Connection Quality": [
         "კავშირის ხარისხი"
@@ -2782,7 +4478,13 @@
         "შეხვედრის შექმნის პარამეტრები"
       ],
       "Created": [
-        "შექმნილია"
+        "შექმნილი"
+      ],
+      "Dark ${ BRAND_NAME } background": [
+        "მუქი ${ BRAND_NAME } ფონი"
+      ],
+      "Debug": [
+        "გამართვა"
       ],
       "Delete": [
         "წაშლა"
@@ -2791,13 +4493,19 @@
         "აღდგენის ინფორმაციის წაშლა."
       ],
       "Disabled": [
-        "გათიშული"
+        "გამორთული"
       ],
       "Does not repeat": [
         "არ მეორდება"
       ],
+      "Don’t show this message again": [
+        "ამ შეტყობინების ხელახლა არ ჩვენება"
+      ],
       "Download .ics": [
-        ".ics-ის გადმოწერა"
+        "ჩამოტვირთვა .ics"
+      ],
+      "Downloading ${ attachment.name }": [
+        "მიმდინარეობს ჩამოტვირთვა: ${ attachment.name }"
       ],
       "Email address": [
         "ელფოსტის მისამართი"
@@ -2835,6 +4543,12 @@
       "Every year": [
         "ყოველ წელს"
       ],
+      "everyone": [
+        "ყველა"
+      ],
+      "Fill": [
+        "შევსება"
+      ],
       "Google Calendar": [
         "Google Calendar"
       ],
@@ -2845,10 +4559,13 @@
         "როგორი იყო ზარის ხარისხი?"
       ],
       "Identity": [
-        "იდენტიფიკატორი"
+        "იდენტობა"
+      ],
+      "Image": [
+        "სურათი"
       ],
       "Include application logs in bug report": [
-        "აპლიკაციის ჟურნალის ჩასმა შეცდომის ანგარიშში"
+        "აპლიკაციის ჟურნალების ჩართვა ხარვეზის ანგარიშში"
       ],
       "Last used": [
         "ბოლოს გამოყენებული"
@@ -2856,8 +4573,29 @@
       "Leave meeting options": [
         "შეხვედრიდან გასვლის პარამეტრები"
       ],
+      "Let our AI help with this request": [
+        "ნება მიეცით ჩვენს AI-ს ამ მოთხოვნაში დახმარებისთვის"
+      ],
+      "Library background": [
+        "ბიბლიოთეკის ფონი"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "ღია ${ BRAND_NAME } ფონი"
+      ],
+      "Live caption agent": [
+        "პირდაპირი ტიტრების აგენტი"
+      ],
+      "Live captions": [
+        "პირდაპირი სუბტიტრები"
+      ],
+      "Main room": [
+        "მთავარი ოთახი"
+      ],
       "Manage recordings": [
         "ჩანაწერების მართვა"
+      ],
+      "Manual": [
+        "ხელით"
       ],
       "Meeting ID": [
         "შეხვედრის ID"
@@ -2865,8 +4603,14 @@
       "Meeting link": [
         "შეხვედრის ბმული"
       ],
+      "Mention a participant": [
+        "მონაწილის ხსენება"
+      ],
       "Message": [
         "შეტყობინება"
+      ],
+      "Message to all rooms": [
+        "შეტყობინება ყველა ოთახისთვის"
       ],
       "Microphone Active": [
         "მიკროფონი აქტიურია"
@@ -2877,11 +4621,17 @@
       "More options": [
         "მეტი პარამეტრი"
       ],
+      "Mountain landscape background": [
+        "მთის პეიზაჟის ფონი"
+      ],
       "Muted": [
         "დადუმებულია"
       ],
       "Name": [
         "სახელი"
+      ],
+      "Number of rooms": [
+        "ოთახების რაოდენობა"
       ],
       "Operating system": [
         "ოპერაციული სისტემა"
@@ -2890,10 +4640,10 @@
         "ოპერაციული სისტემის ვერსია"
       ],
       "Outlook Calendar": [
-        "Outlook-ის კალენდარი"
+        "Outlook Calendar"
       ],
       "Participant controls": [
-        "მონაწილეთა კონტროლი"
+        "მონაწილის კონტროლი"
       ],
       "Participants join after you approve them": [
         "მონაწილეები შემოუერთდებიან მას შემდეგ, რაც დაამტკიცებთ მათ"
@@ -2901,20 +4651,35 @@
       "Phone number": [
         "ტელეფონის ნომერი"
       ],
+      "Preview": [
+        "გადახედვა"
+      ],
       "Raw": [
         "დაუმუშავებელი"
       ],
+      "Reaction picker": [
+        "რეაქციის ამრჩევი"
+      ],
+      "Reactions": [
+        "რეაქციები"
+      ],
       "Remember my name on this device": [
-        "დაიმახსოვრე ჩემი სახელი ამ მოწყობილობაზე"
+        "დაიმახსოვრეთ ჩემი სახელი ამ მოწყობილობაზე"
       ],
       "Repeat event": [
-        "მოვლენის გამეორება"
+        "ღონისძიების გამეორება"
       ],
       "Reply": [
         "პასუხის გაცემა"
       ],
       "Reveal password": [
         "პაროლის ჩვენება"
+      ],
+      "Room ${ roomNumber }": [
+        "ოთახი ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "${ roomNumber } ოთახის სახელი"
       ],
       "Save my name on this device": [
         "ჩემი სახელის შენახვა ამ მოწყობილობაზე"
@@ -2925,6 +4690,9 @@
       "Screen share": [
         "ეკრანის გაზიარება"
       ],
+      "Scrollable content": [
+        "გადახვევადი შიგთავსი"
+      ],
       "Selected Camera": [
         "არჩეული კამერა"
       ],
@@ -2933,6 +4701,9 @@
       ],
       "Selected Speaker": [
         "არჩეული დინამიკი"
+      ],
+      "Spoken language": [
+        "სალაპარაკო ენა"
       ],
       "Start date": [
         "საწყისი თარიღი"
@@ -2946,8 +4717,20 @@
       "System information": [
         "სისტემის ინფორმაცია"
       ],
+      "Timer in minutes": [
+        "ტაიმერი წუთებში"
+      ],
       "Track SID": [
-        "SID-ის მიდევნება"
+        "ტრეკის SID"
+      ],
+      "unknown": [
+        "უცნობი"
+      ],
+      "Uploaded image": [
+        "ატვირთული სურათი"
+      ],
+      "Uploading ${ file.name }": [
+        "${ file.name } იტვირთება"
       ],
       "Use live camera feed": [
         "კამერის პირდაპირი არხის გამოყენება"
@@ -2955,17 +4738,29 @@
       "Use simple selfie segmentation": [
         "მარტივი სელფის სეგმენტაციის გამოყენება"
       ],
+      "Use waiting room with a paid plan": [
+        "მოლოდინის ოთახი ფასიან პაკეტს მოითხოვს"
+      ],
       "Verification code": [
-        "შემოწმების კოდი"
+        "დამოწმების კოდი"
       ],
       "Video": [
         "ვიდეო"
       ],
+      "Video: ${ cameraLabel }": [
+        "ვიდეო: ${ cameraLabel }"
+      ],
       "What happened?": [
         "რა მოხდა?"
       ],
+      "Whiteboard": [
+        "დაფა"
+      ],
+      "Whiteboard menu": [
+        "დაფის მენიუ"
+      ],
       "Your password (admin)": [
-        "თქვენი პაროლი (admin)"
+        "თქვენი პაროლი (ადმინისტრატორი)"
       ],
       "Your password (trusted contact)": [
         "თქვენი პაროლი (სანდო კონტაქტი)"
@@ -2975,14 +4770,17 @@
       "clearing your browser cache": [
         "ბრაუზერის ქეშის გასუფთავება"
       ],
+      "download": [
+        "ჩამოტვირთვა"
+      ],
       "Learn more": [
         "გაიგეთ მეტი"
       ],
       "privacy policy": [
-        "კონფიდენციალობის პოლიტიკა"
+        "კონფიდენციალურობის პოლიტიკა"
       ],
       "Request an invite": [
-        "მოსაწვევის მოთხოვნა"
+        "მოითხოვეთ მოწვევა"
       ],
       "Sign in": [
         "შესვლა"
@@ -2994,6 +4792,110 @@
         "რა არის ეს?"
       ]
     },
+    "Lumo emoji name": {
+      "Alert": [
+        "გაფრთხილება"
+      ],
+      "Browse folders": [
+        "საქაღალდეების დათვალიერება"
+      ],
+      "Cash": [
+        "ნაღდი ფული"
+      ],
+      "Celebrate": [
+        "ზეიმი"
+      ],
+      "Cheers": [
+        "გაუმარჯოს"
+      ],
+      "Chef's kiss": [
+        "შესანიშნავია"
+      ],
+      "Coffee": [
+        "ყავა"
+      ],
+      "Cowboy": [
+        "კოვბოი"
+      ],
+      "Encrypt": [
+        "დაშიფვრა"
+      ],
+      "Gaming": [
+        "გეიმინგი"
+      ],
+      "Halo": [
+        "ჰალო"
+      ],
+      "Happy": [
+        "ბედნიერი"
+      ],
+      "Love": [
+        "სიყვარული"
+      ],
+      "Mild panic": [
+        "მსუბუქი პანიკა"
+      ],
+      "Mind blown": [
+        "გონება აფეთქდა"
+      ],
+      "Nine lives": [
+        "ცხრა სიცოცხლე"
+      ],
+      "Party": [
+        "წვეულება"
+      ],
+      "Perk": [
+        "ბონუსი"
+      ],
+      "Popcorn": [
+        "პოპკორნი"
+      ],
+      "Rocket": [
+        "რაკეტა"
+      ],
+      "Sad": [
+        "სევდიანი"
+      ],
+      "Schrödinger in a box": [
+        "შრედინგერი ყუთში"
+      ],
+      "Schrödinger out of the box": [
+        "შრედინგერი ყუთიდან"
+      ],
+      "Search": [
+        "ძიება"
+      ],
+      "Sit": [
+        "ჯდომა"
+      ],
+      "Slay": [
+        "მოკალი"
+      ],
+      "Sleepy": [
+        "მთვლემარე"
+      ],
+      "Sweep": [
+        "წმენდა"
+      ],
+      "Thank you": [
+        "მადლობა"
+      ],
+      "Think": [
+        "ფიქრი"
+      ],
+      "This is fine": [
+        "ყველაფერი რიგზეა"
+      ],
+      "Watch left": [
+        "მარცხნივ ყურება"
+      ],
+      "Watch right": [
+        "მარჯვნივ ყურება"
+      ],
+      "Write": [
+        "წერა"
+      ]
+    },
     "meet": {
       "Create and copy link": [
         "შექმნა და ბმულის კოპირება"
@@ -3002,7 +4904,7 @@
         "ახალი ოთახის შექმნა"
       ],
       "Meeting rooms can be used at any time": [
-        "სასაუბრო ოთახებით სარგებლობა ნებისმიერ დროსაა შესაძლებელი"
+        "შეხვედრის ოთახებით სარგებლობა ნებისმიერ დროსაა შესაძლებელი"
       ],
       "Save and copy link": [
         "შენახვა და ბმულის კოპირება"
@@ -3021,6 +4923,72 @@
         "შეხვედრაზე დარჩენა"
       ]
     },
+    "Meeting schedule": {
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } და ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } – ${ endDateLabel }, ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } – ${ endTimeLabel }"
+      ],
+      "Repeats daily": [
+        "მეორდება ყოველდღე"
+      ],
+      "Repeats every ${ interval } day": [
+        "მეორდება ყოველ ${ interval } დღეში",
+        "მეორდება ყოველ ${ interval } დღეში"
+      ],
+      "Repeats every ${ interval } month on the ${ ordinalDay }": [
+        "მეორდება ყოველ ${ interval } თვეში, ${ ordinalDay } რიცხვში",
+        "მეორდება ყოველ ${ interval } თვეში, ${ ordinalDay } რიცხვში"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "მეორდება ყოველ ${ interval } კვირაში: ${ weekdayName }",
+        "მეორდება ყოველ ${ interval } კვირაში: ${ weekdayName }"
+      ],
+      "Repeats every ${ interval } year on ${ monthDay }": [
+        "მეორდება ყოველ ${ interval } წელს: ${ monthDay }",
+        "მეორდება ყოველ ${ interval } წელს: ${ monthDay }"
+      ],
+      "Repeats every ${ weekdayName }": [
+        "მეორდება ყოველ კვირას: ${ weekdayName }"
+      ],
+      "Repeats every weekday": [
+        "მეორდება ყოველ სამუშაო დღეს"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "მეორდება ყოველწლიურად, ${ monthDay }"
+      ],
+      "Repeats monthly": [
+        "მეორდება ყოველთვიურად"
+      ],
+      "Repeats on the ${ ordinalDay } of each month": [
+        "მეორდება ყოველი თვის ${ ordinalDay } რიცხვში"
+      ],
+      "Repeats weekly": [
+        "მეორდება ყოველკვირეულად"
+      ],
+      "Repeats yearly": [
+        "მეორდება ყოველწლიურად"
+      ],
+      "Today · ${ monthDay }": [
+        "დღეს · ${ monthDay }"
+      ],
+      "Tomorrow · ${ monthDay }": [
+        "ხვალ · ${ monthDay }"
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "მეორდება ყოველ ${ interval } კვირაში: ${ weekdayList }",
+        "მეორდება ყოველ ${ interval } კვირაში: ${ weekdayList }"
+      ],
+      "Repeats every ${ weekdayList }": [
+        "მეორდება ყოველ ${ weekdayList }"
+      ]
+    },
     "Notification": {
       "Coming soon": [
         "სულ მალე"
@@ -3029,13 +4997,22 @@
         "დაკოპირდა გაცვლის ბუფერში"
       ],
       "Link copied to clipboard": [
-        "ბმული კოპირებულია ბუფერში"
+        "ბმული კოპირებულია გაცვლის ბუფერში"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "ბმული ვერ დაკოპირდა. დააკოპირეთ ის ჩემი ოთახებიდან."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "ოთახი შეიქმნა, მაგრამ ბმული ვერ დაკოპირდა. დააკოპირეთ ის „ჩემი ოთახებიდან“."
       ],
       "Room name updated": [
         "ოთახის სახელი განახლდა"
       ],
       "Successfully rotated your personal meeting": [
-        "თქვენი პირადი შეხვედრის განახლება წარმატებული"
+        "პირადი შეხვედრა განახლდა"
+      ],
+      "Thanks! Your feedback has been submitted.": [
+        "მადლობა! თქვენი უკუკავშირი გაიგზავნა."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -3044,6 +5021,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "ყოველთვის"
+      ],
       "Audio was breaking up": [
         "ხმა წყდებოდა"
       ],
@@ -3051,7 +5031,7 @@
         "სხვების არ მესმოდა"
       ],
       "I couldn't present ": [
-        "მე ვერ წარმოგიდგინეთ "
+        "მე ვერ წარმოვადგინე "
       ],
       "I couldn't see others' video": [
         "სხვების ვიდეოს ვერ ვხედავდი"
@@ -3059,8 +5039,11 @@
       "I couldn't see the presentation": [
         "ვერ ვხედავდი პრეზენტაციას"
       ],
+      "Never": [
+        "არასდროს"
+      ],
       "Others couldn't hear me": [
-        "სხვებს არ ესმოდათ ჩემი"
+        "სხვებს არ ესმოდათ ჩემი ხმა"
       ],
       "Others couldn't see my video": [
         "სხვები ვერ ხედავდნენ ჩემს ვიდეოს"
@@ -3070,23 +5053,29 @@
       ],
       "Video quality was poor": [
         "ვიდეოს ხარისხი იყო ცუდი"
+      ],
+      "When I share my screen": [
+        "როცა ჩემს ეკრანს ვაზიარებ"
+      ],
+      "When I switch tabs": [
+        "როცა ჩანართს ვცვლი"
       ]
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "არა-კონფიდენციალური მომხმარებლები შეიძლება, ადმინისტრატორამდე ასწიოთ, თუ მათ გასაღებები მორგებული აქვთ"
+        "არაპირადი მომხმარებლების ადმინისტრატორებად დაწინაურება შესაძლებელია, როცა მათ გასაღებები დაყენებული აქვთ."
       ],
       "Organization key does not exist.": [
         "ორგანიზაციის გასაღები არ არსებობს."
       ],
       "Organization key must be activated to give admin privileges": [
-        "ადმინისტრატორის უფლებების მისაცემად, ორგანიზაციის გასაღები აუცილებლად გააქტივებული უნდა იყოს"
+        "ადმინისტრატორის პრივილეგიების მისაცემად ორგანიზაციის გასაღები უნდა იყოს გააქტიურებული."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "წვდომა აკრძალულია. ადმინისტრატორის პრივილეგიები შეზღუდულია."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "კონფიდენციალურ მომხმარებლებს შეგიძლიათ, ადმინისტრატორის უფლებები მიანიჭოთ, როცა სისტემაში პირველად შევლენ"
+        "პირადი მომხმარებლების ადმინისტრატორად დაწინაურება შესაძლებელია, როცა ისინი პირველად შევლენ."
       ],
       "The organization key must be activated first.": [
         "ჯერ საჭიროა ორგანიზაციის გასაღების აქტივაცია."
@@ -3095,7 +5084,7 @@
         "ახალი ორგანიზაციის გასაღების გენერაციამდე ყველა ჯგუფი უნდა წაშალოთ"
       ],
       "You must privatize all users before generating a new organization key": [
-        "ორგანიზაციის ახალი გასაღების გენერაციამდე საჭიროა ყველა მომხმარებლის პრივატიაზაცია"
+        "ორგანიზაციის ახალი გასაღების გენერაციამდე ყველა მომხმარებელი უნდა გაპირადდეს."
       ],
       "You need access to the organization key to perform this operation.": [
         "ოპერაციის შესასრულებლად ორგანიზაციის გასაღებთან წვდომა გჭირდებათ."
@@ -3105,11 +5094,17 @@
       "A way to contact you": [
         "თქვენთან დაკავშირების საშუალება"
       ],
+      "Add a caption...": [
+        "დაამატეთ წარწერა..."
+      ],
       "E.g., ": [
         "მაგ. "
       ],
       "Enter time": [
         "შეიყვანეთ დრო"
+      ],
+      "Enter your name to join": [
+        "შეიყვანეთ სახელი შესაერთებლად"
       ],
       "Find...": [
         "ძებნა..."
@@ -3127,7 +5122,7 @@
         "აღწერეთ პრობლემა და დაურთეთ შეცდომის ნებისმიერი შეტყობინება"
       ],
       "Reply...": [
-        "პასუხი..."
+        "პასუხის გაცემა..."
       ],
       "Room name, e.g. team sync, project update, etc": [
         "ოთახის სახელი, მაგ. გუნდური სინქრონიზაცია, პროექტის განახლება და ა.შ"
@@ -3136,19 +5131,42 @@
         "დაგეგმვა ${ CALENDAR_APP_NAME }-ში"
       ],
       "Search": [
-        "ძებნა"
+        "ძიება"
       ],
       "Select": [
         "აირჩიეთ"
       ],
       "Share more details": [
-        "გაზიარების მეტი დეტალის ჩვენება"
+        "გააზიარეთ მეტი დეტალი"
       ],
       "Type an encrypted message...": [
         "აკრიფეთ დაშიფრული შეტყობინება..."
       ]
     },
+    "Property": {
+      "attributes": [
+        "ატრიბუტები"
+      ],
+      "content key": [
+        "კონტენტის გასაღები"
+      ],
+      "hash key": [
+        "ჰეშის გასაღები"
+      ],
+      "key": [
+        "გასაღები"
+      ],
+      "membership": [
+        "წევრობა"
+      ],
+      "name": [
+        "სახელი"
+      ]
+    },
     "Role": {
+      "Organization Admin": [
+        "ორგანიზაციის ადმინისტრატორი"
+      ],
       "Security Admin": [
         "უსაფრთხოების ადმინისტრატორი"
       ],
@@ -3163,12 +5181,12 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "შესვლა წარმატებით არ დასრულდა."
+        "შესვლა ვერ დასრულდა."
       ]
     },
     "Select search results": {
       "No results found": [
-        "შედეგების გარეშე"
+        "შედეგი ვერ მოიძებნა"
       ]
     },
     "session_recovery:sign_out:action": {
@@ -3185,26 +5203,26 @@
         "${ gracePeriodHoursRemaining } საათი"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } ახლა ხელმისაწვდომია."
+        "${ passwordReset } ხელმისაწვდომია."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "თუ გახვალთ მანამდე, სანამ პაროლს შეცლით, შეიძლება, თქვენს ანგარიშზე წვდომა დაკარგოთ."
+        "თუ პაროლის გადატვირთვამდე გახვალთ, შეიძლება ანგარიშზე წვდომა დაკარგოთ."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "თუ გახვალთ პაროლის შეცლის გარეშე, შეიძლება, თქვენს ანგარიშზე წვდომა დაკარგოთ."
+        "თუ პაროლის გადატვირთვის გარეშე გახვალთ, შეიძლება ანგარიშზე წვდომა დაკარგოთ."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "პაროლის შეცვლის დაწყება ${ boldTimeLeft }-ში შეგეძლებათ."
+        "პაროლის გადატვირთვა შეგეძლებათ, როცა ${ boldTimeLeft } გაივლის."
       ]
     },
     "session_recovery:sign_out:link": {
       "Password reset": [
-        "პაროლის ჩამოყრა"
+        "პაროლის გადატვირთვა"
       ]
     },
     "session_recovery:sign_out:title": {
       "Sign out without password reset?": [
-        "გახვალთ პაროლის შეცვლის გარეშე?"
+        "პაროლის გადატვირთვის გარეშე გახვალთ?"
       ]
     },
     "sheets_2025:Action": {
@@ -3220,7 +5238,7 @@
         "ანბანის მიხედვით (A–Z)"
       ],
       "Newly created": [
-        "ახალი შექმნილი"
+        "ახლად შექმნილი"
       ],
       "Past meetings": [
         "წარსული შეხვედრები"
@@ -3231,10 +5249,10 @@
     },
     "specialoffer: Link": {
       "Go to subscription plans": [
-        "ტარიფებზე გადასვლა"
+        "გამოწერის პაკეტებზე გადასვლა"
       ],
       "Upgrade": [
-        "ტარიფის აწევა"
+        "განახლება"
       ]
     },
     "sso": {
@@ -3242,18 +5260,26 @@
         "შესვლა"
       ],
       "Sign in to your organization": [
-        "შედით თქვენს ორგანიზაციაში"
+        "შედით ორგანიზაციაში"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "ახლა გადაგამისამართებთ თქვენს SSO პროვაიდერზე."
+        "გადამისამართდებით მესამე მხარის SSO პროვაიდერზე."
       ]
     },
     "Status": {
       "No": [
         "არა"
       ],
+      "Transcribing...": [
+        "ტრანსკრიბირება..."
+      ],
       "Yes": [
         "დიახ"
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "ეს სისტემური აგენტი ქმნის პირდაპირ ტიტრებს. ის არ არის მონაწილე და ვერ აგზავნის შეტყობინებებს."
       ]
     },
     "Success": {
@@ -3261,16 +5287,16 @@
         "ახალი მასპინძელი მინიჭებულია"
       ],
       "Code sent to ${ methodTo }": [
-        "კოდი გაგზავნილია ${ methodTo }-თან"
+        "კოდი გაგზავნილია: ${ methodTo }"
       ],
       "Email address copied to clipboard": [
-        "ელფოსტის მისამართები დაკოპირდა გაცვლის ბაფერში"
+        "ელფოსტის მისამართი დაკოპირდა გაცვლის ბუფერში"
       ],
       "Problem reported": [
-        "პრობლემა შეტყობინებულია"
+        "პრობლემა მოხსენებულია"
       ],
       "Verification successful": [
-        "გადამოწმება წარმატებულია"
+        "დამოწმება დასრულდა"
       ]
     },
     "Suffix": {
@@ -3317,14 +5343,23 @@
       "Allow microphone": [
         "მიკროფონის ნებართვა"
       ],
+      "Allow screen recording": [
+        "ეკრანის ჩაწერის დაშვება"
+      ],
       "Are you sure you want to close the preview?": [
-        "დარწმუნებული ბრძანდებით, რომ გნებავთ, დახუროთ მინიატურა?"
+        "ნამდვილად გსურთ გადახედვის დახურვა?"
       ],
       "Are you sure?": [
         "დარწმუნებული ბრძანდებით?"
       ],
       "Assign a new host": [
         "ახალი მასპინძლის მინიჭება"
+      ],
+      "Audio and video are blocked": [
+        "აუდიო და ვიდეო დაბლოკილია"
+      ],
+      "Audio Output Testing": [
+        "აუდიო გამომავლის ტესტირება"
       ],
       "Available Cameras": [
         "ხელმისაწვდომი კამერები"
@@ -3335,56 +5370,113 @@
       "Available Speakers": [
         "ხელმისაწვდომი დინამიკები"
       ],
+      "Background": [
+        "ფონი"
+      ],
+      "Background blur preview": [
+        "ფონის დაბინდვის გადახედვა"
+      ],
+      "Backgrounds": [
+        "ფონები"
+      ],
+      "Blur and personal": [
+        "ბუნდოვნება და პირადი ფონები"
+      ],
+      "Breakout rooms": [
+        "ბრეიკაუტ ოთახები"
+      ],
+      "Browser not supported": [
+        "ბრაუზერი არ არის მხარდაჭერილი"
+      ],
       "Camera and microphone are blocked": [
         "კამერა და მიკროფონი დაბლოკილია"
       ],
       "Camera is blocked": [
         "კამერა დაბლოკილია"
       ],
+      "Can’t connect to the call": [
+        "ზართან დაკავშირება ვერ მოხერხდა"
+      ],
+      "Can’t join from this browser": [
+        "ამ ბრაუზერიდან შეერთება შეუძლებელია"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Chat": [
         "ჩატი"
+      ],
+      "Clear whiteboard?": [
+        "დაფის გასუფთავება?"
       ],
       "Constants": [
         "კონსტანტები"
       ],
+      "Couldn’t join the meeting": [
+        "შეხვედრაში მონაწილეობა ვერ მოხერხდა"
+      ],
+      "Couldn’t start the meeting": [
+        "შეხვედრის დაწყება ვერ მოხერხდა"
+      ],
       "Create new room": [
         "ახალი ოთახის შექმნა"
+      ],
+      "Custom background tester": [
+        "მორგებული ფონის ტესტერი"
       ],
       "Date": [
         "თარიღი"
       ],
       "Debug Overlay": [
-        "განლაგების გამართვა"
+        "გამართვის გადაფარვა"
       ],
       "Delete recording?": [
         "წაიშალოს ჩანაწერი?"
       ],
+      "Display": [
+        "ჩვენება"
+      ],
+      "End meeting for everyone?": [
+        "დასრულდეს შეხვედრა ყველასთვის?"
+      ],
       "Epoch": [
-        "ეპოქა"
+        "Epoch"
       ],
       "Epoch ${ prevLog.epoch } → ${ log.epoch }": [
-        "ეპოქა ${ prevLog.epoch } → ${ log.epoch }"
+        "Epoch ${ prevLog.epoch } → ${ log.epoch }"
       ],
       "Error at epoch ${ log.epoch }": [
-        "შეცდომა ${ log.epoch } ეპოქაში"
+        "შეცდომა: Epoch ${ log.epoch }"
+      ],
+      "Firefox can’t record your screen": [
+        "Firefox-ს ეკრანის ჩაწერა არ შეუძლია"
       ],
       "Help and feedback": [
-        "დახმარება და გამოხმაურება"
+        "დახმარება და უკუკავშირი"
       ],
       "Help center": [
         "დახმარების ცენტრი"
       ],
+      "Host settings": [
+        "მასპინძლის პარამეტრები"
+      ],
       "Human verification": [
-        "ადამიანის შემოწმება"
+        "ადამიანის დამოწმება"
+      ],
+      "Incorrect date and time": [
+        "თარიღი და დრო არასწორია"
+      ],
+      "Incorrect meeting password": [
+        "შეხვედრის პაროლი არასწორია"
       ],
       "Info": [
         "ინფორმაცია"
       ],
       "Invalid verification code": [
-        "შემოწმების არასწორი კოდი"
+        "არასწორი დამოწმების კოდი"
       ],
       "Invite link": [
-        "ბმული მოწვევაზე"
+        "მოწვევის ბმული"
       ],
       "Join a meeting": [
         "შეხვედრასთან მიერთება"
@@ -3392,8 +5484,11 @@
       "Join meeting": [
         "შეხვედრასთან მიერთება"
       ],
+      "Join request expired": [
+        "შეერთების მოთხოვნის ვადა გავიდა"
+      ],
       "Joined at epoch ${ log.epoch }": [
-        "გაწევრიანდა ${ log.epoch } ეპოქაში"
+        "გაწევრიანდა: Epoch ${ log.epoch }"
       ],
       "Joining meeting with ${ participantCount } other participant…": [
         "შეხვედრაზე შესვლა კიდევ ${ participantCount } სხვა მონაწილესთან ერთად…",
@@ -3405,11 +5500,17 @@
       "Launching Meeting...": [
         "შეხვედრის გაშვება..."
       ],
+      "Leave and delete the whiteboard?": [
+        "გასვლა და დაფის წაშლა?"
+      ],
       "Local Participant": [
         "ლოკალური მონაწილე"
       ],
       "Meeting": [
         "შეხვედრა"
+      ],
+      "Meeting actions": [
+        "შეხვედრის მოქმედებები"
       ],
       "Meeting created": [
         "შეხვედრა შეიქმნა"
@@ -3418,10 +5519,16 @@
         "შეხვედრის დეტალები"
       ],
       "Meeting edited": [
-        "შეხვედრა ჩასწორდა."
+        "შეხვედრა ჩასწორდა"
+      ],
+      "Meeting locked": [
+        "შეხვედრა დაბლოკილია"
+      ],
+      "Message from the host": [
+        "მასპინძლის შეტყობინება"
       ],
       "Messaging Layer Security": [
-        "Messaging Layer Security (MLS)"
+        "Messaging Layer Security"
       ],
       "Microphone is blocked": [
         "მიკროფონი დაბლოკილია"
@@ -3429,29 +5536,53 @@
       "Minicalendar": [
         "მინიკალენდარი"
       ],
+      "MLS members": [
+        "MLS წევრები"
+      ],
+      "No camera detected": [
+        "კამერა ვერ მოიძებნა"
+      ],
+      "No microphone detected": [
+        "მიკროფონი ვერ მოიძებნა"
+      ],
       "No one is waiting": [
         "არავინ ელოდება"
       ],
       "No results found": [
-        "შედეგების გარეშე"
+        "შედეგები ვერ მოიძებნა"
+      ],
+      "No screen or window found": [
+        "ეკრანი ან ფანჯარა ვერ მოიძებნა"
+      ],
+      "Open external link": [
+        "გარე ბმულის გახსნა"
+      ],
+      "Participant counts don’t match": [
+        "მონაწილეთა რაოდენობა არ ემთხვევა"
       ],
       "Participants": [
         "მონაწილეები"
       ],
       "Participants (${ filteredParticipants.length })": [
-        "დამსწრეები (${ filteredParticipants.length })"
+        "მონაწილეები (${ filteredParticipants.length })"
+      ],
+      "People": [
+        "ადამიანები"
       ],
       "Personal meeting room": [
         "პირადი შეხვედრის ოთახი"
       ],
       "Preparing your recording…": [
-        "თქვენი ჩაწერის მომზადება…"
+        "ჩანაწერის მომზადება…"
       ],
       "Preview": [
         "გადახედვა"
       ],
       "Publications": [
         "პუბლიკაციები"
+      ],
+      "Quick reactions": [
+        "სწრაფი რეაქციები"
       ],
       "Reconnection Testing": [
         "ხელახალი დაკავშირების ტესტირება"
@@ -3477,6 +5608,9 @@
       "Schedule a meeting": [
         "შეხვედრის დაგეგმვა"
       ],
+      "Screen share failed": [
+        "ეკრანის გაზიარება ვერ მოხერხდა"
+      ],
       "Screen share is blocked": [
         "ეკრანის გაზიარება დაბლოკილია"
       ],
@@ -3487,16 +5621,22 @@
         "უსაფრთხოების კოდი"
       ],
       "Settings": [
-        "მორგება"
+        "პარამეტრები"
       ],
       "Sign out": [
         "გასვლა"
+      ],
+      "Special offer": [
+        "სპეციალური შეთავაზება"
       ],
       "Starting meeting as the first participant…": [
         "შეხვედრის დაწყება პირველი მონაწილის სახით…"
       ],
       "Stop recording": [
         "ჩაწერის დასრულება"
+      ],
+      "System": [
+        "სისტემა"
       ],
       "Talk confidentially": [
         "ისაუბრეთ კონფიდენციალურად"
@@ -3508,28 +5648,49 @@
         "სათაური"
       ],
       "To preview this spreadsheet, download it.": [
-        "ამ ელცხრილის მინიატურისთვის გადმოწერეთ ის."
+        "ამ ელექტრონული ცხრილის გადასახედად ჩამოტვირთეთ ის."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "ამ ელცხრილის გადასახედად გახსენით ${ SHEETS_APP_NAME }-ში, ან გადმოწერეთ ის."
+        "ამ ელექტრონული ცხრილის გადასახედად გახსენით ${ SHEETS_APP_NAME }-ში ან ჩამოტვირთეთ ის."
       ],
       "Two-factor authentication": [
-        "2FA"
+        "ორფაქტორიანი აუტენტიფიკაცია"
+      ],
+      "Update required": [
+        "განახლება საჭიროა"
+      ],
+      "Use your camera?": [
+        "გამოიყენოთ კამერა?"
+      ],
+      "Use your microphone?": [
+        "გამოიყენოთ მიკროფონი?"
       ],
       "Verify it’s you": [
         "დაადასტურეთ, რომ ეს თქვენ ხართ"
+      ],
+      "Video and audio": [
+        "ვიდეო და აუდიო"
+      ],
+      "Virtual backgrounds": [
+        "ვირტუალური ფონები"
+      ],
+      "Waiting for the host": [
+        "მასპინძლის მოლოდინი"
       ],
       "Waiting room": [
         "მოსაცდელი ოთახი"
       ],
       "What went wrong?": [
-        "რა გაფუჭდა?"
+        "რა პრობლემა იყო?"
       ],
       "Your changes are not synced yet": [
-        "თქვენი ცვლილებები ჯერ სინქრონიზებული არაა"
+        "ცვლილებები ჯერ არ არის სინქრონიზებული"
       ],
       "Your recording is ready": [
-        "თქვენი ჩანაწერი მზადაა"
+        "ჩანაწერი მზადაა"
+      ],
+      "You’re offline": [
+        "ხაზგარეშე ხართ"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3542,10 +5703,19 @@
         "ახალი შეხვედრის ბმულის გენერირება. მიმდინარე ბმული მუშაობას შეწყვეტს."
       ],
       "Instant AI assistance, human expert on hand!": [
-        "ხელოვნური ინტელექტის მყისიერი დახმარება, ადამიანი ექსპერტი მუდამ მზადყოფნაშია!"
+        "ხელოვნური ინტელექტის მყისიერი დახმარება, ადამიანი ექსპერტი ხელთ არის!"
+      ],
+      "People currently connected to the meeting": [
+        "შეხვედრასთან ამჟამად დაკავშირებული ადამიანები"
+      ],
+      "People included in meeting's MLS group": [
+        "შეხვედრის MLS ჯგუფში შემავალი ადამიანები"
       ],
       "Recurring meeting": [
         "გამეორებადი შეხვედრა"
+      ],
+      "Stop sharing your screen to change this setting": [
+        "ამ პარამეტრის შესაცვლელად შეწყვიტეთ ეკრანის გაზიარება"
       ],
       "You can generate a new meeting link once per day.": [
         "ახალი შეხვედრის ბმულის გენერირება დღეში მხოლოდ ერთხელ შეგიძლიათ."
@@ -3553,10 +5723,22 @@
     },
     "unprivatization": {
       "Admins can't access the data of private users and can't reset their password.": [
-        "ადმინებს კონფიდენციალური მომხმარებლების მონაცემებთაან წვდომა არ აქვთ და ვერც მათ პაროლს ჩამოყრიან."
+        "ადმინისტრატორებს არ აქვთ წვდომა პირადი მომხმარებლების მონაცემებზე და მათი პაროლის გადატვირთვაც არ შეუძლიათ."
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "ეს მომხმარებელი ადმინისტრატორის უფლებებს მომდევნო შესვლისას მიიღებს."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "ადმინისტრატორის როლების გამოსაყენებლად განაახლეთ მხარდაჭერილ პაკეტზე."
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "ორგანიზაციის ადმინისტრატორის როლს ვერ შეცვლით სხვა მომხმარებლის სახელით შესვლისას. მის შესაცვლელად შედით საკუთარ ანგარიშში."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "საკუთარი როლების შეცვლა არ შეგიძლიათ. სთხოვეთ სხვა ადმინისტრატორს, შეცვალოს ისინი."
+      ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "თქვენ შეძლებთ როლების მინიჭებას მას შემდეგ, რაც მომხმარებელი მიიღებს მოწვევას."
       ]
@@ -3581,13 +5763,13 @@
         "კავშირს იმაზე მეტი დრო სჭირდება, ვიდრე მოსალოდნელი იყო"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "ანგარიშები გამჭოლად არაა დაშიფრული. ნუ გააგზავნით კონფიდენციალურ ინფორმაციას."
+        "რეპორტები ბოლოდან ბოლომდე არ არის დაშიფრული. ნუ გააგზავნეთ მგრძნობიარე ინფორმაცია."
       ],
       "Trying another route…": [
         "სხვა გზის მცდელობა…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "სამწუხაროდ, ამჟამად, ონლაინ არ ვართ. შეავსეთ ქვედა ფორმა, აღწერეთ თქვენი პრობლემა და ჩვენ მალევე დაგიკავშირდებით."
+        "სამწუხაროდ, ამჟამად ონლაინ არ ვართ. შეავსეთ ქვემოთ მოცემული ფორმა, აღწერეთ თქვენი პრობლემა, მას შევისწავლით და დაგიკავშირდებით, როცა ონლაინ დავბრუნდებით."
       ]
     }
   }

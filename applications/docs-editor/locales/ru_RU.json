@@ -77,6 +77,9 @@
       "Close": [
         "Закрыть"
       ],
+      "Close outline": [
+        "Закрыть структуру"
+      ],
       "Code block": [
         "Блок кода"
       ],
@@ -105,7 +108,10 @@
         "Удалить строку"
       ],
       "Delete thread": [
-        "Удалить тему"
+        "Удалить цепочку"
+      ],
+      "Dismiss notification": [
+        "Отклонить уведомление"
       ],
       "Divider": [
         "Разделитель"
@@ -124,6 +130,12 @@
       ],
       "Got it": [
         "Понятно"
+      ],
+      "Header column": [
+        "Столбец заголовка"
+      ],
+      "Header row": [
+        "Строка заголовка"
       ],
       "Indent": [
         "Отступ"
@@ -174,7 +186,10 @@
         "Нумерованный список"
       ],
       "OK": [
-        "OK"
+        "ОК"
+      ],
+      "Open outline": [
+        "Открыть структуру"
       ],
       "Options": [
         "Параметры"
@@ -192,7 +207,7 @@
         "Открыть заново"
       ],
       "Re-open thread": [
-        "Открыть тему заново"
+        "Открыть цепочку заново"
       ],
       "Redo": [
         "Повторить"
@@ -210,7 +225,7 @@
         "Решить"
       ],
       "Right align": [
-        "Сравнить по правому краю"
+        "Выровнять по правому краю"
       ],
       "Roman": [
         "Римские цифры"
@@ -219,10 +234,10 @@
         "Сохранить"
       ],
       "Show thread": [
-        "Открыть обсуждение"
+        "Показать цепочку"
       ],
       "Signature could not be verified": [
-        "Подпись не может быть подтверждена"
+        "Не удалось проверить подпись"
       ],
       "Strike-through": [
         "Зачёркнутый"
@@ -245,10 +260,13 @@
     },
     "color": {
       "black": [
-        "черный"
+        "чёрный"
       ],
       "carrot": [
         "морковный"
+      ],
+      "default": [
+        "по умолчанию"
       ],
       "gray": [
         "серый"
@@ -291,18 +309,53 @@
         "Прочитать или распечатать окончательный документ"
       ]
     },
+    "Emoji category": {
+      "Activities": [
+        "Занятия"
+      ],
+      "Animals and nature": [
+        "Животные и природа"
+      ],
+      "Flags": [
+        "Флаги"
+      ],
+      "Food and drink": [
+        "Еда и напитки"
+      ],
+      "Objects": [
+        "Предметы"
+      ],
+      "Smileys and people": [
+        "Смайлики и люди"
+      ],
+      "Symbols": [
+        "Символы"
+      ],
+      "Travel and places": [
+        "Путешествия и места"
+      ]
+    },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
         "При загрузке документа произошла ошибка. Чтобы предотвратить повреждение документа, редактор был заблокирован. Перезагрузите страницу и повторите попытку. Если ошибка не исчезнет, откройте «Историю версий» в меню, чтобы попытаться восстановить документ до более ранней версии."
       ],
+      "Could not load emoji. Close the picker and try again.": [
+        "Не удалось загрузить эмодзи. Закройте палитру и повторите попытку."
+      ],
       "Failed to export document.": [
         "Не удалось экспортировать документ."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Не удалось импортировать документ: неподдерживаемый формат файла."
       ],
       "Failed to import HTML due to unknown error.": [
         "Не удалось импортировать HTML-документ из-за неизвестной ошибки."
       ],
       "Failed to import Markdown due to unknown error.": [
         "Не удалось импортировать Markdown-файл из-за неизвестной ошибки."
+      ],
+      "Failed to import OpenDocument file due to unknown error.": [
+        "Не удалось импортировать файл OpenDocument из-за неизвестной ошибки."
       ],
       "Failed to import Word document due to unknown error.": [
         "Не удалось импортировать документ Word из-за неизвестной ошибки."
@@ -311,16 +364,16 @@
         "Не удалось инициализировать редактор из-за неизвестной ошибки."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
-        "Произошла ошибка при обработке обновлений документа. Пожалуйста, перезагрузите страницу и попробуйте еще раз."
+        "Произошла ошибка при обработке обновлений документа. Перезагрузите страницу и повторите попытку."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "В этой электронной таблице обнаружено несоответствие локальной синхронизации. Редактирование отключено во избежание потери данных. Пожалуйста, отправьте отчет и, если вы не против поделиться содержимым, скачайте и приложите отладочную информацию ниже."
+        "В этой электронной таблице обнаружено несоответствие локальной синхронизации. Редактирование отключено во избежание потери данных. Отправьте отчёт и, если вы не против поделиться содержимым, скачайте и приложите отладочную информацию ниже."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Эта электронная таблица несовместима с текущей версией клиента. Попробуйте обновить страницу. Если ошибка не исчезнет, обратитесь в службу поддержки."
+        "Эта электронная таблица несовместима с текущей версией клиента. Попробуйте перезагрузить клиент. Если ошибка не исчезнет, обратитесь в службу поддержки."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Не удается преобразовать документ Word. Защищен ли он паролем? Если да, удалите пароль и повторите попытку."
+        "Не удалось преобразовать документ Word. Защищён ли он паролем? Если да, удалите пароль и повторите попытку."
       ]
     },
     "Error message": {
@@ -344,7 +397,7 @@
         "Большой"
       ],
       "Medium (recommended)": [
-        "Средний (Рекомендуется)"
+        "Средний (рекомендуется)"
       ],
       "Small": [
         "Маленький"
@@ -360,6 +413,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } и ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "Страница ${ page } из ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } печатает...",
         "${ usersTranslation } печатают...",
@@ -370,13 +426,22 @@
         "Вы уверены, что хотите удалить этот комментарий?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Вы уверены, что хотите удалить эту тему?"
+        "Вы уверены, что хотите удалить эту цепочку?"
       ],
       "Comments": [
         "Комментарии"
       ],
+      "Copied by ${ name }": [
+        "Копия от ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Скопировано из другого документа. Только тот, кто его скопировал, ручается за его автора и время."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Удобнее для глаз ночью. Включите её в меню документа в разделе «Тема»."
+      ],
       "Editing": [
-        "Изменение"
+        "Редактирование"
       ],
       "Font": [
         "Шрифт"
@@ -386,6 +451,9 @@
       ],
       "Highlight": [
         "Выделить"
+      ],
+      "Importing document…": [
+        "Импорт документа…"
       ],
       "Importing Excel file...": [
         "Импортирование файла Excel..."
@@ -399,14 +467,35 @@
       "Loading": [
         "Загрузка"
       ],
+      "Loading document…": [
+        "Загрузка документа…"
+      ],
+      "Loading emoji…": [
+        "Загружаем эмодзи…"
+      ],
+      "Loading spreadsheet content...": [
+        "Загрузка содержимого электронной таблицы…"
+      ],
       "New": [
         "Новый"
       ],
+      "New in Docs": [
+        "Новое в Docs"
+      ],
       "No comments": [
-        "Без комментариев"
+        "Нет комментариев"
+      ],
+      "No emoji found": [
+        "Эмодзи не найдены"
       ],
       "No title": [
         "Без названия"
+      ],
+      "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
+        "Откройте ссылку, чтобы скачать изображение, затем используйте «Вставить изображение», чтобы добавить его в этот документ."
+      ],
+      "Remote image blocked": [
+        "Удалённое изображение заблокировано"
       ],
       "Something went wrong:": [
         "Что-то пошло не так:"
@@ -418,13 +507,19 @@
         "Цвет текста"
       ],
       "The content you are attempting to paste is too large to be pasted at once. Try again by pasting in smaller pieces at a time.": [
-        "Содержимое, которое вы пытаетесь вставить, слишком велико для одновременной вставки. Попробуйте еще раз, вставляя небольшие фрагменты за раз."
+        "Содержимое, которое вы пытаетесь вставить, слишком велико для одновременной вставки. Попробуйте ещё раз, вставляя небольшие фрагменты за раз."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "Используемый вами язык не поддерживается в режиме подсказок. Пожалуйста, переключитесь в режим изменения или измените язык."
+        "Используемый язык не поддерживается в режиме предложений. Переключитесь в режим редактирования или измените язык."
+      ],
+      "This paste was blocked because the text contains invalid characters.": [
+        "Вставка заблокирована: текст содержит недопустимые символы."
       ],
       "Viewing": [
         "Просмотр"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Пишите x² и H₂O или начинайте новую страницу в любом месте. Ищите их в меню ⋮ на панели инструментов."
       ],
       "You cannot undo this action.": [
         "Это действие нельзя отменить."
@@ -452,8 +547,23 @@
       "Change indent level": [
         "Изменить уровень отступа"
       ],
+      "character": [
+        "символ",
+        "символа",
+        "символов",
+        "символа"
+      ],
+      "character out of": [
+        "символ из",
+        "символа из",
+        "символов из",
+        "символа из"
+      ],
       "Clear formatting": [
         "Очистить форматирование"
+      ],
+      "Comments": [
+        "Комментарии"
       ],
       "Delete": [
         "Удалить"
@@ -485,6 +595,12 @@
       "Duplicate table row": [
         "Дублировать строку таблицы"
       ],
+      "Emoji": [
+        "Эмодзи"
+      ],
+      "Emoji suggestions": [
+        "Подсказки эмодзи"
+      ],
       "Format": [
         "Форматировать"
       ],
@@ -510,7 +626,7 @@
         "Вставить строку таблицы"
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "Комбинация клавиш: ${ shortcut }"
+        "Сочетание клавиш: ${ shortcut }"
       ],
       "Link text": [
         "Текст ссылки"
@@ -533,11 +649,38 @@
       "Replace link": [
         "Заменить ссылку"
       ],
+      "Resize outline": [
+        "Изменить размер структуры"
+      ],
+      "Scrollable content": [
+        "Прокручиваемое содержимое"
+      ],
+      "Search emoji": [
+        "Искать эмодзи"
+      ],
+      "Search results": [
+        "Результаты поиска"
+      ],
+      "Table": [
+        "Таблица"
+      ],
       "Text and highlight color": [
         "Цвет текста и выделения"
       ],
       "with \"${ replaceWith }\"": [
-        "с помощью \"${ replaceWith }\""
+        "на «${ replaceWith }»"
+      ],
+      "word": [
+        "слово",
+        "слова",
+        "слов",
+        "слова"
+      ],
+      "word out of": [
+        "слово из",
+        "слова из",
+        "слов из",
+        "слова из"
       ]
     },
     "Placeholder": {
@@ -626,6 +769,23 @@
         "Переименовать"
       ]
     },
+    "sheets_2025:Sheet tab rename": {
+      "A sheet with this name already exists": [
+        "Лист с таким именем уже существует"
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Название «History» зарезервировано и не может использоваться для листа."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Название листа не может быть длиннее 31 символа."
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Название листа не может содержать символы \\ / ? * [ ] или :."
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Название листа не может начинаться или заканчиваться апострофом."
+      ]
+    },
     "sheets_2025:Spreadsheet border editor menu": {
       "All borders": [
         "Все границы"
@@ -681,13 +841,383 @@
         "Ошибка"
       ],
       "Invalid": [
-        "Недействительно"
+        "Недопустимо"
       ],
       "Note": [
         "Примечание"
       ]
     },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "Бухгалтерский"
+      ],
+      "Bottom": [
+        "По нижнему краю"
+      ],
+      "Center": [
+        "По центру"
+      ],
+      "Clip": [
+        "Обрезать"
+      ],
+      "Currency": [
+        "Валюта"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "Форматы валюты используются для общих денежных значений."
+      ],
+      "Custom": [
+        "Пользовательский"
+      ],
+      "Date": [
+        "Дата"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "Форматы даты отображают порядковые номера даты и времени как значения даты."
+      ],
+      "Fraction": [
+        "Дробный"
+      ],
+      "General": [
+        "Общий"
+      ],
+      "General format cells have no specific number format.": [
+        "Ячейки общего формата не имеют определенного числового формата."
+      ],
+      "Left": [
+        "По левому краю"
+      ],
+      "Number": [
+        "Числовой"
+      ],
+      "Number is used for general display of numbers.": [
+        "Число используется для общего отображения чисел."
+      ],
+      "Overflow": [
+        "Переполнение"
+      ],
+      "Percentage": [
+        "Процентный"
+      ],
+      "Right": [
+        "По правому краю"
+      ],
+      "Scientific": [
+        "Научный"
+      ],
+      "Text": [
+        "Текст"
+      ],
+      "Time": [
+        "Время"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "Форматы времени отображают порядковые номера даты и времени как значения даты."
+      ],
+      "Top": [
+        "По верхнему краю"
+      ],
+      "Wrap": [
+        "Перенос"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "Среднее"
+      ],
+      "Count": [
+        "Количество"
+      ],
+      "Max": [
+        "Максимум"
+      ],
+      "Median": [
+        "Медиана"
+      ],
+      "Min": [
+        "Мин."
+      ],
+      "Sum": [
+        "Сумма"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Нет"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "Круговая 2D"
+      ],
+      "Clustered Column": [
+        "Гистограмма с группировкой"
+      ],
+      "Column": [
+        "Столбчатая диаграмма"
+      ],
+      "Doughnut": [
+        "Кольцевая"
+      ],
+      "Hierarchy": [
+        "Иерархия"
+      ],
+      "Line": [
+        "График"
+      ],
+      "Pie": [
+        "Круговая"
+      ],
+      "Smooth line": [
+        "Сглаженная линия"
+      ],
+      "Stacked column": [
+        "Гистограмма с накоплением"
+      ],
+      "Stacked line": [
+        "Линия с накоплением"
+      ],
+      "Sunburst": [
+        "Солнечная диаграмма"
+      ],
+      "Treemap": [
+        "Древовидная карта"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "Выше среднего"
+      ],
+      "April": [
+        "апрель"
+      ],
+      "August": [
+        "август"
+      ],
+      "Below average": [
+        "Ниже среднего"
+      ],
+      "Between": [
+        "Между"
+      ],
+      "Bottom N items": [
+        "Последние N элементов"
+      ],
+      "Bottom N percent": [
+        "Нижние N %"
+      ],
+      "Checkbox": [
+        "Флажок"
+      ],
+      "Custom formula": [
+        "Пользовательская формула"
+      ],
+      "Date is after": [
+        "Дата позже"
+      ],
+      "Date is before": [
+        "Дата раньше"
+      ],
+      "Date is between": [
+        "Дата между"
+      ],
+      "Date is equal to": [
+        "Дата равна"
+      ],
+      "Date is not between": [
+        "Дата не находится между"
+      ],
+      "Date is not equal to": [
+        "Дата не равна"
+      ],
+      "Date is on or after": [
+        "Дата не раньше"
+      ],
+      "Date is on or before": [
+        "Дата не позднее"
+      ],
+      "Date is valid": [
+        "Дата корректна"
+      ],
+      "December": [
+        "декабрь"
+      ],
+      "Dropdown": [
+        "Выпадающий список"
+      ],
+      "Dropdown (from a range)": [
+        "Выпадающий список (из диапазона)"
+      ],
+      "Equal to": [
+        "Равно"
+      ],
+      "Errors": [
+        "Ошибки"
+      ],
+      "February": [
+        "февраль"
+      ],
+      "Greater than": [
+        "Больше"
+      ],
+      "Greater than or equal to": [
+        "Больше или равно"
+      ],
+      "Greater than or equal to previous": [
+        "Больше или равно предыдущему"
+      ],
+      "Greater than previous": [
+        "Больше предыдущего"
+      ],
+      "Is empty": [
+        "Пусто"
+      ],
+      "Is not empty": [
+        "Не пусто"
+      ],
+      "January": [
+        "январь"
+      ],
+      "July": [
+        "июль"
+      ],
+      "June": [
+        "июнь"
+      ],
+      "Last 7 days": [
+        "Последние 7 дней"
+      ],
+      "Last month": [
+        "В прошлом месяце"
+      ],
+      "Last quarter": [
+        "Последний квартал"
+      ],
+      "Last week": [
+        "На прошлой неделе"
+      ],
+      "Last year": [
+        "Прошлый год"
+      ],
+      "Less than": [
+        "Меньше"
+      ],
+      "Less than or equal to": [
+        "Меньше или равно"
+      ],
+      "Less than or equal to previous": [
+        "Меньше или равно предыдущему"
+      ],
+      "Less than previous": [
+        "Меньше предыдущего"
+      ],
+      "March": [
+        "март"
+      ],
+      "May": [
+        "май"
+      ],
+      "Next month": [
+        "Следующий месяц"
+      ],
+      "Next quarter": [
+        "Следующий квартал"
+      ],
+      "Next week": [
+        "На следующей неделе"
+      ],
+      "Next year": [
+        "В следующем году"
+      ],
+      "No errors": [
+        "Нет ошибок"
+      ],
+      "Not between": [
+        "Не между"
+      ],
+      "Not equal to": [
+        "Не равно"
+      ],
+      "November": [
+        "ноябрь"
+      ],
+      "October": [
+        "октябрь"
+      ],
+      "Quarter 1": [
+        "1-й квартал"
+      ],
+      "Quarter 2": [
+        "2-й квартал"
+      ],
+      "Quarter 3": [
+        "3-й квартал"
+      ],
+      "Quarter 4": [
+        "4-й квартал"
+      ],
+      "September": [
+        "сентябрь"
+      ],
+      "Text contains": [
+        "Текст содержит"
+      ],
+      "Text does not contain": [
+        "Текст не содержит"
+      ],
+      "Text ends with": [
+        "Текст заканчивается на"
+      ],
+      "Text is email": [
+        "Текст — адрес электронной почты"
+      ],
+      "Text is exactly": [
+        "Текст точно совпадает"
+      ],
+      "Text is not equal": [
+        "Текст не равен"
+      ],
+      "Text is URL": [
+        "Текст — URL"
+      ],
+      "Text starts with": [
+        "Текст начинается с"
+      ],
+      "This month": [
+        "В этом месяце"
+      ],
+      "This quarter": [
+        "В этом квартале"
+      ],
+      "This week": [
+        "На этой неделе"
+      ],
+      "This year": [
+        "В этом году"
+      ],
+      "Today": [
+        "Сегодня"
+      ],
+      "Tomorrow": [
+        "Завтра"
+      ],
+      "Top N items": [
+        "Первые N элементов"
+      ],
+      "Top N percent": [
+        "Верхние N процентов"
+      ],
+      "Year to date": [
+        "С начала года"
+      ],
+      "Yesterday": [
+        "Вчера"
+      ]
+    },
     "sheets_2025:Spreadsheet context menu": {
+      "(Blanks)": [
+        "(Пустые)"
+      ],
       "AI Quick Edit": [
         "Быстрое редактирование ИИ"
       ],
@@ -767,7 +1297,7 @@
         "Только формула"
       ],
       "Freeze up to column": [
-        "Закрепить по столбец"
+        "Закрепить до столбца"
       ],
       "Freeze up to row": [
         "Закрепить по строку"
@@ -854,10 +1384,10 @@
         "Транспонированный"
       ],
       "Unfreeze columns": [
-        "Разблокировать столбцы"
+        "Разморозить столбцы"
       ],
       "Unfreeze rows": [
-        "Разблокировать строки"
+        "Отменить закрепление строк"
       ],
       "Values only": [
         "Только значения"
@@ -892,6 +1422,20 @@
         "справа"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(А → Я)"
+      ],
+      "(Z → A)": [
+        "(Я → А)"
+      ],
+      "Sort filter by column": [
+        "Сортировать фильтр по столбцу"
+      ],
+      "Sort table by column": [
+        "Сортировать таблицу по столбцу"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Применить"
@@ -920,13 +1464,13 @@
         "День"
       ],
       "Day as abbreviation": [
-        "Сокращенное название дня недели"
+        "Сокращённое название дня"
       ],
       "Day as full name": [
         "Полное название дня недели"
       ],
       "Day with leading zero": [
-        "День с ведущим нулем"
+        "День с ведущим нулём"
       ],
       "Day without leading zero": [
         "День без ведущего нуля"
@@ -941,7 +1485,7 @@
         "Прошедшие часы"
       ],
       "Elapsed hours with leading zero": [
-        "Прошедшие часы с ведущим нулем"
+        "Прошедшие часы с ведущим нулём"
       ],
       "Elapsed hours without leading zero": [
         "Прошедшие часы без ведущего нуля"
@@ -950,7 +1494,7 @@
         "Прошедшие минуты"
       ],
       "Elapsed minutes with leading zero": [
-        "Прошедшие минуты с ведущим нулем"
+        "Прошедшие минуты с ведущим нулём"
       ],
       "Elapsed minutes without leading zero": [
         "Прошедшие минуты без ведущего нуля"
@@ -959,7 +1503,7 @@
         "Прошедшие секунды"
       ],
       "Elapsed seconds with leading zero": [
-        "Прошедшие секунды с ведущим нулем"
+        "Прошедшие секунды с ведущим нулём"
       ],
       "Elapsed seconds without leading zero": [
         "Прошедшие секунды без ведущего нуля"
@@ -977,7 +1521,7 @@
         "Час"
       ],
       "Hour with leading zero": [
-        "Час с ведущим нулем"
+        "Час с ведущим нулём"
       ],
       "Hour without leading zero": [
         "Час без ведущего нуля"
@@ -989,7 +1533,7 @@
         "Минута"
       ],
       "Minute with leading zero": [
-        "Минута с ведущим нулем"
+        "Минута с ведущим нулём"
       ],
       "Minute without leading zero": [
         "Минуты без ведущего нуля"
@@ -998,13 +1542,13 @@
         "Месяц"
       ],
       "Month as abbreviation": [
-        "Сокращенное название месяца"
+        "Сокращённое название месяца"
       ],
       "Month as full name": [
         "Полное название месяца"
       ],
       "Month with leading zero": [
-        "Месяц с ведущим нулем"
+        "Месяц с ведущим нулём"
       ],
       "Month without leading zero": [
         "Месяц без ведущего нуля"
@@ -1022,7 +1566,7 @@
         "Секунда"
       ],
       "Second with leading zero": [
-        "Секунда с ведущим нулем"
+        "Секунда с ведущим нулём"
       ],
       "Second without leading zero": [
         "Секунда без ведущего нуля"
@@ -1035,6 +1579,14 @@
       ],
       "Year": [
         "Год"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "Формат"
+      ],
+      "Symbol": [
+        "Символ"
       ]
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
@@ -1059,18 +1611,23 @@
         "Экран слишком мал для редактирования"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Мы работаем над тем, чтобы вскоре предоставить вам эту функцию. На данный момент листы можно редактировать только на компьютере"
+        "Мы работаем над тем, чтобы вскоре предоставить вам эту функцию. На данный момент листы можно редактировать только на компьютере."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
         "Ваш экран слишком мал для редактирования этой электронной таблицы. Вы находитесь в режиме только для чтения. Чтобы внести изменения, откройте эту электронную таблицу на более крупном экране или увеличьте окно браузера."
       ]
     },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Изменить"
+      ]
+    },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
-        "Не удается удалить все столбцы"
+        "Не удаётся удалить все столбцы"
       ],
       "Cannot delete all rows": [
-        "Не удается удалить все строки"
+        "Не удаётся удалить все строки"
       ],
       "Find in sheet": [
         "Найти на листе"
@@ -1106,6 +1663,9 @@
       "Remove filter": [
         "Удалить фильтр"
       ],
+      "Sort range": [
+        "Сортировать диапазон"
+      ],
       "Sort sheet": [
         "Сортировать лист"
       ],
@@ -1121,7 +1681,10 @@
         "(Я → А)"
       ],
       "column ${ columnLetter }": [
-        "столбец ${ columnLetter }"
+        "столбцу ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Сортировать диапазон по"
       ],
       "Sort sheet by": [
         "Сортировать лист по"
@@ -1167,7 +1730,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar file menu": {
       "Comma Separated Values (.csv)": [
-        "Значения, разделенные запятыми (.csv)"
+        "Значения, разделённые запятыми (.csv)"
       ],
       "Download": [
         "Скачать"
@@ -1199,6 +1762,9 @@
       "New spreadsheet": [
         "Новая электронная таблица"
       ],
+      "Open Proton Drive": [
+        "Открыть Proton Drive"
+      ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
         "Электронная таблица OpenDocument (.ods) (бета)"
       ],
@@ -1219,6 +1785,23 @@
       ],
       "View recent spreadsheets": [
         "Просмотреть недавние электронные таблицы"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Тёмная"
+      ],
+      "Light": [
+        "Светлая"
+      ],
+      "Sync with system": [
+        "Синхронизировать с системой"
+      ],
+      "System": [
+        "Системная"
+      ],
+      "Theme": [
+        "Тема"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -1243,6 +1826,9 @@
       "Conditional formatting": [
         "Условное форматирование"
       ],
+      "Convert to table": [
+        "Преобразовать в таблицу"
+      ],
       "Font size": [
         "Размер шрифта"
       ],
@@ -1253,7 +1839,7 @@
         "Число"
       ],
       "Strikethrough": [
-        "Зачеркнутый"
+        "Зачёркнутый"
       ],
       "Text": [
         "Текст"
@@ -1357,7 +1943,7 @@
         "сверху"
       ],
       "below": [
-        "снизу"
+        "ниже"
       ],
       "Insert": [
         "Вставить"
@@ -1411,7 +1997,7 @@
         "столбец ${ columnLetter }"
       ],
       "row ${ rowNumber }": [
-        "строку ${ rowNumber }"
+        "строки ${ rowNumber }"
       ],
       "Up to": [
         "До"
@@ -1436,10 +2022,10 @@
         "Валюта"
       ],
       "Currency rounded": [
-        "Округленная валюта"
+        "Округлённая валюта"
       ],
       "Custom currency": [
-        "Собственная валюта"
+        "Пользовательская валюта"
       ],
       "Custom date and time": [
         "Пользовательские дата и время"
@@ -1497,6 +2083,9 @@
       ]
     },
     "sheets_2025:Spreadsheet editor search dialog": {
+      "${ current } of ${ total }": [
+        "${ current } из ${ total }"
+      ],
       "Close": [
         "Закрыть"
       ],
@@ -1524,12 +2113,33 @@
         "Настройки этой электронной таблицы"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Это влияет на такие параметры форматирования, как функции, даты и валюта"
+        "Это влияет на такую информацию о форматировании, как функции, даты и валюта."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
+      "Apply border": [
+        "Применить границу"
+      ],
+      "Apply fill color": [
+        "Применить цвет заливки"
+      ],
+      "Apply text color": [
+        "Применить цвет текста"
+      ],
       "Bold": [
         "Полужирный"
+      ],
+      "Border": [
+        "Границы"
+      ],
+      "Choose border": [
+        "Выбрать границу"
+      ],
+      "Choose fill color": [
+        "Выбрать цвет заливки"
+      ],
+      "Choose text color": [
+        "Выбрать цвет текста"
       ],
       "Clear formatting": [
         "Очистить форматирование"
@@ -1545,6 +2155,9 @@
       ],
       "Default (${ defaultFont })": [
         "По умолчанию (${ defaultFont })"
+      ],
+      "Fill color": [
+        "Цвет заливки"
       ],
       "Find": [
         "Найти"
@@ -1607,7 +2220,10 @@
         "Выбрать тип объединения"
       ],
       "Strikethrough": [
-        "Зачеркнутый"
+        "Зачёркнутый"
+      ],
+      "Text color": [
+        "Цвет текста"
       ],
       "Text wrapping": [
         "Перенос текста"
@@ -1662,6 +2278,9 @@
       "Paste": [
         "Вставить"
       ],
+      "Resize filter menu": [
+        "Изменить размер меню фильтра"
+      ],
       "Select all": [
         "Выбрать все"
       ],
@@ -1670,6 +2289,40 @@
       ],
       "Sort Z → A": [
         "Сортировка Я → А"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "Нет"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Скоро..."
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "Изменить"
+      ],
+      "Remove": [
+        "Удалить"
+      ],
+      "View": [
+        "Просмотреть"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "Добавить"
+      ],
+      "more rows at the bottom": [
+        "больше строк внизу"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Не удалось вставить некоторые изображения. Скопируйте само изображение или скачайте его и вставьте файл."
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -1707,25 +2360,73 @@
       "Cancel": [
         "Отмена"
       ],
+      "Default ${ size }": [
+        "По умолчанию ${ size }"
+      ],
       "OK": [
         "ОК"
+      ],
+      "Resize column ${ title }": [
+        "Изменить размер столбца ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Изменить размер строки ${ title }"
+      ],
+      "Specify column width (px)": [
+        "Укажите ширину столбца (пикс.)"
+      ],
+      "Specify row height (px)": [
+        "Укажите высоту строки (пикс.)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Показать в строке состояния"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, не применимо"
+      ],
       "Average": [
         "Среднее"
+      ],
+      "Copy": [
+        "Копировать"
+      ],
+      "Copy formula": [
+        "Копировать формулу"
+      ],
+      "Copy value": [
+        "Копировать значение"
       ],
       "Count": [
         "Количество"
       ],
+      "Count numbers": [
+        "Количество чисел"
+      ],
+      "Detach from selection": [
+        "Отсоединить от выделения"
+      ],
       "Max": [
-        "Макс"
+        "Максимум"
       ],
       "Min": [
-        "Мин"
+        "Минимум"
+      ],
+      "Pin by the selection": [
+        "Закрепить по выделению"
+      ],
+      "Selection summary": [
+        "Сводка по выделению"
       ],
       "Sum": [
         "Сумма"
+      ],
+      "Summary": [
+        "Сводка"
+      ],
+      "Unpin from selection": [
+        "Открепить от выделения"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1754,7 +2455,7 @@
         "Символ валюты"
       ],
       "Custom": [
-        "Другой"
+        "Пользовательский"
       ],
       "Decimal places": [
         "Десятичные разряды"
@@ -1863,11 +2564,23 @@
       "Horizontal axis title": [
         "Название горизонтальной оси"
       ],
+      "Labels": [
+        "Ярлыки"
+      ],
+      "Level ${ level }": [
+        "Уровень ${ level }"
+      ],
       "Name": [
         "Имя"
       ],
+      "Parent labels": [
+        "Родительские ярлыки"
+      ],
       "Range": [
         "Диапазон"
+      ],
+      "Remove level ${ level }": [
+        "Удалить уровень ${ level }"
       ],
       "Save": [
         "Сохранить"
@@ -1878,8 +2591,26 @@
       "Series": [
         "Ряды"
       ],
+      "Series ${ seriesNumber }": [
+        "Ряд ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Агрегат ряда ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "Название ряда ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "Диапазон ряда ${ seriesNumber }"
+      ],
       "Show data in hidden rows and columns": [
         "Показывать данные в скрытых строках и столбцах"
+      ],
+      "Size": [
+        "Размер"
+      ],
+      "Use first row as headers": [
+        "Использовать первую строку как заголовки"
       ],
       "Value": [
         "Значение"
@@ -1970,7 +2701,7 @@
         "Применить"
       ],
       "Apply to create a custom currency": [
-        "Применить для создания собственной валюты"
+        "Применить для создания пользовательской валюты"
       ],
       "Cancel": [
         "Отмена"
@@ -1979,7 +2710,7 @@
         "Символ валюты"
       ],
       "Custom currencies": [
-        "Собственные валюты"
+        "Пользовательские валюты"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom number format dialog": {
@@ -2019,7 +2750,13 @@
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
       "Add another range": [
-        "Добавить еще один диапазон"
+        "Добавить ещё один диапазон"
+      ],
+      "Add another rule": [
+        "Добавить ещё одно правило"
+      ],
+      "Add rule": [
+        "Добавить правило"
       ],
       "Allow blanks": [
         "Разрешить пустые значения"
@@ -2062,7 +2799,7 @@
     },
     "sheets_2025:Spreadsheet sidebar named ranges dialog": {
       "Add another named range": [
-        "Добавить еще один именованный диапазон"
+        "Добавить ещё один именованный диапазон"
       ],
       "Add named range": [
         "Добавить именованный диапазон"
@@ -2136,23 +2873,112 @@
         "Название таблицы"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Стиль таблицы"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Синий"
+      ],
+      "Green": [
+        "Зелёный"
+      ],
+      "Grey": [
+        "Серый"
+      ],
+      "Orange": [
+        "Оранжевый"
+      ],
+      "Plain": [
+        "Простой"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1 столбец"
+      ],
+      "1 row": [
+        "1 строка"
+      ],
+      "2 columns": [
+        "2 столбца"
+      ],
+      "2 rows": [
+        "2 строки"
+      ],
+      "No columns": [
+        "Нет столбцов"
+      ],
+      "No rows": [
+        "Нет строк"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } из ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Добавьте заголовки, фильтры и чередующуюся заливку строк. Щёлкните правой кнопкой мыши по ячейкам › Преобразовать в таблицу."
+      ],
+      "Back": [
+        "Назад"
+      ],
+      "Close": [
+        "Закрыть"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Удобнее для глаз ночью. Включите её в меню «Файл» в разделе «Тема»."
+      ],
+      "Got it": [
+        "Понятно"
+      ],
+      "New in Sheets": [
+        "Новое в Sheets"
+      ],
+      "Next": [
+        "Далее"
+      ],
+      "Quick stats for your selection": [
+        "Быстрая статистика выделения"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Выберите ячейки, чтобы увидеть их сумму, среднее значение и количество внизу листа."
+      ],
+      "Sheets now has dark mode": [
+        "В Таблицах теперь есть тёмная тема"
+      ],
+      "Turn your data into a table": [
+        "Превратите данные в таблицу"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Удалить комментарий"
       ],
       "Delete thread": [
-        "Удалить тему"
+        "Удалить цепочку"
+      ],
+      "Docs now has dark mode": [
+        "В Документах теперь есть тёмная тема"
       ],
       "Language not supported": [
         "Язык не поддерживается"
       ],
       "Outline": [
         "Структура"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Надстрочный и подстрочный текст, разрывы страниц"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Создание предложений внутри блоков кода не поддерживается"
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Вставка удалённых изображений не поддерживается. Скачайте изображение и используйте «Вставить изображение»."
       ]
     }
   }

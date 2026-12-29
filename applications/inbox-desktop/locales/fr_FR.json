@@ -12,12 +12,12 @@
         "Ouvrir l'URL externe"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
-        "Le protocole ${ parsedProtocol } n'est pas autorisé. Voulez-vous ouvrir l'URL externe ?"
+        "Le protocole ${ parsedProtocol } n'est pas autorisé. Voulez-vous ouvrir l'URL externe ?"
       ]
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        " « Redémarrer et analyser maintenant » redémarrera l’application immédiatement et capturera un profil de démarrage.\n\n« Analyser au prochain lancement » effectuera une analyse la prochaine fois que vous ouvrirez l’application. Utilisez cette option pour mesurer la vitesse de démarrage après un redémarrage"
+        "« Redémarrer et analyser maintenant » redémarrera l'application immédiatement et capturera un profil de démarrage.\n\n« Analyser au prochain lancement » effectuera une analyse la prochaine fois que vous ouvrirez l'application. Utilisez cette option pour mesurer la vitesse de démarrage après un redémarrage."
       ],
       "About ${ MAIL_APP_NAME }": [
         "À propos de ${ MAIL_APP_NAME }"
@@ -92,7 +92,7 @@
         "Coller et adapter le style"
       ],
       "Profile app startup": [
-        "Analyser le démarrage de l’application"
+        "Analyser le démarrage de l'application"
       ],
       "Profile on next launch": [
         "Analyser au prochain lancement"
@@ -140,13 +140,13 @@
         "Arrêter de parler"
       ],
       "Switch to ${ appName }": [
-        "Passer sur ${ appName }"
+        "Passer à ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
         "Ces journaux nous aident à diagnostiquer les problèmes. L'application va redémarrer pour appliquer la modification."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Cela mesurera le temps nécessaire au démarrage de l'application et enregistrera un rapport dans votre dossier de journals/logs."
+        "Cela mesurera le temps nécessaire au démarrage de l'application et enregistrera un rapport dans votre dossier de journaux."
       ],
       "Toggle Full Screen": [
         "Basculer en mode plein écran"
@@ -198,16 +198,16 @@
         "Émoticônes et symboles"
       ],
       "Save image as…": [
-        "Sauvegarder l'image sous…"
+        "Enregistrer l'image sous…"
       ],
       "Speech": [
         "Synthèse vocale"
       ],
       "Start Speaking": [
-        "Commencer à parler"
+        "Commencer la lecture"
       ],
       "Stop Speaking": [
-        "Arrêter de parler"
+        "Arrêter la lecture"
       ]
     },
     "Context Menu": {
@@ -249,10 +249,10 @@
         "La connexion ne peut pas être établie."
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Vérifiez vos paramètres réseau ou de connexion internet. Si le problème persiste, veuillez contacter le service client."
+        "Vérifiez votre connexion internet ou vos paramètres réseau. Si le problème persiste, veuillez contacter le service client."
       ],
       "Try again": [
-        "Essayer à nouveau"
+        "Réessayer"
       ]
     },
     "loading screen": {

@@ -35,6 +35,9 @@
       "Dismiss": [
         "Odrzuć"
       ],
+      "Dismiss notification": [
+        "Odrzuć powiadomienie"
+      ],
       "Export data without password": [
         "Eksportuj dane bez hasła"
       ],
@@ -110,7 +113,7 @@
         "Otwórz ustawienia"
       ],
       "Please try again or reset to create a new one.": [
-        "Spróbuj ponownie lub zresetuj, aby utworzyć nowy."
+        "Spróbuj ponownie lub resetuj, aby utworzyć nowy."
       ],
       "Please try again.": [
         "Spróbuj ponownie."
@@ -137,7 +140,7 @@
         "Zaloguj się"
       ],
       "Sync between devices": [
-        "Synchronizuj między urządzeniami"
+        "Synchronizacja między urządzeniami"
       ],
       "Try again": [
         "Spróbuj ponownie"
@@ -168,52 +171,52 @@
         "Uwierzytelnianie anulowane"
       ],
       "Biometric authentication failure (Code: ${ code })": [
-        "Błąd uwierzytelniania biometrycznego (Kod: ${ code })"
+        "Błąd uwierzytelniania biometrycznego (kod: ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
-        "Nie można wygenerować klucza bezpiecznej przestrzeni dyskowej. Zamiast tego możesz spróbować utworzyć blokadę aplikacji hasłem"
+        "Nie można wygenerować klucza bezpiecznej przestrzeni dyskowej. Zamiast tego możesz spróbować utworzyć blokadę aplikacji hasłem."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Nie można użyć tego folderu. Wybierz folder w katalogu domowym użytkownika (${ home })"
+        "Nie można użyć tego folderu. Wybierz folder w katalogu domowym użytkownika (${ home })."
       ],
       "Codes from file \"${ filename }\" could not be imported": [
-        "Kody z pliku „${ filename }” nie mogły zostać zaimportowane"
+        "Kody z pliku „${ filename }” nie mogły zostać zaimportowane."
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
         "Migracja bazy danych nie powiodła się. Jeśli problem będzie się powtarzał, skontaktuj się ze wsparciem klienta."
       ],
       "Failed to create export": [
-        "Nie udało się utworzyć pliku eksportu"
+        "Nie udało się utworzyć pliku eksportu."
       ],
       "Failed to import due to wrong password. Please try again.": [
         "Nie udało się zaimportować z powodu błędnego hasła. Spróbuj ponownie."
       ],
       "Failed to reorder items": [
-        "Nie udało się zmienić kolejności elementów"
+        "Nie udało się zmienić kolejności elementów."
       ],
       "Migration failed after updating ${ AUTHENTICATOR_APP_NAME }. You can try again, or backup your data and reset the app to continue.": [
         "Migracja nie powiodła się po zaktualizowaniu aplikacji ${ AUTHENTICATOR_APP_NAME }. Możesz spróbować ponownie lub utworzyć kopię zapasową danych i zresetować aplikację, aby kontynuować."
       ],
       "Passwords do not match": [
-        "Hasła nie pasują do siebie"
+        "Hasła nie pasują do siebie."
       ],
       "The app couldn’t access your storage key.": [
         "Aplikacja nie mogła uzyskać dostępu do Twojego klucza przestrzeni dyskowej."
       ],
       "Unable to access your secure storage key due to a system issue.": [
-        "Nie można uzyskać dostępu do Twojego klucza bezpiecznej przestrzeni dyskowej z powodu problemu z systemem."
+        "Nie można uzyskać dostępu do klucza bezpiecznej przestrzeni dyskowej z powodu problemu z systemem."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
-        "Nie mogliśmy utworzyć Twojego klucza bezpiecznej przestrzeni dyskowej ze względu na ograniczenia systemowe."
+        "Nie udało się utworzyć klucza bezpiecznej przestrzeni dyskowej ze względu na ograniczenia systemowe."
       ],
       "We couldn't generate your secure storage key.": [
-        "Nie mogliśmy wygenerować Twojego klucza bezpiecznej przestrzeni dyskowej."
+        "Nie udało się wygenerować klucza bezpiecznej przestrzeni dyskowej."
       ],
       "Your storage key appears to be damaged and can't be read.": [
-        "Twój klucz przestrzeni dyskowej wygląda na uszkodzony i nie można go odczytać."
+        "Klucz przestrzeni dyskowej wygląda na uszkodzony i nie można go odczytać."
       ],
       "Your storage key is missing and needs to be recreated.": [
-        "Brak Twojego klucza przestrzeni dyskowej, musi on zostać utworzony ponownie."
+        "Brak klucza przestrzeni dyskowej, trzeba go utworzyć ponownie."
       ]
     },
     "authenticator-2025:Import": {
@@ -221,13 +224,13 @@
         "Pominięto ${ count } element. HOTP nie jest obecnie obsługiwany.",
         "Pominięto ${ count } elementy. HOTP nie jest obecnie obsługiwany.",
         "Pominięto ${ count } elementów. HOTP nie jest obecnie obsługiwany.",
-        "Pominięto ${ count } elementów. HOTP nie jest obecnie obsługiwany."
+        "Pominięto ${ count } elementu. HOTP nie jest obecnie obsługiwany."
       ],
       "Imported ${ totalImports } code": [
         "Zaimportowano ${ totalImports } kod",
         "Zaimportowano ${ totalImports } kody",
         "Zaimportowano ${ totalImports } kodów",
-        "Zaimportowano ${ totalImports } kodów"
+        "Zaimportowano ${ totalImports } kodu"
       ]
     },
     "authenticator-2025:Info": {
@@ -241,16 +244,16 @@
         "Wybierz ${ zipTextBold }, spowoduje to utworzenie pliku zip, którego możesz tutaj użyć."
       ],
       "Code added": [
-        "Kod został dodany"
+        "Dodano kod"
       ],
       "Code added but could not be synced": [
         "Kod został dodany, ale nie można go było zsynchronizować"
       ],
       "Code deleted": [
-        "Kod został usunięty"
+        "Usunięto kod"
       ],
       "Code edited": [
-        "Kod został edytowany"
+        "Zmieniono kod"
       ],
       "Code edited but could not be synced": [
         "Kod został edytowany, ale nie można go było zsynchronizować"
@@ -372,7 +375,7 @@
         "Wygląd"
       ],
       "Automatic": [
-        "Automatycznie"
+        "Automatyczny"
       ],
       "Backup folder": [
         "Folder kopii zapasowej"
@@ -399,7 +402,7 @@
         "Odkryj ${ BRAND_NAME }"
       ],
       "Enabled, temporarily offline": [
-        "Włączone, tymczasowo offline"
+        "Włączone, tymczasowo niedostępne"
       ],
       "Enter your password:": [
         "Wpisz hasło:"
@@ -420,13 +423,13 @@
         "Ładowanie danych konta..."
       ],
       "Manage your data": [
-        "Zarządzaj swoimi danymi"
+        "Zarządzaj danymi"
       ],
       "None": [
         "Brak"
       ],
       "Once deleted, this code cannot be recovered.": [
-        "Po usunięciu tego kodu nie będzie można odzyskać."
+        "Po usunięciu tego kodu nie będzie można go odzyskać."
       ],
       "Password": [
         "Hasło"
@@ -467,10 +470,10 @@
     },
     "authenticator-2025:Reason": {
       "disable lock": [
-        "wyłącz blokadę"
+        "wyłączyć blokadę"
       ],
       "enable lock": [
-        "włącz blokadę"
+        "włączyć blokadę"
       ]
     },
     "authenticator-2025:Title": {
@@ -525,7 +528,7 @@
         "W celu zwiększenia bezpieczeństwa niezaszyfrowana automatyczna kopia zapasowa została wyłączona. Możesz ją ponownie włączyć w ustawieniach."
       ],
       "If you continue without setting up a secure storage key, your data will still be encrypted locally, but the key will be saved less securely.": [
-        "Jeśli będziesz kontynuować bez skonfigurowania klucza bezpiecznej przestrzeni dyskowej, Twoje dane nadal będą szyfrowane lokalnie, ale klucz będzie zapisany w mniej bezpieczny sposób."
+        "Jeśli będziesz kontynuować bez skonfigurowania klucza bezpiecznej przestrzeni dyskowej, Twoje dane nadal będą zaszyfrowane lokalnie, ale klucz będzie zapisany w mniej bezpieczny sposób."
       ],
       "Nothing to import.": [
         "Brak danych do zaimportowania."
@@ -537,28 +540,28 @@
         "Błędne hasło. Pozostała Ci ${ remainingCount } próba, po czym Twoje dane zostaną usunięte.",
         "Błędne hasło. Pozostały Ci ${ remainingCount } próby, po czym Twoje dane zostaną usunięte.",
         "Błędne hasło. Pozostało Ci ${ remainingCount } prób, po czym Twoje dane zostaną usunięte.",
-        "Błędne hasło. Pozostało Ci ${ remainingCount } prób, po czym Twoje dane zostaną usunięte."
+        "Błędne hasło. Pozostało Ci ${ remainingCount } próby, po czym Twoje dane zostaną usunięte."
       ],
       "You have ${ backupsCount } previous backup on your device that can be removed.": [
         "Masz ${ backupsCount } poprzednią kopię zapasową na swoim urządzeniu, którą można usunąć.",
         "Masz ${ backupsCount } poprzednie kopie zapasowe na swoim urządzeniu, które można usunąć.",
         "Masz ${ backupsCount } poprzednich kopii zapasowych na swoim urządzeniu, które można usunąć.",
-        "Masz ${ backupsCount } poprzednich kopii zapasowych na swoim urządzeniu, które można usunąć."
+        "Masz ${ backupsCount } poprzedniej kopii zapasowej na swoim urządzeniu, którą można usunąć."
       ],
       "You have ${ remainingCount } attempt left - after that, your data will be erased.": [
         "Pozostała Ci ${ remainingCount } próba – po czym Twoje dane zostaną usunięte.",
         "Pozostały Ci ${ remainingCount } próby – po czym Twoje dane zostaną usunięte.",
         "Pozostało Ci ${ remainingCount } prób – po czym Twoje dane zostaną usunięte.",
-        "Pozostało Ci ${ remainingCount } prób – po czym Twoje dane zostaną usunięte."
+        "Pozostało Ci ${ remainingCount } próby – po czym Twoje dane zostaną usunięte."
       ],
       "You have entered a wrong password.": [
-        "Wpisałeś błędne hasło."
+        "Hasło jest nieprawidłowe."
       ],
       "Your data will be erased after 10 failed attempts.": [
         "Twoje dane zostaną usunięte po 10 nieudanych próbach."
       ],
       "Your local data is encrypted on-disk, but the encryption key is not securely stored on your system. For better protection, set up secure storage or create an app password.": [
-        "Twoje lokalne dane są zaszyfrowane na dysku, ale klucz szyfrowania nie jest bezpiecznie przechowywany w Twoim systemie. Aby uzyskać lepszą ochronę, skonfiguruj bezpieczną przestrzeń dyskową lub utwórz hasło aplikacji."
+        "Lokalne dane są zaszyfrowane na dysku, ale klucz szyfrowania nie jest bezpiecznie przechowywany w systemie. Aby uzyskać lepszą ochronę, skonfiguruj bezpieczne przechowywanie lub utwórz hasło aplikacji."
       ]
     },
     "Error": {
@@ -591,7 +594,7 @@
         "Konto ${ BRAND_NAME } jest wymagane do włączenia synchronizacji zaszyfrowanej end-to-end między urządzeniami."
       ],
       "Internet connection lost": [
-        "Połączenie z Internetem zostało utracone"
+        "Utracono połączenie z internetem."
       ],
       "Loading": [
         "Ładowanie"
@@ -600,16 +603,16 @@
         "Chroń swoje konta dodatkową warstwą bezpieczeństwa."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Serwery są nieosiągalne. Spróbuj ponownie za kilka minut"
+        "Serwery są nieosiągalne. Spróbuj ponownie za kilka minut."
       ],
       "Session timed out": [
-        "Upłynął limit czasu sesji"
+        "Upłynął limit czasu sesji."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "Tekst, który próbujesz wkleić, jest dłuższy niż maksymalna dozwolona liczba ${ maxLength } znaków."
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
-        "Osiągnięto maksymalną liczbę ${ maxLength } znaków."
+        "Osiągnięto maksymalną dozwoloną liczbę ${ maxLength } znaków."
       ]
     },
     "Label": {
@@ -635,7 +638,7 @@
         "${ months } miesiąc",
         "${ months } miesiące",
         "${ months } miesięcy",
-        "${ months } miesięca"
+        "${ months } miesiąca"
       ],
       "${ years } year": [
         "${ years } rok",
@@ -650,13 +653,16 @@
         "Ukryj hasło"
       ],
       "Next": [
-        "Dalej"
+        "Następny"
       ],
       "No entries matching your search": [
-        "Brak wpisów pasujących do Twojego wyszukiwania"
+        "Brak wpisów pasujących do wyszukiwania"
       ],
       "Reveal password": [
         "Pokaż hasło"
+      ],
+      "Scrollable content": [
+        "Przewijana zawartość"
       ]
     },
     "Placeholder": {
@@ -686,10 +692,10 @@
     },
     "Validation": {
       "Secret cannot be empty": [
-        "Klucz tajny nie może być pusty"
+        "Klucz tajny nie może być pusty."
       ],
       "Title cannot be empty": [
-        "Tytuł nie może być pusty"
+        "Tytuł nie może być pusty."
       ]
     },
     "Warning": {

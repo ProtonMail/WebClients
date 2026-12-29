@@ -16,7 +16,7 @@
         "Kamera kapalı"
       ],
       "camera off": [
-        "Kamera kapalı"
+        "kamera kapalı"
       ],
       "Camera on": [
         "Kamera açık"
@@ -52,7 +52,7 @@
         "konuşuyor"
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
-        "Sizin görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
+        "Kendi görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
       ]
     },
     "Accessibility announcement": {
@@ -87,8 +87,8 @@
         "${ name }: ${ message }"
       ],
       "${ suggestionCount } mention suggestion available": [
-        "${ suggestionCount } anma önerisi var",
-        "${ suggestionCount } anma önerisi var"
+        "${ suggestionCount } bahsetme önerisi var",
+        "${ suggestionCount } bahsetme önerisi var"
       ],
       "A participant joined the meeting": [
         "Bir katılımcı görüşmeye katıldı"
@@ -121,10 +121,10 @@
         "Bulanık ofis arka planı uygulandı"
       ],
       "Breakout rooms close in less than 10 seconds": [
-        "Grup çalışma odaları 10 saniyeden daha kısa bir sürede kapanır"
+        "Çalışma grubu odaları 10 saniyeden kısa süre içinde kapanacak"
       ],
       "Breakout rooms close in less than a minute": [
-        "Grup çalışma odaları bir dakikadan daha kısa bir süre içinde kapanacak"
+        "Çalışma grubu odaları bir dakikadan kısa süre içinde kapanacak"
       ],
       "Connection lost. Reconnecting…": [
         "Bağlantı kesildi. Yeniden bağlanıyor…"
@@ -148,7 +148,7 @@
         "Canlı alt yazılar kapatıldı"
       ],
       "Live captions turned off for this meeting": [
-        "Bu görüşmede canlı alt yazılar kapatılmış"
+        "Bu görüşmede canlı alt yazılar kapatıldı."
       ],
       "Live captions turned on": [
         "Canlı alt yazılar açıldı"
@@ -211,7 +211,7 @@
         "Bu görüşme kaydediliyor. Görüşmeye katılarak kayıt yapılacağını kabul etmiş ve buna rıza vermiş olursunuz."
       ],
       "You are the only participant. The meeting will close in 2 minutes unless someone joins.": [
-        "Tek katılımcı sizsiniz. Biri katılmadığı sürece toplantı 2 dakika içinde kapanacak."
+        "Tek katılımcı sizsiniz. Biri katılmadığı sürece görüşme 2 dakika içinde kapanacak."
       ],
       "You have been muted by the host": [
         "Sesiniz görüşme sahibi tarafından kapatıldı"
@@ -226,7 +226,7 @@
         "Kendi arka planınız uygulandı"
       ],
       "You’re back in the main room": [
-        "Ana odaya geri döndünüz"
+        "Ana odaya döndünüz"
       ],
       "You’re in ${ roomLabel }": [
         "${ roomLabel } odasındasınız"
@@ -237,8 +237,8 @@
         "${ BRAND_NAME } mağazası"
       ],
       "${ newMentionCount } new mention": [
-        "${ newMentionCount } yeni anma",
-        "${ newMentionCount } yeni anma"
+        "${ newMentionCount } yeni bahsetme",
+        "${ newMentionCount } yeni bahsetme"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } yeni",
@@ -266,7 +266,7 @@
         "Canlı alt yazı kullanılabilsin"
       ],
       "Allow whiteboard": [
-        "Yazı tahtasına izin ver"
+        "Yazı tahtası kullanılabilsin"
       ],
       "Anyone with the link can join immediately": [
         "Bağlantıyı bilen herkes hemen katılabilir"
@@ -302,7 +302,7 @@
         "Bulanık arka plan"
       ],
       "Breakout rooms": [
-        "Grup çalışma odaları"
+        "Çalışma grubu odaları"
       ],
       "Cancel": [
         "İptal"
@@ -317,7 +317,7 @@
         "Sohbet"
       ],
       "Chat with us": [
-        "Bizimle canlı görüşün"
+        "Bizimle sohbet et"
       ],
       "Clear whiteboard": [
         "Yazı tahtasını temizle"
@@ -326,28 +326,28 @@
         "Kapat"
       ],
       "Close breakout rooms": [
-        "Grup çalışma odalarını kapat"
+        "Çalışma grubu odalarını kapat"
       ],
       "Close preview": [
         "Ön izlemeyi kapat"
       ],
       "Close reply composer": [
-        "Yanıt oluşturma penceresini kapat"
+        "Yanıt oluşturucuyu kapat"
       ],
       "Close this banner": [
         "Bu uyarıyı kapat"
       ],
       "Close whiteboard": [
-        "Beyaz tahtayı kapat"
+        "Yazı tahtasını kapat"
       ],
       "Continue": [
-        "İlerle"
+        "Devam"
       ],
       "Continue without it": [
-        "Onsuz devam et"
+        "O olmadan ilerle"
       ],
       "Continue without them": [
-        "Onlar olmadan devam et"
+        "Kamera ve mikrofon olmadan devam et"
       ],
       "Copy address": [
         "Adresi kopyala"
@@ -368,13 +368,13 @@
         "Oda bağlantısını kopyala"
       ],
       "Create a free account": [
-        "Ücretsiz hesap açın"
+        "Ücretsiz hesap aç"
       ],
       "Create a room": [
         "Oda oluştur"
       ],
       "Create an account": [
-        "Hesap açın"
+        "Hesap aç"
       ],
       "Create meeting": [
         "Görüşme oluştur"
@@ -395,7 +395,7 @@
         "Ses çıkışı eşitlemesini kaldır"
       ],
       "Details": [
-        "Bilgiler"
+        "Ayrıntılar"
       ],
       "Disable ${ participantName }'s video": [
         "${ participantName } katılımcısının görüntüsünü kapat"
@@ -404,22 +404,22 @@
         "Kamerayı kapat"
       ],
       "Disable waiting room": [
-        "Bekleme odasını kullanımdan kaldır"
+        "Bekleme odasını kapat"
       ],
       "Discard": [
-        "Sil"
+        "Yok say"
       ],
       "Dismiss": [
         "Yok say"
       ],
       "Dismiss message from the host": [
-        "Sunucudan gelen mesajı yok say"
+        "Toplantı sahibinden gelen iletiyi yok say"
       ],
       "Dismiss new mentions": [
-        "Yeni anmalar yok sayılsın"
+        "Yeni bahsetmeleri yok say"
       ],
       "Dismiss new messages": [
-        "Yeni iletiler yok sayılsın"
+        "Yeni iletileri yok say"
       ],
       "Dismiss notification": [
         "Bildirimi yok say"
@@ -428,13 +428,13 @@
         "Bunu yeniden gösterme"
       ],
       "Done": [
-        "Tamam"
+        "Bitti"
       ],
       "Download": [
         "İndir"
       ],
       "Download ${ attachment.name }": [
-        "${ attachment.name } indir"
+        "${ attachment.name } dosyasını indir"
       ],
       "Download app": [
         "Uygulamayı indir"
@@ -467,7 +467,7 @@
         "Telefon numarasını düzenle"
       ],
       "Edit sign-in details": [
-        "Oturum açma bilgilerini düzenle"
+        "Oturum açma ayrıntılarını düzenle"
       ],
       "Enable camera": [
         "Kamerayı aç"
@@ -485,7 +485,7 @@
         "Görseli dışa aktar"
       ],
       "Fail audio output pin": [
-        "Ses çıkışı ucu çalışmadı"
+        "Ses çıkışı sabitlemesini başarısız yap"
       ],
       "Fit to window": [
         "Pencereye sığdır"
@@ -499,14 +499,17 @@
       "Gallery": [
         "Galeri"
       ],
+      "Generate a new meeting link": [
+        "Yeni bir toplantı bağlantısı oluştur"
+      ],
       "Generate a new meeting link.": [
         "Yeni görüşme bağlantısı oluştur."
       ],
       "Get Meet Professional": [
-        "Meet Professional sürümüne geç"
+        "Meet Professional'a geç"
       ],
       "Get verification code": [
-        "Doğrulama kodu alın"
+        "Doğrulama kodu al"
       ],
       "Getting ready...": [
         "Hazırlanıyor..."
@@ -545,7 +548,7 @@
         "${ roomLabel } odasına katıl"
       ],
       "Join and leave sounds": [
-        "Katıl ve sesi şöyle bırak"
+        "Katılma ve ayrılma sesleri"
       ],
       "Join from ${ MEET_APP_NAME } app": [
         "${ MEET_APP_NAME } uygulaması ile katıl"
@@ -566,7 +569,7 @@
         "${ participantName } katılımcısını çıkart"
       ],
       "Layout": [
-        "Yerleşim"
+        "Görünüm (düzen)"
       ],
       "Learn more": [
         "Ayrıntılı bilgi alın"
@@ -584,7 +587,7 @@
         "Görüşmeyi kilitle"
       ],
       "Log audio output state": [
-        "Ses çıkışı durumu günlüğe kaydedilsin"
+        "Ses çıkışı durumunu günlüğe kaydet"
       ],
       "Lower hand": [
         "Eli indir"
@@ -605,10 +608,10 @@
         "Ön izlemeyi küçült"
       ],
       "Mirror self view": [
-        "Kendinizin ayna görünümü"
+        "Kendi görüntünüzü aynala"
       ],
       "More info": [
-        "Diğer bilgiler"
+        "Daha fazla bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -626,7 +629,7 @@
         "Taşı"
       ],
       "Move ${ participantName }": [
-        "${ participantName } adlı katılımcıyı taşı"
+        "${ participantName } katılımcısını taşı"
       ],
       "Mute ${ participantName }": [
         "${ participantName } katılımcısının sesini kapat"
@@ -653,19 +656,19 @@
         "${ name } aç"
       ],
       "Open breakout rooms": [
-        "Grup çalışma odalarını aç"
+        "Çalışma grubu odalarını aç"
       ],
       "Open link": [
         "Bağlantıyı aç"
       ],
       "Open mention from ${ senderName } in chat": [
-        "${ senderName } kullanıcısının anmasını sohbette aç"
+        "${ senderName } kullanıcısının bahsetmesini sohbette aç"
       ],
       "Open picture-in-picture": [
         "Resim içinde resim olarak aç"
       ],
       "Open whiteboard": [
-        "Beyaz tahtayı aç"
+        "Yazı tahtasını aç"
       ],
       "Participants": [
         "Katılımcılar"
@@ -689,7 +692,7 @@
         "Ses oynatılıyor..."
       ],
       "Preview logs": [
-        "Günlük ön izlemesi"
+        "Günlükleri ön izle"
       ],
       "Previous month": [
         "Önceki ay"
@@ -701,7 +704,7 @@
         "El kaldır"
       ],
       "Re-apply audio output": [
-        "Ses çıkışını yeniden uygulayın"
+        "Ses çıkışını yeniden uygula"
       ],
       "React with ${ emoji }": [
         "${ emoji } ile tepki ver"
@@ -714,10 +717,10 @@
         "Görüntüyü al"
       ],
       "Record": [
-        "Kayıt"
+        "Kaydet"
       ],
       "Recording": [
-        "Kaydediliyor"
+        "Kayıt"
       ],
       "Recording your microphone...": [
         "Mikrofonunuzdan kayıt yapılıyor..."
@@ -732,13 +735,13 @@
         "Sayfayı yenile"
       ],
       "Refresh screen share track": [
-        "Ekran paylaşımı kaydını yenile"
+        "Ekran paylaşımı videosunu yenile"
       ],
       "Refresh the page": [
         "Sayfayı yenile"
       ],
       "refresh the page": [
-        "sayfayı yenile"
+        "sayfayı yenileyin"
       ],
       "Rejoin meeting": [
         "Görüşmeye yeniden katıl"
@@ -747,7 +750,7 @@
         "Yenile"
       ],
       "Remove ${ name }": [
-        "${ name } arka planını sil"
+        "${ name } öğesini kaldır"
       ],
       "Remove attachment": [
         "Ek dosyayı kaldır"
@@ -763,13 +766,13 @@
         "Yanıtla"
       ],
       "Report a problem": [
-        "Sorun bildireceğim"
+        "Sorun bildir"
       ],
       "Request a call": [
         "Arama isteği gönder"
       ],
       "Request a feature": [
-        "Bir özellik istiyorum"
+        "Özellik talep et"
       ],
       "Request new code": [
         "Yeni kod iste"
@@ -793,19 +796,19 @@
         "Panoya dön"
       ],
       "Return to main room": [
-        "Ana odaya geri dön"
+        "Ana odaya dön"
       ],
       "Room": [
         "Oda"
       ],
       "Rotate personal meeting link": [
-        "Kişisel görüşme bağlantısına çevir"
+        "Kişisel görüşme bağlantısını yenile"
       ],
       "Save": [
         "Kaydet"
       ],
       "Schedule": [
-        "Planlama"
+        "Planla"
       ],
       "Schedule a meeting": [
         "Görüşme zamanla"
@@ -823,7 +826,7 @@
         "Kendi görünümüm"
       ],
       "Send an encrypted message": [
-        "Şifrelenmiş bir ileti gönderin"
+        "Şifrelenmiş bir ileti gönder"
       ],
       "Send reply": [
         "Yanıtı gönder"
@@ -844,14 +847,14 @@
         "Ekranı paylaş"
       ],
       "Share via link": [
-        "Bağlantı ile paylaş"
+        "Bağlantıyla paylaş"
       ],
       "Sharing options": [
         "Paylaşım seçenekleri"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
-        "Önceki ${ hiddenReplyCount } yanıtı göster",
-        "Önceki ${ hiddenReplyCount } yanıtı göster"
+        "Önceki ${ hiddenReplyCount } yanıtı görüntüle",
+        "Önceki ${ hiddenReplyCount } yanıtı görüntüle"
       ],
       "Show captions": [
         "Alt yazıları görüntüle"
@@ -866,7 +869,7 @@
         "Ön izlemeyi görüntüle"
       ],
       "Show preview anyway": [
-        "Yine de ön izlemeyi göster"
+        "Yine de ön izlemeyi görüntüle"
       ],
       "Show timezones": [
         "Saat dilimlerini görüntüle"
@@ -890,7 +893,7 @@
         "Atla"
       ],
       "Skip to main content": [
-        "Ana içeriğe git"
+        "Ana içeriğe atla"
       ],
       "Speaker": [
         "Konuşmacı"
@@ -905,7 +908,7 @@
         "Görüşme başlat"
       ],
       "Start meeting in browser": [
-        "Tarayıcıdan görüşmeyi başlat"
+        "Görüşmeyi tarayıcıdan başlat"
       ],
       "Start new meeting": [
         "Yeni görüşme başlat"
@@ -914,10 +917,10 @@
         "Görüşme kaydını başlat"
       ],
       "Start Recording Track Stats": [
-        "Kayıt izleme istatistiklerini başlat"
+        "Track istatistiklerinin kaydını başlat"
       ],
       "Start your own meeting": [
-        "Kendi toplantınızı başlatın"
+        "Kendi görüşmenizi başlat"
       ],
       "Starting…": [
         "Başlatılıyor…"
@@ -929,13 +932,13 @@
         "Gelen görüntüyü kapat"
       ],
       "Stop recording": [
-        "Görüşme kaydını durdur"
+        "Kaydı durdur"
       ],
       "Stop recording and download video": [
         "Kaydı durdur ve videoyu indir"
       ],
       "Stop Recording Track Stats": [
-        "Kayıt izleme istatistiklerini durdur"
+        "Track istatistiklerinin kaydını durdur"
       ],
       "Stop sharing": [
         "Paylaşımdan kaldır"
@@ -944,7 +947,7 @@
         "Gönder"
       ],
       "Switch or add account": [
-        "Hesap değiştirin ya da ekleyin"
+        "Hesap değiştir veya ekle"
       ],
       "Tap to unblock audio playback": [
         "Ses oynatma engellemesini kaldırmak için dokunun"
@@ -959,7 +962,7 @@
         "Geçerli bağlantı artık çalışmayacak."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "${ LUMO_SHORT_APP_NAME } uygulamasına geç"
+        "${ LUMO_SHORT_APP_NAME } panelini aç/kapat"
       ],
       "Transcription": [
         "Yazıya dönüştürme"
@@ -968,7 +971,7 @@
         "Yeniden dene"
       ],
       "Try another method": [
-        "Başka bir yöntem deneyin"
+        "Başka bir yöntem dene"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "Yeniden kaydetmeyi deneyin. Şu sorun nedeniyle kaydedilemedi: ${ saveError }"
@@ -983,25 +986,25 @@
         "Başka bir görsel yükle"
       ],
       "Upload another video": [
-        "Başka bir görüntü yükle"
+        "Başka bir video yükle"
       ],
       "Upload image": [
         "Görsel yükle"
       ],
       "Upload video": [
-        "Görüntü yükle"
+        "Video yükle"
       ],
       "Use authentication code": [
-        "Kimlik doğrulama kodunu kullanın"
+        "Kimlik doğrulama kodunu kullan"
       ],
       "Use camera": [
         "Kamerayı aç"
       ],
       "Use microphone": [
-        "Mikrofonu aç"
+        "Mikrofonu kullan"
       ],
       "Use recovery code": [
-        "Kurtarma kodunu kullanın"
+        "Kurtarma kodunu kullan"
       ],
       "Use waiting room with a paid plan": [
         "Bekleme odası özelliğini ücretli bir tarife ile kullanabilirsiniz"
@@ -1016,7 +1019,7 @@
         "Görüntüle"
       ],
       "View ${ presenterName }’s presentation": [
-        "${ presenterName } katılımcısının sunumunu görüntüle"
+        "${ presenterName } adlı katılımcının sunumunu görüntüle"
       ],
       "View invoice": [
         "Faturayı görüntüle"
@@ -1046,7 +1049,7 @@
         "Bekleme odası açık"
       ],
       "Whiteboard": [
-        "Beyaz tahta"
+        "Yazı tahtası"
       ],
       "Zoom in": [
         "Yakınlaştır"
@@ -1057,12 +1060,12 @@
     },
     "Action for camera": {
       "Continue without it": [
-        "Onsuz devam et"
+        "O olmadan ilerle"
       ]
     },
     "Action for microphone": {
       "Continue without it": [
-        "Onsuz devam et"
+        "Mikrofon olmadan devam et"
       ]
     },
     "Action: Sheets": {
@@ -1080,7 +1083,7 @@
         "Canlı alt yazı kullanılabilsin"
       ],
       "Allow whiteboard": [
-        "Yazı tahtasına izin ver"
+        "Yazı tahtası kullanılabilsin"
       ],
       "Audio settings": [
         "Ses ayarları"
@@ -1113,7 +1116,7 @@
         "Gelen görüntü"
       ],
       "Join and leave sounds": [
-        "Katıl ve sesi şöyle bırak"
+        "Katılma ve ayrılma sesleri"
       ],
       "Leave Meeting": [
         "Görüşmeden ayrıl"
@@ -1128,7 +1131,7 @@
         "Görüşme zamanlayıcısı"
       ],
       "Mirror self view": [
-        "Kendinizin ayna görünümü"
+        "Kendi görüntünüzü aynala"
       ],
       "More options": [
         "Diğer seçenekler"
@@ -1204,7 +1207,7 @@
         "Aygıt ayarları"
       ],
       "Layouts": [
-        "Yerleşimler"
+        "Görünümler"
       ],
       "Meeting details": [
         "Görüşme ayrıntıları"
@@ -1249,7 +1252,7 @@
         "${ LUMO_SHORT_APP_NAME } sorunu"
       ],
       "Admin Console problem": [
-        "Yönetici Konsolu sorunu"
+        "Yönetici panosu sorunu"
       ],
       "Application problem": [
         "Uygulama sorunu"
@@ -1261,13 +1264,13 @@
         "Bridge sorunu"
       ],
       "Calendar problem": [
-        "Calendar sorunu"
+        "Takvim sorunu"
       ],
       "Connection problem": [
         "Bağlantı sorunu"
       ],
       "Contacts problem": [
-        "Contacts sorunu"
+        "Kişiler sorunu"
       ],
       "Custom domain problem": [
         "Özel etki alanı sorunu"
@@ -1300,7 +1303,7 @@
         "Diğer"
       ],
       "Pass problem": [
-        "Parola sorunu"
+        "Pass sorunu"
       ],
       "Payments problem": [
         "Ödeme sorunu"
@@ -1318,7 +1321,7 @@
         "Hesap açma sorunu"
       ],
       "Slow speed problem": [
-        "Hız yavaşlığı sorunu"
+        "Yavaş hız sorunu"
       ],
       "Speed problem": [
         "Hız sorunu"
@@ -1429,7 +1432,7 @@
         "Amerikan Samoası"
       ],
       "Andorra": [
-        "Andora"
+        "Andorra"
       ],
       "Angola": [
         "Angola"
@@ -1516,7 +1519,7 @@
         "Britanya Hint Okyanusu Toprakları"
       ],
       "Brunei Darussalam": [
-        "Brunei Darussalam"
+        "Brunei"
       ],
       "Bulgaria": [
         "Bulgaristan"
@@ -1570,7 +1573,7 @@
         "Kongo"
       ],
       "Congo, Democratic Republic of the": [
-        "Kongo, Demokratik Cumhuriyeti"
+        "Kongo Demokratik Cumhuriyeti"
       ],
       "Cook Islands": [
         "Cook Adaları"
@@ -1873,7 +1876,7 @@
         "Mozambik"
       ],
       "Myanmar": [
-        "Burma"
+        "Myanmar"
       ],
       "Namibia": [
         "Namibya"
@@ -2176,7 +2179,7 @@
         "Zimbabve"
       ],
       "Åland Islands": [
-        "Aland Adaları"
+        "Åland Adaları"
       ]
     },
     "Delinquent modal title": {
@@ -2186,7 +2189,7 @@
     },
     "Description": {
       "Encrypting with Messaging Layer Security (MLS)": [
-        "İleti katmanı güvenliği (MLS) ile şifreleme"
+        "Messaging Layer Security (MLS) ile şifreleme"
       ],
       "Rotating group encryption key for best security": [
         "En iyi güvenliği sağlamak için grup şifreleme anahtarı değiştiriliyor"
@@ -2195,7 +2198,7 @@
         "Başka bir ad deneyin."
       ],
       "You'll see people here when they join the meeting.": [
-        "Toplantıya katılan kişileri burada göreceksiniz."
+        "Görüşmeye katılan kişileri burada göreceksiniz."
       ]
     },
     "Display name": {
@@ -2213,7 +2216,7 @@
         "Telif hakkı ihlali veya çalıntı verileri bildirirken bir ileti yazılmalıdır"
       ],
       "An error occurred": [
-        "Bir sorun çıktı"
+        "Bir hata oluştu."
       ],
       "Background blur failed. Turn it off and on again.": [
         "Arka plan bulanıklaştırılamadı. Kapatıp yeniden açın."
@@ -2237,7 +2240,7 @@
         "Arka plan eklenmedi. Yeniden deneyin."
       ],
       "Background not removed. Check your connection and try again.": [
-        "Arka plan kaldırılmadı. Bağlantınızı denetleyip yeniden deneyin."
+        "Arka plan kaldırılmadı. Bağlantınızı kontrol edip yeniden deneyin."
       ],
       "Background not removed. Try again.": [
         "Arka plan silinemedi. Yeniden deneyin."
@@ -2252,16 +2255,16 @@
         "Yer imi parolası kullanılamıyor"
       ],
       "Breakout rooms are already open": [
-        "Grup çalışma odaları zaten açık"
+        "Çalışma grubu odaları zaten açık"
       ],
       "Breakout rooms could not be closed. Try again.": [
-        "Grup çalışma odaları kapatılamadı. Lütfen tekrar deneyin."
+        "Çalışma grubu odaları kapatılamadı. Lütfen yeniden deneyin."
       ],
       "Breakout rooms could not be opened. Try again.": [
-        "Grup çalışma odaları açılamadı. Tekrar deneyin."
+        "Çalışma grubu odaları açılamadı. Yeniden deneyin."
       ],
       "Camera and microphone didn’t start. Try turning them on again.": [
-        "Kamera ve mikrofon çalışmadı. Yeniden açmayı deneyin."
+        "Kamera ve mikrofon başlatılamadı. Yeniden açmayı deneyin."
       ],
       "Camera blocked": [
         "Kamera engellendi"
@@ -2282,10 +2285,10 @@
         "Kök klasör paylaşılamaz"
       ],
       "Cannot verify the author of this file": [
-        "Bu dosyanın sahibi doğrulanamadı"
+        "Bu dosyanın yazarı doğrulanamadı"
       ],
       "Cannot verify who uploaded this file": [
-        "Bu dosyanın yükleyen kişi doğrulanamadı"
+        "Bu dosyayı yükleyen kişi doğrulanamadı"
       ],
       "Caption language not changed. Try again.": [
         "Alt yazı dili değiştirilmedi. Yeniden deneyin."
@@ -2387,13 +2390,13 @@
         "Bir görüşme adı yazın"
       ],
       "Enter a number from 1 to ${ maxRooms }": [
-        "1 ile ${ maxRooms } arasında bir sayı girin"
+        "1 ile ${ maxRooms } arasında bir sayı yazın"
       ],
       "Enter a time": [
         "Bir saat yazın"
       ],
       "Enter a whole number of minutes, or leave it empty": [
-        "Dakika sayısını tam sayı olarak girin ya da boş bırakın"
+        "Dakika sayısını tam sayı olarak yazın ya da boş bırakın"
       ],
       "Enter your username without the domain (@example.com)": [
         "Kullanıcı adınızı etki alanı (@example.com) olmadan yazın"
@@ -2411,7 +2414,7 @@
         "Yer imi adının şifresi çözülemedi: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Yer iminin şifresi çözülemedi: ${ message }"
+        "Yer iminin parolasının şifresi çözülemedi: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
         "İçerik anahtarının şifresi çözülemedi: ${ message }"
@@ -2423,7 +2426,7 @@
         "Düğüm anahtarının şifresi çözülemedi: ${ message }"
       ],
       "Failed to decrypt revision metadata": [
-        "Sürüm üst bilgilerinin şifresi çözülemedi"
+        "Sürüm üst verilerinin şifresi çözülemedi"
       ],
       "Failed to decrypt session key": [
         "Oturum anahtarının şifresi çözülemedi"
@@ -2432,7 +2435,7 @@
         "Davetli anahtarları alınamadı"
       ],
       "Failed to get inviter keys": [
-        "Davet edilenin anahtarları alınamadı"
+        "Davet edenin anahtarları alınamadı"
       ],
       "Failed to join meeting. Please try again.": [
         "Görüşmeye katılınamadı. Lütfen yeniden deneyin."
@@ -2486,7 +2489,7 @@
         "Adres geçersiz"
       ],
       "Invalid verification code": [
-        "Doğrulama kodu geçersiz"
+        "Doğrulama kodu geçersiz."
       ],
       "Invitation not found": [
         "Davet bulunamadı"
@@ -2531,10 +2534,10 @@
         "Görüşme kilitlenmedi. Yeniden deneyin."
       ],
       "Meeting not unlocked. Try again.": [
-        "Toplantı kilidi açılmadı. Yeniden deneyin."
+        "Toplantının kilidi açılmadı. Yeniden deneyin."
       ],
       "Meeting not updated. Try again.": [
-        "Toplantı güncellenmedi. Yeniden deneyin."
+        "Görüşme güncellenmedi. Yeniden deneyin."
       ],
       "Message not sent. Check your connection and try again.": [
         "İleti gönderilmedi. Bağlantınızı denetleyip yeniden deneyin."
@@ -2555,7 +2558,7 @@
         "Mikrofon bulunamadı"
       ],
       "Missing inviter email": [
-        "Davet edilenin e-posta adresi eksik"
+        "Davet edenin e-posta adresi eksik"
       ],
       "Missing signature": [
         "İmza eksik"
@@ -2589,10 +2592,10 @@
         "Herhangi bir mikrofon bulunamadı"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
-        "Mikrofon testi sırasında gürültü engelleme yüklenemedi. Kayıt bu özellik olmadan dinletiliyor."
+        "Mikrofon testi sırasında gürültü engelleme yüklenemedi. Kayıt bu özellik olmadan oynatılıyor."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
-        "Gürültü engelleme çalışmayı durdurdu ve devre dışı bırakıldı. Ses ayarlarından tekrar açın."
+        "Gürültü engelleme çalışmayı durdurdu ve kapatıldı. Ses ayarlarından yeniden açın."
       ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "Aygıtınız yavaş çalıştığı için gürültü önleme kapatıldı. Ses ayarlarından yeniden açın."
@@ -2613,7 +2616,7 @@
         "Yalnızca yöneticiler dış davetleri dönüştürebilir"
       ],
       "Only part of the meeting was recorded.": [
-        "Toplantının yalnızca bir bölümü kaydedildi."
+        "Görüşmenin yalnızca bir bölümü kaydedildi."
       ],
       "Operation aborted": [
         "İşlem iptal edildi"
@@ -2631,7 +2634,7 @@
         "Görüşme bağlantısının tümünü yapıştırın"
       ],
       "Personal meeting not created.": [
-        "Kişisel toplantı oluşturulmadı."
+        "Kişisel görüşme oluşturulmadı."
       ],
       "Photo is already in the target album": [
         "Fotoğraf zaten hedef albümde bulunuyor"
@@ -2655,7 +2658,7 @@
         "Kayıt silinmedi. Yeniden deneyin."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
-        "Dosya kaydedilemediğinden görüşme kaydı durduruldu. Bu ana kadar kayıt yapıldı."
+        "Görüşme kaydı kaydedilemediği için durduruldu. Bu ana kadarki bölüm korundu."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
         "Kayıt beklenmedik bir şekilde durdu. İlerlemek için yeni bir kayıt başlatın."
@@ -2676,13 +2679,13 @@
         "Oda silinmedi. Yeniden deneyin."
       ],
       "Screen share is not supported on mobile browsers": [
-        "Mobil tarayıcılar ekran paylaşımını desteklemiyor"
+        "Mobil tarayıcılar ekran paylaşımını desteklemiyor."
       ],
       "Screen share is not supported on your device": [
         "Aygıtınızda ekran paylaşımı desteklenmiyor"
       ],
       "Send or remove the attached file first": [
-        "Önce ekli dosyayı gönderin veya silin"
+        "Önce ekli dosyayı gönderin ya da kaldırın"
       ],
       "Setting not saved. Try again.": [
         "Ayar kaydedilmedi. Yeniden deneyin."
@@ -2715,16 +2718,16 @@
         "Bazı ögeler yüklenemedi"
       ],
       "Something went wrong": [
-        "Bir sorun çıktı"
+        "Bir sorun oluştu."
       ],
       "Something went wrong while saving it.": [
-        "Kaydedilirken sorun çıktı."
+        "Kaydedilirken bir sorun oluştu."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
-        "Bir şeyler ters gitti. Lütfen ilerlemek için ${ refresh }yin. Bu sorun sürerse lütfen ${ supportTeam } ile görüşün."
+        "Bir sorun oluştu. Devam etmek için lütfen ${ refresh }. Bu hata iletisini hâlâ görüyorsanız lütfen ${ supportTeam } ile iletişime geçin."
       ],
       "Something went wrong. Please try again.": [
-        "Bir sorun çıktı. Lütfen yeniden deneyin."
+        "Bir sorun oluştu. Lütfen yeniden deneyin."
       ],
       "The email addresses do not match": [
         "E-posta adresleri eşleşmiyor"
@@ -2739,19 +2742,19 @@
         "Görüşme sahibi sizi zamanında kabul etmedi. Katılmak için yeni bir istek gönderin."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "Bağlantı eksik veya geçerlilik süresi dolmuş olabilir. Bağlantıyı denetleyin ya da yeni bir toplantı başlatın."
+        "Bağlantı eksik veya geçerlilik süresi dolmuş olabilir. Bağlantıyı denetleyin ya da yeni bir görüşme başlatın."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
-        "Toplantı sonlandırılamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin."
+        "Görüşme sonlandırılamadı. İnternet bağlantınızı denetleyip yeniden deneyin."
       ],
       "The message could not be sent. Try again.": [
-        "Mesaj gönderilemedi. Lütfen tekrar deneyin."
+        "İleti gönderilemedi. Yeniden deneyin."
       ],
       "The participant could not be moved. Try again.": [
-        "Katılımcı taşınamadı. Tekrar deneyin."
+        "Katılımcı taşınamadı. Yeniden deneyin."
       ],
       "The selected microphone is no longer available.": [
-        "Seçilmiş mikrofon artık yok."
+        "Seçili mikrofon artık kullanılamıyor."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Yüklenen dosya özgün dosya ile eşleşmiyor. Lütfen yeniden deneyin."
@@ -2802,16 +2805,16 @@
         "Bu öge paylaşılmıyor"
       ],
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
-        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı düzenleyicisi toplantıyı sonlandırmalı ve yeniden başlatmalıdır."
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının son sürümü gerekli. Sayfayı yeniden yükleyip yeniden deneyin. İşe yaramazsa toplantı sahibi toplantıyı sonlandırmalı ve yeniden başlatmalıdır."
       ],
       "This message is too long. Shorten it and try again.": [
-        "Bu mesaj çok uzun. Mesajı kısaltın ve tekrar deneyin."
+        "Bu ileti çok uzun. İletiyi kısaltıp yeniden deneyin."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Ekranınızı paylaşmak için tarayıcı ayarlarınızdan izin verin ardından aramaya yeniden katılın."
+        "Ekranınızı paylaşmak için tarayıcı ayarlarınızda ekran paylaşımına izin verin, ardından aramaya yeniden katılın."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Bunları kullanmak için tarayıcı ayarlarınızdan izin verin ardından aramaya yeniden katılın."
+        "Bunları kullanmak için tarayıcı ayarlarınızda bunlara izin verin, ardından aramaya yeniden katılın."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
         "Kameranızı kullanmak için tarayıcı ayarlarınızdan kameraya erişme izni verin ve aramaya yeniden katılın."
@@ -2820,13 +2823,13 @@
         "Mikrofonunuzu kullanmak için tarayıcı ayarlarınızdan mikrofona erişme izni verin ve aramaya yeniden katılın."
       ],
       "Too many attempts. Wait a moment and try again.": [
-        "Çok fazla deneme yapıldı. Bir süre bekleyin ve tekrar deneyin."
+        "Çok fazla sayıda deneme yapıldı. Bir süre bekleyip yeniden deneyin."
       ],
       "Too many messages. Wait a moment and try again.": [
-        "Çok fazla mesaj var. Bir süre bekleyin ve tekrar deneyin."
+        "Çok fazla ileti var. Bir süre bekleyip yeniden deneyin."
       ],
       "Too many server errors, please try again later": [
-        "Çok fazla sayıda sunucu sorunu çıktı. Lütfen bir süre sonra yeniden deneyin"
+        "Çok fazla sunucu hatası oluştu. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Too many server requests, please try again later": [
         "Çok fazla sayıda sunucu isteği yapıldı. Lütfen bir süre sonra yeniden deneyin"
@@ -2838,13 +2841,13 @@
         "Canlı alt yazıları kapatıp yeniden açın."
       ],
       "Unknown error": [
-        "Bilinmeyen sorun"
+        "Bilinmeyen hata"
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
       ],
       "Verification keys are not available": [
         "Doğrulama anahtarları bulunamadı"
@@ -2856,13 +2859,13 @@
         "Ekli dosyanın gönderilmesini bekleyin"
       ],
       "Waiting room setting not saved. Try again.": [
-        "Bekleme odası ayarları kaydedilmedi. Yeniden deneyin."
+        "Bekleme odası ayarı kaydedilmedi. Yeniden deneyin."
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
       ],
       "Whiteboard could not be opened. Try again.": [
-        "Beyaz tahta açılamadı. Lütfen tekrar deneyin."
+        "Yazı tahtası açılamadı. Yeniden deneyin."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Kurtarma ifadesi yanlış. Yeniden deneyin ya da başka bir kurtarma yöntemi kullanın."
@@ -2877,7 +2880,7 @@
         "Bir dosyaya yalnızca yeni bir sürüm yükleyebilirsiniz"
       ],
       "You can send feedback only for meetings you joined.": [
-        "Yalnızca katıldığınız toplantılar için geri bildirim gönderebilirsiniz."
+        "Yalnızca katıldığınız görüşmeler için geri bildirim gönderebilirsiniz."
       ],
       "You can update a public link for your own files only": [
         "Yalnızca kendi dosyalarınızın herkese açık bağlantısını güncelleyebilirsiniz"
@@ -2886,7 +2889,7 @@
         "Bu ögeye erişme izniniz yok"
       ],
       "You do not have access to this shared item": [
-        "Bu paylaşılan ögeye erişme izniniz yok"
+        "Bu paylaşılan ögeye erişiminiz yok"
       ],
       "Your browser ran out of storage space. We saved the recording up to this point.": [
         "Tarayıcınızın depolama alanı doldu. Bu ana kadar olan kayıt kaydedildi."
@@ -2895,10 +2898,10 @@
         "Aygıtınızın saati eşitlenmemiş gibi görünüyor. Lütfen sistem saatinizi denetleyip yeniden deneyin."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
-        "Mikrofonunuz meşgul. Bunu kullanarak diğer uygulamaları veya sekmeleri kapatın ve yeniden deneyin."
+        "Mikrofonunuz meşgul. Mikrofonu kullanan diğer uygulamaları veya sekmeleri kapatın, ardından yeniden deneyin."
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
-        "Dosyaları çok hızlı gönderiyorsunuz. Bir dakika bekleyin ve tekrar deneyin."
+        "Dosyaları çok hızlı gönderiyorsunuz. Bir dakika bekleyip yeniden deneyin."
       ]
     },
     "Error message": {
@@ -2918,10 +2921,10 @@
         "Lütfen sayfayı yenileyin ya da bir süre sonra yeniden deneyin."
       ],
       "Something went wrong": [
-        "Bir şeyler ters gitti"
+        "Bir sorun oluştu."
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
-        "${ MAIL_APP_NAME } ya da ${ CALENDAR_APP_NAME } kullanmak için internet uygulamasına geçin."
+        "${ MAIL_APP_NAME } ya da ${ CALENDAR_APP_NAME } kullanmak için web sürümüne geçin."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Bu sayfa yüklenemedi. Lütfen sayfayı yenileyin veya internet bağlantınızı denetleyin."
@@ -2929,12 +2932,12 @@
     },
     "Error notification in the bug report modal when the user upload file": {
       "No image selected": [
-        "Herhangi bir görsel seçilmemiş"
+        "Görsel seçilmedi."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Güvenlik anahtarı ile kimlik doğrulaması yapılırken bir sorun çıktı. Lütfen yeniden deneyin."
+        "Güvenlik anahtarı ile kimlik doğrulaması yapılırken bir sorun oluştu. Lütfen yeniden deneyin."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Güvenlik anahtarı isteği iptal edildi veya zaman aşımına uğrandı. Lütfen yeniden deneyin."
@@ -3054,18 +3057,18 @@
     },
     "Header": {
       "Protect your conversations with end-to-end encryption": [
-        "Görüşmelerinizi uçtan uca şifreleme ile koruyun"
+        "Yazışmalarınızı uçtan uca şifreleme ile koruyun"
       ]
     },
     "Headline": {
       "${ createAnActionAction } or ${ signInAction } to access your personal room and create new rooms": [
-        "${ createAnActionAction } ya da ${ signInAction } ve kişisel odanıza erişin veya yeni odalar oluşturun"
+        "Kişisel odanıza erişmek ve yeni odalar oluşturmak için ${ createAnActionAction } ya da ${ signInAction }"
       ],
       "${ createAnActionAction } or ${ signInAction } to schedule meetings": [
         "Görüşme zamanlamak için ${ createAnActionAction } ya da ${ signInAction }"
       ],
       "Talk in total ${ privacyWord }": [
-        "Tam bir ${ privacyWord } ile konuşun"
+        "Tam ${ privacyWord } içinde konuşun"
       ]
     },
     "Human verification method": {
@@ -3073,7 +3076,7 @@
         "${ BRAND_NAME } uygulamaları"
       ],
       "CAPTCHA": [
-        "Güvenlik kodu"
+        "CAPTCHA"
       ],
       "Email": [
         "E-posta"
@@ -3082,7 +3085,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok"
+        "Kullanılabilecek bir doğrulama yöntemi yok."
       ],
       "SMS": [
         "Kısa mesaj"
@@ -3093,8 +3096,8 @@
         " ve "
       ],
       "${ count } person has access but isn't in the call": [
-        "${ count } kişinin erişme izni var ancak aramada yok",
-        "${ count } kişinin erişme izni var ancak aramada yoklar"
+        "${ count } kişinin erişimi var ancak aramada yok",
+        "${ count } kişinin erişimi var ancak aramada yok"
       ],
       "${ fileName }: full-size image": [
         "${ fileName }: tam boyutlu görsel"
@@ -3112,7 +3115,7 @@
         "${ hiddenParticipantTitle }. Görüşme dolu"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "${ LUMO_SHORT_APP_NAME } emoji tepkileri henüz sizin için kullanıma açık değil"
+        "${ LUMO_SHORT_APP_NAME } emoji tepkilerini henüz kullanamıyorsunuz"
       ],
       "${ maxParticipants } participant limit reached": [
         "${ maxParticipants } katılımcı sınırına ulaşıldı"
@@ -3127,13 +3130,13 @@
         "Görüşme sırasında diğerlerinin sizi duyabilmesi için ${ MEET_APP_NAME } uygulamasının mikrofona erişmesi gerekiyor. Bunu istediğiniz zaman kapatabilirsiniz."
       ],
       "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
-        "${ MEET_APP_NAME } çağrı sırasında ekranınızı paylaşabilmeniz için ekran kaydı yapma iznine gerek duyar. İzin verdikten sonra macOS sizden uygulamayı yeniden açmanızı isteyecek."
+        "${ MEET_APP_NAME } çağrı sırasında ekranınızı paylaşabilmeniz için ekran kaydı erişimine ihtiyaç duyar. İzin verdikten sonra macOS sizden uygulamayı yeniden açmanızı isteyecek."
       ],
       "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
-        "${ MEET_APP_NAME } için WebAssembly gereklidir. Bu tarayıcıda WebAssembly kullanımdan kaldırılmış veya kullanılamıyor. WebAssembly eklentisini kullanıma alın ya da başka bir tarayıcı kullanın."
+        "${ MEET_APP_NAME } için WebAssembly gereklidir, ancak bu tarayıcıda kapalı veya kullanılamıyor. Açın ya da başka bir tarayıcı kullanın."
       ],
       "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
-        "${ MEET_APP_NAME } için WebRTC gereklidir. Bu tarayıcıda WebRTC kapalı veya engellenmiş. WebRTC eklentisini açın, engelleyen eklentileri kullanımdan kaldırın ya da başka bir tarayıcı kullanın."
+        "${ MEET_APP_NAME } için WebRTC gereklidir, ancak bu tarayıcıda kapalı veya engellenmiş. WebRTC'yi açın, engelleyen eklentileri kapatın ya da başka bir tarayıcı kullanın."
       ],
       "${ meetingName } has ended": [
         "${ meetingName } görüşmesi sona erdi"
@@ -3143,8 +3146,8 @@
         "${ mlsMemberCount } üye"
       ],
       "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
-        "${ participantCount } katılımcı bağlı. Oysa güvenli grupta ${ mlsMemberCountText } kişi bulunuyor. Bu durum, birinin gruba katılması veya gruptan ayrılması sonrasında geçici olarak ortaya çıkabilir.",
-        "${ participantCount } katılımcı bağlı. Oysa güvenli grupta ${ mlsMemberCountText } kişi bulunuyor. Bu durum, birinin gruba katılması veya gruptan ayrılması sonrasında geçici olarak ortaya çıkabilir."
+        "${ participantCount } katılımcı bağlıyken güvenli grupta ${ mlsMemberCountText } bulunuyor. Bu durum, birinin gruba katılması veya gruptan ayrılması sonrasında geçici olarak ortaya çıkabilir.",
+        "${ participantCount } katılımcı bağlıyken güvenli grupta ${ mlsMemberCountText } bulunuyor. Bu durum, birinin gruba katılması veya gruptan ayrılması sonrasında geçici olarak ortaya çıkabilir."
       ],
       "${ participantName } and ${ otherParticipantsCount } others are recording": [
         "${ participantName } ve ${ otherParticipantsCount } katılımcı kaydediyor"
@@ -3159,7 +3162,7 @@
         "${ participantName } ayrıldı"
       ],
       "${ participantName } moved to ${ roomLabel }": [
-        "${ participantName } adlı katılımcı ${ roomLabel } odasına taşındı"
+        "${ participantName } katılımcısı ${ roomLabel } odasına taşındı"
       ],
       "${ participantName } started the whiteboard": [
         "${ participantName } yazı tahtasını başlattı"
@@ -3187,7 +3190,7 @@
         "${ spotlightParticipantName } etkin konuşmacı"
       ],
       "${ totalParticipantCount } of up to ${ maxParticipants } participants": [
-        "Toplam ${ totalParticipantCount } katılımcıdan ${ maxParticipants } katılımcıya kadar"
+        "En fazla ${ maxParticipants } katılımcıdan ${ totalParticipantCount } tanesi"
       ],
       "${ totalParticipantCount } participant": [
         "${ totalParticipantCount } katılımcı",
@@ -3216,10 +3219,10 @@
         "Bir katılımcı yazı tahtasını kullanmaya başladı"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
       ],
       "A VPN, a browser extension or a work or school network often causes this.": [
-        "Bunun nedeni genellikle VPN, tarayıcı eklentisi ya da iş veya okul ağıdır."
+        "Bunun nedeni genellikle VPN, tarayıcı eklentisi ya da bir iş veya okul ağıdır."
       ],
       "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
         "VPN, güvenlik duvarı veya ağınız bu erişimi engelliyor olabilir ya da hizmetimiz yoğun olabilir."
@@ -3231,34 +3234,34 @@
         "Kabul et"
       ],
       "Admitting": [
-        "İzin veriliyor"
+        "Kabul ediliyor"
       ],
       "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
-        "Gelişmiş kip: Bulanıklık sabitlerini ayarlayın ardından ön izlemeyi yeniden oluşturmak için uygulayın. Bu ayarlar dosyaya ve belirtilmemiş değerlere göre önceliklidir."
+        "Gelişmiş kip: Tüm bulanıklık sabitlerini ayarlayın, ardından ön izlemeyi yeniden oluşturmak için uygulayın. Bu ayarlar dosya ve Unleash değerlerine göre önceliklidir."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
-        "Güncellemeden sonra Mac bilgisayarınız parolayı yazmanızı isteyebilir. Mac bilgisayarınızın kilidini açmak için kullandığınız parolayı yazın, ardından oturumunuzun açık kalması için Her zaman izin ver üzerine tıklayın. ${ learnMore }"
+        "Güncellemeden sonra Mac bilgisayarınız parolayı yazmanızı isteyebilir. Mac bilgisayarınızın kilidini açmak için kullandığınız parolayı yazın, ardından oturumunuzun açık kalması için Her Zaman İzin Ver'e tıklayın. ${ learnMore }"
       ],
       "All your changes will be lost.": [
         "Yaptığınız tüm değişiklikler kaybolacak."
       ],
       "Allow camera access to preview your background": [
-        "Arka planınızın ön izlemesini görmek için kameraya erişme izni verin"
+        "Arka planınızı ön izlemek için kamera erişimine izin verin"
       ],
       "Anonymous ${ particle } ${ participantNumber }": [
-        "${ particle } ${ participantNumber } anonim"
+        "Anonim ${ particle } ${ participantNumber }"
       ],
       "Anyone with the link can join immediately": [
-        "Bağlantıyı bilen herkes hemen katılabilir"
+        "Bağlantıya sahip herkes hemen katılabilir."
       ],
       "App didn't open?": [
         "Uygulama açılmadı mı?"
       ],
       "Approve participants before they can join": [
-        "Katılımcıların katılmadan önce onaylanmaları gerekir"
+        "Katılımcıların katılmadan önce onaylanmaları gerekir."
       ],
       "Are you sure you want to discard your changes?": [
-        "Değişiklikleri silmek istediğinize emin misiniz?"
+        "Değişikliklerinizi yok saymak istediğinize emin misiniz?"
       ],
       "Are you sure you want to leave?": [
         "Ayrılmak istediğinize emin misiniz?"
@@ -3276,31 +3279,31 @@
         "Ses çalışmayı durdurdu. Başkalarını duyamıyorsunuz ve onlar da sizi duyamıyor."
       ],
       "Author is not provided on public link": [
-        "Sahip herkese açık bağlantıda belirtilmemiş"
+        "Yazar, herkese açık bağlantıda belirtilmemiş"
       ],
       "Available with a paid plan": [
-        "Ücretli bir tarife ile kullanılabilir"
+        "Ücretli tarife ile kullanılabilir."
       ],
       "Background blur initializing": [
         "Arka plan bulanıklığı hazırlanıyor"
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
-        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+        "Sorunuza dayanarak, bir yapay zeka yardımcısı sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Yeni bir doğrulama kodu istemeden önce İstenmeyen kutunuza bakın ve ${ strong } adresinin doğru olduğundan emin olun."
+        "Yeni bir doğrulama kodu istemeden önce istenmeyen klasörünüzü kontrol edin ve ${ strong } adresinin doğru olduğundan emin olun."
       ],
       "Breakout rooms are closing": [
-        "Grup çalışma odaları kapanıyor"
+        "Çalışma grubu odaları kapanıyor"
       ],
       "Breakout rooms close in ${ countdown }": [
-        "Grup çalışma odaları ${ countdown } içinde kapanacak"
+        "Çalışma grubu odaları ${ countdown } içinde kapanacak"
       ],
       "Breakout rooms opened": [
-        "Grup çalışma odaları açıldı"
+        "Çalışma grubu odaları açıldı"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
-        "Görüşmeye katılarak kayıt yapılacağını kabul etmiş ve onaylamış olursunuz."
+        "Görüşmeye devam ederek kayıt yapılacağını kabul etmiş ve onaylamış olursunuz."
       ],
       "By joining, you agree to our ${ termsLink } and ${ privacyLink }.": [
         "Katılarak ${ termsLink } ve ${ privacyLink } içeriklerini kabul etmiş olursunuz."
@@ -3318,7 +3321,7 @@
         "Alt yazı açık"
       ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
-        "Değişiklikler aşamalı olarak uygulanır. Ön izlemeyi yeni sabitlerle oluşturmak için uygulayın."
+        "Değişiklikler hazırlandı. Ön izlemeyi yeni sabitlerle yeniden oluşturmak için uygulayın."
       ],
       "Chat with everyone": [
         "Herkesle sohbet edin"
@@ -3327,16 +3330,16 @@
         "Görüşme bağlantısının tümünü kopyaladığınızdan emin olun ve yeniden deneyin."
       ],
       "Check your Wi-Fi or mobile data, then try again.": [
-        "Wi-Fi veya mobil veri bağlantınızı kontrol edin ardından tekrar deneyin."
+        "Wi-Fi veya mobil veri bağlantınızı denetleyip yeniden deneyin."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Yeni bir doğrulama kodunun ${ strong } numarasına gönderilmesi için \"Yeni kod iste\" üzerine tıklayın. Bu telefon numarası yanlışsa düzeltmek için \"Düzenle\" üzerine tıklayın."
       ],
       "Connect a camera or check your system settings.": [
-        "Kamera bağlayın veya sistem ayarlarınızı kontrol edin."
+        "Bir kamera bağlayın ya da sistem ayarlarınızı denetleyin."
       ],
       "Connect a microphone or check your system settings.": [
-        "Mikrofon bağlayın veya sistem ayarlarınızı kontrol edin."
+        "Bir mikrofon bağlayın ya da sistem ayarlarınızı denetleyin."
       ],
       "Connection lost": [
         "Bağlantı kesildi"
@@ -3345,7 +3348,7 @@
         "Bağlantı kesildi. Bağlantı yeniden kuruluyor…"
       ],
       "Connection lost. The whiteboard is read-only until you reconnect.": [
-        "Bağlantı kesildi. Yeniden bağlanana kadar beyaz tahta salt okunur durumda olacak."
+        "Bağlantı kesildi. Yeniden bağlanana kadar yazı tahtası salt okunur."
       ],
       "Copied to clipboard": [
         "Panoya kopyalandı"
@@ -3363,10 +3366,10 @@
         "Ülke kodu"
       ],
       "Create an account": [
-        "Hesap açın"
+        "Hesap aç"
       ],
       "Create an account to host meetings with up to 50 participants.": [
-        "50 katılımcıya kadar toplantı düzenlemek için bir hesap açın."
+        "50 katılımcıya kadar görüşme düzenlemek için bir hesap açın."
       ],
       "Created on ${ formattedDate }": [
         "${ formattedDate } tarihinde oluşturuldu"
@@ -3417,16 +3420,16 @@
         "Uçtan uca şifrelenmiş sohbet"
       ],
       "End-to-end encryption is active for audio and video.": [
-        "Ses ve görüntü uçtan uca şifreleme ile korunuyor."
+        "Ses ve görüntü için uçtan uca şifreleme etkin."
       ],
       "End-to-end encryption is active for screen share": [
-        "Ekran paylaşımı uçtan uca şifreleme ile korunuyor"
+        "Ekran paylaşımı için uçtan uca şifreleme etkin."
       ],
       "End-to-end encryption is active for this chat.": [
-        "Bu sohbet uçtan uca şifreleniyor."
+        "Bu sohbette uçtan uca şifreleme etkin."
       ],
       "enter": [
-        "giriş"
+        "Enter"
       ],
       "Enter code": [
         "Kodu yazın"
@@ -3444,7 +3447,7 @@
         "Kendi parolanızı yazın (kuruluş yöneticisi olarak)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Kendi parolanızı yazın (güvenilen kişi olarak)."
+        "Kendi parolanızı yazın (güvenilir kişi olarak)."
       ],
       "Epoch ${ epoch }": [
         "Epoch ${ epoch }"
@@ -3453,7 +3456,7 @@
         "Epoch ${ previousEpoch } → ${ epoch }"
       ],
       "Error at epoch ${ epoch }": [
-        "Epoch ${ epoch } zamanında sorun"
+        "Epoch ${ epoch } sırasında hata"
       ],
       "Event deleted": [
         "Etkinlik silindi"
@@ -3462,10 +3465,10 @@
         "Çağrı herkes için sonlandırıldı."
       ],
       "Everyone in the meeting can use the whiteboard": [
-        "Toplantıya katılan herkes yazı tahtasını kullanabilir"
+        "Görüşmeye katılan herkes yazı tahtasını kullanabilir"
       ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
-        "Toplantıya katılan herkes için yazı tahtasındaki her şey silinecek."
+        "Görüşmeye katılan herkes için yazı tahtasındaki her şey silinecek."
       ],
       "Expires in ${ formattedCountdown }": [
         "${ formattedCountdown } içinde geçerlilik süresi dolacak"
@@ -3483,55 +3486,55 @@
         "Görüşme zamanlaması güncellenemedi"
       ],
       "File no longer available": [
-        "Dosya artık mevcut değil"
+        "Dosya artık kullanılamıyor"
       ],
       "Free meeting": [
-        "Serbest görüşme"
+        "Ücretsiz görüşme"
       ],
       "Free meetings are limited to 1 hour. This call will disconnect soon.": [
-        "Ücretsiz görüşmelerin süresi 1 saat ile sınırlıdır. Bu çağrı yakında sona erecek."
+        "Ücretsiz görüşmelerin süresi 1 saat ile sınırlıdır. Bu çağrının bağlantısı yakında kesilecek."
       ],
       "Get a personal meeting room. Create an account to have a personal meeting link that you can use at any time.": [
-        "Bir kişisel toplantı odası edinin. İstediğiniz zaman kullanabileceğiniz bir kişisel toplantı bağlantısı edinmek için hesap açın."
+        "Bir kişisel görüşme odası edinin. İstediğiniz zaman kullanabileceğiniz bir kişisel görüşme bağlantısı edinmek için hesap açın."
       ],
       "Get a secure meeting link then add it to your calendar": [
-        "Bir güvenli görüşme bağlantısı oluşturun ve bunu takviminize ekleyin"
+        "Güvenli bir görüşme bağlantısı alın ve takviminize ekleyin."
       ],
       "Get the ${ protonMeet } desktop app": [
-        "${ protonMeet } masaüstü uygulamasını edinin"
+        "${ protonMeet } bilgisayar uygulamasını edinin"
       ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "${ protonMeet } bilgisayar uygulaması ile en iyi deneyimi yaşayın"
       ],
       "Get the desktop app": [
-        "Masaüstü uygulamasını indirin"
+        "Bilgisayar uygulamasını edinin"
       ],
       "Host": [
-        "Sunucu"
+        "Ev sahibi"
       ],
       "Host has another meeting in progress": [
         "Görüşme sahibinin süren başka bir görüşmesi var"
       ],
       "Host has disabled live captions for this meeting.": [
-        "Görüşme sahibi bu görüşmede canlı alt yazıyı kullanımdan kaldırmış."
+        "Görüşme sahibi bu görüşme için canlı alt yazıyı kapatmış."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
-        "Kendi güvenli toplantınızı düzenleyin. ${ MEET_APP_NAME } uygulamasında bir görüşme başlatın ve bağlantıyı paylaşarak istediğiniz kişiyi davet edin. Basit, güvenli ve ücretsiz."
+        "Kendi güvenli görüşmenizi düzenleyin. ${ MEET_APP_NAME } uygulamasında bir görüşme başlatın ve bağlantıyı paylaşarak istediğiniz kişiyi davet edin. Basit, güvenli ve ücretsiz."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Hesap açmakta sorun yaşıyorsanız, lütfen bir davet isteyin. Bir iş günü içinde size yanıt vereceğiz."
+        "Hesap açmakta sorun yaşıyorsanız, lütfen bir davet isteyin. Bir iş günü içinde yanıt vereceğiz."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı Gelen kutunuzda göremezseniz, İstenmeyen kutusuna bakmayı unutmayın."
+        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
       ],
       "In a breakout room": [
-        "Grup çalışma odasında"
+        "Bir çalışma grubu odasında"
       ],
       "In a breakout room · ${ roomLabel }": [
-        "Grup çalışma odasında · ${ roomLabel }"
+        "Bir çalışma grubu odasında · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Firefox ile ${ configPage } sayfasını açın ve ${ preference } değerini ${ value } olarak ayarlayın."
@@ -3543,7 +3546,7 @@
         "İnternet bağlantısı kesildi"
       ],
       "Joined ${ roomNameLabel }": [
-        "${ roomNameLabel } odasına katılındı"
+        "${ roomNameLabel } odasına katıldı."
       ],
       "Learn more": [
         "Ayrıntılı bilgi alın"
@@ -3555,7 +3558,7 @@
         "Görüşmeden ayrıldığınızda ekran paylaşımınız sona erecek."
       ],
       "Left ${ roomNameLabel }": [
-        "${ roomNameLabel } odasından ayrıl"
+        "${ roomNameLabel } odasından ayrıldı."
       ],
       "Left by mistake?": [
         "Yanlışlıkla mı ayrıldınız?"
@@ -3573,7 +3576,7 @@
         "Ek dosya yükleniyor"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Takvim yüklenirken lütfen bekleyin. Yeni bir sekmede zamanlama platformumuz Calendly açılacak."
+        "Takvim yüklenirken lütfen bekleyin. Yeni bir sekmede zamanlama platformumuz Calendly'ye yönlendirileceksiniz."
       ],
       "Loading captions…": [
         "Alt yazı yükleniyor…"
@@ -3590,6 +3593,9 @@
       "Loading recordings…": [
         "Görüşme kayıtları yükleniyor…"
       ],
+      "Loading video…": [
+        "Video yükleniyor…"
+      ],
       "Loading...": [
         "Yükleniyor..."
       ],
@@ -3600,7 +3606,7 @@
         "Günlük kayıtları sorunun ortaya çıkmasından önce neler olduğunu anlamamıza yardımcı olur. Bu günlük kayıtlarında uygulama işlemleri ve hata iletileri bulunur. Ancak iletilerin içeriği bulunmaz."
       ],
       "Loop an uploaded video or your live camera through background blur.": [
-        "Yüklediğiniz veya canlı kamera görüntüsünü arka plan bulanıklaştırması ile sürekli oynatın."
+        "Yüklenen bir videoyu veya canlı kamera görüntünüzü arka plan bulanıklaştırmasıyla sürekli oynatın."
       ],
       "Lower participant's hand": [
         "Katılımcının elini indir"
@@ -3609,7 +3615,7 @@
         "Kısıtlama olmadan görüşme yapın"
       ],
       "Meet without restrictions. Upgrade to remove the 1-hour limit and host up to 100 participants.": [
-        "Kısıtlama olmadan toplantı yapın. 1 saatlik sınırlamayı kaldırmak ve 100 katılımcıya kadar toplantı düzenlemek için tarifenizi yükseltin."
+        "Kısıtlama olmadan görüşmeler yapın. 1 saatlik sınırlamayı kaldırmak ve 100 katılımcıya kadar görüşmeler düzenlemek için tarifenizi yükseltin."
       ],
       "Meeting almost full": [
         "Görüşme neredeyse dolu"
@@ -3624,7 +3630,7 @@
         "Görüşme dolu (${ maxParticipants } katılımcı)"
       ],
       "Meeting is decrypting...": [
-        "Toplantının şifresi çözülüyor..."
+        "Görüşmenin şifresi çözülüyor..."
       ],
       "Meeting link": [
         "Görüşme bağlantısı"
@@ -3642,7 +3648,7 @@
         "Görüşmenin zamanı doldu"
       ],
       "Meeting unlocked. Participants can join again.": [
-        "Görüşmenin kilidi açıldı. Katılımcılar yine katılabilir"
+        "Görüşmenin kilidi açıldı. Katılımcılar yine katılabilir."
       ],
       "Meeting will end in ${ timeLeft }": [
         "Görüşme ${ timeLeft } sonra sona erecek"
@@ -3660,7 +3666,7 @@
         "${ participantName } kişisinden ileti"
       ],
       "Message sent to all rooms": [
-        "Mesaj tüm odalara gönderildi"
+        "İleti tüm odalara gönderildi"
       ],
       "microphone": [
         "mikrofon"
@@ -3705,7 +3711,7 @@
         "Bir mikrofon bulunamadı"
       ],
       "No one can use the whiteboard": [
-        "Kimse yazı tahtasını kullanamaz"
+        "Yazı tahtasını kimse kullanamaz"
       ],
       "No publications": [
         "Herhangi bir yayın yok"
@@ -3738,10 +3744,10 @@
         "Şu anda ${ first } kullanılıyor."
       ],
       "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
-        "İş veya okul ağındaysanız BT departmanından ${ MEET_APP_NAME } aramalarına izin vermelerini isteyin"
+        "Bir iş veya okul ağındaysanız BT bölümünden ${ MEET_APP_NAME } aramalarına izin vermesini isteyin"
       ],
       "Only meetings you created appear here": [
-        "Burada yalnızca sizin oluşturduğunuz görüşmeler görüntülenir"
+        "Burada yalnızca oluşturduğunuz görüşmeler görüntülenir."
       ],
       "Open the window you want to share, then try again.": [
         "Paylaşmak istediğiniz pencereyi açın ve yeniden deneyin."
@@ -3753,13 +3759,13 @@
         "Diğer hesaplar"
       ],
       "Others can already see your screen. Showing your preview may create an infinite mirror effect.": [
-        "Diğer kullanıcılar ekranınızı zaten görebiliyor. Ön izlemenizi göstermeniz sonsuz ayna etkisi yaratabilir."
+        "Diğer kullanıcılar ekranınızı zaten görebiliyor. Ön izlemenizi görüntülemeniz sonsuz ayna etkisi yaratabilir."
       ],
       "Others will hear you. You can turn it off anytime.": [
-        "Başkaları sizi duyabilir. İstediğiniz zaman kapatabilirsiniz."
+        "Başkaları sizi duyacak. İstediğiniz zaman kapatabilirsiniz."
       ],
       "Others will see you. You can turn it off anytime.": [
-        "Başkaları sizi görebilir. İstediğiniz zaman kapatabilirsiniz."
+        "Başkaları sizi görecek. İstediğiniz zaman kapatabilirsiniz."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Uçtan uca şifrelenmiş görüşmelerimiz gizliliği korur ve gerçek anlamda ifade özgürlüğü sağlar."
@@ -3774,37 +3780,37 @@
         "Katılımcı sayıları uyuşmuyor"
       ],
       "Participants are spread evenly across the rooms.": [
-        "Katılımcılar odalara eşit bir şekilde dağıltıldı."
+        "Katılımcılar odalara eşit olarak dağıtılır."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
-        "Katılımcılar canlı alt yazıyı açabilir. Ekran altından kendiniz için açabilirsiniz."
+        "Katılımcılar canlı alt yazıyı açabilir. Kendi canlı alt yazınızı Görünüm bölümünden açın."
       ],
       "Participants can’t use live captions": [
-        "Katılımcılar canlı alt yazıyı kullanamaz"
+        "Katılımcılar canlı alt yazıyı kullanamaz."
       ],
       "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
-        "“Katılımcılar” bölümünde şu anda çevrim içi olan kullanıcılar görüntülenir. “İleti katmanı güvenliği üyeleri” bölümünde ise görüşmenin güvenlik grubuna katılan kullanıcılar görüntülenir. Bu sayılar kısa süreli farklılıklar gösterebilir, ancak bu fark beklenenden daha uzun sürdü."
+        "\"Katılımcılar\" şu anda bağlı olan kişileri gösterir. \"İleti katmanı güvenliği üyeleri\" ise görüşmenin güvenlik grubuna dahil olan kişileri gösterir. Bu sayılar kısa süreli farklılıklar gösterebilir, ancak bu fark beklenenden daha uzun sürdü."
       ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Güvenli bir görüşmeye katılmak için ${ MEET_APP_NAME } bağlantınızı yapıştırın."
       ],
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
-        "Lütfen uygulamayı ${ downloadLink } ve kurun. Ardından yeniden ${ MEET_APP_NAME } uygulaması ile katıl üzerine tıklayın."
+        "Lütfen uygulamayı ${ downloadLink } ve kurun. Ardından ${ MEET_APP_NAME } uygulamasında yeniden Katıl'a tıklayın."
       ],
       "Please ask the owner to directly invite you to the document.": [
-        "Belge sahibinden size davet göndermesini isteyin."
+        "Belge sahibinden sizi belgeye doğrudan davet etmesini isteyin."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
-        "En iyi deneyim için lütfen ${ microphoneLinkButton }${ andString }${ cameraLinkButton } erişme izinlerini verin."
+        "En iyi deneyim için lütfen ${ microphoneLinkButton }${ andString }${ cameraLinkButton } erişimini açın."
       ],
       "Please enable access to your camera for the best experience.": [
-        "En iyi deneyim için lütfen kameranıza erişimi etkinleştirin."
+        "En iyi deneyim için lütfen kameranıza erişim izni verin."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
-        "En iyi deneyim için lütfen mikrofonunuza ve kameranıza erişimi etkinleştirin."
+        "En iyi deneyim için lütfen mikrofonunuza ve kameranıza erişim izni verin."
       ],
       "Please enable access to your microphone for the best experience.": [
-        "En iyi deneyim için lütfen mikrofonunuza erişimi etkinleştirin."
+        "En iyi deneyim için lütfen mikrofonunuza erişim izni verin."
       ],
       "Please open the document to view it.": [
         "Görüntülemek için lütfen belgeyi açın."
@@ -3867,7 +3873,7 @@
         "Görüşmelerinizi kaydedin"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Kamera görüntüsünü ve üretim arka planındaki bulanıklığı yan yana kaydedin. İndirme işlemi her iki parçayı da durdurur."
+        "Ham kamera görüntünüzü ve üretimdeki arka plan bulanıklığını yan yana kaydedin. Kaydı durdurduğunuzda iki klip de indirilir."
       ],
       "Recording": [
         "Kaydediliyor"
@@ -3891,7 +3897,7 @@
         "Ses ve görüntü izlerini yenile"
       ],
       "Refresh screen share track": [
-        "Ekran paylaşımı kaydını yenile"
+        "Ekran paylaşımı videosunu yenile"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Sayfayı yenilemek ya da ${ link } çoğu sorunu otomatik olarak çözer."
@@ -3903,16 +3909,16 @@
         "Geri yükle"
       ],
       "Returning to the main room…": [
-        "Ana odaya geri dönülüyor…"
+        "Ana odaya dönülüyor…"
       ],
       "Room deleted": [
         "Oda silindi"
       ],
       "Run your live camera through the custom background processor. Upload an image to use as the background.": [
-        "Canlı kamera görüntünüzde özel arka plan işleyici kullanın. Arka plan olarak kullanılacak bir görsel yükleyin."
+        "Canlı kamera görüntünüzü özel arka plan işleyicisinden geçirin. Arka plan olarak kullanılacak bir görsel yükleyin."
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
-        "Sonraki toplantınızı zamanlayın. Takviminizde toplantılar zamanlamak için bir hesap açın."
+        "Sonraki görüşmenizi planlayın. Takviminizle görüşme planlamak için bir hesap açın."
       ],
       "Select a camera": [
         "Bir kamera seçin"
@@ -3948,7 +3954,7 @@
         "Seçilmiş hoparlörün bağlantısı kesildi."
       ],
       "Sent a file": [
-        "Dosya gönder"
+        "Bir dosya gönderdi"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Sunuculara erişilemiyor. Lütfen birkaç dakika sonra yeniden deneyin"
@@ -3957,16 +3963,16 @@
         "Oturum zaman aşımına uğradı"
       ],
       "Set up a permanent meeting room for your team or clients": [
-        "Ekibiniz veya müşterileriniz için bir kalıcı görüşme odası ayarlayın"
+        "Ekibiniz veya müşterileriniz için kalıcı bir görüşme odası ayarlayın."
       ],
       "Set your device’s date and time to update automatically, then try again.": [
-        "Aygtınızın tarih ve saat ayarlarını otomatik güncellemeye ayarladıktan sonra yeniden deneyin."
+        "Aygıtınızın tarih ve saatini otomatik olarak güncellenecek şekilde ayarlayın, ardından yeniden deneyin."
       ],
       "Share screen": [
         "Ekran paylaşımı"
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Başkalarını davet etmek için bu bağlantıyı paylaşın. İstediğiniz zaman Diğer seçenek menüsündeki Görüşme bilgileri altında da bulabilirsiniz."
+        "Başkalarını davet etmek için bu bağlantıyı paylaşın. İstediğiniz zaman Diğer seçenekler menüsündeki Görüşme bilgileri altında da bulabilirsiniz."
       ],
       "Show live captions?": [
         "Canlı alt yazılar görüntülensin mi?"
@@ -3975,10 +3981,10 @@
         "Oturum aç"
       ],
       "Sign in and rejoin the call to share files": [
-        "Oturum açın ve görüşmeye yeniden katılın ve dosya paylaşın"
+        "Oturum açıp görüşmeye yeniden katılın ve dosya paylaşın"
       ],
       "Something went wrong. Please try again.": [
-        "Bir sorun çıktı. Lütfen yeniden deneyin."
+        "Bir sorun oluştu. Lütfen yeniden deneyin."
       ],
       "Sort by": [
         "Sıralama"
@@ -3999,7 +4005,7 @@
         "destek ekibi"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Sistem Ayarları → Gizlilik ve güvenlik → Ekran kaydı"
+        "Sistem Ayarları → Gizlilik ve Güvenlik → Ekran Kaydı"
       ],
       "Thank you for hosting a premium meeting.": [
         "Ücretli bir görüşmeye ev sahipliği yaptığınız için teşekkür ederiz."
@@ -4008,10 +4014,10 @@
         "Katıldığınız için teşekkürler."
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
-        "Alt yazı hizmeti görüşmenin sesini kullanır. Alt yazılar yalnızca sizin tarafınızdan görülebilir ve kaydedilmez."
+        "Alt yazı hizmeti görüşmenin sesini kullanır. Alt yazıları yalnızca siz görebilirsiniz ve kaydedilmez."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+        "İndirme sayısı hem gerçek indirmeleri hem de dosyaların ön izlendiği durumları içerir."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
@@ -4026,40 +4032,40 @@
         "Görüşme sahibi şu anda görüşmede yok. Görüşme sahibi katıldığında katılımcı sayıları yeniden eşleşir."
       ],
       "The host turned off the whiteboard for this meeting": [
-        "Sunucu bu toplantı için yazı tahtasını kapattı"
+        "Toplantı sahibi bu görüşmede yazı tahtasını kapattı"
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
-        "Toplantı tüm katılımcılar için sona erecek ve yazı tahtası silinecek."
+        "Görüşme tüm katılımcılar için sona erecek ve yazı tahtası silinecek."
       ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
-        "Beyaz tahta doldu. Yeni şekiller eklemek için bazılarını silin."
+        "Yazı tahtası doldu. Yeni şekiller eklemek için bazılarını silin."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
         "Bu tarayıcı, PDF belgelerinin ön izlemesini desteklemiyor. Lütfen dosyayı indirin."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
-        "Bu tarayıcı ${ MEET_APP_NAME } uygulamasının her toplantıyı korumak için kullandığı uçtan uca şifrelemeyi desteklemiyor."
+        "Bu tarayıcı ${ MEET_APP_NAME } uygulamasının her görüşmeyi korumak için kullandığı uçtan uca şifrelemeyi desteklemiyor."
       ],
       "This conversation started before you joined.": [
-        "Bu görüşme siz katılmadan önce başlamıştı."
+        "Bu yazışma siz katılmadan önce başlamıştı."
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
-        "Bu dosya ${ limit } değerini aşıyor ve bu çağrı sırasında indirilemez."
+        "Bu dosya ${ limit } değerini aşıyor ve görüşme sırasında indirilemez."
       ],
       "This file is too large to preview": [
         "Bu dosya ön izleme için çok büyük"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
-        "Bu şifrelenmiş sohbette, çağrı sonunda kaybolacak olan süreli iletiler kullanılıyor."
+        "Bu, uçtan uca şifrelenmiş bir sohbet. Geçici iletiler çağrı sonunda kaybolur."
       ],
       "This is too large to add to the whiteboard. Try adding less at a time.": [
-        "Bu, beyaz tahtaya eklemek için çok büyük. Bir seferde daha az eklemeyi deneyin."
+        "Bu, yazı tahtasına eklenmek için çok büyük. Bir seferde daha az eklemeyi deneyin."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
-        "Bu bağlantı yeni sekmede açılır. Yalnızca siteye güveniyorsanız devam edin."
+        "Bu bağlantı yeni sekmede açılır. Yalnızca siteye güveniyorsanız ilerleyin."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
-        "Bu görüşmenin bir zaman sınırı var. Bu çağrı yakında sonlandırılacak."
+        "Bu görüşmenin bir zaman sınırı var. Bu çağrının bağlantısı yakında kesilecek."
       ],
       "This meeting has a waiting room": [
         "Bu görüşmenin bekleme odası var"
@@ -4068,10 +4074,10 @@
         "Bu görüşme kaydediliyor"
       ],
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
-        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı sahibinden toplantıyı sonlandırmasını ve yeniden başlatmasını isteyin."
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının son sürümü gerekli. Sayfayı yeniden yükleyip yeniden deneyin. İşe yaramazsa toplantı sahibinden toplantıyı sonlandırmasını ve yeniden başlatmasını isteyin."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Bu görüşme ücretsiz tarifenin zaman sınırına ulaştı. Gelecek görüşmelerinizde toplantı süresini uzatmak için tarifenizi yükseltin."
+        "Bu görüşme Free tarifenin zaman sınırına ulaştı. Gelecek görüşmelerinizde görüşme sürenizi uzatmak için tarifenizi yükseltin."
       ],
       "This meeting reached the time limit.": [
         "Bu görüşme zaman sınırına ulaştı."
@@ -4101,19 +4107,19 @@
         "İstenmeyen iletilere ve kötüye kullanıma karşı lütfen insan olduğunuzu doğrulayın."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Hesabınızın güvenliğini sağlamak için ilerlemeden önce gerçekten siz olduğunuzu doğrulayın."
+        "Hesabınızın güvenliğini korumaya yardımcı olmak için ilerlemeden önce gerçekten siz olduğunuzu doğrulayın."
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Katılmak için farklı bir tarayıcı, aygıt veya telefonunuzdaki ${ MEET_APP_NAME } uygulamasını kullanın."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
-        "Hareket etmek için el aracını kullanarak sürükleyin ya da sürüklerken Boşluk tuşuna basılı tutun"
+        "Hareket etmek için el aracı ile sürükleyin ya da sürüklerken Boşluk tuşuna basılı tutun."
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Bir etkinlik zamanlarken, etkinlik bilgilerini kaydedebilmemiz için **bir ücretsiz ${ BRAND_NAME } hesabı** açmalısınız. Bu işlem yalnızca birkaç saniye sürer."
       ],
       "To use your personal meeting room, you'll need **a free ${ BRAND_NAME } Account**. This only takes a few seconds.": [
-        "Kişisel toplantı odanızı kullanmak için **bir ücretsiz ${ BRAND_NAME } hesabı** açmalısınız. Bu işlem yalnızca birkaç saniye sürer."
+        "Kişisel görüşme odanızı kullanmak için **bir ücretsiz ${ BRAND_NAME } hesabı** açmalısınız. Bu işlem yalnızca birkaç saniye sürer."
       ],
       "Today — ${ absoluteDate }": [
         "Bugün — ${ absoluteDate }"
@@ -4122,16 +4128,16 @@
         "Yarın — ${ absoluteDate }"
       ],
       "Try another network, like your phone’s hotspot": [
-        "Telefonunuzun kablosuz bağlantı noktası gibi başka bir ağ deneyin"
+        "Telefonunuzun kablosuz bağlantı paylaşımı gibi başka bir ağ deneyin"
       ],
       "Try these:": [
-        "Şunları dene:"
+        "Şunları deneyin:"
       ],
       "Turn off any VPN or proxy": [
-        "VPN veya proxy bağlantılarınızı kapatın"
+        "VPN veya vekil sunucu bağlantılarınızı kapatın"
       ],
       "Turn off browser extensions, like ad blockers": [
-        "Reklam engelleyiciler gibi tarayıcı eklentilerini devre dışı bırakın"
+        "Reklam engelleyiciler gibi tarayıcı eklentilerini kapatın"
       ],
       "Turn off camera": [
         "Kamerayı kapat"
@@ -4173,7 +4179,7 @@
         "Sanal arka plan hazırlanıyor"
       ],
       "Wait a few minutes in case it’s on our side": [
-        "Sorun bizden kaynaklanıyor olabilir, bu ihtimale karşı birkaç dakika bekleyin"
+        "Sorun bizden kaynaklanıyor olabilir. Bu olasılığa karşı birkaç dakika bekleyin"
       ],
       "Waiting for speech…": [
         "Konuşma bekleniyor…"
@@ -4191,7 +4197,7 @@
         "Uyarı"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "${ strong } alıcısına yeni bir doğrulama kodu göndereceğiz"
+        "Yeni bir doğrulama kodunu ${ strong } numarasına göndereceğiz"
       ],
       "Week": [
         "Hafta"
@@ -4218,10 +4224,10 @@
         "Neredeyse tamam"
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
-        "Bağlantınız yeniden kurulduğunda toplantıyı herkes için sonlandırabilirsiniz."
+        "Bağlantınız yeniden kurulduğunda görüşmeyi herkes için sonlandırabilirsiniz."
       ],
       "You can now return to the application to continue": [
-        "İlerlemek için uygulamaya dönebilirsiniz"
+        "Artık ilerlemek için uygulamaya dönebilirsiniz."
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Kendi arka planınız olarak en fazla ${ max } tane kaydedebilirsiniz."
@@ -4284,10 +4290,10 @@
         "Ekranınızı paylaşıyorsunuz"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
-        "Toplantıda kalan son kişisiniz. Ayrıldığında yazı tahtası silinecek."
+        "Görüşmede kalan son kişisiniz. Ayrıldığınızda yazı tahtası silinecek."
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
-        "Beyaz tahtayı kullanan son kişisiniz. Ayrıldığınızda silinecek."
+        "Yazı tahtasını kullanan son kişisiniz. Ayrıldığınızda silinecek."
       ]
     },
     "Keyboard key": {
@@ -4335,10 +4341,10 @@
         "El"
       ],
       "Laser pointer": [
-        "Lazer işaretçisi"
+        "Lazer işareti"
       ],
       "Line": [
-        "Satır"
+        "Çizgi"
       ],
       "Rectangle": [
         "Dikdörtgen"
@@ -4353,7 +4359,7 @@
         "Seçim"
       ],
       "Text": [
-        "Metin"
+        "Yazı"
       ],
       "Undo": [
         "Geri al"
@@ -4367,7 +4373,7 @@
     },
     "Keyboard shortcut section name": {
       "Actions": [
-        "Eylemler"
+        "İşlemler"
       ],
       "Tools": [
         "Araçlar"
@@ -4388,7 +4394,7 @@
         "${ numberOfStars } yıldız"
       ],
       "Add optional details": [
-        "İsteğe bağlı bilgiler ekleyin"
+        "İsteğe bağlı ayrıntı ekle"
       ],
       "Add to calendar": [
         "Takvime ekle"
@@ -4400,7 +4406,7 @@
         "Aracı"
       ],
       "Allow participants to return to the main room": [
-        "Katılımcıların ana odaya geri dönmelerine izin ver"
+        "Katılımcıların ana odaya dönmelerine izin ver"
       ],
       "Anyone with the link can join": [
         "Bağlantıyı bilen herkes katılabilir"
@@ -4439,7 +4445,7 @@
         "Bulanık ofis arka planı"
       ],
       "Breakout room": [
-        "Grup çalışma odası"
+        "Çalışma grubu odası"
       ],
       "Browser": [
         "Tarayıcı"
@@ -4460,19 +4466,19 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Doğrulama kodu boşluk içermeyen 6 rakamdan oluşur"
+        "Kod boşluk içermeyen 6 rakamdan oluşur."
       ],
       "Connection Quality": [
         "Bağlantı kalitesi"
       ],
       "Copy all activity events": [
-        "Tüm etkinlik olaylarını kopyala"
+        "Tüm etkinlikleri kopyala"
       ],
       "Copy invite link": [
         "Davet bağlantısını kopyala"
       ],
       "Create meeting options": [
-        "Görüşme seçenekleri oluştur"
+        "Görüşme oluşturma seçenekleri"
       ],
       "Created": [
         "Oluşturulma"
@@ -4487,7 +4493,7 @@
         "Sil"
       ],
       "Delete recovery-related information.": [
-        "Kurtarma ile ilgili bilgileri sil."
+        "Kurtarma ile ilgili bilgileri silin."
       ],
       "Disabled": [
         "Kapalı"
@@ -4514,7 +4520,7 @@
         "Emoji tepkileri"
       ],
       "Enabled": [
-        "Kullanılıyor"
+        "Etkin"
       ],
       "End date": [
         "Bitiş tarihi"
@@ -4544,10 +4550,10 @@
         "herkes"
       ],
       "Fill": [
-        "Doldur"
+        "Dolgu"
       ],
       "Google Calendar": [
-        "Google Takvim"
+        "Google Calendar"
       ],
       "Hide password": [
         "Parolayı gizle"
@@ -4562,7 +4568,7 @@
         "Görsel"
       ],
       "Include application logs in bug report": [
-        "Uygulama günlükleri sorun bildirimine eklensin"
+        "Uygulama günlükleri hata bildirimine eklensin"
       ],
       "Last used": [
         "Son kullanılan"
@@ -4571,7 +4577,7 @@
         "Görüşmeden ayrılma seçenekleri"
       ],
       "Let our AI help with this request": [
-        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+        "Bu istekte yapay zekamız size yardımcı olsun"
       ],
       "Library background": [
         "Kitaplık arka planı"
@@ -4592,7 +4598,7 @@
         "Kayıt yönetimi"
       ],
       "Manual": [
-        "Manuel"
+        "Elle"
       ],
       "Meeting ID": [
         "Görüşme kimliği"
@@ -4601,13 +4607,13 @@
         "Görüşme bağlantısı"
       ],
       "Mention a participant": [
-        "Bir katılımcıyı an"
+        "Bir katılımcıdan bahsetme"
       ],
       "Message": [
         "İleti"
       ],
       "Message to all rooms": [
-        "Tüm odalara mesaj"
+        "Tüm odalara ileti"
       ],
       "Microphone Active": [
         "Mikrofon açık"
@@ -4637,7 +4643,7 @@
         "İşletim sistemi sürümü"
       ],
       "Outlook Calendar": [
-        "Outlook Takvim"
+        "Outlook Calendar"
       ],
       "Participant controls": [
         "Katılımcı denetimleri"
@@ -4697,7 +4703,7 @@
         "Seçilmiş mikrofon"
       ],
       "Selected Speaker": [
-        "Seçilmiş konuşmacı"
+        "Seçilmiş hoparlör"
       ],
       "Spoken language": [
         "Konuşulan dil"
@@ -4715,10 +4721,10 @@
         "Sistem bilgileri"
       ],
       "Timer in minutes": [
-        "Dakika cinsinden zamanlayıcı"
+        "Dakika olarak zamanlayıcı"
       ],
       "Track SID": [
-        "SID izlensin"
+        "İz SID'si"
       ],
       "unknown": [
         "bilinmiyor"
@@ -4733,7 +4739,7 @@
         "Canlı kamera görüntüsü kullanılsın"
       ],
       "Use simple selfie segmentation": [
-        "Basit özçekim parçalaması kullanılsın"
+        "Basit özçekim segmentasyonu kullan"
       ],
       "Use waiting room with a paid plan": [
         "Bekleme odası özelliğini ücretli bir tarife ile kullanabilirsiniz"
@@ -4751,7 +4757,7 @@
         "Ne oldu?"
       ],
       "Whiteboard": [
-        "Beyaz tahta"
+        "Yazı tahtası"
       ],
       "Whiteboard menu": [
         "Yazı tahtası menüsü"
@@ -4760,7 +4766,7 @@
         "Parolanız (yönetici)"
       ],
       "Your password (trusted contact)": [
-        "Parolanız (güvenilen kişi)"
+        "Parolanız (güvenilir kişi)"
       ]
     },
     "Link": {
@@ -4803,7 +4809,7 @@
         "Kutla"
       ],
       "Cheers": [
-        "Görüşürüz"
+        "Şerefe"
       ],
       "Chef's kiss": [
         "Şefin öpücüğü"
@@ -4833,7 +4839,7 @@
         "Hafif panik"
       ],
       "Mind blown": [
-        "Akıl uçması"
+        "Hayretler içinde"
       ],
       "Nine lives": [
         "Dokuz can"
@@ -4842,7 +4848,7 @@
         "Parti"
       ],
       "Perk": [
-        "Neşesiz"
+        "Ayrıcalık"
       ],
       "Popcorn": [
         "Patlamış mısır"
@@ -4884,10 +4890,10 @@
         "Tamamdır"
       ],
       "Watch left": [
-        "Soldan izle"
+        "Sola bak"
       ],
       "Watch right": [
-        "Sağdan izle"
+        "Sağa bak"
       ],
       "Write": [
         "Yazma"
@@ -4909,7 +4915,7 @@
     },
     "meet_2025": {
       "Since you are the only participant in this meeting, the meeting will automatically close. Do you want to stay in this meeting?": [
-        "Bu görüşme, tek katılımcısı siz olduğunuz için otomatik olarak kapatılacak. Bu görüşmede kalmak istiyor musunuz?"
+        "Bu görüşmenin tek katılımcısı siz olduğunuz için görüşme otomatik olarak kapatılacak. Bu görüşmede kalmak istiyor musunuz?"
       ]
     },
     "meet_2025 Action": {
@@ -4946,8 +4952,8 @@
         "Her ${ interval } haftada bir ${ weekdayName } gününde yinelenir"
       ],
       "Repeats every ${ interval } year on ${ monthDay }": [
-        "Her ${ interval } yılda bir ${ monthDay } günlerinde yinelenir",
-        "Her ${ interval } yılda bir ${ monthDay } günlerinde yinelenir"
+        "Her ${ interval } yılda bir ${ monthDay } gününde yinelenir",
+        "Her ${ interval } yılda bir ${ monthDay } gününde yinelenir"
       ],
       "Repeats every ${ weekdayName }": [
         "Her ${ weekdayName } gününde yinelenir"
@@ -4956,7 +4962,7 @@
         "Her hafta içi gününde yinelenir"
       ],
       "Repeats every year on ${ monthDay }": [
-        "Her yıl ${ monthDay } günlerinde yinelenir"
+        "Her yıl ${ monthDay } tarihinde yinelenir"
       ],
       "Repeats monthly": [
         "Her ay yinelenir"
@@ -4965,7 +4971,7 @@
         "Her ay ${ ordinalDay } gününde yinelenir"
       ],
       "Repeats weekly": [
-        "Her hafta yinelenir"
+        "Haftada bir yinelenir"
       ],
       "Repeats yearly": [
         "Her yıl yinelenir"
@@ -5019,7 +5025,7 @@
     },
     "Option": {
       "Always": [
-        "Her aman"
+        "Her zaman"
       ],
       "Audio was breaking up": [
         "Ses kesiliyordu"
@@ -5060,19 +5066,19 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Korunmayan kullanıcılar, kurulum anahtarlarına sahip olduklarında yöneticiliğe yükseltilebilir"
+        "Güvenli olmayan kullanıcılar, kurulum anahtarlarına sahip olduklarında yöneticiliğe yükseltilebilir."
       ],
       "Organization key does not exist.": [
         "Kuruluş anahtarı bulunamadı."
       ],
       "Organization key must be activated to give admin privileges": [
-        "Yönetici yetkileri vermek için kuruluş anahtarı kullanıma alınmalıdır"
+        "Yönetici yetkileri vermek için kuruluş anahtarı kullanıma alınmalıdır."
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "İzin verilmedi, yönetici yetkileri kısıtlandı."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Korunan kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir"
+        "Güvenli kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir."
       ],
       "The organization key must be activated first.": [
         "Önce kuruluş anahtarı kullanıma alınmalıdır."
@@ -5081,7 +5087,7 @@
         "Yeni bir kuruluş anahtarı oluşturmadan önce tüm grupları silmeniz gerekir"
       ],
       "You must privatize all users before generating a new organization key": [
-        "Yeni bir kuruluş anahtarı oluşturmadan önce tüm kullanıcıları korunan olarak güncellemeniz gerekir"
+        "Yeni bir kuruluş anahtarı oluşturmadan önce tüm kullanıcıları güvenli hale getirmeniz gerekir."
       ],
       "You need access to the organization key to perform this operation.": [
         "Bu işlemi gerçekleştirmek için kuruluş anahtarına erişebilmeniz gerekir."
@@ -5092,7 +5098,7 @@
         "Sizinle iletişim kurmak için bir yol"
       ],
       "Add a caption...": [
-        "Başlık ekleyin..."
+        "Bir başlık ekleyin..."
       ],
       "E.g., ": [
         "Örneğin, "
@@ -5131,7 +5137,7 @@
         "Arama"
       ],
       "Select": [
-        "Seçin"
+        "Seç"
       ],
       "Share more details": [
         "Daha fazla ayrıntı paylaşın"
@@ -5173,7 +5179,7 @@
     },
     "Safety review": {
       "Review account safety": [
-        "Hesap güvenliğini gözden geçirin"
+        "Hesap güvenliğini gözden geçir"
       ]
     },
     "saml: Error": {
@@ -5200,16 +5206,16 @@
         "${ gracePeriodHoursRemaining } saat"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } işlemi yapılabilir."
+        "${ passwordReset } artık kullanılabilir."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
-        "Parolanızı sıfırlamadan önce oturumunuzu kapattıysanız, hesabınıza erişimi kaybedebilirsiniz."
+        "Parolanızı sıfırlamadan önce oturumunuzu kapatırsanız, hesabınıza erişimi kaybedebilirsiniz."
       ],
       "If you sign out without resetting your password, you could lose access to your account.": [
-        "Parolanızı sıfırlamadan oturumunuzu kapattıysanız, hesabınıza erişimi kaybedebilirsiniz."
+        "Parolanızı sıfırlamadan oturumu kapatırsanız hesabınıza erişimi kaybedebilirsiniz."
       ],
       "You will be able to reset your password in ${ boldTimeLeft }.": [
-        "Parolanızı ${ boldTimeLeft } içinde sıfırlayabilirsiniz."
+        "Parolanızı ${ boldTimeLeft } sonra sıfırlayabilirsiniz."
       ]
     },
     "session_recovery:sign_out:link": {
@@ -5260,7 +5266,7 @@
         "Kuruluşunuzda oturum açın"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Tek oturum açma hizmeti sağlayıcınıza yönlendirileceksiniz."
+        "Üçüncü taraf SSO sağlayıcınıza yönlendirileceksiniz."
       ]
     },
     "Status": {
@@ -5301,7 +5307,7 @@
         "/ay"
       ],
       "/user per month": [
-        "/kullanıcı aylık"
+        "/kullanıcı/ay"
       ]
     },
     "Table header": {
@@ -5353,10 +5359,10 @@
         "Yeni bir görüşme sahibi ata"
       ],
       "Audio and video are blocked": [
-        "Ses ve video engellendi"
+        "Ses ve görüntü engellendi"
       ],
       "Audio Output Testing": [
-        "Ses çıkışı sınanıyor"
+        "Ses çıkışı testi"
       ],
       "Available Cameras": [
         "Kullanılabilecek kameralar"
@@ -5365,7 +5371,7 @@
         "Kullanılabilecek mikrofonlar"
       ],
       "Available Speakers": [
-        "Uygun konuşmacılar"
+        "Kullanılabilecek hoparlörler"
       ],
       "Background": [
         "Arka plan"
@@ -5380,7 +5386,7 @@
         "Bulanık ve kişisel"
       ],
       "Breakout rooms": [
-        "Grup çalışma odaları"
+        "Çalışma grubu odaları"
       ],
       "Browser not supported": [
         "Tarayıcı desteklenmiyor"
@@ -5431,10 +5437,10 @@
         "Kayıt silinsin mi?"
       ],
       "Display": [
-        "Görüntü"
+        "Görünüm"
       ],
       "End meeting for everyone?": [
-        "Toplantı herkes için sona erdirilsin mi?"
+        "Görüşme herkes için sona erdirilsin mi?"
       ],
       "Epoch": [
         "Epoch"
@@ -5443,7 +5449,7 @@
         "Epoch ${ prevLog.epoch } → ${ log.epoch }"
       ],
       "Error at epoch ${ log.epoch }": [
-        "Epoch ${ log.epoch } zamanında sorun"
+        "Epoch ${ log.epoch } sırasında hata"
       ],
       "Firefox can’t record your screen": [
         "Firefox ekranınızı kaydedemez"
@@ -5455,10 +5461,10 @@
         "Yardım merkezi"
       ],
       "Host settings": [
-        "Sunucu ayarları"
+        "Görüşme sahibi ayarları"
       ],
       "Human verification": [
-        "İnsan olduğunuzu doğrulayın"
+        "İnsan doğrulaması"
       ],
       "Incorrect date and time": [
         "Tarih ve saat yanlış"
@@ -5522,10 +5528,10 @@
         "Görüşme kilitlendi"
       ],
       "Message from the host": [
-        "Sunucudan bir mesaj"
+        "Toplantı sahibinden ileti"
       ],
       "Messaging Layer Security": [
-        "İletişim katmanı güvenliği"
+        "Messaging Layer Security"
       ],
       "Microphone is blocked": [
         "Mikrofon engellendi"
@@ -5537,10 +5543,10 @@
         "İleti katmanı güvenliği üyeleri"
       ],
       "No camera detected": [
-        "Kamera algılanmadı"
+        "Herhangi bir kamera bulunamadı"
       ],
       "No microphone detected": [
-        "Mikrofon algılanmadı"
+        "Herhangi bir mikrofon bulunamadı"
       ],
       "No one is waiting": [
         "Bekleyen kimse yok"
@@ -5552,7 +5558,7 @@
         "Herhangi bir ekran veya pencere bulunamadı"
       ],
       "Open external link": [
-        "Harici bağlantıyı aç"
+        "Dış bağlantıyı aç"
       ],
       "Participant counts don’t match": [
         "Katılımcı sayıları uyuşmuyor"
@@ -5597,7 +5603,7 @@
         "Uzak katılımcılar"
       ],
       "Report a problem": [
-        "Sorun bildireceğim"
+        "Sorun bildir"
       ],
       "Request new code": [
         "Yeni kod iste"
@@ -5639,16 +5645,16 @@
         "Gizliliğinizi koruyarak konuşun"
       ],
       "Time": [
-        "Zaman"
+        "Saat"
       ],
       "Title": [
         "Başlık"
       ],
       "To preview this spreadsheet, download it.": [
-        "Bu elektronik tabloyu ön izlemek için indirin."
+        "Bu hesap tablosunu ön izlemek için indirin."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Bu elektronik tabloyu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
+        "Bu hesap tablosunu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
       ],
       "Two-factor authentication": [
         "İki adımlı doğrulama"
@@ -5657,13 +5663,13 @@
         "Güncelleme gerekli"
       ],
       "Use your camera?": [
-        "Kameranızı kullanmak ister misiniz?"
+        "Kameranız kullanılsın mı?"
       ],
       "Use your microphone?": [
-        "Mikrofonunuzu kullanmak ister misiniz?"
+        "Mikrofonunuz kullanılsın mı?"
       ],
       "Verify it’s you": [
-        "Siz olduğunuzu doğrulayın"
+        "Kimliğinizi doğrulayın"
       ],
       "Video and audio": [
         "Görüntü ve ses"
@@ -5687,7 +5693,7 @@
         "Kaydınız hazır"
       ],
       "You’re offline": [
-        "Çevrimdışınız"
+        "Çevrim dışınız"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5706,7 +5712,7 @@
         "Şu anda görüşmeye bağlanmış kişiler"
       ],
       "People included in meeting's MLS group": [
-        "Görüşmenin ileti katmanı güvenliği grubuna katılan kişiler"
+        "Görüşmenin ileti katmanı güvenliği grubuna dahil olan kişiler"
       ],
       "Recurring meeting": [
         "Yinelenen görüşme"
@@ -5730,6 +5736,9 @@
       "Upgrade to a supported plan to use admin roles.": [
         "Yönetici rollerini kullanabilmek için bu rolleri destekleyen bir tarifeye yükseltin."
       ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "Başka bir kullanıcı olarak oturum açmışken kuruluş yöneticisi rolünü değiştiremezsiniz. Değiştirmek için kendi hesabınızla oturum açın."
+      ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Kendi rollerinizi değiştiremezsiniz. Başka bir yöneticiden bunları değiştirmesini isteyin."
       ],
@@ -5739,8 +5748,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -5749,7 +5758,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Wallet sorunu"
+        "Cüzdan sorunu"
       ]
     },
     "Warning": {
@@ -5763,7 +5772,7 @@
         "Başka bir yol deneniyor…"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Ne yazık ki, şu anca çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
+        "Ne yazık ki, şu anda çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
       ]
     }
   }

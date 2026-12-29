@@ -15,13 +15,13 @@
         "Zmeniť heslo"
       ],
       "Close": [
-        "Zatvoriť"
+        "Zavrieť"
       ],
       "Continue": [
         "Pokračovať"
       ],
       "Dismiss": [
-        "Odmietnuť"
+        "Zavrieť"
       ],
       "Dismiss notification": [
         "Zavrieť notifikáciu"
@@ -39,7 +39,7 @@
         "Zabudli ste heslo?"
       ],
       "Get verification code": [
-        "Odoslať overovací kód"
+        "Získať overovací kód"
       ],
       "More info": [
         "Viac informácií"
@@ -51,7 +51,7 @@
         "Obnoviť stránku"
       ],
       "Request new code": [
-        "Vyžiadajte si nový kód"
+        "Vyžiadať si nový kód"
       ],
       "Resend code": [
         "Znovu odoslať kód"
@@ -80,10 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Pozdvihnite efektivitu práce s emailami na novú úroveň. Nechajte ${ BRAND_NAME } Scribe, aby vám pomohol písať, odpovedať a opravovať emaily."
+        "Pozdvihnite efektivitu práce s emailmi na novú úroveň. Nechajte ${ BRAND_NAME } Scribe, aby vám pomohol písať emaily, odpovedať na ne a opravovať ich."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Pozdvihnite efektivitu práce s emailami na novú úroveň. Nechajte ${ LUMO_SHORT_APP_NAME }, aby vám pomohol písať, odpovedať a opravovať emaily."
+        "Pozdvihnite efektivitu práce s emailmi na novú úroveň. Nechajte ${ LUMO_SHORT_APP_NAME }, aby vám pomohol písať, odpovedať a opravovať emaily."
       ]
     },
     "BF2024: Deal details": {
@@ -185,7 +185,7 @@
         "Bolívia"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "Bonaire, Svätý Eustach a Saba"
+        "Bonaire, Sint Eustatius a Saba"
       ],
       "Bosnia and Herzegovina": [
         "Bosna a Hercegovina"
@@ -200,7 +200,7 @@
         "Brazília"
       ],
       "British Indian Ocean Territory": [
-        "Britské indické oceánske územie"
+        "Britské indickooceánske územie"
       ],
       "Brunei Darussalam": [
         "Brunej Darussalam"
@@ -389,7 +389,7 @@
         "Guinea"
       ],
       "Guinea-Bissau": [
-        "Guinea Bissau"
+        "Guinea-Bissau"
       ],
       "Guyana": [
         "Guyana"
@@ -650,7 +650,7 @@
         "Katar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumunsko"
@@ -815,7 +815,7 @@
         "Ukrajina"
       ],
       "United Arab Emirates": [
-        "Spojené Arabské Emiráty"
+        "Spojené arabské emiráty"
       ],
       "United Kingdom": [
         "Veľká Británia"
@@ -863,7 +863,7 @@
         "Zimbabwe"
       ],
       "Åland Islands": [
-        "Alandské ostrovy"
+        "Ålandské ostrovy"
       ]
     },
     "Delinquent modal title": {
@@ -876,16 +876,16 @@
         "Emailová adresa nie je platná"
       ],
       "Enter 6 digits": [
-        "Zadajte 6 číslic"
+        "Zadajte 6 číslic."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Zadajte používateľské meno bez domény (@príklad.com)"
+        "Zadajte používateľské meno bez domény (@priklad.sk)"
       ],
       "Incorrect backup password. Please try again.": [
         "Nesprávne záložné heslo. Skúste to znova, prosím."
       ],
       "Incorrect password. Please try again.": [
-        "Nesprávne heslo. Skúste to prosím, znovu."
+        "Nesprávne heslo. Skúste to znova, prosím."
       ],
       "Incorrect second password. Please try again.": [
         "Nesprávne druhé heslo. Skúste to znova, prosím."
@@ -900,7 +900,7 @@
         "Heslá sa nezhodujú"
       ],
       "Request timed out": [
-        "Požiadavka časovo omeškaná"
+        "Požiadavke vypršal časový limit"
       ],
       "The email addresses do not match": [
         "Emailové adresy sa nezhodujú"
@@ -921,16 +921,16 @@
         "Neznáma chyba"
       ],
       "Username must begin with a letter or digit": [
-        "Používateľské meno musí začínať písmenom alebo číslom"
+        "Používateľské meno musí začínať písmenom alebo číslom."
       ],
       "Username must end with a letter or digit": [
-        "Používateľské meno musí končiť písmenom alebo číslom"
+        "Používateľské meno musí končiť písmenom alebo číslom."
       ],
       "We couldn’t send a verification code using this method.": [
         "Touto metódou sa nám nepodarilo odoslať overovací kód."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Zlá obnovovacia fráza. Skúste to znovu, alebo použite inú metódu obnovenia."
+        "Nesprávna obnovovacia fráza. Skúste to znova alebo použite inú metódu obnovenia."
       ]
     },
     "Error message": {
@@ -938,13 +938,13 @@
         "Chyba: ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
-        "Obnovte stránku, prosím, alebo skúste znovu neskôr."
+        "Obnovte stránku alebo skúste znova neskôr, prosím."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Túto stránku sa nepodarilo načítať. Obnovte stránku, prosím, alebo skontrolujte svoje internetové pripojenie."
+        "Túto stránku sa nepodarilo načítať. Obnovte stránku alebo skontrolujte svoje internetové pripojenie, prosím."
       ]
     },
     "fido2: Error": {
@@ -991,7 +991,7 @@
         "GB"
       ],
       "KB": [
-        "KB"
+        "kB"
       ],
       "MB": [
         "MB"
@@ -1028,13 +1028,13 @@
       "Terabyte": [
         "terabajt",
         "terabajty",
-        "terabajtov",
+        "terabajtu",
         "terabajtov"
       ]
     },
     "Font face option": {
       "System default": [
-        "Podľa systému"
+        "Predvolené systémové písmo"
       ],
       "Theme font": [
         "Písmo motívu"
@@ -1045,7 +1045,7 @@
         "Veľké"
       ],
       "Medium (recommended)": [
-        "Stredná (odporúčané)"
+        "Stredné (odporúčané)"
       ],
       "Small": [
         "Malé"
@@ -1071,7 +1071,7 @@
         "Ručne"
       ],
       "No verification method available": [
-        "Nie sú k dispozícii žiadne metódy overovania"
+        "Nie sú k dispozícii žiadne metódy overovania."
       ],
       "SMS": [
         "SMS"
@@ -1085,13 +1085,13 @@
         "Asistent písania ${ LUMO_SHORT_APP_NAME }"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
+        "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Pred vyžiadaním nového overovacieho kódu skontrolujte priečinok spam a skontrolujte, či je adresa ${ strong } správna."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Kliknite na \"Požiadať o nový kód\" pre zaslanie nového overovacieho kódu na ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na tlačidlo \"Upraviť\" pre jeho opravu."
+        "Kliknutím na „Požiadať o nový kód“ vám pošleme nový overovací kód na číslo ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na „Upraviť“ a opravte ho."
       ],
       "Country code": [
         "Kód krajiny"
@@ -1109,13 +1109,13 @@
         "Zadajte kód"
       ],
       "Enter the code from your authenticator app": [
-        "Zadajte kód z vašej overovacej aplikácie"
+        "Zadajte kód z vašej autentifikačnej aplikácie"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Zadajte overovací kód, ktorý bol odoslaný na ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Zadajte overovací kód. Číslice ${ digit }."
+        "Zadajte overovací kód. Číslica ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "Zadajte vlastné heslo (ako správca organizácie)."
@@ -1124,19 +1124,19 @@
         "Zadajte vlastné heslo (ako dôveryhodný kontakt)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Ak chcete získať ďalšie informácie a odstrániť obmedzenia, prihláste sa na adrese ${ mailLink }."
+        "Ak chcete získať ďalšie informácie a odstrániť obmedzenia, prihláste sa na stránke ${ mailLink }, prosím."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Ak máte problémy s vytvorením účtu, požiadajte prosím o pozvánku a my odpovieme do jedného pracovného dňa."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Ak sa domnievate, že sa stala chyba, kontaktujte nás, prosím, ${ contactLink }."
+        "Ak sa domnievate, že sa stala chyba, ${ contactLink }, prosím."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Ak email v priečinku doručenej pošty nenájdete, skontrolujte priečinok so spamom, prosím."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Ak ste stratili prístup k aplikácii na overovanie, môžete použiť jeden zo 16 záložných obnovovacích kódov, ktoré ste dostali pri nastavovaní dvojfaktorovej autentifikácie. ${ learnMoreLink }"
+        "Ak ste stratili prístup k autentifikačnej aplikácii, môžete použiť jeden zo 16 záložných kódov na obnovenie, ktoré ste dostali pri nastavení dvojstupňového overenia. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Strata internetového pripojenia"
@@ -1148,28 +1148,28 @@
         "Načítavanie"
       ],
       "No results found": [
-        "Nenájdené žiadne výsledky"
+        "Nenašli sa žiadne výsledky"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Servery sú nedostupné. Skúste to prosím o pár minút"
+        "Servery sú nedostupné. Skúste to znova o pár minút, prosím."
       ],
       "Session timed out": [
         "Relácia vypršala"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Aby ste zamedzili spamu a obťažovaniu, potvrďte, že ste človek."
+        "Aby ste zamedzili spamu a zneužitiu, potvrďte, že ste človek, prosím."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "V záujme ochrany vášho účtu pred pokračovaním potvrďte svoju totožnosť."
+        "Aby sme pomohli chrániť váš účet, potvrďte pred pokračovaním, že ste to naozaj vy."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "Ak chcete odstrániť obmedzenia, môžete prejsť na platený plán."
+        "Ak chcete odstrániť obmedzenia, môžete zvýšiť úroveň na platený plán."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
         "Máme plány navrhnuté špeciálne pre používateľov, ako ste vy, ktorí potrebujú viac ako jednu emailovú adresu."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Na adresu ${ strong } pošleme nový overovací kód"
+        "Na číslo ${ strong } pošleme nový overovací kód."
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Chcete získať nový overovací kód alebo použiť alternatívnu metódu overovania?"
@@ -1178,16 +1178,16 @@
         "Chcete získať nový overovací kód?"
       ],
       "You can now return to the application to continue": [
-        "Teraz sa môžete vrátiť do aplikácie a pokračovať"
+        "Teraz sa môžete vrátiť do aplikácie a pokračovať."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Váš účet ${ BRAND_NAME } je momentálne pozastavený. Po 28 dňoch vám už nebudú do schránky doručované emaily, odkazy na zdieľanie na Disku budú zablokované a nebudete môcť nahrávať nové súbory. Ak chcete obnoviť normálnu prevádzku, uhraďte všetky faktúry po splatnosti."
+        "Váš účet ${ BRAND_NAME } je momentálne pozastavený. Po 28 dňoch vám už nebudú emaily doručované do doručenej pošty, vaše odkazy na zdieľanie v službe Drive budú zablokované a nebudete môcť nahrávať nové súbory. Ak chcete obnoviť normálnu prevádzku, uhraďte všetky faktúry po splatnosti, prosím."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Váš email bude použitý iba pre toto jednorazové overenie."
+        "Váš email bude použitý iba na toto jednorazové overenie."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
+        "Vaše telefónne číslo bude použité iba na toto jednorazové overenie."
       ]
     },
     "Label": {
@@ -1195,10 +1195,10 @@
         "Heslo k účtu ${ BRAND_NAME }"
       ],
       "Authenticator app": [
-        "Overovacia aplikácia"
+        "Autentifikačná aplikácia"
       ],
       "Code is 6 digits without spaces": [
-        "Kód je 6 čísiel bez medzier"
+        "Kód má 6 číslic bez medzier"
       ],
       "Email address": [
         "Emailová adresa"
@@ -1236,7 +1236,7 @@
         "Požiadať o pozvánku"
       ],
       "terms of service": [
-        "podmienky používania"
+        "podmienky použitia"
       ]
     },
     "new_plans": {
@@ -1317,10 +1317,10 @@
         "${ size } bezpečného úložiska na používateľa"
       ],
       "${ size } storage": [
-        "${ size } úložisko"
+        "${ size } úložiska"
       ],
       "${ size } storage per user": [
-        "${ size } úložisko na používateľa"
+        "${ size } úložiska na používateľa"
       ],
       "1 TB secure storage": [
         "1 TB bezpečného úložiska"
@@ -1335,10 +1335,10 @@
         "10-ročná história verzií súborov"
       ],
       "15 GB storage": [
-        "15 GB úložisko"
+        "15 GB úložiska"
       ],
       "200 GB of storage": [
-        "200 GB úložisko"
+        "200 GB úložiska"
       ],
       "Advanced account protection": [
         "Pokročilá ochrana účtu"
@@ -1350,7 +1350,7 @@
         "Všetky základné služby ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Automatické mazanie nevyžiadanej pošty a koša"
+        "Automatické vymazanie Spamu a Koša"
       ],
       "Auto-reply": [
         "Automatická odpoveď"
@@ -1374,7 +1374,7 @@
         "Správa skupín kontaktov"
       ],
       "Custom and secure business email": [
-        "Zákaznícky prispôsobený a zabezpečený firemný email"
+        "Vlastný a zabezpečený firemný email"
       ],
       "Custom email domains": [
         "Vlastné emailové domény"
@@ -1386,7 +1386,7 @@
         "Desktopová aplikácia"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch asistent importu"
+        "Import Assistant v nástroji Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
         "Podpora emailových klientov (cez IMAP/SMTP)"
@@ -1395,13 +1395,13 @@
         "Emailové skupiny"
       ],
       "Encrypted contact details": [
-        "Šifrované kontaktné údaje"
+        "Zašifrované kontaktné údaje"
       ],
       "End-to-end encryption": [
         "End-to-end šifrovanie"
       ],
       "Generate emails with a prompt": [
-        "Generujte emaily len pomocou podnetu"
+        "Generujte emaily pomocou výzvy"
       ],
       "HTML signatures": [
         "HTML podpisy"
@@ -1410,7 +1410,7 @@
         "Online editor dokumentov"
       ],
       "Password health": [
-        "Zdravie hesla"
+        "Kondícia hesiel"
       ],
       "Password-protected Emails": [
         "Heslom chránené emaily"
@@ -1440,7 +1440,7 @@
         "Zdieľanie súborov bez obmedzenia veľkosti"
       ],
       "Short domain (@pm.me)": [
-        "Skrátený tvar domény (@pm.me)"
+        "Krátka doména (@pm.me)"
       ],
       "SMTP submission": [
         "Odosielanie pomocou SMTP"
@@ -1467,7 +1467,7 @@
         "Neobmedzený počet správ za deň"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Až ${ totalStorageSize } úložného priestoru"
+        "Až ${ totalStorageSize } úložiska"
       ]
     },
     "new_plans: feature info": {
@@ -1483,7 +1483,7 @@
     },
     "new_plans: tooltip": {
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované dokumenty a spolupracujte na nich."
+        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané dokumenty a spolupracujte na nich."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Obsahuje automatickú synchronizáciu, šifrované zdieľanie súborov a ďalšie funkcie."
@@ -1492,16 +1492,16 @@
         "${ MAIL_APP_NAME }: Zabezpečte svoje emaily pomocou end-to-end šifrovania. Zahŕňa podporu vlastných emailových domén, 15 emailových adries, neobmedzený počet hide-my-email aliasov a ďalšie."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované tabuľky a spolupracujte na nich."
+        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané hárky a spolupracujte na nich."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Prístup k ${ MAIL_APP_NAME } a ${ CALENDAR_APP_NAME } z pohodlia vašej pracovnej plochy"
+        "Prístup k aplikácii ${ MAIL_APP_NAME } a ku kalendáru ${ CALENDAR_APP_NAME } z pohodlia vašej pracovnej plochy"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "Adresy majú plnú schopnosť odosielania a prijímania. Používateľ môže mať priradených viacero adries; jedna adresa však nemôže byť priradená viacerým používateľom."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Umožňuje vám nastaviť pre vaše prichádzajúce správy automatické odpovedanie (automatická odpoveď)"
+        "Umožňuje vám nastaviť pre vaše prichádzajúce správy automatické odpovedanie (automatická odpoveď)."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Automaticky vymazať správy staršie ako 30 dní z Koša a Spamu"
@@ -1516,31 +1516,31 @@
         "Zvoľte si vlastné časy, kedy chcete dostať upozornenie na email alebo kedy má prísť vaša správa."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Vytvorte si viacero emailových adries pre svoje online identity, napr. JanNakupy@${ domain } pre nákupné účty, JanSpravy@${ domain } pre odber noviniek"
+        "Vytvorte si viacero emailových adries pre svoje online identity, napr. JanNakupy@${ domain } pre nákupné účty, JanSpravy@${ domain } pre odber noviniek."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Vytvorte až ${ n } emailových adries/aliasov, ktoré môžete priradiť členom rodiny. Použite ich pre online identity, napr. JanNakupy@${ domain } pre nákupné účty."
+        "Vytvorte až ${ n } emailových adries/aliasov, ktoré môžete priradiť členom rodiny. Použite ich na online identity, napr. JanNakupy@${ domain } na nákupné účty."
       ],
       "Email everyone in a group with a single email address": [
         "Pošlite email všetkým v skupine pomocou jednej emailovej adresy"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Zabezpečuje, aby ste dostávali všetky emaily odoslané na vašu doménu, aj keď emailová adresa neexistuje, už viac neexistuje alebo má preklep"
+        "Zabezpečuje, aby ste dostávali všetky emaily odoslané na vašu doménu, aj keď emailová adresa neexistuje, už viac neexistuje alebo má preklep."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "Podpora IMAP je obmedzená na používanie aplikácií pre počítače (napr. Outlook, Apple Mail, Thunderbird) cez ${ MAIL_APP_NAME } Bridge. Cloudové integrácie IMAP momentálne nie sú podporované."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Štítky sú jednoduché značky, ktoré môžete pridať do správ, aby ste ich ľahšie našli alebo na ne použili filtre"
+        "Štítky sú jednoduché značky, ktoré môžete pridať do správ, aby ste ich ľahšie našli alebo na ne použili filtre."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Prispôsobte si svoj emailový podpis pomocou log, obrázkov, ikon sociálnych médií, odkazov na vaše kontaktné údaje a ďalších"
+        "Prispôsobte si svoj emailový podpis pomocou lôg, obrázkov, ikon sociálnych médií, odkazov na vaše kontaktné údaje a ďalších."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Zabraňuje prístupu ${ BRAND_NAME } alebo tretím stranám k správam. Jediní ľudia, ktorí môžu čítať správy, sú odosielateľ a zamýšľaný príjemca."
+        "Zabraňuje tomu, aby k správam získali prístup ${ BRAND_NAME } alebo tretie strany. Jediní ľudia, ktorí môžu čítať správy, sú odosielateľ a zamýšľaný príjemca."
       ],
       "Quickly set up out-of-office messages": [
-        "Rýchle nastavenie správ mimo kancelárie (out-of-office)"
+        "Rýchlo nastavte správy mimo kancelárie."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "Rýchlo preneste svoje emaily, kalendáre alebo kontakty od akéhokoľvek poskytovateľa"
@@ -1552,10 +1552,10 @@
         "Bezpečne si uložte podrobnosti o svojich kontaktoch, ako je telefónne číslo, adresa, narodeniny a osobné poznámky. Šifrovanie s nulovým prístupom zaisťuje, že k nim nebude mať prístup ani ${ BRAND_NAME }."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Posielajte emaily veľkým skupinám rýchlo a jednoducho vytvorením toľkých skupín kontaktov, koľko potrebujete (až 100 kontaktov na skupinu)"
+        "Posielajte emaily veľkým skupinám rýchlo a jednoducho vytvorením toľkých skupín kontaktov, koľko potrebujete (až 100 kontaktov na skupinu)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Nastavte filtre pre automatickú odpoveď, triedenie a/alebo označenie emailov"
+        "Nastavte filtre pre automatickú odpoveď, triedenie a/alebo označenie emailov."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "Zdieľajte svoje súbory alebo priečinky s kýmkoľvek pomocou bezpečných a zdieľateľných odkazov"
@@ -1567,13 +1567,13 @@
         "Úložný priestor zdieľajú ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Úložný priestor je zdieľaný cez ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } a ${ DRIVE_APP_NAME }. Administrátori môžu používateľom vo svojej organizácii prideliť rôznu veľkosť úložného priestoru"
+        "Úložný priestor sa zdieľa medzi aplikáciami ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } a ${ DRIVE_APP_NAME }. Administrátori môžu používateľom vo svojej organizácii prideliť rôznu veľkosť úložného priestoru"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Úložný priestor sa zdieľa medzi používateľmi v ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
+        "Úložný priestor sa zdieľa medzi používateľmi v aplikáciách ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } a ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Použite svoje vlastné emailové adresy domény, napr. vy@vasemeno.sk"
+        "Použite svoje vlastné emailové adresy domény, napr. vy@vasemeno.sk."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Pri odosielaní iným používateľom ${ MAIL_APP_NAME } je šifrovanie automatické. Odosielanie používateľom, ktorí nie sú členmi ${ MAIL_APP_NAME_TWO }, vyžaduje pred odoslaním nastavenie hesla."
@@ -1586,7 +1586,7 @@
       "Support for ${ n } custom email domain": [
         "Podpora pre ${ n } vlastnú emailovú doménu",
         "Podpora pre ${ n } vlastné emailové domény",
-        "Podpora pre ${ n } vlastných emailových domén",
+        "Podpora pre ${ n } vlastnej emailovej domény",
         "Podpora pre ${ n } vlastných emailových domén"
       ]
     },
@@ -1597,7 +1597,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "Registrácia nebola úspešne dokončená."
+        "Prihlásenie sa nepodarilo dokončiť."
       ]
     },
     "sso": {
@@ -1616,10 +1616,10 @@
         "Úložisko pre údaje generované pomocou ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } a ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "Až ${ totalStorageSize } úložného priestoru"
+        "Až ${ totalStorageSize } úložného priestoru v aplikácii Drive"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "Až ${ totalStorageSize } úložisko pošty"
+        "Až ${ totalStorageSize } úložného priestoru v aplikácii Mail"
       ]
     },
     "storage_split: info": {
@@ -1646,7 +1646,7 @@
         "CAPTCHA"
       ],
       "Human verification": [
-        "Overenie, že nie ste robot"
+        "Overenie človeka"
       ],
       "Invalid verification code": [
         "Nesprávny overovací kód"
@@ -1665,13 +1665,13 @@
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znak",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaky",
-        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov",
+        "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znaku",
         "Heslo musí obsahovať aspoň ${ MIN_PASSWORD_LENGTH } znakov"
       ],
       "Try a shorter username (${ n } character max)": [
         "Skúste kratšie používateľské meno (max. ${ n } znak)",
         "Skúste kratšie používateľské meno (max. ${ n } znaky)",
-        "Skúste kratšie používateľské meno (max. ${ n } znakov)",
+        "Skúste kratšie používateľské meno (max. ${ n } znaku)",
         "Skúste kratšie používateľské meno (max. ${ n } znakov)"
       ]
     }

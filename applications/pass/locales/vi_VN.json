@@ -12,13 +12,13 @@
         "Phát hiện rò rỉ tiềm ẩn liên quan đến ${ name } và 1 rò rỉ khác. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Đã phát hiện một rò rỉ tiềm ẩn liên quan đến ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
+        "Đã phát hiện rò rỉ tiềm ẩn liên quan đến ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Đã phát hiện một rò rỉ tiềm ẩn từ ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
+        "Đã phát hiện rò rỉ tiềm ẩn từ ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Đã phát hiện một rò rỉ tiềm ẩn từ ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
+        "Đã phát hiện rò rỉ tiềm ẩn từ ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "Thông tin được tìm thấy trong ít nhất một vụ rò rỉ dữ liệu. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết và thực hiện thao tác. ${ link }"
@@ -77,7 +77,7 @@
         "Thêm phần"
       ],
       "Add username field": [
-        "Thêm trường tùy chỉnh tên tài khoản"
+        "Thêm trường tên người dùng"
       ],
       "Admin panel": [
         "Bảng quản trị"
@@ -118,6 +118,9 @@
       "Cancel": [
         "Hủy"
       ],
+      "Cancel bulk selection": [
+        "Hủy chọn hàng loạt"
+      ],
       "Cancel email change": [
         "Hủy thay đổi email"
       ],
@@ -139,8 +142,14 @@
       "Clear": [
         "Xóa"
       ],
+      "Clear item type filter": [
+        "Xóa bộ lọc loại mục"
+      ],
       "Clear search": [
         "Xóa tìm kiếm"
+      ],
+      "Clear sort filter": [
+        "Xóa bộ lọc sắp xếp"
       ],
       "Close": [
         "Đóng"
@@ -153,6 +162,9 @@
       ],
       "Collapse": [
         "Thu gọn"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "Thu gọn cảnh báo Pass Monitor"
       ],
       "Confirm": [
         "Xác nhận"
@@ -263,7 +275,7 @@
         "Đang tạo kho"
       ],
       "Custom section": [
-        "Mục tùy chỉnh"
+        "Phần tùy chỉnh"
       ],
       "Delete": [
         "Xóa"
@@ -272,7 +284,7 @@
         "Xóa biệt danh"
       ],
       "Delete all": [
-        "Xóa tất"
+        "Xóa tất cả"
       ],
       "Delete it, I will never need it": [
         "Xóa, tôi sẽ không bao giờ cần đến"
@@ -296,16 +308,19 @@
         "Vô hiệu hóa biệt danh"
       ],
       "Disable instead": [
-        "Vô hiệu hóa thay thế"
+        "Thay vào đó, vô hiệu hóa"
       ],
       "Disable this alias to stop receiving emails sent to this alias": [
         "Vô hiệu hóa biệt danh này để ngừng nhận email gửi đến biệt danh này"
       ],
       "Discard": [
-        "Bỏ"
+        "Hủy bỏ"
       ],
       "Dismiss": [
         "Bỏ qua"
+      ],
+      "Dismiss notification": [
+        "Bỏ qua thông báo"
       ],
       "Do not show again": [
         "Không hiển thị lại"
@@ -344,10 +359,13 @@
         "Kích hoạt biệt danh này để nhận email gửi đến biệt danh này."
       ],
       "Exclude from monitoring": [
-        "Bỏ qua theo dõi"
+        "Loại khỏi giám sát"
       ],
       "Expand": [
         "Mở rộng"
+      ],
+      "Expand Pass Monitor alerts": [
+        "Mở rộng cảnh báo Pass Monitor"
       ],
       "Export": [
         "Xuất"
@@ -383,19 +401,22 @@
         "Nâng cấp Pass Plus"
       ],
       "Get Started": [
-        "Bắt Đầu"
+        "Bắt đầu"
       ],
       "Go back": [
         "Quay lại"
       ],
       "Go to today": [
-        "Đến ngày hôm nay"
+        "Chuyển đến hôm nay"
       ],
       "Got it": [
         "Đã hiểu"
       ],
       "Hide": [
         "Ẩn"
+      ],
+      "Hide passwords": [
+        "Ẩn mật khẩu"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Làm sao để tôi xuất dữ liệu của mình từ ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
@@ -413,7 +434,7 @@
         "Đang nhập"
       ],
       "Include in monitoring": [
-        "Thêm vào theo dõi"
+        "Thêm vào giám sát"
       ],
       "Install extension": [
         "Cài đặt phần mở rộng"
@@ -443,7 +464,7 @@
         "Liên kết đã sao chép vào bảng tạm"
       ],
       "Link expires after": [
-        "Liên kết vô hiệu sau"
+        "Liên kết hết hạn sau"
       ],
       "Load more": [
         "Tải thêm"
@@ -509,7 +530,7 @@
         "Di chuyển vào thùng rác"
       ],
       "Move to Trash": [
-        "Di chuyển vào thùng rác"
+        "Di chuyển vào Thùng rác"
       ],
       "Multiple select": [
         "Chọn nhiều"
@@ -532,6 +553,9 @@
       "OK": [
         "Đồng ý"
       ],
+      "Open item": [
+        "Mở mục"
+      ],
       "Open navigation": [
         "Mở điều hướng"
       ],
@@ -542,13 +566,13 @@
         "Mở lại trình duyệt"
       ],
       "Organize vaults": [
-        "Sắp xếp kho"
+        "Tổ chức kho"
       ],
       "Pass Monitor": [
         "Pass Monitor"
       ],
       "Pause monitoring": [
-        "Dừng theo dõi"
+        "Tạm dừng giám sát"
       ],
       "Pay once": [
         "Thanh toán một lần"
@@ -595,17 +619,23 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Xóa tất cả liên kết đã hết hạn (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Xóa ngày hết hạn"
+      ],
       "Remove link": [
         "Xóa liên kết"
       ],
       "Remove member": [
         "Xóa thành viên"
       ],
+      "Remove passkey": [
+        "Xóa mã khóa"
+      ],
       "Rename": [
         "Đổi tên"
       ],
       "Request a feature": [
-        "Yêu cầu một tính năng"
+        "Yêu cầu tính năng"
       ],
       "Resend code": [
         "Gửi lại mã"
@@ -618,6 +648,9 @@
       ],
       "Reset": [
         "Đặt lại"
+      ],
+      "Reset filters": [
+        "Đặt lại bộ lọc"
       ],
       "Reset history": [
         "Đặt lại lịch sử"
@@ -638,19 +671,22 @@
         "Thử lại"
       ],
       "Right click and download this CSV": [
-        "Nhấp phải để tải tập tin CSV"
+        "Nhấp chuột phải và tải xuống CSV này"
       ],
       "Save": [
         "Lưu"
       ],
       "Saving": [
-        "Lưu"
+        "Đang lưu"
+      ],
+      "Scan QR code from the current page": [
+        "Quét mã QR từ trang hiện tại"
       ],
       "Section name": [
         "Tên phần"
       ],
       "Secure links": [
-        "Các liên kết bảo mật"
+        "Liên kết bảo mật"
       ],
       "See all": [
         "Xem tất cả"
@@ -667,11 +703,17 @@
       "Set access level": [
         "Thiết lập cấp độ truy cập"
       ],
+      "Set expiration": [
+        "Đặt ngày hết hạn"
+      ],
       "Set expiration time": [
         "Đặt thời gian hết hạn"
       ],
       "Set extra password": [
         "Thiết lập mật khẩu bổ sung"
+      ],
+      "Set up offline access": [
+        "Thiết lập truy cập ngoại tuyến"
       ],
       "Setup 2FA": [
         "Thiết lập 2FA"
@@ -683,10 +725,10 @@
         "Chia sẻ mục"
       ],
       "Share secure link": [
-        "Chia sẻ liên kết an toàn"
+        "Chia sẻ liên kết bảo mật"
       ],
       "Share vault": [
-        "Chia sẽ kho"
+        "Chia sẻ kho"
       ],
       "Show": [
         "Hiển thị"
@@ -706,8 +748,11 @@
       "Show more": [
         "Hiển thị thêm"
       ],
+      "Show passwords": [
+        "Hiển thị mật khẩu"
+      ],
       "Sign in in the app instead": [
-        "Đăng nhập vào ứng dụng thay vào đó"
+        "Thay vào đó, đăng nhập trong ứng dụng"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "Đăng nhập bằng ${ BRAND_NAME }"
@@ -730,6 +775,9 @@
       "Submitting report...": [
         "Đang nộp báo cáo..."
       ],
+      "Switch vault": [
+        "Chuyển kho"
+      ],
       "Sync alias": [
         "Đồng bộ biệt danh"
       ],
@@ -738,6 +786,9 @@
       ],
       "To mailbox": [
         "Đến hộp thư"
+      ],
+      "Toggle section": [
+        "Bật/tắt phần"
       ],
       "Transfer aliases": [
         "Chuyển biệt danh"
@@ -779,7 +830,7 @@
         "Cập nhật"
       ],
       "Upgrade": [
-        "Nâng cấp"
+        "Nâng cấp"
       ],
       "Upgrade now": [
         "Nâng cấp ngay"
@@ -794,7 +845,7 @@
         "Xác minh"
       ],
       "Via secure link": [
-        "Tạo liên kết bảo mật"
+        "Qua liên kết bảo mật"
       ],
       "View agent activity": [
         "Xem hoạt động của trợ lý"
@@ -806,7 +857,7 @@
         "Xem lịch sử"
       ],
       "View item history": [
-        "Xem lịch sử chỉnh sửa"
+        "Xem lịch sử mục"
       ],
       "View older history": [
         "Xem lịch sử cũ hơn"
@@ -815,7 +866,7 @@
         "Với người dùng ${ BRAND_NAME } khác"
       ],
       "Write us on X/Twitter": [
-        "Đăng bài giới thiệu về chúng tôi trên X/Twitter"
+        "Nhắn cho chúng tôi trên X/Twitter"
       ],
       "Yes": [
         "Có"
@@ -844,6 +895,16 @@
         "Kho"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "Ứng dụng máy tính để bàn ${ appName }"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Di chuyển các mục sang kho khác sẽ xóa các liên kết bảo mật của các mục đó."
+      ]
+    },
     "Button": {
       "More info": [
         "Thông tin thêm"
@@ -863,6 +924,12 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "${ count } mục khác"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } có sẵn trong ${ unlimited }. Nâng cấp để truy cập ngay."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } có sẵn với gói trả phí. Nâng cấp để truy cập ngay lập tức."
       ],
@@ -888,7 +955,10 @@
         "Hãy thay đổi các mật khẩu này ngay lập tức"
       ],
       "Change your passwords": [
-        "Thay đổi các mật khẩu của bạn"
+        "Thay đổi mật khẩu"
+      ],
+      "Check if you're reusing passwords": [
+        "Kiểm tra xem bạn có đang dùng lại mật khẩu không"
       ],
       "Check if your passwords have been exposed": [
         "Kiểm tra xem mật khẩu của bạn có bị lộ hay không"
@@ -906,7 +976,7 @@
         "DMARC ${ WIKIPEDIA_LINK_DMARC } được thiết kế để bảo vệ miền khỏi việc sử dụng trái phép, thường được gọi là giả mạo email. Được xây dựng dựa trên SPF và DKIM, chính sách DMARC cho máy chủ thư nhận biết phải làm gì nếu không có phương thức xác thực nào thông qua."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
-        "Nhận thông báo khi email, mật khẩu hay các thông tin cá nhân bị rò rỉ."
+        "Nhận thông báo khi email, mật khẩu hay các thông tin cá nhân khác bị rò rỉ."
       ],
       "If you are using a subdomain, e.g. ${ subdomainExample }, you need to use ${ dmarcExampleSubdomain } as the domain instead.": [
         "Nếu đang sử dụng miền phụ, ví dụ ${ subdomainExample }, bạn cần sử dụng ${ dmarcExampleSubdomain } làm miền thay thế."
@@ -921,7 +991,7 @@
         "Giữ thông tin an toàn và riêng tư hơn với các hướng dẫn và mẹo này."
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "Giải pháp bảo mật dựa trên AI tiên tiến của chúng tôi được thiết kế cho người dùng tìm kiếm sự bảo vệ nâng cao cho tài khoản của họ. ${ learnMoreLink }"
+        "Giải pháp bảo mật tiên tiến dựa trên AI của chúng tôi được thiết kế cho người dùng muốn bảo vệ tài khoản tốt hơn. ${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
         "Thiết lập 2FA để an toàn hơn"
@@ -948,19 +1018,22 @@
         "Các kho này sẽ không thể truy cập được và nội dung của chúng sẽ không khả dụng cho Tìm kiếm hoặc Tự động điền."
       ],
       "This account is vulnerable, visit the service and change your password.": [
-        "Tài khoản này không an toàn, hãy tới dịch vụ và thay đổi mật khẩu."
+        "Tài khoản này không an toàn, hãy truy cập dịch vụ và thay đổi mật khẩu."
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
         "Mật khẩu đăng nhập này đã xuất hiện trong một vụ rò rỉ dữ liệu. Vui lòng truy cập dịch vụ đó và thay đổi mật khẩu."
+      ],
+      "This login uses the same password as another item.": [
+        "Đăng nhập này dùng cùng mật khẩu với một mục khác."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "Dịch vụ này hỗ trợ 2FA. Hãy kích hoạt để tăng cường bảo mật cho tài khoản."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Để xác minh quyền sở hữu miền, vui lòng thêm bản ghi TXT sau. Một số nhà đăng ký miền (Namecheap, Cloudflare, v.v.) có thể sử dụng @ cho miền gốc."
+        "Để xác minh quyền sở hữu miền, vui lòng thêm bản ghi TXT sau. Một số công ty đăng ký miền (Namecheap, Cloudflare, v.v.) có thể sử dụng @ cho miền gốc."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "Mở khóa các tính năng an toàn nâng cao và nhật kí để bảo vệ sự hiện diện trực tuyến."
+        "Mở khóa các tính năng bảo mật nâng cao và nhật ký chi tiết để bảo vệ sự hiện diện trực tuyến."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "Với ${ PASS_SHORT_APP_NAME } Monitor, đi trước các mối đe dọa bằng cách nhận cảnh báo tức thì nếu thông tin đăng nhập bị xâm phạm. Mở khóa các tính năng bảo mật nâng cao và nhật ký chi tiết để bảo vệ sự hiện diện trực tuyến."
@@ -974,12 +1047,21 @@
     },
     "Email": {
       "anything@${ domainDisplay }": [
-        "bấtkỳ@${ domainDisplay }"
+        "bất kỳ@${ domainDisplay }"
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } không phản hồi kịp."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } không phản hồi."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "Không thể phân tích cú pháp tệp ${ provider }. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Đang diễn ra kiểm tra mở khóa bằng sinh trắc học."
       ],
       "A desktop unlock check is already in progress.": [
         "Quá trình kiểm tra mở khóa trên máy tính đang diễn ra."
@@ -997,7 +1079,7 @@
         "Đã xảy ra lỗi trong quá trình nhập"
       ],
       "An error occurred while resuming your session": [
-        "Có lỗi xảy ra khi tiếp tục phiên của bạn"
+        "Đã xảy ra lỗi khi tiếp tục phiên"
       ],
       "Authentication error": [
         "Lỗi xác thực"
@@ -1013,6 +1095,9 @@
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
         "Không xác thực được. Xác nhận mật khẩu thứ hai để tiếp tục xuất dữ liệu"
+      ],
+      "Biometric authentication cancelled.": [
+        "Đã hủy xác thực sinh trắc học."
       ],
       "Biometric authentication failed.": [
         "Xác thực sinh trắc học thất bại."
@@ -1062,6 +1147,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Không thể lấy lời mời người dùng cho kho \"${ vaultName }\""
       ],
+      "Could not scan this page.": [
+        "Không thể quét trang này."
+      ],
       "Could not validate addresses at the moment.": [
         "Không thể xác thực các địa chỉ ngay lúc này."
       ],
@@ -1096,7 +1184,7 @@
         "Email không hợp lệ"
       ],
       "Empty CSV file": [
-        "File CSV trống"
+        "Tệp CSV trống"
       ],
       "Emptying trash failed": [
         "Không dọn sạch được thùng rác"
@@ -1158,6 +1246,9 @@
       "Failed to delete email address from monitoring": [
         "Không xóa được địa chỉ email khỏi giám sát"
       ],
+      "Failed to delete folder": [
+        "Không thể xóa thư mục"
+      ],
       "Failed to delete selected items": [
         "Không xóa được các mục đã chọn"
       ],
@@ -1201,7 +1292,7 @@
         "Không di chuyển được các mục vào thùng rác"
       ],
       "Failed to pin item": [
-        "Không ghim được mục"
+        "Không thể ghim mục"
       ],
       "Failed to remove user's access.": [
         "Không xóa được quyền truy cập của người dùng."
@@ -1246,7 +1337,13 @@
         "Không thể cập nhật hộp thư miền."
       ],
       "Failed to update domain name.": [
-        "Không thể cập nhật miền."
+        "Không thể cập nhật tên miền."
+      ],
+      "Failed to update folder": [
+        "Không thể cập nhật thư mục"
+      ],
+      "Failed to update members' access expiration.": [
+        "Không thể cập nhật ngày hết hạn truy cập của thành viên."
       ],
       "Failed to update monitoring settings": [
         "Không thể cập nhật cài đặt giám sát"
@@ -1269,11 +1366,17 @@
       "Failed updating monitoring status for this email address": [
         "Lỗi cập nhật trạng thái giám sát cho địa chỉ email này"
       ],
+      "Failed updating monitoring status for this item": [
+        "Không thể cập nhật trạng thái giám sát cho mục này"
+      ],
       "File could not be parsed": [
         "Không thể phân tích cú pháp tệp."
       ],
       "File does not match expected format": [
-        "Tệp không khớp với định dạng được mong chờ"
+        "Tệp không khớp với định dạng mong đợi"
+      ],
+      "Folder name does not match": [
+        "Tên thư mục không khớp"
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
         "Không nhập được dữ liệu cho kho \"${ vaultData.name }\": ${ errorMessage }"
@@ -1288,19 +1391,19 @@
         "Mật khẩu sao lưu không chính xác. Vui lòng thử lại."
       ],
       "Incorrect password. Please try again.": [
-        "Mật khẩu không đúng. Xin hãy thử lại."
+        "Mật khẩu không đúng. Vui lòng thử lại."
       ],
       "Incorrect second password. Please try again.": [
-        "Mật khẩu thứ hai không chính xác. Hãy thử lại."
+        "Mật khẩu thứ hai không chính xác. Vui lòng thử lại."
       ],
       "Invalid password manager": [
         "Trình quản lý mật khẩu không hợp lệ"
       ],
       "Invitation could not be accepted": [
-        "Lời mời không thể chấp nhận"
+        "Không thể chấp nhận lời mời"
       ],
       "Invitation could not be rejected": [
-        "Lời mời không thể từ chối"
+        "Không thể từ chối lời mời"
       ],
       "Item content cannot exceed 40KB": [
         "Nội dung mục không được vượt quá 40KB"
@@ -1309,13 +1412,13 @@
         "Không tạo được mục"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "LastPass sẽ xuất ra một tập tin CSV bị hỏng nếu bất kỳ trường mục nào chứa các dấu phẩy, dấu ngoặc kép hoặc nhiều dòng không mong đợi."
+        "LastPass sẽ xuất ra tệp CSV bị hỏng nếu bất kỳ trường mục nào chứa dấu phẩy, dấu ngoặc kép hoặc nhiều dòng không mong đợi."
       ],
       "Moving item failed": [
         "Không di chuyển được mục"
       ],
       "Name is required": [
-        "Bắt buộc phải điền tên"
+        "Tên là bắt buộc"
       ],
       "Name must be 191 characters or fewer": [
         "Tên phải từ 191 ký tự trở xuống"
@@ -1335,8 +1438,14 @@
       "PIN codes do not match": [
         "Mã PIN không khớp"
       ],
+      "Regex invalid": [
+        "Regex không hợp lệ"
+      ],
+      "Regex unsafe": [
+        "Regex không an toàn"
+      ],
       "Request timed out": [
-        "Yêu cầu đã hết hạn"
+        "Yêu cầu đã hết thời gian chờ"
       ],
       "Requesting alias options failed": [
         "Yêu cầu tùy chọn biệt danh thất bại"
@@ -1384,10 +1493,10 @@
         "Ứng dụng ${ PASS_APP_NAME } trên máy tính không phản hồi, ứng dụng có đang chạy không?"
       ],
       "The ${ PASS_APP_NAME } desktop app is signed in with a different account.": [
-        "Ứng dụng máy tính ${ PASS_APP_NAME } được đăng nhập bằng một tài khoản khác."
+        "Ứng dụng máy tính ${ PASS_APP_NAME } được đăng nhập bằng tài khoản khác."
       ],
       "The ${ PASS_APP_NAME } desktop app should be logged in.": [
-        "Ứng dụng máy tính ${ PASS_APP_NAME } cần phải được đăng nhập."
+        "Ứng dụng máy tính ${ PASS_APP_NAME } cần được đăng nhập."
       ],
       "The email addresses do not match": [
         "Địa chỉ email không giống nhau"
@@ -1399,13 +1508,16 @@
         "Đã xảy ra lỗi khi xóa liên kết bảo mật. Vui lòng thử lại sau vài phút."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "Trường này vượt quá giới hạn ${ maximumLength } kí tự"
+        "Trường này vượt quá giới hạn tối đa ${ maximumLength } ký tự."
       ],
       "This field is required": [
         "Trường này là bắt buộc"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Trường này yêu cầu tối thiểu ${ minimumLength } ký tự."
+      ],
+      "This invite is no longer available": [
+        "Lời mời này không còn khả dụng"
       ],
       "Too many failed attempts. Please sign in again.": [
         "Quá nhiều lần thử thất bại. Vui lòng đăng nhập lại."
@@ -1446,8 +1558,11 @@
       "Unsupported Bitwarden file format": [
         "Định dạng tệp Bitwarden không được hỗ trợ"
       ],
+      "Unsupported file type": [
+        "Loại tệp không được hỗ trợ"
+      ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "Không cập nhật được kho ${ payload.content.name }"
+        "Không cập nhật được kho \"${ payload.content.name }\""
       ],
       "Username must begin with a letter or digit": [
         "Tên người dùng phải bắt đầu bằng chữ hoặc số"
@@ -1465,7 +1580,7 @@
         "Tên kho không khớp"
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
-        "Xảy ra sự cố khi khởi động ${ PASS_SHORT_APP_NAME }. Nếu vấn đề không được khắc phục, vui lòng liên hệ chăm sóc khách hàng để được trợ giúp."
+        "Xảy ra sự cố khi khởi động ${ PASS_SHORT_APP_NAME }. Nếu tình trạng này vẫn tiếp diễn, vui lòng liên hệ bộ phận hỗ trợ khách hàng để được trợ giúp."
       ],
       "Wrong backup password": [
         "Sai mật khẩu sao lưu"
@@ -1483,7 +1598,7 @@
         "Sai cụm từ khôi phục. Thử lại hoặc dùng phương thức khôi phục khác."
       ],
       "Wrong second password": [
-        "Sai mật khẩu cấp hai"
+        "Sai mật khẩu thứ hai"
       ],
       "You're currently offline. Please resume connectivity to unlock ${ PASS_SHORT_APP_NAME }.": [
         "Đang ngoại tuyến. Vui lòng kết nối lại mạng để mở khóa ${ PASS_SHORT_APP_NAME }."
@@ -1495,12 +1610,12 @@
         "DNS chưa được thiết lập chính xác. Bản ghi TXT nhận được là:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "Mã PIN đã bị gỡ bỏ bởi một người dùng ${ PASS_APP_NAME } khác"
+        "Mã PIN đã bị một ứng dụng ${ PASS_APP_NAME } khác gỡ bỏ"
       ]
     },
     "Error message": {
       "Oops, something went wrong": [
-        "Ôi, có gì đó sai sai"
+        "Rất tiếc, đã xảy ra lỗi"
       ],
       "Please refresh the page or try again later.": [
         "Vui lòng làm mới trang hoặc thử lại sau."
@@ -1570,10 +1685,10 @@
         "Đã bỏ qua mục \"${ payload.itemName }\""
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "Đã bỏ qua cập nhật mục \"${ payload.itemName }\" "
+        "Đã bỏ qua cập nhật mục \"${ payload.itemName }\""
       ],
       "${ blockedEmailsCount } blocked": [
-        "Đã chặn ${ blockedEmailsCount } "
+        "Đã chặn ${ blockedEmailsCount }"
       ],
       "${ count } time": [
         "${ count } lần"
@@ -1587,8 +1702,11 @@
       "${ forwardedEmailsCount } forwarded": [
         "Đã chuyển tiếp ${ forwardedEmailsCount }"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } đã chọn"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
-        "${ inviterEmail } muốn chia sẻ một mục với nhóm quản trị."
+        "${ inviterEmail } muốn chia sẻ mục với nhóm do bạn quản lý."
       ],
       "${ inviterEmail } wants to share an item with the group ${ name }.": [
         "${ inviterEmail } muốn chia sẻ một mục với nhóm ${ name }."
@@ -1602,11 +1720,14 @@
       "${ n } item": [
         "${ n } mục"
       ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } muốn mở khóa phần mở rộng trình duyệt"
+      ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } sẽ luôn truy cập được"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
-        "${ PASS_APP_NAME } sẽ hiển thị biểu tượng của mục qua các máy chủ hình ảnh ẩn danh của ${ BRAND_NAME }."
+        "${ PASS_APP_NAME } sẽ hiển thị biểu tượng của mục qua proxy hình ảnh ẩn danh của ${ BRAND_NAME }."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
         "${ PASS_APP_NAME } sẽ theo chủ đề hệ thống."
@@ -1633,10 +1754,10 @@
         "Đã kích hoạt ${ PROTON_SENTINEL_NAME } thành công"
       ],
       "${ repliedEmailsCount } sent": [
-        "${ repliedEmailsCount } đã gửi"
+        "Đã gửi ${ repliedEmailsCount }"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } rò rỉ đã dược phát hiện"
+        "${ row.breachCount } vi phạm đã được phát hiện"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } thành viên)"
@@ -1644,17 +1765,26 @@
       "(Empty)": [
         "(Trống)"
       ],
+      "2FA secret key added.": [
+        "Đã thêm khóa bí mật 2FA."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
-        "7 ngày miễn phí để dùng thử các tính năng cao cấp. Chỉ trong tuần đầu với ${ BRAND_NAME }"
+        "7 ngày miễn phí để dùng thử các tính năng cao cấp. Chỉ trong tuần đầu với ${ BRAND_NAME }."
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
-        "Một liên hệ được tạo cho mỗi địa chỉ email gửi hoặc nhận email từ ${ aliasEmail }."
+        "Một liên hệ được tạo cho mỗi địa chỉ email gửi email đến hoặc nhận email từ ${ aliasEmail }."
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "Một phiên bản mới của ${ PASS_APP_NAME } đã có. Cập nhật nó để tận hưởng các tính năng mới nhất và các bản sửa lỗi."
+        "Đã có phiên bản mới của ${ PASS_APP_NAME }. Cập nhật để tận hưởng các tính năng mới nhất và các bản vá lỗi."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Người dùng có hiểu biết kỹ thuật vẫn có thể trích xuất chúng khỏi thiết bị, vì vậy hãy đổi mật khẩu khi xóa quyền truy cập."
+      ],
+      "Access expires in ${ remaining }": [
+        "Quyền truy cập hết hạn sau ${ remaining }"
       ],
       "Access successfully confirmed": [
-        "Xác thực truy cập thành công"
+        "Đã xác nhận quyền truy cập thành công"
       ],
       "Access to ${ PASS_APP_NAME } will always require your ${ BRAND_NAME } password.": [
         "Truy cập vào ${ PASS_APP_NAME } sẽ luôn yêu cầu mật khẩu ${ BRAND_NAME }."
@@ -1669,7 +1799,7 @@
         "Việc truy cập vào ${ PASS_APP_NAME } sẽ luôn yêu cầu mật khẩu thứ hai."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "Truy cập vào ${ PASS_APP_NAME } sẽ cần vân tay hoặc mã PIN thiết bị."
+        "Truy cập vào ${ PASS_APP_NAME } sẽ cần dấu vân tay hoặc mã PIN thiết bị."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
         "Mã thông báo truy cập \"${ action.token.Name }\" đã hết hạn. Nếu bị xóa, mã này sẽ không còn hiển thị."
@@ -1681,7 +1811,7 @@
         "Mã thông báo truy cập, được sử dụng cùng với ${ passCliLink }, cho phép tự động hóa CI/CD hoặc cấp cho trợ lý AI quyền truy cập trong phạm vi cần thiết để thực hiện công việc."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
-        "Hãy thêm phương thức thanh toán để gói đăng ký của bạn được tiếp tục khi thời gian dùng thử kết thúc."
+        "Thêm phương thức thanh toán để gói đăng ký tiếp tục khi bản dùng thử kết thúc."
       ],
       "Add your custom email address to monitor:": [
         "Thêm địa chỉ email tùy chỉnh để giám sát:"
@@ -1695,6 +1825,9 @@
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "Sau khi nhập thành công dữ liệu, có thể xóa tệp CSV chứa mật khẩu của mình để bảo đảm an toàn."
       ],
+      "Alert restored": [
+        "Đã khôi phục cảnh báo"
+      ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "Đã vô hiệu hóa biệt danh thành công. Sẽ không còn nhận được email gửi đến ${ item.aliasEmail } nữa"
       ],
@@ -1705,13 +1838,13 @@
         "Đồng bộ biệt danh giữa tài khoản ${ BRAND_NAME } và SimpleLogin đang hoạt động."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Biệt danh trong thùng rác vẫn sẽ tiếp tục nhận email. Nếu muốn ngừng nhận email tới địa chỉ này, hãy vô hiệu hóa biệt danh."
+        "Biệt danh trong thùng rác vẫn sẽ tiếp tục chuyển tiếp email. Nếu muốn ngừng nhận email ở địa chỉ này, thay vào đó hãy vô hiệu hóa biệt danh."
       ],
       "Aliases out of sync (${ aliasCount })": [
-        "(${ aliasCount }) biệt danh không đồng bộ"
+        "Biệt danh không đồng bộ (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Các biệt danh có miền tùy chỉnh không được theo dõi, vui lòng thêm các biệt danh này như email tùy chỉnh để theo dõi."
+        "Các biệt danh có miền tùy chỉnh không được giám sát, vui lòng thêm chúng làm email tùy chỉnh để giám sát."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Tất cả biệt danh sử dụng hộp thư ${ emailJSX } cũng sẽ bị xóa."
@@ -1720,13 +1853,13 @@
         "Tất cả vi phạm cho địa chỉ này đã được giải quyết"
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
-        "Tất cả vi phạm hiện tại sẽ được đánh dấu là đã giải quyết. Sẽ được thông báo khi có các vụ rò rỉ khác trong tương lai."
+        "Tất cả vi phạm hiện tại sẽ được đánh dấu là đã giải quyết. Bạn sẽ được thông báo nếu có vi phạm dữ liệu trong tương lai."
       ],
       "All inactive secure links were removed": [
         "Tất cả liên kết bảo mật không hoạt động đã bị xóa"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "Đã di chuyển mọi mục từ \"${ payload.content.name }\""
+        "Đã di chuyển thành công mọi mục từ \"${ payload.content.name }\""
       ],
       "All items successfully moved": [
         "Đã di chuyển thành công mọi mục"
@@ -1738,7 +1871,7 @@
         "Đã khôi phục thành công mọi mục trong thùng rác"
       ],
       "An item previously shared with you was removed.": [
-        "Một mục đã được chia sẻ trước đây đã bị xóa."
+        "Một mục được chia sẻ với bạn trước đây đã bị xóa."
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
         "Chắc chắn muốn xóa ${ emailJSX } khỏi các hộp thư của mình không?"
@@ -1750,13 +1883,13 @@
         "Các biệt danh tự tạo sẽ tự động thuộc sở hữu của (các) hộp thư sau:"
       ],
       "Auto-lock successfully disabled.": [
-        "Đã vô hiệu hóa Tự động khóa thành công."
+        "Đã vô hiệu hóa tự động khóa thành công."
       ],
       "automatically": [
         "tự động"
       ],
       "Before exporting your data with this format, please open Safari settings -> \"General\" tab -> disable the option \"Open safe files after downloading\". This will prevent Safari from incorrectly extracting the exported file.": [
-        "Trước khi trích xuất dữ liệu với định dạng này, vui lòng mở tùy chỉnh Safari -> \"Tổng quan\" -> vô hiệu hóa tùy chọn \"Mở các tập tin an toàn sau khi tải về\". Điều này sẽ giúp trình duyệt Safari tránh khỏi trích xuất sai tập tin."
+        "Trước khi xuất dữ liệu với định dạng này, vui lòng mở cài đặt Safari -> tab \"Chung\" -> vô hiệu hóa tùy chọn \"Mở các tệp an toàn sau khi tải xuống\". Điều này sẽ ngăn Safari trích xuất sai tệp đã xuất."
       ],
       "Between 60 (1 hour) and 525600 (1 year)": [
         "Từ 60 (1 giờ) đến 525600 (1 năm)"
@@ -1765,7 +1898,7 @@
         "Khóa sinh trắc học đã đăng ký thành công. Sử dụng nó để mở khóa ${ PASS_APP_NAME }"
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
-        "Sinh trắc học đã bị vô hiệu hóa và cần được mở lại."
+        "Sinh trắc học sẽ bị vô hiệu hóa và cần bật lại."
       ],
       "Breaches detected": [
         "Phát hiện vi phạm"
@@ -1780,7 +1913,7 @@
         "Trình xác thực 2FA tích hợp"
       ],
       "By adding your domain, you can create aliases like hi@my-domain.com.": [
-        "Nếu thêm miền, có thể tạo các biệt danh như xin-chào@miền-của-tôi.com."
+        "Nếu thêm miền, có thể tạo các biệt danh như hi@my-domain.com."
       ],
       "Can be viewed": [
         "Có thể được xem"
@@ -1809,17 +1942,29 @@
       "Can view this item.": [
         "Có thể xem mục này."
       ],
+      "Canceled by user": [
+        "Người dùng đã hủy"
+      ],
+      "Check ignored": [
+        "Đã bỏ qua kiểm tra"
+      ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "Đang kiểm tra ${ compromised.progress.completed } trong tổng số ${ compromised.progress.total } mật khẩu"
       ],
       "Choose how you want to sign in": [
         "Chọn cách bạn muốn đăng nhập"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Chọn kho cho \"${ token.Name }\" và đặt Viewer hoặc Editor cho từng kho. Quyền Manager, nếu có, được hiển thị ở chế độ chỉ đọc."
+      ],
       "Confirm your extra password to proceed with its removal.": [
-        "Xác nhận mật khẩu cấp hai để tiếp tục với việc gỡ bỏ nó."
+        "Xác nhận mật khẩu bổ sung để tiếp tục xóa mật khẩu này."
       ],
       "Congratulations, your access has been confirmed": [
         "Chúc mừng, truy cập đã được xác nhận"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Liên hệ quản trị viên để tạo mã thông báo truy cập và sử dụng ${ PASS_APP_NAME } theo cách lập trình."
       ],
       "Copied to clipboard": [
         "Đã sao chép vào bảng tạm"
@@ -1828,16 +1973,16 @@
         "Đã sao chép vào bảng tạm (hết hạn sau ${ timeoutDurationHumanReadable })"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Sao chép đoạn mã markdown bên dưới và gửi cho trợ lý AI. Đây là lần duy nhất mã thông báo này được hiển thị."
+        "Sao chép nội dung Markdown bên dưới và gửi cho trợ lý AI. Đây là lần duy nhất mã thông báo này được hiển thị."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Sao chép mã thông báo này ngay. Vì lý do bảo mật, mã này sẽ không được hiển thị lại."
       ],
       "Coupon successfully applied!": [
-        "Áp dụng phiếu mua hàng thành công!"
+        "Áp dụng phiếu mua hàng thành công."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
-        "Tạo một mã thông báo để tích hợp ${ PASS_APP_NAME } với các tập lệnh và công cụ."
+        "Tạo mã thông báo để tích hợp ${ PASS_APP_NAME } với các tập lệnh và công cụ."
       ],
       "Create contact illustration": [
         "Minh họa tạo liên hệ"
@@ -1850,6 +1995,9 @@
       ],
       "Created item": [
         "Mục đã tạo"
+      ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV cung cấp định dạng thuận tiện để xem dữ liệu. Tuy nhiên, do định dạng này đơn giản, một số dữ liệu sẽ không được đưa vào (trường tùy chỉnh, cấu trúc thư mục, v.v.). Để có bản xuất đầy đủ, nên sử dụng định dạng khác."
       ],
       "Current version": [
         "Phiên bản hiện tại"
@@ -1871,6 +2019,9 @@
       ],
       "Didn't receive the code?": [
         "Không nhận được mã?"
+      ],
+      "Disabled by your organization": [
+        "Đã bị tổ chức vô hiệu hóa"
       ],
       "Disabling auto-lock": [
         "Đang vô hiệu hóa tự động khóa"
@@ -1894,7 +2045,7 @@
         "Thả để nhập"
       ],
       "Editor": [
-        "Biên tập viên"
+        "Người chỉnh sửa"
       ],
       "Email address successfully deleted from monitoring": [
         "Đã xóa địa chỉ email khỏi giám sát thành công"
@@ -1918,13 +2069,13 @@
         "Đang dọn sạch thùng rác..."
       ],
       "Enable ${ PASS_SHORT_APP_NAME } beta": [
-        "Bật ${ PASS_SHORT_APP_NAME } beta"
+        "Kích hoạt ${ PASS_SHORT_APP_NAME } beta"
       ],
       "Enable auto-locking to secure your data": [
-        "Bật tự động khóa để bảo vệ dữ liệu của bạn"
+        "Kích hoạt khóa tự động để bảo vệ dữ liệu của bạn"
       ],
       "Enable offline mode to access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Bật chế độ ngoại tuyến để truy cập dữ liệu ${ PASS_SHORT_APP_NAME } nếu mất kết nối internet hoặc nếu không thể truy cập máy chủ ${ BRAND_NAME }."
+        "Kích hoạt chế độ ngoại tuyến để truy cập dữ liệu ${ PASS_SHORT_APP_NAME } nếu mất kết nối internet hoặc nếu không thể truy cập máy chủ ${ BRAND_NAME }."
       ],
       "Enabling biometrics auto-lock": [
         "Đang kích hoạt tự động khóa bằng sinh trắc học"
@@ -1939,7 +2090,7 @@
         "Đang kích hoạt chế độ ngoại tuyến..."
       ],
       "Enabling password auto-lock": [
-        "Kích hoạt tự động khóa bằng mật khẩu"
+        "Đang kích hoạt tự động khóa bằng mật khẩu"
       ],
       "Enabling password lock failed": [
         "Không kích hoạt được khóa bằng mật khẩu"
@@ -1971,6 +2122,9 @@
       "Expires in": [
         "Hết hạn trong"
       ],
+      "Expires in ${ remaining }": [
+        "Hết hạn sau ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Hết hạn vào ${ formattedDate }"
       ],
@@ -1986,11 +2140,23 @@
       "Failed updating your vault organization": [
         "Cập nhật tổ chức kho thất bại"
       ],
+      "Field hidden. You can still autofill it.": [
+        "Trường đã bị ẩn. Bạn vẫn có thể tự động điền."
+      ],
       "Fill in the CSV with your data": [
         "Điền vào tệp CSV bằng dữ liệu của bạn"
       ],
+      "Folder \"${ payload.folder.name }\" created": [
+        "Đã tạo thư mục \"${ payload.folder.name }\""
+      ],
       "Folder \"${ payload.folder.name }\" moved": [
         "Thư mục \"${ payload.folder.name }\" đã được di chuyển"
+      ],
+      "Folder deleted": [
+        "Đã xóa thư mục"
+      ],
+      "Folder renamed to \"${ payload.folder.name }\"": [
+        "Đã đổi tên thư mục thành \"${ payload.folder.name }\""
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Làm theo các bước sau để nhập dữ liệu bằng tệp CSV chung:"
@@ -2007,6 +2173,9 @@
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "Đã sao chép địa chỉ chuyển tiếp vào bảng tạm. Gửi email đến địa chỉ này và ${ Email } sẽ nhận được."
       ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Đồng bộ toàn bộ dữ liệu để cải thiện hiệu suất ứng dụng. Cảm ơn bạn đã kiên nhẫn."
+      ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Các mật khẩu đã tạo sẽ được lưu trữ trong ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } tuần."
       ],
@@ -2014,7 +2183,10 @@
         "Tận dụng tối đa ${ PASS_APP_NAME } bằng cách tạo một kho cho mỗi nhóm hoặc dự án."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
-        "Nhận không giới hạn biệt danh, tận hưởng các tính năng độc quyền, vầ hỗ trợ chúng tôi bằng việc đăng ký gói Pass Plus."
+        "Nhận biệt danh không giới hạn, tận hưởng các tính năng độc quyền và hỗ trợ chúng tôi bằng việc đăng ký gói Pass Plus."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Nhận biệt danh không giới hạn, tận hưởng các tính năng độc quyền và mở khóa toàn bộ dịch vụ cao cấp của ${ BRAND_NAME } bằng cách nâng cấp lên ${ unlimited }."
       ],
       "Here's how it works:": [
         "Đây là cách hoạt động:"
@@ -2029,7 +2201,7 @@
         "Danh tính đã được xác nhận"
       ],
       "Import the CSV file below.": [
-        "Nhập tệp CSV vào bên dưới."
+        "Nhập tệp CSV bên dưới."
       ],
       "Imported on ${ date }": [
         "Đã nhập vào ${ date }"
@@ -2044,7 +2216,7 @@
         "Cài đặt ${ PASS_APP_NAME } cho ${ browser.title } để tự động điền thông tin đăng nhập nhanh chóng. "
       ],
       "Internet connection lost": [
-        "Kết nối internet bị lỗi"
+        "Mất kết nối internet"
       ],
       "Invitation sent": [
         "Đã gửi lời mời"
@@ -2064,6 +2236,9 @@
       "invites you to access items in": [
         "mời bạn truy cập mục trong"
       ],
+      "iOS and Android Apps": [
+        "Ứng dụng iOS và Android"
+      ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
         "Có vẻ như bạn đã đăng nhập vào ${ PASS_APP_NAME }. Nếu muốn đăng nhập bằng tài khoản khác, hãy đăng xuất khỏi phần mở rộng này trước."
       ],
@@ -2071,7 +2246,7 @@
         "Đã tạo mục \"${ payload.item.data.metadata.name }\""
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "Nội dung \"${ payload.item.data.metadata.name }\" đã được cập nhật"
+        "Đã cập nhật mục \"${ payload.item.data.metadata.name }\""
       ],
       "Item history permanently deleted": [
         "Lịch sử mục đã bị xóa vĩnh viễn"
@@ -2103,8 +2278,11 @@
       "Item successfully unpinned": [
         "Đã bỏ ghim mục thành công"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Giữ quyền truy cập vào dữ liệu ${ PASS_SHORT_APP_NAME } khi ngoại tuyến hoặc khi không thể kết nối với máy chủ ${ BRAND_NAME }."
+      ],
       "Latest breach on ${ formattedDate }": [
-        "Vi phạm gần nhất ${ formattedDate }"
+        "Vi phạm gần nhất vào ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Tìm hiểu những việc cần làm ${ dataLeakedLink }"
@@ -2128,7 +2306,7 @@
         "Đăng xuất khỏi mọi phiên hiện có:"
       ],
       "Logging you out...": [
-        "Đang đăng xuất bạn..."
+        "Đang đăng xuất..."
       ],
       "Low Priority": [
         "Ưu tiên thấp"
@@ -2141,6 +2319,12 @@
       ],
       "Medium Priority": [
         "Ưu tiên trung bình"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Thành viên sẽ mất quyền truy cập vào ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Đã cập nhật hết hạn truy cập của thành viên"
       ],
       "Monitoring settings successfully updated": [
         "Đã cập nhật cài đặt giám sát thành công"
@@ -2157,11 +2341,14 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Đang chuyển tất cả mục từ \"${ payload.content.name }\""
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Di chuyển mục sang kho khác sẽ xóa các liên kết bảo mật của mục đó."
+      ],
       "Moving items": [
         "Đang chuyển mục"
       ],
       "Moving items to another vault will erase their secure links.": [
-        "Việc di chuyển một mục sang kho lưu trữ khác sẽ xóa các liên kết bảo mật của mục đó."
+        "Di chuyển mục sang kho khác sẽ xóa các liên kết bảo mật của mục đó."
       ],
       "Moving items to trash": [
         "Đang di chuyển mục vào thùng rác"
@@ -2179,7 +2366,7 @@
         "Chưa ghi nhận hoạt động nào."
       ],
       "No breaches detected": [
-        "Không có vi phạm dữ liệu nào"
+        "Không phát hiện vi phạm nào"
       ],
       "No network connection": [
         "Không có kết nối mạng"
@@ -2187,11 +2374,17 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Không tìm thấy khóa SSH nào trong ${ PASS_SHORT_APP_NAME }. Hãy tạo các mục khóa SSH để sử dụng với tác nhân."
       ],
+      "No vault access": [
+        "Không có quyền truy cập kho"
+      ],
       "No vaults available.": [
         "Không có kho nào khả dụng."
       ],
       "None": [
         "Không có"
+      ],
+      "None of your saved passwords have appeared in a known data breach.": [
+        "Không có mật khẩu nào đã lưu của bạn xuất hiện trong vụ rò rỉ dữ liệu đã biết."
       ],
       "None selected": [
         "Chưa chọn mục nào"
@@ -2208,11 +2401,41 @@
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "Truy cập trực tuyến vào ${ PASS_APP_NAME } sẽ cần mã PIN. Sẽ bị đăng xuất sau 3 lần thử thất bại."
       ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Chỉ ${ count } mục trong \"${ folderName }\" sẽ được di chuyển. Các mục trong thư mục con sẽ không được di chuyển."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Chỉ ${ count } mục sẽ được di chuyển. Các mục trong thư mục sẽ không được di chuyển."
+      ],
+      "Only aliases are shown": [
+        "Chỉ hiển thị biệt danh"
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Chỉ áp dụng cho thành viên không phải quản trị viên. Quản trị viên giữ quyền truy cập vô thời hạn."
+      ],
+      "Only cards are shown": [
+        "Chỉ hiển thị thẻ"
+      ],
+      "Only custom items are shown": [
+        "Chỉ hiển thị mục tùy chỉnh"
+      ],
+      "Only identities are shown": [
+        "Chỉ hiển thị danh tính"
+      ],
+      "Only logins are shown": [
+        "Chỉ hiển thị mục đăng nhập"
+      ],
+      "Only notes are shown": [
+        "Chỉ hiển thị ghi chú"
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Chỉ hiển thị các mã thông báo đã hết hạn trong 30 ngày qua. Các mã thông báo cũ hơn sẽ tự động bị xóa."
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Mở cài đặt Safari cho phần mở rộng và xác minh quyền trang web đã được kích hoạt cho các miền ${ BRAND_NAME }"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Tùy chọn. Chọn kho và đặt vai trò cho từng kho: Viewer chỉ đọc; Editor có thể tạo, chỉnh sửa và xóa mục nhưng không thể chia sẻ kho hoặc quản lý thành viên. Có thể thay đổi sau."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Cảnh báo của chúng tôi ưu tiên sự an toàn. Nếu không nhận ra bất kỳ thông tin bị lộ nào, có thể yên tâm bỏ qua báo cáo này."
@@ -2224,16 +2447,22 @@
         "Đã chuyển quyền sở hữu thành công. Bạn không còn là chủ sở hữu của kho này nữa."
       ],
       "Pass Plus trial": [
-        "Dùng thử Pass Plus"
+        "Bản dùng thử Pass Plus"
+      ],
+      "Password hidden. You can still autofill it.": [
+        "Mật khẩu đã bị ẩn. Bạn vẫn có thể tự động điền."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Đã đăng ký thành công khóa bằng mật khẩu. Sử dụng để mở khóa ${ PASS_APP_NAME }"
       ],
+      "Passwords hidden": [
+        "Đã ẩn mật khẩu"
+      ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
-        "Mật khẩu cũ hơn ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } tuần sẽ bị tự động xóa trong lịch sử."
+        "Mật khẩu cũ hơn ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } tuần sẽ tự động bị xóa khỏi lịch sử."
       ],
       "Paused": [
-        "Đã ngừng"
+        "Đã tạm dừng"
       ],
       "Permanently deleting selected items": [
         "Đang xóa vĩnh viễn những mục được chọn"
@@ -2281,7 +2510,7 @@
         "Vui lòng xác nhận mật khẩu bổ sung để tự động khóa bằng sinh trắc học."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "Vui lòng xác nhận mật khẩu để tự động khóa bằng mật khẩu bổ sung."
+        "Vui lòng xác nhận mật khẩu bổ sung để tự động khóa bằng mật khẩu bổ sung."
       ],
       "Please confirm your extra password in order to enable offline mode": [
         "Vui lòng xác nhận mật khẩu bổ sung để kích hoạt chế độ ngoại tuyến"
@@ -2290,13 +2519,13 @@
         "Vui lòng xác nhận mật khẩu bổ sung để xuất dữ liệu ${ PASS_APP_NAME }"
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "Vui lòng xác nhận mật khẩu bổ sung để hủy đăng ký khóa hiện tại."
+        "Vui lòng xác nhận mật khẩu bổ sung để gỡ bỏ khóa hiện tại."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
         "Vui lòng xác nhận mật khẩu bổ sung để cập nhật thời gian tự động khóa."
       ],
       "Please confirm your password": [
-        "Xin vui lòng xác nhận mật khẩu"
+        "Vui lòng xác nhận mật khẩu"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
         "Vui lòng xác nhận mật khẩu để tự động khóa bằng sinh trắc học."
@@ -2338,10 +2567,10 @@
         "Vui lòng xác nhận mật khẩu thứ hai để cập nhật thời gian tự động khóa."
       ],
       "Please consider leaving a review.": [
-        "Vui lòng xem xét việc để lại đánh giá nhé."
+        "Vui lòng cân nhắc để lại đánh giá."
       ],
       "Please contact your administrator": [
-        "Vui lòng liên hệ với quản trị viên của bạn"
+        "Vui lòng liên hệ với quản trị viên"
       ],
       "Please do not close this window": [
         "Vui lòng không đóng cửa sổ này"
@@ -2365,7 +2594,7 @@
         "Xin lưu ý rằng sau khi xóa, không thể khôi phục biệt danh. Biệt danh đã bị vô hiệu hóa và sẽ không chuyển tiếp email đến hộp thư"
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
-        "Vui lòng sử dụng miền đầy đủ, ví dụ my-domain.com hoặc my-subdomain.my-domain.com nếu bạn đang sử dụng miền phụ."
+        "Vui lòng sử dụng đường dẫn miền đầy đủ, ví dụ my-domain.com hoặc my-subdomain.my-domain.com nếu bạn đang sử dụng miền phụ."
       ],
       "Press Enter to copy": [
         "Nhấn Enter để sao chép"
@@ -2416,16 +2645,19 @@
         "Đã khôi phục mục từ Thùng rác"
       ],
       "Restoring items from trash": [
-        "Khôi phục mục từ thùng rác"
+        "Đang khôi phục mục từ thùng rác"
       ],
       "Restoring trashed items...": [
         "Đang khôi phục các mục trong thùng rác..."
+      ],
+      "Scan to download": [
+        "Quét để tải xuống"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "Quét để tải xuống ${ PASS_APP_NAME } cho iOS và Android"
       ],
       "Secure links": [
-        "Các liên kết bảo mật"
+        "Liên kết bảo mật"
       ],
       "See more info": [
         "Xem thêm thông tin"
@@ -2458,7 +2690,7 @@
         "Phiên hết hạn"
       ],
       "Set by your organization": [
-        "Được thiết lập bới tổ chức"
+        "Được thiết lập bởi tổ chức"
       ],
       "Settings successfully updated": [
         "Đã cập nhật cài đặt thành công"
@@ -2476,7 +2708,7 @@
         "Hãy đăng nhập và xác nhận trong cửa sổ trình duyệt vừa mở. ${ PASS_APP_NAME } sẽ tự động nhận diện ngay khi bạn hoàn tất."
       ],
       "Sign in to your account": [
-        "Đăng nhập vào tài khoản của bạn"
+        "Đăng nhập vào tài khoản"
       ],
       "Signing you in": [
         "Đang đăng nhập"
@@ -2487,8 +2719,23 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Chỉ cần sử dụng ${ emailBold } lần tới khi bạn cần biệt danh: nó sẽ được tạo ${ automaticallyBold } ngay lần đầu nhận được email. Để kiểm soát chi tiết hơn, bạn cũng có thể định nghĩa ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Một số thành viên có ngày hết hạn truy cập"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "Khi khởi động ${ PASS_APP_NAME } ở chế độ ngoại tuyến, sẽ cần mật khẩu ${ BRAND_NAME }."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "Khi khởi động ${ PASS_APP_NAME } ở chế độ ngoại tuyến, sẽ cần mật khẩu sao lưu."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "Khởi động ${ PASS_APP_NAME } ngoại tuyến sẽ cần mật khẩu bổ sung."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Khi khởi động ${ PASS_APP_NAME } ở chế độ ngoại tuyến, sẽ cần mật khẩu thứ hai."
+      ],
       "Successfully exported all your items": [
-        "Đã xuất thành công tất cả mục của bạn"
+        "Đã xuất thành công toàn bộ mục"
       ],
       "Successfully left the item": [
         "Đã rời khỏi mục thành công"
@@ -2501,6 +2748,9 @@
       ],
       "Suggested": [
         "Được đề xuất"
+      ],
+      "Switch to another folder or create an item in this folder": [
+        "Chuyển sang thư mục khác hoặc tạo mục trong thư mục này"
       ],
       "Switch to another vault or create an item in this vault": [
         "Chuyển sang kho khác hoặc tạo một mục trong kho này"
@@ -2527,13 +2777,13 @@
         "Bản xuất sẽ chỉ chứa các kho do bạn sở hữu."
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "Tệp xuất đã mã hóa bằng PGP và cần cụm mật khẩu mạnh."
+        "Tệp xuất sẽ được mã hóa bằng PGP và cần cụm mật khẩu mạnh."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Thông tin bị lộ đã rò rỉ từ một dịch vụ bên thứ ba. Thông tin Tài khoản ${ BRAND_NAME } vẫn an toàn và đã mã hóa. ${ learnMoreLink }"
+        "Thông tin bị lộ đã rò rỉ từ một dịch vụ bên thứ ba. Thông tin tài khoản ${ BRAND_NAME } vẫn an toàn và đã mã hóa. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
-        "Mật khẩu bổ sung sẽ được yêu cầu để sử dụng ${ PASS_APP_NAME }. Nó hoạt động như là một mật khẩu khác ngoài mật khẩu ${ BRAND_NAME }của bạn."
+        "Mật khẩu bổ sung sẽ được yêu cầu để sử dụng ${ PASS_APP_NAME }. Nó đóng vai trò là mật khẩu bổ sung bên cạnh mật khẩu ${ BRAND_NAME } của bạn."
       ],
       "The folder is already here": [
         "Thư mục đã có ở đây rồi"
@@ -2542,7 +2792,7 @@
         "Không thể nhập ${ totalIgnored } mục sau đây:"
       ],
       "The group is invited to a vault.": [
-        "Nhóm được mời vào một kho."
+        "Nhóm được mời vào kho."
       ],
       "The secure link has been removed": [
         "Liên kết bảo mật đã bị xóa"
@@ -2560,10 +2810,16 @@
         "Sau đó, có thể truy cập ${ url } để sao chép hướng dẫn gửi cho trợ lý AI."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Tệp xuất này sẽ không đã mã hóa và tất cả những người có thể truy cập vào file xuất này sẽ thấy được mật khẩu. Vì lý do an toàn, vui lòng xóa file này khi bạn đã sử dụng xong."
+        "Tệp xuất này sẽ không được mã hóa và bất kỳ ai truy cập được vào tệp xuất đều có thể xem mật khẩu. Vì lý do an toàn, vui lòng xóa tệp này sau khi sử dụng xong."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Tính năng này hiện đang thử nghiệm trên Linux. Vui lòng đảm bảo hệ thống đã được cập nhật."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Tính năng này không được hỗ trợ trong gói của bạn. Liên hệ quản trị viên để được cấp quyền truy cập."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Tính năng này không được hỗ trợ trong gói của bạn. Nâng cấp để mở khóa tính năng này cho tổ chức của bạn."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Tính năng này yêu cầu ứng dụng ${ PASS_APP_NAME } trên máy tính phải được cài đặt và đang chạy trong quá trình thiết lập."
@@ -2573,6 +2829,9 @@
       ],
       "This mailbox will use your previous email.": [
         "Hộp thư này sẽ sử dụng email trước đó."
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Điều này chỉ áp dụng cho người xem; biên tập viên và quản trị viên luôn có thể xem mật khẩu."
       ],
       "This operation is irreversible.": [
         "Thao tác này không thể đảo ngược."
@@ -2587,7 +2846,7 @@
         "Tùy chọn này hiện không khả dụng trên thiết bị."
       ],
       "This setting is disabled on the organization level": [
-        "Tùy chọn này bị vô hiệu hóa ở cấp độ tổ chức"
+        "Cài đặt này bị vô hiệu hóa ở cấp độ tổ chức"
       ],
       "This setting is enforced by your organization": [
         "Cài đặt này do tổ chức quy định"
@@ -2596,7 +2855,7 @@
         "Kho này hiện chưa được chia sẻ với ai. Để chia sẻ, hãy mời thêm người."
       ],
       "This version will be added to the history as the newest version.": [
-        "Phiên bản này sẽ thêm vào lịch sử như là phiên bản mới nhất."
+        "Phiên bản này sẽ được thêm vào lịch sử như phiên bản mới nhất."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Hành động này sẽ từ chối thiết bị **${ name }** đã cố gắng đăng nhập vào tài khoản ${ BRAND_NAME } vào **${ date }**."
@@ -2608,13 +2867,16 @@
         "Để tiếp tục nhận email, hãy chuyển các biệt danh này sang hộp thư khác:"
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
-        "Để ẩn địa chỉ email cá nhân, có thể tạo một liên hệ biệt danh để tạo mặt nạ cho địa chỉ."
+        "Để ẩn địa chỉ email cá nhân, có thể tạo liên hệ biệt danh để tạo mặt nạ cho địa chỉ."
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
-        "Để chuyển dữ liệu từ trình quản lý mật khẩu khác, vào trình quản lý mật khẩu đó, xuất dữ liệu và tải lên ${ PASS_APP_NAME }. Khi dữ liệu đã được nhập vào, xóa tệp đã xuất ban đầu."
+        "Để chuyển dữ liệu từ trình quản lý mật khẩu khác, vào trình quản lý mật khẩu đó, xuất dữ liệu và tải lên ${ PASS_APP_NAME }. Khi dữ liệu đã được nhập vào, xóa tệp đã xuất."
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "Để xem lại dữ liệu đã nhập, hãy nhấp vào biểu tượng ${ PASS_APP_NAME } trên thanh công cụ trình duyệt."
+      ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "Để thiết lập mở khóa bằng sinh trắc học, ${ PASS_APP_NAME } cần quyền trình duyệt mới."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "Để thiết lập mở khóa bằng sinh trắc học, ${ PASS_APP_NAME } yêu cầu quyền trình duyệt mới. Sau khi chấp nhận, phần mở rộng sẽ tải lại. Vui lòng mở lại trang này sau đó."
@@ -2631,6 +2893,9 @@
       "Unconfigured": [
         "Chưa cấu hình"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Biệt danh không giới hạn, 2FA, giám sát dark web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Không giới hạn biệt danh hide-my-email và quản lý biệt danh nâng cao"
       ],
@@ -2641,19 +2906,25 @@
         "Mở khóa ${ PASS_SHORT_APP_NAME } với mật khẩu ${ BRAND_NAME }."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "Mở khóa ${ PASS_SHORT_APP_NAME } bằng mật khẩu sao lưu của bạn"
+        "Mở khóa ${ PASS_SHORT_APP_NAME } bằng mật khẩu sao lưu"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
-        "Mở khóa ${ PASS_SHORT_APP_NAME } với mật khẩu cấp 2."
+        "Mở khóa ${ PASS_SHORT_APP_NAME } với mật khẩu bổ sung"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Mở khóa ${ PASS_SHORT_APP_NAME } bằng mật khẩu thứ hai"
+      ],
+      "unlock the browser extension": [
+        "mở khóa phần mở rộng trình duyệt"
       ],
       "Unpinning item...": [
         "Đang bỏ ghim mục..."
       ],
       "Unverified": [
         "Chưa xác minh"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Đã cập nhật ${ updated } trong số ${ payload.targetCount } thành viên"
       ],
       "Updated item": [
         "Mục đã cập nhật"
@@ -2669,6 +2940,9 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Nâng cấp lên gói trả phí để tạo nhiều kho."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Nâng cấp gói để tạo mã thông báo truy cập và sử dụng ${ PASS_APP_NAME } bằng lập trình."
       ],
       "User's access removed": [
         "Đã gỡ quyền truy cập của người dùng"
@@ -2703,8 +2977,11 @@
       "Viewer": [
         "Người xem"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Người xem vẫn có thể tự động điền. Tuy nhiên, không thể xem hoặc sao chép mật khẩu."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "Chúng tôi gặp sự cố khi đồng bộ dữ liệu vào bộ nhớ. Vui lòng đảm bảo bạn có đủ bộ nhớ trống để ${ PASS_SHORT_APP_NAME } hoạt động mượt mà."
+        "Đang gặp sự cố khi đồng bộ dữ liệu vào lưu trữ cục bộ. Vui lòng đảm bảo còn đủ dung lượng trống trên ổ đĩa để ${ PASS_SHORT_APP_NAME } hoạt động mượt mà."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "Chúng tôi nhận thấy ${ aliasCount } biệt danh trong SimpleLogin chưa có trong ${ PASS_APP_NAME }. Bạn muốn nhập không?"
@@ -2716,22 +2993,25 @@
         "Đã gửi mã xác minh đến ${ email }. Vui lòng nhập mã bên dưới:"
       ],
       "When creating/editing a Login on ${ PASS_APP_NAME } the 'username' input will always be visible.": [
-        "Khi bạn tạo hoặc chỉnh sửa tài khoản đăng nhập trên ${ PASS_APP_NAME }, trường \"tên người dùng\" sẽ luôn hiển thị."
+        "Khi tạo hoặc chỉnh sửa mục đăng nhập trên ${ PASS_APP_NAME }, trường 'tên người dùng' sẽ luôn hiển thị."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Khi được kích hoạt, vẫn có thể truy cập dữ liệu ${ PASS_SHORT_APP_NAME } nếu mất kết nối internet hoặc nếu không thể truy cập máy chủ ${ BRAND_NAME }."
       ],
       "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
-        "Khi di chuyển các mục giữa các kho lưu trữ, chúng tôi sẽ bảo lưu tối đa 50 thay đổi gần nhất đã thực hiện trên mỗi mục đó."
+        "Khi di chuyển các mục giữa các kho, sẽ bảo lưu tối đa 50 thay đổi gần nhất đã thực hiện trên mỗi mục."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Khi gửi email từ biệt danh này, email sẽ hiển thị ${ emailSender } là người gửi."
+      ],
+      "When should members lose access?": [
+        "Khi nào thành viên mất quyền truy cập?"
       ],
       "You are about to create:": [
         "Đang chuẩn bị tạo:"
       ],
       "You can also define a PIN code to unlock ${ PASS_APP_NAME }": [
-        "Cũng có thể xác định mã PIN để mở khóa ${ PASS_APP_NAME }"
+        "Bạn cũng có thể thiết lập mã PIN để mở khóa ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Có thể sử dụng mật khẩu ${ BRAND_NAME } để truy cập ${ PASS_SHORT_APP_NAME } ngoại tuyến"
@@ -2745,6 +3025,9 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Hiện có thể sử dụng mật khẩu thứ hai để truy cập ${ PASS_SHORT_APP_NAME } ngoại tuyến"
       ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Bạn có thể thiết lập truy cập ngoại tuyến bất cứ lúc nào trong cài đặt ${ PASS_APP_NAME }."
+      ],
       "You cannot change the mailboxes for this alias.": [
         "Không thể đổi hộp thư cho biệt danh này."
       ],
@@ -2752,19 +3035,19 @@
         "Có ${ aliasCount } biệt danh trong SimpleLogin nhưng chưa có trong ${ PASS_APP_NAME }. Có muốn đồng bộ không?"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
-        "Còn ${ daysRemaining } ngày để thử tính năng này và những tính năng cao cấp khác."
+        "Còn ${ daysRemaining } ngày để dùng thử những tính năng này và các tính năng cao cấp khác."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
         "Đã vượt quá số lượng kho trong gói đăng ký. Các mục chỉ có thể được di chuyển đến hai kho đầu tiên. Để di chuyển mục giữa tất cả các kho, vui lòng nâng cấp gói đăng ký."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "Đã vượt quá số lượng kho trong gói đăng ký. Các mục mới chỉ có thể được di chuyển đến hai kho đầu tiên. Để tạo mục mới trong tất cả các kho, vui lòng nâng cấp gói đăng ký."
+        "Đã vượt quá số lượng kho trong gói đăng ký. Các mục mới chỉ có thể được tạo trong hai kho đầu tiên. Để tạo mục mới trong tất cả các kho, vui lòng nâng cấp gói đăng ký."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
         "Đã đạt giới hạn số lượng biệt danh có thể tạo. Nâng cấp gói đăng ký để tạo biệt danh không giới hạn số lượng."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
-        "Đã đạt giới hạn thẻ có thể tạo. Nâng cấp gói đăng ký để tạo thẻ không giới hạn."
+        "Đã đạt giới hạn thẻ tín dụng có thể tạo. Nâng cấp gói đăng ký để tạo thẻ tín dụng không giới hạn."
       ],
       "You have reached the limit of vaults you can create.": [
         "Đã đạt đến giới hạn số lượng kho có thể tạo."
@@ -2794,19 +3077,19 @@
         "Có thể tùy chỉnh cài đặt miền (biệt danh email nhận tất cả, tên hiển thị mặc định cho biệt danh, v.v.) sau khi xác minh miền."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
-        "Sẽ bị đăng xuất và phải đăng nhập lại trên các thiết bị khác."
+        "Bạn sẽ bị đăng xuất và phải đăng nhập lại trên tất cả các thiết bị khác."
       ],
       "You will be notified of data breaches for these email addresses.": [
         "Sẽ được thông báo về các vi phạm dữ liệu cho các địa chỉ email này."
       ],
       "You will be notified of data breaches for this email address.": [
-        "Sẽ được thông báo về các rò rỉ thông tin cho địa chỉ email này."
+        "Bạn sẽ được thông báo về vi phạm dữ liệu cho địa chỉ email này."
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
         "Sẽ không còn được thông báo về các vi phạm dữ liệu cho các địa chỉ email này."
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "Sẽ không được thông báo về các rò rỉ thông tin cho địa chỉ email này."
+        "Bạn sẽ không còn được thông báo về vi phạm dữ liệu cho địa chỉ email này."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
         "Sẽ không còn quyền truy cập vào chia sẻ, 2FA và các tính năng nâng cao khác trong ${ PASS_APP_NAME }"
@@ -2820,17 +3103,26 @@
       "You're invited to a vault.": [
         "Bạn được mời vào một kho."
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Quyền truy cập của bạn sẽ bị xóa vào ${ expirationDate }"
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "Tài khoản bị hạn chế vì tổ chức yêu cầu xác minh 2FA. Vui lòng kích hoạt xác minh 2FA trong mục cài đặt tài khoản hoặc liên hệ với quản trị viên."
+        "Tài khoản bị hạn chế vì tổ chức đã yêu cầu xác thực hai yếu tố. Vui lòng kích hoạt xác thực hai yếu tố trong cài đặt tài khoản hoặc liên hệ với quản trị viên."
       ],
       "your domain": [
         "miền của bạn"
       ],
       "Your files will be encrypted and then saved": [
-        "Sẽ mã hoá và lưu tệp"
+        "Tệp sẽ được mã hóa và sau đó được lưu"
       ],
       "Your information was found on ${ displayedDate }": [
-        "Thông tin được tìm thấy vào ngày ${ displayedDate }"
+        "Thông tin bị phát hiện vào ngày ${ displayedDate }"
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "Tổ chức của bạn không cho phép sử dụng mã 2FA được lưu trữ trong ${ PASS_APP_NAME }"
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "Tổ chức của bạn không cho phép sử dụng mã khóa được lưu trữ trong ${ PASS_APP_NAME }"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Tổ chức yêu cầu phải bảo mật truy cập tới ${ PASS_APP_NAME }"
@@ -2852,7 +3144,7 @@
         "${ aliasCount } biệt danh"
       ],
       "${ blockedCount } block": [
-        "${ blockedCount } khối"
+        "${ blockedCount } lượt chặn"
       ],
       "${ config.options.length } character": [
         "${ config.options.length } ký tự"
@@ -2875,6 +3167,9 @@
       "${ hours } hour": [
         "${ hours } giờ"
       ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } ký tự"
+      ],
       "${ minutes } minute": [
         "${ minutes } phút"
       ],
@@ -2882,13 +3177,13 @@
         "${ months } tháng"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "Quản lý ${ PASS_SHORT_APP_NAME }"
+        "${ PASS_SHORT_APP_NAME } Monitor"
       ],
       "${ PASS_SHORT_APP_NAME } version": [
         "Phiên bản ${ PASS_SHORT_APP_NAME }"
       ],
       "${ repliedCount } reply": [
-        "${ repliedCount } phản hồi"
+        "${ repliedCount } lượt trả lời"
       ],
       "${ secureLinksCount } secure link": [
         "${ secureLinksCount } liên kết bảo mật"
@@ -2936,7 +3231,7 @@
         "24 giờ"
       ],
       "2FA secret key (TOTP)": [
-        "Mã bảo mật 2FA (TOTP)"
+        "Khóa bí mật 2FA (TOTP)"
       ],
       "2FA token (TOTP)": [
         "Mã thông báo 2FA (TOTP)"
@@ -2958,6 +3253,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "Quyền truy cập hết hạn"
+      ],
+      "Access settings": [
+        "Cài đặt truy cập"
       ],
       "Access tokens": [
         "Mã thông báo truy cập"
@@ -3009,6 +3310,9 @@
       ],
       "All items": [
         "Tất cả các mục"
+      ],
+      "Allow viewers to see passwords": [
+        "Cho phép người xem thấy mật khẩu"
       ],
       "Alphabetical": [
         "Thứ tự chữ cái"
@@ -3097,6 +3401,9 @@
       "Company": [
         "Công ty"
       ],
+      "Confirm folder name": [
+        "Xác nhận tên thư mục"
+      ],
       "Confirm vault name": [
         "Xác nhận tên kho"
       ],
@@ -3104,7 +3411,7 @@
         "Liên hệ được tạo cách đây ${ time }."
       ],
       "Contact details": [
-        "Thông tin liên lạc"
+        "Chi tiết liên hệ"
       ],
       "Contacts": [
         "Liên hệ"
@@ -3122,10 +3429,13 @@
         "Quận hạt"
       ],
       "Create a credit card": [
-        "Tạo thẻ"
+        "Tạo thẻ tín dụng"
       ],
       "Create a custom item": [
         "Tạo mục tùy chỉnh"
+      ],
+      "Create a folder": [
+        "Tạo thư mục"
       ],
       "Create a hide-my-email alias": [
         "Tạo biệt danh hide-my-email"
@@ -3156,6 +3466,9 @@
       ],
       "Custom": [
         "Tùy chỉnh"
+      ],
+      "Custom date…": [
+        "Ngày tùy chỉnh…"
       ],
       "Custom expiration (minutes)": [
         "Thời gian hết hạn tùy chỉnh (phút)"
@@ -3220,6 +3533,9 @@
       "Email or username": [
         "Email hoặc tên người dùng"
       ],
+      "Email suggestions": [
+        "Gợi ý email"
+      ],
       "Empty trash": [
         "Làm trống thùng rác"
       ],
@@ -3275,7 +3591,7 @@
         "Tập tin đính kèm"
       ],
       "File format": [
-        "Định dạng tệp tin"
+        "Định dạng tệp"
       ],
       "Finance": [
         "Tài chính"
@@ -3289,6 +3605,9 @@
       "Folder": [
         "Thư mục"
       ],
+      "Folders": [
+        "Thư mục"
+      ],
       "For a one-off sharing": [
         "Chia sẻ một lần"
       ],
@@ -3299,7 +3618,7 @@
         "Chuyển tiếp đến"
       ],
       "Free": [
-        "Miễn phí"
+        "Free"
       ],
       "Free forever": [
         "Miễn phí mãi mãi"
@@ -3317,7 +3636,7 @@
         "CSV chung"
       ],
       "Get Started": [
-        "Bắt Đầu"
+        "Bắt đầu"
       ],
       "Get the extension for your browser.": [
         "Tải phần mở rộng cho trình duyệt."
@@ -3335,7 +3654,7 @@
         "Cao nhất"
       ],
       "Holder Name": [
-        "Tên chủ thẻ"
+        "Tên chủ tài khoản"
       ],
       "Hospital": [
         "Bệnh viện"
@@ -3362,7 +3681,7 @@
         "Số thẻ căn cước"
       ],
       "Identities": [
-        "Các danh tính"
+        "Danh tính"
       ],
       "Identity": [
         "Danh tính"
@@ -3379,6 +3698,18 @@
       "Imported on : ": [
         "Đã nhập vào: "
       ],
+      "In 1 day": [
+        "Sau 1 ngày"
+      ],
+      "In 1 month": [
+        "Sau 1 tháng"
+      ],
+      "In 1 week": [
+        "Sau 1 tuần"
+      ],
+      "In the past week": [
+        "Trong 7 ngày qua"
+      ],
       "Include numbers": [
         "Bao gồm cả số"
       ],
@@ -3389,7 +3720,7 @@
         "Thông tin"
       ],
       "Instagram handle": [
-        "Tài khoản Instagram"
+        "Tên tài khoản Instagram"
       ],
       "Install and continue": [
         "Cài đặt và tiếp tục"
@@ -3422,7 +3753,7 @@
         "Khóa"
       ],
       "Key fingerprint": [
-        "Khóa vân tay"
+        "Dấu vân tay của khóa"
       ],
       "Key type": [
         "Loại khóa"
@@ -3437,7 +3768,7 @@
         "Cửa sổ lớn hơn"
       ],
       "Last 2 weeks": [
-        "2 tuần trước"
+        "2 tuần qua"
       ],
       "Last month": [
         "Tháng trước"
@@ -3476,7 +3807,7 @@
         "Đăng nhập"
       ],
       "Logins": [
-        "Đăng nhập"
+        "Đăng nhập"
       ],
       "macOS": [
         "macOS"
@@ -3529,6 +3860,9 @@
       "Middle name": [
         "Tên đệm"
       ],
+      "Mixed": [
+        "Khác nhau"
+      ],
       "Modified": [
         "Đã chỉnh sửa"
       ],
@@ -3545,7 +3879,7 @@
         "Tên (SSID)"
       ],
       "Name on card": [
-        "Danh thiếp"
+        "Tên trên thẻ"
       ],
       "Need help?": [
         "Cần giúp đỡ?"
@@ -3563,7 +3897,7 @@
         "Email mới"
       ],
       "New vault": [
-        "kho mới"
+        "Kho mới"
       ],
       "New-Old": [
         "Mới-Cũ"
@@ -3662,7 +3996,7 @@
         "Cá nhân hóa"
       ],
       "PGP-encrypted (recommended)": [
-        "Được mã hóa bằng PGP (khuyên dùng)"
+        "Mã hóa bằng PGP (khuyên dùng)"
       ],
       "Phone number": [
         "Số điện thoại"
@@ -3748,6 +4082,9 @@
       "Routing Number": [
         "Số định tuyến"
       ],
+      "Scrollable content": [
+        "Nội dung có thể cuộn"
+      ],
       "Second password": [
         "Mật khẩu thứ hai"
       ],
@@ -3755,7 +4092,7 @@
         "Bí mật"
       ],
       "Secure links": [
-        "Các liên kết bảo mật"
+        "Liên kết bảo mật"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions.": [
         "Lưu trữ, chia sẻ và tự động đăng nhập tài khoản một cách an toàn bằng ${ PASS_APP_NAME }, sử dụng mã hóa đầu cuối được hàng triệu người tin cậy."
@@ -3767,10 +4104,13 @@
         "Mã bảo mật"
       ],
       "See member and permission overview": [
-        "Xem quyền của thành viên"
+        "Xem tổng quan về thành viên và quyền"
       ],
       "Seed Phrase": [
-        "Cụm từ khôi phụccụm từ khôi phục"
+        "Cụm từ khôi phục"
+      ],
+      "Select a date": [
+        "Chọn ngày"
       ],
       "Select a domain": [
         "Chọn miền"
@@ -3782,13 +4122,13 @@
         "Chọn ngôn ngữ yêu thích"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "Chọn kho để nhập biệt danh SimpleLogin"
+        "Chọn kho để nhập biệt danh SimpleLogin vào"
       ],
       "Select theme": [
         "Chọn chủ đề"
       ],
       "Select your password manager": [
-        "Chọn trình quản lý mật khẩu của bạn"
+        "Chọn trình quản lý mật khẩu"
       ],
       "Select your theme": [
         "Chọn chủ đề"
@@ -3860,7 +4200,7 @@
         "Địa chỉ phố"
       ],
       "Street address, P.O. box": [
-        "Tên đường, hộp thư thuê bao"
+        "Địa chỉ đường phố, hộp thư bưu điện"
       ],
       "Strong": [
         "Mạnh"
@@ -3878,7 +4218,7 @@
         "Đồng bộ biệt danh với SimpleLogin"
       ],
       "Target:": [
-        "Mục tiêu:"
+        "Đích:"
       ],
       "Tax number": [
         "Mã số thuế"
@@ -3923,13 +4263,13 @@
         "Tổng số mục: "
       ],
       "TOTP": [
-        "Mã TOTP"
+        "TOTP"
       ],
       "Trash": [
         "Thùng rác"
       ],
       "Type": [
-        "Dạng"
+        "Loại"
       ],
       "Unknown": [
         "Không xác định"
@@ -3947,7 +4287,7 @@
         "Mở khóa bằng:"
       ],
       "Unnamed Credit Card": [
-        "Thẻ chưa đặt tên"
+        "Thẻ tín dụng không có tên"
       ],
       "Unnamed custom item": [
         "Mục tùy chỉnh chưa có tên"
@@ -3956,7 +4296,7 @@
         "Danh tính không tên"
       ],
       "Unnamed item": [
-        "mục không có tên"
+        "Mục không có tên"
       ],
       "Unnamed note": [
         "Ghi chú không có tên"
@@ -4007,13 +4347,13 @@
         "Chia sẻ kho, mục và liên kết"
       ],
       "Vaults": [
-        "kho"
+        "Kho"
       ],
       "View details": [
         "Xem chi tiết"
       ],
       "View logs": [
-        "Xem nhật kí"
+        "Xem nhật ký"
       ],
       "VPN Devices": [
         "Thiết bị VPN"
@@ -4055,7 +4395,7 @@
         "Số điện thoại công việc"
       ],
       "X handle": [
-        "Tài khoản X/Twitter"
+        "Tên tài khoản X"
       ],
       "Yahoo account": [
         "Tài khoản Yahoo"
@@ -4067,13 +4407,13 @@
         "Có thể chọn giữa mã PIN, sinh trắc học hoặc mật khẩu tài khoản để mở khóa."
       ],
       "Your domain": [
-        "miền của bạn"
+        "Miền của bạn"
       ],
       "Your passwords. Everywhere.": [
         "Mật khẩu. Mọi lúc mọi nơi."
       ],
       "ZIP": [
-        "Mã bưu chính"
+        "ZIP"
       ],
       "ZIP or Postal code": [
         "Mã bưu chính"
@@ -4132,6 +4472,33 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Bảo vệ tài khoản nâng cao"
+      ],
+      "Command line interface (CLI)": [
+        "Giao diện dòng lệnh (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Nhật ký hoạt động chi tiết"
+      ],
+      "Enterprise policies": [
+        "Chính sách doanh nghiệp"
+      ],
+      "File attachment": [
+        "Đính kèm tệp"
+      ],
+      "Folders and subfolders": [
+        "Thư mục và thư mục con"
+      ],
+      "Group sharing": [
+        "Chia sẻ nhóm"
+      ],
+      "SIEM integration": [
+        "Tích hợp SIEM"
+      ],
+      "SSH agent": [
+        "SSH agent"
+      ],
+      "SSO and SCIM": [
+        "SSO và SCIM"
       ]
     },
     "Notification": {
@@ -4150,7 +4517,7 @@
         "Dấu phẩy"
       ],
       "Hyphens": [
-        "Dấu gạch ngang"
+        "Dấu gạch nối"
       ],
       "Memorable Password": [
         "Mật khẩu dễ nhớ"
@@ -4159,7 +4526,7 @@
         "Số"
       ],
       "Numbers and Symbols": [
-        "Số và Ký tự"
+        "Số và ký hiệu"
       ],
       "Periods": [
         "Dấu chấm"
@@ -4191,7 +4558,7 @@
         "Tập tin đính kèm"
       ],
       "Choose a file or drag it here": [
-        "Chọn một tệp hoặc kéo thả vào đây"
+        "Chọn tệp hoặc kéo thả vào đây"
       ],
       "Delete ${ deleteFile.state.name }": [
         "Xóa ${ deleteFile.state.name }"
@@ -4233,7 +4600,7 @@
         "Bao gồm tập tin đính kèm"
       ],
       "Not enough available storage space for the selected files.": [
-        "Không đủ dung lượng lưu trữ khả dụng cho các tệp đã chọn."
+        "Không đủ không gian lưu trữ khả dụng cho các tệp đã chọn."
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
         "Sau khi xóa, tệp này vẫn có thể được khôi phục từ lịch sử của mục."
@@ -4257,10 +4624,10 @@
         "Một số tệp quá lớn, không thể tải lên. Kích thước tối đa cho phép là (${ maxFileSizeInMB })"
       ],
       "The exported file attachments will not be encrypted.": [
-        "Các tập tin đính kèm được xuất sẽ không đã mã hóa."
+        "Các tập tin đính kèm trong tệp được xuất sẽ không được mã hóa."
       ],
       "The file you are trying to import is empty": [
-        "Tệp đang cố gắng nhập là tệp trống"
+        "Tệp bạn đang cố gắng nhập bị trống"
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "Tính năng này không được hỗ trợ trong gói đang dùng. ${ upgradeLink }"
@@ -4282,6 +4649,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Có thể đính kèm tệp vào các mục để tổ chức tốt hơn"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Mua ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -4355,11 +4727,14 @@
       "Enter username": [
         "Nhập tên người dùng"
       ],
+      "Folder name": [
+        "Tên thư mục"
+      ],
       "Full Name": [
         "Tên đầy đủ"
       ],
       "me@example.com": [
-        "me@example.com"
+        "toi@vidu.com"
       ],
       "MM/YY": [
         "Tháng/Năm"
@@ -4377,22 +4752,25 @@
         "Mật khẩu"
       ],
       "Pick a vault": [
-        "Chọn một kho"
+        "Chọn kho"
       ],
       "Please describe the problem and include any error messages": [
-        "Vui lòng miêu tả vấn đề đó và gộp mọi thông điệp lỗi"
+        "Vui lòng mô tả vấn đề và kèm theo mọi thông báo lỗi"
+      ],
+      "Retype \"${ name }\" to confirm deletion": [
+        "Nhập lại \"${ name }\" để xác nhận xóa"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Tìm ${ pluralItemType } trong ${ vaultName }"
       ],
       "Search ${ pluralItemType } in all items": [
-        "Tìm ${ pluralItemType } trong tất cả các mục"
+        "Tìm kiếm ${ pluralItemType } trong tất cả các mục"
       ],
       "Search in ${ vaultName }": [
         "Tìm trong ${ vaultName }"
       ],
       "Search in all items": [
-        "Tìm trong tất cả các mục"
+        "Tìm kiếm trong tất cả các mục"
       ],
       "Search in Trash": [
         "Tìm trong thùng rác"
@@ -4410,15 +4788,24 @@
         "Không có tiêu đề"
       ],
       "Used on ${ url }": [
-        "Sử dụng cho ${ url }"
+        "Sử dụng trên ${ url }"
       ]
     },
     "Result": {
+      "Enter a URL to check if it matches the current rule": [
+        "Nhập URL để kiểm tra xem có khớp với quy tắc hiện tại không"
+      ],
       "This URL will be blocked from autofill": [
-        "URL này sẽ bị chặn tự động điền"
+        "URL này sẽ không được tự động điền"
       ],
       "This URL will NOT be blocked from autofill": [
         "URL này sẽ KHÔNG bị chặn tự động điền"
+      ],
+      "URL doesn't match the rule": [
+        "URL không khớp với quy tắc"
+      ],
+      "URL matches the rule": [
+        "URL khớp với quy tắc"
       ]
     },
     "Security Center - Info": {
@@ -4429,7 +4816,7 @@
         "Phát hiện rò rỉ tiềm ẩn liên quan đến ${ name } và 1 rò rỉ khác. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "Đã phát hiện một rò rỉ tiềm ẩn liên quan đến ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
+        "Đã phát hiện rò rỉ tiềm ẩn liên quan đến ${ name }. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Thông tin được tìm thấy trong ít nhất một vụ rò rỉ dữ liệu. Hãy bật ${ DARK_WEB_MONITORING_NAME } để xem chi tiết. ${ link }"
@@ -4578,10 +4965,10 @@
         "Đã dừng tác nhân SSH thành công"
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "kho không thể có hơn ${ targetMaxMembers } thành viên."
+        "Kho không thể chứa nhiều hơn ${ targetMaxMembers } người dùng."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Email xác minh đã được gửi. Vui lòng kiểm tra hộp thư đến để xác minh hộp thư của bạn"
+        "Email xác minh đã được gửi. Vui lòng kiểm tra hộp thư đến để xác minh hộp thư"
       ]
     },
     "Theme": {
@@ -4619,10 +5006,16 @@
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } địa chỉ"
+        "Địa chỉ ${ BRAND_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "Quản lý ${ PASS_SHORT_APP_NAME }"
+        "Giám sát ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access expiration": [
+        "Hết hạn truy cập"
+      ],
+      "Access tokens are not included in your plan": [
+        "Gói của bạn không bao gồm mã thông báo truy cập"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Mã thông báo truy cập yêu cầu gói ${ PASS_APP_NAME } Plus"
@@ -4670,7 +5063,7 @@
         "Địa chỉ đã chặn"
       ],
       "Breach detected": [
-        "Phát hiện rò rỉ dữ liệu"
+        "Phát hiện vi phạm"
       ],
       "Breaches": [
         "Các vi phạm"
@@ -4688,7 +5081,7 @@
         "Thay đổi email hộp thư"
       ],
       "Change your lock method": [
-        "Thay đổi phương thức khóa của bạn"
+        "Thay đổi phương thức khóa"
       ],
       "Clear clipboard": [
         "Xóa bảng tạm"
@@ -4709,7 +5102,7 @@
         "Xác nhận mã PIN"
       ],
       "Confirm your email": [
-        "Xác nhận email của bạn"
+        "Xác nhận email"
       ],
       "Contacts": [
         "Liên hệ"
@@ -4723,11 +5116,17 @@
       "Create contact": [
         "Tạo liên hệ"
       ],
+      "Create folder in \"${ vaultName }\"": [
+        "Tạo thư mục trong \"${ vaultName }\""
+      ],
       "Create new access token": [
         "Tạo mã thông báo truy cập mới"
       ],
       "Create PIN code": [
         "Tạo mã PIN"
+      ],
+      "Create subfolder in \"${ folderName }\"": [
+        "Tạo thư mục con trong \"${ folderName }\""
       ],
       "Created": [
         "Đã tạo"
@@ -4762,11 +5161,17 @@
       "Delete domain": [
         "Xóa miền"
       ],
+      "Delete folder \"${ name }\"?": [
+        "Xóa thư mục \"${ name }\"?"
+      ],
       "Delete mailbox": [
         "Xóa hộp thư"
       ],
       "Delete this item?": [
         "Xóa mục này?"
+      ],
+      "Delete vault \"${ name }\"?": [
+        "Xóa kho \"${ name }\"?"
       ],
       "Did you know?": [
         "Bạn có biết?"
@@ -4796,10 +5201,10 @@
         "Nhập mã phiếu mua hàng"
       ],
       "Enter your ${ BRAND_NAME } password": [
-        "Nhập mật khẩu ${ BRAND_NAME } của bạn"
+        "Nhập mật khẩu ${ BRAND_NAME }"
       ],
       "Enter your backup password": [
-        "Nhập mật khẩu dự phòng"
+        "Nhập mật khẩu sao lưu"
       ],
       "Enter your extra password": [
         "Nhập mật khẩu bổ sung"
@@ -4808,19 +5213,22 @@
         "Nhập mã PIN"
       ],
       "Enter your second password": [
-        "Nhập mật khẩu thứ hai của bạn"
+        "Nhập mật khẩu thứ hai"
       ],
       "Excluded items": [
-        "Các mục bị bỏ qua"
+        "Mục bị loại trừ"
       ],
       "Folder options": [
         "Tùy chọn thư mục"
+      ],
+      "Get mobile and desktop apps": [
+        "Tải ứng dụng di động và máy tính để bàn"
       ],
       "Get mobile apps": [
         "Tải ứng dụng di động"
       ],
       "Get Started": [
-        "Bắt Đầu"
+        "Bắt đầu"
       ],
       "Hidden vaults": [
         "Các kho bị ẩn"
@@ -4844,7 +5252,7 @@
         "Đang nhập dữ liệu"
       ],
       "Inactive 2FA": [
-        "Không có bảo mật 2 yếu tố"
+        "2FA không hoạt động"
       ],
       "Information exposed in breach": [
         "Thông tin bị lộ trong vi phạm"
@@ -4856,13 +5264,13 @@
         "Mục"
       ],
       "Keep your subscription active": [
-        "Duy trì trạng thái đăng ký của bạn"
+        "Duy trì đăng ký ở trạng thái hoạt động"
       ],
       "Last autofill": [
         "Tự động điền mới nhất"
       ],
       "Last modified": [
-        "Chỉnh sửa đổi lần cuối"
+        "Chỉnh sửa lần cuối"
       ],
       "Learn more": [
         "Tìm hiểu thêm"
@@ -4897,14 +5305,29 @@
       "Minicalendar": [
         "Lịch nhỏ"
       ],
+      "Missing 2FA": [
+        "Thiếu 2FA"
+      ],
       "Modified": [
         "Đã chỉnh sửa"
       ],
       "Move \"${ folderName }\" to": [
         "Di chuyển \"${ folderName }\" đến"
       ],
+      "Move ${ count } item to ${ target }": [
+        "Chuyển ${ count } mục đến ${ target }"
+      ],
       "Move ${ trashedItemsCount } item to trash?": [
         "Di chuyển ${ trashedItemsCount } mục vào Thùng rác?"
+      ],
+      "Move all items to \"${ target }\"?": [
+        "Chuyển tất cả mục đến \"${ target }\"?"
+      ],
+      "Move all items?": [
+        "Di chuyển tất cả mục?"
+      ],
+      "Move item to \"${ target }\"": [
+        "Chuyển mục đến \"${ target }\""
       ],
       "MX record": [
         "Bản ghi MX"
@@ -4939,14 +5362,20 @@
       "No shared secure links": [
         "Không có liên kết bảo mật được chia sẻ"
       ],
+      "Not included in your plan": [
+        "Không có trong gói của bạn"
+      ],
       "Open pagination": [
         "Mở phân trang"
       ],
       "Organize vaults": [
-        "Sắp xếp kho"
+        "Tổ chức kho"
       ],
       "Our welcome gift to you": [
         "Quà tặng chào mừng của chúng tôi"
+      ],
+      "Pass Monitor": [
+        "Pass Monitor"
       ],
       "Passkey": [
         "Mã khóa"
@@ -4955,7 +5384,7 @@
         "Tình trạng mật khẩu"
       ],
       "Pause monitoring?": [
-        "Dừng theo dõi?"
+        "Tạm dừng giám sát?"
       ],
       "Pay once, access forever.": [
         "Thanh toán một lần, truy cập mãi mãi."
@@ -4985,7 +5414,7 @@
         "Tạo tiền tố ngẫu nhiên"
       ],
       "Recommended actions": [
-        "thao tác được đề xuất"
+        "Thao tác được đề xuất"
       ],
       "Reject device?": [
         "Từ chối thiết bị?"
@@ -4994,16 +5423,19 @@
         "Xóa địa chỉ email?"
       ],
       "Remove extra password": [
-        "Gỡ bỏ mật khẩu bổ sung"
+        "Xóa mật khẩu bổ sung"
       ],
       "Remove secure link?": [
         "Xóa liên kết bảo mật?"
+      ],
+      "Rename folder": [
+        "Đổi tên thư mục"
       ],
       "Reset history for this item?": [
         "Đặt lại lịch sử cho mục này?"
       ],
       "Resolved breaches": [
-        "Vi phạm đã được xử lí"
+        "Vi phạm đã được xử lý"
       ],
       "Restore this version?": [
         "Khôi phục phiên bản này?"
@@ -5013,6 +5445,9 @@
       ],
       "Reused ${ count } time": [
         "Tái sử dụng ${ count } lần"
+      ],
+      "Reused password": [
+        "Mật khẩu dùng lại"
       ],
       "Reused passwords": [
         "Mật khẩu tái sử dụng"
@@ -5026,6 +5461,9 @@
       "Select the default domain for aliases": [
         "Chọn miền mặc định cho các biệt danh"
       ],
+      "Set expiration time": [
+        "Đặt thời gian hết hạn"
+      ],
       "Set extra password": [
         "Thiết lập mật khẩu bổ sung"
       ],
@@ -5034,6 +5472,9 @@
       ],
       "Set up 2FA for more security": [
         "Thiết lập 2FA để an toàn hơn"
+      ],
+      "Set up offline access": [
+        "Thiết lập truy cập ngoại tuyến"
       ],
       "Settings": [
         "Cài đặt"
@@ -5069,7 +5510,7 @@
         "Trạng thái"
       ],
       "Stay safer online": [
-        "Luôn an toàn trực tuyến"
+        "An toàn hơn khi trực tuyến"
       ],
       "Suggestions": [
         "Các gợi ý"
@@ -5084,7 +5525,7 @@
         "Đồng bộ biệt danh từ SimpleLogin"
       ],
       "Test a URL against this rule": [
-        "Kiểm tra một URL với quy tắc này"
+        "Kiểm tra URL với quy tắc này"
       ],
       "Transfer ownership": [
         "Chuyển quyền sở hữu"
@@ -5095,6 +5536,9 @@
       "Unlock ${ brandNameJSX }": [
         "Mở khóa ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Mở khóa Pass Plus"
+      ],
       "Unverified": [
         "Chưa xác minh"
       ],
@@ -5102,7 +5546,16 @@
         "Có bản cập nhật"
       ],
       "Upgrade to check for compromised passwords": [
-        "Nâng cấp để kiểm tra xem mật khẩu có bị xâm phạm hay không"
+        "Nâng cấp để kiểm tra mật khẩu bị lộ"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Nâng cấp để kiểm tra 2FA không hoạt động"
+      ],
+      "Upgrade to check for reused passwords": [
+        "Nâng cấp để kiểm tra mật khẩu dùng lại"
+      ],
+      "Upgrade your plan": [
+        "Nâng cấp gói"
       ],
       "URL matching": [
         "Khớp URL"
@@ -5111,10 +5564,10 @@
         "kho"
       ],
       "Vault shared with a group you administer": [
-        "Kho được chia sẻ với nhóm quản trị"
+        "Kho được chia sẻ với nhóm do bạn quản lý"
       ],
       "Vault shared with you": [
-        "kho được chia sẽ với bạn"
+        "Kho được chia sẻ với bạn"
       ],
       "Visible vaults": [
         "Các kho hiển thị"
@@ -5148,6 +5601,9 @@
       ],
       "Your exposed information": [
         "Thông tin bị lộ"
+      ],
+      "Your folder is empty": [
+        "Thư mục trống"
       ],
       "Your new access token": [
         "Mã thông báo truy cập mới"
@@ -5190,7 +5646,7 @@
         "URL miền không hợp lệ"
       ],
       "Duplicated URL": [
-        "URL bị trùng lập"
+        "URL bị trùng lặp"
       ],
       "Field name is required": [
         "Tên trường là bắt buộc"
@@ -5205,7 +5661,7 @@
         "Tên phần không được để trống"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Hãy thử đặt một tên người dùng ngắn hơn (tối đa${ n } ký tự)"
+        "Hãy thử đặt tên người dùng ngắn hơn (tối đa ${ n } ký tự)"
       ],
       "URL already exists": [
         "URL đã tồn tại"
@@ -5224,10 +5680,22 @@
     },
     "Warning": {
       "${ BRAND_NAME } password is required": [
-        "Đã yêu cầu mật khẩu ${ BRAND_NAME }"
+        "Mật khẩu ${ BRAND_NAME } là bắt buộc."
+      ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } thư mục đã được hợp nhất vào thư mục gốc của chúng vì đã đạt mức lồng tối đa."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } thư mục không được nhập vì thư mục gốc của chúng đã đạt số lượng thư mục con tối đa. Các mục của chúng đã được nhập vào thư mục gần nhất có sẵn."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } thư mục không được nhập vì kho này đã đạt giới hạn thư mục. Các mục của chúng đã được nhập vào thư mục gần nhất có sẵn."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "Không thể tạo ${ failed } thư mục. Các mục của chúng đã được nhập vào thư mục gần nhất có sẵn."
       ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
-        "${ modeLabelStong } cung cấp khả năng kiểm soát mạnh mẽ, nhưng một lỗi nhỏ có thể khiến tính năng tự động điền khớp và điền dữ liệu trên các trang web giả mạo hoặc lừa đảo."
+        "${ modeLabelStong } cung cấp khả năng kiểm soát mạnh mẽ, nhưng một lỗi duy nhất có thể khiến tính năng tự động điền khớp và điền dữ liệu trên các trang web giả mạo hoặc lừa đảo."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
         "Đã vô hiệu hóa chế độ ngoại tuyến ${ PASS_SHORT_APP_NAME }."
@@ -5236,13 +5704,19 @@
         "Không được phép dùng 2 dấu chấm liên tiếp"
       ],
       "A description of the problem is required": [
-        "Yêu cầu mô tả về vấn đề"
+        "Cần nhập mô tả vấn đề"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Đã tạo mã thông báo truy cập, nhưng không thể áp dụng một số quyền kho. Dùng Quản lý quyền truy cập kho để thử lại."
       ],
       "Addresses already invited.": [
         "Các địa chỉ đã được mời."
       ],
       "Aliases in trash will continue forwarding emails.": [
         "Các biệt danh trong Thùng rác sẽ tiếp tục chuyển tiếp email."
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "Tất cả mục trong thư mục này, bao gồm cả các thư mục con, sẽ bị xóa. Bạn không thể hoàn tác thao tác này."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
         "Tất cả mục trong thùng rác sẽ bị xóa vĩnh viễn. Bạn không thể hoàn tác thao tác này."
@@ -5251,7 +5725,7 @@
         "Đã xảy ra lỗi khi xuất dữ liệu"
       ],
       "An error occurred while importing your data.": [
-        "Có lỗi xảy ra trong khi trích xuất dữ liệu."
+        "Đã xảy ra lỗi khi nhập dữ liệu."
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
         "Chắc chắn muốn chuyển ${ trashedItemsCount } mục vào thùng rác không?"
@@ -5272,7 +5746,7 @@
         "Không được chứa dấu chấm ở cuối"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "Hiện tại không thể truy xuất hộp thư đến cho biệt danh này"
+        "Hiện tại không thể truy xuất hộp thư cho biệt danh này"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
         "Cảnh báo: Không thể truy cập tài khoản ${ PASS_APP_NAME } nếu làm mất mật khẩu này."
@@ -5305,7 +5779,7 @@
         "Email là bắt buộc"
       ],
       "Empty note": [
-        "Ghi chú trống"
+        "Ghi chú trống"
       ],
       "Expiration Date is not in the format MM/YY": [
         "Ngày hết hạn không ở dạng Tháng/Năm"
@@ -5314,7 +5788,7 @@
         "Mật khẩu bổ sung không được để trống"
       ],
       "Extra password is required": [
-        "Yêu cầu mật khẩu bổ sung"
+        "Mật khẩu bổ sung là bắt buộc."
       ],
       "Extra password should have at least 8 characters": [
         "Mật khẩu bổ sung phải có ít nhất 8 ký tự"
@@ -5324,6 +5798,9 @@
       ],
       "Failed to load breaches.": [
         "Không tải được các vi phạm."
+      ],
+      "Folder name is required": [
+        "Tên thư mục là bắt buộc"
       ],
       "Identity could not be confirmed": [
         "Không thể xác nhận danh tính"
@@ -5341,7 +5818,7 @@
         "Địa chỉ email không hợp lệ."
       ],
       "Inviting email addresses outside organization is not allowed.": [
-        "Không được mời các địa chỉ bên ngoài tổ chức."
+        "Không được mời các địa chỉ email bên ngoài tổ chức."
       ],
       "Maximum length is ${ maxLength } character": [
         "Độ dài tối đa là ${ maxLength } ký tự"
@@ -5370,6 +5847,9 @@
       "No password manager selected": [
         "Không có trình quản lý mật khẩu nào được chọn"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Không tìm thấy mã QR. Đảm bảo mã QR hiển thị trên trang và thử lại."
+      ],
       "No results": [
         "Không có kết quả"
       ],
@@ -5389,22 +5869,22 @@
         "Chỉ chấp nhận các chữ cái thường và số, dấu chấm, dấu gạch nối và dấu gạch dưới"
       ],
       "Passphrase is required": [
-        "Mật khẩu là bắt buộc"
+        "Cụm mật khẩu là bắt buộc"
       ],
       "Passwords do not match": [
-        "Mất khẩu không hợp lệ"
+        "Mật khẩu không khớp"
       ],
       "Please check that the extension is properly installed and enabled": [
-        "Vui lòng kiểm tra xem tiện ích mở rộng đã được cài đặt và kích hoạt đúng cách chưa"
+        "Vui lòng kiểm tra xem phần mở rộng đã được cài đặt và kích hoạt đúng cách chưa"
       ],
       "Please contact us to investigate the issue": [
-        "Vui lòng liên hệ chúng tôi để điều tra vấn đề này"
+        "Vui lòng liên hệ chúng tôi để điều tra sự cố này"
       ],
       "Please note that once deleted, aliases can't be restored": [
         "Xin lưu ý rằng một khi đã xóa, không thể khôi phục biệt danh"
       ],
       "Please update the extension to its latest version": [
-        "Vui lòng cập nhật tiện ích mở rộng lên phiên bản mới nhất"
+        "Vui lòng cập nhật phần mở rộng lên phiên bản mới nhất"
       ],
       "Please verify your email address in order to use email aliases": [
         "Vui lòng xác nhận địa chỉ email để sử dụng biệt danh email"
@@ -5413,7 +5893,7 @@
         "Xóa mật khẩu bổ sung sẽ đăng xuất bạn khỏi tất cả thiết bị và kết thúc mọi phiên hoạt động."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "Báo cáo không đã mã hóa đầu cuối, vui lòng không gửi bất kỳ thông tin nhạy cảm nào."
+        "Báo cáo không được mã hóa đầu cuối, vui lòng không gửi bất kỳ thông tin nhạy cảm nào."
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "Một số mục hiện đang được chia sẻ. Việc xóa các mục này sẽ xóa quyền truy cập của tất cả người dùng khác."
@@ -5422,7 +5902,7 @@
         "Một số mục hiện đang được chia sẻ. Việc chuyển các mục này sang kho khác sẽ xóa quyền truy cập của tất cả người dùng khác."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "Có lỗi xảy ra khi mở ${ PASS_APP_NAME }. Hãy thử tải lại trình mở rộng"
+        "Có lỗi xảy ra khi mở ${ PASS_APP_NAME }. Hãy thử tải lại phần mở rộng"
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
         "Tác nhân SSH yêu cầu sử dụng khóa SSH, tính năng không khả dụng trong gói đang dùng."
@@ -5445,8 +5925,11 @@
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Mục này hiện đang được chia sẻ. Việc chuyển mục này sang kho khác sẽ xóa quyền truy cập của tất cả người dùng khác."
       ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Mã QR này không phải mã 2FA. Mở trang có mã QR thiết lập 2FA và thử lại."
+      ],
       "Title is required": [
-        "Yêu cầu có tiêu đề"
+        "Tiêu đề là bắt buộc"
       ],
       "Too many attempts": [
         "Quá nhiều lần thử"
@@ -5457,14 +5940,17 @@
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
         "Không thể đăng nhập vào ${ PASS_APP_NAME }. ${ additionalMessage }"
       ],
+      "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
+        "Kho \"${ name }\" và toàn bộ mục trong đó sẽ bị xóa vĩnh viễn. Bạn không thể hoàn tác thao tác này."
+      ],
       "Vault name is required": [
         "Tên kho là bắt buộc"
       ],
       "Verification code is required": [
-        "Yêu cầu mã xác minh"
+        "Mã xác minh là bắt buộc"
       ],
       "You can't move a folder into itself or its subfolders": [
-        "Bạn không thể di chuyển một thư mục vào chính nó hoặc vào các thư mục con của nó."
+        "Không thể di chuyển thư mục vào chính nó hoặc thư mục con của nó."
       ],
       "You have reached the limit of members who can access this item.": [
         "Đã đạt đến giới hạn thành viên có thể truy cập mục này."
@@ -5493,6 +5979,15 @@
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "Sẽ không thể truy cập kho này nữa. Để tham gia lại, cần một lời mời mới."
       ],
+      "You've reached the maximum folder nesting level": [
+        "Đã đạt mức lồng thư mục tối đa"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "Đã đạt số lượng thư mục tối đa ở cấp này"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "Đã đạt số lượng thư mục tối đa cho kho này"
+      ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Quản trị viên cần tạo kho cho bạn trước khi có thể tạo mục"
       ],
@@ -5518,7 +6013,7 @@
         "Gói đăng ký không cho phép tạo thêm kho."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "Gói đăng ký không cho phép tạo nhiều kho. Tất cả mục sẽ được nhập vào kho chính. Hãy nâng cấp gói đăng ký để nhập vào nhiều kho."
+        "Gói đăng ký không cho phép tạo nhiều kho. Tất cả mục sẽ được nhập vào kho đầu tiên. Để nhập vào nhiều kho, hãy nâng cấp gói đăng ký."
       ]
     }
   }

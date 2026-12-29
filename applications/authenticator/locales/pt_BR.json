@@ -33,10 +33,10 @@
         "Criar"
       ],
       "Dismiss": [
-        "Descartar"
+        "Dispensar"
       ],
       "Dismiss notification": [
-        "Descartar notificação"
+        "Dispensar notificação"
       ],
       "Export data without password": [
         "Exportar dados sem senha"
@@ -160,7 +160,7 @@
         "Você precisará desta senha para desbloquear o ${ AUTHENTICATOR_APP_NAME } toda vez que ele reiniciar."
       ],
       "Your import file is protected by a password. Please enter the password to proceed.": [
-        "Seu arquivo de importação está protegido por uma senha. Por favor, insira a senha para continuar."
+        "Seu arquivo de importação está protegido por uma senha. Insira a senha para continuar."
       ]
     },
     "authenticator-2025:Error": {
@@ -177,7 +177,7 @@
         "Não é possível gerar a chave de armazenamento segura. Você pode tentar criar um bloqueio de aplicativo com senha em vez disso."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Não é possível usar esta pasta. Por favor, escolha uma pasta no diretório inicial do seu usuário (${ home })"
+        "Não é possível usar esta pasta. Escolha uma pasta no diretório inicial do usuário (${ home })"
       ],
       "Codes from file \"${ filename }\" could not be imported": [
         "Códigos do arquivo \"${ filename }\" não puderam ser importados"
@@ -186,13 +186,13 @@
         "Falha na migração do banco de dados. Se o problema persistir, entre em contato com o suporte ao cliente."
       ],
       "Failed to create export": [
-        "Falha ao criar exportação"
+        "Não foi possível criar a exportação."
       ],
       "Failed to import due to wrong password. Please try again.": [
         "Não foi possível importar devido à senha errada. Tente novamente."
       ],
       "Failed to reorder items": [
-        "Falha ao reordenar itens"
+        "Não foi possível reordenar os itens."
       ],
       "Migration failed after updating ${ AUTHENTICATOR_APP_NAME }. You can try again, or backup your data and reset the app to continue.": [
         "A migração falhou após atualizar o ${ AUTHENTICATOR_APP_NAME }. Você pode tentar novamente, ou fazer backup dos seus dados e redefinir o aplicativo para continuar."
@@ -207,7 +207,7 @@
         "Não é possível acessar sua chave de armazenamento seguro devido a um problema no sistema."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
-        "Não foi possível criar sua chave de armazenamento seguro devido a uma limitação do sistema."
+        "Não foi possível criar sua chave de armazenamento segura devido a uma limitação do sistema."
       ],
       "We couldn't generate your secure storage key.": [
         "Não conseguimos gerar sua chave de armazenamento segura."
@@ -222,7 +222,7 @@
     "authenticator-2025:Import": {
       "${ count } item was skipped. HOTP isn’t currently supported.": [
         "${ count } item foi pulado. HOTP não é atualmente suportado.",
-        "${ count } itens foram pulados. HOTP não é atualmente compatível."
+        "${ count } itens foram pulados. HOTP não é atualmente suportado."
       ],
       "Imported ${ totalImports } code": [
         "Importado ${ totalImports } código",
@@ -234,10 +234,10 @@
         "Arquivos de backup não serão apagados."
       ],
       "Choose ${ plainTextBold }, this will create a txt file that you can use here.": [
-        "Escolha ${ plainTextBold }, isso criará um arquivo .txt que você pode usar aqui."
+        "Escolha ${ plainTextBold }, isso criará um arquivo txt que você pode usar aqui."
       ],
       "Choose ${ zipTextBold }, this will create a zip file that you can use here.": [
-        "Escolha ${ zipTextBold }, isso criará um arquivo compactado que você poderá usar aqui.﻿"
+        "Escolha ${ zipTextBold }, isso criará um arquivo zip que você poderá usar aqui."
       ],
       "Code added": [
         "Código adicionado"
@@ -261,16 +261,16 @@
         "Exportação criada"
       ],
       "Failed syncing local items to remote": [
-        "Falha ao sincronizar itens locais com o remoto"
+        "Não foi possível sincronizar os itens locais com o remoto"
       ],
       "Failed to add code.": [
-        "Erro ao adicionar código."
+        "Não foi possível adicionar o código."
       ],
       "Failed to edit code": [
-        "Erro ao editar código"
+        "Não foi possível editar o código."
       ],
       "Failed updating remote items": [
-        "Falha ao atualizar itens remotos"
+        "Não foi possível atualizar os itens remotos"
       ],
       "Importing codes from ${ paths.length } files...": [
         "Importando códigos de ${ paths.length } arquivos..."
@@ -285,7 +285,7 @@
         "Bloqueio atualizado"
       ],
       "New version ${ latestVersion.version } is available": [
-        "Uma nova versão do ${ latestVersion.version } está disponível"
+        "Uma nova versão ${ latestVersion.version } está disponível"
       ],
       "One-time code copied": [
         "Código de uso único copiado"
@@ -297,13 +297,13 @@
         "Texto sem formatação"
       ],
       "Please go to ${ settingsPath }.": [
-        "Por favor, vá para ${ settingsPath }."
+        "Acesse ${ settingsPath }."
       ],
       "Please import your data manually for now.": [
-        "Por favor, importe seus dados manualmente por enquanto."
+        "Importe seus dados manualmente por enquanto."
       ],
       "Settings > 2FAS Backup > Export": [
-        "Configurações > 2FAS backup > Exportar"
+        "Configurações > 2FAS Backup > Exportar"
       ],
       "Settings > Data > Export codes": [
         "Configurações > Dados > Exportar códigos"
@@ -336,7 +336,7 @@
         "Isso criará um ou mais códigos QR que você pode usar aqui."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
-        "Infelizmente, o Authy não oferece suporte à exportação de dados do aplicativo no momento. Entre em contato com o Authy para solicitar esse recurso."
+        "Infelizmente, o Authy não oferece suporte à exportação de dados do aplicativo no momento. Considere entrar em contato com o Authy para solicitar esse recurso."
       ],
       "Unfortunately, Microsoft Authenticator doesn’t currently support exporting data from their app. Consider contacting Microsoft to request this feature.": [
         "Infelizmente, o Microsoft Authenticator não oferece suporte à exportação de dados do aplicativo no momento. Entre em contato com a Microsoft para solicitar esse recurso."
@@ -401,7 +401,7 @@
         "Ativado, temporariamente off-line"
       ],
       "Enter your password:": [
-        "Digite sua senha:"
+        "Insira sua senha:"
       ],
       "Export": [
         "Exportar"
@@ -507,7 +507,7 @@
         "Configurações"
       ],
       "Sign up": [
-        "Registre-se"
+        "Criar conta"
       ],
       "Storage key issue": [
         "Problema da chave de armazenamento"
@@ -545,7 +545,7 @@
         "Você tem ${ remainingCount } tentativas restantes. Depois disso, seus dados serão apagados."
       ],
       "You have entered a wrong password.": [
-        "Você inseriu uma senha errada."
+        "A senha inserida está incorreta."
       ],
       "Your data will be erased after 10 failed attempts.": [
         "Seus dados serão apagados após 10 tentativas falhas."
@@ -559,7 +559,7 @@
         "Senha de backup incorreta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
-        "A senha não é válida. Tente novamente."
+        "A senha está incorreta. Tente novamente."
       ],
       "Incorrect second password. Please try again.": [
         "Segunda senha incorreta. Tente novamente."
@@ -568,7 +568,7 @@
         "A solicitação expirou"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Frase de recuperação errada. Tente novamente ou use outro método de autenticação."
+        "Frase de recuperação errada. Tente novamente ou use outro método de recuperação."
       ]
     },
     "Error message": {
@@ -615,7 +615,7 @@
         "${ hours } horas"
       ],
       "${ minutes } minute": [
-        "${ minutes } minutos",
+        "${ minutes } minuto",
         "${ minutes } minutos"
       ],
       "${ months } month": [
@@ -642,7 +642,7 @@
         "Mostrar senha"
       ],
       "Scrollable content": [
-        "Conteúdo deslizável"
+        "Conteúdo rolável"
       ]
     },
     "Placeholder": {
@@ -675,7 +675,7 @@
         "O segredo não pode estar vazio"
       ],
       "Title cannot be empty": [
-        "O nome não pode estar vazio"
+        "O título não pode estar vazio"
       ]
     },
     "Warning": {

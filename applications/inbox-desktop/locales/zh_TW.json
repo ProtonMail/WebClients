@@ -70,14 +70,20 @@
       "Force Reload": [
         "強制重新載入"
       ],
+      "Help and feedback": [
+        "說明與意見回饋"
+      ],
       "Hide ${ MAIL_APP_NAME }": [
         "隱藏 ${ MAIL_APP_NAME }"
       ],
       "Hide Others": [
-        "隱藏其他"
+        "隱藏其它"
       ],
       "Minimize": [
         "最小化"
+      ],
+      "OK": [
+        "確定"
       ],
       "Paste": [
         "貼上"
@@ -92,13 +98,13 @@
         "下次啟動時分析"
       ],
       "Quit": [
-        "退出"
+        "結束"
       ],
       "Quit ${ MAIL_APP_NAME }": [
         "退出 ${ MAIL_APP_NAME }"
       ],
       "Redo": [
-        "復原"
+        "重做"
       ],
       "Reload": [
         "重新載入"
@@ -112,11 +118,14 @@
       "Select All": [
         "全選"
       ],
+      "Set as default email app": [
+        "設為預設電子郵件應用程式"
+      ],
       "Show All": [
         "顯示全部"
       ],
       "Show logs": [
-        "顯示記錄檔"
+        "顯示日誌"
       ],
       "Speech": [
         "語音"
@@ -125,10 +134,10 @@
         "在登入時啟動 ${ MAIL_APP_NAME }"
       ],
       "Start Speaking": [
-        "開始語音"
+        "開始朗讀"
       ],
       "Stop Speaking": [
-        "停止說話"
+        "停止朗讀"
       ],
       "Switch to ${ appName }": [
         "切換至 ${ appName }"
@@ -147,6 +156,9 @@
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
         "解除安裝 ${ MAIL_APP_NAME }"
+      ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "版本 ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "啟用硬體加速時，應用程式會使用您裝置的專用圖形硬體進行算圖。這可能會在某些系統上導致相容性問題。"
@@ -192,10 +204,10 @@
         "語音"
       ],
       "Start Speaking": [
-        "開始語音"
+        "開始朗讀"
       ],
       "Stop Speaking": [
-        "停止說話"
+        "停止朗讀"
       ]
     },
     "Context Menu": {
@@ -215,7 +227,7 @@
         "貼上並符合樣式"
       ],
       "Redo": [
-        "復原"
+        "重做"
       ],
       "Select All": [
         "全選"
@@ -240,7 +252,7 @@
         "請檢查您的網路連線或網路設定。如果問題持續，請聯絡客戶支援服務。"
       ],
       "Try again": [
-        "重試"
+        "再試一次"
       ]
     },
     "loading screen": {
@@ -255,6 +267,9 @@
       "File": [
         "檔案"
       ],
+      "Help": [
+        "說明"
+      ],
       "View": [
         "檢視"
       ],
@@ -262,9 +277,14 @@
         "視窗"
       ]
     },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "關於 ${ MAIL_APP_NAME }"
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "您所作的變更將不會儲存。"
+        "您所做的變更可能不會儲存。"
       ],
       "Leave": [
         "離開"

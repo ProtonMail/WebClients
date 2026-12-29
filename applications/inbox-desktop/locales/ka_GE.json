@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "„Restart and profile now“ დაუყოვნებლივ გადატვირთავს აპს და აღრიცხავს გაშვების პროფილს.\n\n„Profile on next launch“ აღრიცხავს პროფილს აპის შემდეგი გახსნისას. გამოიყენეთ ეს პარამეტრი ხელახალი ჩატვირთვის შემდეგ გაშვების სიჩქარის გასაზომად."
+        "„გადატვირთვა და პროფილირება“ დაუყოვნებლივ გადატვირთავს აპს და აღრიცხავს სტარტაპის პროფილს.\n\n„პროფილი შემდეგი გაშვებისას“ აღრიცხავს პროფილს აპის შემდეგი გახსნისას. გამოიყენეთ ეს პარამეტრი ხელახალი ჩატვირთვის შემდეგ სტარტაპის სიჩქარის გასაზომად."
       ],
       "About ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }-ის შესახებ"
@@ -50,7 +50,7 @@
         "წაშლა"
       ],
       "Disable": [
-        "გათიშვა"
+        "გამორთვა"
       ],
       "Disable Hardware Acceleration": [
         "აპარატურული აჩქარების გამორთვა"
@@ -68,7 +68,10 @@
         "აპარატურული აჩქარების ჩართვა"
       ],
       "Force Reload": [
-        "ნაძალადევი გადატვირთვა"
+        "იძულებითი გადატვირთვა"
+      ],
+      "Help and feedback": [
+        "დახმარება და უკუკავშირი"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }-ის დამალვა"
@@ -80,16 +83,16 @@
         "ჩაკეცვა"
       ],
       "OK": [
-        "OK"
+        "კარგი"
       ],
       "Paste": [
         "ჩასმა"
       ],
       "Paste and Match Style": [
-        "კოპირებისა და ჩასმის სტილი"
+        "ჩასმა და სტილის დამთხვევა"
       ],
       "Profile app startup": [
-        "აპის გაშვების პროფილირება"
+        "აპის სტარტაპის პროფილირება"
       ],
       "Profile on next launch": [
         "პროფილი შემდეგი გაშვებისას"
@@ -107,22 +110,25 @@
         "თავიდან ჩატვირთვა"
       ],
       "Restart and profile now": [
-        "ახლა გადატვირთვა და პროფილირება"
+        "გადატვირთვა და პროფილირება"
       ],
       "Restart with logging": [
         "გადატვირთვა ჟურნალირებით"
       ],
       "Select All": [
-        "ყველას მონიშვნა"
+        "ყველას არჩევა"
+      ],
+      "Set as default email app": [
+        "ნაგულისხმევ ელფოსტის აპად დაყენება"
       ],
       "Show All": [
         "ყველას ჩვენება"
       ],
       "Show logs": [
-        "ჟურნალის ჩვენება"
+        "ჟურნალების ჩვენება"
       ],
       "Speech": [
-        "საუბარი"
+        "მეტყველება"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "${ MAIL_APP_NAME }-ის გაშვება სისტემაში შესვლისას"
@@ -134,7 +140,7 @@
         "ლაპარაკის დასრულება"
       ],
       "Switch to ${ appName }": [
-        "გადართვა ${ appName }-ზე"
+        "გადართვა: ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
         "ეს ჟურნალები გვეხმარება პრობლემების დიაგნოსტირებაში. ცვლილების გამოსაყენებლად აპი გადაიტვირთება."
@@ -149,7 +155,10 @@
         "დაბრუნება"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }-ის წაშლა"
+        "${ MAIL_APP_NAME }-ის დეინსტალაცია"
+      ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "ვერსია ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "როდესაც აპარატურული აჩქარება ჩართულია, აპი გამოსახულების რენდერინგისთვის იყენებს თქვენი მოწყობილობის გამოყოფილ გრაფიკულ აპარატურას. ამან ზოგიერთ სისტემაში შეიძლება გამოიწვიოს თავსებადობის პრობლემები."
@@ -189,10 +198,10 @@
         "ემოჯიები და სიმბოლოები"
       ],
       "Save image as…": [
-        "სურათად შენახვა როგორც…"
+        "სურათის შენახვა როგორც…"
       ],
       "Speech": [
-        "საუბარი"
+        "მეტყველება"
       ],
       "Start Speaking": [
         "ლაპარაკის დაწყება"
@@ -209,19 +218,19 @@
         "ამოჭრა"
       ],
       "Look Up “${ text }”": [
-        "\"${ text }\"-ის მოძებნა"
+        "მოძებნა: „${ text }“"
       ],
       "Paste": [
         "ჩასმა"
       ],
       "Paste and Match Style": [
-        "კოპირებისა და ჩასმის სტილი"
+        "ჩასმა და სტილის მორგება"
       ],
       "Redo": [
         "გამეორება"
       ],
       "Select All": [
-        "ყველას მონიშვნა"
+        "ყველას არჩევა"
       ],
       "Undo": [
         "დაბრუნება"
@@ -237,32 +246,40 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "დაკავშირების შეცდომა"
+        "კავშირის დამყარება ვერ მოხერხდა"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "შეამოწმეთ თქვენი ინტერნეტკავშირი ან ქსელის პარამეტრები. თუ პრობლემა არ გაქრება. დაუკავშირდით მხარდაჭერის გუნდს."
+        "შეამოწმეთ ინტერნეტ-კავშირი ან ქსელის პარამეტრები. თუ პრობლემა კვლავ გრძელდება, დაუკავშირდით მომხმარებელთა მხარდაჭერას."
       ],
       "Try again": [
-        "კიდევ ცდა"
+        "ხელახლა ცდა"
       ]
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "${ title }-ის ჩატვირთვა..."
+        "${ title } იტვირთება…"
       ]
     },
     "Menu": {
       "Edit": [
-        "ჩასწორება"
+        "რედაქტირება"
       ],
       "File": [
         "ფაილი"
+      ],
+      "Help": [
+        "დახმარება"
       ],
       "View": [
         "ხედი"
       ],
       "Window": [
         "ფანჯარა"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME }-ის შესახებ"
       ]
     },
     "Unload warning": {
@@ -273,7 +290,7 @@
         "გასვლა"
       ],
       "Leave page?": [
-        "გავიდე გვერდიდან?"
+        "გვერდიდან გასვლა?"
       ],
       "Stay": [
         "დარჩენა"

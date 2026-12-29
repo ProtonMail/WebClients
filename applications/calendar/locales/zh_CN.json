@@ -13,31 +13,8 @@
       ]
     },
     "account": {
-      "Forwarding will start soon. New emails will appear in your inbox.": [
-        "转发将很快开始。 新邮件将出现在您的收件箱中。"
-      ],
       "Mail forward stopped": [
         "邮件转发已停止"
-      ]
-    },
-    "Account Settings - Info": {
-      "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 ${ remainingCount } 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 1 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到潜在的 ${ name } 泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
-      ],
-      "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的信息至少涉及一次数据泄露。请开启 ${ DARK_WEB_MONITORING_NAME } 查看详情并采取措施。${ link }"
       ]
     },
     "Action": {
@@ -102,13 +79,10 @@
         "添加通知"
       ],
       "Add payment method": [
-        "添加付款方式"
+        "添加支付方式"
       ],
       "Add phone number": [
         "添加电话号码"
-      ],
-      "Add public holidays": [
-        "添加公众假期"
       ],
       "Add to group": [
         "添加至群组"
@@ -286,9 +260,6 @@
       ],
       "Create an event": [
         "创建事件"
-      ],
-      "Create booking page": [
-        "创建预订页面"
       ],
       "Create calendar": [
         "创建日历"
@@ -569,8 +540,11 @@
       "Loading Zoom configuration": [
         "正在加载 Zoom 配置"
       ],
+      "Log in now": [
+        "立即登录"
+      ],
       "Make this participant optional": [
-        "将此参与者标为非必须出席"
+        "可选择包含此参与者"
       ],
       "Make this participant required": [
         "必须包含此参与者"
@@ -782,9 +756,6 @@
       "Reset to default": [
         "重置所有选项"
       ],
-      "Resume indexing": [
-        "恢复索引"
-      ],
       "review your active sessions": [
         "查看您的活跃会话"
       ],
@@ -957,7 +928,7 @@
         "重试"
       ],
       "Try another method": [
-        "更换验证方式"
+        "尝试其他验证方式"
       ],
       "Turn off auto-add": [
         "关闭自动添加"
@@ -990,7 +961,7 @@
         "升级至 200 GB 存储空间"
       ],
       "Upgrade Now": [
-        "立即升级账户"
+        "立即升级"
       ],
       "Upgrade now": [
         "立即升级账户"
@@ -1069,9 +1040,6 @@
       ],
       "Your desktop app free trial ends in 5 days. ${ upgradeButton }": [
         "您的桌面应用免费试用将在 5 天内结束。 ${ upgradeButton }"
-      ],
-      "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
-        "您的桌面应用免费试用将在 ${ formattedEndDate }结束。 ${ upgradeButton }"
       ]
     },
     "action": {
@@ -1250,9 +1218,6 @@
       ],
       "By leaving now, you will lose your event.": [
         "如果现在退出，该日程将不会被保存。"
-      ],
-      "Please do not close this tab. Some requests are still being processed in the background.": [
-        "请不要关闭此选项卡。一些请求仍在后台处理。"
       ]
     },
     "Apps dropdown": {
@@ -1290,7 +1255,7 @@
     },
     "Attendee role": {
       "Optional": [
-        "非必填"
+        "选填"
       ]
     },
     "Autocomplete": {
@@ -1440,7 +1405,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -1489,9 +1454,6 @@
       ],
       "Payments problem": [
         "支付问题"
-      ],
-      "Sheets problem": [
-        "表格问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -1888,11 +1850,6 @@
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要的对话。"
-      ]
-    },
-    "colon": {
-      ": ": [
-        ": "
       ]
     },
     "color": {
@@ -3033,9 +2990,6 @@
       "Available storage: ${ storageText }": [
         "可用空间：${ storageText }"
       ],
-      "Color-code events to make it easier to organize your day, track your time, and prioritize tasks.": [
-        "对事件进行颜色编码可以让您更轻松地安排一天的日程、追踪您的时间并确定任务的优先顺序。"
-      ],
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
@@ -3044,9 +2998,6 @@
       ],
       "Connect your CRM, website, printers, and more.": [
         "连接您的 CRM、网站、打印机等。"
-      ],
-      "Create a Zoom meeting and add joining details to your event with one click.": [
-        "创建 Zoom 会议并一键添加加入事件的详细信息。"
       ],
       "Create groups you can email with a single address.": [
         "创建可通过单一地址发送电子邮件的群组。"
@@ -3098,9 +3049,6 @@
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "让您即时在活动邀请中添加会议链接。"
-      ],
-      "Loading availability": [
-        "加载可用性"
       ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "正在合并联系人，可能需要几分钟的时间。完成后您就可以关闭此对话框了。"
@@ -3228,7 +3176,7 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "软件缺陷或质量问题"
+        "Bug 或质量问题"
       ],
       "I do not wish to share": [
         "我不希望分享"
@@ -3258,10 +3206,10 @@
         "其他原因（请评论）"
       ],
       "Subscription is too expensive": [
-        "费用过高"
+        "订阅费太高了"
       ],
       "Switching to a different provider": [
-        "打算改用其他邮箱"
+        "改用其他提供商"
       ],
       "Temporary need, may come back in the future": [
         "临时需要退订，以后可能会重新开通"
@@ -3317,12 +3265,6 @@
       "2 TB of storage to share": [
         "2 TB 共享存储空间"
       ],
-      "2 user accounts": [
-        "2 个用户账户"
-      ],
-      "All premium features from your current plan": [
-        "您当前套餐的所有付费版服务器功能"
-      ],
       "Only": [
         "仅"
       ]
@@ -3338,9 +3280,6 @@
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
         "使用 ${ BRAND_NAME } Duo 获得 4 倍存储空间"
-      ],
-      "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "使用 ${ BRAND_NAME } Duo 分享您的套餐"
       ]
     },
     "Duplicate event button tooltip": {
@@ -3487,15 +3426,6 @@
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }，或查看我们的${ statusPageLink }"
       ],
-      "${ list } doesn't have a valid email address": [
-        "部分联系人邮箱地址无效：${ list }"
-      ],
-      "${ list } doesn't have an email address": [
-        "部分联系人缺少邮箱地址：${ list }"
-      ],
-      "${ list } has invalid emails": [
-        "部分群组包含无效的邮箱地址：${ list }"
-      ],
       "${ list } has no contacts": [
         "某些群组没有联系人：${ list }"
       ],
@@ -3592,9 +3522,6 @@
       "Editing billing address is not available at the moment. Please try again later.": [
         "当前无法编辑账单地址，请稍后重试。"
       ],
-      "Email address disabled": [
-        "邮箱地址已停用"
-      ],
       "Email address is required": [
         "邮箱地址必须填写"
       ],
@@ -3642,9 +3569,6 @@
       ],
       "Failed to get original occurrence in series": [
         "无法获取序列中的原始事件"
-      ],
-      "Failed to load OAuth modal.": [
-        "无法加载 OAuth 模式。"
       ],
       "Failed to load subscription data. Please try again later.": [
         "加载订阅数据失败，请稍后重试。"
@@ -3794,7 +3718,7 @@
         "不支持此支付流程"
       ],
       "Please activate your search again": [
-        "请重新开启全文搜索"
+        "请再次激活您的搜索"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
         "请检查您的 ABN 是否已注册跨境增值税"
@@ -3919,9 +3843,6 @@
       "The amount due has changed. Please try again.": [
         "应付金额已更改，请重试。"
       ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "文件夹名称无效，请更改。"
       ],
@@ -3963,9 +3884,6 @@
       ],
       "This label name is not available. Please choose a different name.": [
         "标签名称不可用，请重新填写。"
-      ],
-      "This message may contain some links URL that cannot be properly opened by your current browser.": [
-        "此邮件含有浏览器不能打开的链接."
       ],
       "Trusted keys are not valid for sending": [
         "已信任的密钥对发送无效"
@@ -4079,9 +3997,6 @@
       ],
       "An unexpected error occurred. Import must be restarted.": [
         "出现意外错误，需重新开始导入。"
-      ],
-      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
-        "文件 ${ formattedFilename } 中的日程数已超过 ${ MAX_IMPORT_EVENTS }。"
       ],
       "Your file ${ formattedFilename } has an invalid method and cannot be imported.": [
         "您的文件 ${ formattedFilename } 包含一个无效的 method 属性，无法导入。"
@@ -4519,9 +4434,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font size option": {
@@ -4544,6 +4456,9 @@
     "Form": {
       "Confirm your booking": [
         "请确认您的预约"
+      ],
+      "Log in to confirm": [
+        "登录以确认"
       ]
     },
     "Google Meet": {
@@ -5175,9 +5090,6 @@
       "All (${ totalFoldersCount } label)": [
         "全部（${ totalFoldersCount } 个标签）"
       ],
-      "All participants will get a cancellation email. Which event would you like to delete?": [
-        "所有参与者都会收到取消电子邮件的通知。您想删除哪个事件？"
-      ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "您的所有联系人都将被导入，最多可达 ${ maxContact } 人"
       ],
@@ -5192,9 +5104,6 @@
       ],
       "An invitation will be sent to added participants.": [
         "邀请函将发送至所有已添加的参与者"
-      ],
-      "An invitation will be sent to all participants. Which event would you like to update?": [
-        "邀请函将发给所有参与者。您想更新哪个活动?"
       ],
       "An invitation will be sent to the event participants.": [
         "邀请函将发送至所有的活动参与者"
@@ -5270,9 +5179,6 @@
       ],
       "Calendar side panel": [
         "日历侧边栏"
-      ],
-      "Can't find the events you're looking for? Some events in hidden calendars match your query. To see those results, turn on visibility for ${ hiddenWithItemsCalendarList }.": [
-        "找不到您要找的活动？隐藏日历中的某些事件符合您的查询。要查看这些结果，请打开 ${ hiddenWithItemsCalendarList } 的可见性。"
       ],
       "Cannot create a range across days.": [
         "无法创建跨天的时段"
@@ -5400,9 +5306,6 @@
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy 图标"
       ],
-      "Display events for calendar ${ Name }": [
-        "显示日历事件 ${ Name }"
-      ],
       "Do you remember your password?": [
         "您还记得密码吗？"
       ],
@@ -5503,7 +5406,7 @@
         "更新会议计划失败"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计上限 100 GB，文件数量上限 100,000 个，单文件大小上限 50 GB"
+        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计最多 100 GB，最多 100,000 个文件，单个文件最大 50 GB"
       ],
       "for ${ price }": [
         "仅需 ${ price }"
@@ -5658,9 +5561,6 @@
       "Loading ${ appName }": [
         "正在加载 ${ appName }"
       ],
-      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
-      ],
       "Loading event": [
         "日程加载中"
       ],
@@ -5721,9 +5621,6 @@
       "No appointments available this week": [
         "本周无可用预约"
       ],
-      "No calendar available; please delete the booking page.": [
-        "无可用日历，请删除此预约页面"
-      ],
       "No contacts added yet": [
         "尚未添加联系人"
       ],
@@ -5761,7 +5658,7 @@
         "未连接"
       ],
       "Not on the same day": [
-        "不在同一天"
+        "当天不可预订"
       ],
       "Number of dedicated servers in the organization": [
         "组织中的专用服务器数量"
@@ -5801,9 +5698,6 @@
       ],
       "Other location": [
         "其他位置"
-      ],
-      "Other users within your organization will see your busy slots. No event details are shared.": [
-        "您组织内的其他用户将看到您的繁忙时段。不会共享任何活动详情。"
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "我们的警报以安全为先。若您不认识任何被泄露的信息，则可以安全地忽略这份报告。"
@@ -5913,6 +5807,9 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "只要不选择删除，账户数据恢复信息就会一直保存在此设备上。"
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "将在 ${ remaining } 秒后跳转至登录页面"
+      ],
       "Referral link copied to your clipboard": [
         "邀请链接已复制"
       ],
@@ -5933,9 +5830,6 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "选择向该地址发送邮件的首选格式。"
-      ],
-      "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
-        "请选择要导入的日历。每份日历导入后将在您的账户中对应生成一份新日历，具体日历数量受您账户等级的限制。"
       ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "SEPA 付款目前尚不可用，请稍后再试。"
@@ -6024,9 +5918,6 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "感谢您成为订阅用户，安全浏览即刻开启。"
       ],
-      "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
-      ],
       "The following participants cannot be notified about your changes:": [
         "以下参与者不能收到您的更改通知："
       ],
@@ -6066,8 +5957,14 @@
       "This booking page cannot be edited, the associated calendar is disabled": [
         "无法编辑此预约页面，关联的日历已禁用"
       ],
+      "This booking page no longer exists.": [
+        "此预订页面已不存在。"
+      ],
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "此预约是通过 ${ CALENDAR_APP_NAME } 进行的，它是 ${ BRAND_NAME } 隐私至上产品套件的一部分。"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "此邮箱不属于您当前登录的账户。请 ${ switchAccountButton } 以使用此邮箱。"
       ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "主办方已更新此活动，您想要仅为本次活动更改答复吗？"
@@ -6106,7 +6003,7 @@
         "这段独特的识别码可能会被网站和互联网服务提供商（ISP）利用，将您的地理位置和浏览历史记录与您的设备相关联，从而导致您的隐私信息被追踪。"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "此操作将退出当前登录的所有账户。"
+        "这将使您从当前登录的所有账户中登出。"
       ],
       "To add a new booking page, ask your admin to upgrade your plan.": [
         "要添加新的预约页面，请让您的管理员升级您的计划。"
@@ -6132,11 +6029,11 @@
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "为了帮助您记住密码，我们会要求您定期输入密码，后续提醒频率会逐渐降低。"
       ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "为确保无人冒用他人名义预订，请使用拥有此地址的账户登录。"
+      ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "要给联系人重新签名，我们需要对照您账户中可用的密钥列表来检查每一位联系人。如果找不到匹配项，您的联系人将使用主密钥重新签名。"
-      ],
-      "To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.": [
-        "恢复数据需要重新激活数据创建时使用的通讯录密钥，这意味着您必须持有生成该密钥时的账户密码。"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "开启地址密钥验证前，您需要先信任其若干个公钥，包括您要用于发送邮件的密钥。这样可以防止其密钥被伪造。"
@@ -6148,10 +6045,10 @@
         "存储空间总量"
       ],
       "Total supported domains": [
-        "自有域名总数"
+        "支持的域总数"
       ],
       "Total VPN connections": [
-        "VPN 同时在线设备总数"
+        "VPN连接总数"
       ],
       "Tracking": [
         "追踪中"
@@ -6170,9 +6067,6 @@
       ],
       "Upgrade anytime to bring over the rest": [
         "随时升级以迁移剩余内容"
-      ],
-      "Upgrade now to get premium features, products and storage at a special price": [
-        "现在升级账户可获得更大存储空间、更多功能，还能享受优惠"
       ],
       "Upgrade or clear space anytime to bring over the rest": [
         "随时升级或清理空间以迁移剩余内容"
@@ -6226,7 +6120,7 @@
         "我们使用 3-D Secure 来保护您的付款"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我们将在新的浏览器标签页中重定向至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
+        "我们将在新的浏览器标签页中跳转至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "我们将在新标签页中为您打开 PayPal 完成支付，如果您使用了弹窗屏蔽插件，请将其关闭后再继续。"
@@ -6295,7 +6189,7 @@
         "您想重新获取验证码还是更换验证方式？"
       ],
       "Would you like to receive a new verification code?": [
-        "要重新发送验证码吗？"
+        "要重新获取验证码吗？"
       ],
       "Would you like to update all events in this series?": [
         "您想要更新该系列活动中的所有活动吗？"
@@ -6355,7 +6249,7 @@
         "您最多可保留 ${ MAX_CALENDARS_FREE } 份日历。降级前请删除所有共享日历链接，并移除所有使用您共享的日历的 ${ BRAND_NAME } 用户。"
       ],
       "You can now return to the application to continue": [
-        "您现在可以返回到应用程序以继续"
+        "您现在可以返回应用继续操作"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "您可以开启通知功能，以便在新邮件到达此文件夹时获得提醒。"
@@ -6466,7 +6360,7 @@
         "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的邮箱将只会用于此一次性验证。"
+        "您的邮箱仅用于本次一次性验证。"
       ],
       "Your events will be encrypted and then saved.": [
         "您的文件将被加密并保存。"
@@ -6485,9 +6379,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
-      ],
-      "Your information was found on ${ displayedDate }": [
-        "您的信息在 ${ displayedDate } 找到"
       ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
         "您的网络服务提供商能够监控您的在线活动，有时甚至会出售您的数据，更可能限制您访问特定网站的能力。"
@@ -6514,7 +6405,7 @@
         "您的密码已泄露："
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "您的电话号码将只会用于此一次性验证。"
+        "您的电话号码仅用于本次一次性验证。"
       ],
       "Your physical location is visible and can be used to restrict your access to the internet.": [
         "您的实际地理位置可能被他人获取，进而用于限制您访问互联网。"
@@ -6618,11 +6509,6 @@
     "Info; reshare calendar modal; part 1": {
       "Calendar sharing was disabled following your recent password reset.": [
         "日历共享在您上次密码重置后被禁用。"
-      ]
-    },
-    "Info; reshare calendar modal; part 2": {
-      "You can reshare your calendars in settings.": [
-        "您可以在设置中重新共享您的日历。"
       ]
     },
     "Information about why calendar event cannot be saved": {
@@ -6768,7 +6654,7 @@
         "添加图像网址"
       ],
       "Add notice period": [
-        "添加提醒时间"
+        "添加提前预约时间"
       ],
       "Add to group": [
         "添加至群组"
@@ -6858,7 +6744,7 @@
         "客户端版本"
       ],
       "Code is 6 digits without spaces": [
-        "验证码是无空格的六位数"
+        "验证码为 6 位数字，不含空格"
       ],
       "Color": [
         "颜色"
@@ -6891,7 +6777,7 @@
         "随时复制链接或在此处管理您的页面"
       ],
       "Could you please let us know which provider?": [
-        "您能告诉我们是哪一款邮箱吗？"
+        "请告知我们是哪一个提供商？"
       ],
       "Could you please specify which streaming service?": [
         "您能具体说明是哪家视频平台吗？"
@@ -7055,9 +6941,6 @@
       "Last name": [
         "姓"
       ],
-      "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
-        "若您有任何日程冲突、会迟到或无法等待的活动，请让其他人了解。"
-      ],
       "Let our AI help with this request": [
         "让我们的 AI 协助处理此请求"
       ],
@@ -7200,7 +7083,7 @@
         "通过可发送给任何人的预订页面，安全地分享您日程的部分内容。"
       ],
       "Show others when I'm busy": [
-        "向他人展示我忙碌的时间"
+        "显示忙碌"
       ],
       "Show week numbers": [
         "显示周数"
@@ -7392,13 +7275,13 @@
     },
     "Limit of calendars reached": {
       "To add a new calendar, remove an existing one.": [
-        "需要先删除一份现有日历才能添加新日历。"
+        "要添加新日历，请删除现有日历。"
       ],
       "To add a new calendar, remove another calendar or upgrade your ${ BRAND_NAME } plan to a ${ MAIL_SHORT_APP_NAME } paid plan.": [
-        "如需继续添加日历，请先删除一份现有日历，或开通付费 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 账户。"
+        "若要添加新日历，请删除另一个日历或将您的 ${ BRAND_NAME } 计划升级到 ${ MAIL_SHORT_APP_NAME } 付费计划。"
       ],
       "You've reached the maximum number of calendars available in your plan.": [
-        "您的日历数量已达到当前账户等级的上限。"
+        "您已达到计划中可用日历的最大数量。"
       ]
     },
     "Link": {
@@ -7527,9 +7410,6 @@
       "Almost there": [
         "即将准备就绪"
       ],
-      "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
-        "已创建的日历数量: ${ createdCalendarCount } / ${ calendarsToBeCreated }"
-      ],
       "Connecting to your email provider": [
         "正在连接到您的邮件提供商"
       ],
@@ -7612,25 +7492,25 @@
         "包含："
       ],
       "Limited image generation": [
-        "有限的图像生成"
+        "图像生成次数有限"
       ],
       "Limited messages and chat history": [
-        "有限的消息和聊天记录"
+        "消息和聊天记录数量有限"
       ],
       "Limited Skills, Projects, and scheduled tasks": [
-        "有限的技能、项目和计划任务"
+        "技能、项目和计划任务数量有限"
       ],
       "Maximum image generation": [
-        "图像生成数量上限最高"
+        "图像生成次数最多"
       ],
       "Maximum Skills and Projects": [
-        "技能与项目数量上限最高"
+        "技能和项目数量最多"
       ],
       "More image generation": [
         "更多图像生成"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "更多的技能、项目和计划任务"
+        "更多技能、项目和计划任务"
       ],
       "More usage": [
         "更多用量"
@@ -7649,16 +7529,16 @@
     },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ itemsToImportCount } 文件夹中导入所有邮件并将它们标记为"
       ],
       "Import all messages from ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ itemsToImportCount } 标签中导入所有消息并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ selectedItemsToImportCount }/${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 文件夹导入所有来自 ${ itemsToImportCount } 的所有邮件并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ selectedItemsToImportCount }/${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 标签中导入所有来自 ${ itemsToImportCount } 标签的消息并将它们标记为"
       ]
     },
     "mail_signup_2024: Info": {
@@ -7808,9 +7688,6 @@
       ]
     },
     "Modal title": {
-      "Add public holidays": [
-        "添加公众假期"
-      ],
       "Cannot add more calendars": [
         "无法添加更多日历"
       ],
@@ -8211,7 +8088,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "Double hop"
+        "双向连接"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -8244,7 +8121,7 @@
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、 ${ CALENDAR_SHORT_APP_NAME }和 ${ DRIVE_SHORT_APP_NAME } 的免费功能"
       ],
       "Fully refundable for 30 days": [
-        "30 天内无理由全额退款"
+        "支持 30 天无条件全额退款"
       ],
       "GDPR data processing agreement": [
         "GDPR 数据处理协议"
@@ -8304,7 +8181,7 @@
         "优先享受客服"
       ],
       "Priority support & live chat": [
-        "优先与客服实时沟通"
+        "优先客服支持与实时在线聊天"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
         "私人 AI 聊天 (${ LUMO_APP_NAME })"
@@ -8361,7 +8238,7 @@
         "代替用户登录"
       ],
       "SMTP submission": [
-        "SMTP 投递邮件"
+        "提交 SMTP"
       ],
       "Split tunneling (Android and Windows)": [
         "线路分离（支持 Android 与 Windows）"
@@ -8382,7 +8259,7 @@
         "经 Tor 连接 VPN"
       ],
       "Two-factor authentication": [
-        "双重验证"
+        "双因素身份验证"
       ],
       "Unlimited devices": [
         "无设备数量限制"
@@ -9519,7 +9396,7 @@
         "计费国家/地区"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Card number": [
         "卡号"
@@ -9567,7 +9444,7 @@
         "使用 ${ IDEAL_WERO_BRAND_NAME } 付款"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "您需要提供付款方式，以便试用期结束后激活订阅。"
+        "您需要提供支付方式，以便试用期结束后激活订阅。"
       ],
       "Plan switch is incompatible for the following reasons:": [
         "套餐切换不兼容，原因如下："
@@ -9642,10 +9519,10 @@
         "您已订阅此套餐，您可以在 ${ subscriptionPlatform } 上更改您的订阅。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
-        "您即将被重定向至 PayPal 以验证付款。"
+        "您即将跳转至 PayPal 验证您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "您即将被重定向以验证付款"
+        "您即将跳转以验证您的付款。"
       ],
       "Your payment is still being processed": [
         "您的付款正在处理中"
@@ -9698,7 +9575,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "积分将添加到账户余额"
+        "抵扣金将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -9892,9 +9769,6 @@
       ],
       "Image URL": [
         "图像地址"
-      ],
-      "Indexing...": [
-        "索引中..."
       ],
       "Last name": [
         "姓"
@@ -10121,7 +9995,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -10133,7 +10007,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取积分。"
+        "邀请朋友，获取抵扣金。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -10151,10 +10025,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取积分"
+        "开始赚取抵扣金"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 积分！"
+        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -10236,9 +10110,6 @@
       ]
     },
     "Select search results": {
-      "Check your spelling or select a country from the list.": [
-        "检查拼写或从列表中选择一个国家/地区。"
-      ],
       "No results found": [
         "未找到结果"
       ]
@@ -10330,11 +10201,6 @@
     "session_recovery:cancellation:title": {
       "Cancel password reset?": [
         "取消密码重置？"
-      ]
-    },
-    "session_recovery:cancelled:info": {
-      "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
-        "密码重置请求已取消 (${ user.Email })。如果您未发出此请求，则为 ${ changePasswordLink }。"
       ]
     },
     "session_recovery:cancelled:link": {
@@ -10490,9 +10356,6 @@
       ],
       "Don't show this offer again": [
         "不再显示此活动"
-      ],
-      "Special offer": [
-        "限时特惠"
       ]
     },
     "specialoffer: Action, Unlimited is a plan name": {
@@ -10515,9 +10378,6 @@
       ]
     },
     "specialoffer: Deal details": {
-      "All paid Mail and Calendar features": [
-        "享受 Mail 与 Calendar 的所有付费功能"
-      ],
       "High speed VPN": [
         "高速 VPN"
       ],
@@ -10535,9 +10395,6 @@
       ],
       "Secure cloud storage": [
         "安全的云存储"
-      ],
-      "Secure streaming": [
-        "安全看视频"
       ]
     },
     "specialoffer: Footer": {
@@ -10558,9 +10415,6 @@
       "Get unlimited aliases": [
         "获取无限量邮箱别名"
       ],
-      "Go to subscription plans": [
-        "查看账户等级"
-      ],
       "Guard against threats": [
         "防范威胁"
       ],
@@ -10572,9 +10426,6 @@
       ],
       "Unblock streaming content": [
         "解锁流媒体内容"
-      ],
-      "Upgrade": [
-        "升级账户"
       ],
       "Upgrade for ${ pricingTitle }": [
         "升级仅需 ${ pricingTitle }"
@@ -10665,9 +10516,6 @@
       "${ MEET_APP_NAME } is here!": [
         "${ MEET_APP_NAME } 现已推出！"
       ],
-      "Color-code your calendar to better organize your day, track your time, and more.": [
-        "对日历进行颜色编码，以便更好地安排您的日程、跟踪您的时间等等。"
-      ],
       "Custom event colors": [
         "自定义事件颜色"
       ],
@@ -10676,9 +10524,6 @@
       ],
       "Seamlessly create and add video meeting links to your events.": [
         "无缝创建并添加视频会议链接至您的活动。"
-      ],
-      "Video conferencing is here!": [
-        "视频会议就在这里！"
       ]
     },
     "sso": {
@@ -10890,9 +10735,6 @@
       ],
       "${ planMaxSpace } total storage": [
         "${ planMaxSpace } 总存储空间"
-      ],
-      "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } 包含 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME } 的所有高级功能，内置全方位隐私保护，您可以放心使用，无需担心数据与身份安全受到任何威胁。"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } 为您提供所有应用程序、所有功能、新版本的早期访问权限，以及控制数据及其安全性所需的一切。"
@@ -11292,9 +11134,6 @@
       "Fingerprint copied to clipboard": [
         "指纹已复制到剪贴板"
       ],
-      "Finish Zoom authentication to save event": [
-        "完成 Zoom 身份验证以保存活动"
-      ],
       "Future events deleted": [
         "未来事件已删除"
       ],
@@ -11576,9 +11415,6 @@
       "Add participants": [
         "添加成员"
       ],
-      "Add some color to your day": [
-        "为你的一天增添一些色彩"
-      ],
       "Add to ${ groupCount } group": [
         "添加到 ${ groupCount } 个群组"
       ],
@@ -11813,9 +11649,6 @@
       "Enable advanced account protection": [
         "启用高级账户保护"
       ],
-      "Encrypted event": [
-        "加密的事件"
-      ],
       "Enhance security with 2FA": [
         "通过 2FA 增强安全性"
       ],
@@ -11847,7 +11680,7 @@
         "导出联系人"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
       ],
       "Get more from your VPN": [
         "从您的 VPN 获取更多信息"
@@ -12200,9 +12033,6 @@
       "Update recurring event": [
         "更新周期性活动"
       ],
-      "Upgrade complete!": [
-        "升级完成！"
-      ],
       "Upgrade to ${ planName }": [
         "升级至 ${ planName }"
       ],
@@ -12234,7 +12064,7 @@
         "正在验证您的银行卡..."
       ],
       "Verifying your payment...": [
-        "正在确认支付..."
+        "验证您的支付……"
       ],
       "VPN explained": [
         "VPN 原理解析"
@@ -12253,9 +12083,6 @@
       ],
       "We've locked some calendars to protect your data": [
         "为保护您的数据，我们已锁定一些日历"
-      ],
-      "We've locked your calendars to protect your data": [
-        "为保护您的数据，我们已锁定您的日历"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "欢迎使用 ${ BRAND_NAME } 商业版"
@@ -12365,9 +12192,6 @@
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "根据系统设置自动调整日间或夜间模式。"
       ],
-      "Change start date to unselect": [
-        "将开始日期更改为取消选择"
-      ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
         "创建恢复短语，以便在忘记密码时恢复您的数据。"
       ],
@@ -12470,9 +12294,6 @@
     "Tooltip; share calendar modal ": {
       "Shared end-to-end encrypted": [
         "共享已经过端到端加密"
-      ],
-      "Shared end-to-end encrypted with verified contact": [
-        "与经过验证的联系人端对端加密共享"
       ]
     },
     "Tor out of date": {
@@ -12566,9 +12387,6 @@
       ]
     },
     "View event button tooltip": {
-      "Navigate to event": [
-        "浏览至事件"
-      ],
       "Open in a new tab": [
         "在新标签页中打开"
       ]
@@ -12599,7 +12417,7 @@
         "Hide-my-email 别名"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "新增 ${ BRAND_NAME } 服务，无需额外付费"

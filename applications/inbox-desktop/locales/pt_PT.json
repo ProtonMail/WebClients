@@ -17,19 +17,19 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Reiniciar e analisar agora\" irá reiniciar a aplicação imediatamente e registar o desempenho do arranque.\n\n\"Analisar no próximo arranque\" irá registar o desempenho na próxima vez que abrir a aplicação. Utilize esta opção para medir a velocidade de arranque após reiniciar o sistema."
+        "«Reiniciar e analisar agora» irá reiniciar a aplicação imediatamente e registar o desempenho do arranque.\n\n«Analisar no próximo arranque» irá registar o desempenho na próxima vez que abrir a aplicação. Utilize esta opção para medir a velocidade de arranque após reiniciar o sistema."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Sobre o ${ MAIL_APP_NAME }"
       ],
       "Actual Size": [
-        "Tamanho atual"
+        "Tamanho real"
       ],
       "Cancel": [
         "Cancelar"
       ],
       "Check spelling while typing": [
-        "Verificar a ortografia ao digitar"
+        "Verificar a ortografia ao escrever"
       ],
       "Clear application data": [
         "Limpar dados da aplicação"
@@ -53,7 +53,7 @@
         "Desativar"
       ],
       "Disable Hardware Acceleration": [
-        "Desativar aceleração pelo equipamento"
+        "Desativar aceleração de hardware"
       ],
       "Enable": [
         "Ativar"
@@ -65,10 +65,13 @@
         "Ativar registos de diagnóstico do motor Chromium."
       ],
       "Enable Hardware Acceleration": [
-        "Ativar aceleração pelo equipamento"
+        "Ativar aceleração de hardware"
       ],
       "Force Reload": [
-        "Forçar recarregar"
+        "Recarregar à força"
+      ],
+      "Help and feedback": [
+        "Ajuda e comentários"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "Ocultar o ${ MAIL_APP_NAME }"
@@ -78,6 +81,9 @@
       ],
       "Minimize": [
         "Minimizar"
+      ],
+      "OK": [
+        "OK"
       ],
       "Paste": [
         "Colar"
@@ -112,6 +118,9 @@
       "Select All": [
         "Selecionar tudo"
       ],
+      "Set as default email app": [
+        "Definir como aplicação de e-mail predefinida"
+      ],
       "Show All": [
         "Mostrar tudo"
       ],
@@ -119,7 +128,7 @@
         "Mostrar os registos"
       ],
       "Speech": [
-        "Comando de voz"
+        "Fala"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "Iniciar o ${ MAIL_APP_NAME } no início de sessão"
@@ -148,11 +157,14 @@
       "Uninstall ${ MAIL_APP_NAME }": [
         "Desinstalar o ${ MAIL_APP_NAME }"
       ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Versão ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
+      ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Quando a aceleração pelo equipamento está ativada, a aplicação utiliza o hardware gráfico dedicado do seu dispositivo para a composição visual. Isto pode causar problemas de compatibilidade em alguns sistemas."
+        "Quando a aceleração de hardware está ativada, a aplicação utiliza o hardware gráfico dedicado do seu dispositivo para a renderização. Isto pode causar problemas de compatibilidade em alguns sistemas."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
-        "Sem a aceleração pelo equipamento, a aplicação utiliza a composição por software em vez da sua placa gráfica. Poderá notar animações mais lentas e uma maior utilização da CPU."
+        "Sem aceleração de hardware, a aplicação utiliza a renderização por software em vez da sua placa gráfica. Poderá notar animações mais lentas e uma maior utilização da CPU."
       ],
       "Zoom": [
         "Ampliar"
@@ -166,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Desativar aceleração pelo equipamento"
+        "Desativar aceleração de hardware"
       ],
       "Enable Hardware Acceleration": [
-        "Ativar aceleração pelo equipamento"
+        "Ativar aceleração de hardware"
       ],
       "Services": [
         "Serviços"
@@ -189,7 +201,7 @@
         "Guardar a imagem como…"
       ],
       "Speech": [
-        "Comando de voz"
+        "Fala"
       ],
       "Start Speaking": [
         "Começar a falar"
@@ -234,10 +246,10 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "Não foi possível estabelecer a conexão."
+        "Não foi possível estabelecer ligação."
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Verifique a sua conexão de internet ou configurações de rede. Se o problema persistir, entre em contato com o apoio ao cliente."
+        "Verifique a ligação à internet ou as definições de rede. Se o problema persistir, contacte o apoio ao cliente."
       ],
       "Try again": [
         "Tentar novamente"
@@ -255,6 +267,9 @@
       "File": [
         "Ficheiro"
       ],
+      "Help": [
+        "Ajuda"
+      ],
       "View": [
         "Ver"
       ],
@@ -262,15 +277,20 @@
         "Janela"
       ]
     },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "Acerca do ${ MAIL_APP_NAME }"
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
         "As alterações efetuadas podem não ser guardadas."
       ],
       "Leave": [
-        "Deixar"
+        "Sair"
       ],
       "Leave page?": [
-        "Deixar a página?"
+        "Sair da página?"
       ],
       "Stay": [
         "Permanecer"

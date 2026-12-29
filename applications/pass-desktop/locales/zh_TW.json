@@ -6,22 +6,22 @@
   "contexts": {
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "偵測到 ${ name } 及 ${ remainingCount } 個其他潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳情並採取行動。${ link }"
+        "偵測到 ${ name } 及其它 ${ remainingCount } 個潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料並採取行動。${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "偵測到 ${ name } 及 1 個其他潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳情並採取行動。${ link }"
+        "偵測到 ${ name } 及其它 1 個潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料並採取行動。${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "偵測到 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳情並採取行動。${ link }"
+        "偵測到 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料並採取行動。${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "偵測到來自 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳情並採取行動。${ link }"
+        "偵測到來自 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料並採取行動。${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "偵測到來自 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳情。${ link }"
+        "偵測到來自 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的資料在最少一次的資料外洩之中被發現。開啟 ${ DARK_WEB_MONITORING_NAME } 來瀏覽詳細資料及採取行動。 ${ link }"
+        "您的資訊已出現在至少一次資料外洩中。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料並採取行動。${ link }"
       ]
     },
     "Action": {
@@ -47,10 +47,10 @@
         "加入帳號"
       ],
       "Add address": [
-        "加入電郵位址"
+        "加入位址"
       ],
       "Add current URL": [
-        "添加目前的網址"
+        "新增目前的網址"
       ],
       "Add custom domain": [
         "新增自訂網域"
@@ -65,13 +65,13 @@
         "新增轉寄電子郵件信箱"
       ],
       "Add mailbox": [
-        "新增電郵信箱"
+        "新增電子郵件信箱"
       ],
       "Add more": [
         "加入更多"
       ],
       "Add new item": [
-        "新增內容"
+        "新增項目"
       ],
       "Add section": [
         "加入區塊"
@@ -121,8 +121,14 @@
       "Bulk restore items from trash": [
         "批次從垃圾桶還原項目"
       ],
+      "Bulk select items": [
+        "批次選取項目"
+      ],
       "Cancel": [
         "取消"
+      ],
+      "Cancel bulk selection": [
+        "取消批次選取"
       ],
       "Cancel email change": [
         "取消變更電子郵件"
@@ -131,13 +137,13 @@
         "變更"
       ],
       "Change email": [
-        "更換電子郵件"
+        "變更電子郵件"
       ],
       "Check DNS": [
         "檢查 DNS"
       ],
       "Check settings": [
-        "檢查設定值"
+        "檢查設定"
       ],
       "Choose a file or drag it here": [
         "選擇檔案或拖曳到此處"
@@ -145,8 +151,14 @@
       "Clear": [
         "清除"
       ],
+      "Clear item type filter": [
+        "清除項目類型篩選條件"
+      ],
       "Clear search": [
         "清除搜尋"
+      ],
+      "Clear sort filter": [
+        "清除排序篩選條件"
       ],
       "Close": [
         "關閉"
@@ -159,6 +171,9 @@
       ],
       "Collapse": [
         "收合"
+      ],
+      "Collapse Pass Monitor alerts": [
+        "收合 Pass Monitor 警示"
       ],
       "Confirm": [
         "確認"
@@ -212,7 +227,7 @@
         "複製安全代碼"
       ],
       "Copy to clipboard": [
-        "複製到剪貼板"
+        "複製到剪貼簿"
       ],
       "Copy token": [
         "複製權杖"
@@ -224,40 +239,40 @@
         "創建"
       ],
       "Create a ${ BRAND_NAME } account": [
-        "創建一個${ BRAND_NAME } 帳號"
+        "建立 ${ BRAND_NAME } 帳號"
       ],
       "Create a new vault": [
-        "新建加密檔案庫"
+        "建立新的保管庫"
       ],
       "Create alias": [
-        "創建別名"
+        "建立別名"
       ],
       "Create card": [
-        "創建一個卡片"
+        "建立卡片"
       ],
       "Create contact": [
-        "創建聯絡人"
+        "建立聯絡人"
       ],
       "Create folder": [
-        "新建資料夾"
+        "建立資料夾"
       ],
       "Create identity": [
-        "創建新身份"
+        "建立身分"
       ],
       "Create item": [
-        "新增"
+        "新增項目"
       ],
       "Create login": [
-        "創建登入"
+        "建立登入"
       ],
       "Create new folder": [
-        "創建新資料夾"
+        "建立新資料夾"
       ],
       "Create new items": [
         "建立新項目"
       ],
       "Create note": [
-        "創建備註"
+        "建立備註"
       ],
       "Create token": [
         "建立權杖"
@@ -266,7 +281,7 @@
         "新增保管庫"
       ],
       "Creating vault": [
-        "新建保管庫"
+        "新增保管庫中"
       ],
       "Custom section": [
         "自訂區段"
@@ -284,10 +299,10 @@
         "全部刪除"
       ],
       "Delete it, I will never need it": [
-        "刪除，我將不再使用"
+        "刪除，我永遠不需要它"
       ],
       "Delete mailbox": [
-        "刪除電郵信箱"
+        "刪除電子郵件信箱"
       ],
       "Delete password": [
         "刪除密碼"
@@ -311,10 +326,13 @@
         "停用此別名以停止接收傳送至此別名的電子郵件"
       ],
       "Discard": [
-        "放棄"
+        "捨棄"
       ],
       "Dismiss": [
-        "忽略"
+        "關閉"
+      ],
+      "Dismiss notification": [
+        "關閉通知"
       ],
       "Do not show again": [
         "不再顯示"
@@ -331,6 +349,9 @@
       "Done": [
         "完成"
       ],
+      "Download for Linux": [
+        "下載 Linux 版"
+      ],
       "Download for macOS": [
         "下載 macOS 版"
       ],
@@ -338,10 +359,10 @@
         "下載 Windows 版"
       ],
       "Download this CSV template": [
-        "下載此CSV模板"
+        "下載此 CSV 範本"
       ],
       "Duplicate": [
-        "再製"
+        "複製"
       ],
       "Edit": [
         "編輯"
@@ -350,7 +371,7 @@
         "編輯保管庫"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
-        "啟用${ DARK_WEB_MONITORING_NAME }"
+        "啟用 ${ DARK_WEB_MONITORING_NAME }"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "啟用此別名以接收傳送至此別名的電子郵件"
@@ -361,17 +382,20 @@
       "Expand": [
         "展開"
       ],
+      "Expand Pass Monitor alerts": [
+        "展開 Pass Monitor 警示"
+      ],
       "Export": [
         "匯出"
       ],
       "Fill password": [
-        "填寫密碼"
+        "填入密碼"
       ],
       "Generate alias": [
-        "生成別名"
+        "產生別名"
       ],
       "Generate password": [
-        "生成密碼"
+        "產生密碼"
       ],
       "Generate secure link": [
         "產生安全連結"
@@ -380,7 +404,7 @@
         "已生成的密碼"
       ],
       "Generating secure link...": [
-        "正在產生安全連結……"
+        "正在產生安全連結…"
       ],
       "Get ${ PASS_APP_NAME }": [
         "取得 ${ PASS_APP_NAME }"
@@ -392,13 +416,16 @@
         "取得手機應用程式"
       ],
       "Get Pass Plus": [
-        "取得Pass Plus"
+        "取得 Pass Plus"
       ],
       "Get Started": [
-        "入門指南"
+        "開始使用"
       ],
       "Go back": [
-        "倒退"
+        "返回"
+      ],
+      "Go to today": [
+        "前往今天"
       ],
       "Got it": [
         "了解"
@@ -406,14 +433,17 @@
       "Hide": [
         "隱藏"
       ],
+      "Hide passwords": [
+        "隱藏密碼"
+      ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
-        "如何從${ PROVIDER_INFO_MAP[form.values.provider].title }匯出資料?"
+        "如何從 ${ PROVIDER_INFO_MAP[form.values.provider].title } 匯出資料？"
       ],
       "How to update ${ PASS_APP_NAME } on Linux": [
         "如何在 Linux 上更新 ${ PASS_APP_NAME }"
       ],
       "How to use ${ PASS_APP_NAME }": [
-        "如何使用${ PASS_APP_NAME }"
+        "如何使用 ${ PASS_APP_NAME }"
       ],
       "Ignore": [
         "忽略"
@@ -425,10 +455,10 @@
         "正在匯入"
       ],
       "Include in monitoring": [
-        "於監控中"
+        "納入監控"
       ],
       "Install extension": [
-        "安裝擴充套件"
+        "安裝延伸功能"
       ],
       "Invite more...": [
         "邀請更多…"
@@ -443,7 +473,7 @@
         "加入共享的保管庫"
       ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "Leave": [
         "離開"
@@ -455,16 +485,16 @@
         "已複製連結到剪貼簿"
       ],
       "Link expires after": [
-        "連結過期時間於"
+        "連結過期時間"
       ],
       "Load more": [
         "載入更多"
       ],
       "Lock ${ PASS_APP_NAME }": [
-        "鎖定${ PASS_APP_NAME }"
+        "鎖定 ${ PASS_APP_NAME }"
       ],
       "Lock extension": [
-        "鎖定擴充"
+        "鎖定延伸功能"
       ],
       "Make admin": [
         "設為管理員"
@@ -509,7 +539,10 @@
         "移動"
       ],
       "Move all items": [
-        "移動所有物品"
+        "移動所有項目"
+      ],
+      "Move folder": [
+        "移動資料夾"
       ],
       "Move to": [
         "移至"
@@ -520,11 +553,14 @@
       "Move to Trash": [
         "移至垃圾桶"
       ],
+      "Multiple select": [
+        "多選"
+      ],
       "New token": [
         "新權杖"
       ],
       "Next": [
-        "下一個"
+        "下一步"
       ],
       "Next month": [
         "下個月"
@@ -539,10 +575,19 @@
         "現在不要"
       ],
       "OK": [
-        "好"
+        "確定"
+      ],
+      "Open item": [
+        "開啟項目"
       ],
       "Open navigation": [
         "開啟導覽"
+      ],
+      "Open platform selection dropdown": [
+        "開啟平台選擇下拉選單"
+      ],
+      "Open the browser again": [
+        "重新開啟瀏覽器"
       ],
       "Organize vaults": [
         "整理保管庫"
@@ -557,10 +602,10 @@
         "暫停監控"
       ],
       "Pay once": [
-        "一次性支付"
+        "一次付款"
       ],
       "Pin item": [
-        "固定物品"
+        "釘選項目"
       ],
       "Please retry": [
         "請重新嘗試"
@@ -584,13 +629,13 @@
         "重新整理此頁面"
       ],
       "Regenerate": [
-        "重新生成"
+        "重新產生"
       ],
       "Reject": [
-        "婉拒"
+        "拒絕"
       ],
       "Reject invitation": [
-        "婉拒邀請"
+        "拒絕邀請"
       ],
       "Reload": [
         "重新載入"
@@ -604,11 +649,17 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "移除所有過期的連結 (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "移除到期日"
+      ],
       "Remove link": [
         "移除連結"
       ],
       "Remove member": [
         "移除成員"
+      ],
+      "Remove passkey": [
+        "移除通行密鑰"
       ],
       "Rename": [
         "重新命名"
@@ -620,13 +671,16 @@
         "重新傳送驗證碼"
       ],
       "Resend code (in ${ remaining }s)": [
-        "重新寄送代碼(於${ remaining }秒)"
+        "重新寄送代碼（${ remaining } 秒後）"
       ],
       "Resend invitation": [
-        "重新發送邀請"
+        "重新傳送邀請"
       ],
       "Reset": [
         "重設"
+      ],
+      "Reset filters": [
+        "重設篩選條件"
       ],
       "Reset history": [
         "重設歷史記錄"
@@ -647,19 +701,22 @@
         "重試"
       ],
       "Right click and download this CSV": [
-        "點擊右鍵並下載此 CSV"
+        "按右鍵並下載此 CSV"
       ],
       "Save": [
         "儲存"
       ],
       "Saving": [
-        "儲存中..."
+        "儲存中…"
+      ],
+      "Scan QR code from the current page": [
+        "掃描目前頁面上的 QR Code"
       ],
       "Section name": [
         "區塊名稱"
       ],
       "Secure links": [
-        "安全加密連結"
+        "安全連結"
       ],
       "See all": [
         "查看全部"
@@ -668,37 +725,40 @@
         "檢視成員"
       ],
       "Send email": [
-        "發送電郵"
+        "傳送電子郵件"
       ],
       "Send invite": [
-        "寄送邀請"
+        "傳送邀請"
       ],
       "Set access level": [
         "設定存取層級"
+      ],
+      "Set expiration": [
+        "設定到期時間"
       ],
       "Set expiration time": [
         "設定到期時間"
       ],
       "Set extra password": [
-        "設定第二密碼"
+        "設定額外密碼"
       ],
       "Set up offline access": [
         "設定離線存取"
       ],
       "Setup 2FA": [
-        "設定兩步驟驗證"
+        "設定雙重驗證"
       ],
       "Share": [
-        "分享"
+        "共享"
       ],
       "Share item": [
-        "分享項目"
+        "共享項目"
       ],
       "Share secure link": [
         "共享安全連結"
       ],
       "Share vault": [
-        "分享保險庫"
+        "共享保管庫"
       ],
       "Show": [
         "顯示"
@@ -718,6 +778,12 @@
       "Show more": [
         "顯示更多"
       ],
+      "Show passwords": [
+        "顯示密碼"
+      ],
+      "Sign in in the app instead": [
+        "改為在應用程式內登入"
+      ],
       "Sign in with ${ BRAND_NAME }": [
         "使用 ${ BRAND_NAME } 登入"
       ],
@@ -731,13 +797,16 @@
         "有人在 ${ PASS_APP_NAME } 上與您共享了一個項目。"
       ],
       "Start from scratch": [
-        "從空白檔建立"
+        "從頭開始"
       ],
       "Submit": [
         "送出"
       ],
       "Submitting report...": [
         "正在送出報告..."
+      ],
+      "Switch vault": [
+        "切換保管庫"
       ],
       "Sync alias": [
         "同步別名"
@@ -746,7 +815,10 @@
         "同步別名"
       ],
       "To mailbox": [
-        "至電郵信箱"
+        "至電子郵件信箱"
+      ],
+      "Toggle section": [
+        "切換區段"
       ],
       "Transfer aliases": [
         "移轉別名"
@@ -767,13 +839,13 @@
         "重試。"
       ],
       "Try for free": [
-        "免費滿意體驗"
+        "免費試用"
       ],
       "Unblock contact": [
         "解除封鎖聯絡人"
       ],
       "Understood, I will never need it": [
-        "了解，我將不再需要這些項目"
+        "瞭解，我永遠不需要這些項目"
       ],
       "Unlock": [
         "解鎖"
@@ -782,7 +854,7 @@
         "使用密碼離線解鎖"
       ],
       "Unpin item": [
-        "取消固定項目"
+        "取消釘選項目"
       ],
       "Update": [
         "更新"
@@ -794,7 +866,7 @@
         "立即升級"
       ],
       "Upgrade now to share with more people": [
-        "立即升級即可分享給更多人"
+        "立即升級即可與更多人共享"
       ],
       "Use ${ label } theme": [
         "使用 ${ label } 布景主題"
@@ -809,19 +881,19 @@
         "檢視代理活動"
       ],
       "View details": [
-        "詳情查看"
+        "檢視詳細資料"
       ],
       "View history": [
         "查看歷史"
       ],
       "View item history": [
-        "歷史記錄"
+        "檢視項目歷史記錄"
       ],
       "View older history": [
         "查看較舊的歷史"
       ],
       "With other ${ BRAND_NAME } users": [
-        "與其他 ${ BRAND_NAME } 用戶共用"
+        "與其他 ${ BRAND_NAME } 使用者"
       ],
       "Write us on X/Twitter": [
         "在 X/Twitter 上寫信給我們"
@@ -830,7 +902,7 @@
         "是"
       ],
       "Your password manager is not here? Request it.": [
-        "找不到您使用的密碼管理器？歡迎告訴我們"
+        "您的密碼管理程式不在這裡？要求新增。"
       ]
     },
     "Activity": {
@@ -853,6 +925,16 @@
         "保管庫"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } 桌面應用程式"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "將多個項目移至其它保管庫會消除其安全連結。"
+      ]
+    },
     "Button": {
       "More info": [
         "更多資訊"
@@ -872,11 +954,17 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "還有 ${ count } 個"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } 可透過 ${ unlimited } 使用。升級即可立即存取。"
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } 隨付費方案提供。立即升級以取得存取權限。"
+        "${ DARK_WEB_MONITORING_NAME } 可透過付費方案使用。立即升級以取得存取權限。"
       ],
       "${ total } other login uses the same password": [
-        "有 ${ total } 個其他登入使用相同的密碼"
+        "有 ${ total } 個其它登入使用相同的密碼"
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
         "雙重驗證為您的登入資訊增添了另一層防護。${ PASS_APP_NAME } 透過儲存並自動填入您的雙重驗證代碼，讓雙重驗證變得更加簡單。"
@@ -885,31 +973,43 @@
         "將以下 CNAME DNS 記錄新增至您的網域。"
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "將以下 MX DNS 記錄新增至您的網域。請注意，目標地址末尾有一個點 (.)。如果您的網域註冊服務商不允許此末尾的點，請在新增 DNS 記錄時將其移除。"
+        "將以下 MX DNS 記錄新增至您的網域。請注意，目標位址末尾有一個點 (.)。如果您的網域註冊服務商不允許此末尾的點，請在新增 DNS 記錄時將其移除。"
       ],
       "Add the following TXT DNS record to your domain.": [
         "將以下 TXT DNS 記錄新增至您的網域。"
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
-        "電子郵件別名就像電子郵件地址，但減少垃圾郵件及保持隱藏您真實電子郵件地址及身分。"
+        "電子郵件別名就像電子郵件地址，但能減少垃圾郵件，並讓您實際的電子郵件地址及身分保持隱藏。"
+      ],
+      "Change these passwords immediately": [
+        "請立即變更這些密碼"
       ],
       "Change your passwords": [
-        "更改您的密碼"
+        "更改密碼"
+      ],
+      "Check if you're reusing passwords": [
+        "檢查您是否重複使用密碼"
+      ],
+      "Check if your passwords have been exposed": [
+        "檢查您的密碼是否已外洩"
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
+        "正在檢查 ${ compromised.progress.completed } / ${ compromised.progress.total }"
       ],
       "Create unique passwords": [
-        "建立獨立的密碼"
+        "建立不重複的密碼"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
         "DKIM ${ WIKIPEDIA_LINK_DKIM } 是一種電子郵件驗證方法，旨在避免電子郵件身分冒充。強烈建議設定 DKIM，以減少您的電子郵件最終進入收件者垃圾郵件資料夾的機率。"
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC } 旨在保護網域免受未經授權的使用，這通常稱為電子郵件詐騙。DMARC 政策圍繞 SPF 和 DKIM 建構，它會告知接收的電郵伺服器，如果這些驗證方法都沒有通過時應採取的動作。"
+        "DMARC ${ WIKIPEDIA_LINK_DMARC } 旨在保護網域免受未經授權的使用，這通常稱為電子郵件身分冒充。DMARC 政策圍繞 SPF 和 DKIM 建構，它會告知接收的電子郵件伺服器，如果這些驗證方法都沒有通過時應採取的動作。"
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "如果您的電子郵件、密碼或其他個人資料外洩，將會收到通知。"
       ],
       "If you are using a subdomain, e.g. ${ subdomainExample }, you need to use ${ dmarcExampleSubdomain } as the domain instead.": [
-        "如果您使用的是子網域，例如 ${ subdomainExample }，您需要改用 ${ dmarcExampleSubdomain } 作為網域。"
+        "如果您使用的是子網域，例如 ${ subdomainExample }，需要改用 ${ dmarcExampleSubdomain } 作為網域。"
       ],
       "If you are using a subdomain, e.g. subdomain.domain.com, you need to use ${ domainKeyExampleSubdomain } as the domain instead. That means, if your domain is mail.domain.com you should enter ${ domainKeyExampleMail } as the Domain.": [
         "如果您使用的是子網域，例如 subdomain.domain.com，您需要改用 ${ domainKeyExampleSubdomain } 作為網域。這意味著，如果您的網域是 mail.domain.com，您應該輸入 ${ domainKeyExampleMail } 作為網域。"
@@ -918,28 +1018,28 @@
         "如果您使用的是 Cloudflare，請確保不要選取代理伺服器選項。"
       ],
       "Keep your info more secure and private with these guides and tips.": [
-        "透過導引及建議確保您的資料安全及隱私。"
+        "透過這些指南與提示，讓您的資訊更安全、更私密。"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "最新的 AI 安全方案，為希望加強帳號防護的人而設計。 ${ learnMoreLink }"
+        "我們最先進的 AI 驅動安全解決方案，專為希望加強帳號防護的使用者設計。 ${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
-        "為更好安全設定雙重驗證"
+        "設定雙重驗證以提升安全性"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
         "某些 DNS 註冊服務商可能需要完整的記錄路徑，在這種情況下，請改用 ${ domain } 作為網域值。"
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "部分網域註冊服務商（例如 Namecheap、Cloudflare 等）也可能會使用 @ 作為主網域。"
+        "部分網域註冊服務商（例如 Namecheap、Cloudflare 等）也可能會使用 @ 作為根網域。"
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
         "SPF ${ WIKIPEDIA_LINK_SPF } 是一種電子郵件驗證方法，旨在偵測電子郵件遞送期間偽造的寄件者位址。強烈建議設定 SPF，以減少您的電子郵件最終進入收件者的垃圾郵件資料夾的機會。"
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "開始針對與您的電子郵件地址及 hide-my-email 別名建立的帳號進行相關的資料外洩監控。"
+        "開始針對以您的電子郵件地址及 hide-my-email 別名建立的帳號，監控相關的資料外洩。"
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
-        "暗網是隱藏的網路充斥著個人資訊，如身分，可為買賣。"
+        "暗網是網際網路上隱藏的部分，被竊取的個人資訊（如身分）可在該處買賣。"
       ],
       "These items remain at risk": [
         "這些項目仍處於風險之中"
@@ -950,20 +1050,26 @@
       "This account is vulnerable, visit the service and change your password.": [
         "此帳號易受攻擊，請造訪該服務並變更您的密碼。"
       ],
+      "This login password appears in a data breach. Please visit the service and change the password.": [
+        "此登入密碼出現在資料外洩事件中。請前往該服務並變更密碼。"
+      ],
+      "This login uses the same password as another item.": [
+        "此登入與其它項目使用相同的密碼。"
+      ],
       "This service offers 2FA. Enable it for added account security.": [
         "此服務提供雙重驗證。啟用它以增加帳號安全性。"
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "若要驗證網域的所有權，請新增以下 TXT 記錄。部分網域註冊服務商（例如 Namecheap、Cloudflare 等）可能會使用 @ 作為主網域。"
+        "若要驗證網域的所有權，請新增以下 TXT 記錄。部分網域註冊服務商（例如 Namecheap、Cloudflare 等）可能會使用 @ 作為根網域。"
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "解鎖進階安全功能與詳細日誌以保護您的線上活動。"
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "藉由 ${ PASS_SHORT_APP_NAME } 監控，在您的憑證遭到入侵時取得即時警報，使您能防患於未然。解鎖進階安全功能與詳細日誌以保護您的線上活動。"
+        "藉由 ${ PASS_SHORT_APP_NAME } Monitor，憑證外洩時取得即時警報，搶先防範威脅。解鎖進階安全功能與詳細日誌，保護您的線上活動。"
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
-        "您的電子郵件地址在至少 1 次資料外洩中被外洩。"
+        "您的電子郵件地址在至少 1 起資料外洩事件中曝光。"
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "您的個人資訊在第三方服務的資料外洩中洩露。"
@@ -975,8 +1081,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } 未及時回應。"
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } 沒有回應。"
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "${ provider } 的檔案無法進行剖析。 ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "生物辨識解鎖驗證已在進行中。"
       ],
       "A desktop unlock check is already in progress.": [
         "桌面端解鎖檢查已在進行中。"
@@ -994,10 +1109,10 @@
         "在匯入過程中發生錯誤"
       ],
       "An error occurred while resuming your session": [
-        "恢復作業階段時發生錯誤"
+        "恢復工作階段時發生錯誤"
       ],
       "Authentication error": [
-        "認證錯誤"
+        "驗證錯誤"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
         "驗證失敗。確認您的 ${ BRAND_NAME } 密碼以繼續匯出"
@@ -1011,8 +1126,17 @@
       "Authentication failed. Confirm your second password in order to proceed with the export": [
         "驗證失敗。請確認您的第二密碼以繼續匯出"
       ],
+      "Biometric authentication cancelled.": [
+        "生物辨識驗證已取消。"
+      ],
+      "Biometric authentication failed": [
+        "生物辨識驗證失敗"
+      ],
       "Biometric authentication failed.": [
         "生物辨識驗證失敗。"
+      ],
+      "Biometric authentication is not available": [
+        "無法使用生物辨識驗證"
       ],
       "Biometric lock credentials do not match.": [
         "生物辨識鎖定憑證不相符。"
@@ -1027,10 +1151,10 @@
         "生物辨識鎖定設定失敗。"
       ],
       "Cannot send invitation at the moment": [
-        "目前無法發送邀請"
+        "目前無法傳送邀請"
       ],
       "Cannot send invitations at the moment": [
-        "目前無法發送邀請"
+        "目前無法傳送邀請"
       ],
       "Could not confirm this invite at the moment": [
         "現在無法確認邀請"
@@ -1045,31 +1169,34 @@
         "目前無法載入推薦資訊。"
       ],
       "Could not open created vault": [
-        "無法開啟被新增的保管庫"
+        "無法開啟已建立的保管庫"
       ],
       "Could not open invited vault": [
-        "無法開啟邀請的保管庫"
+        "無法開啟受邀的保管庫"
       ],
       "Could not open updated vault": [
         "無法開啟已更新的保管庫"
       ],
       "Could not resolve share members": [
-        "無法還原共享成員"
+        "無法解析共享成員"
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "無法擷取「${ vaultName }」保管庫的使用者邀請資訊"
       ],
+      "Could not scan this page.": [
+        "無法掃描此頁面。"
+      ],
       "Could not validate addresses at the moment.": [
-        "目前無法驗證地址"
+        "目前無法驗證位址。"
       ],
       "Couldn't load agent setup instructions. Please copy the token below, it won't be shown again.": [
         "無法載入代理設定說明。請複製下方權杖，它將不會再次顯示。"
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "CSV檔案失去表頭。${ missingHeaders }"
+        "CSV 檔案缺少預期的標頭：${ missingHeaders }"
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "解密您的${ PASS_APP_NAME }匯出檔案失敗。${ errorDetail }"
+        "解密您的 ${ PASS_APP_NAME } 匯出檔案失敗。${ errorDetail }"
       ],
       "Deleting item failed": [
         "項目刪除失敗"
@@ -1078,10 +1205,10 @@
         "刪除項目歷程記錄失敗"
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "刪除保管庫${ payload.content.name }失敗"
+        "刪除保管庫「${ payload.content.name }」失敗"
       ],
       "Detected ${ errors.length } corrupted csv row": [
-        "刪除${ errors.length }錯誤的CSV項目"
+        "偵測到 ${ errors.length } 個損毀的 CSV 資料列"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
         "無法驗證網域。請確保您已新增正確的 DNS 記錄"
@@ -1090,7 +1217,7 @@
         "修改項目失敗"
       ],
       "Email is not valid": [
-        "電郵無效"
+        "電子郵件無效"
       ],
       "Empty CSV file": [
         "空的 CSV 檔案"
@@ -1102,13 +1229,13 @@
         "與 ${ PASS_APP_NAME } 電腦版應用程式的加密通訊失敗。"
       ],
       "Encrypted JSON not supported": [
-        "不支援加密的JSON檔案"
+        "不支援已加密的 JSON 檔案"
       ],
       "Enter your username without the domain (@example.com)": [
         "輸入不包含網域 (@example.com) 的使用者名稱"
       ],
       "Error reporting problem": [
-        "回報錯誤問題"
+        "回報問題失敗"
       ],
       "Expiration must be between 1 hour and 1 year": [
         "過期時間必須介於 1 小時到 1 年之間"
@@ -1117,7 +1244,7 @@
         "移除邀請失敗。"
       ],
       "Failed resending invite.": [
-        "重新發送邀請時失敗。"
+        "重新傳送邀請失敗。"
       ],
       "Failed to add email address": [
         "新增電子郵件地址失敗"
@@ -1126,7 +1253,7 @@
         "無法封鎖聯絡人"
       ],
       "Failed to cancel mailbox change": [
-        "無法取消變更電子郵件信箱"
+        "無法取消電子郵件信箱變更"
       ],
       "Failed to change mailbox": [
         "無法變更電子郵件信箱"
@@ -1155,6 +1282,9 @@
       "Failed to delete email address from monitoring": [
         "無法從監控中刪除電子郵件地址"
       ],
+      "Failed to delete folder": [
+        "無法刪除資料夾。"
+      ],
       "Failed to delete selected items": [
         "無法刪除選擇的項目"
       ],
@@ -1165,7 +1295,7 @@
         "無法刪除該電子郵件信箱"
       ],
       "Failed to edit user's access.": [
-        "失敗編輯使用者存取權。"
+        "編輯使用者的存取權失敗。"
       ],
       "Failed to load access tokens": [
         "無法載入存取權杖"
@@ -1180,13 +1310,16 @@
         "無法載入網域設定。"
       ],
       "Failed to load item history": [
-        "讀取載入項目紀錄失敗"
+        "載入項目紀錄失敗"
       ],
       "Failed to load token actions": [
         "無法載入權杖動作"
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
-        "項目移至${ payload.content.name }失敗"
+        "無法移動「${ payload.content.name }」中的所有項目"
+      ],
+      "Failed to move folder": [
+        "無法移動資料夾"
       ],
       "Failed to move items": [
         "移動項目失敗"
@@ -1198,7 +1331,7 @@
         "釘選項目失敗"
       ],
       "Failed to remove user's access.": [
-        "失敗移除使用者存取權。"
+        "移除使用者的存取權失敗。"
       ],
       "Failed to resend verification code": [
         "無法重新傳送驗證碼"
@@ -1207,7 +1340,7 @@
         "無法重新傳送自訂電子郵件的驗證"
       ],
       "Failed to resolve breaches for this address": [
-        "無法為此位址解決資料外洩問題"
+        "無法解決此位址的資料外洩問題"
       ],
       "Failed to restore items from trash": [
         "從垃圾桶還原項目失敗"
@@ -1242,6 +1375,12 @@
       "Failed to update domain name.": [
         "無法更新網域名稱。"
       ],
+      "Failed to update folder": [
+        "無法更新資料夾"
+      ],
+      "Failed to update members' access expiration.": [
+        "無法更新成員的存取期限。"
+      ],
       "Failed to update monitoring settings": [
         "無法更新監控設定"
       ],
@@ -1263,14 +1402,20 @@
       "Failed updating monitoring status for this email address": [
         "更新此電子郵件地址的監控狀態失敗"
       ],
+      "Failed updating monitoring status for this item": [
+        "無法更新此項目的監控狀態"
+      ],
       "File could not be parsed": [
         "檔案無法剖析"
       ],
       "File does not match expected format": [
         "檔案不符合預期格式"
       ],
+      "Folder name does not match": [
+        "資料夾名稱不符"
+      ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "保管庫 \"${ vaultData.name }\" 匯入失敗：${ errorMessage }"
+        "保管庫「${ vaultData.name }」匯入失敗：${ errorMessage }"
       ],
       "Importing items failed": [
         "匯入項目失敗"
@@ -1279,31 +1424,31 @@
         "無法移除未活動的安全連結。"
       ],
       "Incorrect backup password. Please try again.": [
-        "備份密碼錯誤。請重新再試。"
+        "備份密碼錯誤。請再試一次。"
       ],
       "Incorrect password. Please try again.": [
         "密碼不正確。請再試一次。"
       ],
       "Incorrect second password. Please try again.": [
-        "第二密碼錯誤。請重新再試。"
+        "第二密碼錯誤。請再試一次。"
       ],
       "Invalid password manager": [
-        "錯誤密碼管理器"
+        "無效的密碼管理程式"
       ],
       "Invitation could not be accepted": [
-        "邀請函無法被接受"
+        "無法接受邀請"
       ],
       "Invitation could not be rejected": [
-        "邀請函無法被回絕"
+        "無法拒絕邀請"
       ],
       "Item content cannot exceed 40KB": [
-        "項目無法超越40KB"
+        "項目內容不得超過 40KB"
       ],
       "Item creation failed": [
         "項目新增失敗"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "如果項目欄位包含多餘的逗號、引號、欄位，LastPass 匯出的CSV會發生錯誤"
+        "如果您的項目欄位中包含非預期的逗號、引號或多行內容，LastPass 將會匯出損壞的 CSV 檔案。"
       ],
       "Moving item failed": [
         "移動項目失敗"
@@ -1321,7 +1466,7 @@
         "號碼無效"
       ],
       "Passphrase is incorrect": [
-        "密碼不正確"
+        "助記詞不正確"
       ],
       "Passwords do not match": [
         "密碼不一致"
@@ -1329,17 +1474,23 @@
       "PIN codes do not match": [
         "PIN 碼不符"
       ],
+      "Regex invalid": [
+        "正規表示式無效"
+      ],
+      "Regex unsafe": [
+        "正規表示式不安全"
+      ],
       "Request timed out": [
-        "需求逾時"
+        "請求逾時"
       ],
       "Requesting alias options failed": [
-        "需求別名選項失敗"
+        "請求別名選項失敗"
       ],
       "Restoring item failed": [
         "還原項目失敗"
       ],
       "Restoring trashed items failed": [
-        "還原刪除項目失敗"
+        "還原垃圾桶中的項目失敗"
       ],
       "Secure link could not be created.": [
         "無法建立安全連結。"
@@ -1357,7 +1508,7 @@
         "簽名驗證失敗"
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
-        "有些保管庫於密碼重設後無法使用。重新啟用帳號密鑰已重新取得權限。${ reactivateLink }"
+        "有些保管庫因密碼重設而無法存取。請重新啟用帳號金鑰，以重新取得存取權。${ reactivateLink }"
       ],
       "Something went wrong": [
         "發生錯誤"
@@ -1372,7 +1523,7 @@
         "已鎖定 ${ PASS_APP_NAME } 桌面應用程式，必須將其解鎖。"
       ],
       "The ${ PASS_APP_NAME } desktop app is not installed.": [
-        "尚未安裝${ PASS_APP_NAME } 桌面應用程式。"
+        "尚未安裝 ${ PASS_APP_NAME } 桌面應用程式。"
       ],
       "The ${ PASS_APP_NAME } desktop app is not responding, is it running?": [
         "${ PASS_APP_NAME } 桌面應用程式沒有回應，它是否正在執行？"
@@ -1384,16 +1535,16 @@
         "應先登入 ${ PASS_APP_NAME } 電腦版應用程式。"
       ],
       "The email addresses do not match": [
-        "電子郵件位址不相符"
+        "電子郵件地址不相符"
       ],
       "The session has expired. Please sign in again.": [
-        "工作階段已逾期。請重新登入。"
+        "工作階段已過期。請重新登入。"
       ],
       "There was an error while removing the secure link. Please try again in a few minutes.": [
         "移除安全連結時發生錯誤。請在幾分鐘後重試。"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "此欄位還剩下 ${ maximumLength } 個字元。"
+        "此欄位超過 ${ maximumLength } 個字元的上限。"
       ],
       "This field is required": [
         "此欄位必填"
@@ -1401,8 +1552,11 @@
       "This field requires a minimum of ${ minimumLength } characters.": [
         "此欄位至少須有 ${ minimumLength } 個字元。"
       ],
+      "This invite is no longer available": [
+        "此邀請已無法使用"
+      ],
       "Too many failed attempts. Please sign in again.": [
-        "失敗次數過多。請重新再登入。"
+        "失敗次數過多。請重新登入。"
       ],
       "Trashing item failed": [
         "移動項目至垃圾桶失敗"
@@ -1414,7 +1568,7 @@
         "嘗試僅使用字母、數字與 _.-"
       ],
       "Unable to generate an OTP code for this item": [
-        "無法替此項目生成一次性代碼"
+        "無法為此項目產生 OTP 代碼"
       ],
       "Unable to sync": [
         "同步失敗"
@@ -1432,16 +1586,19 @@
         "解鎖失敗"
       ],
       "Unsupported ${ PASS_APP_NAME } file format": [
-        "不支援${ PASS_APP_NAME }檔案格式"
+        "不支援 ${ PASS_APP_NAME } 檔案格式"
       ],
       "Unsupported 1Password file format": [
-        "不支援 1Password 格式"
+        "不支援 1Password 檔案格式"
       ],
       "Unsupported Bitwarden file format": [
         "不支援的 Bitwarden 檔案格式"
       ],
+      "Unsupported file type": [
+        "不支援的檔案類型"
+      ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "更新保管庫${ payload.content.name }失敗"
+        "更新保管庫「${ payload.content.name }」失敗"
       ],
       "Username must begin with a letter or digit": [
         "使用者名稱的開頭必須為字母或數字"
@@ -1450,31 +1607,31 @@
         "使用者名稱的結尾必須為字母或數字"
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "保管庫${ payload.content.name }新增失敗"
+        "保管庫「${ payload.content.name }」新增失敗"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "保管庫\"${ vaultData.name }\"無法創建"
+        "無法建立保管庫「${ vaultData.name }」"
       ],
       "Vault name does not match": [
         "保管庫名稱不符"
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
-        "我們在啟動 ${ PASS_SHORT_APP_NAME } 時遇到一項問題。若此問題持續發生，請聯絡我們的客服尋求協助。"
+        "我們在啟動 ${ PASS_SHORT_APP_NAME } 時遇到問題。若此問題持續發生，請聯絡我們的客戶支援服務尋求協助。"
       ],
       "Wrong backup password": [
         "備份密碼錯誤"
       ],
       "Wrong extra password": [
-        "第二密碼錯誤"
+        "額外密碼錯誤"
       ],
       "Wrong password": [
-        "錯誤的密碼字元"
+        "密碼不正確"
       ],
       "Wrong PIN code. Try again.": [
-        "錯誤的個人識別數字代碼，請再嘗試。"
+        "PIN 碼不正確。請再試一次。"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "錯誤的恢復短語。重試或使用其它復原方法。"
+        "復原短語錯誤。請再試一次或改用其它復原方法。"
       ],
       "Wrong second password": [
         "第二密碼錯誤"
@@ -1511,7 +1668,7 @@
         "無限制的 hide-my-email 別名"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
-        "保管共享(每人至多${ MAX_VAULT_MEMBERS })"
+        "保管庫共享（最多 ${ MAX_VAULT_MEMBERS } 人）"
       ]
     },
     "file size format": {
@@ -1536,16 +1693,16 @@
         "位元組"
       ],
       "Gigabyte": [
-        "Gigabytes"
+        "十億位元組"
       ],
       "Kilobyte": [
         "千位元組"
       ],
       "Megabyte": [
-        "Megabytes"
+        "百萬位元組"
       ],
       "Terabyte": [
-        "Terabytes"
+        "兆位元組"
       ]
     },
     "Font face option": {
@@ -1553,7 +1710,7 @@
         "系統預設值"
       ],
       "Theme font": [
-        "選擇布景主題字體"
+        "布景主題字型"
       ]
     },
     "Font size option": {
@@ -1586,25 +1743,28 @@
     },
     "Info": {
       "\"${ payload.itemName }\" item was dismissed": [
-        "忽略${ payload.itemName }項目"
+        "「${ payload.itemName }」項目已忽略"
       ],
       "\"${ payload.itemName }\" update was dismissed": [
-        "${ payload.itemName }已忽略更新"
+        "「${ payload.itemName }」的更新已忽略"
       ],
       "${ blockedEmailsCount } blocked": [
         "${ blockedEmailsCount } 封已封鎖"
       ],
       "${ count } time": [
-        "${ count }次數"
+        "${ count } 次"
       ],
       "${ count } view": [
-        "檢視次數：${ count }"
+        "${ count } 次檢視"
       ],
       "${ count }/${ maxReads } view": [
         "${ count }/${ maxReads } 次檢視"
       ],
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount } 封已轉寄"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "已選取 ${ grantsByShareId.size } 個"
       ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } 想與您管理的群組共享一個項目。"
@@ -1619,13 +1779,16 @@
         "${ memberCount } 位成員"
       ],
       "${ n } item": [
-        "${ n } 項目"
+        "${ n } 個項目"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } 想要解鎖瀏覽器延伸功能"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "將能隨時存取 ${ PASS_APP_NAME }"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
-        "${ PASS_APP_NAME } 將透過 ${ BRAND_NAME } 匿名影像代理伺服器顯示項目的小型圖示。"
+        "${ PASS_APP_NAME } 將透過 ${ BRAND_NAME } 的匿名影像代理伺服器顯示項目的網站圖示。"
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
         "${ PASS_APP_NAME } 將會遵循您的系統布景主題。"
@@ -1643,7 +1806,7 @@
         "${ PASS_SHORT_APP_NAME } 離線模式已啟用。"
       ],
       "${ payload.count } invite successfully sent": [
-        "${ payload.count }邀請成功寄出"
+        "${ payload.count } 份邀請已成功寄出"
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
         "${ PROTON_SENTINEL_NAME } 成功停用"
@@ -1655,22 +1818,31 @@
         "${ repliedEmailsCount } 封已傳送"
       ],
       "${ row.breachCount } breach detected": [
-        "偵測到 ${ row.breachCount } 次資料外洩"
+        "偵測到 ${ row.breachCount } 起資料外洩"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } 位成員)"
       ],
       "(Empty)": [
-        "(清空)"
+        "（空白）"
+      ],
+      "2FA secret key added.": [
+        "已新增 2FA 密鑰。"
       ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
-        "為期 7 天完全免費體驗頂級質子版功能。${ BRAND_NAME } 授權後首週七天內皆可額外享用。"
+        "7 天免費體驗進階功能。僅限於使用 ${ BRAND_NAME } 的首週。"
       ],
       "A contact is created for every email address that sends emails to or receives emails from ${ aliasEmail }.": [
         "系統會針對傳送電子郵件至 ${ aliasEmail } 或自其接收電子郵件的每個電子郵件地址建立一個聯絡人。"
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
-        "有${ PASS_APP_NAME }可用更新。更新可使用最新的功能及錯誤修復。"
+        "有新版本的 ${ PASS_APP_NAME } 可供使用。更新以享有最新功能及錯誤修復。"
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "技術使用者仍可從其裝置擷取密碼，因此移除存取權時請變更密碼。"
+      ],
+      "Access expires in ${ remaining }": [
+        "存取將於 ${ remaining } 後到期"
       ],
       "Access successfully confirmed": [
         "存取權成功確認"
@@ -1694,10 +1866,13 @@
         "存取權杖「${ action.token.Name }」已經過期。如果刪除，將不再顯示。"
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
-        "存取權杖 \"${ action.token.Name }\" 將立即停止運作。此操作無法復原。"
+        "存取權杖「${ action.token.Name }」將立即停止運作。此操作無法復原。"
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "存取權杖與 ${ passCliLink } 搭配使用，可讓您將 CI/CD 自動化，或為您的 AI 代理提供執行其工作所需的範圍內存取權限。"
+      ],
+      "Add a payment method so your subscription continues when your trial ends.": [
+        "新增付款方式，以便訂閱在試用結束後繼續。"
       ],
       "Add your custom email address to monitor:": [
         "新增您要監控的自訂電子郵件地址："
@@ -1710,6 +1885,9 @@
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "成功匯入資料後，基於安全考量，您可以刪除包含您密碼的 CSV 檔案。"
+      ],
+      "Alert restored": [
+        "已還原警示"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "別名已成功停用。您將不會再收到傳送至 ${ item.aliasEmail } 的電子郵件"
@@ -1742,22 +1920,22 @@
         "所有未活動的安全連結均已移除"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
-        "全部保管庫${ payload.content.name }已成功移動"
+        "已成功移動「${ payload.content.name }」中的所有項目"
       ],
       "All items successfully moved": [
         "全部項目已成功移動"
       ],
       "All trashed items permanently deleted": [
-        "全數垃圾項目永久刪除"
+        "垃圾桶中的所有項目已永久刪除"
       ],
       "All trashed items successfully restored": [
-        "全部垃圾項目已成功還原"
+        "垃圾桶中的所有項目已成功還原"
       ],
       "An item previously shared with you was removed.": [
         "之前與您共享的項目已被移除。"
       ],
       "Are you sure you want to remove ${ emailJSX } from your mailboxes?": [
-        "您確定要自您的電子郵件信箱中移除 ${ emailJSX } 嗎？"
+        "確定要從您的電子郵件信箱中移除 ${ emailJSX } 嗎？"
       ],
       "Are you sure you want to remove the link?": [
         "您確定要移除該連結嗎？"
@@ -1766,7 +1944,7 @@
         "自動建立的別名會自動歸以下電子郵件信箱 (或多個信箱) 所有："
       ],
       "Auto-lock successfully disabled.": [
-        "自動鎖定停用成功."
+        "自動鎖定已停用。"
       ],
       "automatically": [
         "自動"
@@ -1784,16 +1962,16 @@
         "生物辨識將被停用，且需要再次啟用。"
       ],
       "Breaches detected": [
-        "已偵測到外洩"
+        "已偵測到資料外洩"
       ],
       "Bring your existing passwords into ${ PASS_APP_NAME }.": [
         "將您現有的密碼帶入 ${ PASS_APP_NAME }。"
       ],
       "Bring your own domain and you don't have to buy yet another email hosting solution.": [
-        "使用您自己的網域，您就不需要再購買其他的電子郵件代管解決方案。"
+        "使用自己的網域，就不需要再購買其它的電子郵件代管解決方案。"
       ],
       "Built in 2FA authenticator": [
-        "內建雙重驗證機制"
+        "內建雙重驗證器"
       ],
       "By adding your domain, you can create aliases like hi@my-domain.com.": [
         "新增您的網域後，即可建立如 hi@my-domain.com 的別名。"
@@ -1814,22 +1992,40 @@
         "可以授與和撤銷此項目的存取權限。"
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "可取得及撤銷此保管庫，及刪除。"
+        "可授予及撤銷此保管庫的存取權限，並刪除該保管庫。"
       ],
       "Can grant and revoke access to this vault.": [
-        "可取得及撤銷此保管庫的權限。"
+        "可授予及撤銷此保管庫的存取權限。"
       ],
       "Can view items in this vault.": [
-        "可查看保管庫的項目。"
+        "可檢視此保管庫中的項目。"
       ],
       "Can view this item.": [
-        "可查看此項目."
+        "可檢視此項目。"
+      ],
+      "Canceled by user": [
+        "已由使用者取消"
+      ],
+      "Check ignored": [
+        "已忽略檢查"
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
+        "正在檢查 ${ compromised.progress.completed } 個密碼，共 ${ compromised.progress.total } 個"
+      ],
+      "Choose how you want to sign in": [
+        "選擇您要如何登入"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "為「${ token.Name }」選擇保管庫，並為每個保管庫設定檢視者或編輯者。管理員存取權（若有）會以唯讀方式顯示。"
       ],
       "Confirm your extra password to proceed with its removal.": [
         "確認您的額外密碼以繼續將其移除。"
       ],
       "Congratulations, your access has been confirmed": [
         "恭喜，您的存取權限已確認"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "請聯絡管理員建立存取權杖，並以程式方式使用 ${ PASS_APP_NAME }。"
       ],
       "Copied to clipboard": [
         "已複製到剪貼簿"
@@ -1844,7 +2040,7 @@
         "立即複製此權杖。出於安全原因，它將不會再次顯示。"
       ],
       "Coupon successfully applied!": [
-        "優惠券已成功套用！"
+        "優惠券已套用。"
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "建立權杖以將 ${ PASS_APP_NAME } 與您的指令碼和工具整合。"
@@ -1861,11 +2057,14 @@
       "Created item": [
         "已建立項目"
       ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV 提供便利的格式來檢視您的資料。但由於其簡單性，部分資料不會包含在內（自訂欄位、資料夾結構等）。若需要完整的匯出內容，建議使用其它格式。"
+      ],
       "Current version": [
         "目前版本"
       ],
       "Decrypting your data": [
-        "解密您的檔案"
+        "正在解密您的資料"
       ],
       "Default display name for aliases created with ${ domainDisplay } unless overwritten by the alias display name.": [
         "使用 ${ domainDisplay } 建立的別名的預設顯示名稱，除非被別名顯示名稱覆寫。"
@@ -1877,10 +2076,13 @@
         "刪除項目將優先移至這裡"
       ],
       "Deleting \"${ payload.content.name }\"": [
-        "刪除${ payload.content.name }"
+        "正在刪除「${ payload.content.name }」"
       ],
       "Didn't receive the code?": [
-        "沒收到驗證碼嗎?"
+        "沒收到驗證碼嗎？"
+      ],
+      "Disabled by your organization": [
+        "已由您的組織停用"
       ],
       "Disabling auto-lock": [
         "停用自動鎖定"
@@ -1898,16 +2100,16 @@
         "從 ${ passCliLink } 下載 pass-cli。"
       ],
       "Drop file here to upload": [
-        "拖曳檔案到此處來上傳"
+        "拖曳檔案到此處即可上載。"
       ],
       "Drop to import": [
         "拖放以匯入"
       ],
       "Editor": [
-        "編輯器"
+        "編輯者"
       ],
       "Email address successfully deleted from monitoring": [
-        "電子郵件地址成功從於監控刪除"
+        "電子郵件地址已成功從監控中刪除"
       ],
       "Email address successfully excluded from monitoring": [
         "電子郵件地址已成功排除於監控之外"
@@ -1919,10 +2121,10 @@
         "電子郵件標頭插圖"
       ],
       "Email this address and it will appear to be sent from ${ exampleEmail } for example.": [
-        "傳送電子郵件至此位址，例如，它將顯示為是自 ${ exampleEmail } 傳送。"
+        "傳送電子郵件至此位址，例如，郵件將顯示為由 ${ exampleEmail } 傳送。"
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "傳送至您別名的電子郵件會被轉寄至您的電子郵件信箱。一個別名可以擁有多個電子郵件信箱：這對於在您和您的朋友之間共享一個別名非常實用。"
+        "傳送至別名的電子郵件會轉寄至您的電子郵件信箱。別名可以有多個電子郵件信箱：方便您與朋友共享別名。"
       ],
       "Emptying trash...": [
         "清空垃圾桶..."
@@ -1961,13 +2163,13 @@
         "輸入驗證碼。第 ${ digit } 位數字。"
       ],
       "Enter your extra password": [
-        "輸入你的第二密碼"
+        "輸入您的額外密碼"
       ],
       "Enter your PIN code": [
-        "輸入個人識別數字代碼"
+        "輸入 PIN 碼"
       ],
       "Every action this agent token has performed, newest first.": [
-        "此代理權杖執行的每項操作，最舊的操作排在前面。"
+        "此代理權杖執行的每項操作，最新的操作排在前面。"
       ],
       "Every time your alias receives an email from someone, a new contact is automatically created.": [
         "每當您的別名收到某人的電子郵件時，系統便會自動建立新聯絡人。"
@@ -1976,13 +2178,16 @@
         "已於 ${ formattedDate } 過期"
       ],
       "Expires in": [
-        "於 到期"
+        "到期時間"
+      ],
+      "Expires in ${ remaining }": [
+        "${ remaining } 後到期"
       ],
       "Expires on ${ formattedDate }": [
         "將於 ${ formattedDate } 過期"
       ],
       "Exporting your data...": [
-        "正在匯出您的資料……"
+        "正在匯出您的資料…"
       ],
       "Extra password successfully created": [
         "已成功建立額外密碼"
@@ -1991,13 +2196,28 @@
         "已成功移除額外密碼"
       ],
       "Failed updating your vault organization": [
-        "更新您的保管庫組織機構失敗"
+        "無法更新您的保管庫組織"
+      ],
+      "Field hidden. You can still autofill it.": [
+        "欄位已隱藏。您仍可自動填入。"
       ],
       "Fill in the CSV with your data": [
-        "CSV格式的檔案"
+        "在 CSV 檔案中填入您的資料"
       ],
       "Find \"OpenSSH Authentication Agent\", right-click Properties.": [
-        "尋找 \"OpenSSH Authentication Agent\"，右鍵按一下「內容」。"
+        "尋找「OpenSSH Authentication Agent」，右鍵按一下「內容」。"
+      ],
+      "Folder \"${ payload.folder.name }\" created": [
+        "已建立資料夾「${ payload.folder.name }」"
+      ],
+      "Folder \"${ payload.folder.name }\" moved": [
+        "資料夾「${ payload.folder.name }」已移動"
+      ],
+      "Folder deleted": [
+        "資料夾已刪除"
+      ],
+      "Folder renamed to \"${ payload.folder.name }\"": [
+        "資料夾已重新命名為「${ payload.folder.name }」"
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "請按照以下步驟，使用通用的 CSV 檔案匯入您的資料："
@@ -2014,6 +2234,9 @@
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "轉寄位址已複製到剪貼簿。傳送電子郵件到此位址，${ Email } 就會收到。"
       ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "正在進行完整資料同步以提升應用程式效能。感謝您的耐心。"
+      ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "產生的密碼將會儲存 ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 週的時間。"
       ],
@@ -2023,6 +2246,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "獲得無限制的別名，享受獨家的功能，並透過訂閱 Pass Plus 來支持我們。"
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "升級至 ${ unlimited }，即可取得無限別名、享受專屬功能，並解鎖所有 ${ BRAND_NAME } 進階版服務。"
+      ],
       "here": [
         "這裡"
       ],
@@ -2030,10 +2256,10 @@
         "以下是運作方式："
       ],
       "High Priority": [
-        "首要優先順序"
+        "高優先順序"
       ],
       "How does monitoring work?": [
-        "監控如何工作"
+        "監控如何運作？"
       ],
       "Identity confirmed": [
         "身分已確認"
@@ -2041,11 +2267,14 @@
       "If you do not plan to use the SSH agent on another paid account, remember to disable this setting before switching to that account.": [
         "如果您不打算在另一個付費帳號上使用 SSH 代理，請記得在切換至該帳號之前停用此設定。"
       ],
+      "If you sign your Git commits with your SSH key, also run this command:": [
+        "如果您使用 SSH 金鑰簽署 Git 提交，也請執行下列命令："
+      ],
       "Import the CSV file below.": [
-        "於底下匯入CSV。"
+        "在下方匯入 CSV 檔案。"
       ],
       "Imported on ${ date }": [
-        "匯入於${ date }"
+        "匯入於 ${ date }"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
         "在 ${ PASS_SHORT_APP_NAME } 中，項目筆記是以該項目的加密金鑰加密，且只有具有該項目存取權限的使用者才能檢視該筆記。即使是 ${ BRAND_NAME } 或 SimpleLogin 也無法查看它。"
@@ -2060,7 +2289,7 @@
         "網際網路連線中斷"
       ],
       "Invitation sent": [
-        "邀請函已寄送"
+        "邀請已寄送"
       ],
       "Invite specific people and set the right permissions.": [
         "邀請特定人員並設定正確的權限。"
@@ -2075,16 +2304,19 @@
         "邀請群組 ${ name } 存取以下位置的項目"
       ],
       "invites you to access items in": [
-        "邀請您存取項目於"
+        "邀請您存取以下保管庫中的項目"
+      ],
+      "iOS and Android Apps": [
+        "iOS 與 Android 應用程式"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "您似乎已經登入 ${ PASS_APP_NAME }。若您嘗試使用其他帳號登入，請先從擴充套件登出。"
+        "您似乎已經登入 ${ PASS_APP_NAME }。若要使用其它帳號登入，請先從延伸功能登出。"
       ],
       "Item \"${ payload.item.data.metadata.name }\" created": [
-        "項目${ payload.item.data.metadata.name }以新增"
+        "項目「${ payload.item.data.metadata.name }」已新增"
       ],
       "Item \"${ payload.item.data.metadata.name }\" updated": [
-        "項目${ payload.item.data.metadata.name }已更新"
+        "項目「${ payload.item.data.metadata.name }」已更新"
       ],
       "Item history permanently deleted": [
         "項目歷程記錄已永久刪除"
@@ -2108,13 +2340,16 @@
         "項目已成功納入監控"
       ],
       "Item successfully moved": [
-        "項目成功移除"
+        "項目已成功移動"
       ],
       "Item successfully pinned": [
-        "項目成功標記"
+        "項目已釘選"
       ],
       "Item successfully unpinned": [
-        "項目成功取消標記"
+        "項目已取消釘選"
+      ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "在離線時或無法連線至 ${ BRAND_NAME } 伺服器時，仍可存取您的 ${ PASS_SHORT_APP_NAME } 資料。"
       ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "鍵盤快速鍵僅能在使用 ${ PASS_APP_NAME } 桌面應用程式並檢視登入項目時使用"
@@ -2123,16 +2358,16 @@
         "最近一次資料外洩發生於 ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
-        "寮解渴做什麼 ${ dataLeakedLink }"
+        "${ dataLeakedLink }，瞭解該怎麼做"
       ],
       "Leaving item...": [
-        "正在離開項目……"
+        "正在離開項目…"
       ],
       "Leaving vault...": [
         "離開保管庫..."
       ],
       "Let's get you started by creating your first item": [
-        "創建您第一個項目"
+        "建立您的第一個項目，開始使用"
       ],
       "Loading": [
         "正在載入"
@@ -2144,13 +2379,13 @@
         "登出任何現有的工作階段："
       ],
       "Logging you out...": [
-        "即將登出帳號..."
+        "正在登出..."
       ],
       "Low Priority": [
         "較低優先順序"
       ],
       "Make sure to keep ${ PASS_APP_NAME } running (can be minimized) for the SSH agent to stay active. SSH keys with passphrase are currently not supported.": [
-        "請確保保持 ${ PASS_APP_NAME } 執行 (可以最小化) 以讓 SSH 代理保持作用。目前不支援含有複雜密碼的 SSH 金鑰。"
+        "請確保 ${ PASS_APP_NAME } 持續執行（可以最小化），讓 SSH 代理保持運作。目前不支援含有助記詞的 SSH 金鑰。"
       ],
       "Manager": [
         "管理員"
@@ -2161,11 +2396,17 @@
       "Medium Priority": [
         "中等優先順序"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "成員將於 ${ expirationDate } 失去存取權限"
+      ],
+      "Members' access expiration updated": [
+        "成員的存取期限已更新"
+      ],
       "Monitoring settings successfully updated": [
         "監控設定已成功更新"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "超越密碼管理器，${ PASS_APP_NAME }保護密碼及私人的電子郵件位址及電子郵件別名。使用與${ MAIL_APP_NAME }相同技術，您的資料使用點到點加密，只有您能存取。"
+        "${ PASS_APP_NAME } 不僅是密碼管理程式，更透過電子郵件別名保護您的密碼與個人的電子郵件地址。您的資料採用與 ${ MAIL_APP_NAME } 相同的技術，經過端對端加密，只有您能存取。"
       ],
       "Move ${ count } item": [
         "移動 ${ count } 個項目"
@@ -2174,22 +2415,28 @@
         "已將項目移動至垃圾桶"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
-        "移動全部於\"${ payload.content.name }\"的項目"
+        "正在移動「${ payload.content.name }」中的所有項目"
+      ],
+      "Moving an item to another vault will erase its secure links.": [
+        "將項目移至其它保管庫會消除其安全連結。"
       ],
       "Moving items": [
-        "正在移動檔案"
+        "正在移動項目"
+      ],
+      "Moving items to another vault will erase their secure links.": [
+        "將項目移至其它保管庫會消除其安全連結。"
       ],
       "Moving items to trash": [
-        "將項目丟進回收筒"
+        "正在將項目移動至垃圾桶"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
         "需要向某人傳送電子郵件，但不想讓他們看到您的電子郵件地址？設定聯絡人別名。"
       ],
       "Never": [
-        "永不"
+        "從未"
       ],
       "New": [
-        "加入"
+        "新增"
       ],
       "New version ${ latestVersion } is available.": [
         "最新 ${ latestVersion } 版本已推出。"
@@ -2198,7 +2445,7 @@
         "尚未記錄任何活動。"
       ],
       "No breaches detected": [
-        "無偵測到外洩"
+        "未偵測到資料外洩"
       ],
       "No network connection": [
         "無網路連線"
@@ -2206,11 +2453,17 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "在 ${ PASS_SHORT_APP_NAME } 中找不到任何 SSH 金鑰。請建立 SSH 金鑰項目以與代理搭配使用。"
       ],
+      "No vault access": [
+        "無保管庫存取權"
+      ],
       "No vaults available.": [
         "無可用保管庫。"
       ],
       "None": [
         "無"
+      ],
+      "None of your saved passwords have appeared in a known data breach.": [
+        "您儲存的密碼皆未出現在已知的資料外洩事件中。"
       ],
       "None selected": [
         "未選取任何項目"
@@ -2222,10 +2475,37 @@
         "離線模式"
       ],
       "Offline mode could not be enabled at the moment": [
-        "離線模式目前無法被啟用"
+        "離線模式目前無法啟用"
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "線上存取 ${ PASS_APP_NAME } 將需要 PIN 碼。在嘗試失敗 3 次後，您將被登出。"
+      ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "只會移動「${ folderName }」中的 ${ count } 個項目。子資料夾中的項目不會移動。"
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "只會移動 ${ count } 個項目。資料夾中的項目不會移動。"
+      ],
+      "Only aliases are shown": [
+        "僅顯示別名"
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "僅適用於非管理員成員。管理員的存取權不會到期。"
+      ],
+      "Only cards are shown": [
+        "僅顯示卡片"
+      ],
+      "Only custom items are shown": [
+        "僅顯示自訂項目"
+      ],
+      "Only identities are shown": [
+        "僅顯示身分項目"
+      ],
+      "Only logins are shown": [
+        "僅顯示登入項目"
+      ],
+      "Only notes are shown": [
+        "僅顯示備註"
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "系統僅會顯示在過去 30 天內過期的權杖。更早之前的權杖將會自動刪除。"
@@ -2236,20 +2516,29 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "針對該延伸功能開啟您的 Safari 設定，並驗證已為 ${ BRAND_NAME } 網域啟用網站權限"
       ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "選填。選擇保管庫並為每個保管庫設定角色：檢視者為唯讀；編輯者可建立、編輯及刪除項目，但無法共享保管庫或管理成員。日後可以變更此設定。"
+      ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
-        "我們的警示偏向於謹慎。如果您不認識任何外洩的資訊，您可以放心地忽略此報告。"
+        "我們的警示以安全為優先。如果您無法辨識任何外洩的資訊，可以放心忽略此報告。"
       ],
       "Owner": [
         "擁有者"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "擁有權成功轉移。您將不再永有保管庫。"
+        "所有權已成功轉移。您不再是此保管庫的擁有者。"
       ],
       "Pass Plus trial": [
-        "Pass Plus 滿意體驗期"
+        "Pass Plus 試用"
+      ],
+      "Password hidden. You can still autofill it.": [
+        "密碼已隱藏。您仍可自動填入。"
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "已成功註冊密碼鎖定，使用密碼以解鎖 ${ PASS_APP_NAME }"
+        "已成功註冊密碼鎖定，可用於解鎖 ${ PASS_APP_NAME }。"
+      ],
+      "Passwords hidden": [
+        "密碼已隱藏"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "超過 ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } 週的密碼將自動從歷史記錄中刪除。"
@@ -2264,10 +2553,10 @@
         "永久刪除選取項目"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "個人識別數字代碼已成功登記。使用代碼以解鎖${ PASS_APP_NAME }。"
+        "PIN 碼已成功註冊。使用 PIN 碼解鎖 ${ PASS_APP_NAME }。"
       ],
       "Pinning item...": [
-        "訂選項目..."
+        "釘選項目..."
       ],
       "Please check your spam folder or try resending the code.": [
         "請檢查您的垃圾郵件資料夾，或嘗試重新傳送代碼。"
@@ -2285,7 +2574,7 @@
         "請確認您的備份密碼以使用生物辨識進行自動鎖定。"
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "請確認您的備份密碼以使用您的密碼自動鎖定。"
+        "請確認您的備份密碼，以便將自動鎖定方式設定為密碼。"
       ],
       "Please confirm your backup password in order to enable offline mode": [
         "請確認您的備份密碼以啟用離線模式"
@@ -2300,10 +2589,10 @@
         "請確認您的備份密碼以更新自動鎖定時間。"
       ],
       "Please confirm your extra password": [
-        "請確認您的附加密碼"
+        "請確認您的額外密碼"
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "請確認您的附加密碼，以便使用自動生物辨識鎖。"
+        "請確認您的額外密碼，以便使用生物辨識自動鎖定。"
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
         "請確認您的額外密碼，以便使用您的額外密碼自動鎖定。"
@@ -2315,7 +2604,7 @@
         "請確認您的額外密碼，以匯出您的 ${ PASS_APP_NAME } 資料"
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "請確認您的額外密碼以註銷您目前的鎖定。"
+        "請確認您的額外密碼，以解除目前的鎖定。"
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
         "請確認您的額外密碼以更新自動鎖定時間。"
@@ -2324,7 +2613,7 @@
         "請確認您的密碼"
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "請確認您的密碼，以便使用自動生物辨識鎖定。"
+        "請確認您的密碼，以便使用生物辨識自動鎖定。"
       ],
       "Please confirm your password in order to auto-lock with your password.": [
         "請確認您的密碼，以便使用您的密碼進行自動鎖定。"
@@ -2336,10 +2625,10 @@
         "請確認您的密碼以更新自動鎖定時間。"
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "請確認您的 PIN 碼以註銷您目前的鎖定。"
+        "請確認您的 PIN 碼以註銷目前的鎖定。"
       ],
       "Please confirm your PIN code to edit this setting.": [
-        "請確認於設定編輯個人識別數字代碼"
+        "請確認您的 PIN 碼以編輯此設定。"
       ],
       "Please confirm your second password": [
         "請確認您的第二密碼"
@@ -2357,7 +2646,7 @@
         "請確認您的第二密碼以匯出您的 ${ PASS_APP_NAME } 資料"
       ],
       "Please confirm your second password in order to unregister your current lock.": [
-        "請確認您的第二密碼以註銷您目前的鎖定。"
+        "請確認您的第二密碼以解除目前的鎖定。"
       ],
       "Please confirm your second password in order to update the auto-lock time.": [
         "請確認您的第二密碼以更新自動鎖定時間。"
@@ -2372,7 +2661,7 @@
         "請勿關閉此視窗"
       ],
       "Please enter your current PIN code to continue": [
-        "輸入 PIN 碼以繼續"
+        "請輸入目前的 PIN 碼以繼續。"
       ],
       "Please follow the steps below to set up your domain.": [
         "請按照以下步驟來設定您的網域。"
@@ -2390,10 +2679,10 @@
         "請確保先前作用中的視窗即為您要自動鍵入之處，且游標已聚焦於登入欄位。"
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
-        "當信箱別名被刪除，將無法復原。可能您需要停用別名？"
+        "請注意，別名一旦刪除將無法復原。或許您想改為停用別名？"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "已被刪除的信箱別名無法復原。此別名已被停用並不再轉寄郵件至您的信箱"
+        "請注意，別名一旦刪除將無法復原。此別名已停用，不會再將郵件轉寄至您的電子郵件信箱。"
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "請使用完整的路徑網域，例如 my-domain.com；如果使用的是子網域，則請使用 my-subdomain.my-domain.com。"
@@ -2402,19 +2691,19 @@
         "按 Enter 以複製"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "安全防護採用 ${ PROTON_SENTINEL_LINK }，我們的進階帳號防護計劃。"
+        "安全防護採用 ${ PROTON_SENTINEL_LINK }，我們的進階帳號防護計畫。"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
         "依欄位（首先是標題，其次是使用者名稱或電子郵件、網站、筆記）和相符精確度（完全符合、開頭符合、包含）排序。"
       ],
       "Read item": [
-        "讀取項目"
+        "已讀項目"
       ],
       "Reconnect": [
         "重新連線"
       ],
       "Reconnecting": [
-        "重新連線"
+        "重新連線中"
       ],
       "Record: CNAME": [
         "記錄：CNAME"
@@ -2426,19 +2715,19 @@
         "記錄：TXT"
       ],
       "Registering extra password...": [
-        "正在註冊額外密碼……"
+        "正在註冊額外密碼…"
       ],
       "Registering PIN lock failed": [
         "註冊 PIN 鎖定失敗"
       ],
       "Removing all inactive secure links...": [
-        "正在移除所有未活動的安全連結……"
+        "正在移除所有非使用中的安全連結…"
       ],
       "Removing extra password...": [
-        "正在移除額外密碼……"
+        "正在移除額外密碼…"
       ],
       "Removing secure link...": [
-        "正在移除安全連結……"
+        "正在移除安全連結…"
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
         "重設歷程記錄將永久刪除所有過去的項目版本，且此操作無法復原。"
@@ -2447,13 +2736,19 @@
         "已從垃圾桶還原項目"
       ],
       "Restoring items from trash": [
-        "重垃圾桶垃圾桶還原項目"
+        "從垃圾桶還原項目"
       ],
       "Restoring trashed items...": [
-        "還原刪除項目..."
+        "還原垃圾桶中的項目..."
+      ],
+      "Scan to download": [
+        "掃描即可下載"
+      ],
+      "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
+        "掃描以下載 iOS 和 Android 版 ${ PASS_APP_NAME }"
       ],
       "Secure links": [
-        "安全加密連結"
+        "安全連結"
       ],
       "See more info": [
         "查看更多詳細資料"
@@ -2474,13 +2769,13 @@
         "選取項目成功移至垃圾桶"
       ],
       "Selected items successfully restored from trash": [
-        "成功還原垃圾桶的選取項目"
+        "選取項目成功從垃圾桶還原"
       ],
       "Servers are unreachable": [
         "無法連線至伺服器"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "無法連線至伺服器。請過幾分鐘後再試"
+        "無法連線至伺服器。請在幾分鐘後再試一次"
       ],
       "Session timed out": [
         "工作階段已逾時"
@@ -2503,17 +2798,35 @@
       "Shared item invitation": [
         "共享項目邀請"
       ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "請在剛開啟的瀏覽器視窗中登入並確認。完成後，${ PASS_APP_NAME } 會自動接續。"
+      ],
       "Sign in to your account": [
-        "登入您的帳戶"
+        "登入您的帳號"
       ],
       "Signing you in": [
-        "將您登入"
+        "正在登入"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
         "SimpleLogin 筆記與別名位址儲存在同一個位置，雖然在靜態儲存時受到加密保護，但並非端對端加密，這意味著任何可以存取 SimpleLogin 資料庫的人都可以讀取它。"
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "下次需要別名時只需使用 ${ emailBold } 即可：它將在首次收到電子郵件時 ${ automaticallyBold } 建立。若要進行更精細的控制，您也可以定義 ${ rulesHyperLink }。"
+      ],
+      "Some members have an access expiration": [
+        "部分成員設有存取期限"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "離線啟動 ${ PASS_APP_NAME } 需要您的 ${ BRAND_NAME } 密碼。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "離線啟動 ${ PASS_APP_NAME } 需要您的備份密碼。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "離線啟動 ${ PASS_APP_NAME } 需要使用您的額外密碼。"
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "離線啟動 ${ PASS_APP_NAME } 需要您的第二密碼。"
       ],
       "Successfully exported all your items": [
         "成功匯出您全部的項目"
@@ -2525,16 +2838,19 @@
         "成功退出保管庫"
       ],
       "Successfully synced all vaults": [
-        "成功同步保管庫"
+        "已成功同步所有保管庫"
       ],
       "Suggested": [
         "建議"
+      ],
+      "Switch to another folder or create an item in this folder": [
+        "請切換至其它資料夾，或在此資料夾中建立項目。"
       ],
       "Switch to another vault or create an item in this vault": [
         "切換至另一個保管庫或在此保管庫中建立一個項目"
       ],
       "Syncing your vaults…": [
-        "同步你的保管庫…"
+        "正在同步您的保管庫…"
       ],
       "Tap the icon ${ gearIcon } to customize the alias the way you want.": [
         "輕點圖示 ${ gearIcon }，以您想要的方式自訂別名。"
@@ -2543,7 +2859,7 @@
         "透過登入並列出保管庫來測試權杖："
       ],
       "Thank you, the problem has been reported": [
-        "感謝您舉報問題"
+        "感謝您，問題已回報"
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
         "代理將被要求為其執行的每項操作提供原因，且每項操作都將記錄在您可以審查的稽核日誌中。建立權杖後，您將取得要複製並貼入 AI 代理的說明。"
@@ -2558,16 +2874,19 @@
         "此匯出僅會包含您所擁有的保管庫。"
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "匯出的檔案將使用 PGP 加密，且需要強健的助記詞。"
+        "匯出的檔案將使用 PGP 加密，且需要高強度的助記詞。"
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "您被曝露的資料來自第三方服務。您 ${ BRAND_NAME } 帳號資料保持安全及加密。 ${ learnMoreLink }"
+        "外洩的資料來自第三方服務。您的 ${ BRAND_NAME } 帳號資料仍保持安全且已加密。 ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "使用 ${ PASS_APP_NAME } 將需要額外密碼。它是在您的 ${ BRAND_NAME } 密碼之上的附加密碼。"
       ],
+      "The folder is already here": [
+        "資料夾已在這裡"
+      ],
       "The following ${ totalIgnored } item could not be imported:": [
-        "以下 ${ totalIgnored } 個項目無法匯入:"
+        "以下 ${ totalIgnored } 個項目無法匯入："
       ],
       "The group is invited to a vault.": [
         "該群組已被邀請至保管庫。"
@@ -2575,29 +2894,41 @@
       "The secure link has been removed": [
         "安全連結已移除"
       ],
+      "The sign in was not confirmed in time.": [
+        "登入未在時限內確認。"
+      ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
-        "您貼上的字已達${ maxLength }字元上限"
+        "您嘗試貼上的文字超過 ${ maxLength } 個字元的長度上限。"
       ],
       "The user did not accept the invitation yet.": [
-        "此使用者尚未允許邀請函。"
+        "此使用者尚未接受邀請。"
       ],
       "Then you can go to ${ url } to copy the instructions to send to your AI agent.": [
         "然後您可以前往 ${ url } 複製要傳送給您的 AI 代理的說明。"
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "此匯出將會解密，所有能存取匯出檔案者皆可以看到密碼。為了安全請與使用後刪除。"
+        "此匯出將會解密，任何可存取您匯出檔案的人都能看到您的密碼。為了安全，請在使用完畢後刪除。"
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "此功能目前在 Linux 上為實驗性功能。請確保您的系統已更新至最新狀態。"
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "您的方案不支援此功能。請聯絡管理員以取得存取權。"
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "您的方案不支援此功能。升級即可為組織解鎖此功能。"
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "此功能需要安裝 ${ PASS_APP_NAME } 桌面應用程式並在設定期間執行。"
       ],
       "This item is not currently shared with anyone. Invite people to share it with others.": [
-        "此項目目前未與任何人共享。邀請其他人來與其共享。"
+        "此項目目前未與任何人共享。邀請他人與其他人共享此項目。"
       ],
       "This mailbox will use your previous email.": [
-        "此電子郵件信箱將會使用您之前的電子郵件。"
+        "此電子郵件信箱將使用您先前的電子郵件地址。"
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "這僅適用於檢視者；編輯者與管理員一律可查看密碼。"
       ],
       "This operation is irreversible.": [
         "此操作無法還原。"
@@ -2609,7 +2940,7 @@
         "您的瀏覽器目前不支援此選項。"
       ],
       "This option is currently not available on your device.": [
-        "此選項目前在您的裝置上不可用。"
+        "此選項目前在您的裝置上無法使用。"
       ],
       "This setting is disabled on the organization level": [
         "此設定在組織層級已被停用"
@@ -2618,28 +2949,34 @@
         "此設定是由您的組織強制執行的"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
-        "此保管庫目前未與任何人共享。邀請他人以與其共享。"
+        "此保管庫目前未與任何人共享。邀請其他人來共享。"
       ],
       "This version will be added to the history as the newest version.": [
         "此版本將作為最新版本新增至歷程記錄中。"
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
-        "此將拒絕嘗試於**${ date }**登入至${ BRAND_NAME }帳號的裝置**${ name }**。"
+        "這會拒絕裝置 **${ name }**，該裝置曾於 **${ date }** 嘗試登入您的 ${ BRAND_NAME } 帳號。"
       ],
       "Tip: add it to your .bashrc or .zshrc file so it runs automatically when you open the terminal.": [
-        "提示：將其新增至您的 .bashrc 或 .zshrc 檔案，以便在您開啟終端機時自動執行。"
+        "提示：將其新增至您的 .bashrc 或 .zshrc 檔案，以便開啟終端機時自動執行。"
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
         "若要繼續接收電子郵件，請將這些別名移轉至不同的電子郵件信箱："
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
-        "為了隱藏您的個人電郵位址，您可以建立一個別名聯絡人以遮罩您的位址。"
+        "為了隱藏您的個人電子郵件地址，您可以建立一個別名聯絡人以遮罩您的位址。"
+      ],
+      "To make Git work with ${ PASS_APP_NAME } SSH agent, Git must use Windows OpenSSH. This can be done by running this command:": [
+        "若要讓 Git 與 ${ PASS_APP_NAME } SSH 代理程式搭配運作，Git 必須使用 Windows OpenSSH。您可以執行下列命令來完成："
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
         "若要自另一個密碼管理程式遷移資料，請前往該密碼管理程式，匯出您的資料，然後將其上載至 ${ PASS_APP_NAME }。資料匯入完成後，請刪除該匯出的檔案。"
       ],
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
-        "若要檢視您匯入的資料，請按一下您瀏覽器工具列中的 ${ PASS_APP_NAME } 圖示。"
+        "若要檢視匯入的資料，請按一下瀏覽器工具列中的 ${ PASS_APP_NAME } 圖示。"
+      ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "若要設定生物辨識解鎖，${ PASS_APP_NAME } 需要新的瀏覽器權限。"
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "若要設定生物辨識解鎖，${ PASS_APP_NAME } 需要新的瀏覽器權限。在您接受後，延伸功能將會重新載入。請在之後重新開啟此頁面。"
@@ -2655,6 +2992,9 @@
       ],
       "Unconfigured": [
         "未設定"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "無限別名、雙重驗證、暗網監控"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "無限的 hide-my-email 別名和進階別名管理"
@@ -2674,65 +3014,77 @@
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "使用您的第二密碼解鎖 ${ PASS_SHORT_APP_NAME }"
       ],
+      "unlock the browser extension": [
+        "解鎖瀏覽器延伸功能"
+      ],
       "Unpinning item...": [
-        "取消訂選項目..."
+        "取消釘選項目..."
       ],
       "Unverified": [
         "未驗證"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "已更新 ${ payload.targetCount } 位成員中的 ${ updated } 位"
       ],
       "Updated item": [
         "已更新項目"
       ],
       "Updating vault organization...": [
-        "正在更新保管庫組織機構..."
+        "正在更新保管庫的組織…"
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "立即升級以解鎖頂級質子版功能"
+        "立即升級以解鎖進階版功能"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "升級至 ${ PASS_APP_NAME } Plus 以建立存取權杖並以程式化方式使用 ${ PASS_APP_NAME }。"
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "升級付費方案以創建多重保管庫。"
+        "升級至付費方案以建立多個保管庫。"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "升級方案以建立存取權杖，並以程式方式使用 ${ PASS_APP_NAME }。"
       ],
       "User's access removed": [
-        "使用者存取權已撤銷"
+        "使用者的存取權已移除"
       ],
       "User's access successfully updated": [
         "使用者存取權限已成功更新"
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "保管庫${ payload.content.name }已成功刪除"
+        "保管庫「${ payload.content.name }」已成功刪除"
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "保管庫${ payload.share.content.name }已成功新增"
+        "保管庫「${ payload.share.content.name }」已成功新增"
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "保管庫${ payload.share.content.name }已成功更新"
+        "保管庫「${ payload.share.content.name }」已成功更新"
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "保管庫 \"${ share.content.name }\" 已被移除。"
+        "保管庫「${ share.content.name }」已被移除。"
       ],
       "Vault access granted": [
         "已授予保管庫存取權限"
       ],
       "Vault organization successfully updated": [
-        "已成功更新保管庫組織機構"
+        "保管庫組織已更新"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
         "保管庫共享：${ vaultMembersCount } 位成員"
       ],
       "Verification code sent.": [
-        "驗證碼寄送。"
+        "驗證碼已傳送。"
       ],
       "Viewer": [
         "檢視者"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "檢視者仍可自動填入，但無法查看或複製密碼。"
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "我們在同步資料到您的本機儲存空間時遇到了一些問題。請確保您有足夠的磁碟空間可以讓 ${ PASS_SHORT_APP_NAME } 運作順暢。"
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
-        "我們偵測到您有 ${ aliasCount } 個別名存在於 SimpleLogin，但在 ${ PASS_APP_NAME } 中缺失。您想要將它們匯入嗎？"
+        "我們偵測到您有 ${ aliasCount } 個別名存在於 SimpleLogin，但未出現在 ${ PASS_APP_NAME } 中。您想要將它們匯入嗎？"
       ],
       "Week": [
         "週"
@@ -2746,53 +3098,62 @@
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "啟用後，如果您失去網際網路連線或無法連線至 ${ BRAND_NAME } 伺服器，仍可存取您的 ${ PASS_SHORT_APP_NAME } 資料。"
       ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "在保管庫之間移動項目時，我們會保留每個項目最近最多 50 次的修改。"
+      ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "自此別名傳送電子郵件時，該電子郵件將顯示 ${ emailSender } 為寄件者。"
       ],
+      "When should members lose access?": [
+        "成員何時失去存取權？"
+      ],
       "You are about to create:": [
-        "您將要創建:"
+        "您即將建立："
       ],
       "You can also define a PIN code to unlock ${ PASS_APP_NAME }": [
-        "您也可以設定PIN碼以解鎖 ${ PASS_APP_NAME }"
+        "您也可以設定 PIN 碼以解鎖 ${ PASS_APP_NAME }"
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "您現在可以使用您的 ${ BRAND_NAME } 密碼來在離線狀態下存取 ${ PASS_SHORT_APP_NAME }"
+        "您現在可以使用 ${ BRAND_NAME } 密碼，在離線狀態下存取 ${ PASS_SHORT_APP_NAME }"
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "您現在可以使用您的備份密碼來在離線狀態下存取 ${ PASS_SHORT_APP_NAME }"
+        "您現在可以使用備份密碼離線存取 ${ PASS_SHORT_APP_NAME }"
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "您現在可以使用您的額外密碼來在離線狀態下存取 ${ PASS_SHORT_APP_NAME }"
+        "您現在可以使用額外密碼，在離線狀態下存取 ${ PASS_SHORT_APP_NAME }。"
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "您現在可以使用您的第二密碼來在離線狀態下存取 ${ PASS_SHORT_APP_NAME }"
+        "您現在可以使用第二密碼離線存取 ${ PASS_SHORT_APP_NAME }"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "您隨時可以在 ${ PASS_APP_NAME } 的設定中設定離線存取"
       ],
       "You cannot change the mailboxes for this alias.": [
         "您無法變更此別名的電子郵件信箱。"
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
-        "你有 ${ aliasCount } 個別名存在於 SimpleLogin ，但未同步到 ${ PASS_APP_NAME } 。是否需要進行同步？"
+        "您有 ${ aliasCount } 個別名存在於 SimpleLogin，但未出現在 ${ PASS_APP_NAME } 中。要同步這些別名嗎？"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
-        "您還有 ${ daysRemaining } 天可以體驗這些以及其他頂級質子版功能。"
+        "您還有 ${ daysRemaining } 天可以體驗這些及其它進階版功能。"
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
         "您已超出您的訂閱中所包含的保管庫數量。項目只能移至您的前兩個保管庫。若要在所有保管庫之間移動項目，請升級您的訂閱。"
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "您已超出訂購授權中所包含的保管庫數量上限。新的項目只能在您的前兩個保管庫中建立。若要在所有保管庫中建立新的項目，請升級您的訂購授權。"
+        "您已超出訂閱中所包含的保管庫數量上限。新的項目只能在您的前兩個保管庫中建立。若要在所有保管庫中建立新的項目，請升級您的訂閱。"
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "已用鑿可供創建別名的數量。升級訂購授權即可釋放限制"
+        "您已達到可建立的別名數量上限。升級訂閱即可建立無限數量的別名。"
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
         "您已達到可建立的信用卡數量上限。升級您的訂閱即可建立無限數量的信用卡。"
       ],
       "You have reached the limit of vaults you can create.": [
-        "您以達到您可新增的上限保管庫。"
+        "您已達到可建立的保管庫數量上限。"
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
-        "您以達到${ maxLength }字元"
+        "已達到 ${ maxLength } 個字元的長度上限。"
       ],
       "You may close this tab.": [
         "您可以關閉此索引標籤。"
@@ -2807,16 +3168,16 @@
         "您不再擁有某些保管庫或項目的存取權，因為您的群組 ${ groupName } 的存取權限已被移除。"
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
-        "您現在可以存取 \"項目 ${ itemName }\"，因為您的群組 ${ groupName } 已獲授予存取權限。"
+        "您現在可以存取「項目 ${ itemName }」，因為所屬群組 ${ groupName } 已獲授予存取權限。"
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "您現在可以存取 \"保管庫 ${ vaultName }\"，因為您的群組 ${ groupName } 已獲授予存取權限。"
+        "您現在可以存取「保管庫 ${ vaultName }」，因為所屬群組 ${ groupName } 已獲授予存取權限。"
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
         "驗證您的網域後，您將能夠自訂您的網域設定（全數收取電子郵件別名、別名的預設顯示名稱等...）。"
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
-        "您將被登出，並需要重新在您所有的其他裝置上登入。"
+        "您將被登出，並需要在所有其它裝置上重新登入。"
       ],
       "You will be notified of data breaches for these email addresses.": [
         "系統將會通知您這些電子郵件地址的資料外洩資訊。"
@@ -2831,31 +3192,43 @@
         "系統將不再通知您此電子郵件地址的資料外洩資訊。"
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "您將無法再存取 ${ PASS_APP_NAME } 中的共享、2FA 和其他進階功能"
+        "您將無法再存取 ${ PASS_APP_NAME } 中的共享、雙重驗證和其它進階功能"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
         "您將不再能在 ${ PASS_APP_NAME } 中使用共享、雙重驗證、信用卡及其他進階功能"
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
-        "您需要個人識別號碼解鎖${ PASS_APP_NAME }因閒置一段時間後的自動鎖定"
+        "閒置一段時間後，${ PASS_APP_NAME } 會自動鎖定，您將使用此 PIN 解鎖。"
       ],
       "You're invited to a vault.": [
         "您已被邀請至保管庫。"
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "您的存取權將於 ${ expirationDate } 移除"
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
-        "您的帳號受限，因為您的組織已強制雙重認證。請在您的帳號設定中啟用雙重認證，又或者聯絡您的管理員。"
+        "您的帳號受限，因為組織已強制使用雙重身分驗證。請在帳號設定中啟用雙重身分驗證，或聯絡管理員。"
       ],
       "your domain": [
         "您的網域"
       ],
       "Your files will be encrypted and then saved": [
-        "你的檔案將加密後再儲存"
+        "您的檔案會先加密再儲存。"
       ],
       "Your information was found on ${ displayedDate }": [
-        "您的資料在 ${ displayedDate } 被發現。"
+        "您的資料於 ${ displayedDate } 被發現"
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "您的組織不允許使用儲存在 ${ PASS_APP_NAME } 中的雙重驗證代碼"
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "您的組織不允許使用儲存在 ${ PASS_APP_NAME } 中的通行密鑰"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "您的組織要求您確保對 ${ PASS_APP_NAME } 的存取安全"
+      ],
+      "Your session could not be authorized.": [
+        "無法授權工作階段。"
       ]
     },
     "Keyboard key": {
@@ -2880,16 +3253,16 @@
         "${ blockedCount } 次封鎖"
       ],
       "${ config.options.length } character": [
-        "${ config.options.length }個字元"
+        "${ config.options.length } 個字元"
       ],
       "${ config.options.wordCount } word": [
-        "${ config.options.wordCount }個字"
+        "${ config.options.wordCount } 個單字"
       ],
       "${ count } item": [
-        "${ count }項目"
+        "${ count } 個項目"
       ],
       "${ days } day": [
-        "${ days }天"
+        "${ days } 天"
       ],
       "${ forwardCount } forward": [
         "${ forwardCount } 次轉寄"
@@ -2898,22 +3271,25 @@
         "在過去 14 天內，${ forwardedEmails }，${ repliedEmails }，${ blockedEmails }。"
       ],
       "${ hours } hour": [
-        "${ hours }小時"
+        "${ hours } 小時"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } 個字元"
       ],
       "${ minutes } minute": [
-        "${ minutes }分鐘"
+        "${ minutes } 分鐘"
       ],
       "${ months } month": [
-        "${ months }個月"
+        "${ months } 個月"
       ],
       "${ PASS_APP_NAME } recognizes the websites and apps you use and autofills forms with your credentials for you on any browser or device. No need to copy and paste.": [
-        "${ PASS_APP_NAME } 能辨識您使用的網站和應用程式，並在任何瀏覽器或裝置上為您自動填入含有憑證的表單。無需複製與貼上。"
+        "${ PASS_APP_NAME } 能辨識您使用的網站和應用程式，並在任何瀏覽器或裝置上為您自動將憑證填入表單。無需複製與貼上。"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "${ PASS_SHORT_APP_NAME }監控"
+        "${ PASS_SHORT_APP_NAME } 監控"
       ],
       "${ PASS_SHORT_APP_NAME } version": [
-        "${ PASS_SHORT_APP_NAME }版本"
+        "${ PASS_SHORT_APP_NAME } 版本"
       ],
       "${ repliedCount } reply": [
         "${ repliedCount } 次回覆"
@@ -2922,7 +3298,7 @@
         "${ secureLinksCount } 個安全連結"
       ],
       "${ usageCount } login": [
-        "${ usageCount }登入"
+        "${ usageCount } 個登入"
       ],
       "${ years } year": [
         "${ years } 年"
@@ -2964,10 +3340,10 @@
         "24 小時"
       ],
       "2FA secret key (TOTP)": [
-        "雙重驗證一次性驗證碼金鑰(TOTP)"
+        "雙重驗證金鑰 (TOTP)"
       ],
       "2FA token (TOTP)": [
-        "雙重驗證憑證(TOTP) "
+        "雙重驗證權杖 (TOTP)"
       ],
       "30 days": [
         "30 天"
@@ -2987,6 +3363,12 @@
       "A-Z": [
         "A-Z"
       ],
+      "Access expires": [
+        "存取到期"
+      ],
+      "Access settings": [
+        "存取設定"
+      ],
       "Access tokens": [
         "存取權杖"
       ],
@@ -2994,10 +3376,13 @@
         "帳號"
       ],
       "Account Number": [
-        "帳號號碼"
+        "帳號"
       ],
       "Account Type": [
         "帳號類型"
+      ],
+      "Add a payment method": [
+        "新增付款方式"
       ],
       "Add a random prefix for this domain when creating a new alias.": [
         "建立新別名時，為此網域新增一個隨機前綴。"
@@ -3006,10 +3391,10 @@
         "加入區塊"
       ],
       "Additional details": [
-        "其他詳細資料"
+        "其它詳細資料"
       ],
       "Address": [
-        "電郵位址"
+        "位址"
       ],
       "Address details": [
         "詳細地址"
@@ -3024,7 +3409,7 @@
         "別名位址"
       ],
       "Alias address (disabled)": [
-        "別名位址 (已停用)"
+        "別名位址（已停用）"
       ],
       "Aliases": [
         "別名"
@@ -3035,23 +3420,26 @@
       "All items": [
         "所有項目"
       ],
+      "Allow viewers to see passwords": [
+        "允許檢視者查看密碼"
+      ],
       "Alphabetical": [
-        "拼音字母"
+        "字母順序"
       ],
       "Always show username field": [
         "一律顯示使用者名稱欄位"
       ],
       "API Credential": [
-        "API 憑證"
+        "應用程式介面憑證"
       ],
       "API Key": [
         "API 金鑰"
       ],
       "Application logs": [
-        "應用程式紀錄"
+        "應用程式日誌"
       ],
       "Auto-lock after": [
-        "閒置時自動鎖定"
+        "自動鎖定時間"
       ],
       "Backup password": [
         "備份密碼"
@@ -3060,28 +3448,28 @@
         "銀行帳號"
       ],
       "Bank Name": [
-        "銀行名"
+        "銀行名稱"
       ],
       "Basic": [
         "基本"
       ],
       "Besides storing your logins, ${ PASS_APP_NAME } protects your identity with an integrated email alias feature. Whenever you sign up for a new online account, ${ PASS_APP_NAME } can automatically create an alias to keep your actual email address protected. ": [
-        "除了儲存您的登入之外，${ PASS_APP_NAME } 透過整合式電子郵件別名功能保護您的身分。每當您註冊新的已連線帳號時，${ PASS_APP_NAME } 都可以自動建立別名以保護您的實際電郵位址。 "
+        "除了儲存您的登入之外，${ PASS_APP_NAME } 透過整合式電子郵件別名功能保護您的身分。每當您註冊新的線上帳號時，${ PASS_APP_NAME } 都可以自動建立別名，以保護您的實際電子郵件地址。 "
       ],
       "Biometrics": [
-        "生物特徵辨識"
+        "生物辨識"
       ],
       "Birthdate": [
-        "日期"
+        "出生日期"
       ],
       "Browse faster, smarter": [
-        "更聰明、快速的瀏覽"
+        "更快速、更聰明地瀏覽"
       ],
       "Built-in 2FA": [
         "內建雙重驗證"
       ],
       "Capital letters (A-Z)": [
-        "大寫字母(A~Z)"
+        "大寫字母 (A-Z)"
       ],
       "Capitalize": [
         "首字大寫"
@@ -3096,7 +3484,7 @@
         "卡片"
       ],
       "Catch-All": [
-        "全部擷取"
+        "全數收取"
       ],
       "Check": [
         "檢查"
@@ -3117,13 +3505,16 @@
         "類別"
       ],
       "Clear clipboard after": [
-        "自動清除剪貼簿"
+        "多久後清除剪貼簿"
       ],
       "Code": [
         "代碼"
       ],
       "Company": [
         "公司"
+      ],
+      "Confirm folder name": [
+        "確認資料夾名稱"
       ],
       "Confirm vault name": [
         "確認保管庫名稱"
@@ -3132,7 +3523,7 @@
         "聯絡人建立於 ${ time } 前。"
       ],
       "Contact details": [
-        "聯絡人詳細資料"
+        "聯絡詳細資訊"
       ],
       "Contacts": [
         "聯絡人"
@@ -3150,22 +3541,25 @@
         "縣/市"
       ],
       "Create a credit card": [
-        "創建一張信用卡"
+        "新增信用卡"
       ],
       "Create a custom item": [
         "新增自訂項目"
       ],
+      "Create a folder": [
+        "建立資料夾"
+      ],
       "Create a hide-my-email alias": [
-        "創建 hide-my-email 別名"
+        "新增 hide-my-email 別名"
       ],
       "Create a login": [
-        "創建登錄"
+        "建立登入"
       ],
       "Create an encrypted note": [
         "新增加密的備註"
       ],
       "Create an Identity": [
-        "創建新身份"
+        "建立身分"
       ],
       "Create lock": [
         "建立鎖定"
@@ -3185,8 +3579,11 @@
       "Custom": [
         "自訂"
       ],
+      "Custom date…": [
+        "自訂日期…"
+      ],
       "Custom expiration (minutes)": [
-        "自訂到期時間 (分鐘)"
+        "自訂過期時間 (分鐘)"
       ],
       "Custom Items": [
         "自訂項目"
@@ -3219,25 +3616,25 @@
         "網域"
       ],
       "Domain:": [
-        "網域:"
+        "網域："
       ],
       "Domains": [
         "網域"
       ],
       "Don't remind me again": [
-        "下次無需再詢問"
+        "不再提醒我"
       ],
       "Download logs": [
-        "下載記錄檔"
+        "下載日誌"
       ],
       "Driver License": [
         "駕照"
       ],
       "Easily share sensitive information with anyone, even if they don't use ${ PASS_APP_NAME }. You can share a single password, note, or credit card, or multiple items in the same folder.": [
-        "輕鬆共享敏感資訊給任何人，即使不是 ${ PASS_APP_NAME } 的用戶。你可以共享單一密碼、筆記、信用或簽帳卡資訊、或資料夾下的多個項目。"
+        "與任何人輕鬆共享敏感資訊，即使對方不是 ${ PASS_APP_NAME } 的使用者。您可以共享單一密碼、筆記或信用卡，或同一資料夾中的多個項目。"
       ],
       "Email": [
-        "電郵"
+        "電子郵件"
       ],
       "EMAIL": [
         "電子郵件"
@@ -3249,10 +3646,10 @@
         "電子郵件 (新別名)"
       ],
       "Email address": [
-        "電郵位址"
+        "電子郵件地址"
       ],
       "Email or username": [
-        "電郵位址或使用者名稱"
+        "電子郵件或使用者名稱"
       ],
       "Email suggestions": [
         "電子郵件建議"
@@ -3264,7 +3661,7 @@
         "啟用離線存取"
       ],
       "Enter email or username": [
-        "輸入您的電子信箱或使用者名稱"
+        "輸入電子郵件或使用者名稱"
       ],
       "Exact host matching": [
         "精確的主機比對"
@@ -3279,7 +3676,7 @@
         "有效期限"
       ],
       "Expired": [
-        "已失效"
+        "已過期"
       ],
       "Expired tokens (${ expired.length })": [
         "已過期的權杖 (${ expired.length })"
@@ -3300,10 +3697,10 @@
         "額外欄位"
       ],
       "Extra password": [
-        "第二密碼"
+        "額外密碼"
       ],
       "Facebook account": [
-        "Facebook 帳戶"
+        "Facebook 帳號"
       ],
       "Feedback": [
         "意見回饋"
@@ -3329,23 +3726,26 @@
       "Folder": [
         "資料夾"
       ],
+      "Folders": [
+        "資料夾"
+      ],
       "For a one-off sharing": [
-        "一次性連結"
+        "適合單次共享"
       ],
       "For security reasons, ${ PASS_SHORT_APP_NAME } automatically locks itself after 10 minutes of inactivity.": [
-        "出於安全原因，${ PASS_SHORT_APP_NAME } 在閒置 10 分鐘後會自動鎖定。"
+        "基於安全考量，${ PASS_SHORT_APP_NAME } 會在閒置 10 分鐘後自動鎖定。"
       ],
       "Forwards to": [
         "轉寄至"
       ],
       "Free": [
-        "免費"
+        "Free"
       ],
       "Free forever": [
         "永久免費"
       ],
       "Free password manager with identity protection": [
-        "具身分保護功能的免費密碼管理器"
+        "具身分保護功能的免費密碼管理程式"
       ],
       "Full Name": [
         "全名"
@@ -3360,10 +3760,10 @@
         "通用 CSV"
       ],
       "Get Started": [
-        "入門指南"
+        "開始使用"
       ],
       "Get the extension for your browser.": [
-        "在你的瀏覽器使用擴充功能"
+        "為您的瀏覽器取得延伸功能。"
       ],
       "Hidden": [
         "隱藏"
@@ -3396,13 +3796,13 @@
         "https://example.com"
       ],
       "IBAN": [
-        "國際銀行帳號"
+        "IBAN"
       ],
       "ID Card": [
         "身分識別證件"
       ],
       "ID Card number": [
-        "身分識別證件號碼"
+        "身分證號碼"
       ],
       "Identities": [
         "身分"
@@ -3420,13 +3820,25 @@
         "匯入自： "
       ],
       "Imported on : ": [
-        "匯入自 : "
+        "匯入時間： "
+      ],
+      "In 1 day": [
+        "1 天後"
+      ],
+      "In 1 month": [
+        "1 個月後"
+      ],
+      "In 1 week": [
+        "1 週後"
+      ],
+      "In the past week": [
+        "過去一週"
       ],
       "Include numbers": [
         "包含數字"
       ],
       "Include numbers (0-9)": [
-        "包含數字(0~9)"
+        "包含數字 (0-9)"
       ],
       "Info": [
         "資訊"
@@ -3438,10 +3850,10 @@
         "安裝並繼續"
       ],
       "Install extension": [
-        "安裝擴充功能"
+        "安裝延伸功能"
       ],
       "Integrated 2FA authenticator": [
-        "整合雙重驗證"
+        "整合式雙重驗證器"
       ],
       "Invitations": [
         "邀請"
@@ -3453,7 +3865,7 @@
         "核發機構"
       ],
       "Issuing Country": [
-        "簽發國家"
+        "核發國家"
       ],
       "Issuing State/Country": [
         "簽發州/國家"
@@ -3477,16 +3889,16 @@
         "鍵盤快速鍵："
       ],
       "Keyboard shortcut: ${ shortcut }": [
-        "鍵盤快速鍵: ${ shortcut }"
+        "鍵盤捷徑：${ shortcut }"
       ],
       "Language": [
         "語言"
       ],
       "Larger window": [
-        "較大的窗口"
+        "較大的視窗"
       ],
       "Last 2 weeks": [
-        "過去2週"
+        "過去 2 週"
       ],
       "Last month": [
         "上個月"
@@ -3501,13 +3913,13 @@
         "最近一次匯入"
       ],
       "Learn more": [
-        "取得更多資訊"
+        "進一步瞭解"
       ],
       "License": [
-        "授權條款"
+        "駕照"
       ],
       "License Key": [
-        "許可證金鑰"
+        "授權金鑰"
       ],
       "License number": [
         "許可證號碼"
@@ -3518,14 +3930,20 @@
       "LinkedIn account": [
         "LinkedIn 帳號"
       ],
+      "Linux": [
+        "Linux"
+      ],
       "Login": [
         "登入"
       ],
       "Logins": [
         "登入"
       ],
+      "macOS": [
+        "macOS"
+      ],
       "Mailboxes": [
-        "電郵信箱"
+        "電子郵件信箱"
       ],
       "Make all admins": [
         "將所有人設為管理員"
@@ -3540,7 +3958,7 @@
         "將所有人設為檢視者"
       ],
       "Make it your own.": [
-        "讓它專屬於您."
+        "讓它專屬於您。"
       ],
       "max views reached": [
         "已達到最大檢視次數"
@@ -3555,7 +3973,7 @@
         "藥物"
       ],
       "Member ID": [
-        "成員 ID"
+        "會員 ID"
       ],
       "Member Name": [
         "成員名稱"
@@ -3567,10 +3985,13 @@
         "會員資格"
       ],
       "Membership ID": [
-        "會員ID"
+        "會員 ID"
       ],
       "Middle name": [
         "中間名"
+      ],
+      "Mixed": [
+        "混合"
       ],
       "Modified": [
         "已修改"
@@ -3627,13 +4048,13 @@
         "無"
       ],
       "Not selected": [
-        "未選定"
+        "未選取"
       ],
       "Note": [
         "備註"
       ],
       "Note • SimpleLogin": [
-        "記事・SimpleLogin"
+        "備註 • SimpleLogin"
       ],
       "Notes": [
         "備註"
@@ -3648,19 +4069,19 @@
         "從最舊到最新"
       ],
       "Open-source password manager for effortless protection.": [
-        "開源密碼管理程式，提供輕鬆防護。"
+        "開放原始碼密碼管理程式，提供輕鬆防護。"
       ],
       "Operating System": [
         "作業系統"
       ],
       "Organization": [
-        "組織機構"
+        "組織"
       ],
       "Organization Name": [
         "組織名稱"
       ],
       "Other": [
-        "其他"
+        "其它"
       ],
       "Owner": [
         "擁有者"
@@ -3669,7 +4090,7 @@
         "上層網域和子網域 (預設)"
       ],
       "Passkey": [
-        "密碼金鑰"
+        "通行密鑰"
       ],
       "Passkeys are an easy and secure alternative to traditional passwords that prevent phishing attacks and make your online experience smoother.  ${ PASS_APP_NAME } supports passkeys on all platforms.": [
         "通行密鑰是傳統密碼的簡易且安全替代方案，可防止網路釣魚攻擊並讓您的線上體驗更流暢。 ${ PASS_APP_NAME } 在所有平台上都支援通行密鑰。"
@@ -3714,10 +4135,10 @@
         "個人化"
       ],
       "PGP-encrypted (recommended)": [
-        "PGP 加密 (建議)"
+        "PGP 加密（建議）"
       ],
       "Phone number": [
-        "手機號碼"
+        "電話號碼"
       ],
       "PIN": [
         "PIN碼"
@@ -3726,10 +4147,10 @@
         "PIN 碼"
       ],
       "Plus": [
-        "進階"
+        "Plus"
       ],
       "Points Balance": [
-        "剩餘積分"
+        "點數餘額"
       ],
       "Port": [
         "連接埠"
@@ -3738,10 +4159,10 @@
         "前綴"
       ],
       "Premium domain": [
-        "頂級質子版網域"
+        "進階版網域"
       ],
       "Priority:": [
-        "優先順序:"
+        "優先順序："
       ],
       "Private key": [
         "私有金鑰"
@@ -3753,7 +4174,7 @@
         "產品"
       ],
       "Program Name": [
-        "方案名稱"
+        "計畫名稱"
       ],
       "Protect ${ PASS_APP_NAME } with an extra password": [
         "使用額外密碼保護 ${ PASS_APP_NAME }"
@@ -3765,7 +4186,7 @@
         "公開金鑰"
       ],
       "Rate us": [
-        "評分我們"
+        "為我們評分"
       ],
       "Receive immediate alerts if your personal information is leaked in a third-party data breach. You can monitor multiple email addresses or your own domain name.": [
         "如果您的個人資訊在第三方資料外洩事件中洩露，您將立即收到警示。您可以監控多個電子郵件地址或您自己的網域名稱。"
@@ -3798,10 +4219,13 @@
         "顯示密碼"
       ],
       "Reward Program": [
-        "回饋計畫"
+        "獎勵計畫"
       ],
       "Routing Number": [
         "路由號碼"
+      ],
+      "Scrollable content": [
+        "可捲動內容"
       ],
       "Second password": [
         "第二密碼"
@@ -3810,13 +4234,13 @@
         "密碼"
       ],
       "Secure links": [
-        "安全加密連結"
+        "安全連結"
       ],
       "Secure password sharing": [
         "安全的密碼共享"
       ],
       "Securely log in with passkeys": [
-        "使用通行密鑰更安全的登入"
+        "使用通行密鑰安全登入"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions": [
         "使用受數百萬人信任的端對端加密，透過 ${ PASS_APP_NAME } 安全地儲存、共享和自動登入您的帳號"
@@ -3828,19 +4252,22 @@
         "安全"
       ],
       "Security code": [
-        "安全碼"
+        "安全代碼"
       ],
       "See member and permission overview": [
-        "檢視共用對像及權限"
+        "檢視成員及權限概覽"
       ],
       "Seed Phrase": [
         "種子短語"
       ],
+      "Select a date": [
+        "選取日期"
+      ],
       "Select a domain": [
-        "選擇網域"
+        "選取網域"
       ],
       "Select an email address": [
-        "選取電子郵件位址"
+        "選取電子郵件地址"
       ],
       "Select preferred language": [
         "選擇顯示語言"
@@ -3849,13 +4276,13 @@
         "選取將匯入 SimpleLogin 別名的保管庫"
       ],
       "Select theme": [
-        "選擇主題"
+        "選取布景主題"
       ],
       "Select your password manager": [
-        "選擇您的密碼管理器"
+        "選取您的密碼管理程式"
       ],
       "Select your theme": [
-        "選擇你的主題"
+        "選取布景主題"
       ],
       "Selected": [
         "選取"
@@ -3867,19 +4294,19 @@
         "設定"
       ],
       "Share": [
-        "共用"
+        "共享"
       ],
       "Share ID": [
-        "分享 ID"
+        "共享 ID"
       ],
       "Shared": [
-        "已分享"
+        "已共享"
       ],
       "Shared by me": [
-        "共享的項目"
+        "由我共享"
       ],
       "Shared link": [
-        "分享連結"
+        "共享連結"
       ],
       "Shared with me": [
         "與我共享"
@@ -3888,16 +4315,16 @@
         "顯示網站圖示"
       ],
       "Sign in faster with ${ PASS_APP_NAME }": [
-        "以更快的方式登入 ${ PASS_APP_NAME }"
+        "使用 ${ PASS_APP_NAME } 更快速登入"
       ],
       "Social security": [
-        "社會安全保障"
+        "社會安全"
       ],
       "Social Security": [
-        "社會保障"
+        "社會安全"
       ],
       "Social security number": [
-        "社會安全碼(SSN)"
+        "社會安全碼"
       ],
       "Software license": [
         "軟體授權"
@@ -3909,7 +4336,7 @@
         "SSH 金鑰"
       ],
       "SSN": [
-        "社會保險號碼（SSN）"
+        "社會安全號碼"
       ],
       "Starts with": [
         "開頭為"
@@ -3921,7 +4348,7 @@
         "狀態"
       ],
       "Storage": [
-        "雲端儲存"
+        "儲存空間"
       ],
       "Street address": [
         "街道位址"
@@ -3939,7 +4366,7 @@
         "支援"
       ],
       "SWIFT/BIC": [
-        "SWIFT/BIC代碼"
+        "SWIFT/BIC 代碼"
       ],
       "Sync aliases with SimpleLogin": [
         "與 SimpleLogin 同步別名"
@@ -3984,10 +4411,10 @@
         "權杖名稱"
       ],
       "Total imported items: ": [
-        "所有的匯入項目： "
+        "匯入項目總數： "
       ],
       "Total items: ": [
-        "所有項目： "
+        "項目總數： "
       ],
       "TOTP": [
         "TOTP"
@@ -3996,25 +4423,25 @@
         "垃圾桶"
       ],
       "Two-factor authentication (2FA) is one of the best ways to protect your accounts online. ${ PASS_APP_NAME } makes 2FA easier with an integrated authenticator that stores your 2FA codes and automatically displays and autofills them.": [
-        "雙重身分驗證（2FA）是保護您線上帳號的最佳方法之一。${ PASS_APP_NAME } 內建驗證器功能來儲存您的驗證碼，能自動顯示與為您填入，讓雙重驗證更輕鬆。"
+        "雙重身分驗證 (2FA) 是保護您的線上帳號的最佳方法之一。${ PASS_APP_NAME } 內建驗證器，可儲存 2FA 驗證碼並自動顯示及填入，讓 2FA 更輕鬆。"
       ],
       "Type": [
         "類型"
       ],
       "Unknown": [
-        "未知的"
+        "未知"
       ],
       "Unlimited": [
-        "吃到飽"
+        "無限"
       ],
       "Unlock premium features": [
-        "解鎖頂級質子版功能"
+        "解鎖進階版功能"
       ],
       "Unlock with": [
-        "解鎖搭配使用"
+        "解鎖方式"
       ],
       "Unlock with:": [
-        "解鎖透過："
+        "解鎖方式："
       ],
       "Unnamed Credit Card": [
         "未命名信用卡"
@@ -4029,7 +4456,7 @@
         "未命名的項目"
       ],
       "Unnamed note": [
-        "未命名的項目"
+        "未命名的筆記"
       ],
       "Unnamed SSH key": [
         "未命名的 SSH 金鑰"
@@ -4056,10 +4483,10 @@
         "用於 AI 代理"
       ],
       "Used in": [
-        "使用於："
+        "使用於"
       ],
       "Useful for permanent sharing": [
-        "永久共用"
+        "適合永久共用"
       ],
       "USERNAME": [
         "使用者名稱"
@@ -4068,7 +4495,7 @@
         "使用者名稱"
       ],
       "Value:": [
-        "值:"
+        "值："
       ],
       "Vault access": [
         "保管庫存取權限"
@@ -4083,10 +4510,10 @@
         "保管庫"
       ],
       "View details": [
-        "查看詳情資料"
+        "查看詳細資料"
       ],
       "View logs": [
-        "檢視記錄檔"
+        "檢視日誌"
       ],
       "VPN Devices": [
         "VPN 裝置"
@@ -4107,13 +4534,16 @@
         "網站"
       ],
       "Websites": [
-        "網頁"
+        "網站"
       ],
       "What's included": [
         "包含內容"
       ],
       "WiFi network": [
-        "無線網路"
+        "WiFi 網路"
+      ],
+      "Windows": [
+        "Windows"
       ],
       "Work details": [
         "工作詳細資料"
@@ -4125,25 +4555,25 @@
         "工作電話號碼"
       ],
       "X handle": [
-        "X 帳號"
+        "X 使用者名稱"
       ],
       "Yahoo account": [
         "Yahoo 帳號"
       ],
       "You are about to create": [
-        "您將要創建"
+        "您將要建立"
       ],
       "You can choose between PIN code, biometrics, or your account password to unlock.": [
-        "你可以選擇個人識別數字代碼、生物識別或帳號密碼以解鎖"
+        "您可以選擇 PIN 碼、生物辨識或帳號密碼來解鎖。"
       ],
       "Your domain": [
         "您的網域"
       ],
       "Your passwords. Everywhere.": [
-        "你的密碼，無所不在"
+        "您的密碼，無所不在"
       ],
       "ZIP": [
-        "ZIP檔案"
+        "ZIP"
       ],
       "ZIP or Postal code": [
         "郵遞區號"
@@ -4157,12 +4587,12 @@
         "若您的資料外洩"
       ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ]
     },
     "Log preference": {
       "Enable ${ reason }": [
-        "啟用${ reason }"
+        "啟用 ${ reason }"
       ]
     },
     "Medium": {
@@ -4175,7 +4605,7 @@
         "${ count } 個項目"
       ],
       "'Starts with' matching rule": [
-        "「開頭為」相符規則"
+        "「開頭為」比對規則"
       ],
       "Exact (sub) domain matching rule": [
         "精確的 (子) 網域比對規則"
@@ -4196,12 +4626,39 @@
         "您可以拖放所選的項目至另一個保管庫"
       ],
       "You selected ${ semiboldText } in this vault.": [
-        "您選取於保管庫的${ semiboldText }."
+        "您已在此保管庫中選取 ${ semiboldText }。"
       ]
     },
     "new_plans: feature": {
       "Advanced account protection": [
         "進階的帳號保護"
+      ],
+      "Command line interface (CLI)": [
+        "命令列介面 (CLI)"
+      ],
+      "Detailed activity logs": [
+        "詳細活動日誌"
+      ],
+      "Enterprise policies": [
+        "企業政策"
+      ],
+      "File attachment": [
+        "檔案附件"
+      ],
+      "Folders and subfolders": [
+        "資料夾與子資料夾"
+      ],
+      "Group sharing": [
+        "群組共享"
+      ],
+      "SIEM integration": [
+        "SIEM 整合"
+      ],
+      "SSH agent": [
+        "SSH 代理程式"
+      ],
+      "SSO and SCIM": [
+        "SSO 與 SCIM"
       ]
     },
     "Notification": {
@@ -4223,7 +4680,7 @@
         "連字號"
       ],
       "Memorable Password": [
-        "紀錄密碼"
+        "易記密碼"
       ],
       "Numbers": [
         "數字"
@@ -4235,7 +4692,7 @@
         "句號"
       ],
       "Random Password": [
-        "隨機生成密碼"
+        "隨機密碼"
       ],
       "Spaces": [
         "空格"
@@ -4246,16 +4703,16 @@
     },
     "Pass_file_attachments": {
       "\"${ file.name }\" could not be uploaded.": [
-        "無法上載 \"${ file.name }\"。"
+        "無法上載「${ file.name }」。"
       ],
       "\"${ filename }\" could not be imported.": [
-        "無法匯入 \"${ filename }\"。"
+        "無法匯入「${ filename }」。"
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "\"${ filename }\" 的大小過大，無法上載。允許的最大大小為 (${ maxFileSizeInMB })"
+        "「${ filename }」的大小過大，無法上載。允許的最大大小為 (${ maxFileSizeInMB })"
       ],
       "${ filesCount } file": [
-        "${ filesCount } 檔案"
+        "${ filesCount } 個檔案"
       ],
       "Attachments": [
         "附件"
@@ -4330,7 +4787,7 @@
         "匯出的檔案附件將不會被加密。"
       ],
       "The file you are trying to import is empty": [
-        "您匯入的檔案為空白的"
+        "您嘗試匯入的檔案是空的。"
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "您目前的方案不支援此功能。 ${ upgradeLink }"
@@ -4348,10 +4805,15 @@
         "升級以支援檔案附件"
       ],
       "Upload files from your device.": [
-        "從你的裝置上傳檔案."
+        "從您的裝置上載檔案。"
       ],
       "You can attach files to items for a better organization": [
-        "您可以將檔案附加至項目，以進行更好的組織"
+        "您可以將檔案附加至項目，以更有條理地整理。"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "取得 ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -4369,10 +4831,10 @@
     },
     "Placeholder": {
       "Add 2FA secret key": [
-        "新增雙重驗證碼"
+        "新增雙重驗證密鑰"
       ],
       "Add hidden text": [
-        "新增隱藏文件"
+        "新增隱藏文字"
       ],
       "Add note": [
         "新增備註"
@@ -4384,7 +4846,7 @@
         "新增私有金鑰"
       ],
       "Add public key": [
-        "新增公鑰"
+        "新增公開金鑰"
       ],
       "Add SSID": [
         "新增 SSID"
@@ -4408,7 +4870,7 @@
         "例如： "
       ],
       "Email address": [
-        "電郵位址"
+        "電子郵件地址"
       ],
       "Enter a note...": [
         "輸入備註..."
@@ -4425,14 +4887,17 @@
       "Enter username": [
         "輸入使用者名稱"
       ],
+      "Folder name": [
+        "資料夾名稱"
+      ],
       "Full Name": [
         "全名"
       ],
       "me@example.com": [
-        "me@example.com"
+        "me@example.com.tw"
       ],
       "MM/YY": [
-        "月月/年年"
+        "MM/YY"
       ],
       "my-domain.com": [
         "my-domain.com"
@@ -4450,10 +4915,13 @@
         "選擇保管庫"
       ],
       "Please describe the problem and include any error messages": [
-        "請描述問題並附上相關的錯誤訊息 (如有)"
+        "請描述問題，並附上任何錯誤訊息"
+      ],
+      "Retype \"${ name }\" to confirm deletion": [
+        "請重新輸入「${ name }」以確認刪除"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
-        "於${ vaultName }搜尋${ pluralItemType }"
+        "於 ${ vaultName } 搜尋 ${ pluralItemType }"
       ],
       "Search ${ pluralItemType } in all items": [
         "在所有項目中搜尋 ${ pluralItemType }"
@@ -4471,7 +4939,7 @@
         "選取後綴"
       ],
       "Select option": [
-        "選擇選項"
+        "選取選項"
       ],
       "Unknown origin": [
         "來源不明"
@@ -4480,29 +4948,38 @@
         "無標題"
       ],
       "Used on ${ url }": [
-        "使用${ url }"
+        "用於 ${ url }"
       ]
     },
     "Result": {
+      "Enter a URL to check if it matches the current rule": [
+        "輸入網址以檢查是否符合目前的規則"
+      ],
       "This URL will be blocked from autofill": [
-        "此 URL 將會被阻止自動填入"
+        "此 URL 將無法自動填入"
       ],
       "This URL will NOT be blocked from autofill": [
-        "此 URL 將不會被阻止自動填入"
+        "此 URL 將不會被封鎖而無法自動填入。"
+      ],
+      "URL doesn't match the rule": [
+        "網址不符合規則"
+      ],
+      "URL matches the rule": [
+        "網址符合規則"
       ]
     },
     "Security Center - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "偵測到 ${ name } 與 ${ remainingCount } 筆外洩的資料。開啟 ${ DARK_WEB_MONITORING_NAME } 檢視詳細資料。 ${ link }"
+        "偵測到 ${ name } 及其它 ${ remainingCount } 個潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "偵測到${ name }及一個其他潛在資料外洩。請開啟${ DARK_WEB_MONITORING_NAME }去檢視詳情。${ link }"
+        "偵測到 ${ name } 及其它 1 個潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "偵測到${ name }潛在資料外洩。請開啟${ DARK_WEB_MONITORING_NAME }去檢視詳情。${ link }"
+        "偵測到 ${ name } 的潛在資料外洩。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "您的資訊已證實暴露在最少一次的資料外洩事件中。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。 ${ link }"
+        "您的資訊已出現在至少一次資料外洩中。請開啟 ${ DARK_WEB_MONITORING_NAME } 以檢視詳細資料。${ link }"
       ]
     },
     "sso": {
@@ -4516,7 +4993,7 @@
         "若您並未做出此請求，請立刻取消。"
       ],
       "Invalid confirmation code": [
-        "無效的驗證碼"
+        "無效的確認代碼"
       ],
       "No, it wasn’t me": [
         "不，這不是我"
@@ -4557,7 +5034,7 @@
         "待管理員啟動"
       ],
       "Rejected": [
-        "拒绝"
+        "已拒絕"
       ],
       "Signed out": [
         "已登出"
@@ -4651,7 +5128,7 @@
         "保管庫不能包含超過 ${ targetMaxMembers } 位使用者。"
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "驗證電子郵件已傳送。請檢查您的收件匣以驗證您的電子郵件信箱"
+        "驗證電子郵件已傳送。請檢查收件匣以驗證您的電子郵件信箱"
       ]
     },
     "Theme": {
@@ -4667,32 +5144,38 @@
     },
     "Time unit for duration; displayed in the time picker": {
       "${ hours } h": [
-        "${ hours }小時"
+        "${ hours } 小時"
       ],
       "${ hoursInt }.5 h": [
-        "${ hoursInt }.5小時"
+        "${ hoursInt }.5 小時"
       ],
       "${ minutes } min": [
-        "${ minutes }分鐘"
+        "${ minutes } 分鐘"
       ]
     },
     "Time unit for duration; vocalized in the time picker": {
       "${ hours } hour": [
-        "${ hours }小時"
+        "${ hours } 小時"
       ],
       "${ hoursInt }.5 hour": [
-        "${ hoursInt }.5小時"
+        "${ hoursInt }.5 小時"
       ],
       "${ minutes } minute": [
-        "${ minutes }分鐘"
+        "${ minutes } 分鐘"
       ]
     },
     "Title": {
       "${ BRAND_NAME } addresses": [
-        "${ BRAND_NAME } 個電郵位址"
+        "${ BRAND_NAME } 位址"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "${ PASS_SHORT_APP_NAME }監控"
+        "${ PASS_SHORT_APP_NAME } 監控"
+      ],
+      "Access expiration": [
+        "存取期限"
+      ],
+      "Access tokens are not included in your plan": [
+        "您的方案未包含存取權杖"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "存取權杖需要 ${ PASS_APP_NAME } Plus"
@@ -4707,13 +5190,16 @@
         "活動"
       ],
       "Activity for \"${ token.Name }\"": [
-        "\"${ token.Name }\" 的活動"
+        "「${ token.Name }」的活動"
+      ],
+      "Add an account": [
+        "新增帳號"
       ],
       "Add custom domain": [
         "新增自訂網域"
       ],
       "Add mailbox": [
-        "新增電郵信箱"
+        "新增電子郵件信箱"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "調整自動填入行為以變更建議登入資訊的位置。"
@@ -4740,10 +5226,10 @@
         "已偵測到外洩"
       ],
       "Breaches": [
-        "外露"
+        "資料外洩"
       ],
       "Breaches detected for": [
-        "為已偵測到外洩"
+        "已偵測到資料外洩"
       ],
       "Browser permission required": [
         "需要瀏覽器權限"
@@ -4752,7 +5238,7 @@
         "是否取消變更您的電子郵件？"
       ],
       "Change mailbox email": [
-        "變更電郵信箱位址"
+        "變更電子郵件信箱的電子郵件"
       ],
       "Change your lock method": [
         "變更您的鎖定方式"
@@ -4760,14 +5246,20 @@
       "Clear clipboard": [
         "清除剪貼簿"
       ],
+      "Compromised password": [
+        "已外洩的密碼"
+      ],
+      "Compromised passwords": [
+        "已外洩的密碼"
+      ],
       "Confirm extra password": [
-        "確認第二密碼"
+        "確認額外密碼"
       ],
       "Confirm identity": [
         "確認身分"
       ],
       "Confirm PIN code": [
-        "確認個人識別數字代碼"
+        "確認 PIN 碼"
       ],
       "Confirm your email": [
         "確認您的電子郵件"
@@ -4775,29 +5267,38 @@
       "Contacts": [
         "通訊錄"
       ],
+      "Continue in your browser": [
+        "在瀏覽器中繼續"
+      ],
       "Create a vault": [
         "新增保管庫"
       ],
       "Create contact": [
-        "創建聯絡人"
+        "建立聯絡人"
+      ],
+      "Create folder in \"${ vaultName }\"": [
+        "在「${ vaultName }」中建立資料夾"
       ],
       "Create new access token": [
         "建立新的存取權杖"
       ],
       "Create PIN code": [
-        "創建個人識別數字代碼"
+        "建立 PIN 碼"
+      ],
+      "Create subfolder in \"${ folderName }\"": [
+        "在「${ folderName }」中建立子資料夾"
       ],
       "Created": [
-        "已創建"
+        "建立時間"
       ],
       "Current version": [
         "目前版本"
       ],
       "Custom addresses": [
-        "自訂地址"
+        "自訂位址"
       ],
       "Custom domains": [
-        "個自訂網域"
+        "自訂網域"
       ],
       "Custom email monitoring": [
         "自訂電子郵件監控"
@@ -4812,7 +5313,7 @@
         "預設顯示名稱"
       ],
       "Delete ${ deletedItemsCount } item?": [
-        "刪除${ deletedItemsCount }項目?"
+        "要刪除 ${ deletedItemsCount } 個項目嗎？"
       ],
       "Delete access token?": [
         "確定要刪除存取權杖嗎？"
@@ -4820,11 +5321,17 @@
       "Delete domain": [
         "刪除網域"
       ],
+      "Delete folder \"${ name }\"?": [
+        "要刪除資料夾「${ name }」嗎？"
+      ],
       "Delete mailbox": [
-        "刪除電郵信箱"
+        "刪除電子郵件信箱"
       ],
       "Delete this item?": [
         "刪除此項目嗎？"
+      ],
+      "Delete vault \"${ name }\"?": [
+        "要刪除保管庫「${ name }」嗎？"
       ],
       "Did you know?": [
         "您知道嗎？"
@@ -4833,10 +5340,10 @@
         "捨棄變更？"
       ],
       "DKIM (Optional)": [
-        "DKIM (選擇性)"
+        "DKIM（選擇性）"
       ],
       "DMARC (Optional)": [
-        "DMARC (選擇性)"
+        "DMARC（選擇性）"
       ],
       "Domain": [
         "網域"
@@ -4848,7 +5355,7 @@
         "已加密的匯入"
       ],
       "Enjoying ${ PASS_APP_NAME }?": [
-        "享受 ${ PASS_APP_NAME }?"
+        "喜歡 ${ PASS_APP_NAME } 嗎？"
       ],
       "Enter coupon code": [
         "輸入優惠券代碼"
@@ -4860,7 +5367,7 @@
         "輸入您的備份密碼"
       ],
       "Enter your extra password": [
-        "輸入你的第二密碼"
+        "輸入您的額外密碼"
       ],
       "Enter your PIN": [
         "輸入 PIN"
@@ -4869,13 +5376,19 @@
         "輸入您的第二密碼"
       ],
       "Excluded items": [
-        "排除的物品"
+        "排除的項目"
       ],
       "Folder options": [
         "資料夾選項"
       ],
+      "Get mobile and desktop apps": [
+        "取得行動裝置與桌面應用程式"
+      ],
+      "Get mobile apps": [
+        "取得行動應用程式"
+      ],
       "Get Started": [
-        "入門指南"
+        "開始使用"
       ],
       "Hidden vaults": [
         "隱藏的保管庫"
@@ -4890,7 +5403,7 @@
         "匯入 - ${ date }"
       ],
       "Import to vault(s)": [
-        "匯入至(多個)保管庫"
+        "匯入至（多個）保管庫"
       ],
       "Import your data": [
         "匯入您的資料"
@@ -4902,16 +5415,19 @@
         "未啟用雙重驗證"
       ],
       "Information exposed in breach": [
-        "於外洩的資料"
+        "外洩事件中暴露的資訊"
       ],
       "Install extension": [
-        "安裝擴充套件"
+        "安裝延伸功能"
       ],
       "Item": [
         "項目"
       ],
+      "Keep your subscription active": [
+        "維持訂閱有效"
+      ],
       "Last autofill": [
-        "上次自動填滿"
+        "上次自動填入"
       ],
       "Last modified": [
         "上次修改時間"
@@ -4926,19 +5442,19 @@
         "離開保管庫？"
       ],
       "Loading breaches...": [
-        "載入外洩..."
+        "正在載入資料外洩…"
       ],
       "Low disk space": [
         "磁碟空間過低"
       ],
       "Mailbox": [
-        "電郵信箱"
+        "電子郵件信箱"
       ],
       "Manage vault access": [
         "管理保管庫存取權限"
       ],
       "Mark as resolved?": [
-        "標記為已解決?"
+        "標記為已解決？"
       ],
       "Member limit": [
         "成員限制"
@@ -4949,11 +5465,29 @@
       "Minicalendar": [
         "小型行事曆"
       ],
+      "Missing 2FA": [
+        "缺少雙重驗證"
+      ],
       "Modified": [
         "修改日期"
       ],
+      "Move \"${ folderName }\" to": [
+        "將「${ folderName }」移至"
+      ],
+      "Move ${ count } item to ${ target }": [
+        "將 ${ count } 個項目移至 ${ target }"
+      ],
       "Move ${ trashedItemsCount } item to trash?": [
         "要將 ${ trashedItemsCount } 個項目移至垃圾桶嗎？"
+      ],
+      "Move all items to \"${ target }\"?": [
+        "要將所有項目移至「${ target }」嗎？"
+      ],
+      "Move all items?": [
+        "要移動所有項目嗎？"
+      ],
+      "Move item to \"${ target }\"": [
+        "將項目移至「${ target }」"
       ],
       "MX record": [
         "MX 記錄"
@@ -4964,11 +5498,14 @@
       "No access tokens yet": [
         "目前沒有存取權杖"
       ],
+      "No compromised passwords": [
+        "沒有已外洩的密碼"
+      ],
       "No excluded items": [
         "無排除的項目"
       ],
       "No inactive 2FAs": [
-        "無啟用的2FAsFAs"
+        "沒有未啟用的雙重驗證"
       ],
       "No insecure passwords": [
         "無不安全的密碼"
@@ -4985,6 +5522,9 @@
       "No shared secure links": [
         "無共享的安全連結"
       ],
+      "Not included in your plan": [
+        "未包含在您的方案中"
+      ],
       "Open pagination": [
         "開啟分頁"
       ],
@@ -4994,14 +5534,17 @@
       "Our welcome gift to you": [
         "我們為您準備的迎賓禮"
       ],
+      "Pass Monitor": [
+        "Pass Monitor"
+      ],
       "Passkey": [
-        "密碼金鑰"
+        "通行密鑰"
       ],
       "Password Health": [
-        "密碼健檢"
+        "密碼堅固性"
       ],
       "Pause monitoring?": [
-        "暫停監控?"
+        "暫停監控？"
       ],
       "Pay once, access forever.": [
         "一次付款，永久存取。"
@@ -5010,7 +5553,7 @@
         "等待存取確認"
       ],
       "Pending access to the shared data": [
-        "暫緩存取分享的資料"
+        "分享資料的存取權待確認"
       ],
       "Perform autotype?": [
         "執行自動鍵入？"
@@ -5019,10 +5562,10 @@
         "確定要永久移除所有項目嗎？"
       ],
       "Pinned (${ items.length })": [
-        "地址 (${ items.length })"
+        "已釘選 (${ items.length })"
       ],
       "Please note that once deleted, the alias can't be restored.": [
-        "需注意別名一旦刪除，將無法恢復"
+        "請注意，別名一旦刪除將無法復原。"
       ],
       "Previous": [
         "上一頁"
@@ -5037,52 +5580,61 @@
         "拒絕裝置？"
       ],
       "Remove email address?": [
-        "移除電子郵件地址?"
+        "移除電子郵件地址？"
       ],
       "Remove extra password": [
-        "移除第二密碼"
+        "移除額外密碼"
       ],
       "Remove secure link?": [
         "移除安全連結？"
       ],
+      "Rename folder": [
+        "重新命名資料夾"
+      ],
       "Reset history for this item?": [
-        "確定要重設此項目的歷程記錄？"
+        "確定要重設此項目的歷史記錄？"
       ],
       "Resolved breaches": [
-        "處理外洩"
+        "已解決的資料外洩"
       ],
       "Restore this version?": [
-        "還原此版本?"
+        "還原此版本？"
       ],
       "Resume monitoring?": [
-        "繼續監控?"
+        "繼續監控？"
       ],
       "Reused ${ count } time": [
-        "接續${ count }時間"
+        "已重複使用 ${ count } 次"
+      ],
+      "Reused password": [
+        "重複使用的密碼"
       ],
       "Reused passwords": [
         "重複使用的密碼"
       ],
       "Review and share": [
-        "審閱並分享"
+        "審閱並共享"
       ],
       "Screenshot of OpenSSH service on Windows": [
         "Windows 上的 OpenSSH 服務螢幕擷取畫面"
       ],
       "Secure your data": [
-        "安全您的資料"
+        "保護您的資料"
       ],
       "Select the default domain for aliases": [
         "選取別名的預設網域"
       ],
+      "Set expiration time": [
+        "設定到期時間"
+      ],
       "Set extra password": [
-        "設定第二密碼"
+        "設定額外密碼"
       ],
       "Set up 2FA for better security": [
-        "為更好安全設定雙重驗證"
+        "設定雙重驗證以提升安全性"
       ],
       "Set up 2FA for more security": [
-        "為更好安全設定雙重驗證"
+        "設定雙重驗證以提升安全性"
       ],
       "Set up offline access": [
         "設定離線存取"
@@ -5097,7 +5649,7 @@
         "與您的團隊共享保管庫"
       ],
       "Share with": [
-        "與分享"
+        "共享對象"
       ],
       "Shared item invitation": [
         "共享項目邀請"
@@ -5105,11 +5657,17 @@
       "Shared via": [
         "共享來源"
       ],
+      "Sign in timed out": [
+        "登入逾時"
+      ],
+      "Signing you in": [
+        "正在為您登入"
+      ],
       "Something went wrong": [
         "發生錯誤"
       ],
       "SPF (Optional)": [
-        "SPF (選擇性)"
+        "SPF（選擇性）"
       ],
       "SSH Agent": [
         "SSH 代理"
@@ -5130,7 +5688,7 @@
         "同步別名"
       ],
       "Sync your aliases from SimpleLogin": [
-        "從 SimpleLogin 同步你的別名"
+        "從 SimpleLogin 同步您的別名"
       ],
       "Test a URL against this rule": [
         "依此規則測試 URL"
@@ -5139,16 +5697,31 @@
         "轉移所有權"
       ],
       "Trash empty": [
-        "垃圾桶已清空"
+        "垃圾桶是空的"
       ],
       "Unlock ${ brandNameJSX }": [
-        "解鎖${ brandNameJSX }"
+        "解鎖 ${ brandNameJSX }"
+      ],
+      "Unlock Pass Plus": [
+        "解鎖 Pass Plus"
       ],
       "Unverified": [
         "未驗證"
       ],
       "Update available": [
         "有可用更新"
+      ],
+      "Upgrade to check for compromised passwords": [
+        "升級以檢查已外洩的密碼"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "升級以檢查未啟用的雙重驗證"
+      ],
+      "Upgrade to check for reused passwords": [
+        "升級以檢查重複使用的密碼"
+      ],
+      "Upgrade your plan": [
+        "升級方案"
       ],
       "URL matching": [
         "URL 比對"
@@ -5160,16 +5733,16 @@
         "保管庫已與您管理的群組共享"
       ],
       "Vault shared with you": [
-        "與您分享的保管庫"
+        "與您共享的保管庫"
       ],
       "Visible vaults": [
         "可見的保管庫"
       ],
       "Want to learn more?": [
-        "點擊瞭解更多"
+        "想進一步瞭解嗎？"
       ],
       "Weak password": [
-        "脆弱密碼"
+        "強度不足的密碼"
       ],
       "Weak passwords": [
         "強度不足的密碼"
@@ -5178,13 +5751,13 @@
         "歡迎使用 ${ brandNameJSX }"
       ],
       "What is an alias?": [
-        "甚麼是別名?"
+        "什麼是別名？"
       ],
       "What is the dark web?": [
-        "甚麼是暗網?"
+        "什麼是暗網？"
       ],
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
-        "斜載的 ${ PASS_SHORT_APP_NAME } 筆記和 SimpleLogin 筆記之間有何不同？"
+        "${ PASS_SHORT_APP_NAME } 筆記和 SimpleLogin 筆記之間有何不同？"
       ],
       "You don't have any vaults": [
         "您沒有任何保管庫"
@@ -5193,13 +5766,16 @@
         "您的 ${ planName } 訂閱將於 ${ endDate } 結束"
       ],
       "Your exposed information": [
-        "你的外﻿﻿﻿洩資料"
+        "您外洩的資料"
+      ],
+      "Your folder is empty": [
+        "資料夾是空的"
       ],
       "Your new access token": [
         "您的新存取權杖"
       ],
       "Your vault is empty": [
-        "您的保管庫為空的"
+        "您的保管庫是空的"
       ],
       "Your welcome gift": [
         "您的歡迎禮物"
@@ -5220,7 +5796,7 @@
     },
     "Tooltip": {
       "Not all information listed here was exposed for all users.": [
-        "此處列出的資訊並非所有使用者的資訊皆已遭外洩。"
+        "並非所有使用者都外洩了此處列出的所有資訊。"
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "除非被破解，否則即使已加密的密碼遭到外洩，仍可保持安全。"
@@ -5236,13 +5812,13 @@
         "網域網址無效"
       ],
       "Duplicated URL": [
-        "複製網址"
+        "網址重複"
       ],
       "Field name is required": [
         "欄位名稱必填"
       ],
       "OTP secret or URI is invalid": [
-        "一次性安全碼或網址錯誤"
+        "OTP 金鑰或 URI 無效"
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "密碼至少必須包含 ${ MIN_PASSWORD_LENGTH } 個字元"
@@ -5251,7 +5827,7 @@
         "區段名稱不能為空"
       ],
       "Try a shorter username (${ n } character max)": [
-        "請輸入一個更短的使用者名稱 (${ n } characters max)"
+        "請嘗試使用更短的使用者名稱（最多 ${ n } 個字元）"
       ],
       "URL already exists": [
         "網址已存在"
@@ -5260,7 +5836,7 @@
         "網址不能為空"
       ],
       "URL is invalid": [
-        "URL無效"
+        "網址無效"
       ]
     },
     "Vault Select": {
@@ -5272,17 +5848,32 @@
       "${ BRAND_NAME } password is required": [
         "需要 ${ BRAND_NAME } 密碼"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } 個資料夾已合併至其上層資料夾，因為已達到最大巢狀層級。"
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } 個資料夾未匯入，因為其上層資料夾已達到子資料夾數量上限。其中的項目已匯入至最接近的可用資料夾。"
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } 個資料夾未匯入，因為此保管庫已達到資料夾數量上限。其中的項目已匯入至最接近的可用資料夾。"
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "無法建立 ${ failed } 個資料夾。其中的項目已匯入至最接近的可用資料夾。"
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
-        "${ modeLabelStong } 提供了強大的控制，但單個錯誤可能會導致自動填入在欺詐性或網路釣魚網站上比對並填入資料。"
+        "${ modeLabelStong } 提供強大的控制能力，但單一錯誤就可能導致自動填入在詐騙或網路釣魚網站上比對並填入資料。"
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
         "${ PASS_SHORT_APP_NAME } 離線模式已停用。"
       ],
       "2 consecutive dots are not allowed": [
-        "不允許連續2點"
+        "不允許連續 2 個點"
       ],
       "A description of the problem is required": [
-        "需要解釋錯誤"
+        "必須填寫問題說明"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "已建立存取權杖，但部分保管庫權限無法套用。請使用「管理保管庫存取權」再試一次。"
       ],
       "Addresses already invited.": [
         "已邀請過這些位址。"
@@ -5290,8 +5881,11 @@
       "Aliases in trash will continue forwarding emails.": [
         "垃圾桶中的別名將繼續轉寄電子郵件。"
       ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "此資料夾及其子資料夾中的所有項目都將被刪除。此動作無法復原。"
+      ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
-        "您垃圾桶中的所有項目將被永久刪除。您無法復原此操作。"
+        "垃圾桶中的所有項目將永久刪除。此動作無法復原。"
       ],
       "An error occurred while exporting your data": [
         "匯出您的資料時發生錯誤"
@@ -5309,25 +5903,25 @@
         "您確定要永久刪除此項目嗎？"
       ],
       "At least one email address is required": [
-        "最少需要一個電子郵件位址"
+        "最少需要一個電子郵件地址"
       ],
       "Cannot contain a dot at the beginning": [
         "無法於開頭使用點"
       ],
       "Cannot contain a dot at the end": [
-        "無法於最後使用點"
+        "無法於結尾使用點"
       ],
       "Cannot retrieve mailboxes for this alias right now": [
-        "目前無法提取此別名的信箱"
+        "目前無法取得此別名的電子郵件信箱"
       ],
       "Caution: You won’t be able to access your ${ PASS_APP_NAME } account if you lose this password.": [
-        "注意：如果您遺失此密碼，您將無法存取您的 ${ PASS_APP_NAME } 帳號。"
+        "注意：若遺失此密碼，將無法存取 ${ PASS_APP_NAME } 帳號。"
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "無法創建保管庫${ vaultName }"
+        "無法建立保管庫「${ vaultName }」"
       ],
       "Could not send invitations to the following addresses:": [
-        "無法發送邀請到以下的電子郵件位:"
+        "無法傳送邀請至下列位址："
       ],
       "Coupon cannot be empty": [
         "優惠券不能為空"
@@ -5336,22 +5930,22 @@
         "無法套用優惠券。"
       ],
       "Delete alias": [
-        "刪除信箱別名"
+        "刪除別名"
       ],
       "Domain cannot be empty": [
         "網域不能為空"
       ],
       "Duplicate email addresses.": [
-        "重複的電子郵件位址"
+        "重複的電子郵件地址。"
       ],
       "Email cannot be empty": [
-        "電子信箱不能空白"
+        "電子郵件不能為空"
       ],
       "Email is required": [
         "電子郵件為必填項"
       ],
       "Empty note": [
-        "清空備註"
+        "空白備註"
       ],
       "Expiration Date is not in the format MM/YY": [
         "過期日期不符合 MM/YY 格式"
@@ -5369,7 +5963,10 @@
         "自動輸入失敗。請確保 ${ PASS_APP_NAME } 擁有必要的權限，然後重試 (${ error })。"
       ],
       "Failed to load breaches.": [
-        "載入外洩失敗。"
+        "無法載入資料外洩。"
+      ],
+      "Folder name is required": [
+        "必須輸入資料夾名稱"
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "授予剪貼簿存取權限，以啟用自動清除已複製密碼與資料的功能。"
@@ -5384,16 +5981,16 @@
         "代碼無效"
       ],
       "Invalid email": [
-        "無效的電子信箱"
+        "無效的電子郵件"
       ],
       "Invalid email addresses.": [
-        "無效的電子郵件位址"
+        "無效的電子郵件地址。"
       ],
       "Inviting email addresses outside organization is not allowed.": [
         "不允許邀請組織外的電子郵件地址。"
       ],
       "Maximum length is ${ maxLength } character": [
-        "最長上限為${ maxLength }字元"
+        "最長上限為 ${ maxLength } 字元"
       ],
       "Missing alias prefix": [
         "缺少別名前綴"
@@ -5404,17 +6001,23 @@
       "Move to trash": [
         "移至垃圾桶"
       ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "將資料夾移至此處會超過資料夾巢狀層級上限"
+      ],
       "No items": [
         "無項目"
       ],
       "No items in trash matching": [
-        "垃圾桶無項目符合配對"
+        "垃圾桶中沒有符合的項目"
       ],
       "No items matching": [
-        "普通物品匹配"
+        "沒有符合的項目"
       ],
       "No password manager selected": [
-        "無選取密碼管理器"
+        "未選取密碼管理程式"
+      ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "找不到 QR Code。請確認 QR Code 已顯示在頁面上，然後再試一次。"
       ],
       "No results": [
         "找不到任何結果"
@@ -5435,13 +6038,13 @@
         "僅允許英文小寫字母、數字、點號、連字號和底線"
       ],
       "Passphrase is required": [
-        "需要密碼片語"
+        "助記詞為必填"
       ],
       "Passwords do not match": [
         "密碼不一致"
       ],
       "Please check that the extension is properly installed and enabled": [
-        "請檢查此擴充功能為完整下載或啟用"
+        "請檢查延伸功能是否已正確安裝並啟用"
       ],
       "Please contact us to investigate the issue": [
         "請與我們聯絡以調查此問題"
@@ -5450,16 +6053,16 @@
         "請注意，一旦刪除，別名將無法還原"
       ],
       "Please update the extension to its latest version": [
-        "請更新此擴充功能至最新版本"
+        "請更新延伸功能至最新版本"
       ],
       "Please verify your email address in order to use email aliases": [
-        "請驗證您的電子郵件位址以啟用電子郵件別名"
+        "請驗證您的電子郵件地址以使用電子郵件別名"
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
-        "移除您的額外密碼將會使您在所有裝置上登出，並結束所有活動中的工作階段。"
+        "移除額外密碼後，您將從所有裝置登出，並結束所有作用中的工作階段。"
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
-        "回報未使用端到端加密，請不要傳送任何敏感資訊。"
+        "回報未使用端對端加密，請不要傳送任何敏感資訊。"
       ],
       "Some items are currently shared. Deleting them will remove access for all other users.": [
         "部分項目目前為共享狀態。刪除項目將會移除所有其他使用者的存取權限。"
@@ -5468,13 +6071,13 @@
         "部分項目目前為共享狀態。將其移至另一個保管庫將會移除所有其他使用者的存取權限。"
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "於啟用${ PASS_APP_NAME }時發生錯誤。請重新整理或重新載入擴充功能"
+        "啟動 ${ PASS_APP_NAME } 時發生錯誤。請重新整理或重新載入延伸功能。"
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
         "SSH 代理需要使用 SSH 金鑰，這在您目前的方案中無法使用。"
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "別名不能超過40個字元"
+        "別名前綴不能超過 40 個字元"
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
         "此別名「${ aliasEmail }」目前已在登入資訊「${ relatedLoginName }」中使用。"
@@ -5483,13 +6086,16 @@
         "系統將不再對此電子郵件地址進行資料外洩監控。"
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
-        "由於 \"${ neverModeDescriptionStrong }\"，無法為此項目建議自動填入。如果您希望此項目自動填入，請新增另一個 URL。"
+        "由於「${ neverModeDescriptionStrong }」，無法為此項目建議自動填入。如果您希望此項目自動填入，請新增另一個 URL。"
       ],
       "This item is currently shared. Deleting it will remove access for all other users.": [
         "此項目目前為共享狀態。刪除項目將會移除所有其他使用者的存取權限。"
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "此項目目前為共享狀態。將其移至另一個保管庫，將會移除所有其他使用者的存取權限。"
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "此 QR Code 不是雙重驗證代碼。請開啟含有雙重驗證設定 QR Code 的頁面，然後再試一次。"
       ],
       "Title is required": [
         "需要標題"
@@ -5498,16 +6104,22 @@
         "嘗試次數過多"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "轉移此保管庫擁有權給 ${ email }？"
+        "要將此保管庫的所有權轉移給 ${ email } 嗎？"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "無法登入至${ PASS_APP_NAME }。${ additionalMessage }"
+        "無法登入至 ${ PASS_APP_NAME }。${ additionalMessage }"
+      ],
+      "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
+        "保管庫「${ name }」及其中的所有項目將永久刪除。您無法復原此動作。"
       ],
       "Vault name is required": [
-        "保管庫需要名字"
+        "請輸入保管庫名稱"
       ],
       "Verification code is required": [
-        "驗證碼為必要"
+        "驗證碼為必填"
+      ],
+      "You can't move a folder into itself or its subfolders": [
+        "無法將資料夾移至其本身或其子資料夾中"
       ],
       "You have reached the limit of members who can access this item.": [
         "您已達到可存取此項目的成員人數上限。"
@@ -5519,22 +6131,31 @@
         "您已達到此項目的使用者人數上限。${ upgradeLink }"
       ],
       "You have reached the limit of users in this vault. ${ upgradeLink }": [
-        "您已達到此保管庫的使用者數向上限。 ${ upgradeLink }"
+        "您已達到此保管庫的使用者數量上限。 ${ upgradeLink }"
       ],
       "You have reached the limit of vaults you can have in your plan.": [
-        "您已達到您方案中可擁有的保管庫上限。"
+        "已達到方案可擁有的保管庫數量上限。"
       ],
       "You have unsaved changes.": [
-        "您有未保存的更改。"
+        "變更尚未儲存。"
       ],
       "You must select at least one mailbox": [
-        "你必須至少選擇一個收件匣"
+        "您必須至少選取一個電子郵件信箱"
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "您將失去此項目及其詳細資料的存取權限。是否要繼續？"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
-        "您不再擁有保管庫的存取權。若要重新加入，您需要新的邀請。"
+        "您將不再擁有此保管庫的存取權。若要重新加入，需要新的邀請。"
+      ],
+      "You've reached the maximum folder nesting level": [
+        "已達資料夾巢狀層級上限"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "您已達到此層級的資料夾數量上限"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "此保管庫的資料夾數量已達上限"
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "您的管理員需要先為您建立保管庫，您才能建立項目"
@@ -5546,22 +6167,22 @@
         "您的組織不允許共享單一項目"
       ],
       "Your session could not be authorized.": [
-        "您的作業階段無法驗證。"
+        "您的工作階段無法授權。"
       ],
       "Your session could not be resumed.": [
-        "您的作業階段無法復原"
+        "您的工作階段無法復原。"
       ],
       "Your session is inactive.": [
         "您的工作階段目前處於閒置狀態。"
       ],
       "Your session was locked.": [
-        "您的作業階段已鎖定"
+        "您的工作階段已鎖定。"
       ],
       "Your subscription does not allow you to create more vaults.": [
         "您的訂閱方案已無法新增更多保管庫。"
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "您的訂閱不允許新增多重保管庫。預設會把所有項目匯入第一個保管庫。若要匯入多重保管庫，需升級訂閱。"
+        "您的訂閱不允許建立多個保管庫。所有項目將匯入第一個保管庫。若要匯入多個保管庫，請升級訂閱。"
       ]
     }
   }

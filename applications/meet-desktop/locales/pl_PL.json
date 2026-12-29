@@ -27,13 +27,13 @@
         "Usuń"
       ],
       "Force Reload": [
-        "Odśwież"
+        "Wymuś odświeżenie"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "Ukryj ${ MEET_APP_NAME }"
       ],
       "Hide Others": [
-        "Ukryj inne"
+        "Ukryj pozostałe"
       ],
       "Minimize": [
         "Minimalizuj"
@@ -42,7 +42,7 @@
         "Wklej"
       ],
       "Paste and Match Style": [
-        "Wklej jako zwykły tekst"
+        "Wklej z dopasowaniem stylu"
       ],
       "Quit": [
         "Zakończ"
@@ -101,6 +101,17 @@
         "Usługi"
       ]
     },
+    "Clear application data prompt": {
+      "Cancel": [
+        "Anuluj"
+      ],
+      "Clear application data": [
+        "Wyczyść dane aplikacji"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "Spowoduje to usunięcie wszystkich danych powiązanych z tą aplikacją. Aplikacja zostanie zamknięta i konieczne będzie ponowne zalogowanie się, aby z niej korzystać."
+      ]
+    },
     "Download warning": {
       "A recording is still being saved": [
         "Nagranie jest nadal zapisywane"
@@ -109,7 +120,7 @@
         "Kontynuuj pobieranie"
       ],
       "If you quit now, the file may be incomplete or empty. Quit anyway?": [
-        "Jeśli teraz wyjdziesz, plik może być niekompletny lub pusty. Czy na pewno chcesz wyjść?"
+        "Jeśli teraz wyjdziesz, plik może być niekompletny lub pusty. Wyjść mimo to?"
       ],
       "Quit anyway": [
         "Wyjdź mimo to"
@@ -156,6 +167,67 @@
         "Okno"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "Zezwól na nagrywanie ekranu"
+      ],
+      "Cancel": [
+        "Anuluj"
+      ],
+      "Open System Settings": [
+        "Otwórz Ustawienia systemowe"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "Aby udostępnić ekran, zezwól aplikacji Proton Meet w Ustawieniach systemowych > Prywatność i bezpieczeństwo > Nagrywanie ekranu i dźwięku systemowego."
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "Wbudowany"
+      ],
+      "Cancel": [
+        "Anuluj"
+      ],
+      "Close": [
+        "Zamknij"
+      ],
+      "Display ${ screenNumber }": [
+        "Ekran ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "Cały ekran"
+      ],
+      "External": [
+        "Zewnętrzny"
+      ],
+      "Hide advanced options": [
+        "Ukryj opcje zaawansowane"
+      ],
+      "Just one app": [
+        "Tylko jedna aplikacja"
+      ],
+      "No windows available to share": [
+        "Brak okien do udostępnienia"
+      ],
+      "Share": [
+        "Udostępnij"
+      ],
+      "Share system audio": [
+        "Udostępnij dźwięk systemu"
+      ],
+      "Share your screen": [
+        "Udostępnij ekran"
+      ],
+      "Show advanced options": [
+        "Pokaż opcje zaawansowane"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "Widzowie widzą tylko tę aplikację, nawet jeśli przełączysz okna."
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "Osoby oglądające widzą cały ekran, w tym aplikacje i powiadomienia."
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
         "Zmiany mogą nie zostać zapisane."
@@ -168,6 +240,20 @@
       ],
       "Stay": [
         "Pozostań"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "Aktualizacja ${ MEET_APP_NAME }"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "Pobrano nową wersję ${ MEET_APP_NAME }. Uruchom ponownie aplikację, aby zastosować aktualizacje."
+      ],
+      "Later": [
+        "Później"
+      ],
+      "Restart": [
+        "Uruchom ponownie"
       ]
     }
   }

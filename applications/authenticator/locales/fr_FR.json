@@ -12,7 +12,7 @@
         "Sauvegardes automatiques"
       ],
       "Backup and reset": [
-        "Sauvegarde et réinitialisation"
+        "Sauvegarder et réinitialiser"
       ],
       "Cancel": [
         "Annuler"
@@ -33,16 +33,16 @@
         "Créer"
       ],
       "Dismiss": [
-        "Annuler"
+        "Fermer"
       ],
       "Dismiss notification": [
-        "Ignorer la notification"
+        "Fermer la notification"
       ],
       "Export data without password": [
         "Exporter les données sans mot de passe"
       ],
       "Hide codes": [
-        "Cacher les codes"
+        "Masquer les codes"
       ],
       "Refresh the page": [
         "Actualiser la page"
@@ -107,19 +107,19 @@
         "Importer des codes"
       ],
       "Need more help?": [
-        "Besoin d'aide supplémentaire ?"
+        "Besoin d'aide supplémentaire ?"
       ],
       "Open settings": [
         "Ouvrir les paramètres"
       ],
       "Please try again or reset to create a new one.": [
-        "Veuillez réessayer ou réinitialiser pour en créer un nouveau."
+        "Veuillez réessayer ou réinitialiser pour en créer une nouvelle."
       ],
       "Please try again.": [
         "Veuillez réessayer."
       ],
       "Remove previous backups": [
-        "Supprimer les sauvegardes précédentes"
+        "Retirer les sauvegardes précédentes"
       ],
       "Report an issue": [
         "Signaler un problème"
@@ -134,16 +134,16 @@
         "Rechercher"
       ],
       "Secure now": [
-        "Sécuriser maintenant"
+        "Sécuriser"
       ],
       "Sign in": [
         "Se connecter"
       ],
       "Sync between devices": [
-        "Synchronisé entre les appareils"
+        "Synchronisation entre les appareils"
       ],
       "Try again": [
-        "Essayer à nouveau"
+        "Réessayer"
       ],
       "Unlock": [
         "Déverrouiller"
@@ -168,16 +168,16 @@
         "Une erreur inconnue est survenue. Veuillez nous contacter pour résoudre ce problème."
       ],
       "Authentication canceled": [
-        "L'authentification a été annulée"
+        "L'authentification a été annulée."
       ],
       "Biometric authentication failure (Code: ${ code })": [
-        "L'authentification biométrique n'a pas abouti (Code : ${ code })"
+        "L'authentification biométrique n'a pas abouti (code : ${ code })"
       ],
       "Cannot generate secure storage key. You can try to create a password app lock instead": [
-        "Impossible de générer la clé de stockage sécurisé. Vous pouvez essayer de verrouiller l'application par mot de passe à la place."
+        "Impossible de générer la clé de stockage sécurisée. Vous pouvez essayer de créer un verrouillage de l'application par mot de passe à la place."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Impossible d'utiliser ce dossier. Veuillez choisir un dossier dans le dossier utilisateur (${ home })"
+        "Impossible d'utiliser ce dossier. Veuillez choisir un dossier dans le répertoire personnel de l'utilisateur (${ home })."
       ],
       "Codes from file \"${ filename }\" could not be imported": [
         "Les codes du fichier « ${ filename } » n'ont pas pu être importés."
@@ -186,13 +186,13 @@
         "La migration de la base de données n'a pas abouti. Si le problème persiste, veuillez contacter le service client."
       ],
       "Failed to create export": [
-        "La création de l'exportation a échoué"
+        "Impossible de créer l'exportation."
       ],
       "Failed to import due to wrong password. Please try again.": [
         "L'importation n'a pas abouti en raison d'un mot de passe incorrect. Veuillez réessayer."
       ],
       "Failed to reorder items": [
-        "Le tri des éléments a échoué"
+        "Impossible de réorganiser les éléments."
       ],
       "Migration failed after updating ${ AUTHENTICATOR_APP_NAME }. You can try again, or backup your data and reset the app to continue.": [
         "La migration n'a pas abouti après la mise à jour de ${ AUTHENTICATOR_APP_NAME }. Vous pouvez réessayer, ou sauvegarder vos données et réinitialiser l'application pour continuer."
@@ -204,10 +204,10 @@
         "L'application n'a pas pu accéder à votre clé de stockage."
       ],
       "Unable to access your secure storage key due to a system issue.": [
-        "Impossible d'accéder à votre clé d'espace de stockage sécurisé en raison d'un problème système."
+        "Impossible d'accéder à votre clé de stockage sécurisé en raison d'un problème système."
       ],
       "We couldn't create your secure storage key due to a system limitation.": [
-        "Nous n'avons pas pu créer votre clé de stockage dû à une limitation du système."
+        "Nous n'avons pas pu créer votre clé de stockage sécurisée en raison d'une limitation du système."
       ],
       "We couldn't generate your secure storage key.": [
         "Nous n'avons pas pu générer votre clé d'espace de stockage sécurisé."
@@ -222,7 +222,7 @@
     "authenticator-2025:Import": {
       "${ count } item was skipped. HOTP isn’t currently supported.": [
         "${ count } élément a été ignoré. Le HOTP n'est pas actuellement pris en charge.",
-        "${ count } éléments ont été ignorés. Le HOTP n'est pas actuellement supporté."
+        "${ count } éléments ont été ignorés. Le HOTP n'est pas actuellement pris en charge."
       ],
       "Imported ${ totalImports } code": [
         "${ totalImports } code importé",
@@ -273,13 +273,13 @@
         "La mise à jour des éléments à distance n'a pas abouti"
       ],
       "Importing codes from ${ paths.length } files...": [
-        "Importation des codes du fichier ${ paths.length }..."
+        "Importation des codes depuis ${ paths.length } fichiers..."
       ],
       "Importing codes...": [
         "Importation des codes..."
       ],
       "Last backup: ${ lastBackupDateDisplay }.": [
-        "Dernière sauvegarde : ${ lastBackupDateDisplay }."
+        "Dernière sauvegarde : ${ lastBackupDateDisplay }."
       ],
       "Lock updated": [
         "Verrouillage mis à jour"
@@ -291,16 +291,16 @@
         "Le code à usage unique a été copié"
       ],
       "Only the last ${ BACKUP_MAX_AMOUNT } daily backups are kept.": [
-        "Seules les ${ BACKUP_MAX_AMOUNT } dernières sauvegardes sont enregistrées."
+        "Seules les ${ BACKUP_MAX_AMOUNT } dernières sauvegardes quotidiennes sont conservées."
       ],
       "Plain text": [
         "Texte brut"
       ],
       "Please go to ${ settingsPath }.": [
-        "Veuillez aller à ${ settingsPath }."
+        "Accédez à ${ settingsPath }."
       ],
       "Please import your data manually for now.": [
-        "Veuillez importer vos données manuellement pour le moment."
+        "Importez vos données manuellement pour le moment."
       ],
       "Settings > 2FAS Backup > Export": [
         "Paramètres > Sauvegarde 2FAS > Exporter"
@@ -312,7 +312,7 @@
         "Paramètres > Exporter"
       ],
       "Settings > Import & Export > Export": [
-        "Paramètres > Importer & Exporter > Exporter"
+        "Paramètres > Importer et exporter > Exporter"
       ],
       "Settings > Transfer accounts > Export accounts": [
         "Paramètres > Transférer des comptes > Exporter des comptes"
@@ -336,13 +336,13 @@
         "Cela créera un ou plusieurs QR codes que vous pourrez utiliser ici."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
-        "Malheureusement, Authy ne prend actuellement pas en charge l'exportation de données depuis leur application. Nous vous invitons à contacter Authy pour suggérer cette fonctionnalité."
+        "Malheureusement, Authy ne prend actuellement pas en charge l'exportation de données depuis son application. Nous vous invitons à contacter Authy pour demander cette fonctionnalité."
       ],
       "Unfortunately, Microsoft Authenticator doesn’t currently support exporting data from their app. Consider contacting Microsoft to request this feature.": [
-        "Malheureusement, Microsoft Authenticator ne prend actuellement pas en charge l'exportation de données depuis leur application. Nous vous invitons à contacter Microsoft pour suggérer cette fonctionnalité."
+        "Malheureusement, Microsoft Authenticator ne prend actuellement pas en charge l'exportation de données depuis son application. Nous vous invitons à contacter Microsoft pour demander cette fonctionnalité."
       ],
       "ZIP": [
-        "Fichier ZIP"
+        "ZIP"
       ]
     },
     "authenticator-2025:Label": {
@@ -353,7 +353,7 @@
         "60 secondes"
       ],
       "Account: ${ user.Email }": [
-        "Compte : ${ user.Email }"
+        "Compte : ${ user.Email }"
       ],
       "Add": [
         "Ajouter"
@@ -401,7 +401,7 @@
         "Activé, temporairement hors ligne"
       ],
       "Enter your password:": [
-        "Entrez votre mot de passe:"
+        "Saisissez votre mot de passe :"
       ],
       "Export": [
         "Exporter"
@@ -480,7 +480,7 @@
         "Créer un mot de passe"
       ],
       "Delete \"${ displayName }\"": [
-        "Supprimer « ${ displayName } »"
+        "Supprimer « ${ displayName } »"
       ],
       "Edit code": [
         "Modifier le code"
@@ -518,13 +518,13 @@
     },
     "authenticator-2025:Warning": {
       "Automatic backup was disabled due to missing backup folder (${ backupDirectory })": [
-        "La sauvegarde automatique a été désactivée en raison d'un dossier de sauvegarde manquant (${ backupDirectory })"
+        "La sauvegarde automatique a été désactivée en raison d'un dossier de sauvegarde manquant (${ backupDirectory })."
       ],
       "For enhanced security, un-encrypted automatic backup has been disabled. You can re-enable it in the Settings.": [
-        "Pour une sécurité renforcée, la sauvegarde automatique non chiffrée a été désactivée. Vous pouvez la réactiver dans les Paramètres."
+        "Pour une sécurité renforcée, la sauvegarde automatique non chiffrée a été désactivée. Vous pouvez la réactiver dans les paramètres."
       ],
       "If you continue without setting up a secure storage key, your data will still be encrypted locally, but the key will be saved less securely.": [
-        "Si vous continuez sans configurer une clé d'espace de stockage sécurisé, vos données seront toujours chiffrées localement, mais la clé sera enregistrée de manière moins sécurisée."
+        "Si vous continuez sans configurer de clé de stockage sécurisée, vos données seront toujours chiffrées localement, mais la clé sera enregistrée de manière moins sécurisée."
       ],
       "Nothing to import.": [
         "Il n'y a rien à importer."
@@ -545,7 +545,7 @@
         "Il vous reste ${ remainingCount } tentatives, après quoi, vos données seront effacées."
       ],
       "You have entered a wrong password.": [
-        "Vous avez entré un mot de passe incorrect."
+        "Mot de passe incorrect."
       ],
       "Your data will be erased after 10 failed attempts.": [
         "Vos données seront effacées après 10 tentatives échouées."
@@ -559,7 +559,7 @@
         "Le mot de passe de secours n'est pas correct. Veuillez réessayer."
       ],
       "Incorrect password. Please try again.": [
-        "Le mot de passe n'est pas correct. Réessayez."
+        "Le mot de passe n'est pas correct. Veuillez réessayer."
       ],
       "Incorrect second password. Please try again.": [
         "Le second mot de passe n'est pas correct. Veuillez réessayer."
@@ -576,12 +576,12 @@
         "Nous vous invitons à actualiser la page ou à réessayer plus tard."
       ],
       "Something went wrong": [
-        "Une erreur s'est produite."
+        "Une erreur s'est produite"
       ]
     },
     "Info": {
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
-        "Un compte ${ BRAND_NAME } est requis pour activer la synchronisation chiffrée de bout-en-bout entre appareils."
+        "Un compte ${ BRAND_NAME } est requis pour activer la synchronisation chiffrée de bout en bout entre appareils."
       ],
       "Internet connection lost": [
         "La connexion internet est perdue."
@@ -593,7 +593,7 @@
         "Protégez vos comptes avec une couche de sécurité supplémentaire."
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Les serveurs sont inaccessibles, nous vous invitons à réessayer dans quelques minutes."
+        "Les serveurs sont inaccessibles. Nous vous invitons à réessayer dans quelques minutes."
       ],
       "Session timed out": [
         "La session a expiré."

@@ -21,7 +21,10 @@
         "繼續"
       ],
       "Dismiss": [
-        "忽略"
+        "關閉"
+      ],
+      "Dismiss notification": [
+        "關閉通知"
       ],
       "Edit email address": [
         "編輯電郵位址"
@@ -30,10 +33,10 @@
         "編輯手機號碼"
       ],
       "Edit sign-in details": [
-        "編輯登入詳細資訊"
+        "編輯登入詳細資料"
       ],
       "Forgot password?": [
-        "忘記密碼?"
+        "忘記密碼？"
       ],
       "Get verification code": [
         "取得驗證碼"
@@ -54,7 +57,7 @@
         "重新傳送驗證碼"
       ],
       "Search countries": [
-        "搜尋國家與地區"
+        "搜尋國家"
       ],
       "Try another method": [
         "嘗試其它驗證方式"
@@ -63,7 +66,7 @@
         "使用驗證代碼"
       ],
       "Use recovery code": [
-        "使用復原碼"
+        "使用復原代碼"
       ],
       "Verify": [
         "驗證"
@@ -77,7 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "使電子郵件生產力至新的等級。讓${ BRAND_NAME }以幫助書寫，回覆至，和校閱您的電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
       ]
     },
     "BF2024: Deal details": {
@@ -90,7 +96,7 @@
     },
     "Cancellation upsell": {
       "Cloud storage and sharing for large files": [
-        "大型文件雲端儲存與共享"
+        "大型檔案的雲端儲存空間與共享"
       ]
     },
     "Country name": {
@@ -122,7 +128,7 @@
         "南極洲"
       ],
       "Antigua and Barbuda": [
-        "安提瓜和巴布達"
+        "安地卡及巴布達"
       ],
       "Argentina": [
         "阿根廷"
@@ -314,13 +320,13 @@
         "衣索比亞"
       ],
       "Falkland Islands": [
-        "福克蘭群島 (馬維納斯群島)"
+        "福克蘭群島"
       ],
       "Faroe Islands": [
         "法羅群島"
       ],
       "Federated States of Micronesia": [
-        "密克羅尼西亞"
+        "密克羅尼西亞聯邦"
       ],
       "Fiji": [
         "斐濟"
@@ -545,7 +551,7 @@
         "蒙特內哥羅"
       ],
       "Montserrat": [
-        "蒙哲臘"
+        "蒙特塞拉特"
       ],
       "Morocco": [
         "摩洛哥"
@@ -584,7 +590,7 @@
         "奈及利亞"
       ],
       "Niue": [
-        "紐埃島"
+        "紐埃"
       ],
       "Norfolk Island": [
         "諾福克島"
@@ -842,7 +848,7 @@
         "美屬維京群島"
       ],
       "Wallis and Futuna": [
-        "瓦利斯群島和富圖那群島"
+        "瓦利斯和富圖那群島"
       ],
       "Western Sahara": [
         "西撒哈拉"
@@ -867,7 +873,7 @@
     },
     "Error": {
       "Email is not valid": [
-        "電郵無效"
+        "電子郵件無效"
       ],
       "Enter 6 digits": [
         "請輸入 6 位驗證碼"
@@ -876,13 +882,13 @@
         "輸入不包含網域 (@example.com) 的使用者名稱"
       ],
       "Incorrect backup password. Please try again.": [
-        "備份密碼錯誤。請重新再試。"
+        "備份密碼錯誤。請再試一次。"
       ],
       "Incorrect password. Please try again.": [
         "密碼不正確。請再試一次。"
       ],
       "Incorrect second password. Please try again.": [
-        "第二密碼錯誤。請重新再試。"
+        "第二密碼錯誤。請再試一次。"
       ],
       "Invalid verification code": [
         "驗證碼無效"
@@ -894,13 +900,13 @@
         "密碼不一致"
       ],
       "Request timed out": [
-        "需求逾時"
+        "請求逾時"
       ],
       "The email addresses do not match": [
-        "電子郵件位址不相符"
+        "電子郵件地址不相符"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "此欄位還剩下 ${ maximumLength } 個字元。"
+        "此欄位超過 ${ maximumLength } 個字元的上限。"
       ],
       "This field is required": [
         "此欄位必填"
@@ -924,7 +930,7 @@
         "我們無法使用此方法傳送驗證碼。"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "錯誤的恢復短語。重試或使用其它復原方法。"
+        "復原短語錯誤。請再試一次或改用其它復原方法。"
       ]
     },
     "Error message": {
@@ -943,15 +949,30 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "使用您的安全金鑰進行身份驗證時出現問題。請再試一次。"
+        "使用您的安全金鑰驗證時發生錯誤。請再試一次。"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "安全性金鑰要求已取消或逾時。請再試一次。"
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "此瀏覽器不支援安全性金鑰。請改用其它瀏覽器。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "您的裝置無法完成安全性金鑰要求。請再試一次，或改用其它登入方式。"
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "插入連結到您 ${ BRAND_NAME } 帳號的安全金鑰。"
+        "插入連結到您的 ${ BRAND_NAME } 帳號的安全金鑰。"
       ],
       "Security key": [
         "安全金鑰"
+      ],
+      "Still waiting?": [
+        "還在等待嗎？"
+      ],
+      "Touch your security key to continue.": [
+        "請觸碰您的安全性金鑰以繼續。"
       ]
     },
     "fido2: Label": {
@@ -981,16 +1002,16 @@
         "位元組"
       ],
       "Gigabyte": [
-        "Gigabytes"
+        "十億位元組"
       ],
       "Kilobyte": [
         "千位元組"
       ],
       "Megabyte": [
-        "Megabytes"
+        "百萬位元組"
       ],
       "Terabyte": [
-        "Terabytes"
+        "兆位元組"
       ]
     },
     "Font face option": {
@@ -998,7 +1019,7 @@
         "系統預設值"
       ],
       "Theme font": [
-        "選擇布景主題字體"
+        "布景主題字型"
       ]
     },
     "Font size option": {
@@ -1019,11 +1040,14 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 應用程式"
+      ],
       "CAPTCHA": [
-        "CAPTCHA 驗證碼"
+        "CAPTCHA"
       ],
       "Email": [
-        "電郵"
+        "電子郵件"
       ],
       "Manual": [
         "手動"
@@ -1037,61 +1061,64 @@
     },
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }訂閱撰寫扳手"
+        "${ BRAND_NAME } 抄寫寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "電話號碼僅能用於驗證一組 ${ BRAND_NAME } 帳號"
+        "電話號碼僅能用於驗證一個 ${ BRAND_NAME } 帳號"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "在申請一組新的驗證碼之前，請檢查您的垃圾郵件資料夾以及 ${ strong } 的位址正確無誤。"
+        "在要求新驗證碼之前，請檢查您的垃圾郵件資料夾，並確認 ${ strong } 是正確的位址。"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "按一下「重新傳送驗證碼」向 ${ strong } 傳送新的驗證碼。如此手機號碼不正確，請按一下「編輯」作出修正。"
+        "按一下「要求新驗證碼」，即可將新驗證碼傳送至 ${ strong }。若此手機號碼不正確，請按一下「編輯」加以更正。"
       ],
       "Country code": [
         "國家代碼"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "根據我們的${ termsLink }不允許創建多重免費帳號。"
+        "我們的${ termsLink }不允許建立多個免費帳號。"
       ],
       "Each code can only be used once": [
         "每個代碼都只能使用一次"
       ],
       "Edit email address": [
-        "編輯電子郵件位址"
+        "編輯電子郵件地址"
       ],
       "Enter code": [
         "輸入代碼"
       ],
       "Enter the code from your authenticator app": [
-        "輸入驗證應用程式中的驗證代碼"
+        "輸入驗證 app 中的代碼"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "驗證碼已傳送至 ${ destinationText }，請在下方輸入。"
+        "請輸入傳送至 ${ destinationText } 的驗證碼。"
       ],
       "Enter verification code. Digit ${ digit }.": [
         "輸入驗證碼。第 ${ digit } 位數字。"
       ],
       "Enter your own password (as organization admin).": [
-        "輸入您的個人密碼 (組織機構管理員身份)。"
+        "輸入您自己的密碼（作為組織管理員）。"
       ],
       "Enter your own password (as trusted contact).": [
         "輸入您自己的密碼（作為受信任聯絡人）。"
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "請於${ mailLink }登入以取得更多資訊或移除限制。"
+        "請於 ${ mailLink } 登入以取得更多資訊或移除限制。"
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "若您在創建帳號時遇上問題，請聯絡我們。我們將會於一個工作天內處理您的申請。"
+        "若您在建立帳號時遇到問題，請提出邀請申請，我們會在一個工作天內回覆。"
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "若您相信我們出錯，請聯繫${ contactLink }。"
+        "若您認為我們出錯，請${ contactLink }。"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "若您在收件匣中找不到該電郵，請查看「垃圾郵件」資料夾。"
+        "若您在收件匣中找不到這封電子郵件，請檢查垃圾郵件資料夾。"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "如果您無法存取驗證 app，可使用設定雙重身分驗證時提供的 16 組備份復原代碼中的 1 組。 ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "網際網路連線中斷"
@@ -1106,13 +1133,16 @@
         "找不到相符的結果"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "無法連線至伺服器。請過幾分鐘後再試"
+        "無法連線至伺服器。請在幾分鐘後再試一次"
       ],
       "Session timed out": [
         "工作階段已逾時"
       ],
       "To fight spam and abuse, please verify you are human.": [
         "為防止垃圾郵件及濫用行為，請驗證您是真人。"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "為協助確保帳號安全，請先確認是您本人再繼續。"
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "若要移除限制，您可升級至付費方案。"
@@ -1121,7 +1151,7 @@
         "我們有針對像您一樣需要多個電子郵件地址的使用者設計的方案。"
       ],
       "We'll send a new verification code to ${ strong }": [
-        "我們將會向 ${ strong } 傳送新的驗證碼"
+        "我們將傳送新驗證碼至 ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "您想要接收新的驗證碼，還是更換驗證方式？"
@@ -1133,16 +1163,19 @@
         "您現在可以返回應用程式並繼續"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "已凍結您的 ${ BRAND_NAME } 帳號 。 28 日後，收件匣停收電郵，磁碟機共享連結失效，您無法再上載新檔案。 如欲恢復正常服務，請支付所有逾期繳款單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的電郵只會用於此一次性驗證。"
+        "您的電子郵件只會用於此一次性驗證。"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 帳號密碼"
+      ],
       "Authenticator app": [
         "驗證 app"
       ],
@@ -1150,16 +1183,19 @@
         "驗證碼為六位數且無空格"
       ],
       "Email address": [
-        "電郵位址"
+        "電子郵件地址"
       ],
       "Hide password": [
         "隱藏密碼"
       ],
       "Phone number": [
-        "手機號碼"
+        "電話號碼"
       ],
       "Reveal password": [
         "顯示密碼"
+      ],
+      "Scrollable content": [
+        "可捲動內容"
       ],
       "Verification code": [
         "驗證碼"
@@ -1168,7 +1204,7 @@
         "您的密碼（管理員）"
       ],
       "Your password (trusted contact)": [
-        "您的密碼 (信任的內容)"
+        "您的密碼（受信任聯絡人）"
       ]
     },
     "Link": {
@@ -1176,10 +1212,10 @@
         "聯絡我們"
       ],
       "Learn more": [
-        "瞭解詳情"
+        "進一步瞭解"
       ],
       "Request an invite": [
-        "需求邀請"
+        "申請邀請"
       ],
       "terms of service": [
         "服務條款"
@@ -1187,7 +1223,7 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "用資料夾讓信箱井然有序"
+        "用資料夾讓收件匣井然有序"
       ]
     },
     "new_plans: Action": {
@@ -1197,19 +1233,19 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME }Scribe撰寫幫手"
+        "${ BRAND_NAME } 抄寫寫作助手"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "${ n } custom email domain": [
-        "${ n } 個自訂電郵網域"
+        "${ n } 個自訂電子郵件網域"
       ],
       "${ n } email address": [
-        "${ n } 組電郵位址/別名"
+        "${ n } 個電子郵件地址/別名"
       ],
       "${ n } email address per user": [
-        "${ n } 組電郵位址/每位使用者"
+        "${ n } 個電子郵件地址/每位使用者"
       ],
       "${ n } filter": [
         "${ n } 個篩選器"
@@ -1224,79 +1260,79 @@
         "${ n } 個標籤"
       ],
       "${ n } message per day": [
-        "${ n } 封郵件 / 每天"
+        "每天 ${ n } 則訊息"
       ],
       "${ options }-day file version history": [
-        "історія версій файлів за ${ options } дня"
+        "${ options } 天檔案版本歷史紀錄"
       ],
       "${ size } attachment size": [
         "${ size } 的附件大小"
       ],
       "${ size } of secure storage per user": [
-        "每位使用者${ size }安全空間"
+        "每位使用者 ${ size } 安全儲存空間"
       ],
       "${ size } storage": [
         "${ size } 儲存空間"
       ],
       "${ size } storage per user": [
-        "${ size } 可用空間 / 每位使用者"
+        "每位使用者 ${ size } 儲存空間"
       ],
       "1 TB secure storage": [
-        "1TB安全儲存空間"
+        "1 TB 安全儲存空間"
       ],
       "10 email addresses/aliases": [
         "10 組電子郵件地址/別名"
       ],
       "10 more premium features": [
-        "10多項豐富的頂級功能"
+        "額外 10 項進階功能"
       ],
       "10-year file version history": [
-        "10年的檔案版本紀錄"
+        "10 年的檔案版本歷史紀錄"
       ],
       "15 GB storage": [
         "15 GB 儲存空間"
       ],
       "200 GB of storage": [
-        "200 GB的儲存空間"
+        "200 GB 的儲存空間"
       ],
       "Advanced account protection": [
         "進階的帳號保護"
       ],
       "All ${ BRAND_NAME } products and features": [
-        "全部${ BRAND_NAME }產品及功能"
+        "全部 ${ BRAND_NAME } 產品及功能"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
-        "全部基於${ BRAND_NAME }的服務(${ MAIL_SHORT_APP_NAME },${ VPN_SHORT_APP_NAME },${ PASS_SHORT_APP_NAME })"
+        "所有基本 ${ BRAND_NAME } 服務（${ MAIL_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }）"
       ],
       "Auto-delete Spam and Trash": [
-        "自動清理垃圾郵件及垃圾桶"
+        "自動刪除垃圾郵件及垃圾桶"
       ],
       "Auto-reply": [
         "自動回覆"
       ],
       "Automatic email forwarding": [
-        "自動郵件轉寄"
+        "電子郵件自動轉寄"
       ],
       "Calendar sharing": [
-        "行事曆分享"
+        "行事曆共享"
       ],
       "Catch-all": [
-        "全部擷取"
+        "全數收取"
       ],
       "Collaborate and share large files": [
         "合作和共享大型檔案"
       ],
       "Contact groups": [
-        "聯絡人群組"
+        "通訊群組"
       ],
       "Contact groups management": [
-        "聯絡人群組管理"
+        "通訊群組管理"
       ],
       "Custom and secure business email": [
-        "自訂和自訂商用電子郵件"
+        "自訂且安全的商用電子郵件"
       ],
       "Custom email domains": [
-        "自訂電郵網域"
+        "自訂電子郵件網域"
       ],
       "Data retention policies": [
         "資料保留政策"
@@ -1305,16 +1341,16 @@
         "桌面應用程式"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch 匯入小幫手"
+        "Easy Switch 匯入助理"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "電子郵件客戶端支援（透過 IMAP/SMTP）"
+        "電子郵件用戶端支援（透過 IMAP/SMTP）"
       ],
       "Email groups": [
         "電子郵件群組"
       ],
       "Encrypted contact details": [
-        "經加密的聯絡人詳細資訊"
+        "已加密的聯絡詳細資訊"
       ],
       "End-to-end encryption": [
         "端對端加密"
@@ -1323,52 +1359,52 @@
         "透過提示生成電子郵件"
       ],
       "HTML signatures": [
-        "HTML簽名"
+        "HTML 簽名"
       ],
       "Online document editor": [
         "線上文件編輯器"
       ],
       "Password health": [
-        "密碼穩固性"
+        "密碼堅固性"
       ],
       "Password-protected Emails": [
-        "密碼 - 安全防護的電子郵件"
+        "受密碼保護的電子郵件"
       ],
       "Private photo backup": [
-        "私人照片備份"
+        "私有照片備份"
       ],
       "Proofread and refine your emails": [
-        "校閱與修飾你的電子郵件"
+        "校對並潤飾電子郵件"
       ],
       "Quickly craft replies": [
-        "快速替回復打草稿"
+        "快速撰寫回覆"
       ],
       "Recover previous file versions": [
         "復原先前的檔案版本"
       ],
       "Save time emailing": [
-        "儲存寄件時間"
+        "節省寫信時間"
       ],
       "Schedule and snooze emails for any time": [
-        "隨時計畫和延後電子郵件"
+        "可排程及延後電子郵件至任何時間"
       ],
       "Secure file storage and sharing": [
         "安全地儲存和共享檔案"
       ],
       "Share files with no size limit": [
-        "分享檔案無大小限制"
+        "共享檔案無大小限制"
       ],
       "Short domain (@pm.me)": [
-        "短網域 (@pm.me)"
+        "短網域名稱 (@pm.me)"
       ],
       "SMTP submission": [
         "SMTP 傳送"
       ],
       "Support for up to 2 users": [
-        "支援最多2位使用者"
+        "支援最多 2 位使用者"
       ],
       "Sync and backup all your files across devices": [
-        "於裝置同步及備份您全部的檔案"
+        "在所有裝置間同步及備份您全部的檔案"
       ],
       "Unlimited filters": [
         "無限制篩選器"
@@ -1391,36 +1427,42 @@
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1個自訂電子郵件網域"
+        "1 個自訂電子郵件網域"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "創建多重電子郵件位址身分，如JohnShopper@${ domain }給購物用途， JohnNews@${ domain2 }給訂閱新聞使用"
+        "為您的線上身分建立多個電子郵件地址，例如以 JohnShopper@${ domain } 作為購物帳號，JohnNews@${ domain2 } 用於訂閱新聞"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "儲存空間乃一併用於 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME } 與 ${ DRIVE_APP_NAME }"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：建立、編輯及協作處理端對端加密文件。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }：透過加密的雲端儲存保護檔案。包含自動同步、加密的檔案共享、及更多。"
+        "${ DRIVE_APP_NAME }：透過已加密的雲端儲存空間保護檔案。包含自動同步、已加密的檔案共享及更多。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }：透過端對端加密保護您的電子郵件。包含對自訂電子郵件網域、15 個電子郵件位址、無限的 hide-my-email 別名等的支援。"
+        "${ MAIL_APP_NAME }：透過端對端加密保護您的電子郵件。包含對自訂電子郵件網域、15 個電子郵件地址、無限的 hide-my-email 別名等的支援。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：建立、編輯及協作處理端對端加密工作表。"
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "從桌面方便地存取${ MAIL_APP_NAME }和${ CALENDAR_APP_NAME }"
+        "在桌面上輕鬆存取 ${ MAIL_APP_NAME } 和 ${ CALENDAR_APP_NAME }"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "電郵位址具有完整的傳送和接收能力。單一使用者可有多組指派的位址；但是一組電郵位址不能指派給多位使用者。"
+        "電子郵件地址具有完整的傳送和接收能力。一個使用者可以獲指派多個位址；但是單一位址不能指派給多位使用者。"
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "可讓您設定收到電子郵件的自動化回應 (自動回覆)"
+        "可讓您為收到的訊息設定自動回應 (自動回覆)"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "自動清除於垃圾桶及垃圾郵件超過30天的訊息"
+        "自動清除垃圾桶及垃圾郵件中超過 30 天的訊息。"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
-        "自動將傳送到您的 ${ MAIL_APP_NAME } 帳號的電子郵件轉寄至任何其他電子郵件地址。"
+        "自動將傳送到您的 ${ MAIL_APP_NAME } 帳號的電子郵件轉寄至任何其它電子郵件地址。"
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
         "目前並不支援大量推廣或程式化電子郵件傳送。我們建議使用專屬的電子郵件服務提供者作此用途。"
@@ -1429,46 +1471,46 @@
         "選擇自訂時間以接收電子郵件提醒，或設定訊息送達時間"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "為您的線上身分創建多個電子郵件位址，例如 JohnShopper@${ domain } 作購物帳號、JohnNews@${ domain } 作新聞訂閱"
+        "為您的線上身分建立多個電子郵件地址，例如 JohnShopper@${ domain } 用於購物帳號、JohnNews@${ domain } 用於新聞訂閱"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "創建${ n }個電子郵件位址/別名分配至家庭成員。包含線上身分，如，JohnShopper@${ domain }給購物帳號。"
+        "最多可建立 ${ n } 個電子郵件地址/別名，並指派給家庭成員。您可將它們用於線上身分，例如將 JohnShopper@${ domain } 用於購物帳號。"
       ],
       "Email everyone in a group with a single email address": [
-        "使用一個電子郵件地址給群組中的每位使用者"
+        "使用單一電子郵件地址寄送郵件給群組中的所有人"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "確保您接收所有傳送至您的網域的電子郵件，即使電子郵件位址並不存在、不復存在，或是拼寫有誤"
+        "確保您收到所有傳送至您的網域的電子郵件，即使電子郵件地址不存在、已不存在或拼字有誤"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "IMAP 支援僅限透過 ${ MAIL_APP_NAME } Bridge 使用桌面應用程式 (例如 Outlook、Apple Mail、Thunderbird)。目前不支援雲端型 IMAP 整合。"
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "標籤是簡單的標記，讓您加到郵件上，好以更容易找到或者套用篩選器"
+        "標籤是簡單的標記，您可以將其加到訊息上，讓訊息更容易找到，或便於套用篩選器。"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "以標誌、影像、社交媒體圖示、您的聯絡詳情連結等等，個人化您的電子郵件簽名檔"
+        "以標誌、影像、社群媒體圖示、連至您聯絡詳細資訊的連結等，個人化您的電子郵件簽名"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "防止郵件被 ${ BRAND_NAME } 或第三方存取。能夠讀取郵件的人，就只有寄件者和意指的收件者。"
+        "防止訊息被 ${ BRAND_NAME } 或第三方存取。能夠讀取訊息的人，就只有寄件者和預定的收件者。"
       ],
       "Quickly set up out-of-office messages": [
-        "快速設立容後再覆訊息"
+        "快速設定不在辦公室回覆訊息"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "自任何提供者快速轉移您的電子郵件、行事曆或聯絡人"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "使用加密的雲端存儲保護您的檔案。包含自動同步、加密檔案分享等。"
+        "使用已加密的雲端儲存空間保護您的檔案。包含自動同步、已加密的檔案共享等功能。"
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "安全地儲存您的聯絡人詳細資訊，例如電話號碼、位址、生日以及個人備忘。零存取加密，確保即使 ${ BRAND_NAME } 也無法存取。"
+        "安全地儲存您的聯絡人詳細資訊，例如電話號碼、位址、生日以及個人備忘。零存取加密可確保即使 ${ BRAND_NAME } 也無法存取這些資料。"
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "創建通訊群組 (每個群組最多100名聯絡人) 可以簡單迅速的將信件寄送給一大群人。"
+        "建立所需數量的通訊群組，即可快速又輕鬆地將電子郵件傳送給一大群人 (每個群組最多 100 名聯絡人)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "設立篩選器，以便為您的電子郵件自動回覆、排序及/或加上標籤"
+        "設定篩選器，自動回覆、排序您的電子郵件，及/或為郵件加上標籤"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
         "以安全、可分享的連結與任何人分享您的檔案或資料夾"
@@ -1477,13 +1519,13 @@
         "SMTP 允許第三方服務或裝置透過 ${ MAIL_APP_NAME } 傳送郵件。"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "帳戶空間將在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME }與 ${ PASS_APP_NAME } 之間共用。"
+        "儲存空間可在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME } 與 ${ PASS_APP_NAME } 之間共用。"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "儲存空間乃一併用於 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME } 和 ${ DRIVE_APP_NAME }。管理員可分配不同儲存空間大小予組織中的使用者"
+        "儲存空間由 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME } 和 ${ DRIVE_APP_NAME } 共用。管理員可為組織中的使用者分配不同的儲存空間。"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "帳戶空間將在每位使用者的 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME }與 ${ PASS_APP_NAME } 之間共用。"
+        "使用者可在 ${ MAIL_APP_NAME }、${ CALENDAR_APP_NAME }、${ DRIVE_APP_NAME } 與 ${ PASS_APP_NAME } 之間共用儲存空間。"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
@@ -1494,7 +1536,7 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "將現有儲存空間加大至 ${ bundleStorage } 予每位使用者"
+        "將每位使用者的儲存空間提升至 ${ bundleStorage }"
       ],
       "Support for ${ n } custom email domain": [
         "支援 ${ n } 組自訂電子郵件網域"
@@ -1518,18 +1560,18 @@
         "登入您的組織"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "您將被重新導向至您的第三方單一登入提供者。"
+        "您將被重新導向至第三方 SSO 提供者。"
       ]
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "儲存${ BRAND_NAME }${ MAIL_SHORT_APP_NAME },${ CALENDAR_SHORT_APP_NAME },${ CONTACTS_SHORT_APP_NAME }及${ PASS_SHORT_APP_NAME }生成的資料"
+        "儲存空間用於存放 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ CALENDAR_SHORT_APP_NAME }、${ CONTACTS_SHORT_APP_NAME } 及 ${ PASS_SHORT_APP_NAME } 產生的資料"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "最多至 ${ totalStorageSize } 儲存空間"
+        "最多 ${ totalStorageSize } 的 Drive 儲存空間"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "最多至 ${ totalStorageSize } 郵件儲存空間"
+        "最多 ${ totalStorageSize } 的 Mail 儲存空間"
       ]
     },
     "storage_split: info": {
@@ -1552,8 +1594,11 @@
       "Account temporarily locked": [
         "帳號暫時鎖定"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "真人身分驗證"
+        "真人驗證"
       ],
       "Invalid verification code": [
         "驗證碼無效"
@@ -1562,7 +1607,7 @@
         "重新傳送驗證碼"
       ],
       "Two-factor authentication": [
-        "兩步驟驗證"
+        "雙重身分驗證"
       ],
       "Verify it’s you": [
         "驗證是您本人"
@@ -1573,7 +1618,7 @@
         "密碼至少必須包含 ${ MIN_PASSWORD_LENGTH } 個字元"
       ],
       "Try a shorter username (${ n } character max)": [
-        "請輸入一個更短的使用者名稱 (${ n } characters max)"
+        "請嘗試使用更短的使用者名稱（最多 ${ n } 個字元）"
       ]
     }
   }

@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Reštartovať a profilovať teraz\" reštartue aplikáciu okamžite a zachytí profil pri spustení.\n\n„Vytvoriť profil pri ďalšom spustení“ vytvorí profil pri ďalšom otvorení aplikácie. Použite túto možnosť na meranie rýchlosti spustenia po reštarte."
+        "„Reštartovať a profilovať teraz“ reštartuje aplikáciu okamžite a zachytí profil startupu.\n\n„Profilovať pri ďalšom spustení“ vytvorí profil pri ďalšom otvorení aplikácie. Použite túto možnosť na meranie rýchlosti startupu po reštarte."
       ],
       "About ${ MAIL_APP_NAME }": [
         "O aplikácii ${ MAIL_APP_NAME }"
@@ -32,13 +32,13 @@
         "Kontrola pravopisu počas písania"
       ],
       "Clear application data": [
-        "Vymazať dáta aplikácie"
+        "Vyčistiť dáta aplikácie"
       ],
       "Close Window": [
         "Zavrieť okno"
       ],
       "Collect startup performance data": [
-        "Zbierajte údaje o výkone pri spúšťaní"
+        "Zbierať údaje o výkone startupu"
       ],
       "Copy": [
         "Kopírovať"
@@ -68,7 +68,7 @@
         "Povoliť hardvérové zrýchlenie"
       ],
       "Force Reload": [
-        "Vynútené obnovenie"
+        "Vynútiť obnovenie"
       ],
       "Help and feedback": [
         "Pomoc a spätná väzba"
@@ -92,7 +92,7 @@
         "Prilepiť a prispôsobiť štýl"
       ],
       "Profile app startup": [
-        "Spustenie aplikácie Profil"
+        "Profilovať startup aplikácie"
       ],
       "Profile on next launch": [
         "Profil pri ďalšom spustení"
@@ -140,13 +140,13 @@
         "Prestať hovoriť"
       ],
       "Switch to ${ appName }": [
-        "Prepnúť do ${ appName }"
+        "Prepnúť do aplikácie ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
         "Tieto záznamy nám pomáhajú diagnostikovať problémy. Aplikácia sa reštartuje, aby sa zmena použila."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Takto zmeriate, ako dlho trvá spustenie aplikácie a uloženie správy do priečinka s logmi."
+        "Takto sa zmeria, ako dlho trvá spustenie aplikácie, a správa sa uloží do priečinka so záznamami."
       ],
       "Toggle Full Screen": [
         "Prepnúť na celú obrazovku"
@@ -178,7 +178,7 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Deaktivovať hardvérovú akceleráciu"
+        "Deaktivovať hardvérové zrýchlenie"
       ],
       "Enable Hardware Acceleration": [
         "Povoliť hardvérové zrýchlenie"
@@ -241,18 +241,18 @@
         "${ MAIL_APP_NAME } - Neočakávaná chyba"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Kvôli chybe sa aplikácia ${ MAIL_APP_NAME } zatvorí. Skúste ju spustiť znova a ak problém pretrváva, kontaktujte nás. Informácie o chybe nájdete v logu aplikácie."
+        "Kvôli chybe sa aplikácia ${ MAIL_APP_NAME } zatvorí. Skúste ju spustiť znova a ak problém pretrváva, kontaktujte nás. Informácie o chybe nájdete v zázname aplikácie."
       ]
     },
     "error screen": {
       "Cannot establish connection": [
-        "Nie je možné nadviazať spojenie"
+        "Nie je možné nadviazať pripojenie"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
         "Skontrolujte internetové pripojenie alebo nastavenia siete. Ak problém pretrváva, kontaktujte zákaznícku podporu, prosím."
       ],
       "Try again": [
-        "Skúste znova"
+        "Skúsiť znova"
       ]
     },
     "loading screen": {

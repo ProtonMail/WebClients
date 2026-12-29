@@ -80,7 +80,7 @@
         "Kullanıcı adı alanı ekle"
       ],
       "Admin panel": [
-        "Yönetim panosu"
+        "Yönetici paneli"
       ],
       "Advanced": [
         "Gelişmiş"
@@ -92,7 +92,7 @@
         "Erişime izin ver"
       ],
       "Apply lifetime coupon code": [
-        "Ömür boyu geçerli kupon kodunu uygulayın"
+        "Ömür boyu geçerli kupon kodunu uygula"
       ],
       "Authenticate": [
         "Kimliği doğrula"
@@ -110,16 +110,16 @@
         "Kişiyi engelle"
       ],
       "Bulk delete items from trash": [
-        "Çöpteki ögeleri toplu olarak sil"
+        "Çöp kutusundaki ögeleri toplu olarak sil"
       ],
       "Bulk move items to another vault": [
         "Ögeleri toplu olarak başka bir kasaya taşı"
       ],
       "Bulk move items to trash": [
-        "Ögeleri toplu olarak çöpe at"
+        "Ögeleri toplu olarak çöp kutusuna taşı"
       ],
       "Bulk restore items from trash": [
-        "Çöpteki ögeleri toplu olarak çıkar"
+        "Çöp kutusundaki ögeleri toplu olarak geri yükle"
       ],
       "Bulk select items": [
         "Ögeleri toplu olarak seç"
@@ -140,7 +140,7 @@
         "E-posta adresini değiştir"
       ],
       "Check DNS": [
-        "DNS kayıtlarını denetle"
+        "DNS'i denetle"
       ],
       "Check settings": [
         "Ayarları denetle"
@@ -185,10 +185,10 @@
         "Tümünü onayla"
       ],
       "Continue": [
-        "İlerle"
+        "Devam"
       ],
       "Continue offline": [
-        "Çevrim dışı kal"
+        "Çevrim dışı devam"
       ],
       "Copy": [
         "Kopyala"
@@ -203,7 +203,7 @@
         "E-posta adresini kopyala"
       ],
       "Copy expiration date": [
-        "Son kullanma tarihini kopyala"
+        "Geçerlilik süresi tarihini kopyala"
       ],
       "Copy forwarding address": [
         "İletme adresini kopyala"
@@ -236,10 +236,10 @@
         "Kullanıcı adını kopyala"
       ],
       "Create": [
-        "Ekle"
+        "Oluştur"
       ],
       "Create a ${ BRAND_NAME } account": [
-        "Bir ${ BRAND_NAME } hesabı açın"
+        "Bir ${ BRAND_NAME } hesabı aç"
       ],
       "Create a new vault": [
         "Yeni bir kasa oluştur"
@@ -266,7 +266,7 @@
         "Oturum açma kaydı oluştur"
       ],
       "Create new folder": [
-        "Yeni klasör ekle"
+        "Yeni klasör oluştur"
       ],
       "Create new items": [
         "Yeni ögeler oluştur"
@@ -299,7 +299,7 @@
         "Tümünü sil"
       ],
       "Delete it, I will never need it": [
-        "Silebilirsin, onu asla kullanmayacağım"
+        "Onu sil, asla ihtiyacım olmayacak"
       ],
       "Delete mailbox": [
         "E-posta kutusunu sil"
@@ -314,19 +314,19 @@
         "Kasayı sil"
       ],
       "Deselect": [
-        "Bırak"
+        "Seçimi bırak"
       ],
       "Disable alias": [
-        "Takma adı kullanımdan kaldır"
+        "Takma adı kullanımdan dışı bırak"
       ],
       "Disable instead": [
-        "Onun yerine kullanımdan kaldırın"
+        "Onun yerine kullanımdan dışı bırak"
       ],
       "Disable this alias to stop receiving emails sent to this alias": [
-        "Bu takma adı kullanımdan kaldırarak bu takma ada gönderilen e-postaları almayı durdurun"
+        "Bu takma adı kullanımdan dışı bırakarak bu takma ada gönderilen e-postaları almayı durdurun."
       ],
       "Discard": [
-        "Sil"
+        "Yok say"
       ],
       "Dismiss": [
         "Yok say"
@@ -341,22 +341,22 @@
         "Bastığımda bir daha görüntülenmesin"
       ],
       "Do not show this again": [
-        "Bunu yeniden gösterme"
+        "Bunu yeniden görüntülemeyin"
       ],
       "Don't show this again": [
         "Bunu yeniden gösterme"
       ],
       "Done": [
-        "Tamam"
+        "Bitti"
       ],
       "Download for Linux": [
         "Linux için indir"
       ],
       "Download for macOS": [
-        "macOS için indirin"
+        "macOS için indir"
       ],
       "Download for Windows": [
-        "Windows için indirin"
+        "Windows için indir"
       ],
       "Download this CSV template": [
         "Bu CSV kalıbını indir"
@@ -377,7 +377,7 @@
         "Bu takma adı kullanıma alarak bu takma ada gönderilen e-postaları alın"
       ],
       "Exclude from monitoring": [
-        "İzlemeye katma"
+        "İzlemeden hariç tut"
       ],
       "Expand": [
         "Genişlet"
@@ -407,19 +407,19 @@
         "Güvenli bağlantı oluşturuluyor..."
       ],
       "Get ${ PASS_APP_NAME }": [
-        "${ PASS_APP_NAME } tarifesini edinin"
+        "${ PASS_APP_NAME } uygulamasını edin"
       ],
       "Get mobile and desktop apps": [
-        "Mobil ve bilgisayar uygulamalarını edinin"
+        "Mobil ve bilgisayar uygulamalarını edin"
       ],
       "Get mobile apps": [
-        "Mobil uygulamaları edinin"
+        "Mobil uygulamaları edin"
       ],
       "Get Pass Plus": [
-        "Pass Plus edinin"
+        "Pass Plus edin"
       ],
       "Get Started": [
-        "Başlayalım"
+        "Başla"
       ],
       "Go back": [
         "Geri dön"
@@ -464,10 +464,10 @@
         "Başkalarını davet et..."
       ],
       "Invite others": [
-        "Başkalarını davet edin"
+        "Başkalarını davet et"
       ],
       "Join our Reddit": [
-        "Reddit topluluğumuza katılın"
+        "Reddit topluluğumuza katıl"
       ],
       "Join shared vault": [
         "Paylaşılan kasaya eriş"
@@ -485,7 +485,7 @@
         "Bağlantı panoya kopyalandı"
       ],
       "Link expires after": [
-        "Bağlantının geçerlilik süresi sonu"
+        "Bağlantının geçerlilik süresi şu süre sonra dolar"
       ],
       "Load more": [
         "Diğerlerini yükle"
@@ -512,13 +512,13 @@
         "Görüntüleyici yap"
       ],
       "Manage access": [
-        "Erişim yönetimi"
+        "Erişimi yönet"
       ],
       "Manage vault access": [
-        "Kasa erişimi yönetimi"
+        "Kasa erişimini yönet"
       ],
       "Manually sync your data": [
-        "Verilerinizi el ile eşitleyin"
+        "Verileri el ile eşitle"
       ],
       "Mark as resolved": [
         "Çözümlenmiş olarak işaretle"
@@ -527,7 +527,7 @@
         "En fazla görüntüleme sayısı"
       ],
       "More info": [
-        "Diğer bilgiler"
+        "Daha fazla bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -548,13 +548,13 @@
         "Taşı"
       ],
       "Move to trash": [
-        "Çöpe at"
+        "Çöp kutusuna taşı"
       ],
       "Move to Trash": [
-        "Çöpe at"
+        "Çöp kutusuna taşı"
       ],
       "Multiple select": [
-        "Çoklu seçim"
+        "Çoklu seç"
       ],
       "New token": [
         "Yeni kod"
@@ -587,7 +587,7 @@
         "Platform seçimi listesini aç"
       ],
       "Open the browser again": [
-        "Tarayıcıyı yeniden açın"
+        "Tarayıcıyı yeniden aç"
       ],
       "Organize vaults": [
         "Kasaları düzenle"
@@ -602,13 +602,13 @@
         "İzlemeyi duraklat"
       ],
       "Pay once": [
-        "Bir kez ödeyin"
+        "Bir kez öde"
       ],
       "Pin item": [
         "Ögeyi sabitle"
       ],
       "Please retry": [
-        "Lütfen yeniden deneyin"
+        "Lütfen yeniden deneyin."
       ],
       "Previous": [
         "Önceki"
@@ -620,7 +620,7 @@
         "Yeniden doğrula"
       ],
       "Reactivate now": [
-        "Yeniden kullanıma al"
+        "Şimdi yeniden etkinleştir"
       ],
       "Read More": [
         "Devamını oku"
@@ -650,7 +650,7 @@
         "Geçerlilik süresi geçmiş tüm bağlantıları kaldır (${ inactiveLinkCount })"
       ],
       "Remove expiration date": [
-        "Geçerlilik süresini kaldır"
+        "Geçerlilik süresi tarihini kaldır"
       ],
       "Remove link": [
         "Bağlantıyı kaldır"
@@ -665,13 +665,13 @@
         "Yeniden adlandır"
       ],
       "Request a feature": [
-        "Bir özellik istiyorum"
+        "Özellik talep et"
       ],
       "Resend code": [
         "Kodu yeniden gönder"
       ],
       "Resend code (in ${ remaining }s)": [
-        "Kodu yeniden gönder (${ remaining }s kaldı)"
+        "Kodu yeniden gönder (${ remaining } sn kaldı)"
       ],
       "Resend invitation": [
         "Daveti yeniden gönder"
@@ -683,7 +683,7 @@
         "Süzgeçleri sıfırla"
       ],
       "Reset history": [
-        "Geçmişi sil"
+        "Geçmişi sıfırla"
       ],
       "Restore": [
         "Geri yükle"
@@ -692,7 +692,7 @@
         "Ögeyi geri yükle"
       ],
       "Restrict number of views": [
-        "Görüntüleme sayısı sınırlansın"
+        "Görüntüleme sayısını sınırla"
       ],
       "Resume monitoring": [
         "İzlemeyi sürdür"
@@ -710,7 +710,7 @@
         "Kaydediliyor"
       ],
       "Scan QR code from the current page": [
-        "Bu sayfadaki karekodu tarayın"
+        "Geçerli sayfadaki kare kodu tarayın"
       ],
       "Section name": [
         "Bölüm adı"
@@ -734,7 +734,7 @@
         "Erişim düzeyini ayarla"
       ],
       "Set expiration": [
-        "Geçerlilik süresini ayarla"
+        "Geçerlilik süresini belirle"
       ],
       "Set expiration time": [
         "Geçerlilik süresi ayarla"
@@ -743,7 +743,7 @@
         "Ek parolayı ayarla"
       ],
       "Set up offline access": [
-        "Çevrimdışı erişimi ayarla"
+        "Çevrim dışı erişimi ayarla"
       ],
       "Setup 2FA": [
         "İki adımlı doğrulama kur"
@@ -782,7 +782,7 @@
         "Parolaları görüntüle"
       ],
       "Sign in in the app instead": [
-        "Bunun yerine uygulamada oturum açın"
+        "Bunun yerine uygulamada oturum aç"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "${ BRAND_NAME } ile oturum aç"
@@ -837,10 +837,10 @@
         "Yeniden dene"
       ],
       "Try again.": [
-        "Yeniden deneyin."
+        "Yeniden dene"
       ],
       "Try for free": [
-        "Ücretsiz deneyin"
+        "Ücretsiz dene"
       ],
       "Unblock contact": [
         "Kişinin engellemesini kaldır"
@@ -868,7 +868,7 @@
         "Şimdi yükselt"
       ],
       "Upgrade now to share with more people": [
-        "Daha fazla kişiyle paylaşmak için tarifenizi yükseltin"
+        "Daha fazla kişiyle paylaşmak için tarifenizi şimdi yükseltin"
       ],
       "Use ${ label } theme": [
         "${ label } teması kullanılsın"
@@ -898,7 +898,7 @@
         "Diğer ${ BRAND_NAME } kullanıcılarıyla"
       ],
       "Write us on X/Twitter": [
-        "Bize X/Twitter üzerinden yazın"
+        "Bize X/Twitter üzerinden yaz"
       ],
       "Yes": [
         "Evet"
@@ -934,8 +934,8 @@
     },
     "Bulk action info": {
       "Moving an item to another vault will erase its secure links.": [
-        "Bir öğeyi başka bir kasaya taşıdığınızda güvenli bağlantıları silinir.",
-        "Öğeleri başka bir kasaya taşımak güvenli bağlantılarını siler."
+        "Bir ögeyi başka bir kasaya taşıdığınızda bu ögenin güvenli bağlantıları silinir.",
+        "Ögeleri başka bir kasaya taşımak onların güvenli bağlantılarını siler."
       ]
     },
     "Button": {
@@ -962,20 +962,20 @@
         "${ count } diğer"
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } ${ unlimited } ile kullanılabilir. Hemen erimek için tarifenizi yükseltin."
+        "${ DARK_WEB_MONITORING_NAME } ${ unlimited } ile kullanılabilir. Hemen erişmek için tarifenizi yükseltin."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } ücretli bir tarife kullanılabilir. Hemen erişmek için tarifenizi yükseltin."
       ],
       "${ total } other login uses the same password": [
-        "${ total } oturum açma kaydı aynı parolayı kullanıyor",
-        "${ total } oturum açma kaydı aynı parolayı kullanıyor"
+        "${ total } diğer oturum açma kaydı aynı parolayı kullanıyor.",
+        "${ total } diğer oturum açma kaydı aynı parolayı kullanıyor."
       ],
       "2FA adds another layer of security to your logins. ${ PASS_APP_NAME } makes 2FA easier by storing and automatically autofilling your 2FA codes.": [
-        "İki adımlı doğrulama, oturum açma işlemlerinize ek bir güvenlik katmanı ekler. ${ PASS_APP_NAME }, iki adımlı doğrulama kodlarınızı saklayarak ve otomatik olarak otomatik doldurarak iki adımlı doğrulamayı kullanmanızı kolaylaştırır."
+        "İki adımlı doğrulama, oturum açma işlemlerinize ek bir güvenlik katmanı ekler. ${ PASS_APP_NAME }, iki adımlı doğrulama kodlarınızı saklayarak ve otomatik olarak doldurarak iki adımlı doğrulamayı kullanmanızı kolaylaştırır."
       ],
       "Add the following CNAME DNS records to your domain.": [
-        "Etki alanınızın DNS kayıtlarına şu CNAME kaydını ekleyin."
+        "Etki alanınızın DNS kayıtlarına şu CNAME kayıtlarını ekleyin."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
         "Etki alanınızın DNS kayıtlarına aşağıdaki MX kaydını ekleyin. Lütfen hedef adreslerin sonunda bir nokta (.) olduğunu unutmayın. Etki alanı kayıt kuruluşunuz bu son noktayı yazmanıza izin vermiyorsa, DNS kaydını eklerken bunu kaldırın."
@@ -987,7 +987,7 @@
         "E-posta takma adı e-posta adresi gibi çalışır. Ancak istenmeyen e-postaları azaltır ve gerçek e-posta adresiniz ile kimliğinizi gizli tutar."
       ],
       "Change these passwords immediately": [
-        "Bu parolaları hemen değiştirin"
+        "Bu parolaları hemen değiştirin."
       ],
       "Change your passwords": [
         "Parolalarınızı değiştirin"
@@ -996,7 +996,7 @@
         "Parolaları yeniden kullanıp kullanmadığınızı denetleyin"
       ],
       "Check if your passwords have been exposed": [
-        "Parolalarınızın açığa çıkıp çıkmadığını kontrol edin"
+        "Parolalarınızın açığa çıkıp çıkmadığını kontrol edin."
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
         "${ compromised.progress.completed } / ${ compromised.progress.total } denetleniyor"
@@ -1005,10 +1005,10 @@
         "Benzersiz parolalar oluşturun"
       ],
       "DKIM ${ WIKIPEDIA_LINK_DKIM } is an email authentication method designed to avoid email spoofing. Setting up DKIM is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "DKIM ${ WIKIPEDIA_LINK_DKIM }, e-posta sahteciliğini önlemek için tasarlanmış bir e-posta kimlik doğrulama yöntemidir. E-postalarınızın alıcının İstenmeyen klasörüne düşme olasılığını azaltmak için DKIM kullanmanız şiddetle önerilir."
+        "DKIM ${ WIKIPEDIA_LINK_DKIM }, e-posta kimlik sahtekarlığını önlemek için tasarlanmış bir e-posta kimlik doğrulama yöntemidir. E-postalarınızın alıcının İstenmeyen klasörüne düşme olasılığını azaltmak için DKIM'i ayarlamak şiddetle önerilir."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "DMARC ${ WIKIPEDIA_LINK_DMARC }, etki alanını izinsiz kullanılmasından, yaygın olarak e-posta sahteciliği olarak bilinen şeyden korumak için tasarlanmıştır. SPF ve DKIM etrafında oluşturulan bir DMARC ilkesi, alıcı e-posta sunucusuna bu kimlik doğrulama yöntemlerinden hiçbiri geçemezse ne yapacağını söyler."
+        "DMARC ${ WIKIPEDIA_LINK_DMARC }, etki alanını izinsiz kullanılmasından, yaygın olarak e-posta kimlik sahtekarlığı olarak bilinen şeyden korumak için tasarlanmıştır. SPF ve DKIM etrafında oluşturulan bir DMARC ilkesi, alıcı e-posta sunucusuna bu kimlik doğrulama yöntemlerinden hiçbiri geçemezse ne yapacağını söyler."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "E-posta adresiniz, parolanız veya diğer kişisel verileriniz sızdırıldığında bildirim alın."
@@ -1020,7 +1020,7 @@
         "Bir alt etki alanı kullanıyorsanız, örneğin alt-etki-alani.etki-alani.com, etki alanı olarak ${ domainKeyExampleSubdomain } kullanmanız gerekir. Yani, etki alanınız mail.etki-alani.com ise etki alanı olarak ${ domainKeyExampleMail } yazmalısınız."
       ],
       "If you are using Cloudflare, please make sure to not select the Proxy option.": [
-        "CloudFlare kullanıyorsanız vekil sunucu seçeneğini seçmediğinizden emin olun."
+        "Cloudflare kullanıyorsanız vekil sunucu seçeneğini seçmediğinizden emin olun."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Bu rehberler ve ipuçları ile bilgilerinizi daha güvenli ve gizli tutun."
@@ -1029,25 +1029,25 @@
         "Hesapları için daha yüksek düzeyde koruma isteyen kullanıcılar için tasarlanmış, yapay zeka destekli son teknoloji güvenlik çözümümüz. ${ learnMoreLink }"
       ],
       "Set up 2FA for more security": [
-        "Güvenliği artırmak için iki adımlı doğrulamayı açın"
+        "Güvenliği artırmak için iki adımlı doğrulamayı ayarlayın."
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
         "Bazı DNS kayıt kuruluşları için tam kayıt yolu gerekebilir. Bu durumda lütfen etki alanı değeri olarak ${ domain } kullanın."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "Bazı etki alanı kayıt kuruluşları (Namecheap, CloudFlare, vb.) kök etki alanı için @ işaretini de kullanabilir."
+        "Bazı etki alanı kayıt kuruluşları (Namecheap, Cloudflare, vb.) kök etki alanı için @ işaretini de kullanabilir."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
-        "SPF ${ WIKIPEDIA_LINK_SPF }, e-posta teslimi sırasında sahte gönderici adreslerini bulmak için tasarlanmış bir e-posta kimlik doğrulama yöntemidir. E-postalarınızın alıcının İstenmeyen klasörüne düşme olasılığını azaltmak için SPF kullanılması şiddetle önerilir."
+        "SPF ${ WIKIPEDIA_LINK_SPF }, e-posta teslimi sırasında sahte gönderici adreslerini bulmak için tasarlanmış bir e-posta kimlik doğrulama yöntemidir. E-postalarınızın alıcının İstenmeyen klasörüne düşme olasılığını azaltmak için SPF'i ayarlamak şiddetle önerilir."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "E-posta adresiniz ve hide-my-email takma adlarınızla oluşturulan hesaplarla ilgili veri sızıntılarını izlemeye başlayın."
+        "E-posta adresiniz ve hide-my-email takma adlarınızla oluşturulan hesaplarla ilgili veri ele geçirilmelerini izlemeye başlayın."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
         "Karanlık ağ, kimlikler gibi çalınan kişisel bilgilerin alınıp satılabildiği gizli bir internet bölümüdür."
       ],
       "These items remain at risk": [
-        "Bu ögeler risk altında"
+        "Bu ögeler hâlâ risk altında."
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
         "Bu kasalara erişilemeyecek ve içerikleri arama veya otomatik doldurma için kullanılamayacak."
@@ -1062,22 +1062,22 @@
         "Bu oturum açma kaydı başka bir öge ile aynı parolayı kullanıyor."
       ],
       "This service offers 2FA. Enable it for added account security.": [
-        "Bu hizmet iki adımlı doğrulama sağlıyor. Hesap güvenliğini artırmak için bunu kullanın."
+        "Bu hizmet iki adımlı doğrulama sağlıyor. Hesap güvenliğini artırmak için bunu açın."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Etki alanının sahipliğini doğrulamak için lütfen aşağıdaki TXT kaydını ekleyin. Bazı etki alanı kayıt kuruluşları (Namecheap, CloudFlare, vb.) kök etki alanı için @ kullanabilir."
+        "Etki alanının sahipliğini doğrulamak için lütfen aşağıdaki TXT kaydını ekleyin. Bazı etki alanı kayıt kuruluşları (Namecheap, Cloudflare, vb.) kök etki alanı için @ kullanabilir."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "Çevrim içi varlığınızı korumak için gelişmiş güvenlik özellikleri ile ayrıntılı günlük kayıtlarına erişin."
       ],
       "With ${ PASS_SHORT_APP_NAME } Monitor, stay ahead of threats by getting instant alerts if your credentials are compromised. Unlock advanced security features and detailed logs to safeguard your online presence.": [
-        "${ PASS_SHORT_APP_NAME } izleyici ile kimlik bilgilerinizin ele geçirildiğinde anında uyarı alarak tehditlerin önünde kalın. Çevrim içi varlığınızı korumak için gelişmiş güvenlik özelliklerine ve ayrıntılı günlük kayıtlarına erişin."
+        "${ PASS_SHORT_APP_NAME } Monitor ile kimlik doğrulama bilgilerinizin ele geçirildiğinde anında uyarı alarak tehditlerin önünde kalın. Çevrim içi varlığınızı korumak için gelişmiş güvenlik özelliklerine ve ayrıntılı günlük kayıtlarına erişin."
       ],
       "Your email addresses were leaked in at least 1 data breach.": [
-        "E-posta adresleriniz en az 1 veri sızıntısında açığa çıkmış."
+        "E-posta adresleriniz en az 1 veri ele geçirilmesinde sızdırıldı."
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
-        "Kişisel bilgileriniz üçüncü taraf bir hizmetin verilerinin sızdırılması nedeniyle ele geçirildi."
+        "Kişisel bilgileriniz, üçüncü taraf bir hizmetin veri ele geçirilmesinde sızdırıldı."
       ]
     },
     "Email": {
@@ -1105,43 +1105,43 @@
         "Önce bir etki alanının sahipliği doğrulanmalıdır."
       ],
       "Alias could not be updated at the moment. Please try again later": [
-        "Takma ad şu anda güncellenemedi. Lütfen bir süre sonra yeniden deneyin"
+        "Takma ad şu anda güncellenemedi. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Alias options could not be resolved": [
-        "Takma ad seçenekleri çözümlenemedi"
+        "Takma ad seçenekleri yüklenemedi."
       ],
       "An error occured during the import process": [
-        "İçe aktarma sırasında bir sorun çıktı"
+        "İçe aktarma sırasında bir hata oluştu."
       ],
       "An error occurred while resuming your session": [
-        "Oturumunuz sürdürülürken bir sorun çıktı"
+        "Oturumunuz sürdürülürken bir hata oluştu."
       ],
       "Authentication error": [
-        "Kimlik doğrulayıcı sorunu"
+        "Kimlik doğrulama hatası"
       ],
       "Authentication failed. Confirm your ${ BRAND_NAME } password in order to proceed with the export": [
-        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ${ BRAND_NAME } parolasını yazın"
+        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ${ BRAND_NAME } parolasını onaylayın."
       ],
       "Authentication failed. Confirm your backup password in order to proceed with the export": [
-        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için yedek parolanızı yazın"
+        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için yedek parolanızı onaylayın."
       ],
       "Authentication failed. Confirm your extra password in order to proceed with the export": [
-        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ek parolanızı yazın"
+        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ek parolanızı onaylayın."
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
-        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ikinci parolanızı yazın"
+        "Kimlik doğrulanamadı. Dışa aktarma işlemini yapabilmek için ikinci parolanızı onaylayın."
       ],
       "Biometric authentication cancelled.": [
         "Biyometrik kimlik doğrulama iptal edildi."
       ],
       "Biometric authentication failed": [
-        "Biyometrik kimlik doğrulama yapılamadı"
+        "Biyometrik kimlik doğrulama yapılamadı."
       ],
       "Biometric authentication failed.": [
         "Biyometrik kimlik doğrulanamadı."
       ],
       "Biometric authentication is not available": [
-        "Biyometrik kimlik doğrulama kullanılamıyor"
+        "Biyometrik kimlik doğrulama kullanılamıyor."
       ],
       "Biometric lock credentials do not match.": [
         "Biyometrik kilit kimlik doğrulama bilgileri eşleşmiyor."
@@ -1156,11 +1156,11 @@
         "Biyometrik kilit kurulamadı."
       ],
       "Cannot send invitation at the moment": [
-        "Davetiye şu anda gönderilemiyor",
-        "Davetiyeler şu anda gönderilemiyor"
+        "Davet şu anda gönderilemiyor.",
+        "Davetler şu anda gönderilemiyor."
       ],
       "Cannot send invitations at the moment": [
-        "Şu anda davetiye gönderilemiyor"
+        "Şu anda davet gönderilemiyor"
       ],
       "Could not confirm this invite at the moment": [
         "Bu davet şu anda onaylanamıyor"
@@ -1169,7 +1169,7 @@
         "Öge bırakılamadı."
       ],
       "Could not leave vault.": [
-        "Kasa bırakılamadı."
+        "Kasadan ayrılamadı."
       ],
       "Could not load recommendations at the moment.": [
         "Öneriler şu anda yüklenemiyor."
@@ -1181,7 +1181,7 @@
         "Davet edilen kasa açılamadı"
       ],
       "Could not open updated vault": [
-        "Güncellenen kasa açılamadı"
+        "Güncellenmiş kasa açılamadı."
       ],
       "Could not resolve share members": [
         "Paylaşım üyeleri çözümlenemedi"
@@ -1199,23 +1199,23 @@
         "Aracı kurma yönergeleri yüklenemedi. Lütfen aşağıdaki kodu kopyalayın. Bu bir daha görüntülenmeyecek."
       ],
       "CSV file is missing expected headers: ${ missingHeaders }": [
-        "CSV dosyasında beklenen başlık bilgileri bulunamadı: ${ missingHeaders }"
+        "CSV dosyasında beklenen üst bilgiler bulunamadı: ${ missingHeaders }"
       ],
       "Decrypting your ${ PASS_APP_NAME } export file failed. ${ errorDetail }": [
-        "${ PASS_APP_NAME } dış aktarma dosyanızın şifresi çözülemedi. ${ errorDetail }"
+        "${ PASS_APP_NAME } dışa aktarma dosyanızın şifresi çözülemedi. ${ errorDetail }"
       ],
       "Deleting item failed": [
         "Öge silinemedi"
       ],
       "Deleting item history failed": [
-        "Öge geçmişi silinemedi"
+        "Öge geçmişi silinemedi."
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
         "\"${ payload.content.name }\" kasası silinemedi"
       ],
       "Detected ${ errors.length } corrupted csv row": [
-        "${ errors.length } bozuk CSV satırı bulundu",
-        "${ errors.length } bozuk CSV satırı bulundu"
+        "${ errors.length } bozuk CSV satırı bulundu.",
+        "${ errors.length } bozuk CSV satırı bulundu."
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
         "Etki alanı doğrulanamadı. Lütfen doğru DNS kayıtlarını eklediğinizden emin olun"
@@ -1242,7 +1242,7 @@
         "Kullanıcı adınızı etki alanı (@example.com) olmadan yazın"
       ],
       "Error reporting problem": [
-        "Sorun bildirilirken sorun çıktı"
+        "Sorun bildirilirken hata oluştu."
       ],
       "Expiration must be between 1 hour and 1 year": [
         "Geçerlilik süresi 1 saat ile 1 yıl arasında olmalıdır"
@@ -1287,7 +1287,7 @@
         "Etki alanı silinemedi"
       ],
       "Failed to delete email address from monitoring": [
-        "E-posta adresi izlemeden çıkarılamadı"
+        "E-posta adresi izlemeden silinemedi"
       ],
       "Failed to delete folder": [
         "Klasör silinemedi",
@@ -1300,28 +1300,28 @@
         "Kişi silinemedi"
       ],
       "Failed to delete the mailbox": [
-        "E-posta kutusu oluşturulamadı"
+        "E-posta kutusu silinemedi"
       ],
       "Failed to edit user's access.": [
         "Kullanıcının erişimi düzenlenemedi."
       ],
       "Failed to load access tokens": [
-        "Erişim kodları yüklenemedi"
+        "Erişim kodları yüklenemedi."
       ],
       "Failed to load breaches for this address": [
-        "Bu adres için veri sızıntıları yüklenemedi"
+        "Bu adres için ele geçirilmeler yüklenemedi"
       ],
       "Failed to load breaches for this email alias": [
-        "Bu e-posta takma adı için veri sızıntıları yüklenemedi"
+        "Bu e-posta takma adı için ele geçirilmeler yüklenemedi"
       ],
       "Failed to load domain settings.": [
-        "Etki alanı ayarları yüklenemedi"
+        "Etki alanı ayarları yüklenemedi."
       ],
       "Failed to load item history": [
         "Öge geçmişi yüklenemedi"
       ],
       "Failed to load token actions": [
-        "Kod işlemleri yüklenemedi"
+        "Kod işlemleri yüklenemedi."
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
         "\"${ payload.content.name }\" içindeki tüm ögeler taşınamadı"
@@ -1333,7 +1333,7 @@
         "Ögeler taşınamadı"
       ],
       "Failed to move items to trash": [
-        "Ögeler çöpe atılamadı"
+        "Ögeler çöp kutusuna atılamadı."
       ],
       "Failed to pin item": [
         "Öge sabitlenemedi"
@@ -1348,10 +1348,10 @@
         "Özel e-posta için doğrulama yeniden gönderilemedi"
       ],
       "Failed to resolve breaches for this address": [
-        "Bu adres için veri sızıntıları çözümlenemedi"
+        "Bu adres için ele geçirilmeler çözümlenemedi."
       ],
       "Failed to restore items from trash": [
-        "Ögeler çöpten çıkarılamadı"
+        "Ögeler çöp kutusundan geri yüklenemedi."
       ],
       "Failed to set default mailbox": [
         "Varsayılan e-posta kutusu ayarlanamadı"
@@ -1366,13 +1366,13 @@
         "Takma adlar eşitlenemedi"
       ],
       "Failed to transfer this vault's ownership.": [
-        "Bu kasanın sahipliği aktarılamadı"
+        "Bu kasanın sahipliği aktarılamadı."
       ],
       "Failed to unpin item": [
         "Ögenin sabitlemesi kaldırılamadı"
       ],
       "Failed to update catch-all setting.": [
-        "Tümünü toplama ayarı güncellenemedi."
+        "Tümünü yakalayan ayar güncellenemedi."
       ],
       "Failed to update default domain": [
         "Varsayılan etki alanı güncellenemedi"
@@ -1387,7 +1387,7 @@
         "Klasör güncellenemedi"
       ],
       "Failed to update members' access expiration.": [
-        "Üyelerin erişim süreleri güncellenemedi."
+        "Üye erişimlerinin geçerlilik süresi güncellenemedi."
       ],
       "Failed to update monitoring settings": [
         "İzleme ayarları güncellenemedi"
@@ -1411,16 +1411,16 @@
         "Bu e-posta adresi için izleme durumu güncellenemedi"
       ],
       "Failed updating monitoring status for this item": [
-        "Bu ögenin izlenme durumu güncellenemedi"
+        "Bu ögenin izleme durumu güncellenemedi"
       ],
       "File could not be parsed": [
         "Dosya işlenemedi"
       ],
       "File does not match expected format": [
-        "Dosya beklenen biçimde değil"
+        "Dosya beklenen biçimde değil."
       ],
       "Folder name does not match": [
-        "Klasör adı eşleşmiyor"
+        "Klasör adı eşleşmiyor."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
         "\"${ vaultData.name }\" kasası içe aktarılamadı: ${ errorMessage }"
@@ -1429,7 +1429,7 @@
         "Ögeler içe aktarılamadı"
       ],
       "Inactive secure links could not be removed.": [
-        "Kullanılmayan güvenli bağlantılar kaldırılamadı."
+        "Etkin olmayan güvenli bağlantılar kaldırılamadı."
       ],
       "Incorrect backup password. Please try again.": [
         "Yedek parola yanlış. Lütfen yeniden deneyin."
@@ -1444,19 +1444,19 @@
         "Parola yöneticisi geçersiz"
       ],
       "Invitation could not be accepted": [
-        "Davet kabul edilemedi"
+        "Davet kabul edilemedi."
       ],
       "Invitation could not be rejected": [
-        "Davet reddedilemedi"
+        "Davet reddedilemedi."
       ],
       "Item content cannot exceed 40KB": [
-        "Öge içeriği 40KB boyutundan büyük olamaz"
+        "Öge içeriği 40KB boyutundan büyük olamaz."
       ],
       "Item creation failed": [
         "Öge oluşturulamadı"
       ],
       "LastPass will export a corrupted CSV file if any of your item fields contain unexpected commas, quotes or multiple lines": [
-        "Öge alanlarınızdan herhangi birinde beklenmedik virgüller, tırnak işaretleri veya birkaç satır varsa, LastPass tarafından dışa aktarılan CSV dosyası bozuk olur"
+        "Öge alanlarınızdan herhangi birinde beklenmedik virgüller, tırnak işaretleri veya birden fazla satır varsa, LastPass tarafından dışa aktarılan CSV dosyası bozuk olur."
       ],
       "Moving item failed": [
         "Öge taşınamadı"
@@ -1465,28 +1465,28 @@
         "Adın yazılması zorunludur"
       ],
       "Name must be 191 characters or fewer": [
-        "Ad en fazla 191 karakter uzunluğunda olabilir"
+        "Ad en fazla 191 karakter uzunluğunda olmalıdır."
       ],
       "Network error": [
-        "Ağ sorunu"
+        "Ağ hatası"
       ],
       "Not a valid number": [
         "Numara geçerli değil"
       ],
       "Passphrase is incorrect": [
-        "Parola ifadesi doğru değil"
+        "Parola doğru değil"
       ],
       "Passwords do not match": [
         "Parola ile onayı aynı değil"
       ],
       "PIN codes do not match": [
-        "PIN kodu ile onayı aynı değil"
+        "PIN kodu ile onayı aynı değil."
       ],
       "Regex invalid": [
-        "Kurallı ifade geçersiz"
+        "Kurallı ifade geçersiz."
       ],
       "Regex unsafe": [
-        "Kurallı ifade güvenli değil"
+        "Kurallı ifade güvenli değil."
       ],
       "Request timed out": [
         "İstek zaman aşımına uğradı"
@@ -1519,10 +1519,10 @@
         "Parola sıfırlandığı için bazı kasalara artık erişilemiyor. Yeniden erişebilmek için hesap anahtarlarınızı yeniden kullanıma alın. ${ reactivateLink }"
       ],
       "Something went wrong": [
-        "Bir sorun çıktı"
+        "Bir sorun oluştu."
       ],
       "Something went wrong. Please sign in again.": [
-        "Bir sorun çıktı. Lütfen yeniden oturum açın."
+        "Bir sorun oluştu. Lütfen yeniden oturum açın."
       ],
       "The ${ PASS_APP_NAME } desktop app did not respond in time.": [
         "${ PASS_APP_NAME } bilgisayar uygulaması zamanında yanıt vermedi."
@@ -1561,13 +1561,13 @@
         "Bu alana en az ${ minimumLength } karakter yazılmalıdır."
       ],
       "This invite is no longer available": [
-        "Bu davet artık kullanılamıyor"
+        "Bu davet artık kullanılamıyor."
       ],
       "Too many failed attempts. Please sign in again.": [
         "Çok fazla sayıda başarısız deneme yapıldı. Lütfen yeniden oturum açın."
       ],
       "Trashing item failed": [
-        "Öge çöpe atılamadı"
+        "Öge çöp kutusuna taşınamadı."
       ],
       "Try reaching out to the link owner.": [
         "Bağlantının sahibiyle görüşmeyi deneyin."
@@ -1576,16 +1576,16 @@
         "Yalnızca harfleri, rakamları ve _.- karakterlerini kullanmayı deneyin"
       ],
       "Unable to generate an OTP code for this item": [
-        "Bu öge için tek kullanımlık parola üretilemedi"
+        "Bu öge için tek kullanımlık parola kodu üretilemedi."
       ],
       "Unable to sync": [
         "Eşitlenemedi"
       ],
       "Unknown error": [
-        "Bilinmeyen sorun"
+        "Bilinmeyen hata"
       ],
       "Unknown error.": [
-        "Bilinmeyen bir sorun çıktı."
+        "Bilinmeyen hata."
       ],
       "Unknown item": [
         "Öge bilinmiyor"
@@ -1609,16 +1609,16 @@
         "\"${ payload.content.name }\" kasası güncellenemedi"
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
         "\"${ payload.content.name }\" kasası oluşturulamadı"
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "\"${ vaultData.name }\" kasası oluşturulamadı"
+        "\"${ vaultData.name }\" kasası oluşturulamadı."
       ],
       "Vault name does not match": [
         "Kasa adı aynı değil"
@@ -1654,7 +1654,7 @@
         "DNS ayarlarınız doğru yapılmamış. Bulduğumuz TXT kaydı:"
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
-        "PIN kodunuz başka bir ${ PASS_APP_NAME } istemcisi tarafından kaldırıldı"
+        "PIN kodunuz başka bir ${ PASS_APP_NAME } istemcisi tarafından kaldırıldı."
       ]
     },
     "Error message": {
@@ -1665,7 +1665,7 @@
         "Lütfen sayfayı yenileyin ya da bir süre sonra yeniden deneyin."
       ],
       "Something went wrong": [
-        "Bir şeyler ters gitti"
+        "Bir sorun oluştu."
       ]
     },
     "Feature": {
@@ -1809,10 +1809,10 @@
         "${ PASS_APP_NAME } her zaman erişilebilir olacak"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
-        "${ PASS_APP_NAME }, ${ BRAND_NAME } anonimleştirilmiş görsel vekil sunucusunu kullanarak ögenin internet simgesini görüntüleyecek."
+        "${ PASS_APP_NAME }, ${ BRAND_NAME } anonimleştirilmiş görsel vekil sunucusunu kullanarak ögenin site simgesini görüntüleyecek."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
-        "${ PASS_APP_NAME } sistem ayarlarınıza uyacak."
+        "${ PASS_APP_NAME } sistem temasına uyacak."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
         "${ PASS_APP_NAME } panoya kopyalayabileceğiniz bir iletme adresi (ters takma ad olarak da bilinir) oluşturacak."
@@ -1841,8 +1841,8 @@
         "${ repliedEmailsCount } gönderildi"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } veri sızıntısı bulundu",
-        "${ row.breachCount } veri sızıntısı bulundu"
+        "${ row.breachCount } ele geçirilme bulundu",
+        "${ row.breachCount } ele geçirilme bulundu"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } üye)",
@@ -1852,7 +1852,7 @@
         "(Boş)"
       ],
       "2FA secret key added.": [
-        "2FA gizli anahtarı eklendi."
+        "İki adımlı doğrulama gizli anahtar eklendi."
       ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 gün boyunca ücretli özellikleri ücretsiz olarak deneyin. Yalnızca ${ BRAND_NAME } ile ilk haftanızda."
@@ -1864,10 +1864,10 @@
         "Yeni bir ${ PASS_APP_NAME } sürümü yayınlanmış. Son özellikler ile hata düzeltmelerini almak için güncelleyin."
       ],
       "A technical user could still extract them from their device, so change passwords when you remove access.": [
-        "Teknik bilgisi olan bir kullanıcı bunları aygıtından yine de çıkarabilir. Bu nedenle erişim iznini kaldırdığınızda parolaları değiştirin."
+        "Teknik bilgisi olan bir kullanıcı bunları aygıtından yine de çıkarabilir. Bu nedenle erişimi kaldırdığınızda parolaları değiştirin."
       ],
       "Access expires in ${ remaining }": [
-        "Erişim süresi ${ remaining } içinde sona erecek"
+        "Erişiminizin geçerlilik süresi ${ remaining } içinde dolacak."
       ],
       "Access successfully confirmed": [
         "Erişim onaylandı"
@@ -1885,7 +1885,7 @@
         "${ PASS_APP_NAME } uygulamasına erişmek için her zaman ikinci parolanızı yazmanız gerekir."
       ],
       "Access to ${ PASS_APP_NAME } will require your fingerprint or device PIN.": [
-        "${ PASS_APP_NAME } kilidi açmak için parmak iziniz veya aygıtınızın PIN kodu gerekecek."
+        "${ PASS_APP_NAME } uygulamasına erişim için parmak iziniz veya aygıtınızın PIN kodu gerekecek."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
         "\"${ action.token.Name }\" erişim kodunun süresi zaten dolmuş. Silinirse artık görüntülenmeyecek."
@@ -1894,7 +1894,7 @@
         "\"${ action.token.Name }\" erişim kodu çalışmayı hemen durduracak. Bu işlem geri alınamaz."
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
-        "${ passCliLink } ile kullanılan erişim kodları CI/CD otomatikleştirmesini veya yapay zeka aracınıza işini yürütmesi için gerekenlere kapsamlı erişimi vermenizi sağlar."
+        "${ passCliLink } ile birlikte kullanılan erişim kodları CI/CD otomatikleştirmesini veya yapay zeka ajanınıza işini yürütmesi için gerekenlere sınırlı erişim vermenizi sağlar."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Deneme süreniz sona erdiğinde aboneliğinizin sürmesi için bir ödeme yöntemi ekleyin."
@@ -1909,22 +1909,22 @@
         "Onayladıktan sonra ${ PASS_APP_NAME } için bir izin istemini kabul etmeniz gerekecektir."
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
-        "İçe aktarma işlemi tamamlandığında, güvende kalmak için parolalarınızın bulunduğu dosyayı silebilirsiniz."
+        "İçe aktarma işlemi başarıyla tamamlandığında, güvende kalmak için parolalarınızın bulunduğu CSV dosyasını silebilirsiniz."
       ],
       "Alert restored": [
         "Uyarı geri yüklendi"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
-        "Takma ad kullanımdan kaldırıldı. Artık ${ item.aliasEmail } adresine gönderilen e-postaları almayacaksınız"
+        "Takma ad kullanımdan kaldırıldı. Artık ${ item.aliasEmail } adresine gönderilen e-postaları almayacaksınız."
       ],
       "Alias successfully enabled. You can now receive emails sent to ${ item.aliasEmail }": [
-        "Takma ad kullanıma alındı. Artık ${ item.aliasEmail } adresine gönderilen e-postaları alacaksınız"
+        "Takma ad kullanıma alındı. Artık ${ item.aliasEmail } adresine gönderilen e-postaları alabilirsiniz."
       ],
       "Alias syncing between your ${ BRAND_NAME } and SimpleLogin accounts is active.": [
         "${ BRAND_NAME } ile SimpleLogin hesaplarındaki takma adlar eşitleniyor."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Çöp kutusundaki takma adlar e-postaları iletmeyi sürdürür. Bu adreslere e-posta almayı durdurmak istiyorsanız, çöpe atmak yerine kullanımdan kaldırın."
+        "Çöp kutusundaki takma adlar e-postaları iletmeyi sürdürür. Bu adrese e-posta almayı durdurmak istiyorsanız, çöp kutusuna taşımak yerine kullanımdan dışı bırakın."
       ],
       "Aliases out of sync (${ aliasCount })": [
         "Takma adlar eşitlenmemiş (${ aliasCount })"
@@ -1936,22 +1936,22 @@
         "${ emailJSX } e-posta kutusunu kullanan tüm takma adlar da silinecek."
       ],
       "All breaches for this address were resolved": [
-        "Bu adres için tüm veri sızıntıları çözümlendi"
+        "Bu adres için tüm ele geçirilmeler çözümlendi."
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
-        "Tüm veri sızıntıları çözümlenmiş olarak işaretlenecek. Gelecekte olabilecek veri sızıntıları size bildirilecek."
+        "Tüm mevcut ele geçirilmeler çözümlenmiş olarak işaretlenecek. Gelecekte olabilecek veri ele geçirilmeleri size bildirilecek."
       ],
       "All inactive secure links were removed": [
-        "Kullanılmayan tüm güvenli bağlantılar kaldırıldı"
+        "Etkin olmayan tüm güvenli bağlantılar kaldırıldı"
       ],
       "All items from \"${ payload.content.name }\" successfully moved": [
         "\"${ payload.content.name }\" içindeki tüm ögeler taşındı"
       ],
       "All items successfully moved": [
-        "Tüm ögeler taşındı"
+        "Tüm ögeler taşındı."
       ],
       "All trashed items permanently deleted": [
-        "Çöpe atılmış tüm ögeler kalıcı olarak silindi"
+        "Çöp kutusuna atılmış tüm ögeler kalıcı olarak silindi."
       ],
       "All trashed items successfully restored": [
         "Çöpe atılmış tüm ögeler geri yüklendi"
@@ -1981,13 +1981,13 @@
         "60 (1 saat) ile 525600 (1 yıl) arasında"
       ],
       "Biometrics lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Biyometri ile kilitleme kullanıma alındı. ${ PASS_APP_NAME } uygulamasının kilidini açmak için kullanabilirsiniz"
+        "Biyometri ile kilitleme kullanıma alındı. ${ PASS_APP_NAME } uygulamasının kilidini açmak için bunu kullanın."
       ],
       "Biometrics will be disabled and will need to be enabled again.": [
-        "Biyometrik veriler kullanımdan kaldırılacak ve yeniden kullanıma alınması gerekecek."
+        "Biyometri kilidi kullanımdan kaldırılacak ve yeniden kullanıma alınması gerekecek."
       ],
       "Breaches detected": [
-        "Veri sızıntısı bulundu"
+        "Ele geçirilme tespit edildi"
       ],
       "Bring your existing passwords into ${ PASS_APP_NAME }.": [
         "Var olan parolalarınızı ${ PASS_APP_NAME } içine aktarın."
@@ -2011,16 +2011,16 @@
         "Bu ögeyi oluşturabilir, düzenleyebilir ve silebilir."
       ],
       "Can grant and revoke access to this item, and delete it.": [
-        "Bu ögeye erişme izni verebilir, geri alabilir ya da silebilir."
+        "Bu ögeye erişim izni verebilir, erişimi geçersiz kılabilir ve silebilir."
       ],
       "Can grant and revoke access to this item.": [
-        "Bu ögeye erişme izni verebilir ya da geri alabilir."
+        "Bu ögeye erişim izni verebilir ve erişimi geçersiz kılabilir."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "Bu kasaya erişme izni verebilir, geri alabilir ya da silebilir."
+        "Bu kasaya erişim izni verebilir, geçersiz kılabilir ve silebilir."
       ],
       "Can grant and revoke access to this vault.": [
-        "Bu kasaya erişme izni verebilir ya da geri alabilir."
+        "Bu kasaya erişim izni verebilir ve geçersiz kılabilir."
       ],
       "Can view items in this vault.": [
         "Bu kasadaki ögeleri görüntüleyebilir."
@@ -2044,10 +2044,10 @@
         "\"${ token.Name }\" için kasaları seçin ve her biri için Görüntüleyici veya Düzenleyici iznini verin. Yönetici erişimi (varsa) salt okunur olarak görüntülenir."
       ],
       "Confirm your extra password to proceed with its removal.": [
-        "Kaldırma işlemini tamamlamak için ek parolanızı doğrulayın."
+        "Kaldırma işlemini tamamlamak için ek parolanızı onaylayın."
       ],
       "Congratulations, your access has been confirmed": [
-        "Tebrikler erişiminiz onaylandı"
+        "Tebrikler, erişiminiz onaylandı"
       ],
       "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için yöneticiniz ile görüşün."
@@ -2056,16 +2056,16 @@
         "Panoya kopyalandı"
       ],
       "Copied to clipboard (expires in ${ timeoutDurationHumanReadable })": [
-        "Panoya kopyalandı (${ timeoutDurationHumanReadable } sonra süresi dolacak)"
+        "Panoya kopyalandı (${ timeoutDurationHumanReadable } sonra geçerlilik süresi dolacak)"
       ],
       "Copy the markdown below and send it to your AI agent. This is the only time the token will be shown.": [
-        "Aşağıdaki markdown kodunu kopyalayın ve yapay zeka aracınıza gönderin. Kod bir daha görüntülenmeyecek."
+        "Aşağıdaki Markdown kodunu kopyalayın ve yapay zeka aracınıza gönderin. Kod bir daha görüntülenmeyecek."
       ],
       "Copy this token now. For security reasons, it won't be shown again.": [
         "Bu kodu şimdi kopyalayın. Güvenlik nedeniyle yeniden görüntülenmeyecek."
       ],
       "Coupon successfully applied!": [
-        "Kupon kodu uygulandı!"
+        "Kupon kodu uygulandı."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
         "${ PASS_APP_NAME } uygulamasını betikleriniz ve araçlarınızla bütünleştirmek için bir kod oluşturun."
@@ -2083,7 +2083,7 @@
         "Oluşturulan öge"
       ],
       "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
-        "CSV biçimi verilerinizi görüntülemek için kullanışlıdır. Ancak basit yapısı nedeniyle bazı veriler (özel alanlar, klasör yapısı gibi) katılmaz. Tam bir dışa aktarma için farklı bir biçim kullanmanızı öneririz."
+        "CSV biçimi verilerinizi görüntülemek için kullanışlıdır. Ancak basit yapısı nedeniyle bazı veriler (özel alanlar, klasör yapısı gibi) dahil edilmez. Tam bir dışa aktarma için farklı bir biçim kullanmanızı öneririz."
       ],
       "Current version": [
         "Güncel sürüm"
@@ -2095,10 +2095,10 @@
         "${ domainDisplay } ile oluşturulan takma adlar için, takma adın görüntülenecek adı tarafından değiştirilmediği sürece kullanılacak varsayılan görüntülenecek ad."
       ],
       "Deleted item": [
-        "Öge silme"
+        "Öge silindi"
       ],
       "Deleted items will be moved here first": [
-        "Silinen ögeler önce buraya taşınır"
+        "Silinen ögeler önce buraya taşınır."
       ],
       "Deleting \"${ payload.content.name }\"": [
         "\"${ payload.content.name }\" siliniyor"
@@ -2107,13 +2107,13 @@
         "Kodu almadınız mı?"
       ],
       "Disabled by your organization": [
-        "Kuruluşunuz tarafından kullanımdan kaldırılmış"
+        "Kuruluşunuz tarafından devre dışı bırakılmış"
       ],
       "Disabling auto-lock": [
         "Otomatik kilitleme kapatılıyor"
       ],
       "Disabling auto-lock failed": [
-        "Otomatik kilitleme kapatılamadı"
+        "Otomatik kilitleme kapatılamadı."
       ],
       "DNS changes could take up to 24 hours to update.": [
         "DNS değişikliklerinin güncellenmesi 24 saat kadar sürebilir."
@@ -2134,7 +2134,7 @@
         "Düzenleyici"
       ],
       "Email address successfully deleted from monitoring": [
-        "E-posta adresi izlemeden çıkarıldı"
+        "E-posta adresi izlemeden silindi"
       ],
       "Email address successfully excluded from monitoring": [
         "E-posta adresi izlemeye katılmadı"
@@ -2149,7 +2149,7 @@
         "Bu adrese e-posta gönderdiğinizde örneğin ${ exampleEmail } adresinden gönderilmiş gibi görünecek."
       ],
       "Emails sent to your aliases are forwarded to your mailboxes. An alias can have more than one mailbox: useful to share an alias between you and your friends.": [
-        "Takma adlarınıza gönderilen e-postalar, e-posta kutularınıza iletilir. Bir takma adın birden fazla e-posta kutusu olabilir: Bir takma ad sizinle arkadaşlarınız arasında paylaşmak için kullanışlıdır."
+        "Takma adlarınıza gönderilen e-postalar, e-posta kutularınıza iletilir. Bir takma adın birden fazla e-posta kutusu olabilir: bir takma ad sizinle arkadaşlarınız arasında paylaşmak için kullanışlıdır."
       ],
       "Emptying trash...": [
         "Çöp kutusu boşaltılıyor..."
@@ -2161,10 +2161,10 @@
         "İnternet bağlantınızı kaybederseniz veya ${ BRAND_NAME } sunucularına ulaşılamazsa ${ PASS_SHORT_APP_NAME } verilerinize erişmek için çevrim dışı kipi açın."
       ],
       "Enabling biometrics auto-lock": [
-        "Otomatik biyometri kilidi kullanıma alınıyor"
+        "Biyometri ile otomatik kilitleme kullanıma alınıyor"
       ],
       "Enabling biometrics lock failed": [
-        "Otomatik biyometri kilidi kullanıma alınamadı"
+        "Biyometri ile kilitleme kullanıma alınamadı."
       ],
       "Enabling desktop auto-lock": [
         "Otomatik bilgisayar kilitlemenin açılması"
@@ -2176,7 +2176,7 @@
         "Parola ile otomatik kilitleme açılıyor"
       ],
       "Enabling password lock failed": [
-        "Parola ile kilitleme açılamadı"
+        "Parola ile kilitleme açılamadı."
       ],
       "Enabling PIN auto-lock": [
         "PIN ile otomatik kilitleme açılıyor"
@@ -2191,22 +2191,22 @@
         "Ek parolanızı yazın"
       ],
       "Enter your PIN code": [
-        "PIN kodunuzu yazın"
+        "PIN kodunuzu yazın."
       ],
       "Every action this agent token has performed, newest first.": [
         "Bu aracı kodunun yaptığı her işlem. En yenisinden başlayarak."
       ],
       "Every time your alias receives an email from someone, a new contact is automatically created.": [
-        "Takma adınız birinden bir e-posta aldığında otomatik olarak yeni bir kişi oluşturulur."
+        "Takma adınız birinden her e-posta aldığında otomatik olarak yeni bir kişi oluşturulur."
       ],
       "Expired on ${ formattedDate }": [
-        "${ formattedDate } zamanında geçerlilik süresi doldu"
+        "${ formattedDate } tarihinde geçerlilik süresi doldu"
       ],
       "Expires in": [
-        "Geçerlilik sonu"
+        "Geçerlilik süresi dolacak"
       ],
       "Expires in ${ remaining }": [
-        "${ remaining } içinde süresi dolacak"
+        "Geçerlilik süresi ${ remaining } içinde dolacak"
       ],
       "Expires on ${ formattedDate }": [
         "${ formattedDate } zamanında geçerlilik süresi dolacak"
@@ -2242,7 +2242,7 @@
         "Klasör silindi"
       ],
       "Folder renamed to \"${ payload.folder.name }\"": [
-        "Klasörün adı \"${ payload.folder.name }\" olarak değiştirildi"
+        "Klasör \"${ payload.folder.name }\" olarak yeniden adlandırıldı"
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Verilerinizi sıradan bir CSV dosyası ile içe aktarmak için şu adımları izleyin:"
@@ -2251,11 +2251,11 @@
         "Güvenlik nedeniyle bu işlem için kimliğin doğrulanması gerekir."
       ],
       "For security reasons, you need to confirm access to this shared vault": [
-        "Güvenlik nedeniyle, bu paylaşılan kasaya erişme iznini onaylamanız gerekiyor",
-        "Güvenlik nedeniyle, bu paylaşılan kasalara erişme iznini onaylamanız gerekiyor"
+        "Güvenlik nedeniyle, bu paylaşılan kasaya erişimi onaylamanız gerekiyor.",
+        "Güvenlik nedeniyle, bu paylaşılan kasalara erişimi onaylamanız gerekiyor."
       ],
       "For security reasons, your access needs to be confirmed": [
-        "Güvenlik nedeniyle erişiminizin onaylanması gerekiyor"
+        "Güvenlik nedeniyle erişiminizin onaylanması gerekiyor."
       ],
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "İletme adresi panoya kopyalandı. Bu adrese gönderilen e-postaları ${ Email } adresi alır."
@@ -2264,20 +2264,20 @@
         "Uygulamanın başarımını artırmak için tüm verileriniz eşitleniyor. Sabrınız için teşekkür ederiz."
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
-        "Oluşturulan parolalar ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } hafta süreyle saklanır.",
-        "Oluşturulan parolalar ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } hafta süreyle saklanır."
+        "Oluşturulan parolalar ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } hafta süreyle depolanır.",
+        "Oluşturulan parolalar ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } hafta süreyle depolanır."
       ],
       "Get the most out of ${ PASS_APP_NAME } by creating a vault for each team or project.": [
         "Her ekip veya proje için bir kasa oluşturarak ${ PASS_APP_NAME } uygulamasından en iyi şekilde yararlanın."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
-        "Sınırsız sayıda takma ad edinin, ücretli özelliklerin tadını çıkarın ve Pass Plus tarifesine abone olarak bizi destekleyin."
+        "Sınırsız sayıda takma ad edinin, ayrıcalıklı özelliklerin tadını çıkarın ve Pass Plus'a abone olarak bizi destekleyin."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
-        "${ unlimited } tarifesine geçerek sınırsız sayıda takma ad edinin, yeni özelliklerin tadını çıkarın ve tüm ${ BRAND_NAME } ücretli hizmetlerine erişin."
+        "${ unlimited } tarifeye yükselterek sınırsız sayıda takma ad edinin, özel özelliklerin tadını çıkarın ve tüm ${ BRAND_NAME } ücretli hizmetlerine erişin."
       ],
       "here": [
-        "buraya"
+        "buradan"
       ],
       "Here's how it works:": [
         "Şöyle çalışır:"
@@ -2304,7 +2304,7 @@
         "${ date } tarihinde içe aktarıldı"
       ],
       "In ${ PASS_SHORT_APP_NAME }, an item note is encrypted with the item encryption key and only users who have access to the item can view the note. Not even ${ BRAND_NAME } or SimpleLogin can see it.": [
-        "${ PASS_SHORT_APP_NAME }, bir öge notunu öge şifreleme anahtarıyla şifreler ve notu yalnızca ögeye erişimi olan kullanıcılar görüntüleyebilir. ${ BRAND_NAME } veya SimpleLogin bile notu göremez."
+        "${ PASS_SHORT_APP_NAME } içinde bir öge notu, öge şifreleme anahtarıyla şifrelenir ve notu yalnızca ögeye erişimi olan kullanıcılar görüntüleyebilir. ${ BRAND_NAME } veya SimpleLogin bile notu göremez."
       ],
       "Install ${ PASS_APP_NAME } for ${ browser.title } to quickly autofill your logins.": [
         "Oturum açma kayıtlarınızı hızla otomatik olarak doldurmak için ${ browser.title } için ${ PASS_APP_NAME } kurun."
@@ -2316,7 +2316,7 @@
         "İnternet bağlantısı kesildi"
       ],
       "Invitation sent": [
-        "Davet gönderildi"
+        "Davet gönderilmiş"
       ],
       "Invite specific people and set the right permissions.": [
         "Belirli kişileri davet edin ve doğru izinleri ayarlayın."
@@ -2346,10 +2346,10 @@
         "\"${ payload.item.data.metadata.name }\" ögesi güncellendi"
       ],
       "Item history permanently deleted": [
-        "Öge geçmişi kalıcı olarak silindi"
+        "Öge geçmişi kalıcı olarak silindi."
       ],
       "Item moved to trash": [
-        "Öge çöpe atıldı"
+        "Öge çöp kutusuna taşındı."
       ],
       "Item permanently deleted": [
         "Öge kalıcı olarak silindi"
@@ -2362,10 +2362,10 @@
         "Öge paylaşımı: ${ itemAccessCount } kullanıcı"
       ],
       "Item successfully excluded from monitoring": [
-        "Öge izlemeye katılmayacak"
+        "Öge izlemenin dışına alındı."
       ],
       "Item successfully included in monitoring": [
-        "Öge izlemeye katılacak"
+        "Öge izlemeye katıldı"
       ],
       "Item successfully moved": [
         "Öge taşındı"
@@ -2377,13 +2377,13 @@
         "Ögenin sabitlemesi kaldırıldı"
       ],
       "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
-        "Çevrimdışı olduğunuzda veya ${ BRAND_NAME } sunucularına erişilemediğinde ${ PASS_SHORT_APP_NAME } verilerinize erişmeye devam edin."
+        "Çevrim dışı olduğunuzda veya ${ BRAND_NAME } sunucularına erişilemediğinde ${ PASS_SHORT_APP_NAME } verilerinize erişmeyi sürdürün."
       ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "Klavye kısayolu yalnızca ${ PASS_APP_NAME } bilgisayar uygulaması içinden ve bir oturum açma ögesi görüntülenirken kullanılabilir."
       ],
       "Latest breach on ${ formattedDate }": [
-        "Son veri sızıntısı: ${ formattedDate }"
+        "Son ele geçirilme: ${ formattedDate }"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "${ dataLeakedLink } ne yapacağınızı öğrenin"
@@ -2395,7 +2395,7 @@
         "Kasa bırakılıyor..."
       ],
       "Let's get you started by creating your first item": [
-        "İlk ögenizi ekleyerek başlayalım"
+        "İlk ögenizi ekleyerek başlayalım."
       ],
       "Loading": [
         "Yükleniyor"
@@ -2404,44 +2404,44 @@
         "${ PASS_APP_NAME } yükleniyor"
       ],
       "Log out of any existing session:": [
-        "Var olan tüm oturumları kapat:"
+        "Var olan tüm oturumları kapatın:"
       ],
       "Logging you out...": [
         "Oturumunuz kapatılıyor..."
       ],
       "Low Priority": [
-        "Düşük Öncelik"
+        "Düşük öncelik"
       ],
       "Make sure to keep ${ PASS_APP_NAME } running (can be minimized) for the SSH agent to stay active. SSH keys with passphrase are currently not supported.": [
-        "SSH aracısının kullanımda kalması için ${ PASS_APP_NAME } uygulamasının çalıştığından emin olun (pencere küçültülmüş olabilir). Parola ifadesi gereken SSH anahtarları şu anda desteklenmiyor."
+        "SSH aracısının kullanımda kalması için ${ PASS_APP_NAME } uygulamasının çalıştığından emin olun (pencere küçültülmüş olabilir). Parola gerektiren SSH anahtarları şu anda desteklenmiyor."
       ],
       "Manager": [
         "Yönetici"
       ],
       "me": [
-        "benim"
+        "ben"
       ],
       "Medium Priority": [
         "Orta öncelik"
       ],
       "Members will lose access on ${ expirationDate }": [
-        "Üyeler erişim haklarını ${ expirationDate } tarihinde kaybedecekler"
+        "Üyeler erişimlerini ${ expirationDate } tarihinde kaybedecek."
       ],
       "Members' access expiration updated": [
-        "Üyelerin erişim sürelerinin sona erme tarihleri güncellendi"
+        "Üye erişimlerinin geçerlilik süresi güncellendi"
       ],
       "Monitoring settings successfully updated": [
         "İzleme ayarları güncellendi"
       ],
       "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Bir parola yöneticisinden daha fazlası. ${ PASS_APP_NAME } parolalarınızı ve takma e-posta adresleri ile e-posta adresinizi korur. ${ MAIL_APP_NAME } ile aynı teknolojiyi kullandığından, verileriniz uçtan uca şifreleme ile korunur ve yalnızca sizin tarafınızdan erişilebilir."
+        "Bir parola yöneticisinden daha fazlası. ${ PASS_APP_NAME } parolanızı ve e-posta takma adları ile kişisel e-posta adresinizi korur. ${ MAIL_APP_NAME } ile aynı teknolojiyi kullandığından, verileriniz uçtan uca şifrelenmiş ve yalnızca siz erişebilirsiniz."
       ],
       "Move ${ count } item": [
         "${ count } ögeyi taşı",
         "${ count } ögeyi taşı"
       ],
       "Moved item to trash": [
-        "Öge çöpe atıldı"
+        "Öge çöp kutusuna taşındı"
       ],
       "Moving all items from \"${ payload.content.name }\"": [
         "\"${ payload.content.name }\" içindeki tüm ögeler taşınıyor"
@@ -2456,7 +2456,7 @@
         "Ögeleri başka bir kasaya taşımak onların güvenli bağlantılarını siler."
       ],
       "Moving items to trash": [
-        "Ögeler çöpe atılıyor"
+        "Ögeler çöp kutusuna atılıyor"
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
         "Birine e-posta göndermeniz gerekiyor ancak e-posta adresinizi görmesini istemiyor musunuz? Bir kişi takma adı ayarlayın."
@@ -2468,13 +2468,13 @@
         "Yeni"
       ],
       "New version ${ latestVersion } is available.": [
-        "${ latestVersion } sürümü yayınlanmış."
+        "Yeni sürüm ${ latestVersion } kullanılabilir."
       ],
       "No activity recorded yet.": [
         "Henüz bir etkinlik kaydedilmemiş."
       ],
       "No breaches detected": [
-        "Herhangi bir veri sızmamış"
+        "Ele geçirilme tespit edilmedi"
       ],
       "No network connection": [
         "Ağ bağlantısı yok"
@@ -2504,10 +2504,10 @@
         "Çevrim dışı kip"
       ],
       "Offline mode could not be enabled at the moment": [
-        "Çevrim dışı kip şu anda kullanıma alınamadı"
+        "Çevrim dışı kip şu anda kullanıma alınamadı."
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
-        "Çevrim içi olarak ${ PASS_APP_NAME } kullanmak için PIN kodu yazmanız gerekir. 3 başarısız denemeden sonra oturumunuz kapatılır."
+        "Çevrim içi olarak ${ PASS_APP_NAME } erişimi için PIN kodu yazmanız gerekir. 3 başarısız denemeden sonra oturumunuz kapatılır."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
         "\"${ folderName }\" içindeki yalnızca ${ count } öge taşınacak. Alt klasörlerdeki ögeler taşınmayacak.",
@@ -2521,19 +2521,19 @@
         "Yalnızca takma adlar görüntüleniyor"
       ],
       "Only applies to non-admin members. Admins keep their access indefinitely.": [
-        "Bu kural yalnızca yönetici olmayan üyeler için geçerlidir. Yöneticiler erişim haklarını süresiz olarak korurlar."
+        "Bu kural yalnızca yönetici olmayan üyeler için geçerlidir. Yöneticilerin erişimi süresiz geçerli kalır."
       ],
       "Only cards are shown": [
         "Yalnızca kartlar görüntüleniyor"
       ],
       "Only custom items are shown": [
-        "Yalnızca özel ögeler görüntüleniyor"
+        "Yalnızca özel ögeler görüntüleniyor."
       ],
       "Only identities are shown": [
         "Yalnızca kimlikler görüntüleniyor"
       ],
       "Only logins are shown": [
-        "Yalnızca oturum açma kayıtları görüntüleniyor"
+        "Yalnızca oturum açma ögeleri görüntüleniyor."
       ],
       "Only notes are shown": [
         "Yalnızca notlar görüntüleniyor"
@@ -2560,13 +2560,13 @@
         "Sahiplik aktarıldı. Artık bu kasanın sahibi değilsiniz."
       ],
       "Pass Plus trial": [
-        "Proton Pass Plus denemesi"
+        "Pass Plus denemesi"
       ],
       "Password hidden. You can still autofill it.": [
-        "Parola gizli. Hala otomatik olarak doldurabilirsiniz."
+        "Parola gizli. Hâlâ otomatik olarak doldurabilirsiniz."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "Parola ile kilitleme kullanıma alındı. ${ PASS_APP_NAME } uygulamasının kilidini açmak için kullanabilirsiniz"
+        "Parola ile kilitleme kullanıma alındı. ${ PASS_APP_NAME } uygulamasının kilidini açmak için kullanabilirsiniz."
       ],
       "Passwords hidden": [
         "Parolalar gizli"
@@ -2585,7 +2585,7 @@
         "Seçilmiş ögeler kalıcı olarak siliniyor"
       ],
       "PIN code successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
-        "PIN kodu kaydedildi. ${ PASS_APP_NAME } kilidini açmak için kullanabilirsiniz"
+        "PIN kodu kaydedildi. ${ PASS_APP_NAME } kilidini açmak için kullanın."
       ],
       "Pinning item...": [
         "Öge sabitleniyor..."
@@ -2594,88 +2594,88 @@
         "Lütfen istenmeyen klasörünüzü denetleyin ya da kodu yeniden göndermeyi deneyin."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to enable offline mode": [
-        "Çevrim dışı kipini açmak için lütfen ${ BRAND_NAME } parolanızı yazın"
+        "Çevrim dışı kipini açmak için lütfen ${ BRAND_NAME } parolanızı onaylayın."
       ],
       "Please confirm your ${ BRAND_NAME } password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ${ BRAND_NAME } parolanızı yazın"
+        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ${ BRAND_NAME } parolanızı onaylayın."
       ],
       "Please confirm your backup password": [
-        "Lütfen yedek parolanızı onaylayın"
+        "Lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to auto-lock with biometrics.": [
-        "Biyometriyle otomatik kilitleme yapabilmek için lütfen yedek parolanızı yazın."
+        "Biyometriyle otomatik kilitleme yapabilmek için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to auto-lock with your password.": [
-        "Parolanızla otomatik kilitleme yapabilmek için lütfen yedek parolanızı yazın."
+        "Parolanızla otomatik kilitleme yapabilmek için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to enable offline mode": [
-        "Çevrim dışı kipini açmak için lütfen yedek parolanızı yazın"
+        "Çevrim dışı kipini açmak için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen yedek parolanızı yazın"
+        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to unregister your current lock.": [
         "Geçerli kilit kaydını kaldırmak için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your backup password in order to update the auto-lock time.": [
-        "Otomatik kilitleme süresini güncellemek için lütfen yedek parolanızı yazın."
+        "Otomatik kilitleme süresini güncellemek için lütfen yedek parolanızı onaylayın."
       ],
       "Please confirm your extra password": [
-        "Lütfen ek parolanızı onaylayın"
+        "Lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "Biyometri ile otomatik kilitleme için lütfen ek parolanızı yazın."
+        "Biyometri ile otomatik kilitleme için lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "Ek parolanızla otomatik kilitleme için lütfen ek parolanızı yazın."
+        "Ek parolanızla otomatik kilitleme için lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Çevrim dışı kipini açmak için lütfen ek parolanızı yazın"
+        "Çevrim dışı kipini açmak için lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ek parolanızı yazın"
+        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to unregister your current lock.": [
-        "Geçerli kilit kaydını kaldırmak için ek parolanızı yazın."
+        "Geçerli kilit kaydını kaldırmak için ek parolanızı onaylayın."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Otomatik kilitleme süresini güncellemek için lütfen ek parolanızı yazın."
+        "Otomatik kilitleme süresini güncellemek için lütfen ek parolanızı onaylayın."
       ],
       "Please confirm your password": [
-        "Lütfen parolanızı doğrulayın"
+        "Lütfen parolanızı onaylayın."
       ],
       "Please confirm your password in order to auto-lock with biometrics.": [
-        "Biyometri ile otomatik kilitleme için lütfen parolanızı yazın."
+        "Biyometri ile otomatik kilitleme için lütfen parolanızı onaylayın."
       ],
       "Please confirm your password in order to auto-lock with your password.": [
-        "Parolanızla otomatik kilitleme için lütfen parolanızı yazın."
+        "Parolanızla otomatik kilitleme için lütfen parolanızı onaylayın."
       ],
       "Please confirm your password in order to unregister your current lock.": [
-        "Geçerli kilidi kaldırmak için lütfen parolanızı yazın."
+        "Geçerli kilidi kaldırmak için lütfen parolanızı onaylayın."
       ],
       "Please confirm your password in order to update the auto-lock time.": [
-        "Otomatik kilitleme süresini güncellemek için lütfen parolanızı yazın."
+        "Otomatik kilitleme süresini güncellemek için lütfen parolanızı onaylayın."
       ],
       "Please confirm your PIN code in order to unregister your current lock.": [
-        "Geçerli kilidin kaydını kaldırmak için PIN kodunuzu yazın."
+        "Geçerli kilidin kaydını kaldırmak için PIN kodunuzu onaylayın."
       ],
       "Please confirm your PIN code to edit this setting.": [
-        "Bu ayarı düzenleyebilmek için lütfen PIN kodunuzu yazın."
+        "Bu ayarı düzenleyebilmek için lütfen PIN kodunuzu onaylayın."
       ],
       "Please confirm your second password": [
-        "Lütfen ikinci parolanızı onaylayın"
+        "Lütfen ikinci parolanızı onaylayın."
       ],
       "Please confirm your second password in order to auto-lock with biometrics.": [
-        "Biyometriyle otomatik kilitleme yapabilmek için lütfen i̇kinci parolanızı onaylayın."
+        "Biyometriyle otomatik kilitleme yapabilmek için lütfen ikinci parolanızı onaylayın."
       ],
       "Please confirm your second password in order to auto-lock with your password.": [
         "Parolanızla otomatik kilitleme yapabilmek için lütfen ikinci parolanızı onaylayın."
       ],
       "Please confirm your second password in order to enable offline mode": [
-        "Çevrim dışı kipini kullanıma almak için lütfen ikinci parolanızı onaylayın"
+        "Çevrim dışı kipini kullanıma almak için lütfen ikinci parolanızı onaylayın."
       ],
       "Please confirm your second password in order to export your ${ PASS_APP_NAME } data": [
-        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ikinci parolanızı yazın"
+        "${ PASS_APP_NAME } verilerinizi dışa aktarmak için lütfen ikinci parolanızı onaylayın."
       ],
       "Please confirm your second password in order to unregister your current lock.": [
         "Geçerli kilit kaydınızı silmek için lütfen ikinci parolanızı onaylayın."
@@ -2687,16 +2687,16 @@
         "Lütfen bir yorum yazmayı değerlendirin."
       ],
       "Please contact your administrator": [
-        "Lütfen yöneticinizle görüşün"
+        "Lütfen yöneticinizle görüşün."
       ],
       "Please do not close this window": [
         "Lütfen bu pencereyi kapatmayın"
       ],
       "Please enter your current PIN code to continue": [
-        "İlerlemek için lütfen geçerli PIN kodunuzu yazın"
+        "İlerlemek için lütfen geçerli PIN kodunuzu yazın."
       ],
       "Please follow the steps below to set up your domain.": [
-        "Etki alanınızı kurmak için lütfen aşağıdaki adımları izleyin."
+        "Etki alanınızı ayarlamak için lütfen aşağıdaki adımları izleyin."
       ],
       "Please keep ${ PASS_APP_NAME } open so the clipboard can be automatically cleared.": [
         "Lütfen panonun otomatik olarak temizlenebilmesi için ${ PASS_APP_NAME } uygulamasını açık tutun."
@@ -2705,19 +2705,19 @@
         "Verileriniz içe aktarılırken lütfen bu pencereyi açık tutun. Bu işlem birkaç dakika sürebilir."
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "Lütfen tarayıcınızı açık tutun. Böylece pano otomatik olarak temizlenebilir."
+        "Lütfen tarayıcıyı açık tutun. Böylece pano otomatik olarak temizlenebilir."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
-        "Lütfen daha önce etkin olan pencerenin otomatik doldurmak istediğiniz yer olduğundan ve imlecin oturum açma alanında buılunduğundan emin olun."
+        "Lütfen daha önce etkin olan pencerenin otomatik doldurmak istediğiniz yer olduğundan ve imlecin oturum açma alanında bulunduğundan emin olun."
       ],
       "Please note that once deleted, the alias can't be restored. Maybe you want to disable the alias instead?": [
-        "Takma adın silindikten sonra geri alınamayacağını unutmayın. Silmek yerine takma adı kullanımdan kaldırmak ister misiniz?"
+        "Takma adın silindikten sonra geri alınamayacağını unutmayın. Silmek yerine takma adı kullanımdan dışı bırakmak ister misiniz?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Takma adın silindikten sonra geri alınamayacağını unutmayın. Takma ad zaten kullanımdan kaldırılmış ve e-posta kutunuza herhangi bir ileti iletmiyor."
+        "Takma adın silindikten sonra geri alınamayacağını unutmayın. Takma ad zaten kullanımdan dışı bırakılmış ve e-posta kutunuza herhangi bir e-posta iletmiyor."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
-        "Örneğin bir alt etki alanı kullanıyorsanız, etki-alanim.com veya alt-etki-alanim.etki.alanim.com gibi tam yol alan adını kullanın."
+        "Lütfen tam yol etki alanını kullanın, örneğin etki-alanim.com veya bir alt etki alanı kullanıyorsanız alt-etki-alanim.etki-alanim.com."
       ],
       "Press Enter to copy": [
         "Kopyalamak için Enter tuşuna basın"
@@ -2726,10 +2726,10 @@
         "Gelişmiş hesap koruma programımız ${ PROTON_SENTINEL_LINK } tarafından korunuyor"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
-        "Alanlara göre (önce başlık, ardından kullanıcı adı veya e-posta adresi, site adresi, notlar) ve eşleşme türüne göre (tam eşleşme, şununla başlayan, şunu içeren) sıralanmıştır."
+        "Alanlara göre (önce başlık, ardından kullanıcı adı veya e-posta adresi, site adresi, notlar) ve eşleşme kesinliğine göre (tam eşleşme, şununla başlayan, şunu içeren) sıralanır."
       ],
       "Read item": [
-        "Öge okuma"
+        "Öge okundu"
       ],
       "Reconnect": [
         "Yeniden bağlan"
@@ -2750,10 +2750,10 @@
         "Ek parola kaydediliyor..."
       ],
       "Registering PIN lock failed": [
-        "PIN ile kilitleme kaydedilemedi"
+        "PIN ile kilitleme kaydedilemedi."
       ],
       "Removing all inactive secure links...": [
-        "Kullanılmayan tüm güvenli bağlantılar kaldırılıyor..."
+        "Etkin olmayan tüm güvenli bağlantılar kaldırılıyor..."
       ],
       "Removing extra password...": [
         "Ek parola kaldırılıyor..."
@@ -2762,13 +2762,13 @@
         "Güvenli bağlantı kaldırılıyor..."
       ],
       "Resetting history will permanently delete all past item versions and cannot be undone.": [
-        "Geçmişi silmek, ögenin tüm geçmiş sürümlerini kalıcı olarak siler ve bu işlem geri alınamaz."
+        "Geçmişi sıfırlamak, ögenin tüm geçmiş sürümlerini kalıcı olarak siler ve bu işlem geri alınamaz."
       ],
       "Restored item from trash": [
-        "Öge çöpten çıkarıldı"
+        "Öge çöp kutusundan geri yüklendi"
       ],
       "Restoring items from trash": [
-        "Ögeler çöpten çıkarılıyor"
+        "Ögeler çöp kutusundan geri yükleniyor"
       ],
       "Restoring trashed items...": [
         "Çöpe atılmış ögeler geri yükleniyor..."
@@ -2798,10 +2798,10 @@
         "Seçilmiş ögeler kalıcı olarak silindi"
       ],
       "Selected items successfully moved to trash": [
-        "Seçilmiş ögeler çöpe atıldı"
+        "Seçilmiş ögeler çöp kutusuna atıldı."
       ],
       "Selected items successfully restored from trash": [
-        "Seçilmiş ögeler çöpten çıkarıldı"
+        "Seçilmiş ögeler çöp kutusundan geri yüklendi."
       ],
       "Servers are unreachable": [
         "Sunuculara erişilemiyor"
@@ -2831,22 +2831,22 @@
         "Öge paylaşma daveti"
       ],
       "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
-        "Oturum açın ve açılan tarayıcı penceresinde onaylayın. İşlemi tamamladığınızda ${ PASS_APP_NAME } otomatik olarak kaldığı yerden ilerler."
+        "Oturum açın ve az önce açılan tarayıcı penceresinde onaylayın. İşlemi tamamladığınızda ${ PASS_APP_NAME } otomatik olarak kaldığı yerden ilerler."
       ],
       "Sign in to your account": [
-        "Hesabınızda oturum açın"
+        "Hesabınızda oturum açın."
       ],
       "Signing you in": [
         "Oturumunuz açılıyor"
       ],
       "SimpleLogin note is stored together in the same location with alias address and while it is protected by encryption at rest, it isn't E2E encrypted meaning anyone who has access to SimpleLogin database can read it.": [
-        "SimpleLogin notu, takma ad adresiyle aynı konumda tutulur ve dinlenme halindeyken şifreleme ile korunsa da uçtan uca şifrelenmez. Yani SimpleLogin veri tabanına erişme izni olan herkes onu okuyabilir."
+        "SimpleLogin notu, takma ad adresiyle aynı konumda depolanır ve dinlenme halindeyken şifreleme ile korunsa da uçtan uca şifrelenmez. Yani SimpleLogin veri tabanına erişimi olan herkes onu okuyabilir."
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
-        "Bir dahaki sefere bir takma ada gerek duyduğunuzda ${ emailBold } adresini kullanın: İlk kez bir e-posta aldığında ${ automaticallyBold } oluşturulur. Daha ayrıntılı bir denetim için, ${ rulesHyperLink } de tanımlayabilirsiniz."
+        "Bir dahaki sefere bir takma ada gerek duyduğunuzda ${ emailBold } adresini kullanın: ilk kez bir e-posta aldığında ${ automaticallyBold } oluşturulur. Daha ayrıntılı bir denetim için, ${ rulesHyperLink } de tanımlayabilirsiniz."
       ],
       "Some members have an access expiration": [
-        "Bazı üyelerin erişim süresi sona erdi"
+        "Bazı üye erişimlerinin geçerlilik süresi var."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME } uygulamasını çevrim dışı başlatmak için ${ BRAND_NAME } parolanız gerekecek."
@@ -2861,7 +2861,7 @@
         "${ PASS_APP_NAME } uygulamasını çevrim dışı başlatmak için ikinci parolanız gerekecek."
       ],
       "Successfully exported all your items": [
-        "Tüm ögeleriniz dışa aktarıldı"
+        "Tüm ögeleriniz dışa aktarıldı."
       ],
       "Successfully left the item": [
         "Öge bırakıldı"
@@ -2873,13 +2873,13 @@
         "Tüm kasalar eşitlendi"
       ],
       "Suggested": [
-        "Önerilir"
+        "Önerildi"
       ],
       "Switch to another folder or create an item in this folder": [
-        "Başka bir klasöre geçin veya bu klasörde bir öge oluşturun"
+        "Başka bir klasöre geçin veya bu klasörde bir öge oluşturun."
       ],
       "Switch to another vault or create an item in this vault": [
-        "Başka bir kasaya geçin ya da bu kasa içine bir öge ekleyin"
+        "Başka bir kasaya geçin ya da bu kasa içine bir öge ekleyin."
       ],
       "Syncing your vaults…": [
         "Kasalarınız eşitleniyor…"
@@ -2891,10 +2891,10 @@
         "Oturum açarak ve kasaları listeleyerek kodu sınayın:"
       ],
       "Thank you, the problem has been reported": [
-        "Teşekkürler. Sorununuz bildirildi"
+        "Teşekkürler. Sorun bildirildi."
       ],
       "The agent will be required to provide a reason for every action it performs, and each action will be recorded in an audit log you can review. After token creation, you'll get instructions to copy-paste into your AI agent.": [
-        "Aracının yağtığı her işlem için bir gerekçe sunması gerekecek ve her işlem inceleyebileceğiniz bir denetim günlüğüne kaydedilecek. Kod oluşturulduğunda, kopyalayıp yapay zeka aracınıza yapıştıracağınız yönergeleri alacaksınız."
+        "Aracının yaptığı her işlem için bir gerekçe sunması gerekecek ve her işlem inceleyebileceğiniz bir denetim günlüğüne kaydedilecek. Kod oluşturulduğunda, kopyalayıp yapay zeka aracınıza yapıştıracağınız yönergeleri alacaksınız."
       ],
       "The changelog can be found ${ changelogLink }.": [
         "Değişiklik günlüğüne ${ changelogLink } adresinden bakabilirsiniz."
@@ -2906,16 +2906,16 @@
         "Yalnızca sahibi olduğunuz kasalar dışa aktarılacak."
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
-        "Dışa aktarılan dosya PGP ile şifrelenir ve güçlü bir parola ifadesi kullanılması gerekir."
+        "Dışa aktarılan dosya PGP ile şifrelenir ve güçlü bir parola kullanılması gerekir."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "Bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME } kullanmak için ek parola gerekir. ${ BRAND_NAME } parolanıza ek bir parola olarak kullanılır."
       ],
       "The folder is already here": [
-        "Klasör zaten burada"
+        "Klasör zaten burada."
       ],
       "The following ${ totalIgnored } item could not be imported:": [
         "Şu ${ totalIgnored } öge içe aktarılamadı:",
@@ -2937,10 +2937,10 @@
         "Kullanıcı henüz daveti kabul etmedi."
       ],
       "Then you can go to ${ url } to copy the instructions to send to your AI agent.": [
-        "Ardından yapay zeka ajanınıza göndereceğiniz yönergeleri kopyalamak için ${ url } adresine gidebilirsiniz."
+        "Ardından yapay zeka aracınıza göndereceğiniz yönergeleri kopyalamak için ${ url } adresine gidebilirsiniz."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
-        "Bu dışa aktarma şifrelenmemiş olacak ve dışarıya aktarılmış dosyanıza erişebilen herhangi biri parolalarınızı görebilecek. Güvenlik için lütfen işiniz bittikten sonra dosyayı silin."
+        "Bu dışa aktarma şifrelenmemiş olacak ve dışa aktarılmış dosyanıza erişimi olan herhangi biri parolalarınızı görebilecek. Güvenlik için lütfen işiniz bittikten sonra dosyayı silin."
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Bu özellik şu anda Linux üzerinde deneyseldir. Lütfen sisteminizin güncel olduğundan emin olun."
@@ -2949,7 +2949,7 @@
         "Tarifeniz bu özelliği desteklemiyor. Bu özelliğe erişmek için yöneticiniz ile görüşün."
       ],
       "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
-        "Bu özellik kullandığınız tarifede desteklenmiyor. Kuruluşunuzda bu özelliği kullanabilmek için tarifenizi yükeltin."
+        "Bu özellik kullandığınız tarifede desteklenmiyor. Kuruluşunuzda bu özelliği kullanabilmek için tarifenizi yükseltin."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Bu özelliğin kullanılabilmesi için kurulum sırasında ${ PASS_APP_NAME } bilgisayar uygulamasının kurulmuş ve çalışıyor olması gerekir."
@@ -2961,13 +2961,13 @@
         "Bu e-posta kutusu önceki e-posta adresinizi kullanacak."
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
-        "Bu durum yalnızca görüntüleyiciler için geçerli. Düzenleyiciler ve yöneticiler parolaları her zaman görebilir."
+        "Bu durum yalnızca görüntüleyiciler için geçerlidir. Düzenleyiciler ve yöneticiler parolaları her zaman görebilir."
       ],
       "This operation is irreversible.": [
         "Bu işlem geri alınamaz."
       ],
       "This operation is irreversible. All aliases using the domain ${ domainTextBold } will be deleted. Please note that once deleted, aliases can't be restored.": [
-        "Bu işlem geri alınamaz. ${ domainTextBold } etki alanını kullanan tüm takma adlar silinecek. Lütfen takma adların silindikten sonrageri yüklenemeyeceğini unutmayın."
+        "Bu işlem geri alınamaz. ${ domainTextBold } etki alanını kullanan tüm takma adlar silinecek. Lütfen takma adların silindikten sonra geri yüklenemeyeceğini unutmayın."
       ],
       "This option is currently not available on your browser.": [
         "Bu seçenek şu anda tarayıcınızda kullanılamıyor."
@@ -2976,31 +2976,31 @@
         "Bu seçenek şu anda aygıtınızda kullanılamıyor."
       ],
       "This setting is disabled on the organization level": [
-        "Bu ayar kuruluş düzeyinde kapatılmış"
+        "Bu ayar kuruluş düzeyinde kapatılmış."
       ],
       "This setting is enforced by your organization": [
-        "Bu ayar kuruluşunuz tarafından zorunlu kılınmış"
+        "Bu ayar kuruluşunuz tarafından zorunlu kılınmıştır."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
-        "Kasa şu anda hiç kimseyle paylaşılmıyor. Kişişleri çağırarak başkalarıyla paylaşın."
+        "Kasa şu anda hiç kimseyle paylaşılmıyor. Kişileri davet ederek başkalarıyla paylaşın."
       ],
       "This version will be added to the history as the newest version.": [
         "Bu sürüm geçmişe en yeni sürüm olarak eklenecek."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
-        "Bu işlem, **${ date }** tarihinde ${ BRAND_NAME } hesabınızda oturum açmayı deneyen **${ name }** aygıtına izin vermeyecek."
+        "Bu işlem, **${ date }** tarihinde ${ BRAND_NAME } hesabınızda oturum açmayı deneyen **${ name }** aygıtını reddedecek."
       ],
       "Tip: add it to your .bashrc or .zshrc file so it runs automatically when you open the terminal.": [
-        "İpucu: Terminali açtığınızda otomatik olarak çalışması için bunu .bashrc veya .zshrc dosyanıza ekleyin."
+        "İpucu: terminali açtığınızda otomatik olarak çalışması için bunu .bashrc veya .zshrc dosyanıza ekleyin."
       ],
       "To keep receiving emails transfer these aliases to a different mailbox:": [
         "E-posta almayı sürdürmek için bu takma adları farklı bir e-posta kutusuna aktarın:"
       ],
       "To keep your personal email address hidden, you can create an alias contact that masks your address.": [
-        "Kişisel e-posta adresinizi gizli tutmak için bir takma ad kişisi oluşturarak adresinizi gizleyebilirsiniz."
+        "Kişisel e-posta adresinizi gizli tutmak için adresinizi maskeleyen bir kişi takma adı oluşturabilirsiniz."
       ],
       "To make Git work with ${ PASS_APP_NAME } SSH agent, Git must use Windows OpenSSH. This can be done by running this command:": [
-        "Git uygulamasının ${ PASS_APP_NAME } SSH aracısı ile çalışmasını sağlamak için Git tarafından Windows OpenSSH kullanılması gerekir. Bunu sağlamak için şu komutu yürütebilirsiniz:"
+        "Git'in ${ PASS_APP_NAME } SSH aracısı ile çalışmasını sağlamak için Git, Windows OpenSSH kullanmalıdır. Bunu sağlamak için şu komutu yürütebilirsiniz:"
       ],
       "To migrate data from another password manager, go to the password manager, export your data, then upload it to ${ PASS_APP_NAME }. Once your data has been imported, delete the exported file.": [
         "Başka bir parola yöneticisindeki verileri aktarmak için parola yöneticisine gidin, verilerinizi dışa aktarın ve ardından ${ PASS_APP_NAME } uygulamasına yükleyin. Verileriniz içe aktarıldıktan sonra dışa aktardığınız dosyayı silin."
@@ -3012,7 +3012,7 @@
         "${ PASS_APP_NAME } ile biyometrik kilit açmayı ayarlamak için yeni bir tarayıcı izni verilmesi gerekir."
       ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
-        "Biyometri ile kilit açmak için ${ PASS_APP_NAME } uygulamasına yeni bir tarayıcı izni verilmesi gerekiyor. İzni verdikten sonra eklenti yeniden yüklenecek. Ardından bu sayfayı yeniden açın."
+        "Biyometri ile kilit açmayı ayarlamak için ${ PASS_APP_NAME } uygulamasına yeni bir tarayıcı izni verilmesi gerekiyor. İzni verdikten sonra eklenti yeniden yüklenecek. Ardından lütfen bu sayfayı yeniden açın."
       ],
       "To use ${ PASS_APP_NAME } SSH agent on Windows, the OpenSSH service must be disabled.": [
         "Windows üzerinde ${ PASS_APP_NAME } SSH aracısı kullanmak için OpenSSH hizmetinin kapatılması gerekir."
@@ -3033,22 +3033,22 @@
         "Sınırsız hide-my-email takma adı ve gelişmiş takma ad yönetimi"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
-        "${ PASS_SHORT_APP_NAME } kilidini açmak için Biyometri kullanın"
+        "${ PASS_SHORT_APP_NAME } kilidini açmak için biyometri kullanın."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your ${ BRAND_NAME } password": [
-        "${ PASS_SHORT_APP_NAME } uygulamasını ${ BRAND_NAME } parolanızla açın"
+        "${ PASS_SHORT_APP_NAME } uygulamasını ${ BRAND_NAME } parolanızla açın."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your backup password": [
-        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için yedek parolanızı kullanın"
+        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için yedek parolanızı kullanın."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your extra password": [
-        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için ek parola kullanın"
+        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için ek parola kullanın."
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
-        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için ikinci parolanızı kullanın"
+        "${ PASS_SHORT_APP_NAME } uygulamasının kilidini açmak için ikinci parolanızı kullanın."
       ],
       "unlock the browser extension": [
-        "tarayıcı eklentisinin kilidini aç"
+        "tarayıcı eklentisinin kilidini açmak"
       ],
       "Unpinning item...": [
         "Ögenin sabitlemesi kaldırılıyor..."
@@ -3057,23 +3057,23 @@
         "Doğrulanmamış"
       ],
       "Updated ${ updated } of ${ payload.targetCount } member": [
-        "${ payload.targetCount } üyeden ${ updated } güncellendi",
-        "${ payload.targetCount } üyeden ${ updated } güncellendi"
+        "${ updated } / ${ payload.targetCount } üye güncellendi",
+        "${ updated } / ${ payload.targetCount } üye güncellendi"
       ],
       "Updated item": [
-        "Güncellenen öge"
+        "Güncellenmiş öge"
       ],
       "Updating vault organization...": [
         "Kasa kuruluşu güncelleniyor..."
       ],
       "Upgrade Now to Unlock Premium Features": [
-        "Ücretli özellikleri kullanabilmek için tarifenizi yükseltin"
+        "Ücretli özellikleri kullanabilmek için şimdi tarifenizi yükseltin"
       ],
       "Upgrade to ${ PASS_APP_NAME } Plus to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için ${ PASS_APP_NAME } Plus tarifesine yükseltin."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "Birden çok kasa oluşturabilmek için ücretli bir tarifeye geçin."
+        "Birden çok kasa oluşturabilmek için ücretli bir tarifeye yükseltin."
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için tarifenizi yükseltin."
@@ -3103,8 +3103,8 @@
         "Kasa kuruluşu güncellendi"
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "Kasa paylaşımı: ${ vaultMembersCount } kullanıcı",
-        "Kasa paylaşımı: ${ vaultMembersCount } kullanıcı"
+        "Kasa paylaşımı: ${ vaultMembersCount } üye",
+        "Kasa paylaşımı: ${ vaultMembersCount } üye"
       ],
       "Verification code sent.": [
         "Doğrulama kodu gönderildi."
@@ -3113,10 +3113,10 @@
         "Görüntüleyici"
       ],
       "Viewers can still autofill. They can't however see or copy passwords.": [
-        "Görüntüleyiciler otomatik doldurabilirler. Ancak parolaları göremez veya kopyalayamazlar."
+        "Görüntüleyiciler otomatik doldurmayı kullanabilir. Ancak parolaları göremez veya kopyalayamaz."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
-        "Verileri yerel depolamanızla eşitlerken sorun çıktı. ${ PASS_SHORT_APP_NAME } uygulamasının sorunsuz çalışması için lütfen yeterli boş disk alanınızın olduğundan emin olun."
+        "Verileri yerel depolama alanınıza eşitlerken sorun yaşıyoruz. ${ PASS_SHORT_APP_NAME } uygulamasının sorunsuz çalışması için lütfen yeterli boş disk alanınızın olduğundan emin olun."
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "SimpleLogin üzerinde bulunan ancak ${ PASS_APP_NAME } üzerinde bulunmayan ${ aliasCount } takma adınızın olduğunu bulduk. Bunu içe aktarmak ister misiniz?",
@@ -3132,16 +3132,16 @@
         "${ PASS_APP_NAME } üzerinde bir kayıt oluştururken ya da düzenlerken 'kullanıcı adı' alanı her zaman görüntülenir."
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Bu seçeneği açarsanız, internet bağlantınız kesilirse veya ${ BRAND_NAME } sunucularına ulaşılamazsa ${ PASS_SHORT_APP_NAME } verilerinize erişebilirsiniz."
+        "Bu seçenek açıldığında, internet bağlantınız kesilirse veya ${ BRAND_NAME } sunucularına ulaşılamazsa ${ PASS_SHORT_APP_NAME } verilerinize yine de erişebilirsiniz."
       ],
       "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
-        "Ögeleri kasalar arasında taşırken, her öge üzerinde yapılmış son 50 değişikliği koruruz."
+        "Ögeleri kasalar arasında taşırken, her öge üzerinde yapılmış en fazla son 50 değişikliği koruruz."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Bu takma addan gönderilecek e-postaların göndericisi olarak ${ emailSender } görüntülenecek."
       ],
       "When should members lose access?": [
-        "Üyelerin erişim hakları ne zaman kaldırılmalı?"
+        "Üyelerin erişimleri ne zaman kaldırılmalı?"
       ],
       "You are about to create:": [
         "Şunu oluşturmak üzeresiniz:"
@@ -3150,19 +3150,19 @@
         "${ PASS_APP_NAME } uygulamasının kilidini açmak için bir PIN kodu da tanımlayabilirsiniz."
       ],
       "You can now use your ${ BRAND_NAME } password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Artık ${ PASS_SHORT_APP_NAME } çevrim dışı erişimi için ${ BRAND_NAME } parolanızı kullanabilirsiniz"
+        "Artık ${ PASS_SHORT_APP_NAME } çevrim dışı erişimi için ${ BRAND_NAME } parolanızı kullanabilirsiniz."
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Artık yedek parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz"
+        "Artık yedek parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz."
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Artık ek parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz"
+        "Artık ek parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz."
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Artık ikinci parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz"
+        "Artık ikinci parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz."
       ],
       "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
-        "Çevrimdışı erişimi ${ PASS_APP_NAME } ayarlarından istediğiniz zaman ayarlayabilirsiniz"
+        "Çevrim dışı erişimi ${ PASS_APP_NAME } ayarlarından istediğiniz zaman ayarlayabilirsiniz."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Bu takma adın e-posta kutularını değiştiremezsiniz."
@@ -3176,10 +3176,10 @@
         "Bu ve diğer ücretli özellikleri denemek için ${ daysRemaining } gününüz kaldı."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "Abonelik tarifenizin izin verdiği kasa sayısını aştınız. Yeni ögeler yalnızca ilk iki kasanıza taşınabilir. Ögeleri tüm kasalarınız arasında taşıyabilmek için abonelik tarifenizi yükseltin."
+        "Aboneliğinizin izin verdiği kasa sayısını aştınız. Ögeler yalnızca ilk iki kasanıza taşınabilir. Ögeleri tüm kasalarınız arasında taşıyabilmek için aboneliğinizi yükseltin."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "Abonelik tarifenizin izin verdiği kasa sayısına ulaştınız. Yeni ögeler yalnızca ilk iki kasanızda oluşturulabilir. Tüm kasalarınızda yeni ögeler oluşturabilmek için abonelik tarifenizi yükseltin."
+        "Aboneliğinizin izin verdiği kasa sayısını aştınız. Yeni ögeler yalnızca ilk iki kasanızda oluşturulabilir. Tüm kasalarınızda yeni ögeler oluşturabilmek için aboneliğinizi yükseltin."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
         "Oluşturabileceğiniz takma ad sayısı sınırına ulaştınız. Abonelik tarifenizi yükselterek sınırsız sayıda takma ad oluşturabilirsiniz."
@@ -3212,28 +3212,28 @@
         "${ groupName } grubunuza erişim izni verildiğinden artık \"${ vaultName }\" kasasına erişiminiz var."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
-        "Etki alanınızı doğruladıktan sonra etki alanı ayarlarınızı (tümünü toplama e-posta takma adları, takma adlar için varsayılan görüntülenecek ad vb.) özelleştirebileceksiniz."
+        "Etki alanınızı doğruladıktan sonra etki alanı ayarlarınızı (tümünü yakalayan e-posta takma adları, takma adlar için varsayılan görüntülenecek ad vb.) özelleştirebileceksiniz."
       ],
       "You will be logged out and need to log in again on all of your other devices.": [
         "Oturumunuz kapatılacak ve diğer tüm aygıtlarınızda yeniden oturum açmanız gerekecek."
       ],
       "You will be notified of data breaches for these email addresses.": [
-        "Bu e-posta adresleri için veri sızıntıları size bildirilecek."
+        "Bu e-posta adresleri için veri ele geçirilmeleri size bildirilecek."
       ],
       "You will be notified of data breaches for this email address.": [
-        "Bu e-posta adresi için veri sızıntıları size bildirilmeyecek."
+        "Bu e-posta adresi için veri ele geçirilmeleri size bildirilecek."
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
-        "Bu e-posta adresleri için veri sızıntıları artık size bildirilmeyecek."
+        "Bu e-posta adresleri için veri ele geçirilmeleri artık size bildirilmeyecek."
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "Bu e-posta adresi için veri sızıntıları artık size bildirilmeyecek."
+        "Bu e-posta adresi için veri ele geçirilmeleri artık size bildirilmeyecek."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } uygulamasında paylaşım, iki adımlı doğrulama ve diğer gelişmiş özelliklere artık erişemeyeceksiniz."
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "${ PASS_APP_NAME } uygulamasındaki paylaşım, iki adımlı doğrulama, kredi kartı ve diğer gelişmiş özelliklere artık erişemeyeceksiniz"
+        "${ PASS_APP_NAME } uygulamasındaki paylaşım, iki adımlı doğrulama, kredi kartı ve diğer gelişmiş özelliklere artık erişemeyeceksiniz."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "Belirli bir süre etkileşim olmayan ${ PASS_APP_NAME } otomatik olarak kilitlendiğinde, kilidi bu PIN kodu ile açabileceksiniz."
@@ -3242,7 +3242,7 @@
         "Bir kasaya davet edildiniz."
       ],
       "Your access will be removed on ${ expirationDate }": [
-        "Erişiminiz ${ expirationDate } tarihinde kaldırılacak"
+        "Erişiminiz ${ expirationDate } tarihinde kaldırılacak."
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Kuruluşunuz iki adımlı doğrulama kullanılmasını zorunlu kıldığından hesabınız kısıtlandı. Lütfen hesap ayarlarınızdan iki adımlı doğrulamayı açın ya da yöneticinizle görüşün."
@@ -3257,16 +3257,16 @@
         "Bilgileriniz ${ displayedDate } tarihinde bulundu"
       ],
       "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
-        "Kuruluşunuz ${ PASS_APP_NAME } içinde kayıtlı iki adımlı doğrulama kodlarının kullanılmasına izin vermiyor"
+        "Kuruluşunuz ${ PASS_APP_NAME } içinde kaydedilmiş iki adımlı doğrulama kodlarının kullanılmasına izin vermiyor."
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Kuruluşunuz ${ PASS_APP_NAME } içinde kaydedilmiş erişim anahtarlarının kullanılmasına izin vermiyor"
+        "Kuruluşunuz ${ PASS_APP_NAME } içinde kaydedilmiş geçiş anahtarlarının kullanılmasına izin vermiyor."
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Kuruluşunuz ${ PASS_APP_NAME } erişiminizi güvence altına almanızı zorunlu kılmış"
       ],
       "Your session could not be authorized.": [
-        "Oturumunuza yetki verilemedi."
+        "Oturumunuz yetkilendirilemedi."
       ]
     },
     "Keyboard key": {
@@ -3331,10 +3331,10 @@
         "${ months } ay"
       ],
       "${ PASS_APP_NAME } recognizes the websites and apps you use and autofills forms with your credentials for you on any browser or device. No need to copy and paste.": [
-        "${ PASS_APP_NAME } kullandığınız site ve uygulamaları tanıyarak herhangi bir tarayıcı ya da aygıt üzerindeki formları bilgilerinizle otomatik olarak doldurur. Herhangi bir şey kopyalayıp yapıştırmanız gerekmez."
+        "${ PASS_APP_NAME } kullandığınız site ve uygulamaları tanıyarak herhangi bir tarayıcı ya da aygıt üzerindeki formları kimlik doğrulama bilgilerinizle otomatik olarak doldurur. Herhangi bir şey kopyalayıp yapıştırmanız gerekmez."
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
-        "${ PASS_SHORT_APP_NAME } izleyici"
+        "${ PASS_SHORT_APP_NAME } izleme"
       ],
       "${ PASS_SHORT_APP_NAME } version": [
         "${ PASS_SHORT_APP_NAME } sürümü"
@@ -3392,10 +3392,10 @@
         "24 saat"
       ],
       "2FA secret key (TOTP)": [
-        "İki adımlı doğrulama gizli anahtarı (tek kullanımlık)"
+        "İki adımlı doğrulama gizli anahtarı (TOTP)"
       ],
       "2FA token (TOTP)": [
-        "İki adımlı doğrulama kodu (tek kullanımlık)"
+        "İki adımlı doğrulama kodu (TOTP)"
       ],
       "30 days": [
         "30 gün"
@@ -3416,7 +3416,7 @@
         "A-Z"
       ],
       "Access expires": [
-        "Erişim süresi doluyor"
+        "Erişimlerin geçerlilik süresi dolar"
       ],
       "Access settings": [
         "Erişim ayarları"
@@ -3434,7 +3434,7 @@
         "Hesap türü"
       ],
       "Add a payment method": [
-        "Bir ödeme yöntemi ekleyin"
+        "Bir ödeme yöntemi ekle"
       ],
       "Add a random prefix for this domain when creating a new alias.": [
         "Bu etki alanı için yeni bir takma ad oluşturulurken rastgele bir ön ek ekler."
@@ -3443,13 +3443,13 @@
         "Bölüm ekle"
       ],
       "Additional details": [
-        "Ek bilgiler"
+        "Ek ayrıntılar"
       ],
       "Address": [
         "Adres"
       ],
       "Address details": [
-        "Adres bilgileri"
+        "Adres ayrıntıları"
       ],
       "Advanced": [
         "Gelişmiş"
@@ -3461,7 +3461,7 @@
         "Takma ad adresi"
       ],
       "Alias address (disabled)": [
-        "Takma adres (kullanımdan kaldırılmış)"
+        "Takma adres (devre dışı)"
       ],
       "Aliases": [
         "Takma adlar"
@@ -3479,7 +3479,7 @@
         "Alfabetik"
       ],
       "Always show username field": [
-        "Kullanıcı adı alanı her zaman görüntülensin"
+        "Kullanıcı adı alanını her zaman görüntüle"
       ],
       "API Credential": [
         "API kimlik doğrulama bilgisi"
@@ -3536,7 +3536,7 @@
         "Kartlar"
       ],
       "Catch-All": [
-        "Tümünü toplama"
+        "Tümünü yakalayan"
       ],
       "Check": [
         "Denetle"
@@ -3548,10 +3548,10 @@
         "Kilit açma yöntemini seçin"
       ],
       "Choose your preferred look and feel.": [
-        "Kullanmak istediğiniz görünüm ve duyguyu seçin."
+        "Tercih ettiğiniz görünüm ve hissiyatı seçin."
       ],
       "City": [
-        "İl"
+        "Şehir"
       ],
       "Class": [
         "Sınıf"
@@ -3635,7 +3635,7 @@
         "Özel tarih…"
       ],
       "Custom expiration (minutes)": [
-        "Özel geçerlilik süresi sonu (dakika)"
+        "Özel geçerlilik süresi (dakika)"
       ],
       "Custom Items": [
         "Özel ögeler"
@@ -3677,7 +3677,7 @@
         "Etki alanları"
       ],
       "Don't remind me again": [
-        "Bir daha anımsatma"
+        "Bir daha anımsatmayın"
       ],
       "Download logs": [
         "Günlüğü indir"
@@ -3686,7 +3686,7 @@
         "Sürücü belgesi"
       ],
       "Easily share sensitive information with anyone, even if they don't use ${ PASS_APP_NAME }. You can share a single password, note, or credit card, or multiple items in the same folder.": [
-        "${ PASS_APP_NAME } kullanmasalar bile önemli bilgileri istediğiniz kişilerle kolayca paylaşın. Tek bir parola, not veya kredi kartı kaydını veya aynı klasördeki birden fazla ögeyi paylaşabilirsiniz."
+        "${ PASS_APP_NAME } kullanmasalar bile hassas bilgileri istediğiniz kişilerle kolayca paylaşın. Tek parola, not veya kredi kartı kaydını veya aynı klasördeki birden fazla ögeyi paylaşabilirsiniz."
       ],
       "Email": [
         "E-posta"
@@ -3728,7 +3728,7 @@
         "Deneysel"
       ],
       "Expiration date": [
-        "Son kullanma tarihi"
+        "Geçerlilik süresi tarihi"
       ],
       "Expired": [
         "Geçerlilik süresi dolmuş"
@@ -3737,7 +3737,7 @@
         "Süresi dolmuş kodlar (${ expired.length })"
       ],
       "Expires in": [
-        "Geçerlilik sonu"
+        "Geçerlilik süresi"
       ],
       "Expiry Date": [
         "Son geçerlilik tarihi"
@@ -3776,7 +3776,7 @@
         "Ad"
       ],
       "Floor, apartment, building": [
-        "Site, bina, kat"
+        "Kat, daire, bina"
       ],
       "Folder": [
         "Klasör"
@@ -3812,10 +3812,10 @@
         "Genel"
       ],
       "Generic CSV": [
-        "CSV dosyası"
+        "Genel CSV"
       ],
       "Get Started": [
-        "Başlayalım"
+        "Başla"
       ],
       "Get the extension for your browser.": [
         "Tarayıcınıza uygun eklentiyi edinin."
@@ -3833,7 +3833,7 @@
         "En yüksek"
       ],
       "Holder Name": [
-        "Kart üzerindeki ad"
+        "Hesap sahibinin adı"
       ],
       "Hospital": [
         "Hastane"
@@ -3875,7 +3875,7 @@
         "Şuradan içe aktarıldı: "
       ],
       "Imported on : ": [
-        "Şu zamanda içe aktarıldı: "
+        "Şu tarihte içe aktarıldı: "
       ],
       "In 1 day": [
         "1 gün içinde"
@@ -3884,10 +3884,10 @@
         "1 ay içinde"
       ],
       "In 1 week": [
-        "1 hafta içinde"
+        "1 hafta sonra"
       ],
       "In the past week": [
-        "Geçen haftada"
+        "Son bir haftada"
       ],
       "Include numbers": [
         "Sayılar katılsın"
@@ -3899,7 +3899,7 @@
         "Bilgiler"
       ],
       "Instagram handle": [
-        "Instagram kullanıcı adı"
+        "Instagram takma adı"
       ],
       "Install and continue": [
         "Kur ve ilerle"
@@ -3923,7 +3923,7 @@
         "Veren ülke"
       ],
       "Issuing State/Country": [
-        "Verildiği il/ülke"
+        "Verildiği eyalet/ülke"
       ],
       "Item ID": [
         "Öge kimliği"
@@ -4046,7 +4046,7 @@
         "İkinci ad"
       ],
       "Mixed": [
-        "Karma"
+        "Karışık"
       ],
       "Modified": [
         "Değiştirilme"
@@ -4067,7 +4067,7 @@
         "Kart üzerindeki isim"
       ],
       "Need help?": [
-        "Yardım mı gerekiyor?"
+        "Yardım al"
       ],
       "Network": [
         "Ağ"
@@ -4124,7 +4124,7 @@
         "Eskiden yeniye"
       ],
       "Open-source password manager for effortless protection.": [
-        "Kolay koruma için açık kaynaklı parola yöneticisi."
+        "Kolay koruma için açık kaynaklı parola yöneticisi"
       ],
       "Operating System": [
         "İşletim sistemi"
@@ -4142,7 +4142,7 @@
         "Sahibi"
       ],
       "Parent domain and subdomains (default)": [
-        "Ana etki alanı ve alt etki alanları (varsayılan)"
+        "Üst etki alanı ve alt etki alanları (varsayılan)"
       ],
       "Passkey": [
         "Geçiş anahtarı"
@@ -4151,7 +4151,7 @@
         "Geçiş anahtarları, kimlik avı saldırılarını önleyen ve çevrim içi deneyiminizi daha sorunsuz kılan geleneksel parolalara kolay ve güvenli bir alternatiftir. ${ PASS_APP_NAME } tüm platformlarda geçiş anahtarlarını destekler."
       ],
       "Passphrase": [
-        "Parola ifadesi"
+        "Parola"
       ],
       "Passport": [
         "Pasaport"
@@ -4181,7 +4181,7 @@
         "Kişisel"
       ],
       "Personal details": [
-        "Kişisel bilgiler"
+        "Kişisel ayrıntılar"
       ],
       "Personal website": [
         "Kişisel site"
@@ -4190,7 +4190,7 @@
         "Kişiselleştir"
       ],
       "PGP-encrypted (recommended)": [
-        "PGP ile şifrelenmiş (önerilir)"
+        "PGP ile şifrelenmiş (önerilen)"
       ],
       "Phone number": [
         "Telefon numarası"
@@ -4205,7 +4205,7 @@
         "Plus"
       ],
       "Points Balance": [
-        "Puan tutarı"
+        "Puan bakiyesi"
       ],
       "Port": [
         "Bağlantı noktası"
@@ -4241,7 +4241,7 @@
         "Herkese açık anahtar"
       ],
       "Rate us": [
-        "Bizi değerlendirin"
+        "Bizi değerlendir"
       ],
       "Receive immediate alerts if your personal information is leaked in a third-party data breach. You can monitor multiple email addresses or your own domain name.": [
         "Kişisel bilgileriniz üçüncü taraflardan yapılan veri sızıntılarında ortaya çıkarsa anında uyarı alın. Birden fazla e-posta adresini veya kendi etki alanı adınızı izleyebilirsiniz."
@@ -4256,7 +4256,7 @@
         "Reddit takma adı"
       ],
       "Regular expression": [
-        "Kurallı ifade"
+        "Düzenli ifade"
       ],
       "Relevant": [
         "İlgili"
@@ -4265,7 +4265,7 @@
         "Bağlantıyı kaldır"
       ],
       "Report a problem": [
-        "Sorun bildireceğim"
+        "Sorun bildirme"
       ],
       "Restore all items": [
         "Tüm ögeleri geri yükle"
@@ -4277,7 +4277,7 @@
         "Ödül programı"
       ],
       "Routing Number": [
-        "Şube kodu"
+        "Yöneltme numarası"
       ],
       "Scrollable content": [
         "Kaydırılabilir içerik"
@@ -4298,7 +4298,7 @@
         "Geçiş anahtarları ile güvenli oturum açın"
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions": [
-        "Milyonlarca kişi tarafından güvenilen uçtan uca şifrelemeyi kullanarak hesaplarınızı ${ PASS_APP_NAME } ile güvenli bir şekilde saklayın, paylaşın ve otomatik olarak oturum açın"
+        "Milyonlarca kişinin güvenilir bulduğu uçtan uca şifrelemeyi kullanarak hesaplarınızı ${ PASS_APP_NAME } ile güvenli bir şekilde saklayın, paylaşın ve hesaplarınıza otomatik olarak oturum açın."
       ],
       "Securely store, share and auto-login your accounts with ${ PASS_APP_NAME }, using end-to-end encryption trusted by millions.": [
         "Milyonlarca kişi tarafından güvenilen uçtan uca şifrelemeyi kullanarak hesaplarınızı ${ PASS_APP_NAME } ile güvenli bir şekilde saklayın, paylaşın ve otomatik olarak oturum açın."
@@ -4316,7 +4316,7 @@
         "Tohum ifadesi"
       ],
       "Select a date": [
-        "Tarih seç"
+        "Bir tarih seçin"
       ],
       "Select a domain": [
         "Bir etki alanı seçin"
@@ -4325,13 +4325,13 @@
         "Bir e-posta adresi seçin"
       ],
       "Select preferred language": [
-        "Kullanılacak dili seçin"
+        "Tercih edilen dili seçin"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
         "SimpleLogin takma adlarının içe aktarılacağı kasayı seçin"
       ],
       "Select theme": [
-        "Tema seçin"
+        "Tema seç"
       ],
       "Select your password manager": [
         "Parola yöneticinizi seçin"
@@ -4367,7 +4367,7 @@
         "Benimle paylaşılanlar"
       ],
       "Show website favicons": [
-        "Site simgeleri görüntülensin"
+        "Site simgelerini görüntüle"
       ],
       "Sign in faster with ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } ile daha hızlı oturum açın"
@@ -4397,7 +4397,7 @@
         "Şununla başlayan"
       ],
       "State or province": [
-        "İl ya da bölge"
+        "Eyalet ya da il"
       ],
       "Status": [
         "Durum"
@@ -4463,7 +4463,7 @@
         "Bugün"
       ],
       "Token name": [
-        "Kod adı"
+        "Belirteç adı"
       ],
       "Total imported items: ": [
         "Toplam içe aktarılan öge: "
@@ -4472,7 +4472,7 @@
         "Toplam öge: "
       ],
       "TOTP": [
-        "Tek kullanımlık parola"
+        "TOTP"
       ],
       "Trash": [
         "Çöp kutusu"
@@ -4484,10 +4484,10 @@
         "Tür"
       ],
       "Unknown": [
-        "Bilinmiyor"
+        "Bilinmeyen"
       ],
       "Unlimited": [
-        "Sınırsız"
+        "Unlimited"
       ],
       "Unlock premium features": [
         "Ücretli özelliklere erişin"
@@ -4517,7 +4517,7 @@
         "Adlandırılmamış SSH anahtarı"
       ],
       "Unnamed WiFi item": [
-        "Adlandırılmamış kablosuz ağ ögesi"
+        "Adlandırılmamış Wi-Fi ögesi"
       ],
       "Unspecified": [
         "Belirtilmemiş"
@@ -4532,7 +4532,7 @@
         "Adres genel arama karakteri modeli"
       ],
       "Use ${ PASS_APP_NAME } as SSH agent": [
-        "SSH aracısı olarak ${ PASS_APP_NAME } kullanın"
+        "SSH aracısı olarak ${ PASS_APP_NAME } kullan"
       ],
       "Use for AI agent": [
         "Yapay zeka aracısı için kullan"
@@ -4565,7 +4565,7 @@
         "Kasalar"
       ],
       "View details": [
-        "Bilgileri görüntüle"
+        "Ayrıntıları görüntüle"
       ],
       "View logs": [
         "Günlüğü görüntüle"
@@ -4577,7 +4577,7 @@
         "VPN hızı"
       ],
       "Vulnerable": [
-        "Çok zayıf"
+        "Savunmasız"
       ],
       "Wallet Name": [
         "Cüzdan adı"
@@ -4595,13 +4595,13 @@
         "Neler bulunuyor"
       ],
       "WiFi network": [
-        "Kablosuz ağ"
+        "Wi-Fi ağı"
       ],
       "Windows": [
         "Windows"
       ],
       "Work details": [
-        "İş bilgileri"
+        "İş ayrıntıları"
       ],
       "Work email": [
         "İş e-posta adresi"
@@ -4625,18 +4625,18 @@
         "Etki alanınız"
       ],
       "Your passwords. Everywhere.": [
-        "Parolalarınız yalnızca sizin. Her yerde."
+        "Parolalarınız. Her yerde."
       ],
       "ZIP": [
         "ZIP"
       ],
       "ZIP or Postal code": [
-        "Posta kodu"
+        "ZIP ya da posta kodu"
       ]
     },
     "Link": {
       "auto create rules ››": [
-        "kurallar otomatik oluşturulsun ››"
+        "otomatik oluşturma kuralları ››"
       ],
       "if your data is leaked": [
         "Verileriniz sızarsa"
@@ -4673,10 +4673,10 @@
         "Bu tam adres asla doldurulmasın"
       ],
       "Regular expression rule": [
-        "Kurallı ifade kuralı"
+        "Düzenli ifade kuralı"
       ],
       "Wildcard pattern matching rule": [
-        "Genel arama karakter modeli eşleştirme kuralı"
+        "Genel arama karakteri modeli eşleştirme kuralı"
       ],
       "You can drag and drop the selected item to another vault": [
         "Seçilmiş ögeyi sürükleyip başka bir kasaya bırakabilirsiniz",
@@ -4720,7 +4720,7 @@
     },
     "Notification": {
       "${ reason } has been disabled": [
-        "${ reason } kullanım dışı bırakıldı"
+        "${ reason } kapatıldı"
       ],
       "${ reason } has been enabled": [
         "${ reason } özelliği açıldı"
@@ -4766,7 +4766,7 @@
         "\"${ filename }\" içe aktarılamadı."
       ],
       "\"${ filename }\" is too large to upload. The maximum allowed size is (${ maxFileSizeInMB })": [
-        "\"${ filename }\" yüklemek için çok büyük. İzin verilen en büyük boyut (${ maxFileSizeInMB })"
+        "\"${ filename }\" yüklemek için çok büyük. İzin verilen en büyük boyut (${ maxFileSizeInMB })."
       ],
       "${ filesCount } file": [
         "${ filesCount } dosya",
@@ -4776,7 +4776,7 @@
         "Ek dosyalar"
       ],
       "Choose a file or drag it here": [
-        "Bir dosya seçin veya sürükleyip buraya bırakın"
+        "Bir dosya seç veya sürükleyip buraya bırak"
       ],
       "Delete ${ deleteFile.state.name }": [
         "${ deleteFile.state.name } dosyasını sil"
@@ -4809,16 +4809,16 @@
         "Ek dosyalar"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Açıldığında, dışa aktarma sırasında tüm dosyalarınız indirilir. Bu işlem, internet bağlantınızın hızına bağlı olarak biraz zaman alabilir."
+        "Açıldığında, dışa aktarma sırasında tüm dosyalarınız indirilir. Bu işlem, internet bağlantınıza bağlı olarak biraz zaman alabilir."
       ],
       "If your data contains file attachments, they will not be imported.": [
         "Verilerinizde ek dosyalar varsa, bunlar içe aktarılmaz."
       ],
       "Include file attachments": [
-        "Ek dosyalar katılsın"
+        "Ek dosyaları dahil et"
       ],
       "Not enough available storage space for the selected files.": [
-        "Seçilmiş dosyalar için yeterli depolama alanı yok."
+        "Seçilmiş dosyalar için yeterli kullanılabilir depolama alanı yok."
       ],
       "Once deleted, this file can still be recovered from the item's history.": [
         "Silindikten sonra, bu dosya ögenin geçmişinden kurtarılabilir kalır."
@@ -4827,7 +4827,7 @@
         "Dosyaları yüklemek için yeni pencere aç"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Dosyalarınız i̇ndirilirken lütfen sabırla bekleyin."
+        "Dosyalarınız indirilirken lütfen sabırla bekleyin."
       ],
       "Remove all files": [
         "Tüm dosyaları kaldır"
@@ -4845,7 +4845,7 @@
         "Dışa aktarılan ek dosyalar şifrelenmeyecek."
       ],
       "The file you are trying to import is empty": [
-        "İçe aktarmaya çalıştığınız dosya boş"
+        "İçe aktarmaya çalıştığınız dosya boş."
       ],
       "This feature is not supported in your plan. ${ upgradeLink }": [
         "Tarifeniz bu özelliği desteklemiyor. ${ upgradeLink }"
@@ -4860,18 +4860,18 @@
         "Toplam içe aktarılan dosya sayısı: "
       ],
       "Upgrade to support file attachments": [
-        "Ek dosyaları desteklemek için tarifenizi yükseltin"
+        "Ek dosyaları desteklemek için tarifeyi yükselt"
       ],
       "Upload files from your device.": [
         "Aygıtınızdan dosyalar yükleyin."
       ],
       "You can attach files to items for a better organization": [
-        "Daha iyi bir düzen için ögelere dosyalar ekleyebilirsiniz"
+        "Daha iyi bir düzen için ögelere dosyalar ekleyebilirsiniz."
       ]
     },
     "pass_upsell_2026: Action": {
       "Get ${ planName }": [
-        "${ planName } edinin"
+        "${ planName } edin"
       ]
     },
     "PassOnboardingOffer": {
@@ -4895,19 +4895,19 @@
         "Gizli yazı ekle"
       ],
       "Add note": [
-        "Not ekle"
+        "Not ekleyin"
       ],
       "Add password": [
-        "Parola ekle"
+        "Parola ekleyin"
       ],
       "Add private key": [
-        "Kişisel anahtar ekle"
+        "Kişisel anahtar ekleyin"
       ],
       "Add public key": [
-        "Herkese açık anahtar ekle"
+        "Herkese açık anahtar ekleyin"
       ],
       "Add SSID": [
-        "SSID ekle"
+        "SSID ekleyin"
       ],
       "Add text": [
         "Yazı ekle"
@@ -4979,13 +4979,13 @@
         "Silme işlemini onaylamak için yeniden \"${ name }\" yazın"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
-        "${ vaultName } içinde ${ pluralItemType } ara"
+        "${ vaultName } içinde ${ pluralItemType } arayın"
       ],
       "Search ${ pluralItemType } in all items": [
         "Tüm ögelerde ${ pluralItemType } ara"
       ],
       "Search in ${ vaultName }": [
-        "${ vaultName } içinde ara"
+        "${ vaultName } içinde arayın"
       ],
       "Search in all items": [
         "Tüm ögelerde ara"
@@ -4994,7 +4994,7 @@
         "Çöp kutusunda ara"
       ],
       "Select a suffix": [
-        "Bir son ek yazın"
+        "Bir son ek seçin"
       ],
       "Select option": [
         "Seçenek seçin"
@@ -5006,12 +5006,12 @@
         "Adsız"
       ],
       "Used on ${ url }": [
-        "${ url } üzerinde kullanılmış"
+        "${ url } üzerinde kullanıldı."
       ]
     },
     "Result": {
       "Enter a URL to check if it matches the current rule": [
-        "Geçerli kural ile eşleşip eşleşmediğini denetlemek için bir adres yazın"
+        "Geçerli kural ile eşleşip eşleşmediğini denetlemek için bir adres yazın."
       ],
       "This URL will be blocked from autofill": [
         "Bu adres otomatik doldurmada engellenecek"
@@ -5020,10 +5020,10 @@
         "Bu adres otomatik doldurmada engellenmeyecek"
       ],
       "URL doesn't match the rule": [
-        "Adres kural ile eşleşmiyor"
+        "Adres kural ile eşleşmiyor."
       ],
       "URL matches the rule": [
-        "Adres kural ile eşleşiyor"
+        "Adres kural ile eşleşiyor."
       ]
     },
     "Security Center - Info": {
@@ -5031,7 +5031,7 @@
         "${ name } ve ${ remainingCount } diğer olası veri sızıntısı bulundu. Ayrıntıları görüntülemek için ${ DARK_WEB_MONITORING_NAME } özelliğini açın. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "${ name } ve 1 diğer olası veri sızıntısı bulundu. Ayrıntıları görüntülemek için ${ DARK_WEB_MONITORING_NAME } özelliğini açın. ${ link }"
+        "${ name } ve 1 başka olası sızıntı bulundu. Ayrıntıları görüntülemek için ${ DARK_WEB_MONITORING_NAME } özelliğini açın. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "Olası ${ name } veri sızıntısı bulundu. Ayrıntıları görüntülemek için ${ DARK_WEB_MONITORING_NAME } özelliğini açın. ${ link }"
@@ -5042,13 +5042,13 @@
     },
     "sso": {
       "Approve or deny it now": [
-        "Şimdi izin verin ya da vermeyin"
+        "Şimdi onaylayın ya da reddedin"
       ],
       "Enter the confirmation code we sent on your other device.": [
         "Diğer aygıtınıza gönderdiğimiz doğrulama kodunu yazın."
       ],
       "If you didn't make this request, cancel it now.": [
-        "Böyle bir istekte bulunmadıysanız iptal edin."
+        "Böyle bir istekte bulunmadıysanız şimdi iptal edin."
       ],
       "Invalid confirmation code": [
         "Doğrulama kodu geçersiz"
@@ -5057,13 +5057,13 @@
         "Hayır, ben değildim"
       ],
       "Sign-in confirmed": [
-        "Oturum açmaya izin verildi"
+        "Oturum açma onaylandı"
       ],
       "Sign-in failed": [
         "Oturum açılamadı"
       ],
       "Sign-in rejected": [
-        "Oturum açmaya izin verilmedi"
+        "Oturum açma reddedildi"
       ],
       "Sign-in rejection failure": [
         "Oturum açma reddi sorunu"
@@ -5089,7 +5089,7 @@
         "Kullanıma alınması bekleniyor"
       ],
       "Pending admin activation": [
-        "Yönetici tarafından kullanıma alınması gerekiyor"
+        "Yönetici etkinleştirmesi bekleniyor"
       ],
       "Rejected": [
         "İzin verilmedi"
@@ -5109,7 +5109,7 @@
         "Aracı"
       ],
       "Expired": [
-        "Süresi dolmuş"
+        "Süresi geçmiş"
       ],
       "Expiring soon": [
         "Geçerlilik süresi yakında dolacak"
@@ -5117,13 +5117,13 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Takma adların eşitlenmesi açıldı. SimpleLogin takma adlarının eşitlenmesi biraz zaman alabilir"
+        "Takma adların eşitlenmesi açıldı. SimpleLogin takma adlarının eşitlenmesi biraz zaman alabilir."
       ],
       "Catch-all setting successfully disabled": [
-        "Tümünü toplama ayarı kullanımdan kaldırıldı"
+        "Tümünü yakalayan ayar kapatıldı"
       ],
       "Catch-all setting successfully enabled": [
-        "Tümünü toplama ayarı kullanıma alındı"
+        "Tümünü yakalayan ayar kullanıma alındı."
       ],
       "Contact successfully blocked": [
         "Kişi engellendi"
@@ -5153,7 +5153,7 @@
         "Etki alanı silindi"
       ],
       "Domain successfully verified. Your domain can start receiving emails and creating aliases": [
-        "Etki alanı doğrulandı. Etki alanınızla e-posta almaya ve takma adlar oluşturmaya başlayabilirsiniz"
+        "Etki alanı doğrulandı. Etki alanınızla e-posta almaya ve takma adlar oluşturmaya başlayabilirsiniz."
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
         "Ögelerde ${ share.targetMaxMembers } taneden fazla kullanıcı bulunamaz.",
@@ -5185,10 +5185,10 @@
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
         "Kasalarda ${ targetMaxMembers } taneden fazla kullanıcı bulunamaz.",
-        "Kasalarda ${ targetMaxMembers } taneden fazla kullanıcı bulunamaz"
+        "Kasalarda ${ targetMaxMembers } taneden fazla kullanıcı bulunamaz."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "Doğrulama e-postası gönderildi. Lütfen e-posta kutusunu doğrulamak için gelen kutunuza bakın"
+        "Doğrulama e-postası gönderildi. Lütfen e-posta kutusunu doğrulamak için gelen kutunuza bakın."
       ]
     },
     "Theme": {
@@ -5204,12 +5204,12 @@
     },
     "Time unit for duration; displayed in the time picker": {
       "${ hours } h": [
-        "${ hours } s",
-        "${ hours } s"
+        "${ hours } sa",
+        "${ hours } sa"
       ],
       "${ hoursInt }.5 h": [
-        "${ hoursInt }.5 s",
-        "${ hoursInt }.5 s"
+        "${ hoursInt },5 sa",
+        "${ hoursInt },5 sa"
       ],
       "${ minutes } min": [
         "${ minutes } dk",
@@ -5283,19 +5283,19 @@
         "Otomatik/anında takma ad"
       ],
       "Auto-lock update": [
-        "Ootmatik kilitleme güncellemesi"
+        "Otomatik kilitleme güncellemesi"
       ],
       "Blocked addresses": [
         "Engellenmiş adresler"
       ],
       "Breach detected": [
-        "Veri sızıntısı bulundu"
+        "Ele geçirilme bulundu"
       ],
       "Breaches": [
-        "Veri sızıntıları"
+        "Ele geçirilmeler"
       ],
       "Breaches detected for": [
-        "Şunun için veri sızıntıları bulundu"
+        "Şunun için ele geçirilmeler bulundu"
       ],
       "Browser permission required": [
         "Tarayıcı izni verilmesi gerekiyor"
@@ -5325,7 +5325,7 @@
         "Kimliği onayla"
       ],
       "Confirm PIN code": [
-        "PIN kodu onayı"
+        "PIN kodunu onayla"
       ],
       "Confirm your email": [
         "E-posta adresinizi onaylayın"
@@ -5334,7 +5334,7 @@
         "Kişiler"
       ],
       "Continue in your browser": [
-        "Tarayıcınızdan ilerleyin"
+        "Tarayıcınızda devam edin"
       ],
       "Create a vault": [
         "Bir kasa oluşturun"
@@ -5389,7 +5389,7 @@
         "Etki alanını sil"
       ],
       "Delete folder \"${ name }\"?": [
-        "\"${ name }\" klasörü silinsin mi??"
+        "\"${ name }\" klasörü silinsin mi?"
       ],
       "Delete mailbox": [
         "E-posta kutusunu sil"
@@ -5404,7 +5404,7 @@
         "Biliyor muydunuz?"
       ],
       "Discard changes?": [
-        "Değişiklikler silinsin mi?"
+        "Değişiklikler yok sayılsın mı?"
       ],
       "DKIM (Optional)": [
         "DKIM (isteğe bağlı)"
@@ -5422,7 +5422,7 @@
         "Şifrelenmiş içe aktarma"
       ],
       "Enjoying ${ PASS_APP_NAME }?": [
-        "${ PASS_APP_NAME } hoşunuza gitti mi?"
+        "${ PASS_APP_NAME } hoşunuza gidiyor mu?"
       ],
       "Enter coupon code": [
         "Kupon kodunu yazın"
@@ -5443,19 +5443,19 @@
         "İkinci parolanızı yazın"
       ],
       "Excluded items": [
-        "Katılmayan ögeler"
+        "Hariç tutulan ögeler"
       ],
       "Folder options": [
         "Klasör ayarları"
       ],
       "Get mobile and desktop apps": [
-        "Mobil ve bilgisayar uygulamalarını edinin"
+        "Mobil ve masaüstü uygulamalarını edinin"
       ],
       "Get mobile apps": [
         "Mobil uygulamaları edinin"
       ],
       "Get Started": [
-        "Başlayalım"
+        "Başlayın"
       ],
       "Hidden vaults": [
         "Gizli kasalar"
@@ -5470,7 +5470,7 @@
         "İçe aktarma - ${ date }"
       ],
       "Import to vault(s)": [
-        "Kasaların içine aktar"
+        "Kasalara içe aktar"
       ],
       "Import your data": [
         "Verinizi içe aktarın"
@@ -5485,7 +5485,7 @@
         "Veri sızıntısında açığa çıkan bilgiler"
       ],
       "Install extension": [
-        "Eklentiyi kur"
+        "Eklentiyi kurun"
       ],
       "Item": [
         "Öge"
@@ -5509,10 +5509,10 @@
         "Kasayı bırakmak istiyor musunuz?"
       ],
       "Loading breaches...": [
-        "Veri sızıntıları yükleniyor..."
+        "Ele geçirilmeler yükleniyor..."
       ],
       "Low disk space": [
-        "Boş disk alanı azaldı"
+        "Boş disk alanı az"
       ],
       "Mailbox": [
         "E-posta kutusu"
@@ -5533,7 +5533,7 @@
         "Mini takvim"
       ],
       "Missing 2FA": [
-        "İki adımlı kimlik doğrulama eksik"
+        "İki adımlı doğrulama eksik"
       ],
       "Modified": [
         "Değiştirilme"
@@ -5546,11 +5546,11 @@
         "${ count } ögeyi ${ target } konumuna taşı"
       ],
       "Move ${ trashedItemsCount } item to trash?": [
-        "${ trashedItemsCount } öge çöpe atılsın mı?",
-        "${ trashedItemsCount } öge çöpe atılsın mı?"
+        "${ trashedItemsCount } öge çöp kutusuna taşınsın mı?",
+        "${ trashedItemsCount } öge çöp kutusuna taşınsın mı?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Tüm ögeler \"${ target }\" kasasına taşınsın mı?"
+        "Tüm ögeler \"${ target }\" konumuna taşınsın mı?"
       ],
       "Move all items?": [
         "Tüm ögeler taşınsın mı?"
@@ -5571,7 +5571,7 @@
         "Açığa çıkmış bir parola yok"
       ],
       "No excluded items": [
-        "Katılmayan bir öge yok"
+        "Hariç tutulan bir öge yok"
       ],
       "No inactive 2FAs": [
         "İki adımlı doğrulama kapalı olan yok"
@@ -5613,16 +5613,16 @@
         "Parola sağlığı"
       ],
       "Pause monitoring?": [
-        "İzleme durdurulsun mu?"
+        "İzleme duraklatılsın mı?"
       ],
       "Pay once, access forever.": [
         "Bir kere ödeyin, ömür boyu kullanın."
       ],
       "Pending access confirmation": [
-        "Bekleyen erişme izni onayı"
+        "Bekleyen erişim onayı"
       ],
       "Pending access to the shared data": [
-        "Paylaşılmış verilere erişilmesi bekleniyor"
+        "Paylaşılmış verilere erişim bekleniyor"
       ],
       "Perform autotype?": [
         "Otomatik doldurulsun mu?"
@@ -5634,8 +5634,8 @@
         "Sabitlenmiş (${ items.length })"
       ],
       "Please note that once deleted, the alias can't be restored.": [
-        "Takma adın silindikten sonra geri alınamayacağını unutmayın",
-        "Takma adın silindikten sonra geri alınamayacağını unutmayın"
+        "Takma adın silindikten sonra geri alınamayacağını unutmayın.",
+        "Takma adların silindikten sonra geri alınamayacağını unutmayın."
       ],
       "Previous": [
         "Önceki"
@@ -5662,10 +5662,10 @@
         "Klasörü yeniden adlandır"
       ],
       "Reset history for this item?": [
-        "Bu ögenin geçmişini silmek istiyor musunuz?"
+        "Bu ögenin geçmişini sıfırlamak istiyor musunuz?"
       ],
       "Resolved breaches": [
-        "Çözümlenmiş veri sızıntıları"
+        "Çözümlenmiş ele geçirilmeler"
       ],
       "Restore this version?": [
         "Bu sürüm geri yüklensin mi?"
@@ -5684,7 +5684,7 @@
         "Yeniden kullanılmış parolalar"
       ],
       "Review and share": [
-        "Gözden geçirip paylaş"
+        "Gözden geçirip paylaşın"
       ],
       "Screenshot of OpenSSH service on Windows": [
         "Windows üzerinde OpenSSH hizmetinin ekran görüntüsü"
@@ -5702,19 +5702,19 @@
         "Ek parolayı ayarla"
       ],
       "Set up 2FA for better security": [
-        "Daha iyi güvenlik için iki adımlı doğrulamayı açın"
+        "Daha iyi güvenlik için iki adımlı doğrulamayı ayarlayın"
       ],
       "Set up 2FA for more security": [
-        "Güvenliği artırmak için iki adımlı doğrulamayı açın"
+        "Güvenliği artırmak için iki adımlı doğrulamayı ayarlayın"
       ],
       "Set up offline access": [
-        "Çevrimdışı erişimi ayarla"
+        "Çevrim dışı erişimi ayarla"
       ],
       "Settings": [
         "Ayarlar"
       ],
       "Setup ${ PASS_APP_NAME } SSH Agent": [
-        "${ PASS_APP_NAME } SSH aracısını kur"
+        "${ PASS_APP_NAME } SSH aracısı kurulumu"
       ],
       "Share vaults with your team": [
         "Kasaları ekibinizle paylaşın"
@@ -5735,7 +5735,7 @@
         "Oturumunuz açılıyor"
       ],
       "Something went wrong": [
-        "Bir sorun çıktı"
+        "Bir sorun oluştu."
       ],
       "SPF (Optional)": [
         "SPF (isteğe bağlı)"
@@ -5762,7 +5762,7 @@
         "Takma adlarınızı SimpleLogin ile eşitleyin"
       ],
       "Test a URL against this rule": [
-        "Bir adresin bu kurala göre durumuna bak"
+        "Bir adresi bu kurala göre test edin"
       ],
       "Transfer ownership": [
         "Sahipliği aktar"
@@ -5780,7 +5780,7 @@
         "Doğrulanmamış"
       ],
       "Update available": [
-        "Güncelleme yayınlanmış"
+        "Güncelleme mevcut"
       ],
       "Upgrade to check for compromised passwords": [
         "Açığa çıkmış parolaları kontrol etmek için tarifenizi yükseltin"
@@ -5813,7 +5813,7 @@
         "Ayrıntılı bilgi almak ister misiniz?"
       ],
       "Weak password": [
-        "Parola zayıf"
+        "Zayıf parola"
       ],
       "Weak passwords": [
         "Zayıf parolalar"
@@ -5831,7 +5831,7 @@
         "${ PASS_SHORT_APP_NAME } notu ile SimpleLogin notu arasındaki fark nedir?"
       ],
       "You don't have any vaults": [
-        "Henüz bir kasanız yok"
+        "Hiçbir kasanız yok"
       ],
       "Your ${ planName } subscription will end on ${ endDate }": [
         "${ planName } aboneliğiniz ${ endDate } tarihinde sona erecek"
@@ -5858,7 +5858,7 @@
     },
     "Title_cloned_item": {
       "copy": [
-        "kopyala"
+        "kopya"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5868,7 +5868,7 @@
     },
     "Tooltip": {
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmez."
+        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Şifrelenmiş parolalar, şifreleri çözülmediği sürece açığa çıksalar bile güvende kalırlar."
@@ -5876,12 +5876,12 @@
     },
     "Upsell": {
       "Get ${ planName }": [
-        "${ planName } tarifesini edinin"
+        "${ planName } tarifesini al"
       ]
     },
     "Validation": {
       "Domain URL is invalid": [
-        "Etki alanı adresi geçersiz"
+        "Etki alanı adresi geçersiz."
       ],
       "Duplicated URL": [
         "Çift adres"
@@ -5890,11 +5890,11 @@
         "Alan adının yazılması zorunludur"
       ],
       "OTP secret or URI is invalid": [
-        "Tek kullanımlık parola kodu ya da adresi geçersiz"
+        "OTP gizli anahtarı ya da URI'si geçersiz."
       ],
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
       ],
       "Section name cannot be empty": [
         "Bölüm adı boş olamaz"
@@ -5921,23 +5921,23 @@
     },
     "Warning": {
       "${ BRAND_NAME } password is required": [
-        "${ BRAND_NAME } parolası gereklidir"
+        "${ BRAND_NAME } parolası gereklidir."
       ],
       "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
-        "Olabilecek en fazla içe içe düzeye ulaşıldığı için ${ count } klasör üst klasörü ile birleştirildi.",
-        "Olabilecek en fazla içe içe düzeye ulaşıldığı için ${ count } klasör üst klasörü ile birleştirildi."
+        "En fazla iç içe düzeye ulaşıldığı için ${ count } klasör üst klasörüne birleştirildi.",
+        "En fazla iç içe düzeye ulaşıldığı için ${ count } klasör üst klasörüne birleştirildi."
       ],
       "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
-        "Üst klasörü en fazla alt klasör sayısına ulaştığından ${ count } klasör içe aktarılmadı. Ögeleri kullanılabilecek en yakın klasör içine aktarıldı.",
-        "Üst klasörü en fazla alt klasör sayısına ulaştığından ${ count } klasör içe aktarılmadı. Ögeleri kullanılabilecek en yakın klasör içine aktarıldı."
+        "Üst klasörün en fazla alt klasör sayısına ulaştığından ${ count } klasör içe aktarılmadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı.",
+        "Üst klasörün en fazla alt klasör sayısına ulaştığından ${ count } klasör içe aktarılmadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı."
       ],
       "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
-        "Bu kasa klasör sayısı sınırına ulaştığından ${ count } klasör içe aktarılmadı. Ögeleri kullanılabilecek en yakın klasör içine aktarıldı.",
-        "Bu kasa klasör sayısı sınırına ulaştığından ${ count } klasör içe aktarılmadı. Ögeleri kullanılabilecek en yakın klasör içine aktarıldı."
+        "Bu kasa klasör sayısı sınırına ulaştığından ${ count } klasör içe aktarılmadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı.",
+        "Bu kasa klasör sayısı sınırına ulaştığından ${ count } klasör içe aktarılmadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı."
       ],
       "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
-        "${ failed } klasör oluşturulamadı. Ögeleri en yakın klasör içine aktarıldı.",
-        "${ failed } klasör oluşturulamadı. Ögeleri en yakın klasör içine aktarıldı."
+        "${ failed } klasör oluşturulamadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı.",
+        "${ failed } klasör oluşturulamadı. Ögeler kullanılabilecek en yakın klasör içine aktarıldı."
       ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong } güçlü bir denetim sağlar, ancak tek bir hata bile otomatik doldurma özelliğinin sahte veya kimlik avı amaçlı siteler ile eşleşmesine ve bu verilerin doldurulmasına neden olabilir."
@@ -5946,10 +5946,10 @@
         "${ PASS_SHORT_APP_NAME } çevrim dışı kipi kapatıldı."
       ],
       "2 consecutive dots are not allowed": [
-        "Arka arka 2 nokta yazılamaz"
+        "Arka arkaya 2 nokta yazılamaz."
       ],
       "A description of the problem is required": [
-        "Sorunun açıklamasının yazılması zorunludur"
+        "Sorunun açıklamasının yazılması zorunludur."
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
         "Erişim kodu oluşturuldu ancak bazı kasa izinleri uygulanamadı. Yeniden denemek için kasa erişimi yönetimini kullanın."
@@ -5964,17 +5964,17 @@
         "Bu klasördeki tüm ögeler alt klasörleri ile silinecek. Bu işlem geri alınamaz."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
-        "Çöpe attığınız tüm ögeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+        "Çöp kutusundaki tüm ögeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
       ],
       "An error occurred while exporting your data": [
-        "Verileriniz dışa aktarılırken bir sorun çıktı"
+        "Verileriniz dışa aktarılırken bir hata oluştu"
       ],
       "An error occurred while importing your data.": [
-        "Verileriniz içe aktarılırken bir sorun çıktı."
+        "Verileriniz içe aktarılırken bir hata oluştu."
       ],
       "Are you sure you want to move ${ trashedItemsCount } item to trash?": [
-        "${ trashedItemsCount } ögeyi çöpe atmak istediğinize emin misiniz?",
-        "${ trashedItemsCount } ögeyi çöpe atmak istediğinize emin misiniz?"
+        "${ trashedItemsCount } ögeyi çöp kutusuna taşımak istediğinize emin misiniz?",
+        "${ trashedItemsCount } ögeyi çöp kutusuna taşımak istediğinize emin misiniz?"
       ],
       "Are you sure you want to permanently delete ${ deletedItemsCount } item?": [
         "${ deletedItemsCount } ögeyi kalıcı olarak silmek istediğinize emin misiniz?",
@@ -5987,10 +5987,10 @@
         "En az bir e-posta adresi gereklidir"
       ],
       "Cannot contain a dot at the beginning": [
-        "Başlangıçta nokta bulunamaz"
+        "Başlangıçta nokta bulunamaz."
       ],
       "Cannot contain a dot at the end": [
-        "Sonda nokta bulunamaz"
+        "Sonda nokta bulunamaz."
       ],
       "Cannot retrieve mailboxes for this alias right now": [
         "Bu takma adın e-posta kutuları şu anda alınamadı"
@@ -6005,7 +6005,7 @@
         "Şu adreslere davetler gönderilemedi:"
       ],
       "Coupon cannot be empty": [
-        "Kupon kodu boş olamaz"
+        "Kupon kodu boş olamaz."
       ],
       "Coupon could not be applied.": [
         "Kupon kodu uygulanamadı."
@@ -6035,7 +6035,7 @@
         "Ek parola boş olamaz"
       ],
       "Extra password is required": [
-        "Ek parolanın yazılması zorunludur"
+        "Ek parolanın yazılması zorunludur."
       ],
       "Extra password should have at least 8 characters": [
         "Ek parola en az 8 karakter uzunluğunda olmalıdır"
@@ -6044,16 +6044,16 @@
         "Otomatik olarak doldurulamadı. Lütfen ${ PASS_APP_NAME } uygulamasına gerekli izinlerin verildiğinden emin olun ve yeniden deneyin (${ error })."
       ],
       "Failed to load breaches.": [
-        "Veri sızıntıları yüklenemedi."
+        "Ele geçirilmeler yüklenemedi."
       ],
       "Folder name is required": [
-        "Klasör adının yazılması zorunludur"
+        "Klasör adının yazılması zorunludur."
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
-        "Kopyalanan parola ve verilerin otomatik olarak temizlenmesi için panoya erişme izni verin."
+        "Kopyalanan parola ve verilerin otomatik olarak temizlenmesini açmak için panoya erişim izni verin."
       ],
       "Identity could not be confirmed": [
-        "Kimlik doğrulanamadı"
+        "Kimlik onaylanamadı"
       ],
       "Invalid alias prefix": [
         "Takma ad ön eki geçersiz"
@@ -6081,10 +6081,10 @@
         "Takma ad son eki eksik"
       ],
       "Move to trash": [
-        "Çöpe at"
+        "Çöp kutusuna taşı"
       ],
       "Moving the folder here would exceed the maximum folder nesting level": [
-        "Klasörü buraya taşımak, alt alta olabilecek en fazla klasör sayısını aşacak"
+        "Klasörü buraya taşımak, en fazla klasör iç içe geçme düzeyini aşacak."
       ],
       "No items": [
         "Herhangi bir öge yok"
@@ -6096,10 +6096,10 @@
         "Eşleşen bir öge bulunamadı"
       ],
       "No password manager selected": [
-        "Herhangi bir parola yöneticisi seçilmemiş"
+        "Hiçbir parola yöneticisi seçilmedi."
       ],
       "No QR code found. Make sure it is visible on the page and try again.": [
-        "Karekod bulunamadı. Kodun sayfada görünür durumda olduğundan emin olun ve tekrar deneyin."
+        "Herhangi bir kare kod bulunamadı. Sayfada göründüğünden emin olun ve yeniden deneyin."
       ],
       "No results": [
         "Herhangi bir sonuç bulunamadı"
@@ -6120,25 +6120,25 @@
         "Yalnızca küçük harfler, rakamlar, nokta, tire ve alt çizgi karakterleri kullanılabilir"
       ],
       "Passphrase is required": [
-        "Parola ifadesinin yazılması zorunludur"
+        "Parola zorunludur."
       ],
       "Passwords do not match": [
-        "Parola ile onayı aynı değil"
+        "Parola ile onayı aynı değil."
       ],
       "Please check that the extension is properly installed and enabled": [
         "Lütfen eklentinin düzgün olarak kurulduğundan ve etkin olduğundan emin olun"
       ],
       "Please contact us to investigate the issue": [
-        "Sorunu araştırmamız için lütfen bizimle görüşün"
+        "Sorunu araştırmamız için lütfen bizimle görüşün."
       ],
       "Please note that once deleted, aliases can't be restored": [
-        "Takma adların silindikten sonra geri alınamayacağını unutmayın"
+        "Takma adların silindikten sonra geri alınamayacağını unutmayın."
       ],
       "Please update the extension to its latest version": [
         "Lütfen eklentiyi son sürümüne güncelleyin"
       ],
       "Please verify your email address in order to use email aliases": [
-        "Lütfen e-posta takma adlarını kullanabilmek için e-posta adresinizi doğrulayın"
+        "Lütfen e-posta takma adlarını kullanabilmek için e-posta adresinizi doğrulayın."
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
         "Ek parolanızı kaldırdığınızda tüm aygıtlarınızdaki oturumlar kapatılır."
@@ -6153,19 +6153,19 @@
         "Bazı ögeler şu anda paylaşılıyor. Başka bir kasaya taşırsanız diğer kullanıcıların erişimi kaldırılacak."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
-        "${ PASS_APP_NAME } başlatılırken bir sorun çıktı. Lütfen eklentiyi yenilemeyi ya da yeniden yüklemeyi deneyin"
+        "${ PASS_APP_NAME } başlatılırken bir sorun oluştu. Lütfen eklentiyi yenilemeyi ya da yeniden yüklemeyi deneyin."
       ],
       "SSH agent requires using SSH keys, which is not available in your plan.": [
         "SSH aracısı için tarifenizde bulunmayan SSH anahtarları özelliği gerekir."
       ],
       "The alias prefix cannot be longer than 40 characters": [
-        "Takma ad ön ekiniz 40 karakterden uzun olamaz"
+        "Takma ad ön eki 40 karakterden uzun olamaz."
       ],
       "This alias \"${ aliasEmail }\" is currently used in the login \"${ relatedLoginName }\".": [
         "\"${ aliasEmail }\" takma adı şu anda \"${ relatedLoginName }\" oturumu açmak için kullanılıyor."
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "Bu e-posta adresi artık veri sızıntıları için izlenmeyecek."
+        "Bu e-posta adresi artık veri ele geçirilmeleri için izlenmeyecek."
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
         "Bu öge \"${ neverModeDescriptionStrong }\" nedeniyle otomatik doldurma için önerilemez. Bu ögenin otomatik olarak doldurulmasını istiyorsanız başka bir adres ekleyin."
@@ -6177,7 +6177,7 @@
         "Bu öge şu anda paylaşılıyor. Başka bir kasaya taşırsanız diğer kullanıcıların erişimi kaldırılacak."
       ],
       "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
-        "Bu karekod 2FA kodu değil. 2FA kurulum için karekodun bulunduğu sayfayı açın ve tekrar deneyin."
+        "Bu kare kod bir iki adımlı doğrulama kodu değil. İki adımlı doğrulama kurulum kare kodunuzun bulunduğu sayfayı açıp yeniden deneyin."
       ],
       "Title is required": [
         "Başlığın yazılması zorunludur"
@@ -6186,7 +6186,7 @@
         "Çok fazla deneme yapıldı"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "Bu kasanın sahipliğini ${ email } kişisine aktarmak istediğinize emin misiniz?"
+        "Bu kasanın sahipliği ${ email } kişisine aktarılsın mı?"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
         "${ PASS_APP_NAME } oturumu açılamadı. ${ additionalMessage }"
@@ -6216,13 +6216,13 @@
         "Bu kasada olabilecek en fazla kullanıcı sayısı sınırına ulaştınız. ${ upgradeLink }"
       ],
       "You have reached the limit of vaults you can have in your plan.": [
-        "Tarifenizle oluşturabileceğiniz en fazla kasa sayısı sınırına ulaştınız."
+        "Tarifenizde sahip olabileceğiniz en fazla kasa sayısı sınırına ulaştınız."
       ],
       "You have unsaved changes.": [
         "Kaydedilmemiş değişiklikleriniz var."
       ],
       "You must select at least one mailbox": [
-        "En az bir e-posta kutusu seçmelisiniz"
+        "En az bir e-posta kutusu seçmelisiniz."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "Bu ögeye ve ayrıntılarına erişiminizi kaybedeceksiniz. İlerlemek istiyor musunuz?"
@@ -6231,40 +6231,40 @@
         "Bu kasaya artık erişemeyeceksiniz. Yeniden katılabilmek için yeni bir davet almanız gerekecek."
       ],
       "You've reached the maximum folder nesting level": [
-        "Alt alta açılabilecek en fazla klasör düzeyine ulaştınız"
+        "İç içe geçebilecek en fazla klasör düzeyine ulaştınız."
       ],
       "You've reached the maximum number of folders at this level": [
         "Bu düzey için en fazla klasör sayısına ulaştınız"
       ],
       "You've reached the maximum number of folders for this vault": [
-        "Bu kasada olabilecek en fazla klasör sayısına ulaştınız"
+        "Bu kasada olabilecek en fazla klasör sayısına ulaştınız."
       ],
       "Your administrator needs to create a vault for you before you can create items": [
-        "Ögeler ekleyebilmeniz için önce yöneticiniz sizin için bir kasa oluşturmalıdır"
+        "Ögeler ekleyebilmeniz için önce yöneticiniz bir kasa oluşturmalıdır."
       ],
       "Your organization does not allow creating a vault": [
-        "Kuruluşunuz kasa oluşturmanıza izin vermiyor"
+        "Kuruluşunuz kasa oluşturmanıza izin vermiyor."
       ],
       "Your organization does not allow sharing individual items": [
-        "Kuruluşunuz tekil ögelerin paylaşılmasına izin vermiyor"
+        "Kuruluşunuz tekil ögelerin paylaşılmasına izin vermiyor."
       ],
       "Your session could not be authorized.": [
-        "Oturumunuza yetki verilemedi."
+        "Oturumunuz yetkilendirilemedi."
       ],
       "Your session could not be resumed.": [
-        "Oturumunuz sürdürülemiyor."
+        "Oturumunuz sürdürülemedi."
       ],
       "Your session is inactive.": [
         "Oturumunuz etkin değil."
       ],
       "Your session was locked.": [
-        "Oturumunuz kilitlenmiş."
+        "Oturumunuz kilitlendi."
       ],
       "Your subscription does not allow you to create more vaults.": [
-        "Abonelik tarifeniz daha fazla kasa oluşturmanıza izin vermiyor."
+        "Aboneliğiniz daha fazla kasa oluşturmanıza izin vermiyor."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "Abonelik tarifeniz birden fazla kasa oluşturmanıza izin vermiyor. Tüm ögeler ilk kasanıza aktarılacak. İçe aktarımda birden fazla kasa kullanabilmek için abonelik tarifenizi yükseltin."
+        "Aboneliğiniz birden fazla kasa oluşturmanıza izin vermiyor. Tüm ögeler ilk kasanıza içe aktarılacak. İçe aktarımda birden fazla kasa kullanabilmek için aboneliğinizi yükseltin."
       ]
     }
   }

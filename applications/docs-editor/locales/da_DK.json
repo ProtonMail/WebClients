@@ -54,7 +54,7 @@
         "Punktopstillet liste"
       ],
       "Cancel": [
-        "Annullér"
+        "Annuller"
       ],
       "Center align": [
         "Juster i midten"
@@ -111,16 +111,16 @@
         "Slet tråd"
       ],
       "Dismiss notification": [
-        "Luk notifikation"
+        "Afvis notifikation"
       ],
       "Divider": [
-        "Adskillelsestegn"
+        "Skillelinje"
       ],
       "Duplicate": [
         "Duplikér"
       ],
       "Edit": [
-        "Redigér"
+        "Rediger"
       ],
       "Edit link": [
         "Rediger link"
@@ -171,7 +171,7 @@
         "Kursiv"
       ],
       "Justify align": [
-        "Begrund justering"
+        "Blokjuster"
       ],
       "Left align": [
         "Juster til venstre"
@@ -186,7 +186,7 @@
         "Nummereret liste"
       ],
       "OK": [
-        "Ok"
+        "OK"
       ],
       "Open outline": [
         "Åbn indholdsfortegnelse"
@@ -201,7 +201,7 @@
         "Sideskift"
       ],
       "Quote": [
-        "Anførselstegn"
+        "Citat"
       ],
       "Re-open": [
         "Åbn igen"
@@ -210,7 +210,7 @@
         "Åbn tråden igen"
       ],
       "Redo": [
-        "Om igen"
+        "Gentag"
       ],
       "Refresh the page": [
         "Opdater siden"
@@ -222,7 +222,7 @@
         "Svar"
       ],
       "Resolve": [
-        "Afklar"
+        "Løs"
       ],
       "Right align": [
         "Juster til højre"
@@ -237,7 +237,7 @@
         "Vis tråd"
       ],
       "Signature could not be verified": [
-        "Signatur kunne ikke bekræftes"
+        "Signaturen kunne ikke bekræftes."
       ],
       "Strike-through": [
         "Gennemstreget"
@@ -265,6 +265,9 @@
       "carrot": [
         "gulerod"
       ],
+      "default": [
+        "Standard"
+      ],
       "gray": [
         "grå"
       ],
@@ -272,7 +275,7 @@
         "oliven"
       ],
       "pacific": [
-        "stillehav"
+        "Stillehavet"
       ],
       "pink": [
         "pink"
@@ -334,7 +337,7 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Der opstod en fejl under indlæsning af dokumentet. For at forhindre beskadigelse af dokumentet er editoren låst. Genindlæs siden og prøv igen. Hvis fejlen fortsætter, skal du åbne Versionshistorik i menuen for at forsøge at gendanne dit dokument til en tidligere version."
+        "Der opstod en fejl under indlæsning af dokumentet. For at forhindre beskadigelse af dokumentet er editoren låst. Genindlæs siden og prøv igen. Hvis fejlen fortsætter, skal du åbne Versionshistorik i menuen for at forsøge at genoprette dit dokument til en tidligere version."
       ],
       "Could not load emoji. Close the picker and try again.": [
         "Kunne ikke indlæse emojien. Luk vælgeren og prøv igen."
@@ -346,36 +349,36 @@
         "Dokumentet kunne ikke importeres, da filformatet ikke understøttes."
       ],
       "Failed to import HTML due to unknown error.": [
-        "Kunne ikke importere HTML pga. ukendt fejl."
+        "Kunne ikke importere HTML på grund af en ukendt fejl."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "Kunne ikke importere Markdown pga. ukendt fejl."
+        "Kunne ikke importere Markdown på grund af en ukendt fejl."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
         "Kunne ikke importere OpenDocument-filen på grund af en ukendt fejl."
       ],
       "Failed to import Word document due to unknown error.": [
-        "Kunne ikke importere Word-dokument pga. ukendt fejl."
+        "Kunne ikke importere Word-dokument på grund af en ukendt fejl."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Kunne ikke starte redigeringsværktøjet pga. en ukendt fejl."
+        "Kunne ikke starte redigeringsværktøjet på grund af en ukendt fejl."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Der opstod en fejl ved behandlingen af opdateringer til dokumentet. Indlæs siden igen og prøv så igen."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Dette regneark registrerede en lokal synkroniseringsfejl. Redigering er blevet deaktiveret for at forhindre datatab. Indsend en rapport - og hvis du har det fint med at dele indholdet kan du downloade og inkludere nedenstående fejlfindingsoplysninger."
+        "Dette regneark registrerede en lokal synkroniseringsfejl. Redigering er blevet deaktiveret for at forhindre datatab. Indsend en rapport – og hvis det er okay at dele indholdet, kan du downloade og inkludere fejlfindingsoplysningerne nedenfor."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Dette regneark er ikke kompatibelt med den nuværende klientversion. Prøv at genindlæse klienten. Kontakt support hvis problemet fortsætter."
+        "Dette regneark er ikke kompatibelt med den nuværende klientversion. Prøv at genindlæse klienten. Kontakt support, hvis fejlen fortsætter."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Ikke muligt at konvertere Word-dokument. Er det adgangskodebeskyttet? Hvis ja, så fjern adgangskoden og prøv igen."
+        "Word-dokumentet kunne ikke konverteres. Er det adgangskodebeskyttet? Hvis ja, så fjern adgangskoden og prøv igen."
       ]
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Opdater venligst siden eller prøv igen senere."
+        "Opdater siden eller prøv igen senere."
       ],
       "Something went wrong": [
         "Noget gik galt"
@@ -410,6 +413,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } og ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } af ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } skriver...",
         "${ usersTranslation } skriver..."
@@ -423,6 +429,15 @@
       "Comments": [
         "Kommentarer"
       ],
+      "Copied by ${ name }": [
+        "Kopieret af ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Kopieret fra et andet dokument. Kun den person, der kopierede det, garanterer for forfatter og tidspunkt."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Det er lettere for øjnene om natten. Slå det til i dokumentmenuen under Tema."
+      ],
       "Editing": [
         "Redigerer"
       ],
@@ -434,6 +449,9 @@
       ],
       "Highlight": [
         "Fremhæv"
+      ],
+      "Importing document…": [
+        "Importerer dokument…"
       ],
       "Importing Excel file...": [
         "Importerer Excel-fil..."
@@ -447,14 +465,20 @@
       "Loading": [
         "Indlæser"
       ],
+      "Loading document…": [
+        "Indlæser dokument…"
+      ],
       "Loading emoji…": [
         "Indlæser emoji..."
       ],
       "Loading spreadsheet content...": [
-        "Indlæser regneark..."
+        "Indlæser regnearksindhold..."
       ],
       "New": [
         "Ny"
+      ],
+      "New in Docs": [
+        "Nyt i Docs"
       ],
       "No comments": [
         "Ingen kommentarer"
@@ -466,13 +490,13 @@
         "Ingen titel"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Åbn linket for at downloadet billedet, og brug derefter \"Indsæt billede\" for at tilføje det til dette dokument."
+        "Åbn linket for at downloade billedet, og brug derefter ”Indsæt billede” til at tilføje det til dette dokument."
       ],
       "Remote image blocked": [
         "Eksternt billede blokeret"
       ],
       "Something went wrong:": [
-        "Et eller andet gik galt:"
+        "Noget gik galt:"
       ],
       "Suggesting": [
         "Foreslår"
@@ -487,10 +511,13 @@
         "Det sprog, du bruger, understøttes i øjeblikket ikke i forslagstilstand. Skift til redigeringstilstand, eller skift sprog."
       ],
       "This paste was blocked because the text contains invalid characters.": [
-        "Denne indsættelse blev blokeret fordi, at den indeholder ugyldige tegn."
+        "Denne indsættelse blev blokeret, fordi teksten indeholder ugyldige tegn."
       ],
       "Viewing": [
         "Visning"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Skriv x² og H₂O, eller start en ny side hvor som helst. Find dem under ⋮ i værktøjslinjen."
       ],
       "You cannot undo this action.": [
         "Du kan ikke fortryde denne handling."
@@ -518,6 +545,14 @@
       "Change indent level": [
         "Skift indrykningsniveau"
       ],
+      "character": [
+        "tegn",
+        "tegn"
+      ],
+      "character out of": [
+        "tegn ud af",
+        "tegn ud af"
+      ],
       "Clear formatting": [
         "Ryd formatering"
       ],
@@ -528,7 +563,7 @@
         "Slet"
       ],
       "Delete divider": [
-        "Slet adskillelsestegn"
+        "Slet skillelinje"
       ],
       "Delete image": [
         "Slet billede"
@@ -567,7 +602,7 @@
         "Indsæt"
       ],
       "Insert divider": [
-        "Indsæt adskillelsestegn"
+        "Indsæt skillelinje"
       ],
       "Insert image": [
         "Indsæt billede"
@@ -624,10 +659,18 @@
         "Tabel"
       ],
       "Text and highlight color": [
-        "Tekst og fremhævelsesfarve"
+        "Tekst- og fremhævelsesfarve"
       ],
       "with \"${ replaceWith }\"": [
-        "med \"${ replaceWith }\""
+        "med ”${ replaceWith }”"
+      ],
+      "word": [
+        "ord",
+        "ord"
+      ],
+      "word out of": [
+        "ord ud af",
+        "ord ud af"
       ]
     },
     "Placeholder": {
@@ -721,16 +764,16 @@
         "Et ark med dette navn eksisterer allerede."
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "\"History\" er et reserveret navn og kan ikke bruges på et ark"
+        "”History” er et reserveret navn og kan ikke bruges på et ark."
       ],
       "Sheet names can't be longer than 31 characters": [
-        "Navne på ark må ikke være længere end 31 tegn"
+        "Navne på ark må ikke være længere end 31 tegn."
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Navne på ark må ikke indeholde \\ / ? * [ ] eller :"
+        "Navne på ark må ikke indeholde \\ / ? * [ ] eller :."
       ],
       "Sheet names can't start or end with an apostrophe": [
-        "Navne på ark må ikke begynde eller slutte med apostrof"
+        "Navne på ark må ikke begynde eller slutte med apostrof."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -771,7 +814,7 @@
         "Fast"
       ],
       "Solid medium": [
-        "Solidt medium"
+        "Solid medium"
       ],
       "Solid thick": [
         "Solid tyk"
@@ -820,16 +863,16 @@
         "Dato"
       ],
       "Date formats display date and time serial numbers as date values.": [
-        "Datoformater viser datoer og tidsserienumre som datoværdier."
+        "Datoformater viser serienumre for dato og tid som datoværdier."
       ],
       "Fraction": [
-        "Brøkdel"
+        "Brøk"
       ],
       "General": [
         "Generelt"
       ],
       "General format cells have no specific number format.": [
-        "Celler i generelt format angiver ikke et specifikt talformat."
+        "Celler i generelt format har ikke et specifikt talformat."
       ],
       "Left": [
         "Venstre"
@@ -841,7 +884,7 @@
         "Tal bruges til at vise tal generelt."
       ],
       "Overflow": [
-        "Overflow"
+        "Overløb"
       ],
       "Percentage": [
         "Procentdel"
@@ -859,7 +902,7 @@
         "Tid"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "Tidsformater viser datoer og tidsserienumre som datoværdier."
+        "Tidsformater viser dato- og tidsserienumre som datoværdier."
       ],
       "Top": [
         "Øverst"
@@ -895,7 +938,7 @@
     },
     "sheets_2025:Spreadsheet chartTypes": {
       "2D Pie": [
-        "2D lagkage"
+        "2D-lagkage"
       ],
       "Clustered Column": [
         "Grupperet kolonne"
@@ -925,10 +968,10 @@
         "Stablet linje"
       ],
       "Sunburst": [
-        "Sunburst"
+        "Solstråle"
       ],
       "Treemap": [
-        "Træstruktur"
+        "Trækort"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -936,10 +979,10 @@
         "Over gennemsnit"
       ],
       "April": [
-        "April"
+        "april"
       ],
       "August": [
-        "August"
+        "august"
       ],
       "Below average": [
         "Under gennemsnit"
@@ -957,7 +1000,7 @@
         "Afkrydsningsfelt"
       ],
       "Custom formula": [
-        "Brugerdefineret formular"
+        "Brugerdefineret formel"
       ],
       "Date is after": [
         "Dato er efter"
@@ -987,7 +1030,7 @@
         "Dato er gyldig"
       ],
       "December": [
-        "December"
+        "december"
       ],
       "Dropdown": [
         "Dropdown"
@@ -1002,7 +1045,7 @@
         "Fejl"
       ],
       "February": [
-        "Februar"
+        "februar"
       ],
       "Greater than": [
         "Større end"
@@ -1026,10 +1069,10 @@
         "Januar"
       ],
       "July": [
-        "Juli"
+        "juli"
       ],
       "June": [
-        "Juni"
+        "juni"
       ],
       "Last 7 days": [
         "Sidste 7 dage"
@@ -1062,7 +1105,7 @@
         "Marts"
       ],
       "May": [
-        "Maj"
+        "maj"
       ],
       "Next month": [
         "Næste måned"
@@ -1086,7 +1129,7 @@
         "Ikke lig med"
       ],
       "November": [
-        "November"
+        "november"
       ],
       "October": [
         "Oktober"
@@ -1104,7 +1147,7 @@
         "Kvartal 4"
       ],
       "September": [
-        "September"
+        "september"
       ],
       "Text contains": [
         "Tekst indeholder"
@@ -1113,7 +1156,7 @@
         "Teksten indeholder ikke"
       ],
       "Text ends with": [
-        "Tekst slutter på"
+        "Tekst slutter med"
       ],
       "Text is email": [
         "Tekst er e-mail"
@@ -1166,7 +1209,7 @@
         "(Tomme)"
       ],
       "AI Quick Edit": [
-        "AI Quick Edit"
+        "AI-hurtigredigering"
       ],
       "Auto fit to data": [
         "Tilpas automatisk til data"
@@ -1190,7 +1233,7 @@
         "Betinget format"
       ],
       "Convert to range": [
-        "Konverter til interval"
+        "Konverter til område"
       ],
       "Convert to table": [
         "Konverter til tabel"
@@ -1202,10 +1245,10 @@
         "Opret et filter"
       ],
       "Custom": [
-        "Tilpasset"
+        "Brugerdefineret"
       ],
       "Data validation": [
-        "Datavalidering"
+        "Databekræftelse"
       ],
       "Define named range": [
         "Definer navngivet område"
@@ -1259,7 +1302,7 @@
         "Indsæt celler og flyt celler ned"
       ],
       "Insert cells and shift cells right": [
-        "Indsæt celler og flyt til højre"
+        "Indsæt celler og flyt celler til højre"
       ],
       "Insert link": [
         "Indsæt link"
@@ -1286,7 +1329,7 @@
         "Indsæt"
       ],
       "Paste special": [
-        "Indsæt speciel"
+        "Indsæt special"
       ],
       "Period": [
         "Periode"
@@ -1322,13 +1365,13 @@
         "Sortér ark fra Z til A"
       ],
       "Space": [
-        "Plads"
+        "Mellemrum"
       ],
       "Table": [
         "Tabel"
       ],
       "Transposed": [
-        "Forskudt"
+        "Transponér"
       ],
       "Unfreeze columns": [
         "Frigør kolonner"
@@ -1350,7 +1393,7 @@
         "${ numberOfRows } rækker"
       ],
       "above": [
-        "foroven"
+        "ovenfor"
       ],
       "below": [
         "under"
@@ -1365,6 +1408,20 @@
         "højre"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Sortér filter efter kolonne"
+      ],
+      "Sort table by column": [
+        "Sortér tabel efter kolonne"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Anvend"
@@ -1373,7 +1430,7 @@
         "Annuller"
       ],
       "Custom date and time formats": [
-        "Brugerdefineret dato- og tidsformat"
+        "Brugerdefinerede dato- og tidsformater"
       ],
       "Format": [
         "Format"
@@ -1414,7 +1471,7 @@
         "Forløbne timer"
       ],
       "Elapsed hours with leading zero": [
-        "Forløbne timer uden førende nul"
+        "Forløbne timer med førende nul"
       ],
       "Elapsed hours without leading zero": [
         "Forløbne timer uden førende nul"
@@ -1474,7 +1531,7 @@
         "Måned som forkortelse"
       ],
       "Month as full name": [
-        "Måned som helt navn"
+        "Måned som fuldt navn"
       ],
       "Month with leading zero": [
         "Måned med førende nul"
@@ -1520,7 +1577,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Er du sikker på at du vil slette ${ sheetName }?"
+        "Er du sikker på, at du vil slette ${ sheetName }?"
       ],
       "Cancel": [
         "Annuller"
@@ -1534,16 +1591,16 @@
     },
     "sheets_2025:Spreadsheet editing disabled dialog": {
       "Mobile Editing Coming Soon": [
-        "Mobil redigering kommer snart"
+        "Mobilredigering kommer snart"
       ],
       "Screen too small for editing": [
         "Skærmen er for lille til redigering"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Vi arbejder på at levere denne funktion til dig snart. I mellemtiden kan ark kun redigeres på PC"
+        "Vi arbejder på at levere denne funktion til dig snart. I mellemtiden kan ark kun redigeres på pc"
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Din skærm er for lille til at redigere dette regneark. Du er i skrivebeskyttet tilstand. For at foretage ændringer, skal du åbne dette regneark på en større skærm eller udvide dit browservindue."
+        "Din skærm er for lille til at redigere dette regneark. Du er i skrivebeskyttet tilstand. For at foretage ændringer skal du åbne dette regneark på en større skærm eller udvide dit browservindue."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1556,7 +1613,7 @@
         "Kan ikke slette alle kolonner"
       ],
       "Cannot delete all rows": [
-        "Kan ikke slette alle kolonner"
+        "Kan ikke slette alle rækker"
       ],
       "Find in sheet": [
         "Find i ark"
@@ -1592,6 +1649,9 @@
       "Remove filter": [
         "Fjern filter"
       ],
+      "Sort range": [
+        "Sortér område"
+      ],
       "Sort sheet": [
         "Sortér ark"
       ],
@@ -1608,6 +1668,9 @@
       ],
       "column ${ columnLetter }": [
         "kolonne ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Sortér område efter"
       ],
       "Sort sheet by": [
         "Sortér ark efter"
@@ -1642,7 +1705,7 @@
         "Gendan"
       ],
       "Transposed": [
-        "Forskudt"
+        "Transponer"
       ],
       "Undo": [
         "Fortryd"
@@ -1659,7 +1722,7 @@
         "Download"
       ],
       "Download logs": [
-        "Download logs"
+        "Download logfiler"
       ],
       "Help": [
         "Hjælp"
@@ -1704,10 +1767,27 @@
         "Tabseparerede værdier (.tsv)"
       ],
       "Toggle debug mode": [
-        "Slå fejlfinding til/fra"
+        "Slå fejlfindtilstand til/fra"
       ],
       "View recent spreadsheets": [
         "Vis seneste regneark"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Mørk"
+      ],
+      "Light": [
+        "Lys"
+      ],
+      "Sync with system": [
+        "Synkroniser med systemet"
+      ],
+      "System": [
+        "System"
+      ],
+      "Theme": [
+        "Tema"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -1718,7 +1798,7 @@
         "Fed"
       ],
       "Cell styles": [
-        "Cellestiler"
+        "Cellestile"
       ],
       "Clear": [
         "Ryd"
@@ -1731,6 +1811,9 @@
       ],
       "Conditional formatting": [
         "Betinget formatering"
+      ],
+      "Convert to table": [
+        "Konvertér til tabel"
       ],
       "Font size": [
         "Skriftstørrelse"
@@ -1782,7 +1865,7 @@
         "Klip"
       ],
       "Overflow": [
-        "Overflow"
+        "Overløb"
       ],
       "Wrap": [
         "Ombryd"
@@ -1839,7 +1922,7 @@
         "${ numberOfRows } rækker"
       ],
       "above": [
-        "foroven"
+        "ovenfor"
       ],
       "below": [
         "nedenfor"
@@ -1851,7 +1934,7 @@
         "venstre"
       ],
       "right": [
-        "højre"
+        "til højre"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar title": {
@@ -1909,19 +1992,19 @@
     },
     "sheets_2025:Spreadsheet editor number formats menu": {
       "$ US Dollar": [
-        "$ Amerikansk Dollar"
+        "$ amerikansk dollar"
       ],
       "Accounting": [
         "Regnskab"
       ],
       "CN¥ Chinese Yuan": [
-        "CN¥ Kinesisk Yuan"
+        "CN¥ kinesisk yuan"
       ],
       "Currency": [
         "Valuta"
       ],
       "Currency rounded": [
-        "Valuta afrundet"
+        "Afrundet valuta"
       ],
       "Custom currency": [
         "Brugerdefineret valuta"
@@ -1951,7 +2034,7 @@
         "Lang dato"
       ],
       "More currency": [
-        "Flere valuta"
+        "Flere valutaer"
       ],
       "Number": [
         "Tal"
@@ -1972,13 +2055,13 @@
         "£ Pund"
       ],
       "¥ Yen": [
-        "¥ Yen"
+        "¥ yen"
       ],
       "€ Euro": [
         "€ Euro"
       ],
       "₹ Rupee": [
-        "₹ Rupee"
+        "₹ Rupi"
       ]
     },
     "sheets_2025:Spreadsheet editor search dialog": {
@@ -2107,10 +2190,10 @@
         "Flere formater"
       ],
       "Paint format": [
-        "Format for maling"
+        "Formatpensel"
       ],
       "Redo": [
-        "Gendan"
+        "Gentag"
       ],
       "Remove filter": [
         "Fjern filter"
@@ -2176,6 +2259,9 @@
       ],
       "Paste": [
         "Indsæt"
+      ],
+      "Resize filter menu": [
+        "Tilpas størrelsen på filtermenuen"
       ],
       "Select all": [
         "Vælg alle"
@@ -2243,7 +2329,7 @@
         "Rediger link"
       ],
       "Link copied to clipboard": [
-        "Link kopieret til udklipsholder"
+        "Linket er kopieret til udklipsholderen."
       ],
       "Link removed": [
         "Link fjernet"
@@ -2384,7 +2470,7 @@
         "Flet"
       ],
       "Merge all": [
-        "Flet celler"
+        "Flet alle"
       ],
       "Merge horizontally": [
         "Flet vandret"
@@ -2396,7 +2482,7 @@
         "Tal"
       ],
       "Overflow": [
-        "Overflow"
+        "Overløb"
       ],
       "Preview": [
         "Forhåndsvisning"
@@ -2423,7 +2509,7 @@
         "Adskil"
       ],
       "Use 1000 Separator (,)": [
-        "Brug 1000-seperator (,)"
+        "Brug 1000-separator (,)"
       ],
       "Vertical Alignment": [
         "Vertikal justering"
@@ -2440,7 +2526,7 @@
         "Annuller"
       ],
       "Chart data range": [
-        "Datarække for diagram"
+        "Dataområde for diagram"
       ],
       "Chart editor": [
         "Diagramredigering"
@@ -2491,10 +2577,10 @@
         "Serie ${ seriesNumber }"
       ],
       "Series ${ seriesNumber } Aggregate": [
-        "Serie ${ seriesNumber } aggregeret"
+        "Aggregat for serie ${ seriesNumber }"
       ],
       "Series ${ seriesNumber } Name": [
-        "Serie ${ seriesNumber } navn"
+        "Navn på serie ${ seriesNumber }"
       ],
       "Series ${ seriesNumber } Range": [
         "Serie ${ seriesNumber } interval"
@@ -2559,7 +2645,7 @@
         "Formatstil"
       ],
       "Max point": [
-        "Makspunkt"
+        "Maksimumspunkt"
       ],
       "Max value": [
         "Maksimumsværdi"
@@ -2589,7 +2675,7 @@
         "Vælg et område"
       ],
       "Single color": [
-        "Enkelt farve"
+        "Enkeltfarve"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom currency format dialog": {
@@ -2597,7 +2683,7 @@
         "Anvend"
       ],
       "Apply to create a custom currency": [
-        "Anvend til at oprette en brugerdefineret valuta"
+        "Anvend for at oprette en brugerdefineret valuta"
       ],
       "Cancel": [
         "Annuller"
@@ -2648,8 +2734,14 @@
       "Add another range": [
         "Tilføj et område mere"
       ],
+      "Add another rule": [
+        "Tilføj endnu en regel"
+      ],
+      "Add rule": [
+        "Tilføj regel"
+      ],
       "Allow blanks": [
-        "Tillad blanktegn"
+        "Tillad tomme celler"
       ],
       "Apply to range": [
         "Anvend på område"
@@ -2661,7 +2753,7 @@
         "Datavalidering"
       ],
       "Delete data validation rule": [
-        "Slet datavalideringsregel"
+        "Slet databekræftelsesregel"
       ],
       "Enter a formula": [
         "Indtast en formel"
@@ -2679,7 +2771,7 @@
         "Vælg et område"
       ],
       "Validation rules": [
-        "Valideringsregler"
+        "Bekræftelsesregler"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2701,7 +2793,7 @@
         "Annuller"
       ],
       "Delete named range": [
-        "Fjern navngivet område"
+        "Slet navngivet område"
       ],
       "Enter a formula": [
         "Indtast en formel"
@@ -2713,7 +2805,7 @@
         "Navn"
       ],
       "Name should not contain spaces": [
-        "Navnet må ikke indeholde mellemrum"
+        "Navnet må ikke indeholde mellemrum."
       ],
       "Named Ranges": [
         "Navngivne områder"
@@ -2763,6 +2855,28 @@
         "Titel på tabel"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tabelstil"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blå"
+      ],
+      "Green": [
+        "Grøn"
+      ],
+      "Grey": [
+        "Grå"
+      ],
+      "Orange": [
+        "Orange"
+      ],
+      "Plain": [
+        "Almindelig"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 kolonne"
@@ -2783,6 +2897,44 @@
         "Ingen rækker"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "Side ${ page } af ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Tilføj overskrifter, filtre og båndede rækker. Højreklik på celler › Konverter til tabel."
+      ],
+      "Back": [
+        "Tilbage"
+      ],
+      "Close": [
+        "Luk"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Det er lettere for øjnene om natten. Slå det til i menuen Fil under Tema."
+      ],
+      "Got it": [
+        "Forstået"
+      ],
+      "New in Sheets": [
+        "Nyt i Sheets"
+      ],
+      "Next": [
+        "Næste"
+      ],
+      "Quick stats for your selection": [
+        "Hurtig statistik for markeringen"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Vælg celler for at se deres sum, gennemsnit og antal nederst på arket."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets har nu mørk tilstand"
+      ],
+      "Turn your data into a table": [
+        "Omdan dine data til en tabel"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Slet kommentar"
@@ -2790,19 +2942,25 @@
       "Delete thread": [
         "Slet tråd"
       ],
+      "Docs now has dark mode": [
+        "Docs har nu mørk tilstand"
+      ],
       "Language not supported": [
         "Sprog ikke understøttet"
       ],
       "Outline": [
-        "Kontur"
+        "Indholdsfortegnelse"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Hævet skrift, sænket skrift og sideskift"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Det er ikke muligt at komme med forslag inde i kodeblokke"
+        "Det er ikke muligt at komme med forslag inde i kodeblokke."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "Indsættelse af eksterne billeder understøttes ikke. Download billedet og brug \"Indsæt billede\" i stedet."
+        "Indsættelse af eksterne billeder understøttes ikke. Download billedet og brug ”Indsæt billede” i stedet."
       ]
     }
   }

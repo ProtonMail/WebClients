@@ -9,7 +9,7 @@
         "احراز هویت"
       ],
       "Cancel": [
-        "انصراف"
+        "لغو"
       ],
       "Change password": [
         "تغییر گذرواژه"
@@ -23,8 +23,11 @@
       "Dismiss": [
         "رد کردن"
       ],
+      "Dismiss notification": [
+        "رد کردن اعلان"
+      ],
       "Edit email address": [
-        "ویرایش رایانشانی"
+        "ویرایش نشانی ایمیل"
       ],
       "Edit phone number": [
         "ویرایش شماره تلفن"
@@ -33,10 +36,10 @@
         "ویرایش جزئیات ورود"
       ],
       "Forgot password?": [
-        "فراموشی رمز عبور?"
+        "فراموشی گذرواژه؟"
       ],
       "Get verification code": [
-        "دریافت کد تایید"
+        "دریافت کد اعتبارسنجی"
       ],
       "More info": [
         "اطلاعات بیشتر"
@@ -45,7 +48,7 @@
         "اطلاعات بیشتر: ${ safeTitle }"
       ],
       "Refresh the page": [
-        "بازخوانی صفحه"
+        "نوسازی صفحه"
       ],
       "Request new code": [
         "درخواست کد جدید"
@@ -60,7 +63,7 @@
         "روش دیگری بیازمایید"
       ],
       "Use authentication code": [
-        "از کد تایید استفاده نمایید"
+        "از کد اصالت‌سنجی استفاده کنید"
       ],
       "Use recovery code": [
         "از کد بازیابی استفاده کنید"
@@ -69,10 +72,31 @@
         "تایید"
       ],
       "Verify account": [
-        "تأييد حساب"
+        "تأیید حساب کاربری"
       ],
       "View invoice": [
         "مشاهده صورت‌حساب"
+      ]
+    },
+    "Assistant toggle": {
+      "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
+        "بهره‌وری ایمیل را به سطح جدیدی ببرید. بگذارید ${ BRAND_NAME } Scribe به شما کمک کند ایمیل‌های خود را بنویسید، به آن‌ها پاسخ دهید و آن‌ها را بازخوانی کنید."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "بهره‌وری ایمیل خود را به سطح تازه‌ای ببرید. اجازه دهید ${ LUMO_SHORT_APP_NAME } در نوشتن، پاسخ دادن و بازبینی ایمیل‌هایتان به شما کمک کند."
+      ]
+    },
+    "BF2024: Deal details": {
+      "${ MAIL_APP_NAME } desktop app": [
+        "برنامه دسکتاپ ${ MAIL_APP_NAME }"
+      ],
+      "Use your own email domain": [
+        "استفاده از دامنه ایمیل خودتان"
+      ]
+    },
+    "Cancellation upsell": {
+      "Cloud storage and sharing for large files": [
+        "ذخیره‌سازی ابری و اشتراک‌گذاری برای فایل‌های بزرگ"
       ]
     },
     "Country name": {
@@ -161,10 +185,10 @@
         "بولیوی"
       ],
       "Bonaire, Sint Eustatius and Saba": [
-        "بونیر ، سینت اوستاتیوس و صبا"
+        "بونیر، سینت اوستاتیوس و صبا"
       ],
       "Bosnia and Herzegovina": [
-        "بوسنی و هرزگووین"
+        "بوسنی و هرزگوین"
       ],
       "Botswana": [
         "بوتسوانا"
@@ -176,7 +200,7 @@
         "برزیل"
       ],
       "British Indian Ocean Territory": [
-        "مستعمرات انگلیسی اقیانوس هند"
+        "قلمرو اقیانوس هند بریتانیا"
       ],
       "Brunei Darussalam": [
         "برونئی دارالسلام"
@@ -185,7 +209,7 @@
         "بلغارستان"
       ],
       "Burkina Faso": [
-        "برکینافاسو"
+        "بورکینافاسو"
       ],
       "Burundi": [
         "بوروندی"
@@ -221,7 +245,7 @@
         "جزیره کریسمس"
       ],
       "Cocos (Keeling) Islands": [
-        "جزایر (کیلینگ) کوکو"
+        "جزایر کوکوس (کیلینگ)"
       ],
       "Colombia": [
         "کلمبیا"
@@ -278,7 +302,7 @@
         "مصر"
       ],
       "El Salvador": [
-        "ال سالوادور"
+        "السالوادور"
       ],
       "Equatorial Guinea": [
         "گینه استوایی"
@@ -290,7 +314,7 @@
         "استونی"
       ],
       "Eswatini": [
-        "سوازیلند"
+        "اسواتینی"
       ],
       "Ethiopia": [
         "اتیوپی"
@@ -320,7 +344,7 @@
         "پلینزی فرانسوی"
       ],
       "French Southern Territories": [
-        "سرزمین های جنوبی فرانسه"
+        "سرزمین‌های جنوبی فرانسه"
       ],
       "Gabon": [
         "گابن"
@@ -347,7 +371,7 @@
         "گرینلند"
       ],
       "Grenada": [
-        "گراندا"
+        "گرنادا"
       ],
       "Guadeloupe": [
         "گوادلوپ"
@@ -359,7 +383,7 @@
         "گواتمالا"
       ],
       "Guernsey": [
-        "گورنسی"
+        "گرنزی"
       ],
       "Guinea": [
         "گینه"
@@ -539,7 +563,7 @@
         "میانمار"
       ],
       "Namibia": [
-        "نامیبی"
+        "نامیبیا"
       ],
       "Nauru": [
         "نائورو"
@@ -554,7 +578,7 @@
         "کالدونیای جدید"
       ],
       "New Zealand": [
-        "نيوزلند"
+        "نیوزلند"
       ],
       "Nicaragua": [
         "نیکاراگوئه"
@@ -599,7 +623,7 @@
         "پاناما"
       ],
       "Papua New Guinea": [
-        "گینه نو پوپوآ"
+        "پاپوآ گینه نو"
       ],
       "Paraguay": [
         "پاراگوئه"
@@ -617,7 +641,7 @@
         "لهستان"
       ],
       "Portugal": [
-        "پرتقال"
+        "پرتغال"
       ],
       "Puerto Rico": [
         "پورتوریکو"
@@ -629,7 +653,7 @@
         "رئونیون"
       ],
       "Romania": [
-        "روماني"
+        "رومانی"
       ],
       "Russia": [
         "روسیه"
@@ -638,10 +662,10 @@
         "رواندا"
       ],
       "Saint Barthélemy": [
-        "سنت بارتلی"
+        "سن بارتلمی"
       ],
       "Saint Helena": [
-        "سن هلن"
+        "سنت هلنا"
       ],
       "Saint Kitts and Nevis": [
         "سنت کیتس و نویس"
@@ -656,7 +680,7 @@
         "سنت پیر و ماژلان"
       ],
       "Saint Vincent and the Grenadines": [
-        "سنت وینسنت و گرنادین"
+        "سنت وینسنت و گرنادین‌ها"
       ],
       "Samoa": [
         "ساموآ"
@@ -686,13 +710,13 @@
         "سنگاپور"
       ],
       "Sint Maarten": [
-        "سن مارتن"
+        "سینت مارتن"
       ],
       "Slovakia": [
         "اسلواکی"
       ],
       "Slovenia": [
-        "اسلوانی"
+        "اسلوونی"
       ],
       "Solomon Islands": [
         "جزایر سلیمان"
@@ -704,7 +728,7 @@
         "آفریقای جنوبی"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "گرجستان جنوبی و جزایر ساندویچ جنوبی"
+        "جورجیای جنوبی و جزایر ساندویچ جنوبی"
       ],
       "South Korea": [
         "کرهٔ جنوبی"
@@ -764,7 +788,7 @@
         "تونگا"
       ],
       "Trinidad and Tobago": [
-        "ترینیداد و تباگو"
+        "ترینیداد و توباگو"
       ],
       "Tristan da Cunha": [
         "تریستان دا کونا"
@@ -794,13 +818,13 @@
         "امارات متحده عربی"
       ],
       "United Kingdom": [
-        "انگلستان"
+        "بریتانیا"
       ],
       "United States": [
-        "آمریکا، ایالات متحده"
+        "ایالات متحده آمریکا"
       ],
       "United States Minor Outlying Islands": [
-        "جزایر کوچک حاشیه ای ایالات متحده"
+        "جزایر کوچک حاشیه‌ای ایالات متحده"
       ],
       "Uruguay": [
         "اروگوئه"
@@ -818,7 +842,7 @@
         "ویتنام"
       ],
       "Virgin Islands, British": [
-        "جزایر ویرجین انگلیس"
+        "جزایر ویرجین بریتانیا"
       ],
       "Virgin Islands, U.S.": [
         "جزایر ویرجین آمریکا"
@@ -836,29 +860,38 @@
         "زامبیا"
       ],
       "Zimbabwe": [
-        "زیمباوه"
+        "زیمبابوه"
       ],
       "Åland Islands": [
-        "جزایر الند"
+        "جزایر آلند"
       ]
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "صورت‌حساب‌ واگذاشته"
+        "صورت‌حساب معوقه"
       ]
     },
     "Error": {
       "Email is not valid": [
-        "رایانامه معتبر نیست"
+        "ایمیل معتبر نیست"
       ],
       "Enter 6 digits": [
         "6 رقم وارد کنید"
       ],
+      "Enter your username without the domain (@example.com)": [
+        "نام کاربری خود را بدون دامنه (@example.com) وارد کنید"
+      ],
+      "Incorrect backup password. Please try again.": [
+        "گذرواژه پشتیبان نادرست است. لطفاً دوباره تلاش کنید."
+      ],
       "Incorrect password. Please try again.": [
-        "گذرواژه نادرست است. لطفا دوباره امتحان کنید."
+        "گذرواژه نادرست است. لطفاً دوباره امتحان کنید."
+      ],
+      "Incorrect second password. Please try again.": [
+        "گذرواژه دوم نادرست است. لطفاً دوباره تلاش کنید."
       ],
       "Invalid verification code": [
-        "کد تایید نامعتبر است"
+        "کد اعتبارسنجی نامعتبر است"
       ],
       "Not a valid number": [
         "عدد معتبری نیست"
@@ -869,23 +902,32 @@
       "Request timed out": [
         "مهلت درخواست تمام شد"
       ],
+      "The email addresses do not match": [
+        "نشانی‌های ایمیل مطابقت ندارند"
+      ],
+      "This field exceeds the maximum of ${ maximumLength } characters.": [
+        "این زمینه از حداکثر ${ maximumLength } کاراکتر فراتر می‌رود."
+      ],
       "This field is required": [
-        "این قسمت الزامی است"
+        "این زمینه الزامی است"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "این قسمت حداقل به ${ minimumLength } نویسه نیاز دارد."
+        "این زمینه حداقل به ${ minimumLength } نویسه نیاز دارد."
       ],
       "Try using only letters, numerals, and _.-": [
-        "تنها با استفاده از حروف، اعداد و ـ.- امتحان کنید"
+        "تنها با استفاده از حروف، اعداد و _.- امتحان کنید"
       ],
       "Unknown error": [
         "خطای ناشناخته"
       ],
       "Username must begin with a letter or digit": [
-        "نام کاربری میبایست با یک حرف یا رقم آغاز شود"
+        "نام کاربری می‌بایست با یک حرف یا رقم آغاز شود"
       ],
       "Username must end with a letter or digit": [
-        "نام کاربری میبایست با یک حرف یا رقم پایان پذیرد"
+        "نام کاربری باید با یک حرف یا رقم پایان یابد"
+      ],
+      "We couldn’t send a verification code using this method.": [
+        "ما نتوانستیم با استفاده از این روش کد اعتبارسنجی ارسال کنیم."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "عبارت بازیابی اشتباه است. دوباره امتحان کنید یا از شیوه دیگری برای بازیابی استفاده کنید."
@@ -895,13 +937,42 @@
       "Error: ${ errorMessage }": [
         "خطا: ${ errorMessage }"
       ],
+      "Please refresh the page or try again later.": [
+        "لطفاً صفحه را نوسازی کنید یا بعداً دوباره تلاش کنید."
+      ],
       "Something went wrong": [
         "مشکلی پیش آمد"
+      ],
+      "We couldn't load this page. Please refresh the page or check your internet connection.": [
+        "این صفحه بارگذاری نشد. لطفاً صفحه را نوسازی کنید یا اتصال اینترنت خود را بررسی کنید."
+      ]
+    },
+    "fido2: Error": {
+      "Something went wrong authenticating with your security key. Please try again.": [
+        "هنگام اصالت‌سنجی با کلید امنیتی شما مشکلی پیش آمد. لطفاً دوباره تلاش کنید."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "درخواست کلید امنیتی لغو شد یا مهلت آن به پایان رسید. لطفاً دوباره تلاش کنید."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "این مرورگر از کلیدهای امنیتی پشتیبانی نمی‌کند. لطفاً از مرورگر دیگری استفاده کنید."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "دستگاه شما نتوانست درخواست کلید امنیتی را کامل کند. دوباره تلاش کنید یا از روش ورود دیگری استفاده کنید."
       ]
     },
     "fido2: Info": {
+      "Insert a security key linked to your ${ BRAND_NAME } Account.": [
+        "یک کلید امنیتی متصل به حساب کاربری ${ BRAND_NAME } خود درج کنید."
+      ],
       "Security key": [
         "کلید امنیتی"
+      ],
+      "Still waiting?": [
+        "هنوز منتظرید؟"
+      ],
+      "Touch your security key to continue.": [
+        "برای ادامه، کلید امنیتی خود را لمس کنید."
       ]
     },
     "fido2: Label": {
@@ -915,13 +986,16 @@
         "بایت"
       ],
       "GB": [
-        "گیگابایت"
+        "GB"
       ],
       "KB": [
-        "کیلوبایت"
+        "KB"
       ],
       "MB": [
-        "مگابایت"
+        "MB"
+      ],
+      "TB": [
+        "ترابایت"
       ]
     },
     "file size format, long": {
@@ -949,14 +1023,37 @@
     "Font face option": {
       "System default": [
         "پیش‌فرض سیستم"
+      ],
+      "Theme font": [
+        "فونت طرح زمینه"
+      ]
+    },
+    "Font size option": {
+      "Large": [
+        "بزرگ"
+      ],
+      "Medium (recommended)": [
+        "متوسط (توصیه‌شده)"
+      ],
+      "Small": [
+        "کوچک"
+      ],
+      "Very large": [
+        "بسیار بزرگ"
+      ],
+      "Very small": [
+        "بسیار کوچک"
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "برنامه‌های ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
-        "کپچا"
+        "CAPTCHA"
       ],
       "Email": [
-        "رایانامه"
+        "ایمیل"
       ],
       "Manual": [
         "دستی"
@@ -969,35 +1066,71 @@
       ]
     },
     "Info": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "دستیار نوشتار Scribe ${ BRAND_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "دستیار نوشتن ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "A phone number can only be used to verify one ${ BRAND_NAME } account": [
+        "یک شماره تلفن را می‌توان فقط برای تأیید یک حساب ${ BRAND_NAME } استفاده کرد"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "قبل از درخواست کد تایید جدید، لطفا پوشه هرزنامه خود را برسسی کنید و مطمئن شوید آدرس ${ strong } صحیح است."
+        "قبل از درخواست کد اعتبارسنجی جدید، لطفاً پوشه هرزنامه خود را بررسی کنید و مطمئن شوید نشانی ${ strong } صحیح است."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "روی \"درخواست کد جدید\" کلیک کنید تا یک کد تایید جدید به ${ strong } ارسال شود. اگر این شماره تلفن نادرست است، جهت اصلاح آن روی \"ویرایش\" کلیک نمایید."
+        "روی \"درخواست کد جدید\" کلیک کنید تا یک کد اعتبارسنجی جدید به ${ strong } ارسال شود. اگر این شماره تلفن نادرست است، جهت اصلاح آن روی \"ویرایش\" کلیک نمایید."
+      ],
+      "Country code": [
+        "کد کشور"
+      ],
+      "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
+        "ایجاد چندین حساب کاربری رایگان توسط ${ termsLink } ما مجاز نیست."
+      ],
+      "Each code can only be used once": [
+        "هر کد فقط یک بار قابل استفاده است"
       ],
       "Edit email address": [
-        "ویرایش رایانشانی"
+        "ویرایش نشانی ایمیل"
+      ],
+      "Enter code": [
+        "کد را وارد کنید"
       ],
       "Enter the code from your authenticator app": [
-        "کد سامانه تایید کننده را وارد نمایید"
+        "کد را از برنامه اعتبارسنج خود وارد کنید"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "کد تاییدی که به ${ destinationText } ارسال شد را وارد نمایید."
+        "کد اعتبارسنجی که به ${ destinationText } ارسال شد را وارد نمایید."
+      ],
+      "Enter verification code. Digit ${ digit }.": [
+        "کد اعتبارسنجی را وارد کنید. رقم ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
         "گذرواژه خود را وارد نمایید (به عنوان مدیر سازمان)."
       ],
+      "Enter your own password (as trusted contact).": [
+        "گذرواژهٔ خودتان را وارد کنید (به‌عنوان مخاطب مورد اعتماد)."
+      ],
+      "For additional information and to remove restrictions, please login at ${ mailLink }.": [
+        "برای اطلاعات بیشتر و رفع محدودیت‌ها، لطفاً در ${ mailLink } وارد شوید."
+      ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "اگر در ایجاد حساب کاربری خود مشکلی دارید، لطفا یک دعوت‌ نامه درخواست کنید و ما ظرف یک روز کاری پاسخ خواهیم داد."
+        "اگر در ایجاد حساب کاربری خود مشکلی دارید، لطفا درخواست دعوت کنید و ما ظرف یک روز کاری پاسخ خواهیم داد."
+      ],
+      "If you believe we made a mistake, please ${ contactLink }.": [
+        "اگر فکر می‌کنید اشتباهی کرده‌ایم، لطفاً ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "اگر رایانامه در صندوق ورودی نمی‌بینید، لطفا پوشه هرزنامه را بررسی کنید."
+        "اگر ایمیل در صندوق ورودی نمی‌بینید، لطفا پوشه هرزنامه را بررسی کنید."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "اگر دسترسی خود به برنامه اعتبارسنج را از دست داده‌اید، می‌توانید از 1 کد از 16 کد بازیابی پشتیبان که هنگام برپا کردن اصالت‌سنجی دو-عاملی ارائه شده استفاده کنید. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "اتصال اینترنت قطع شد"
       ],
       "Learn more": [
-        "بیشتر بدانید"
+        "بیشتر یادبگیرید"
       ],
       "Loading": [
         "در حال بارگذاری"
@@ -1012,33 +1145,51 @@
         "زمان نشست پایان یافت"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "برای نبرد با هرزنامه و سوء استفاده، لطفا تایید کنید که شما انسان هستید."
+        "برای نبرد با هرزنامه و سوءاستفاده، لطفا تایید کنید که شما انسان هستید."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "برای کمک به حفظ امنیت حساب کاربری‌تان، پیش از ادامه تأیید کنید که واقعاً خودتان هستید."
+      ],
+      "To remove restrictions, you can upgrade to a paid plan.": [
+        "برای رفع محدودیت‌ها، می‌توانید به یک طرح پرداختی ارتقا دهید."
+      ],
+      "We have plans designed specifically for users like you who need more than one email address.": [
+        "ما طرح‌های سرویسی داریم که مخصوص کاربرانی مثل شما طراحی شده‌اند که به بیش از یک نشانی ایمیل نیاز دارند."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "یک کد تأیید جدید به ${ strong } ارسال خواهیم کرد"
+        "یک کد اعتبارسنجی جدید به ${ strong } ارسال خواهیم کرد"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "آیا می‌خواهید یک کد تایید جدید دریافت نمایید یا از یک روش تایید جایگزین استفاده کنید؟"
+        "آیا می‌خواهید یک کد اعتبارسنجی جدید دریافت نمایید یا از یک روش تایید جایگزین استفاده کنید؟"
       ],
       "Would you like to receive a new verification code?": [
-        "آیا می‌خواهید یک کد تأیید جدید دریافت کنید؟"
+        "آیا می‌خواهید یک کد اعتبارسنجی جدید دریافت کنید؟"
+      ],
+      "You can now return to the application to continue": [
+        "اکنون می‌توانید برای ادامه به برنامه بازگردید"
+      ],
+      "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
+        "حساب کاربری ${ BRAND_NAME } شما در حال حاضر معلق شده است. پس از 28 روز، ایمیل‌ها دیگر به صندوق ورودی شما تحویل داده نمی‌شوند، پیوندهای اشتراک‌گذاری ابر شما مسدود می‌شوند و نمی‌توانید فایل‌های جدید را بارگذاری کنید. برای ازسرگیری سرویس عادی، لطفاً هر صورت‌حساب معوقه را پرداخت کنید."
       ],
       "Your email will only be used for this one-time verification.": [
-        "از رایانامه شما فقط برای این تایید یکبار مصرف استفاده خواهد شد."
+        "از ایمیل شما فقط برای این تایید یکبار مصرف استفاده خواهد شد."
       ],
       "Your phone number will only be used for this one-time verification.": [
         "از شماره تلفن شما فقط برای این تایید یکبار مصرف استفاده خواهد شد."
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "گذرواژه حساب کاربری ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
-        "برنامه اصالت سنجی"
+        "برنامه اعتبارسنج"
       ],
       "Code is 6 digits without spaces": [
         "کد ۶ رقمی بدون فاصله می‌باشد"
       ],
       "Email address": [
-        "رایانشانی"
+        "نشانی ایمیل"
       ],
       "Hide password": [
         "پنهان‌سازی گذرواژه"
@@ -1049,11 +1200,17 @@
       "Reveal password": [
         "افشای گذرواژه"
       ],
+      "Scrollable content": [
+        "محتوای قابل پیمایش"
+      ],
       "Verification code": [
-        "کد تایید"
+        "کد اعتبارسنجی"
       ],
       "Your password (admin)": [
         "گذرواژه شما (مدیر)"
+      ],
+      "Your password (trusted contact)": [
+        "گذرواژهٔ شما (مخاطب مورد اعتماد)"
       ]
     },
     "Link": {
@@ -1061,18 +1218,18 @@
         "تماس با ما"
       ],
       "Learn more": [
-        "بیشتر بدانید"
+        "بیشتر یادبگیرید"
       ],
       "Request an invite": [
-        "درخواست دعوت‌نامه"
+        "درخواست دعوت"
       ],
       "terms of service": [
-        "شرایط سرویس"
+        "شرایط خدمات"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "صندوق دریافتی خود را با پوشه ها منظم نگه دارید"
+        "صندوق ورودی خود را با پوشه‌ها منظم نگه دارید"
       ]
     },
     "new_plans: Action": {
@@ -1081,17 +1238,23 @@
       ]
     },
     "new_plans: feature": {
+      "${ BRAND_NAME } Scribe writing assistant": [
+        "${ BRAND_NAME } دستیار نوشتن Scribe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "دستیار نوشتن ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ n } custom email domain": [
         "${ n } دامنه ایمیل سفارشی",
         "${ n } دامنه ایمیل سفارشی"
       ],
       "${ n } email address": [
-        "${ n } آدرس ایمیل",
-        "${ n } آدرس ایمیل/نام مستعار"
+        "${ n } نشانی ایمیل",
+        "${ n } نشانی ایمیل/نام مستعار"
       ],
       "${ n } email address per user": [
-        "${ n } آدرس ایمیل برای هر کاربر",
-        "${ n } آدرس ایمیل برای هر کاربر"
+        "${ n } نشانی ایمیل برای هر کاربر",
+        "${ n } نشانی ایمیل برای هر کاربر"
       ],
       "${ n } filter": [
         "${ n } فیلتر",
@@ -1113,130 +1276,277 @@
         "${ n } پیام در روز",
         "${ n } پیام در روز"
       ],
+      "${ options }-day file version history": [
+        "تاریخچه نسخه فایل ${ options } روزه",
+        "تاریخچه نسخه فایل ${ options } روزه"
+      ],
       "${ size } attachment size": [
-        "${ size } سایز پیوست"
+        "${ size } اندازه پیوست"
+      ],
+      "${ size } of secure storage per user": [
+        "${ size } از ذخیره‌سازی امن برای هر کاربر"
       ],
       "${ size } storage": [
-        "${ size } ذخیره سازی"
+        "${ size } ذخیره‌سازی"
       ],
       "${ size } storage per user": [
         "${ size } فضای ذخیره‌سازی برای هر کاربر"
       ],
+      "1 TB secure storage": [
+        "۱ ترابایت ذخیره‌سازی امن"
+      ],
       "10 email addresses/aliases": [
         "10 نشانی ایمیل/نام مستعار"
       ],
+      "10 more premium features": [
+        "۱۰ قابلیت ویژهٔ دیگر"
+      ],
+      "10-year file version history": [
+        "تاریخچه نسخه فایل ۱۰ ساله"
+      ],
       "15 GB storage": [
-        "۱۵ گیگابایت فضای ذخیره‌سازی"
+        "۱۵ GB فضای ذخیره‌سازی"
+      ],
+      "200 GB of storage": [
+        "200 GB ذخیره‌سازی"
+      ],
+      "Advanced account protection": [
+        "محافظت پیشرفته از حساب کاربری"
+      ],
+      "All ${ BRAND_NAME } products and features": [
+        "همه محصولات و قابلیت‌های ${ BRAND_NAME }"
+      ],
+      "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
+        "همه سرویس‌های پایه‌ی ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }، ${ VPN_SHORT_APP_NAME }، ${ PASS_SHORT_APP_NAME })"
+      ],
+      "Auto-delete Spam and Trash": [
+        "حذف خودکار هرزنامه و زباله‌دان"
       ],
       "Auto-reply": [
         "پاسخ خودکار"
       ],
+      "Automatic email forwarding": [
+        "بازارسال خودکار ایمیل"
+      ],
       "Calendar sharing": [
-        "اشتراک گذاری تقویم"
+        "هم‌رسانی تقویم"
       ],
       "Catch-all": [
-        "گرفتن همه"
+        "دریافت‌کنندهٔ همه"
+      ],
+      "Collaborate and share large files": [
+        "همکاری کنید و فایل‌های بزرگ را هم‌رسانی کنید"
       ],
       "Contact groups": [
-        "گروه‌های مخاطب"
+        "گروه‌های مخاطبین"
       ],
       "Contact groups management": [
-        "مدیریت گروه های مخاطب"
+        "مدیریت گروه‌های مخاطبین"
+      ],
+      "Custom and secure business email": [
+        "ایمیل تجاری سفارشی و امن"
       ],
       "Custom email domains": [
-        "دامنه های ایمیل سفارشی"
+        "دامنه‌های ایمیل سفارشی"
+      ],
+      "Data retention policies": [
+        "سیاست‌های نگهداری داده‌ها"
+      ],
+      "Desktop app": [
+        "برنامه دسکتاپ"
       ],
       "Easy Switch import assistant": [
         "دستیار واردسازی Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "پشتیبانی سرویس دهنده ایمیل (از طریق IMAP/SMTP)"
+        "پشتیبانی کلاینت ایمیل (از طریق IMAP/SMTP)"
+      ],
+      "Email groups": [
+        "گروه‌های ایمیل"
       ],
       "Encrypted contact details": [
-        "جزئیات مخاطب رمزنگاری شده"
+        "جزئیات مخاطب رمزگذاری شده"
       ],
       "End-to-end encryption": [
         "رمزگذاری سرتاسر"
       ],
+      "Generate emails with a prompt": [
+        "تولید ایمیل با پرامپت"
+      ],
       "HTML signatures": [
         "امضاهای HTML"
       ],
+      "Online document editor": [
+        "ویرایشگر سند آنلاین"
+      ],
+      "Password health": [
+        "سلامت گذرواژه"
+      ],
       "Password-protected Emails": [
-        "ایمیل محافظت شده با رمزعبور"
+        "ایمیل‌های محافظت‌شده با گذرواژه"
+      ],
+      "Private photo backup": [
+        "پشتیبان خصوصی عکس‌ها"
+      ],
+      "Proofread and refine your emails": [
+        "ایمیل‌های خود را ویرایش و اصلاح کنید"
+      ],
+      "Quickly craft replies": [
+        "ساخت سریع پاسخ‌ها"
+      ],
+      "Recover previous file versions": [
+        "بازیابی نسخه‌های قبلی فایل‌ها"
+      ],
+      "Save time emailing": [
+        "صرفه‌جویی در زمان ارسال ایمیل"
+      ],
+      "Schedule and snooze emails for any time": [
+        "زمان‌بندی و تعویق ایمیل‌ها برای هر زمانی"
+      ],
+      "Secure file storage and sharing": [
+        "ذخیره‌سازی و اشتراک‌گذاری امن فایل"
+      ],
+      "Share files with no size limit": [
+        "هم‌رسانی فایل‌ها بدون محدودیت اندازه"
+      ],
+      "Short domain (@pm.me)": [
+        "دامنهٔ کوتاه (@pm.me)"
+      ],
+      "SMTP submission": [
+        "ارسال با SMTP"
+      ],
+      "Support for up to 2 users": [
+        "پشتیبانی از حداکثر ۲ کاربر"
+      ],
+      "Sync and backup all your files across devices": [
+        "همگام‌سازی و پشتیبان‌گیری از همه فایل‌های شما در دستگاه‌ها"
       ],
       "Unlimited filters": [
-        "بی نهایت فیلتر"
+        "فیلترهای نامحدود"
       ],
       "Unlimited folders": [
-        "بی نهایت پوشه"
+        "پوشه‌های نامحدود"
       ],
       "Unlimited folders, labels, and filters": [
         "پوشه‌ها، برچسب‌ها و فیلترهای نامحدود"
       ],
       "Unlimited labels": [
-        "بی نهایت برچسب"
+        "برچسب‌های نامحدود"
       ],
       "Unlimited messages per day": [
         "پیام‌های نامحدود در روز"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "تا ${ totalStorageSize } ذخیره سازی"
+        "تا ${ totalStorageSize } ذخیره‌سازی"
+      ]
+    },
+    "new_plans: feature info": {
+      "1 custom email domain": [
+        "۱ دامنه ایمیل سفارشی"
+      ],
+      "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
+        "چندین نشانی ایمیل برای هویت‌های آنلاین‌تان ایجاد کنید؛ مثلاً JohnShopper@${ domain } برای حساب‌های خرید، JohnNews@${ domain2 } برای اشتراک اخبار"
+      ],
+      "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
+        "فضای ذخیره‌سازی بین ${ MAIL_APP_NAME }، ${ CALENDAR_APP_NAME } و ${ DRIVE_APP_NAME } مشترک است"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: ایجاد، ویرایش و همکاری روی سندهای رمزگذاری سرتاسر."
+      ],
+      "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "${ DRIVE_APP_NAME }: فایل‌های خود را با ذخیره‌سازی ابری رمزگذاری شده امن کنید. شامل همگام‌سازی خودکار، اشتراک‌گذاری فایل رمزگذاری شده و موارد بیشتر."
+      ],
+      "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
+        "${ MAIL_APP_NAME }: ایمیل‌های خود را با رمزگذاری سرتاسر امن کنید. شامل پشتیبانی از دامنه‌های ایمیل سفارشی، 15 نشانی ایمیل، نام‌های مستعار نامحدودِ hide-my-email و موارد دیگر."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: ایجاد، ویرایش و همکاری روی برگه‌های رمزگذاری سرتاسر."
+      ],
+      "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
+        "به ${ MAIL_APP_NAME } و ${ CALENDAR_APP_NAME } از راحتی دسکتاپ خود دسترسی داشته باشید"
+      ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "آدرس ها توانایی کامل ارسال و دریافت دارند. یک کاربر میتواند چندین آدرس به خود اختصاص دهد؛ اما یک آدرس واحد را نمیتوان به چندین کاربر اختصاص داد."
+        "نشانی‌ها توانایی کامل ارسال و دریافت دارند. یک کاربر می‌تواند چندین نشانی به خود اختصاص دهد؛ اما یک نشانی واحد را نمی‌توان به چندین کاربر اختصاص داد."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "اجازه میدهد تا پاسخ های خودکار را برای پیام های دریافتی تنظیم کنید"
+        "به شما اجازه می‌دهد پاسخ‌های خودکار (پاسخ خودکار) را برای پیام‌های دریافتی‌تان برپا کنید."
+      ],
+      "Automatically clear out messages older than 30 days from Trash and Spam": [
+        "پاک کردن خودکار پیام‌های قدیمی‌تر از 30 روز از زباله‌دان و هرزنامه"
+      ],
+      "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
+        "ایمیل‌های ارسال‌شده به حساب کاربری ${ MAIL_APP_NAME } خود را به‌طور خودکار به هر نشانی ایمیل دیگری بازارسال کنید."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "ارسال ایمیل های تبلیغاتی انبوه یا برنامه ای در خال حاضر پشتیبانی نمیشود. توصیه میکنیم از یک ارائه کننده خدمات ایمیل اختصاصی برا این کار استفاده کنید."
+        "ارسال ایمیل‌های تبلیغاتی انبوه یا برنامه‌ای در حال حاضر پشتیبانی نمی‌شود. توصیه می‌کنیم برای این کار از یک ارائه‌کننده خدمات ایمیل اختصاصی استفاده کنید."
+      ],
+      "Choose custom times to be reminded about an email or for your message to arrive": [
+        "زمان‌های سفارشی انتخاب کنید تا دربارهٔ ایمیلی به شما یادآوری شود یا پیامتان برسد"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "چندین آدرس ایمیل برای هویت های آنلاین خود، مانند JohnShopper@${ domain } برای حساب های خرید، JohnNews@${ domain } برای اشتراک اخبار ایجاد کنید"
+        "چندین نشانی ایمیل برای هویت‌های آنلاین خود، مانند JohnShopper@${ domain } برای حساب‌های خرید، JohnNews@${ domain } برای اشتراک اخبار ایجاد کنید"
+      ],
+      "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
+        "تا ${ n } نشانی ایمیل/نام مستعار ایجاد کنید که می‌توانید آن‌ها را به اعضای خانواده اختصاص دهید. از آن‌ها برای هویت‌های آنلاین استفاده کنید، مثلاً JohnShopper@${ domain } برای حساب‌های خرید."
+      ],
+      "Email everyone in a group with a single email address": [
+        "ارسال ایمیل به همه اعضای یک گروه با یک نشانی ایمیل"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "تضمین میکند تا همه ایمیل های ارسال شده به دامنه خود را دیافت کنید، حتی اگر آدرس ایمیل وجود ندارد، دیگر وجود ندارد یا اشتباهی تایپ شده است"
+        "تضمین می‌کند که همه ایمیل‌های ارسال‌شده به دامنه شما را دریافت کنید، حتی اگر نشانی ایمیل وجود نداشته باشد، دیگر وجود نداشته باشد یا غلط تایپی داشته باشد."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "پشتیبانی از IMAP برای استفاده برنامه های کامپیوتر (مانند Outlook، Apple Mail, Thunderbird) از طریق ${ MAIL_APP_NAME } محدود است. در حال حاضر یکپارچه سازهای IMAP مبتنی بر ابر پشتیبانی نمیشوند."
+        "پشتیبانی از IMAP محدود به استفاده از برنامه‌های رومیزی (مانند Outlook، Apple Mail، Thunderbird) از طریق ${ MAIL_APP_NAME } Bridge است. یکپارچه‌سازی‌های IMAP مبتنی بر ابر در حال حاضر پشتیبانی نمی‌شوند."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "برچسب ها علامت های ساده ای هستند که میتوانید به پیام ها اضافه کنید تا آنها را راحت تر پیدا کنید یا به آنها فیلتر اعمال کنید"
+        "برچسب‌ها علامت‌های ساده‌ای هستند که می‌توانید به پیام‌ها اضافه کنید تا آن‌ها را راحت‌تر پیدا کنید یا به آن‌ها فیلتر اعمال کنید"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "با استفاده از لوگوها، تصاویر، آیکون های شبکه های اجتماعی، لینک جزئیات مخاطب شما و بیشتر، امضای ایمیل خود را شخصی سازی کنید"
+        "امضای ایمیل خود را با لوگوها، تصاویر، آیکون‌های شبکه‌های اجتماعی، پیوندهایی به جزئیات مخاطب شما و موارد دیگر شخصی‌سازی کنید"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "از دسترسی به پیام ها توسط ${ BRAND_NAME } یا برنامه های مستقل از ما جلوگیری میکند. تنها افرادی که میتوانند پیام ها را بخوانند فرستنده و گیرنده مورد نظر هستند."
+        "از دسترسی به پیام‌ها توسط ${ BRAND_NAME } یا اشخاص ثالث جلوگیری می‌کند. تنها افرادی که می‌توانند پیام‌ها را بخوانند، فرستنده و گیرنده مورد نظر هستند."
       ],
       "Quickly set up out-of-office messages": [
-        "پیام ها خارج از دفتر را به سرعت تنظیم کنید"
+        "پیام‌های خارج از دفتر را به‌سرعت برپا کنید"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "ایمیل ها، تقویم ها یا مخاطبین خود را از هر ارائه کننده ای باسرعت انتقال دهید"
+        "ایمیل‌ها، تقویم‌ها یا مخاطبین خود را از هر ارائه‌کننده‌ای به‌سرعت انتقال دهید"
+      ],
+      "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
+        "با ذخیره‌سازی ابری رمزگذاری شده، از فایل‌های خود محافظت کنید. شامل همگام‌سازی خودکار، اشتراک‌گذاری فایل رمزگذاری شده و موارد دیگر."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "جزئیات مخاطبین خود را مانند شماره تلفن، آدرس، روز تولد و یادداشت های شخصی را بطور امن ذخیره کنید. رمزگذاری دسترسی صفر تضمین میکند که ${ BRAND_NAME } هیچوقت به آنها دسترسی نداشته باشد."
+        "جزئیات مخاطبین خود را مانند شماره تلفن، نشانی، تاریخ تولد و یادداشت‌های شخصی به‌طور امن ذخیره کنید. رمزگذاری با دسترسی صفر تضمین می‌کند که حتی ${ BRAND_NAME } هم نتواند به آن‌ها دسترسی داشته باشد."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "ایمیل ها را به گروه های بزرگ بوسیله ایجاد گرو های مخاطب به تعدادمورد نیازتان به آسانی و سرعت ارسال کنید. (تا 100 مخاطب یرای هر گروه)"
+        "ایمیل‌ها را با ایجاد هر تعداد گروه مخاطبین که نیاز دارید، به‌سرعت و آسانی به گروه‌های بزرگ ارسال کنید (تا 100 مخاطب برای هر گروه)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "فیلتر ها را تنظیم کنید تا بطور خودکار ایمیل های شما را پاسخ داده شده، مرتب سازی شوند و/یا برچسب گذاری شوند"
+        "فیلترها را برپا کنید تا به‌طور خودکار به ایمیل‌های شما پاسخ دهند، آن‌ها را مرتب‌سازی و/یا برچسب‌گذاری کنند"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "فایل ها و پوشه های خود را با هرکسی توسط لینک های امن و قابل اشتراک، به اشتراک بگذارید"
+        "فایل‌ها یا پوشه‌های خود را با هر کسی از طریق پیوندهای امن و قابل هم‌رسانی هم‌رسانی کنید"
+      ],
+      "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
+        "SMTP به سرویس‌ها یا دستگاه‌های شخص ثالث اجازه می‌دهد از طریق ${ MAIL_APP_NAME } ایمیل ارسال کنند."
+      ],
+      "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "فضای ذخیره‌سازی در ${ MAIL_APP_NAME }، ${ CALENDAR_APP_NAME }، ${ DRIVE_APP_NAME } و ${ PASS_APP_NAME } مشترک است"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "فضای ذخیره‌سازی مابین ${ MAIL_APP_NAME }، ${ CALENDAR_APP_NAME } و ${ DRIVE_APP_NAME } به اشتراک گذاشته میشود. مدیران میتوانند فضای مختلفی به کاربران سازمان خود اختصاص دهند"
       ],
+      "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
+        "فضای ذخیره‌سازی بین کاربران در ${ MAIL_APP_NAME }، ${ CALENDAR_APP_NAME }، ${ DRIVE_APP_NAME } و ${ PASS_APP_NAME } مشترک است"
+      ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "از آدرس های دامنه ایمیل سفارشی خود استفاده کنید، مانند you@yourname.com"
+        "از نشانی‌های دامنه ایمیل سفارشی خود استفاده کنید، مانند you@yourname.com"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "هنگام ارسال به دیگر کاربران ${ MAIL_APP_NAME } رمزگذاری بطور خودکار انجام میشود. ارسال به کاربران غیر ${ MAIL_APP_NAME_TWO } نیازمند رمزعبوری قبل از ارسال است."
+        "هنگام ارسال به دیگر کاربران ${ MAIL_APP_NAME }، رمزگذاری به‌طور خودکار انجام می‌شود. ارسال به کاربران غیر ${ MAIL_APP_NAME_TWO } نیازمند تنظیم گذرواژه پیش از ارسال است."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -1253,12 +1563,36 @@
         "گذرواژه"
       ]
     },
+    "saml: Error": {
+      "Sign in wasn't successfully completed.": [
+        "ورود به حساب با موفقیت انجام نشد."
+      ]
+    },
     "sso": {
       "Sign in": [
         "ورود به حساب"
       ],
       "Sign in to your organization": [
         "به سازمان خود وارد شوید"
+      ],
+      "You'll be redirected to your third-party SSO provider.": [
+        "به صفحه ورود ارائه‌دهنده SSO شخص ثالث خود هدایت خواهید شد."
+      ]
+    },
+    "storage_split: feature": {
+      "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
+        "ذخیره‌سازی برای داده‌های تولیدشده توسط ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }، ${ CALENDAR_SHORT_APP_NAME }، ${ CONTACTS_SHORT_APP_NAME } و ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Up to ${ totalStorageSize } Drive storage": [
+        "تا ${ totalStorageSize } ذخیره‌سازی ابر"
+      ],
+      "Up to ${ totalStorageSize } Mail storage": [
+        "تا ${ totalStorageSize } ذخیره‌سازی Mail"
+      ]
+    },
+    "storage_split: info": {
+      "For all ${ BRAND_NAME } services": [
+        "برای همه سرویس‌های ${ BRAND_NAME }"
       ]
     },
     "Success": {
@@ -1266,21 +1600,33 @@
         "کد به ${ methodTo } ارسال شد"
       ],
       "Verification successful": [
-        "تایید با موفقیت بود"
+        "اعتبارسنجی با موفقیت انجام شد"
       ]
     },
     "Title": {
+      "Account restricted": [
+        "حساب کاربری محدود شده"
+      ],
+      "Account temporarily locked": [
+        "حساب کاربری موقتاً قفل شده است"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "تشخیص انسان"
+        "اعتبارسنجی"
       ],
       "Invalid verification code": [
-        "کد تایید نامعتبر است"
+        "کد اعتبارسنجی نامعتبر است"
       ],
       "Request new code": [
         "درخواست کد جدید"
       ],
       "Two-factor authentication": [
-        "احراز هویت دو مرحله‌ای"
+        "اصالت‌سنجی دو-عاملی"
+      ],
+      "Verify it’s you": [
+        "تأیید هویت شما"
       ]
     },
     "Validation": {
@@ -1289,8 +1635,8 @@
         "گذرواژه باید حداقل ${ MIN_PASSWORD_LENGTH } نویسه داشته باشد"
       ],
       "Try a shorter username (${ n } character max)": [
-        "یک نام کاربری کوتاه تر انتخاب کنید (حداکثر ${ n } کارکتر)",
-        "یک نام کاربری کوتاه تر انتخاب کنید (حداکثر ${ n } کارکتر)"
+        "یک نام کاربری کوتاه‌تر انتخاب کنید (حداکثر ${ n } کاراکتر)",
+        "یک نام کاربری کوتاه‌تر انتخاب کنید (حداکثر ${ n } کاراکتر)"
       ]
     }
   }

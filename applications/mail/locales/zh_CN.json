@@ -5,31 +5,8 @@
   },
   "contexts": {
     "account": {
-      "Forwarding will start soon. New emails will appear in your inbox.": [
-        "转发将很快开始。 新邮件将出现在您的收件箱中。"
-      ],
       "Mail forward stopped": [
         "邮件转发已停止"
-      ]
-    },
-    "Account Settings - Info": {
-      "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 ${ remainingCount } 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 1 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
-      ],
-      "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到潜在的 ${ name } 泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
-      ],
-      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
-      ],
-      "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的信息至少涉及一次数据泄露。请开启 ${ DARK_WEB_MONITORING_NAME } 查看详情并采取措施。${ link }"
       ]
     },
     "Action": {
@@ -115,7 +92,7 @@
         "添加参与者"
       ],
       "Add payment method": [
-        "添加付款方式"
+        "添加支付方式"
       ],
       "Add phone number": [
         "添加电话号码"
@@ -919,7 +896,7 @@
         "管理标签"
       ],
       "Manage Snooze": [
-        "管理延迟通知"
+        "管理延后"
       ],
       "Manage users/addresses": [
         "管理用户/地址"
@@ -1558,7 +1535,7 @@
         "跳过验证"
       ],
       "Snooze": [
-        "延迟通知"
+        "延后"
       ],
       "Special Offer": [
         "超值特惠"
@@ -1669,7 +1646,7 @@
         "重试"
       ],
       "Try another method": [
-        "更换验证方式"
+        "尝试其他验证方式"
       ],
       "Try categories": [
         "尝试分类"
@@ -1699,13 +1676,13 @@
         "无标号列表"
       ],
       "Unsnooze": [
-        "取消延迟通知"
+        "取消延后"
       ],
       "Unstar": [
         "取消星标"
       ],
       "Unsubscribe": [
-        "取消订阅"
+        "退订"
       ],
       "Unsubscribe from ${ selectedCount }": [
         "退订 ${ selectedCount } 项"
@@ -1735,7 +1712,7 @@
         "升级至 200 GB 存储空间"
       ],
       "Upgrade Now": [
-        "立即升级账户"
+        "立即升级"
       ],
       "Upgrade now": [
         "立即升级账户"
@@ -1862,9 +1839,6 @@
       ],
       "Your desktop app free trial ends in 5 days. ${ upgradeButton }": [
         "您的桌面应用免费试用将在 5 天内结束。 ${ upgradeButton }"
-      ],
-      "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
-        "您的桌面应用免费试用将在 ${ formattedEndDate }结束。 ${ upgradeButton }"
       ],
       "Your email writing assistant": [
         "您的邮件写作助手"
@@ -2333,7 +2307,7 @@
         "应用程序问题"
       ],
       "Authenticator problem": [
-        "验证问题"
+        "验证器问题"
       ],
       "Bridge problem": [
         "Bridge 问题"
@@ -2382,9 +2356,6 @@
       ],
       "Payments problem": [
         "支付问题"
-      ],
-      "Sheets problem": [
-        "表格问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -2472,25 +2443,25 @@
     },
     "Calendar invite info": {
       "${ participantName } accepted an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已接受您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已接受您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } accepted an invitation and proposed a new time for this event.": [
         "${ participantName } 已接受邀请并为该事件提议了新时间"
       ],
       "${ participantName } accepted an invitation to one occurrence of the event.": [
-        "${ participantName } 已接受某次事件邀请"
+        "${ participantName } 已接受该事件的某次日程邀请"
       ],
       "${ participantName } accepted an invitation to this event.": [
         "${ participantName } 已接受事件邀请"
       ],
       "${ participantName } accepted your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已接受您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已接受您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } accepted your invitation and proposed a new time for this event.": [
         "${ participantName } 已接受邀请并为该事件提议了新时间"
       ],
       "${ participantName } accepted your invitation to one occurrence of the event.": [
-        "${ participantName } 已接受某次事件邀请"
+        "${ participantName } 已接受该事件的某次日程邀请"
       ],
       "${ participantName } accepted your invitation.": [
         "${ participantName } 已接受邀请"
@@ -2499,100 +2470,100 @@
         "${ participantName } 请求获取事件的最新更新"
       ],
       "${ participantName } asked for the latest updates to an event which does not exist anymore. You have no calendars.": [
-        "${ participantName } 请求获取某次事件的最新更新，但该事件已不在您的日历中！"
+        "${ participantName } 请求获取某个事件的最新更新，但该事件已不存在，且您没有日历！"
       ],
       "${ participantName } asked for the latest updates to an event which does not exist in your calendar anymore.": [
-        "${ participantName } 请求获取某次事件的最新更新，但该事件已不在您的日历中！"
+        "${ participantName } 请求获取某个事件的最新更新，但该事件已不在您的日历中！"
       ],
       "${ participantName } asked for the latest updates to an event which doesn't match your invitation details. Please verify the invitation details in your calendar.": [
-        "${ participantName } 曾请求获取某次事件的最新更新，但该事件与您邀请详情不符，请核实您日历中邀请详情！"
+        "${ participantName } 曾请求获取某个事件的最新更新，但该事件与您的邀请详情不符，请核实您日历中的邀请详情！"
       ],
       "${ participantName } declined an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已拒绝您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已拒绝您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } declined an invitation and proposed a new time for this event.": [
         "${ participantName } 已拒绝邀请并为该事件提议了新时间"
       ],
       "${ participantName } declined an invitation to one occurrence of the event.": [
-        "${ participantName } 已拒绝某次事件邀请"
+        "${ participantName } 已拒绝该事件的某次日程邀请"
       ],
       "${ participantName } declined an invitation to this event.": [
         "${ participantName } 已拒绝本次事件邀请"
       ],
       "${ participantName } declined your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已拒绝您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已拒绝您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } declined your invitation and proposed a new time for this event.": [
         "${ participantName } 已拒绝邀请并为该事件提议了新时间"
       ],
       "${ participantName } declined your invitation to one occurrence of the event.": [
-        "${ participantName } 已拒绝某次事件邀请"
+        "${ participantName } 已拒绝该事件的某次日程邀请"
       ],
       "${ participantName } declined your invitation.": [
         "${ participantName } 已拒绝邀请"
       ],
       "${ participantName } had accepted an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 曾接受邀请并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 曾接受邀请并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 已接受您的邀请并为该事件提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had accepted an invitation to one occurrence of the event.": [
-        "${ participantName } 已接受某次事件邀请"
+        "${ participantName } 已接受该事件的某次日程邀请"
       ],
       "${ participantName } had accepted an invitation to this event.": [
         "${ participantName } 已接受事件邀请"
       ],
       "${ participantName } had accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 曾接受邀请并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 曾接受邀请并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 已接受您的邀请并为该事件提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had declined an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 已拒绝您的邀请，并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 已拒绝您的邀请，并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had declined an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 曾拒绝邀请并为该事件提出了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had declined an invitation to one occurrence of the event.": [
-        "${ participantName } 已拒绝某次事件邀请"
+        "${ participantName } 已拒绝该事件的某次日程邀请"
       ],
       "${ participantName } had declined an invitation to this event.": [
         "${ participantName } 已拒绝本次事件邀请"
       ],
       "${ participantName } had declined your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 已拒绝您的邀请，并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 已拒绝您的邀请，并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had declined your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 曾拒绝邀请并为该事件提出了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had previously accepted your invitation to one occurrence of the event.": [
-        "${ participantName } 先前已接受某次事件邀请"
+        "${ participantName } 先前已接受该事件的某次日程邀请"
       ],
       "${ participantName } had previously accepted your invitation.": [
         "${ participantName } 先前已接受邀请"
       ],
       "${ participantName } had previously declined your invitation to one occurrence of the event.": [
-        "${ participantName } 先前已拒绝某次事件邀请"
+        "${ participantName } 先前已拒绝该事件的某次日程邀请"
       ],
       "${ participantName } had previously declined your invitation.": [
         "${ participantName } 先前已拒绝邀请"
       ],
       "${ participantName } had previously tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } 先前已暂定接受某次事件邀请"
+        "${ participantName } 先前已暂定接受该事件的某次日程邀请"
       ],
       "${ participantName } had previously tentatively accepted your invitation.": [
         "${ participantName } 先前已暂定接受邀请"
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date.": [
-        "${ participantName } 曾为某次事件提出了新时间，但提议已过期！"
+        "${ participantName } 曾为此事件的某次日程提出了新时间，但提议已过期！"
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date. The event does not exist in your calendar anymore.": [
-        "${ participantName } 曾为某次事件提出了新时间，但提议已过期，且该事件已不在您的日历中！"
+        "${ participantName } 曾为此事件的某次日程提出了新时间，但提议已过期，且该事件已不在您的日历中！"
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date. You have no calendars.": [
-        "${ participantName } 曾为某次事件提出了新时间，但提议已过期，且您没有日历！"
+        "${ participantName } 曾为此事件的某次日程提出了新时间，但提议已过期，且您没有日历！"
       ],
       "${ participantName } had proposed a new time for this event. This proposal is out of date.": [
         "${ participantName } 曾为本次事件提出了新时间，但提议已过期！"
@@ -2604,19 +2575,19 @@
         "${ participantName } 曾为本次事件提出了新时间，但提议已过期，且您没有日历！"
       ],
       "${ participantName } had tentatively accepted an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 曾暂定接受邀请并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 曾暂定接受邀请并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had tentatively accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 已暂定接受邀请并为该事件提议了新时间，但答复和提议均已过期！"
       ],
       "${ participantName } had tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } 已暂定接受某次事件邀请"
+        "${ participantName } 已暂定接受该事件的某次日程邀请"
       ],
       "${ participantName } had tentatively accepted an invitation to this event.": [
         "${ participantName } 曾暂定接受本次事件邀请"
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } 曾暂定接受邀请并为该某次事件提议了新时间，但回复和提议均已过期！"
+        "${ participantName } 曾暂定接受邀请并为该事件的某次日程提议了新时间，但回复和提议均已过期！"
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } 已暂定接受邀请并为该事件提议了新时间，但答复和提议均已过期！"
@@ -2625,31 +2596,31 @@
         "${ participantName } 不在参与者列表中！"
       ],
       "${ participantName } proposed a new time for one occurrence of this event.": [
-        "${ participantName } 为某次事件提议了新时间"
+        "${ participantName } 为此事件的某次日程提议了新时间"
       ],
       "${ participantName } proposed a new time for this event.": [
         "${ participantName } 为该事件提议了新时间"
       ],
       "${ participantName } tentatively accepted an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已暂定接受您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已暂定接受您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } tentatively accepted an invitation and proposed a new time for this event.": [
         "${ participantName } 已暂定接受并为该事件提议了新时间"
       ],
       "${ participantName } tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } 已暂定接受某次事件邀请"
+        "${ participantName } 已暂定接受该事件的某次日程邀请"
       ],
       "${ participantName } tentatively accepted an invitation to this event.": [
         "${ participantName } 已暂定接受本次事件邀请"
       ],
       "${ participantName } tentatively accepted your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } 已暂定接受您的邀请，并为该某次事件提议了新时间"
+        "${ participantName } 已暂定接受您的邀请，并为该事件的某次日程提议了新时间"
       ],
       "${ participantName } tentatively accepted your invitation and proposed a new time for this event.": [
         "${ participantName } 已暂定接受并为该事件提议了新时间"
       ],
       "${ participantName } tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } 已暂定接受某次事件邀请"
+        "${ participantName } 已暂定接受该事件的某次日程邀请"
       ],
       "${ participantName } tentatively accepted your invitation.": [
         "${ participantName } 已暂定接受邀请"
@@ -4479,13 +4450,13 @@
         "有了联系人群组，只需点击一下，就可以向群组中的每个人发送电子邮件。"
       ],
       "With custom snooze, you can hide emails and set them to reappear at a better time.": [
-        "通过自定义推迟功能，您可以隐藏邮件并设置在更合适的时间重新显示。"
+        "通过自定义延后功能，您可以隐藏邮件并设置在更合适的时间重新显示。"
       ],
       "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
         "您已有一个转发至 ${ MAIL_APP_NAME } 的 Gmail 地址。请在下方关联，以便直接从 ${ MAIL_APP_NAME } 收发邮件。"
       ],
       "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "您已有一个转发至 ${ MAIL_APP_NAME } 的 Gmail 地址。请在下方关联，以便直接从 ${ MAIL_APP_NAME } 收发邮件。"
+        "您已有多个 Gmail 地址转发至 ${ MAIL_APP_NAME }。请在下方关联其中一个，以便直接从 ${ MAIL_APP_NAME } 收发邮件。"
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "您可以导入 iCal 格式（. ics 文件）的日程。文件大小上限为 ${ MAX_IMPORT_FILE_SIZE_STRING }，且日程总数上限为 ${ MAX_IMPORT_EVENTS_STRING }。若您的文件超出限制，请先拆分成较小的文件。"
@@ -4564,7 +4535,7 @@
     },
     "Downgrade account reason": {
       "Bugs or quality issue": [
-        "软件缺陷或质量问题"
+        "Bug 或质量问题"
       ],
       "I do not wish to share": [
         "我不希望分享"
@@ -4594,10 +4565,10 @@
         "其他原因（请评论）"
       ],
       "Subscription is too expensive": [
-        "费用过高"
+        "订阅费太高了"
       ],
       "Switching to a different provider": [
-        "打算改用其他邮箱"
+        "改用其他提供商"
       ],
       "Temporary need, may come back in the future": [
         "临时需要退订，以后可能会重新开通"
@@ -4638,7 +4609,7 @@
         "${ count } 个文件夹"
       ],
       "${ itemCount } item": [
-        "${ itemCount } 个项目"
+        "${ itemCount } 项"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4656,12 +4627,6 @@
       "2 TB of storage to share": [
         "2 TB 共享存储空间"
       ],
-      "2 user accounts": [
-        "2 个用户账户"
-      ],
-      "All premium features from your current plan": [
-        "您当前套餐的所有付费版服务器功能"
-      ],
       "Only": [
         "仅"
       ]
@@ -4677,9 +4642,6 @@
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
         "使用 ${ BRAND_NAME } Duo 获得 4 倍存储空间"
-      ],
-      "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "使用 ${ BRAND_NAME } Duo 分享您的套餐"
       ]
     },
     "Easy switch": {
@@ -4837,9 +4799,6 @@
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
         "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
       ],
-      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
-        "${ DRIVE_APP_NAME } 已更新。请刷新页面。"
-      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } (针对 <${ email }>)，您可以添加其他密钥或为此联系人禁用加密以解决该问题。"
       ],
@@ -4889,7 +4848,7 @@
         "无法解析别名选项"
       ],
       "Aliases could not be loaded": [
-        "别名无法加载"
+        "无法加载别名"
       ],
       "Amount above the maximum.": [
         "金额太大。"
@@ -5071,9 +5030,6 @@
       "Editing billing address is not available at the moment. Please try again later.": [
         "当前无法编辑账单地址，请稍后重试。"
       ],
-      "Email address disabled": [
-        "邮箱地址已停用"
-      ],
       "Email address is required": [
         "邮箱地址必须填写"
       ],
@@ -5207,7 +5163,7 @@
         "邮箱地址无效"
       ],
       "Invalid expiration time": [
-        "无效过期时间"
+        "无效的过期时间"
       ],
       "Invalid IBAN": [
         "无效IBAN"
@@ -5249,7 +5205,7 @@
         "旧版公开链接无法更新，请重新创建新的公开链接！"
       ],
       "Maximum expiration time reached.": [
-        "有效期过长"
+        "有效期已达上限"
       ],
       "Maximum number of attachments (${ attachmentsCountLimit }) exceeded": [
         "超出附件数量上限 (${ attachmentsCountLimit })"
@@ -5384,7 +5340,7 @@
         "未找到照片"
       ],
       "Please activate your search again": [
-        "请重新开启全文搜索"
+        "请再次激活您的搜索"
       ],
       "Please check if your ABN is registered for cross-border VAT": [
         "请检查您的 ABN 是否已注册跨境增值税"
@@ -5593,9 +5549,6 @@
       "The attachment could not be decrypted.\nIf you have the corresponding private key, you will still be able to decrypt\nthe file with a program such as GnuPG.": [
         "部分附件无法解密。\n如果您拥有对应的私钥，仍可使用 GnuPG 等程序解密这些文件。"
       ],
-      "The email addresses do not match": [
-        "邮箱地址不一致"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "文件夹名称无效，请更改。"
       ],
@@ -5688,9 +5641,6 @@
       ],
       "This message has already been sent. A new draft has been saved.": [
         "邮件已发送，已保存新草稿。"
-      ],
-      "This message may contain some links URL that cannot be properly opened by your current browser.": [
-        "此邮件含有浏览器不能打开的链接."
       ],
       "Too many server errors, please try again later": [
         "服务器错误过多，请稍后重试"
@@ -5822,7 +5772,7 @@
         "字数超过限制，请缩短邮件内容。"
       ],
       "Your emails cannot be decrypted due to a recent password reset. If you remember your previous password, you can ${ reActivateKeyLink } in order to access your messages. ${ learnMoreLink }": [
-        "您近期重置过密码，因此无法解密以前的邮件。如果您回忆起曾经使用的密码，${ reActivateKeyLink }即可阅读以前的邮件。${ learnMoreLink }"
+        "您近期重置过密码，因此无法解密以前的邮件。如果您回忆起曾经使用的密码，${ reActivateKeyLink } 即可阅读以前的邮件。${ learnMoreLink }"
       ],
       "Your import will not be processed.": [
         "此次导入将不会进行。"
@@ -5891,9 +5841,6 @@
       ],
       "An unexpected error occurred. Import must be restarted.": [
         "出现意外错误，需重新开始导入。"
-      ],
-      "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
-        "文件 ${ formattedFilename } 中的日程数已超过 ${ MAX_IMPORT_EVENTS }。"
       ],
       "Your file ${ formattedFilename } has an invalid method and cannot be imported.": [
         "您的文件 ${ formattedFilename } 包含一个无效的 method 属性，无法导入。"
@@ -6381,7 +6328,7 @@
         "${ Label.Name } 标签已更改"
       ],
       "Filter ${ Filter.Name } updated": [
-        "过滤 ${ Filter.Name } 已更新"
+        "筛选 ${ Filter.Name } 已更新"
       ]
     },
     "Filter preview": {
@@ -6416,9 +6363,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font Size Default": {
@@ -7161,10 +7105,10 @@
         "${ IDEAL_WERO_BRAND_NAME } 标记"
       ],
       "${ label } filter added": [
-        "已添加 ${ label } 筛选器"
+        "已添加 ${ label } 筛选"
       ],
       "${ label } filter removed": [
-        "已移除 ${ label } 筛选器"
+        "已移除 ${ label } 筛选"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } 内置 ${ BRAND_NAME } Scribe 写作助手"
@@ -7299,7 +7243,7 @@
         "已屏蔽 ${ trackersCount } 个跟踪器"
       ],
       "${ unreadCount } newsletter": [
-        "${ unreadCount } 份通讯"
+        "${ unreadCount } 份新闻通讯"
       ],
       "${ unreadCount } scheduled message": [
         "${ unreadCount } 封定时邮件"
@@ -7347,10 +7291,10 @@
         "**Kill switch**：当 VPN 意外断开时，立即阻断互联网连接，防止数据泄漏。"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
       ],
       "1 device per user": [
         "1 设备/用户"
@@ -7461,7 +7405,7 @@
         "全部（${ totalFoldersCount } 个标签）"
       ],
       "All filters removed": [
-        "已移除所有筛选器"
+        "已移除所有筛选"
       ],
       "All messages from this mailing list will be marked as read.": [
         "该邮件列表的所有邮件将被标为已读"
@@ -7509,7 +7453,7 @@
         "下次打开邮箱时将显示另一条提示"
       ],
       "Any scheduled or snoozed messages will be canceled.": [
-        "所有的定时发送和延迟通知都将取消"
+        "所有定时发送或已延后的邮件都将被取消。"
       ],
       "Any subfolders will also be deleted. However, emails stored in the folder ${ nameDeleted } will not be deleted and can be found in All Mail folder.": [
         "任何子文件夹也将被删除。不过，储存在 ${ nameDeleted } 文件夹中的邮件不会被删除，且可以在“所有邮件”文件夹中找到。"
@@ -7656,7 +7600,7 @@
         "记不住密码？我们可以帮助您清除使用此密钥加密的所有联系人的加密数据，并在此过程中忽略警告。"
       ],
       "Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
-        "分类功能类似于垃圾邮件过滤器，但 ${ MAIL_APP_NAME } 绝不会读取您的邮件或分享您的数据。"
+        "分类功能类似于垃圾邮件筛选，但 ${ MAIL_APP_NAME } 绝不会读取您的邮件或分享您的数据。"
       ],
       "Center": [
         "居中"
@@ -7803,7 +7747,7 @@
         "新建标签"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "我们的条款 ${ termsLink } 不允许创建多个免费账户。"
+        "我们的 ${ termsLink } 不允许创建多个免费账户。"
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "根据当前账户等级的剩余有效时间折算返还的余额"
@@ -7929,16 +7873,16 @@
         "草稿"
       ],
       "Draft a ${ kind }": [
-        "起草一封${ kind }"
+        "起草一封 ${ kind }"
       ],
       "Draft a ${ kind } to ${ recipient }": [
-        "起草一封发给 ${ recipient } 的${ kind }"
+        "起草一封发给 ${ recipient } 的 ${ kind }"
       ],
       "Draft an ${ kind }": [
-        "起草一封${ kind }"
+        "起草一封 ${ kind }"
       ],
       "Draft an ${ kind } to ${ recipient }": [
-        "起草一封发给 ${ recipient } 的${ kind }"
+        "起草一封发给 ${ recipient } 的 ${ kind }"
       ],
       "Draft discarded": [
         "草稿已删除"
@@ -7947,10 +7891,10 @@
         "草稿已保存"
       ],
       "Drafted a ${ kind }": [
-        "已起草一封${ kind }"
+        "已起草一封 ${ kind }"
       ],
       "Drafted an ${ kind }": [
-        "已起草一封${ kind }"
+        "已起草一封 ${ kind }"
       ],
       "Drop file here to upload": [
         "拖至此处上传文件"
@@ -7974,7 +7918,7 @@
         "轻松管理和退订新闻通讯和邮件列表"
       ],
       "Edit ${ contact }": [
-        "编辑${ contact }"
+        "编辑 ${ contact }"
       ],
       "Edit a contact": [
         "编辑联系人"
@@ -8106,10 +8050,10 @@
         "附件"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计上限 100 GB，文件数量上限 100,000 个，单文件大小上限 50 GB"
+        "仅限文件 (不含照片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }) - 总计最多 100 GB，最多 100,000 个文件，单个文件最大 50 GB"
       ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
-        "筛选规则对所有邮件都有效，既包括收到的，也包括发出的。每条规则包括名称、条件和操作三部分。"
+        "筛选对所有邮件都有效，既包括收到的，也包括发出的。每条筛选必须至少包含名称、条件和操作三部分。"
       ],
       "Folder": [
         "文件夹"
@@ -8118,7 +8062,7 @@
         "仅需 ${ price }"
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "若需要了解更多移除这些限制的信息，请通过${ mailLink }登录。"
+        "如需了解更多信息并解除限制，请通过 ${ mailLink } 登录。"
       ],
       "For anytime access to email and an optimized mobile experience, download our ${ androidAppLink } or ${ iosAppLink }.": [
         "如需随时访问邮件并获得优化的移动端体验，请下载我们的 ${ androidAppLink } 或 ${ iosAppLink } 应用。"
@@ -8187,7 +8131,7 @@
         "继续操作后将发生以下情况："
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "嗨 ${ LUMO_SHORT_APP_NAME }，看看我收件箱里最常收到什么，以及我已有的文件夹和筛选器，然后建议如何保持井然有序：现有的哪些需要调整，以及有什么值得新增的。先给我讲讲你的方案，我说同意之前不要移动任何邮件。"
+        "嗨 ${ LUMO_SHORT_APP_NAME }，看看我收件箱里最常收到什么，以及我已有的文件夹和筛选，然后建议如何保持井然有序：现有的哪些需要调整，以及有什么值得新增的。先给我讲讲你的方案，我说同意之前不要移动任何邮件。"
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "嗨 ${ LUMO_SHORT_APP_NAME }，我要外出了，想设置自动回复。请先问我日期和回复内容，然后在开启前把消息给我看看。"
@@ -8214,7 +8158,7 @@
         "我会翻一遍上周的邮件，挑出确实需要回复的，让你一次性处理完。"
       ],
       "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
-        "我会看看你最常收到什么，以及你已有的文件夹和过滤器，然后建议哪些可以改进、还缺什么。在你确认之前不会改动任何东西。"
+        "我会看看你最常收到什么，以及你已有的文件夹和筛选，然后建议哪些可以改进、还缺什么。在你确认之前不会改动任何东西。"
       ],
       "I'm sending this message to a non-${ MAIL_APP_NAME } user.": [
         "我需要将此邮件发给非 ${ MAIL_APP_NAME } 邮箱用户"
@@ -8223,7 +8167,7 @@
         "若您创建账户存在困难，请提交注册申请，我们将在一个工作日内回复。"
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "若您认为这是我们的问题，请联系 ${ contactLink }。"
+        "若您认为这是我们的问题，请 ${ contactLink }。"
       ],
       "If you cancel, your ${ planTitle } subscription will not be renewed when it expires on ${ expiryDate }.": [
         "如果您取消，您的 ${ planTitle } 订阅在 ${ expiryDate } 到期后将不会续订。"
@@ -8383,9 +8327,6 @@
       ],
       "Loading ${ appName }": [
         "正在加载 ${ appName }"
-      ],
-      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
       ],
       "Loading message": [
         "正在加载邮件"
@@ -8819,9 +8760,6 @@
       "Preview for this file type is currently not supported on this browser.": [
         "此浏览器当前不支持此文件类型的预览。"
       ],
-      "Preview for this file type is not supported": [
-        "此文件类型暂不支持预览"
-      ],
       "Preview of documents is not yet supported.": [
         "暂不支持文档预览。"
       ],
@@ -8966,9 +8904,6 @@
       "Request read receipt": [
         "请求已读回执"
       ],
-      "Restore": [
-        "还原"
-      ],
       "Results came from the local search.": [
         "结果来自本地搜索"
       ],
@@ -8976,7 +8911,7 @@
         "结果来自服务器"
       ],
       "Revise the ${ draft }": [
-        "修改${ draft }"
+        "修改 ${ draft }"
       ],
       "Rewrote and readdressed": [
         "已重写并重新填写收件人"
@@ -9036,7 +8971,7 @@
         "开启此选项即可安全地搜索邮件全文"
       ],
       "Search taking too long? ${ dropdownButton } or ${ toggleOffButton } from this search session.": [
-        "搜索耗时过长？试试${ dropdownButton }或${ toggleOffButton }。"
+        "搜索耗时过长？试试 ${ dropdownButton } 或 ${ toggleOffButton }。"
       ],
       "Searched ${ targetName }": [
         "已搜索 ${ targetName }"
@@ -9073,9 +9008,6 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "选择向该地址发送邮件的首选格式。"
-      ],
-      "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
-        "请选择要导入的日历。每份日历导入后将在您的账户中对应生成一份新日历，具体日历数量受您账户等级的限制。"
       ],
       "Selection pane": [
         "选择面板"
@@ -9156,22 +9088,22 @@
         "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
       ],
       "Snooze emails": [
-        "稍后提醒"
+        "延后邮件"
       ],
       "Snooze messages for later so they are top of your inbox when you want": [
-        "推迟邮件以便在您需要时将其置顶于收件箱顶部"
+        "延后邮件以便在您需要时将其置顶于收件箱顶部"
       ],
       "Snoozed until ${ dateString } at ${ formattedTime }": [
-        "已推迟至 ${ dateString } ${ formattedTime }"
+        "已延后至 ${ dateString } ${ formattedTime }"
       ],
       "Snoozed until today, ${ formattedTime }": [
-        "通知已推迟至今天 ${ formattedTime }"
+        "已延后至今天 ${ formattedTime }"
       ],
       "Snoozed until tomorrow, ${ formattedTime }": [
-        "通知已推迟至明天 ${ formattedTime }"
+        "已延后至明天 ${ formattedTime }"
       ],
       "Snoozing this conversation will be canceled.": [
-        "会话将取消延迟通知"
+        "此会话的延后将被取消。"
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "某些国家/地区会屏蔽或限制访问某些网站。Proton VPN 能够帮助您突破网络审查，同时保护您的网络活动和身份隐私。"
@@ -9276,16 +9208,13 @@
         "如果您离开此页面，草稿中输入的数据可能不会保存。"
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "下载次数是在线预览和实际下载的总次数。"
+        "下载计数包括实际下载和预览文件时的实例。"
       ],
       "The email address ${ boldNoReplyEmail } does not seem to accept replies. Are you sure you want to send your message?": [
         "该邮箱地址 ${ boldNoReplyEmail } 似乎不接受回复，您确定要发送邮件吗？"
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
         "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
-      ],
-      "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
       ],
       "The initial setup may take a few minutes.": [
         "初始设置可能需要几分钟"
@@ -9357,7 +9286,7 @@
         "标为垃圾邮件后，是否要退订此类邮件？"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
-        "不能确定此邮件是否来自该域名，这可能是欺诈邮件，也可能是投递过程出现了问题。"
+        "此邮件未通过其域名的身份验证要求。它可能经过伪造或转发不当。"
       ],
       "This file is too large to preview": [
         "此文件太大，无法预览"
@@ -9486,7 +9415,7 @@
         "这将从列表中移除该新闻通讯，但不会取消您的新闻通讯订阅。如果您收到新邮件，该条目将重新出现。"
       ],
       "This will sign you out of all accounts currently logged in.": [
-        "此操作将退出当前登录的所有账户。"
+        "这将使您从当前登录的所有账户中登出。"
       ],
       "Tidy up my inbox": [
         "整理我的收件箱"
@@ -9527,11 +9456,8 @@
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "要给联系人重新签名，我们需要对照您账户中可用的密钥列表来检查每一位联系人。如果找不到匹配项，您的联系人将使用主密钥重新签名。"
       ],
-      "To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.": [
-        "恢复数据需要重新激活数据创建时使用的通讯录密钥，这意味着您必须持有生成该密钥时的账户密码。"
-      ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "您可以通过升级到付费套餐来移除这些限制。"
+        "您可以升级到付费套餐以解除这些限制。"
       ],
       "To unsubscribe from this mailing list, an email will be sent from ${ boldFrom } with following details as defined by the sender of the newsletter:": [
         "若要退订此邮件列表，您需要从 ${ boldFrom } 发送邮件，具体内容由新闻通讯的发送方定义："
@@ -9558,10 +9484,10 @@
         "存储空间总量"
       ],
       "Total supported domains": [
-        "自有域名总数"
+        "支持的域总数"
       ],
       "Total VPN connections": [
-        "VPN 同时在线设备总数"
+        "VPN连接总数"
       ],
       "Trackers blocked:": [
         "已屏蔽的跟踪器："
@@ -9588,7 +9514,7 @@
         "开启您的暂离邮件"
       ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
-        "无法访问浏览器的储存功能，我们需要此权限才能启用邮件内容搜索。"
+        "无法访问浏览器的存储功能，我们需要此权限才能启用邮件内容搜索。"
       ],
       "UnionPay logo": [
         "UnionPay 标志"
@@ -9615,7 +9541,7 @@
         "取消星标邮件"
       ],
       "Unsubscribe": [
-        "取消订阅"
+        "退订"
       ],
       "Unsupported file": [
         "不支持文件"
@@ -9635,9 +9561,6 @@
       "Upgrade anytime to bring over the rest": [
         "随时升级以迁移剩余内容"
       ],
-      "Upgrade now to get premium features, products and storage at a special price": [
-        "现在升级账户可获得更大存储空间、更多功能，还能享受优惠"
-      ],
       "Upgrade or clear space anytime to bring over the rest": [
         "随时升级或清理空间以迁移剩余内容"
       ],
@@ -9651,7 +9574,7 @@
         "升级后，可自动删除已在回收站或垃圾邮件中存放超过 30 天的邮件。"
       ],
       "Upgrade to create more folders, filters, and addresses.": [
-        "升级以创建更多文件夹、筛选规则和邮箱地址。"
+        "升级以创建更多文件夹、筛选和邮箱地址。"
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "升级以保留您的 ${ planTitle } 权益！"
@@ -9750,7 +9673,7 @@
         "我们阻止了下列广告商和组织机构监控您打开邮件的时间、使用的设备和所在位置。"
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "我们导入了 ${ count } 份通讯，并按发件人进行了分组。查看每份通讯的发送频率，然后一键保留、移动或退订。"
+        "我们导入了 ${ count } 份新闻通讯，并按发件人进行了分组。查看每份新闻通讯的发送频率，然后一键保留、移动或退订。"
       ],
       "We cannot enable message content search in this browser.": [
         "我们无法在该浏览器中启用邮件内容搜索。"
@@ -9777,7 +9700,7 @@
         "我们使用 3-D Secure 来保护您的付款"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "我们将在新的浏览器标签页中重定向至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
+        "我们将在新的浏览器标签页中跳转至 ${ IDEAL_WERO_BRAND_NAME } 以完成此交易。如果您使用了任何弹窗拦截器，请将其禁用后继续。"
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "我们将在新标签页中为您打开 PayPal 完成支付，如果您使用了弹窗屏蔽插件，请将其关闭后再继续。"
@@ -9798,7 +9721,7 @@
         "我们将向 ${ strong } 发送新的验证码"
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "我们已将您从 Gmail 导入的通讯添加到邮件列表，并按发件人分组。您可以在一处阅读、保留或停止接收它们。"
+        "我们已将您从 Gmail 导入的新闻通讯添加到邮件列表，并按发件人分组。您可以在一处阅读、保留或停止接收它们。"
       ],
       "Web URL": [
         "网址"
@@ -9843,7 +9766,7 @@
         "您想重新获取验证码还是更换验证方式？"
       ],
       "Would you like to receive a new verification code?": [
-        "要重新发送验证码吗？"
+        "要重新获取验证码吗？"
       ],
       "Writes ${ REALISTIC_ENTRIES } realistic log lines trickling in over a minute, like an actual session, instead of all at once. Takes about a minute to run. Keep this tab focused: frame measurements pause in the background.": [
         "在一分钟内逐步写入 ${ REALISTIC_ENTRIES } 条真实日志条目，模拟实际会话行为，而非一次性全部写入。运行约需一分钟。请保持此标签页处于焦点状态：后台会暂停帧测量。"
@@ -9915,7 +9838,7 @@
         "您最多可保留 ${ MAX_CALENDARS_FREE } 份日历。降级前请删除所有共享日历链接，并移除所有使用您共享的日历的 ${ BRAND_NAME } 用户。"
       ],
       "You can now return to the application to continue": [
-        "您现在可以返回到应用程序以继续"
+        "您现在可以返回应用继续操作"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "您可以开启通知功能，以便在新邮件到达此文件夹时获得提醒。"
@@ -10035,7 +9958,7 @@
         "您将选择一个新的用户名"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -10098,7 +10021,7 @@
         "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
-        "您的邮箱将只会用于此一次性验证。"
+        "您的邮箱仅用于本次一次性验证。"
       ],
       "Your files will be encrypted and then saved": [
         "文件会加密保存"
@@ -10122,13 +10045,10 @@
         "您的 Gmail 邮箱：${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
-        "您的 Gmail 通讯现已按发件人分组，与个人邮件分开。您可以在一处阅读、保留或停止接收它们。"
+        "您的 Gmail 新闻通讯现已按发件人分组，与个人邮件分开。您可以在一处阅读、保留或停止接收它们。"
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "您的硬件不支持本地运行写作助手，请尝试在服务器上运行。"
-      ],
-      "Your information was found on ${ displayedDate }": [
-        "您的信息在 ${ displayedDate } 找到"
       ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
         "您的网络服务提供商能够监控您的在线活动，有时甚至会出售您的数据，更可能限制您访问特定网站的能力。"
@@ -10164,7 +10084,7 @@
         "您的密码已泄露："
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "您的电话号码将只会用于此一次性验证。"
+        "您的电话号码仅用于本次一次性验证。"
       ],
       "Your physical location is visible and can be used to restrict your access to the internet.": [
         "您的实际地理位置可能被他人获取，进而用于限制您访问互联网。"
@@ -10721,7 +10641,7 @@
         "客户端版本"
       ],
       "Code is 6 digits without spaces": [
-        "验证码是无空格的六位数"
+        "验证码为 6 位数字，不含空格"
       ],
       "Colors": [
         "颜色"
@@ -10781,7 +10701,7 @@
         "复制"
       ],
       "Could you please let us know which provider?": [
-        "您能告诉我们是哪一款邮箱吗？"
+        "请告知我们是哪一个提供商？"
       ],
       "Could you please specify which streaming service?": [
         "您能具体说明是哪家视频平台吗？"
@@ -10988,7 +10908,7 @@
         "获取优惠"
       ],
       "Go to Newsletters": [
-        "转到通讯"
+        "转到新闻通讯"
       ],
       "Go to Primary": [
         "转至主要"
@@ -11525,7 +11445,7 @@
         "不安全或有问题"
       ],
       "Unsubscribed from ${ truncatedName }.": [
-        "已取消订阅 ${ truncatedName }"
+        "已退订 ${ truncatedName }"
       ],
       "Until date": [
         "截止日期"
@@ -11729,13 +11649,13 @@
     },
     "Limit of calendars reached": {
       "To add a new calendar, remove an existing one.": [
-        "需要先删除一份现有日历才能添加新日历。"
+        "要添加新日历，请删除现有日历。"
       ],
       "To add a new calendar, remove another calendar or upgrade your ${ BRAND_NAME } plan to a ${ MAIL_SHORT_APP_NAME } paid plan.": [
-        "如需继续添加日历，请先删除一份现有日历，或开通付费 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 账户。"
+        "若要添加新日历，请删除另一个日历或将您的 ${ BRAND_NAME } 计划升级到 ${ MAIL_SHORT_APP_NAME } 付费计划。"
       ],
       "You've reached the maximum number of calendars available in your plan.": [
-        "您的日历数量已达到当前账户等级的上限。"
+        "您已达到计划中可用日历的最大数量。"
       ]
     },
     "Link": {
@@ -11917,7 +11837,7 @@
         "立即恢复"
       ],
       "Scheduled": [
-        "定时延迟通知"
+        "定时发送"
       ],
       "Sent": [
         "已发送"
@@ -11929,10 +11849,10 @@
         "免费注册"
       ],
       "Snooze": [
-        "延迟通知"
+        "延后"
       ],
       "Snoozed": [
-        "延迟通知"
+        "已延后"
       ],
       "Spam": [
         "垃圾邮件"
@@ -12005,9 +11925,6 @@
     "Loading info": {
       "Almost there": [
         "即将准备就绪"
-      ],
-      "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
-        "已创建的日历数量: ${ createdCalendarCount } / ${ calendarsToBeCreated }"
       ],
       "Connecting to your email provider": [
         "正在连接到您的邮件提供商"
@@ -12090,6 +12007,18 @@
       "Couldn't check this email": [
         "无法检查此邮件"
       ],
+      "How to check for phishing in three steps": [
+        "如何分三步检查钓鱼邮件"
+      ],
+      "How to check whether an email address is legit": [
+        "如何检查邮箱地址是否合法"
+      ],
+      "How to protect yourself from phishing scams": [
+        "如何保护自己免受钓鱼诈骗侵害"
+      ],
+      "How to spot a phishing email": [
+        "如何识别钓鱼邮件"
+      ],
       "It can be wrong. If nothing is found, the email may still be unsafe.": [
         "检查结果可能有误。即使未发现问题，此邮件仍可能不安全。"
       ],
@@ -12113,6 +12042,9 @@
       ],
       "Not sure about this one": [
         "不确定这封邮件"
+      ],
+      "Phishing signs to look out for": [
+        "需要留意的钓鱼迹象"
       ],
       "Requests for money, passwords or quick action": [
         "索要钱财、密码或要求立即行动"
@@ -12180,25 +12112,25 @@
         "包含："
       ],
       "Limited image generation": [
-        "有限的图像生成"
+        "图像生成次数有限"
       ],
       "Limited messages and chat history": [
-        "有限的消息和聊天记录"
+        "消息和聊天记录数量有限"
       ],
       "Limited Skills, Projects, and scheduled tasks": [
-        "有限的技能、项目和计划任务"
+        "技能、项目和计划任务数量有限"
       ],
       "Maximum image generation": [
-        "图像生成数量上限最高"
+        "图像生成次数最多"
       ],
       "Maximum Skills and Projects": [
-        "技能与项目数量上限最高"
+        "技能和项目数量最多"
       ],
       "More image generation": [
         "更多图像生成"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "更多的技能、项目和计划任务"
+        "更多技能、项目和计划任务"
       ],
       "More usage": [
         "更多用量"
@@ -12217,16 +12149,16 @@
     },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ itemsToImportCount } 文件夹中导入所有邮件并将它们标记为"
       ],
       "Import all messages from ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ itemsToImportCount } 标签中导入所有消息并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
-        "导入 ${ selectedItemsToImportCount }/${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 文件夹导入所有来自 ${ itemsToImportCount } 的所有邮件并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
-        "导入带有 ${ selectedItemsToImportCount }/${ itemsToImportCount } 类标签的邮件并加标签"
+        "从 ${ selectedItemsToImportCount } 标签中导入所有来自 ${ itemsToImportCount } 标签的消息并将它们标记为"
       ]
     },
     "mail_signup_2024: Info": {
@@ -12380,7 +12312,7 @@
     },
     "Message image": {
       "Image could not be loaded.": [
-        "图像无法加载"
+        "无法加载图像"
       ],
       "Image has not been loaded in order to protect your privacy.": [
         "为了保护您的隐私，图像未被加载。"
@@ -12797,7 +12729,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "Double hop"
+        "双向连接"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -12830,7 +12762,7 @@
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、 ${ CALENDAR_SHORT_APP_NAME }和 ${ DRIVE_SHORT_APP_NAME } 的免费功能"
       ],
       "Fully refundable for 30 days": [
-        "30 天内无理由全额退款"
+        "支持 30 天无条件全额退款"
       ],
       "GDPR data processing agreement": [
         "GDPR 数据处理协议"
@@ -12890,7 +12822,7 @@
         "优先享受客服"
       ],
       "Priority support & live chat": [
-        "优先与客服实时沟通"
+        "优先客服支持与实时在线聊天"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
         "私人 AI 聊天 (${ LUMO_APP_NAME })"
@@ -12947,7 +12879,7 @@
         "代替用户登录"
       ],
       "SMTP submission": [
-        "SMTP 投递邮件"
+        "提交 SMTP"
       ],
       "Split tunneling (Android and Windows)": [
         "线路分离（支持 Android 与 Windows）"
@@ -12968,7 +12900,7 @@
         "经 Tor 连接 VPN"
       ],
       "Two-factor authentication": [
-        "双重验证"
+        "双因素身份验证"
       ],
       "Unlimited devices": [
         "无设备数量限制"
@@ -13828,7 +13760,7 @@
         "保留我当前的邮箱，将 ${ BRAND_NAME } 用于需要额外隐私保护的邮件"
       ],
       "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
-        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于在线账户和通讯"
+        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于在线账户和新闻通讯"
       ],
       "Let's get started": [
         "立即开始"
@@ -14345,7 +14277,7 @@
         "计费国家/地区"
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "切换即表示您同意我们的${ termsLink }。"
+        "切换即表示您同意我们的 ${ termsLink }。"
       ],
       "Card number": [
         "卡号"
@@ -14393,7 +14325,7 @@
         "使用 ${ IDEAL_WERO_BRAND_NAME } 付款"
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
-        "您需要提供付款方式，以便试用期结束后激活订阅。"
+        "您需要提供支付方式，以便试用期结束后激活订阅。"
       ],
       "Plan switch is incompatible for the following reasons:": [
         "套餐切换不兼容，原因如下："
@@ -14468,10 +14400,10 @@
         "您已订阅此套餐，您可以在 ${ subscriptionPlatform } 上更改您的订阅。"
       ],
       "You will soon be redirected to PayPal to verify your payment.": [
-        "您即将被重定向至 PayPal 以验证付款。"
+        "您即将跳转至 PayPal 验证您的付款。"
       ],
       "You will soon be redirected to verify your payment.": [
-        "您即将被重定向以验证付款"
+        "您即将跳转以验证您的付款。"
       ],
       "Your payment is still being processed": [
         "您的付款正在处理中"
@@ -14524,7 +14456,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "积分将添加到账户余额"
+        "抵扣金将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -14641,7 +14573,7 @@
         "该密钥用于加密发往此联系人的邮件"
       ],
       "This key is used to encrypt messages to this contact on older apps": [
-        "该密钥用于在旧版应用中加密加密发往此联系人的邮件"
+        "该密钥用于在旧版应用中加密发往此联系人的邮件"
       ],
       "We recommend that you \"untrust\" this key.": [
         "建议您不再信任此密钥。"
@@ -15048,7 +14980,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -15060,7 +14992,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取积分。"
+        "邀请朋友，获取抵扣金。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -15078,10 +15010,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取积分"
+        "开始赚取抵扣金"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 积分！"
+        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -15153,7 +15085,7 @@
         "未找到结果"
       ],
       "No snoozed messages": [
-        "没有延迟通知的邮件"
+        "没有已延后的邮件"
       ],
       "No unread messages found": [
         "没有未读邮件"
@@ -15172,7 +15104,7 @@
     },
     "Search filter": {
       "${ count } filter": [
-        "${ count } 个筛选器"
+        "${ count } 个筛选"
       ],
       "Category": [
         "分类"
@@ -15257,11 +15189,6 @@
         "当网站要求您输入邮箱地址时，请用这个别名代替。别名由 ${ passLink } 提供。"
       ]
     },
-    "Security Center (link to Pass App)": {
-      "(will open ${ PASS_APP_NAME })": [
-        "(将会打开 ${ PASS_APP_NAME })"
-      ]
-    },
     "Security Center - Action": {
       "View events": [
         "查看活动"
@@ -15302,7 +15229,7 @@
     },
     "Send email with changed preferences": {
       "The contacts for the following addresses have been deleted, so the corresponding encryption preferences have been updated accordingly:": [
-        "以下地址的联系人已被删除，因此相应的加密加密偏好已相应更新："
+        "以下地址的联系人已被删除，因此相应的加密偏好已更新："
       ]
     },
     "Send email with encryption disabled": {
@@ -15470,11 +15397,6 @@
         "取消密码重置？"
       ]
     },
-    "session_recovery:cancelled:info": {
-      "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
-        "密码重置请求已取消 (${ user.Email })。如果您未发出此请求，则为 ${ changePasswordLink }。"
-      ]
-    },
     "session_recovery:cancelled:link": {
       "change your password now": [
         "立即更改您的密码"
@@ -15617,15 +15539,15 @@
         "${ count } 封邮件 → ${ wakeTime }"
       ],
       "Snooze ${ emails }": [
-        "推迟 ${ emails }"
+        "延后 ${ emails }"
       ],
       "Snooze ${ emails } until ${ wakeTime }": [
-        "将 ${ emails } 推迟至 ${ wakeTime }"
+        "将 ${ emails } 延后至 ${ wakeTime }"
       ]
     },
     "Snooze message": {
       "Snooze Message": [
-        "推迟邮件通知"
+        "延后邮件"
       ],
       "When should the message reappear in your inbox?": [
         "您希望此邮件何时重新出现在您的收件箱中？"
@@ -15654,9 +15576,6 @@
       ],
       "Don't show this offer again": [
         "不再显示此活动"
-      ],
-      "Special offer": [
-        "限时特惠"
       ]
     },
     "specialoffer: Action, Unlimited is a plan name": {
@@ -15679,9 +15598,6 @@
       ]
     },
     "specialoffer: Deal details": {
-      "All paid Mail and Calendar features": [
-        "享受 Mail 与 Calendar 的所有付费功能"
-      ],
       "High speed VPN": [
         "高速 VPN"
       ],
@@ -15699,9 +15615,6 @@
       ],
       "Secure cloud storage": [
         "安全的云存储"
-      ],
-      "Secure streaming": [
-        "安全看视频"
       ]
     },
     "specialoffer: Footer": {
@@ -15722,9 +15635,6 @@
       "Get unlimited aliases": [
         "获取无限量邮箱别名"
       ],
-      "Go to subscription plans": [
-        "查看账户等级"
-      ],
       "Guard against threats": [
         "防范威胁"
       ],
@@ -15736,9 +15646,6 @@
       ],
       "Unblock streaming content": [
         "解锁流媒体内容"
-      ],
-      "Upgrade": [
-        "升级账户"
       ],
       "Upgrade for ${ pricingTitle }": [
         "升级仅需 ${ pricingTitle }"
@@ -15848,7 +15755,7 @@
         "定时发送"
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
-        "使用别名而非真实地址订阅通讯。如果邮件越积越多，可以关闭该别名。"
+        "使用别名而非真实地址订阅新闻通讯。如果邮件越积越多，可以关闭该别名。"
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "这是您现在的默认地址，打开下拉菜单可从其他地址发送。"
@@ -15857,7 +15764,7 @@
         "开启 ${ DARK_WEB_MONITORING_NAME }，以便在您的数据从第三方服务泄露时收到通知。"
       ],
       "We now load images by default and block senders from tracking you. This can be changed in the ${ settingsLink }.": [
-        "我们现已默认允许外链图像加载，并为您开启发件方追踪防护。这些选项可以在${ settingsLink }中更改。"
+        "我们现已默认允许外链图像加载，并为您开启发件方追踪防护。这些选项可以在 ${ settingsLink } 中更改。"
       ],
       "You can now schedule your messages to be sent later": [
         "现已支持定时发送邮件"
@@ -15887,7 +15794,7 @@
         "别名已禁用"
       ],
       "Unsubscribed": [
-        "取消订阅"
+        "已退订"
       ]
     },
     "Step": {
@@ -16107,9 +16014,6 @@
       ],
       "${ planMaxSpace } total storage": [
         "${ planMaxSpace } 总存储空间"
-      ],
-      "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } 包含 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME } 的所有高级功能，内置全方位隐私保护，您可以放心使用，无需担心数据与身份安全受到任何威胁。"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } 为您提供所有应用程序、所有功能、新版本的早期访问权限，以及控制数据及其安全性所需的一切。"
@@ -16447,10 +16351,10 @@
         "${ elementsCount } 项会话已移出星标邮件"
       ],
       "${ elementsCount } conversation snoozed": [
-        "${ elementsCount } 项会话已延迟通知"
+        "${ elementsCount } 项会话已延后"
       ],
       "${ elementsCount } conversation unsnoozed": [
-        "${ elementsCount } 项会话已取消延迟通知"
+        "${ elementsCount } 项会话已取消延后"
       ],
       "${ elementsCount } message added to ${ labelName }.": [
         "${ elementsCount } 封邮件已添加 ${ labelName }"
@@ -16592,9 +16496,6 @@
       ],
       "Labels applied.": [
         "标签已添加"
-      ],
-      "Last modified aliases stored in your oldest vault": [
-        "最后修改的别名存储在您最早的库中"
       ],
       "Mail list unsubscribed": [
         "邮件已退订"
@@ -17204,7 +17105,7 @@
         "删除 ${ value }"
       ],
       "Delete all messages": [
-        "刪除所有邮件"
+        "删除所有邮件"
       ],
       "Delete conversation": [
         "删除会话"
@@ -17315,10 +17216,10 @@
         "更少干扰，更多专注"
       ],
       "Filter for more focus": [
-        "筛选更多要点"
+        "筛选邮件，更专注"
       ],
       "Filter name cannot contain only spaces": [
-        "筛选规则的名称不能只有空格"
+        "筛选名称不能只有空格"
       ],
       "Filter on": [
         "筛选依据"
@@ -17333,7 +17234,7 @@
         "转发"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
       ],
       "Get full access to ${ CALENDAR_APP_NAME }": [
         "获取 ${ CALENDAR_APP_NAME } 的完整访问权限"
@@ -17564,7 +17465,7 @@
         "正在移动定时发送邮件"
       ],
       "Moving a snoozed message": [
-        "移动延迟通知的邮件"
+        "移动已延后的邮件"
       ],
       "Multiple accounts, 1 private inbox": [
         "多个账户，1 个私密收件箱"
@@ -17879,13 +17780,13 @@
         "简化密码管理"
       ],
       "Snooze": [
-        "延迟通知"
+        "延后"
       ],
       "Snooze message": [
-        "延迟通知"
+        "延后邮件"
       ],
       "Snooze:": [
-        "延迟通知："
+        "延后："
       ],
       "Sort files/folders": [
         "文件/文件夹排序"
@@ -17951,19 +17852,16 @@
         "双因素身份验证"
       ],
       "Unsubscribe": [
-        "取消订阅"
+        "退订"
       ],
       "Unsubscribe from ${ subscription.Name }?": [
-        "取消订阅 ${ subscription.Name }？"
+        "退订 ${ subscription.Name }？"
       ],
       "Unsubscribe not available for this sender": [
-        "无法取消订阅此发件人"
+        "无法退订此发件人"
       ],
       "Unsubscribe request sent": [
         "退订请求已发送"
-      ],
-      "Upgrade complete!": [
-        "升级完成！"
       ],
       "Upgrade to ${ planName }": [
         "升级至 ${ planName }"
@@ -18002,7 +17900,7 @@
         "正在验证您的银行卡..."
       ],
       "Verifying your payment...": [
-        "正在确认支付..."
+        "验证您的支付……"
       ],
       "VPN explained": [
         "VPN 原理解析"
@@ -18077,10 +17975,10 @@
         "免费试用已经结束"
       ],
       "Your Gmail newsletters are here": [
-        "您的 Gmail 通讯在这里"
+        "您的 Gmail 新闻通讯在这里"
       ],
       "Your Gmail newsletters, now easier to manage": [
-        "您的 Gmail 通讯，现在更易管理"
+        "您的 Gmail 新闻通讯，现在更易管理"
       ],
       "Your inbox just got lighter": [
         "您的收件箱更清爽了"
@@ -18089,7 +17987,7 @@
         "您的邮箱，自动分类"
       ],
       "Your newsletters in one place": [
-        "您的通讯，一处尽览"
+        "您的新闻通讯，一处尽览"
       ],
       "Your plan": [
         "您的账户等级"
@@ -18391,7 +18289,7 @@
         "Hide-my-email 别名"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "新增 ${ BRAND_NAME } 服务，无需额外付费"
