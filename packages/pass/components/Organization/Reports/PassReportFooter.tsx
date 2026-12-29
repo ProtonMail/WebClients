@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Pagination from '@proton/components/components/pagination/Pagination';
+import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 
 import { REPORTS_PAGE_SIZE } from './usePassReports';

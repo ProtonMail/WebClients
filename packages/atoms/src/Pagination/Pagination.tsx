@@ -1,12 +1,13 @@
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
-import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
-import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
-import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+
+import { Button } from '../Button/Button';
+import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
+import { DropdownMenu } from '../Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '../Dropdown/DropdownMenuButton';
+import { SimpleDropdown } from '../Dropdown/SimpleDropdown';
 
 interface Props {
     total: number;
@@ -20,7 +21,7 @@ interface Props {
     disabled?: boolean;
 }
 
-const Pagination = ({
+export const Pagination = ({
     onNext,
     onPrevious,
     onSelect,
@@ -89,5 +90,3 @@ const Pagination = ({
         </ButtonGroup>
     );
 };
-
-export default Pagination;
