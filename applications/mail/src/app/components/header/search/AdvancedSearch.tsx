@@ -11,9 +11,9 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { Label } from '@proton/atoms/Label/Label';
 import { Option } from '@proton/atoms/Option/Option';
-import DateInput from '@proton/components/components/input/DateInput';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { contentIndexingProgress } from '@proton/encrypted-search/esIDB/indexingProgress';
@@ -326,7 +326,7 @@ const AdvancedSearch = ({
                                 <Label className="advanced-search-label text-semibold" htmlFor="begin-date">{c(
                                     'Label (begin date/advanced search)'
                                 ).t`From`}</Label>
-                                <DateInput
+                                <DateInputField
                                     placeholder={c('Placeholder').t`Start date`}
                                     id="begin-date"
                                     data-testid="advanced-search:start-date"
@@ -338,7 +338,7 @@ const AdvancedSearch = ({
                                 <Label className="advanced-search-label text-semibold" htmlFor="end-date">{c(
                                     'Label (end date/advanced search)'
                                 ).t`To`}</Label>
-                                <DateInput
+                                <DateInputField
                                     placeholder={c('Placeholder').t`End date`}
                                     id="end-date"
                                     data-testid="advanced-search:end-date"

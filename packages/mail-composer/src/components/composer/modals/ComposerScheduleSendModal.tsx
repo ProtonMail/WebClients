@@ -4,10 +4,10 @@ import { addDays, endOfToday, getUnixTime, isToday } from 'date-fns';
 import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { DateInput } from '@proton/atoms/DateInput/DateInput';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { getMinScheduleTime } from '@proton/mail-message/helpers/schedule';
 import useFutureTimeDate from '@proton/mail-message/hooks/message/useFutureTimeDate';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
@@ -92,7 +92,7 @@ const ComposerScheduleSendModal = ({ message, onClose, onSubmit }: Props) => {
             </div>
             <div className="flex gap-2 flex-row flex-nowrap">
                 <InputField
-                    as={DateInputTwo}
+                    as={DateInput}
                     id={`composer-schedule-date-${uid}`}
                     label={c('Label').t`Date`}
                     onChange={handleChangeDate}

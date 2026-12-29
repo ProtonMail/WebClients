@@ -5,15 +5,17 @@ import type { Locale } from 'date-fns';
 import { addDays, format, parse } from 'date-fns';
 import { c } from 'ttag';
 
-import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
-import type { InputProps } from '@proton/atoms/Input/Input';
-import { InputField } from '@proton/atoms/InputField/InputField';
-import { LocalizedMiniCalendar } from '@proton/atoms/MiniCalendar/LocalizedMiniCalendar';
-import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import { fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import generateUID from '@proton/utils/generateUID';
+
+import { Dropdown } from '../Dropdown/Dropdown';
+import type { InputProps } from '../Input/Input';
+import { Input } from '../Input/Input';
+import { InputField } from '../InputField/InputField';
+import { LocalizedMiniCalendar } from '../MiniCalendar/LocalizedMiniCalendar';
+import { usePopperAnchor } from '../Popper/usePopperAnchor';
 
 const toFormatted = (value: Date, locale: Locale) => {
     return format(value, 'PP', { locale });
@@ -30,17 +32,11 @@ const getTemporaryInputFromValue = (value: Date | undefined) => {
 const DEFAULT_MIN = new Date(1900, 0, 1);
 const DEFAULT_MAX = new Date(2200, 0, 1);
 
-interface Props extends Omit<InputProps, 'min' | 'max' | 'value' | 'onChange'> {
-    isSubmitted?: boolean;
+export interface DateInputProps extends Omit<InputProps, 'min' | 'max' | 'value' | 'onChange'> {
     displayWeekNumbers?: boolean;
     weekStartsOn?: 0 | 2 | 1 | 6 | 5 | 4 | 3;
     value?: Date;
     placeholder?: string;
-    /**
-     * Adds "E.g., " prefix to the placeholder
-     * @default true
-     */
-    prefixPlaceholder?: boolean;
     defaultDate?: Date;
     min?: Date;
     max?: Date;
@@ -50,9 +46,24 @@ interface Props extends Omit<InputProps, 'min' | 'max' | 'value' | 'onChange'> {
     fromFormatter?: (value: string, locale: Locale) => Date;
     toFormatter?: (value: Date, locale: Locale) => string;
     hasToday?: boolean;
+    dropdownClassName?: string;
+}
+
+export interface DateInputFieldProps extends DateInputProps {
+    isSubmitted?: boolean;
+    /**
+     * Adds "E.g., " prefix to the placeholder
+     * @default true
+     */
+    prefixPlaceholder?: boolean;
     tzid?: string;
 }
-const DateInput = ({
+
+interface DateInputControlProps extends DateInputFieldProps {
+    renderField?: boolean;
+}
+
+const DateInputControl = ({
     value,
     defaultDate,
     placeholder,
@@ -72,8 +83,10 @@ const DateInput = ({
     toFormatter = toFormatted,
     hasToday = true,
     tzid,
+    dropdownClassName,
+    renderField = false,
     ...rest
-}: Props) => {
+}: DateInputControlProps) => {
     const [uid] = useState(generateUID('dropdown'));
     const { anchorRef, isOpen, open, close } = usePopperAnchor<HTMLInputElement>();
 
@@ -197,7 +210,9 @@ const DateInput = ({
     };
 
     const handleInputChange = ({ target: { value } }: ChangeEvent<HTMLInputElement>) => {
-        setIsDirty(true);
+        if (renderField) {
+            setIsDirty(true);
+        }
         setTemporaryInput(value);
     };
 
@@ -215,26 +230,33 @@ const DateInput = ({
         return fromUTCDateToTimezone(now, tzid);
     }, [tzid]);
 
-    const inputPlaceholder =
-        placeholder ??
-        (prefixPlaceholder ? `${c('Placeholder').t`E.g., `}${placeholderInLocale}` : placeholderInLocale);
+    const example = prefixPlaceholder ? `${c('Placeholder').t`E.g., `}${placeholderInLocale}` : placeholderInLocale;
+    const providedPlaceholder = renderField ? (placeholder ?? undefined) : placeholder;
+    const inputPlaceholder = providedPlaceholder === undefined ? example : providedPlaceholder;
     const visibleError = (isDirty || isSubmitted) && error;
+    const inputProps = {
+        type: 'text',
+        onFocus: handleFocusInput,
+        onBlur: handleBlurInput,
+        value: showTemporary ? temporaryInput : currentInput,
+        onChange: handleInputChange,
+        placeholder: inputPlaceholder,
+        autoFocus,
+    };
 
     return (
         <>
-            <InputField
-                type="text"
-                onFocus={handleFocusInput}
-                onBlur={handleBlurInput}
-                value={showTemporary ? temporaryInput : currentInput}
-                onChange={handleInputChange}
-                placeholder={inputPlaceholder}
-                error={visibleError}
-                assistContainerClassName={visibleError ? undefined : 'hidden'}
-                autoFocus={autoFocus}
-                {...rest}
-                ref={anchorRef}
-            />
+            {renderField ? (
+                <InputField
+                    {...inputProps}
+                    error={visibleError}
+                    assistContainerClassName={visibleError ? undefined : 'hidden'}
+                    {...rest}
+                    ref={anchorRef}
+                />
+            ) : (
+                <Input {...inputProps} error={error} {...rest} ref={anchorRef} />
+            )}
             <Dropdown
                 disableFocusTrap
                 autoClose={false}
@@ -244,6 +266,7 @@ const DateInput = ({
                 anchorRef={anchorRef}
                 onClose={close}
                 disableDefaultArrowNavigation
+                className={dropdownClassName}
             >
                 <LocalizedMiniCalendar
                     date={actualValue}
@@ -255,11 +278,13 @@ const DateInput = ({
                     fixedSize
                     hasToday={hasToday}
                     preventLeaveFocus
-                    now={utcNowDateInTimezone}
+                    now={renderField ? utcNowDateInTimezone : undefined}
                 />
             </Dropdown>
         </>
     );
 };
 
-export default DateInput;
+export const DateInput = (props: DateInputProps) => <DateInputControl {...props} />;
+
+export const DateInputField = (props: DateInputFieldProps) => <DateInputControl {...props} renderField />;

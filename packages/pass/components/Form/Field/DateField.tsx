@@ -4,10 +4,10 @@ import { forwardRef, useMemo } from 'react';
 import { type Locale, parse } from 'date-fns';
 import type { FieldProps } from 'formik';
 
+import { DateInput } from '@proton/atoms/DateInput/DateInput';
 import type { Input } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
-import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import clsx from '@proton/utils/clsx';
 
 import type { Maybe } from '../../../types/utils';
@@ -49,7 +49,7 @@ const DateFieldRender: ForwardRefRenderFunction<HTMLInputElement, Props> = (
 
     return (
         <InputField
-            as={DateInputTwo}
+            as={DateInput}
             unstyled
             placeholder={placeholder ?? formattedPlaceholder}
             assistContainerClassName="empty:hidden"

@@ -1,6 +1,6 @@
 import { isValid } from 'date-fns';
 
-import DateInput from '@proton/components/components/input/DateInput';
+import { DateInputField } from '@proton/atoms/DateInput/DateInput';
 import { getDateFromVCardProperty } from '@proton/shared/lib/contacts/property';
 import { getAllFieldLabels } from '@proton/shared/lib/helpers/contacts';
 import type { VCardDateOrText, VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';
@@ -23,7 +23,7 @@ const ContactFieldDate = ({ vCardProperty, onChange, ...rest }: Props) => {
         onChange({ ...vCardProperty, value: { ...vCardProperty.value, date } });
     };
 
-    return <DateInput placeholder={label} value={date} onChange={handleChange} data-testid={label} {...rest} />;
+    return <DateInputField placeholder={label} value={date} onChange={handleChange} data-testid={label} {...rest} />;
 };
 
 export default ContactFieldDate;
