@@ -302,7 +302,7 @@
         "Verwijder het, ik zal het nooit nodig hebben"
       ],
       "Delete mailbox": [
-        "Postvak IN verwijderen"
+        "Mailbox verwijderen"
       ],
       "Delete password": [
         "Wachtwoord verwijderen"
@@ -825,7 +825,7 @@
         "Aliassen overdragen"
       ],
       "Transfer and delete mailbox": [
-        "Overdragen en postvak IN verwijderen"
+        "Overdragen en mailbox verwijderen"
       ],
       "Transfer ownership": [
         "Eigendom overdragen"
@@ -1260,10 +1260,10 @@
         "Contact blokkeren mislukt"
       ],
       "Failed to cancel mailbox change": [
-        "Annuleren van wijziging van postvak IN mislukt"
+        "Annuleren van wijziging van de mailbox mislukt"
       ],
       "Failed to change mailbox": [
-        "Wijzigen van postvak IN mislukt"
+        "Wijzigen van de mailbox mislukt"
       ],
       "Failed to create access token": [
         "Kan geen toegangstoken maken"
@@ -1275,7 +1275,7 @@
         "Kan geen map aanmaken."
       ],
       "Failed to create new mailbox": [
-        "Het maken van een nieuw postvak IN is mislukt."
+        "Het maken van een nieuwe mailbox is mislukt."
       ],
       "Failed to create the contact": [
         "Contact aanmaken mislukt"
@@ -1300,7 +1300,7 @@
         "Contact verwijderen mislukt"
       ],
       "Failed to delete the mailbox": [
-        "Fout bij het verwijderen van het postvak IN."
+        "Fout bij het verwijderen van de mailbox."
       ],
       "Failed to edit user's access.": [
         "Het is niet gelukt om de toegang van de gebruiker te bewerken."
@@ -1309,10 +1309,10 @@
         "Kan toegangstokens niet laden"
       ],
       "Failed to load breaches for this address": [
-        "Fout bij het laden van schendingen voor dit adres"
+        "Fout bij het laden van datalekken voor dit adres"
       ],
       "Failed to load breaches for this email alias": [
-        "Fout bij het laden van schendingen voor deze e-mailadres alias"
+        "Fout bij het laden van datalekken voor deze e-mailadres alias"
       ],
       "Failed to load domain settings.": [
         "Laden van domeininstellingen mislukt."
@@ -1348,13 +1348,13 @@
         "Verificatie voor aangepaste e-mail kon niet opnieuw worden verzonden"
       ],
       "Failed to resolve breaches for this address": [
-        "Schendingen voor dit adres oplossen is mislukt"
+        "Datalekken voor dit adres oplossen is mislukt"
       ],
       "Failed to restore items from trash": [
         "Fout bij het herstellen van items uit de prullenbak"
       ],
       "Failed to set default mailbox": [
-        "Fout bij het instellen van het standaardpostvak IN"
+        "Fout bij het instellen van de standaardmailbox"
       ],
       "Failed to start SSH agent: ${ errorMessage }": [
         "Kan SSH-agent niet starten: ${ errorMessage }"
@@ -1378,7 +1378,7 @@
         "Fout bij het updaten van het standaarddomein"
       ],
       "Failed to update domain mailboxes.": [
-        "Updaten van de postvakken IN van het domein mislukt."
+        "Updaten van de mailboxen van het domein mislukt."
       ],
       "Failed to update domain name.": [
         "Updaten van de domeinnaam mislukt."
@@ -1841,8 +1841,8 @@
         "${ repliedEmailsCount } verzonden"
       ],
       "${ row.breachCount } breach detected": [
-        "${ row.breachCount } schending gedetecteerd",
-        "${ row.breachCount } schendingen gedetecteerd"
+        "${ row.breachCount } datalek gedetecteerd",
+        "${ row.breachCount } datalekken gedetecteerd"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } lid)",
@@ -1933,13 +1933,13 @@
         "Aliassen met aangepaste domeinen worden niet gemonitord. Voeg ze toe als aangepaste e-mail om ze te monitoren."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
-        "Alle aliassen die het postvak IN ${ emailJSX } gebruiken, zullen ook worden verwijderd."
+        "Alle aliassen die de mailbox ${ emailJSX } gebruiken, zullen ook worden verwijderd."
       ],
       "All breaches for this address were resolved": [
-        "Alle schendingen op dit adres zijn opgelost"
+        "Alle datalekken op dit adres zijn opgelost"
       ],
       "All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.": [
-        "Alle huidige schendingen worden gemarkeerd als opgelost. In het geval van toekomstige gegevensschendingen wordt u op de hoogte gebracht."
+        "Alle huidige datalekken worden gemarkeerd als opgelost. In het geval van toekomstige datalekken wordt u op de hoogte gebracht."
       ],
       "All inactive secure links were removed": [
         "Alle inactieve beveiligde koppelingen zijn verwijderd"
@@ -1966,7 +1966,7 @@
         "Weet u zeker dat u de koppeling wilt verwijderen?"
       ],
       "Auto-created aliases are automatically owned by the following mailbox(es):": [
-        "Automatisch gemaakte aliassen zijn automatisch eigendom van de volgende postvak(ken) IN:"
+        "Automatisch gemaakte aliassen zijn automatisch eigendom van de volgende mailbox(en):"
       ],
       "Auto-lock successfully disabled.": [
         "Automatisch vergrendelen is uitgeschakeld."
@@ -1987,7 +1987,7 @@
         "Biometrie wordt uitgeschakeld en moet opnieuw worden ingeschakeld."
       ],
       "Breaches detected": [
-        "Schendingen gedetecteerd"
+        "Datalekken gedetecteerd"
       ],
       "Bring your existing passwords into ${ PASS_APP_NAME }.": [
         "Breng uw bestaande wachtwoorden naar ${ PASS_APP_NAME }."
@@ -2474,7 +2474,7 @@
         "Nog geen activiteit vastgelegd."
       ],
       "No breaches detected": [
-        "Geen schendingen gedetecteerd"
+        "Geen datalekken gedetecteerd"
       ],
       "No network connection": [
         "Geen netwerkverbinding"
@@ -2714,7 +2714,7 @@
         "Let op: een eenmaal verwijderde alias kan niet worden hersteld. Misschien wilt u de alias in plaats daarvan uitschakelen?"
       ],
       "Please note that once deleted, the alias can't be restored. The alias is already disabled and won’t forward emails to your mailbox": [
-        "Let op: een eenmaal verwijderde alias kan niet worden hersteld. De alias is al uitgeschakeld en zal geen e-mails doorsturen naar uw postvak IN."
+        "Let op: een eenmaal verwijderde alias kan niet worden hersteld. De alias is al uitgeschakeld en zal geen e-mails doorsturen naar uw mailbox."
       ],
       "Please use full path domain, for example my-domain.com or my-subdomain.my-domain.com if you are using a subdomain.": [
         "Gebruik het volledige domeinpad, bijvoorbeeld mijn-domein.com of mijn-subdomein.mijn-domein.com als u een subdomein gebruikt."
@@ -2958,7 +2958,7 @@
         "Dit item wordt momenteel niet met iemand gedeeld. Nodig mensen uit om het met anderen te delen."
       ],
       "This mailbox will use your previous email.": [
-        "Dit postvak IN zal uw vorige e-mail gebruiken."
+        "Deze mailbox zal uw vorige e-mail gebruiken."
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
         "Dit geldt alleen voor kijkers; bewerkers en beheerders kunnen wachtwoorden altijd zien."
@@ -3165,7 +3165,7 @@
         "U kunt offline toegang op elk moment instellen in de instellingen van ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
-        "U kunt de postvakken IN voor deze alias niet wijzigen."
+        "U kunt de mailboxen voor deze alias niet wijzigen."
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
         "U heeft ${ aliasCount } alias die aanwezig is in SimpleLogin, maar ontbreekt in ${ PASS_APP_NAME }. Wilt u deze synchroniseren?",
@@ -3221,13 +3221,13 @@
         "U wordt op de hoogte gebracht van datalekken voor deze e-mailadressen."
       ],
       "You will be notified of data breaches for this email address.": [
-        "U wordt op de hoogte gebracht van gegevensschendingen voor dit e-mailadres."
+        "U wordt op de hoogte gebracht van datalekken voor dit e-mailadres."
       ],
       "You will no longer be notified of data breaches for these email addresses.": [
         "U wordt niet langer op de hoogte gehouden van datalekken voor deze e-mailadressen."
       ],
       "You will no longer be notified of data breaches for this email address.": [
-        "U wordt niet langer op de hoogte gehouden van gegevensschendingen voor dit e-mailadres."
+        "U wordt niet langer op de hoogte gehouden van datalekken voor dit e-mailadres."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
         "U krijgt geen toegang meer tot delen, 2FA en andere geavanceerde functies in ${ PASS_APP_NAME }"
@@ -5141,7 +5141,7 @@
         "Standaarddomein bijgewerkt"
       ],
       "Default mailbox successfully updated": [
-        "Standaardpostvak IN bijgewerkt"
+        "Standaardmailbox bijgewerkt"
       ],
       "Display name successfully updated": [
         "Weergavenaam bijgewerkt"
@@ -5160,16 +5160,16 @@
         "Items kunnen niet meer dan ${ share.targetMaxMembers } gebruikers bevatten."
       ],
       "Mailbox change successfully cancelled": [
-        "Wijziging van postvak IN geannuleerd"
+        "Wijziging van de mailbox geannuleerd"
       ],
       "Mailbox successfully deleted": [
-        "Postvak IN verwijderd"
+        "Mailbox verwijderd"
       ],
       "Mailbox successfully verified": [
-        "Postvak IN geverifieerd"
+        "Mailbox geverifieerd"
       ],
       "Mailboxes successfully updated": [
-        "Postvakken IN bijgewerkt"
+        "Mailboxen bijgewerkt"
       ],
       "Random prefix generation successfully disabled": [
         "Willekeurige prefixgeneratie uitgeschakeld"
@@ -5188,7 +5188,7 @@
         "Kluizen kunnen niet meer dan ${ targetMaxMembers } gebruikers bevatten."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
-        "E-mail met verificatie is verzonden. Controleer uw inbox om uw postvak IN te verifiëren"
+        "E-mail met verificatie is verzonden. Controleer uw inbox om uw mailbox te verifiëren"
       ]
     },
     "Theme": {
@@ -5265,7 +5265,7 @@
         "Aangepast domein toevoegen"
       ],
       "Add mailbox": [
-        "Postvak IN toevoegen"
+        "Mailbox toevoegen"
       ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "Pas het gedrag van automatisch aanvullen aan om te wijzigen waar inloggegevens worden voorgesteld."
@@ -5292,10 +5292,10 @@
         "Schending gedetecteerd"
       ],
       "Breaches": [
-        "Schendingen"
+        "Datalekken"
       ],
       "Breaches detected for": [
-        "Gedetecteerde schendingen voor"
+        "Gedetecteerde datalekken voor"
       ],
       "Browser permission required": [
         "Browsermachtiging vereist"
@@ -5304,7 +5304,7 @@
         "Wijziging van uw e-mailadres annuleren?"
       ],
       "Change mailbox email": [
-        "E-mailadres van postvak IN wijzigen"
+        "E-mailadres van de mailbox wijzigen"
       ],
       "Change your lock method": [
         "Wijzig uw vergrendelingsmethode"
@@ -5392,7 +5392,7 @@
         "Map \"${ name }\" verwijderen?"
       ],
       "Delete mailbox": [
-        "Postvak IN verwijderen"
+        "Mailbox verwijderen"
       ],
       "Delete this item?": [
         "Dit item verwijderen?"
@@ -5509,13 +5509,13 @@
         "Kluis verlaten?"
       ],
       "Loading breaches...": [
-        "Schendingen laden..."
+        "Datalekken laden..."
       ],
       "Low disk space": [
         "Weinig schijfruimte"
       ],
       "Mailbox": [
-        "Postvak IN"
+        "Mailbox"
       ],
       "Manage vault access": [
         "Kluistoegang beheren"
@@ -5665,7 +5665,7 @@
         "Geschiedenis van dit item resetten?"
       ],
       "Resolved breaches": [
-        "Opgeloste schendingen"
+        "Opgeloste datalekken"
       ],
       "Restore this version?": [
         "Deze versie herstellen?"
@@ -6044,7 +6044,7 @@
         "Automatisch invullen is mislukt. Zorg ervoor dat ${ PASS_APP_NAME } de nodige machtigingen heeft en probeer het opnieuw (${ error })."
       ],
       "Failed to load breaches.": [
-        "Kon schendingen niet laden."
+        "Kon datalekken niet laden."
       ],
       "Folder name is required": [
         "Mapnaam is vereist"
@@ -6165,7 +6165,7 @@
         "Deze alias \"${ aliasEmail }\" wordt momenteel gebruikt in de login \"${ relatedLoginName }\"."
       ],
       "This email address will no longer be monitored for data breaches.": [
-        "Dit e-mailadres zal niet langer worden gemonitord op gegevensschendingen."
+        "Dit e-mailadres zal niet langer worden gemonitord op datalekken."
       ],
       "This item can't be suggested for autofill due to the \"${ neverModeDescriptionStrong }\". Add another URL if you want this item to autofill.": [
         "Dit item kan niet worden voorgesteld voor automatisch aanvullen vanwege de \"${ neverModeDescriptionStrong }\". Voeg een andere URL toe als u wilt dat dit item automatisch wordt ingevuld."
@@ -6222,7 +6222,7 @@
         "U heeft niet-opgeslagen wijzigingen."
       ],
       "You must select at least one mailbox": [
-        "U moet ten minste één postvak IN selecteren."
+        "U moet ten minste één mailbox selecteren."
       ],
       "You will lose access to this item and its details. Do you want to continue?": [
         "U zult toegang tot dit item en de bijbehorende gegevens verliezen. Wilt u doorgaan?"

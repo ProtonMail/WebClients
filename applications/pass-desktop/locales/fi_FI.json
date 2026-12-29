@@ -203,7 +203,7 @@
         "Kopioi sähköpostiosoite"
       ],
       "Copy expiration date": [
-        "Kopioi erääntymispäivä"
+        "Kopioi vanhenemispäivä"
       ],
       "Copy forwarding address": [
         "Kopioi välitysosoite"
@@ -485,7 +485,7 @@
         "Linkki kopioitiin leikepöydälle"
       ],
       "Link expires after": [
-        "Linkki erääntyy"
+        "Linkki vanhenee"
       ],
       "Load more": [
         "Lataa lisää"
@@ -569,7 +569,7 @@
         "Ei"
       ],
       "No expired links": [
-        "Erääntyneitä linkkejä ei ole"
+        "Vanhentuneita linkkejä ei ole"
       ],
       "Not now": [
         "Ei nyt"
@@ -647,10 +647,10 @@
         "Poista käyttöoikeus"
       ],
       "Remove all expired links (${ inactiveLinkCount })": [
-        "Poista kaikki erääntyneet linkit (${ inactiveLinkCount })"
+        "Poista kaikki vanhentuneet linkit (${ inactiveLinkCount })"
       ],
       "Remove expiration date": [
-        "Poista erääntymispäivä"
+        "Poista vanhenemispäivä"
       ],
       "Remove link": [
         "Poista linkki"
@@ -734,10 +734,10 @@
         "Aseta käyttöoikeustaso"
       ],
       "Set expiration": [
-        "Aseta erääntyminen"
+        "Aseta vanheneminen"
       ],
       "Set expiration time": [
-        "Aseta erääntymisaika"
+        "Aseta vanhenemisaika"
       ],
       "Set extra password": [
         "Aseta lisäsalasana"
@@ -978,7 +978,7 @@
         "Lisää seuraavat CNAME DNS -tietueet verkkotunnukseesi."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "Lisää seuraava MX DNS-tietue verkkotunnukseesi. Huomaa, että kohdeosoitteiden lopussa on piste (.). Jos verkkotunnuksen rekisterinpitäjäsi ei salli tätä lopussa olevaa pistettä, poista se lisätessäsi DNS-tietuetta."
+        "Lisää seuraava MX DNS-tietue verkkotunnukseesi. Huomaa, että kohdeosoitteiden lopussa on piste (.). Jos verkkotunnusvälittäjäsi ei salli tätä lopussa olevaa pistettä, poista se lisätessäsi DNS-tietuetta."
       ],
       "Add the following TXT DNS record to your domain.": [
         "Lisää seuraava TXT DNS -tietue verkkotunnukseesi."
@@ -1032,10 +1032,10 @@
         "Määritä 2FA saadaksesi lisää suojausta"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
-        "Jotkut DNS-rekisterinpitäjät saattavat vaatia koko tietueen sijainnin. Käytä tässä tapauksessa sen sijaan arvoa ${ domain } verkkotunnuksen arvona."
+        "Jotkut DNS-verkkotunnusvälittäjät saattavat vaatia koko tietueen sijainnin. Käytä tässä tapauksessa sen sijaan arvoa ${ domain } verkkotunnuksen arvona."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "Jotkut verkkotunnuksen rekisterinpitäjät (esim. Namecheap, Cloudflare) saattavat myös käyttää @-merkkiä juuriverkkotunnukselle."
+        "Jotkut verkkotunnusvälittäjät (esim. Namecheap, Cloudflare) saattavat myös käyttää @-merkkiä juuriverkkotunnukselle."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
         "SPF ${ WIKIPEDIA_LINK_SPF } on sähköpostin tunnistautumismenetelmä, joka on suunniteltu havaitsemaan väärennetyt lähettäjän osoitteet sähköpostin toimituksen aikana. SPF:n määrittäminen on erittäin suositeltavaa, jotta vähennetään sähköpostiesi päätymistä vastaanottajan roskapostikansioon."
@@ -1065,7 +1065,7 @@
         "Palvelu tarjoaa 2FA:ta. Käytä sitä parantaaksesi tilin suojausta."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "Vahvistaaksesi verkkotunnuksen omistajuuden, lisää seuraava TXT-tietue. Jotkut verkkotunnuksen rekisterinpitäjät (esim. Namecheap, Cloudflare) saattavat käyttää @-merkkiä juuriverkkotunnukselle."
+        "Vahvistaaksesi verkkotunnuksen omistajuuden, lisää seuraava TXT-tietue. Jotkut verkkotunnusvälittäjät (esim. Namecheap, Cloudflare) saattavat käyttää @-merkkiä juuriverkkotunnukselle."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "Avaa edistyneet suojausominaisuudet ja yksityiskohtaiset lokit verkkonäkyvyytesi suojaamiseksi."
@@ -1245,7 +1245,7 @@
         "Virhe ongelman raportoinnissa"
       ],
       "Expiration must be between 1 hour and 1 year": [
-        "Erääntymisen on oltava 1 tunnin ja 1 vuoden välillä."
+        "Vanhenemisen on oltava 1 tunnin ja 1 vuoden välillä."
       ],
       "Failed removing the invite.": [
         "Kutsun poisto epäonnistui."
@@ -1387,7 +1387,7 @@
         "Kansion päivittäminen epäonnistui."
       ],
       "Failed to update members' access expiration.": [
-        "Jäsenten käyttöoikeuksien erääntymisen päivittäminen epäonnistui."
+        "Jäsenten käyttöoikeuksien vanhenemisen päivittäminen epäonnistui."
       ],
       "Failed to update monitoring settings": [
         "Valvonta-asetusten muutos epäonnistui."
@@ -1546,7 +1546,7 @@
         "Sähköpostiosoitteet eivät täsmää."
       ],
       "The session has expired. Please sign in again.": [
-        "Istunto on erääntynyt. Kirjaudu sisään uudelleen."
+        "Istunto on vanhentunut. Kirjaudu sisään uudelleen."
       ],
       "There was an error while removing the secure link. Please try again in a few minutes.": [
         "Virhe poistettaessa suojattua linkkiä. Yritä muutaman minuutin kuluttua uudelleen."
@@ -1867,7 +1867,7 @@
         "Tekninen käyttäjä voi silti poimia ne laitteeltaan, joten vaihda salasanat, kun poistat käyttöoikeuden."
       ],
       "Access expires in ${ remaining }": [
-        "Käyttöoikeus erääntyy ${ remaining } kuluttua"
+        "Käyttöoikeus vanhenee ${ remaining } kuluttua"
       ],
       "Access successfully confirmed": [
         "Käyttöoikeus vahvistettiin."
@@ -1888,7 +1888,7 @@
         "Pääsy ${ PASS_APP_NAME } -sovellukseen vaatii sormenjälkesi tai laitteen PIN-koodin."
       ],
       "Access token \"${ action.token.Name }\" is already expired. If deleted, it will no longer be shown.": [
-        "Käyttötunniste \"${ action.token.Name }\" on jo erääntynyt. Jos se poistetaan, sitä ei enää näytetä."
+        "Käyttötunniste \"${ action.token.Name }\" on jo vanhentunut. Jos se poistetaan, sitä ei enää näytetä."
       ],
       "Access token \"${ action.token.Name }\" will stop working immediately. This action cannot be undone.": [
         "Käyttötunniste \"${ action.token.Name }\" lakkaa toimimasta välittömästi. Tätä toimintoa ei voi kumota."
@@ -2200,16 +2200,16 @@
         "Uusi yhteystieto luodaan automaattisesti joka kerta, kun aliaksesi vastaanottaa sähköpostia."
       ],
       "Expired on ${ formattedDate }": [
-        "Erääntyi ${ formattedDate }"
+        "Vanheni ${ formattedDate }"
       ],
       "Expires in": [
-        "Erääntymiseen:"
+        "Vanhenemiseen:"
       ],
       "Expires in ${ remaining }": [
-        "Erääntyy ${ remaining } kuluttua"
+        "Vanhenee ${ remaining } kuluttua"
       ],
       "Expires on ${ formattedDate }": [
-        "Erääntyy ${ formattedDate }"
+        "Vanhenee ${ formattedDate }"
       ],
       "Exporting your data...": [
         "Viedään tietojasi..."
@@ -2428,7 +2428,7 @@
         "Jäsenet menettävät käyttöoikeuden ${ expirationDate }."
       ],
       "Members' access expiration updated": [
-        "Jäsenten käyttöoikeuden erääntyminen päivitetty"
+        "Jäsenten käyttöoikeuden vanheneminen päivitetty"
       ],
       "Monitoring settings successfully updated": [
         "Valvonnan asetukset päivitettiin."
@@ -2539,7 +2539,7 @@
         "Vain muistiinpanot näytetään."
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
-        "Näkyvissä ovat vain viimeisten 30 päivän aikana erääntyneet tunnisteet. Vanhemmat tunnisteet poistetaan automaattisesti."
+        "Näkyvissä ovat vain viimeisten 30 päivän aikana vanhentuneet tunnisteet. Vanhemmat tunnisteet poistetaan automaattisesti."
       ],
       "Open \"Services\" (you can use the Windows search bar or press Win+R and enter services.msc).": [
         "Avaa \"Palvelut\" (voit käyttää Windowsin hakupalkkia tai painaa Win+R ja syöttää services.msc)."
@@ -2548,7 +2548,7 @@
         "Avaa laajennuksen Safari-asetukset ja varmista, että sivuston käyttöoikeudet on otettu käyttöön ${ BRAND_NAME } -verkkotunnuksille."
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
-        "Valinnainen. Valitse holvit ja aseta kullekin tehtävä: Katselija voi vain lukea, Muokkaaja voi luoda, muokata ja poistaa kohteita mutta ei jakaa holveja tai hallita jäseniä. Voit muuttaa tämän myöhemmin."
+        "Valinnainen. Valitse holvit ja aseta kullekin rooli: Katselija voi vain lukea, Muokkaaja voi luoda, muokata ja poistaa kohteita mutta ei jakaa holveja tai hallita jäseniä. Voit muuttaa tämän myöhemmin."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Turvallisuus on hälytyksissämme etusijalla. Jos et tunnista tietomurron kohteeksi joutuneita tietoja, voit huoletta jättää tämän raportin huomiotta."
@@ -2846,7 +2846,7 @@
         "Käytä yksinkertaisesti osoitetta ${ emailBold } seuraavan kerran, kun tarvitset aliasta: se luodaan ${ automaticallyBold }, kun se vastaanottaa ensimmäisen kerran sähköpostia. Voit myös määrittää ${ rulesHyperLink }, jos haluat yksityiskohtaisempaa hallintaa."
       ],
       "Some members have an access expiration": [
-        "Joillakin jäsenillä on käyttöoikeuden erääntymisaika."
+        "Joillakin jäsenillä on käyttöoikeuden vanhenemisaika."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME } -sovelluksen käynnistäminen yhteydettömänä vaatii ${ BRAND_NAME } -salasanasi."
@@ -3416,7 +3416,7 @@
         "A-Ö"
       ],
       "Access expires": [
-        "Käyttöoikeus erääntyy"
+        "Käyttöoikeus vanhenee"
       ],
       "Access settings": [
         "Käyttöoikeusasetukset"
@@ -3635,7 +3635,7 @@
         "Mukautettu päivämäärä…"
       ],
       "Custom expiration (minutes)": [
-        "Mukautettu erääntyminen (minuuttia)"
+        "Mukautettu vanheneminen (minuuttia)"
       ],
       "Custom Items": [
         "Mukautetut kohteet"
@@ -3728,16 +3728,16 @@
         "Kokeellinen"
       ],
       "Expiration date": [
-        "Erääntymispäivä"
+        "Vanhenemispäivä"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Expired tokens (${ expired.length })": [
-        "Erääntyneet tunnisteet (${ expired.length })"
+        "Vanhentuneet tunnisteet (${ expired.length })"
       ],
       "Expires in": [
-        "Erääntyy"
+        "Vanhenee"
       ],
       "Expiry Date": [
         "Voimassaolo päättyy"
@@ -5109,7 +5109,7 @@
         "Agentti"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Expiring soon": [
         "Vanhenee pian"
@@ -5238,7 +5238,7 @@
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
       "Access expiration": [
-        "Käyttöoikeuden erääntyminen"
+        "Käyttöoikeuden vanheneminen"
       ],
       "Access tokens are not included in your plan": [
         "Käyttötunnisteet eivät sisälly tilaukseesi"
@@ -5696,7 +5696,7 @@
         "Valitse aliaksille oletusverkkotunnus"
       ],
       "Set expiration time": [
-        "Aseta erääntymisaika"
+        "Aseta vanhenemisaika"
       ],
       "Set extra password": [
         "Aseta lisäsalasana"
@@ -6029,7 +6029,7 @@
         "Tyhjä muistiinpano"
       ],
       "Expiration Date is not in the format MM/YY": [
-        "Erääntymisaika ei ole muodossa KK/VV"
+        "Vanhenemispäivä ei ole muodossa KK/VV."
       ],
       "Extra password cannot be empty": [
         "Lisäsalasana ei voi olla tyhjä."

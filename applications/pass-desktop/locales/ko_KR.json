@@ -113,7 +113,7 @@
         "휴지통에서 항목 대량 삭제"
       ],
       "Bulk move items to another vault": [
-        "다른 보관함으로 항목을 대량 이동"
+        "다른 금고로 항목을 대량 이동"
       ],
       "Bulk move items to trash": [
         "휴지통으로 항목을 대량 이동"
@@ -170,10 +170,10 @@
         "탐색 닫기"
       ],
       "Collapse": [
-        "콜랩스"
+        "접기"
       ],
       "Collapse Pass Monitor alerts": [
-        "Pass Monitor 경고 콜랩스"
+        "Pass Monitor 경고 접기"
       ],
       "Confirm": [
         "확인"
@@ -242,7 +242,7 @@
         "${ BRAND_NAME } 계정 생성하기"
       ],
       "Create a new vault": [
-        "새 보관함 생성"
+        "새 금고 생성"
       ],
       "Create alias": [
         "별칭 생성"
@@ -278,10 +278,10 @@
         "토큰 생성"
       ],
       "Create vault": [
-        "보관함 생성"
+        "금고 생성"
       ],
       "Creating vault": [
-        "보관함 생성 중"
+        "금고 생성 중"
       ],
       "Custom section": [
         "사용자 지정 섹션"
@@ -311,7 +311,7 @@
         "영구적으로 삭제"
       ],
       "Delete vault": [
-        "보관함 삭제"
+        "금고 삭제"
       ],
       "Deselect": [
         "선택 해제"
@@ -368,7 +368,7 @@
         "편집"
       ],
       "Edit vault": [
-        "보관함 편집"
+        "금고 편집"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 활성화"
@@ -470,7 +470,7 @@
         "Reddit에 참여하기"
       ],
       "Join shared vault": [
-        "공유 보관함 참가"
+        "공유 금고 참가"
       ],
       "Learn more": [
         "더 알아보기"
@@ -479,7 +479,7 @@
         "나가기"
       ],
       "Leave vault": [
-        "보관함 나가기"
+        "금고 나가기"
       ],
       "Link copied to clipboard": [
         "링크가 클립보드에 복사됨"
@@ -515,7 +515,7 @@
         "접근 관리"
       ],
       "Manage vault access": [
-        "보관함 접근 관리"
+        "금고 접근 관리"
       ],
       "Manually sync your data": [
         "수동으로 데이터 동기화"
@@ -590,7 +590,7 @@
         "브라우저를 다시 열기"
       ],
       "Organize vaults": [
-        "보관함 정리"
+        "금고 정리"
       ],
       "Pass Monitor": [
         "Pass Monitor"
@@ -758,7 +758,7 @@
         "보안 링크 공유하기"
       ],
       "Share vault": [
-        "보관함 공유"
+        "금고 공유"
       ],
       "Show": [
         "보기"
@@ -806,7 +806,7 @@
         "보고서 제출 중..."
       ],
       "Switch vault": [
-        "보관함 전환"
+        "금고 전환"
       ],
       "Sync alias": [
         "별칭 동기화"
@@ -922,7 +922,7 @@
         "사유"
       ],
       "Vault": [
-        "보관함"
+        "금고"
       ]
     },
     "Browser": {
@@ -932,7 +932,7 @@
     },
     "Bulk action info": {
       "Moving an item to another vault will erase its secure links.": [
-        "항목을 다른 보관함으로 이동하면 보안 링크가 삭제됩니다."
+        "항목을 다른 금고로 이동하면 보안 링크가 삭제됩니다."
       ]
     },
     "Button": {
@@ -942,7 +942,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "콜랩스"
+        "접기"
       ],
       "Expand": [
         "펼치기"
@@ -973,7 +973,7 @@
         "도메인에 다음 CNAME DNS 기록을 추가하세요."
       ],
       "Add the following MX DNS record to your domain. Please note that there's a dot (.) at the end target addresses. If your domain registrar doesn't allow this trailing dot, please remove it when adding the DNS record.": [
-        "도메인에 다음 MX DNS 기록을 추가하세요. 대상 주소 끝에 점(.)이 있음에 유의하세요. 도메인 등록인이 이 마지막 점(.)을 허용하지 않는 경우 DNS 기록을 추가할 때 제거하세요."
+        "도메인에 다음 MX DNS 기록을 추가하세요. 대상 주소 끝에 점(.)이 있음에 유의하세요. 도메인 등록업체가 이 마지막 점(.)을 허용하지 않는 경우 DNS 기록을 추가할 때 제거하세요."
       ],
       "Add the following TXT DNS record to your domain.": [
         "도메인에 다음 TXT DNS 기록을 추가하세요."
@@ -1027,10 +1027,10 @@
         "더 나은 보안을 위해 2단계 인증 설정"
       ],
       "Some DNS registrar might require a full record path, in this case please use ${ domain } as domain value instead.": [
-        "일부 DNS 등록인은 전체 레코드 경로를 요구할 수 있습니다. 이 경우 대신 ${ domain }(을)를 도메인 값으로 사용하세요."
+        "일부 도메인 등록업체는 전체 레코드 경로를 요구할 수 있습니다. 이 경우 대신 ${ domain }(을)를 도메인 값으로 사용하세요."
       ],
       "Some domain registrars (Namecheap, Cloudflare, etc.) might also use @ for the root domain.": [
-        "일부 도메인 등록인(Namecheap, Cloudflare 등)은 루트 도메인에 @를 사용할 수도 있습니다."
+        "일부 도메인 등록업체(Namecheap, Cloudflare 등)은 루트 도메인에 @를 사용할 수도 있습니다."
       ],
       "SPF ${ WIKIPEDIA_LINK_SPF } is an email authentication method designed to detect forging sender addresses during the delivery of the email. Setting up SPF is highly recommended to reduce the chance your emails ending up in the recipient's Spam folder.": [
         "SPF ${ WIKIPEDIA_LINK_SPF }는 이메일 전달 중 위조 발신자 주소를 감지하도록 설계된 이메일 인증 방식입니다. 이메일이 수신자의 스팸 폴더로 전송되는 가능성을 줄이기 위해 SPF를 설정하는 것이 좋습니다."
@@ -1045,7 +1045,7 @@
         "이 항목들은 여전히 위험합니다."
       ],
       "These vaults will not be accessible and their content won’t be available to Search or Autofill.": [
-        "이 보관함은 접근할 수 없으며, 해당 콘텐츠는 검색 또는 자동완성에서 사용할 수 없습니다."
+        "이 금고는 접근할 수 없으며, 해당 콘텐츠는 검색 또는 자동완성에서 사용할 수 없습니다."
       ],
       "This account is vulnerable, visit the service and change your password.": [
         "이 계정은 취약합니다. 서비스를 방문해 비밀번호를 변경하세요."
@@ -1060,7 +1060,7 @@
         "이 서비스는 2단계 인증을 지원합니다. 향상된 계정 보안을 위해 활성화해 주세요."
       ],
       "To verify ownership of the domain, please add the following TXT record. Some domain registrars (Namecheap, Cloudflare, etc.) might use @ for the root domain.": [
-        "도메인 소유권 인증을 위해 다음 TXT 레코드를 추가해 주세요. 일부 도메인 등록인(Namecheap, Cloudflare 등)은 루트 도메인에 @를 사용할 수 있습니다."
+        "도메인 소유권 인증을 위해 다음 TXT 레코드를 추가해 주세요. 일부 도메인 등록업체(Namecheap, Cloudflare 등)은 루트 도메인에 @를 사용할 수 있습니다."
       ],
       "Unlock advanced security features and detailed logs to safeguard your online presence.": [
         "온라인 활동을 보호하려면 고급 보안 기능과 자세한 로그를 잠금 해제하세요."
@@ -1163,25 +1163,25 @@
         "항목에서 나가지 못했습니다."
       ],
       "Could not leave vault.": [
-        "보관함에서 나갈 수 없습니다."
+        "금고에서 나갈 수 없습니다."
       ],
       "Could not load recommendations at the moment.": [
         "현재 추천을 불러올 수 없습니다."
       ],
       "Could not open created vault": [
-        "생성된 보관함을 열 수 없습니다."
+        "생성된 금고를 열 수 없습니다."
       ],
       "Could not open invited vault": [
-        "초대받은 보관함을 열 수 없습니다."
+        "초대받은 금고를 열 수 없습니다."
       ],
       "Could not open updated vault": [
-        "업데이트된 보관함을 열 수 없습니다."
+        "업데이트된 금고를 열 수 없습니다."
       ],
       "Could not resolve share members": [
         "공유 구성원을 확인할 수 없습니다."
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
-        "\"${ vaultName }\" 보관함의 사용자 초대를 불러오지 못했습니다."
+        "\"${ vaultName }\" 금고의 사용자 초대를 불러오지 못했습니다."
       ],
       "Could not scan this page.": [
         "이 페이지를 스캔할 수 없습니다."
@@ -1205,7 +1205,7 @@
         "항목 기록을 삭제하지 못했습니다."
       ],
       "Deleting vault \"${ payload.content.name }\" failed": [
-        "\"${ payload.content.name }\" 보관함을 삭제하지 못했습니다."
+        "\"${ payload.content.name }\" 금고를 삭제하지 못했습니다."
       ],
       "Detected ${ errors.length } corrupted csv row": [
         "손상된 CSV 행 ${ errors.length }개가 감지됨"
@@ -1358,7 +1358,7 @@
         "별칭을 동기화하지 못했습니다."
       ],
       "Failed to transfer this vault's ownership.": [
-        "이 보관함의 소유권을 이전하지 못했습니다."
+        "이 금고의 소유권을 이전하지 못했습니다."
       ],
       "Failed to unpin item": [
         "항목 고정 해제 실패"
@@ -1388,7 +1388,7 @@
         "무작위 접두사 생성 설정을 업데이트하는 데 실패했습니다."
       ],
       "Failed to update vault access": [
-        "보관함 접근 업데이트에 실패했습니다."
+        "금고 접근 업데이트에 실패했습니다."
       ],
       "Failed to verify domain": [
         "도메인 인증에 오류가 발생했습니다."
@@ -1415,7 +1415,7 @@
         "폴더 이름이 일치하지 않습니다."
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
-        "보관함 \"${ vaultData.name }\"의 불러오기 실패: ${ errorMessage }"
+        "금고 \"${ vaultData.name }\"의 불러오기 실패: ${ errorMessage }"
       ],
       "Importing items failed": [
         "항목 불러오기 실패"
@@ -1508,7 +1508,7 @@
         "서명 검증 실패"
       ],
       "Some vaults are no longer accessible due to a password reset. Reactivate your account keys in order to regain access. ${ reactivateLink }": [
-        "일부 보관함은 비밀번호 재설정으로 인해 더 이상 접근할 수 없습니다. 다시 접근하려면 계정 키를 재활성화하세요. ${ reactivateLink }"
+        "일부 금고는 비밀번호 재설정으로 인해 더 이상 접근할 수 없습니다. 다시 접근하려면 계정 키를 재활성화하세요. ${ reactivateLink }"
       ],
       "Something went wrong": [
         "문제가 발생했습니다."
@@ -1598,7 +1598,7 @@
         "지원되지 않는 파일 형식"
       ],
       "Updating vault \"${ payload.content.name }\" failed": [
-        "\"${ payload.content.name }\" 보관함을 업데이트하지 못했습니다."
+        "\"${ payload.content.name }\" 금고를 업데이트하지 못했습니다."
       ],
       "Username must begin with a letter or digit": [
         "사용자 이름은 문자 또는 숫자로 시작해야 합니다."
@@ -1607,13 +1607,13 @@
         "사용자 이름은 문자 또는 숫자로 끝나야 합니다."
       ],
       "Vault \"${ payload.content.name }\" creation failed": [
-        "\"${ payload.content.name }\" 보관함 생성에 실패했습니다."
+        "\"${ payload.content.name }\" 금고 생성에 실패했습니다."
       ],
       "Vault \"${ vaultData.name }\" could not be created": [
-        "\"${ vaultData.name }\" 보관함을 생성할 수 없습니다."
+        "\"${ vaultData.name }\" 금고를 생성할 수 없습니다."
       ],
       "Vault name does not match": [
-        "보관함 이름이 일치하지 않습니다."
+        "금고 이름이 일치하지 않습니다."
       ],
       "We encountered an issue while starting ${ PASS_SHORT_APP_NAME }. If this problem continues, please contact our customer support for assistance.": [
         "${ PASS_SHORT_APP_NAME } 시작 중에 문제가 발생했습니다. 이 문제가 계속되면 고객 지원에 문의해 주세요."
@@ -1668,7 +1668,7 @@
         "무제한 hide-my-email 별칭"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
-        "보관함 공유(최대 ${ MAX_VAULT_MEMBERS }명)"
+        "금고 공유(최대 ${ MAX_VAULT_MEMBERS }명)"
       ]
     },
     "file size format": {
@@ -1800,7 +1800,7 @@
         "${ PASS_APP_NAME }에서는 로그인, 메모, 신용카드 및 신원만 불러옵니다."
       ],
       "${ PASS_APP_NAME } will use the SSH keys saved in your vaults.": [
-        "${ PASS_APP_NAME } 앱이 보관함에 저장된 SSH 키를 사용합니다."
+        "${ PASS_APP_NAME } 앱이 금고에 저장된 SSH 키를 사용합니다."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode enabled.": [
         "${ PASS_SHORT_APP_NAME } 오프라인 모드 활성화됨."
@@ -1980,7 +1980,7 @@
         "확인 가능 횟수"
       ],
       "Can create, edit, and delete items in this vault.": [
-        "이 보관함에서 항목을 생성, 편집, 삭제할 수 있습니다."
+        "이 금고에서 항목을 생성, 편집, 삭제할 수 있습니다."
       ],
       "Can create, edit, and delete this item.": [
         "이 항목을 생성, 편집하거나 삭제할 수 있습니다."
@@ -1992,13 +1992,13 @@
         "이 항목에 접근 권한을 부여하고 취소할 수 있습니다."
       ],
       "Can grant and revoke access to this vault, and delete it.": [
-        "이 보관함의 접근 권한을 부여하고 취소할 수 있으며, 보관함을 삭제할 수 있습니다."
+        "이 금고의 접근 권한을 부여하고 취소할 수 있으며, 금고를 삭제할 수 있습니다."
       ],
       "Can grant and revoke access to this vault.": [
-        "이 보관함의 접근 권한을 부여하고 취소할 수 있습니다."
+        "이 금고의 접근 권한을 부여하고 취소할 수 있습니다."
       ],
       "Can view items in this vault.": [
-        "이 보관함의 항목을 볼 수 있습니다."
+        "이 금고의 항목을 볼 수 있습니다."
       ],
       "Can view this item.": [
         "이 항목을 볼 수 있습니다."
@@ -2016,7 +2016,7 @@
         "로그인 방법을 선택하세요"
       ],
       "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
-        "\"${ token.Name }\"에 대한 보관함을 선택하고 각각 뷰어 또는 편집자 권한을 설정하세요. 관리자 접근 권한(있는 경우)은 읽기 전용으로 표시됩니다."
+        "\"${ token.Name }\"에 대한 금고를 선택하고 각각 뷰어 또는 편집자 권한을 설정하세요. 관리자 접근 권한(있는 경우)은 읽기 전용으로 표시됩니다."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "삭제를 진행하려면 추가 비밀번호를 확인해 주세요."
@@ -2196,7 +2196,7 @@
         "추가 비밀번호를 삭제했습니다."
       ],
       "Failed updating your vault organization": [
-        "보관함 조직을 업데이트하지 못했습니다."
+        "금고 조직을 업데이트하지 못했습니다."
       ],
       "Field hidden. You can still autofill it.": [
         "필드가 숨겨졌습니다. 여전히 자동완성할 수 있습니다."
@@ -2226,7 +2226,7 @@
         "보안상의 이유로 이 작업에는 신원 인증이 필요합니다."
       ],
       "For security reasons, you need to confirm access to this shared vault": [
-        "보안상의 이유로 이 공유 보관함에 대한 접근을 확인해야 합니다."
+        "보안상의 이유로 이 공유 금고들에 대한 접근을 확인해야 합니다."
       ],
       "For security reasons, your access needs to be confirmed": [
         "보안상의 이유로 접근을 확인해야 합니다."
@@ -2241,7 +2241,7 @@
         "생성된 비밀번호는 ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS }주 동안 저장됩니다."
       ],
       "Get the most out of ${ PASS_APP_NAME } by creating a vault for each team or project.": [
-        "각 팀이나 프로젝트를 위한 보관함을 생성하여 ${ PASS_APP_NAME }를 최대한 활용하세요."
+        "각 팀이나 프로젝트를 위한 금고를 생성하여 ${ PASS_APP_NAME }를 최대한 활용하세요."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Pass Plus를 구독하여 제한 없이 별칭을 사용하고, 전용 기능을 이용하면서 저희를 지원해 주세요."
@@ -2364,7 +2364,7 @@
         "항목에서 나가는 중..."
       ],
       "Leaving vault...": [
-        "보관함을 나가는 중..."
+        "금고를 나가는 중..."
       ],
       "Let's get you started by creating your first item": [
         "첫 항목을 생성하여 시작해 보세요."
@@ -2418,13 +2418,13 @@
         "\"${ payload.content.name }\"에서 모든 항목을 이동 중"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "항목을 다른 보관함으로 이동하면 보안 링크가 삭제됩니다."
+        "항목을 다른 금고로 이동하면 보안 링크가 삭제됩니다."
       ],
       "Moving items": [
         "항목 이동 중"
       ],
       "Moving items to another vault will erase their secure links.": [
-        "항목을 다른 보관함으로 이동하면 해당 항목의 모든 보안 링크가 삭제됩니다."
+        "항목을 다른 금고로 이동하면 해당 항목의 모든 보안 링크가 삭제됩니다."
       ],
       "Moving items to trash": [
         "항목을 휴지통으로 이동 중"
@@ -2454,10 +2454,10 @@
         "${ PASS_SHORT_APP_NAME }에서 SSH 키를 찾을 수 없습니다. 에이전트와 사용할 SSH 키 항목을 생성하세요."
       ],
       "No vault access": [
-        "보관함 접근 권한 없음"
+        "금고 접근 권한 없음"
       ],
       "No vaults available.": [
-        "사용 가능한 보관함이 없습니다."
+        "사용 가능한 금고가 없습니다."
       ],
       "None": [
         "없음"
@@ -2517,7 +2517,7 @@
         "Safari 확장 설정을 열고 ${ BRAND_NAME } 도메인에 대한 사이트 권한이 활성화되었는지 확인하세요."
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
-        "선택 사항입니다. 보관함을 선택하고 각각의 역할을 설정하세요. 뷰어는 읽기 전용이며, 편집자는 항목을 생성, 편집, 삭제할 수 있지만 보관함을 공유하거나 구성원을 관리할 수 없습니다. 나중에 변경할 수 있습니다."
+        "선택 사항입니다. 금고를 선택하고 각각의 역할을 설정하세요. 뷰어는 읽기 전용이며, 편집자는 항목을 생성, 편집, 삭제할 수 있지만 금고를 공유하거나 구성원을 관리할 수 없습니다. 나중에 변경할 수 있습니다."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "당사 알림은 안전을 최우선으로 합니다. 유출된 정보 중 아는 내용이 없다면 이 보고서를 안심하고 무시할 수 있습니다."
@@ -2526,7 +2526,7 @@
         "소유자"
       ],
       "Ownership successfully transfered. You are no long the owner of this vault.": [
-        "소유권 이전 완료. 이제 이 보관함의 소유자가 아닙니다."
+        "소유권 이전 완료. 이제 이 금고의 소유자가 아닙니다."
       ],
       "Pass Plus trial": [
         "Pass Plus 체험판"
@@ -2754,13 +2754,13 @@
         "자세한 정보 보기"
       ],
       "Select destination vault": [
-        "대상 보관함 선택"
+        "대상 금고 선택"
       ],
       "Select vault to share": [
-        "공유할 보관함 선택"
+        "공유할 금고 선택"
       ],
       "Select where you want your imported vaults to be saved.": [
-        "불러온 보관함을 저장할 위치를 선택하세요."
+        "불러온 금고를 저장할 위치를 선택하세요."
       ],
       "Selected items permanently deleted": [
         "선택한 항목을 영구적으로 삭제했습니다."
@@ -2835,10 +2835,10 @@
         "항목에서 나갔습니다."
       ],
       "Successfully left the vault": [
-        "보관함을 나갔습니다."
+        "금고를 나갔습니다."
       ],
       "Successfully synced all vaults": [
-        "모든 보관함을 동기화했습니다."
+        "모든 금고를 동기화했습니다."
       ],
       "Suggested": [
         "추천"
@@ -2847,16 +2847,16 @@
         "다른 폴더로 전환하거나 이 폴더 내에 항목을 생성하세요."
       ],
       "Switch to another vault or create an item in this vault": [
-        "다른 보관함으로 전환하거나 이 보관함에 항목을 생성하세요."
+        "다른 금고로 전환하거나 이 금고에 항목을 생성하세요."
       ],
       "Syncing your vaults…": [
-        "보관함을 동기화하는 중…"
+        "금고를 동기화하는 중…"
       ],
       "Tap the icon ${ gearIcon } to customize the alias the way you want.": [
         "${ gearIcon } 아이콘을 탭해 별칭을 원하는 방식으로 커스터마이징하세요."
       ],
       "Test the token by logging in and listing vaults:": [
-        "로그인하고 보관함 목록을 확인하여 토큰을 테스트하세요:"
+        "로그인하고 금고 목록을 확인하여 토큰을 테스트하세요:"
       ],
       "Thank you, the problem has been reported": [
         "감사합니다, 문제가 보고되었습니다."
@@ -2871,7 +2871,7 @@
         "이 별칭으로부터 이메일이 전송되면 표시되는 이름입니다."
       ],
       "The export will only contain vaults that you own.": [
-        "내보내기에는 내가 소유한 보관함만 포함됩니다."
+        "내보내기에는 내가 소유한 금고만 포함됩니다."
       ],
       "The exported file will be encrypted using PGP and requires a strong passphrase.": [
         "내보낸 파일은 PGP로 암호화되며 강력한 패스프레이즈가 필요합니다."
@@ -2889,7 +2889,7 @@
         "다음 ${ totalIgnored }개 항목은 불러올 수 없습니다:"
       ],
       "The group is invited to a vault.": [
-        "그룹이 보관함에 초대되었습니다."
+        "그룹이 금고에 초대되었습니다."
       ],
       "The secure link has been removed": [
         "보안 링크가 삭제되었습니다."
@@ -2949,7 +2949,7 @@
         "이 설정은 조직에서 강제 적용합니다."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
-        "이 보관함은 현재 아무와도 공유되지 않았습니다. 다른 사람과 공유하려면 초대하세요."
+        "이 금고는 현재 아무와도 공유되지 않았습니다. 다른 사람과 공유하려면 초대하세요."
       ],
       "This version will be added to the history as the newest version.": [
         "이 버전은 기록에 최신 버전으로 추가됩니다."
@@ -3030,7 +3030,7 @@
         "업데이트된 항목"
       ],
       "Updating vault organization...": [
-        "보관함 조직 업데이트 중..."
+        "금고 조직 업데이트 중..."
       ],
       "Upgrade Now to Unlock Premium Features": [
         "지금 업그레이드하고 premium 기능을 잠금 해제하세요"
@@ -3039,7 +3039,7 @@
         "${ PASS_APP_NAME } Plus로 업그레이드하여 액세스 토큰을 생성하고 프로그래밍 방식으로 ${ PASS_APP_NAME } 앱을 사용하세요."
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
-        "유료 플랜으로 업그레이드하여 여러 보관함을 만드세요."
+        "유료 플랜으로 업그레이드하여 여러 금고를 만드세요."
       ],
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "요금제를 업그레이드하여 액세스 토큰을 생성하고 프로그래밍 방식으로 ${ PASS_APP_NAME }를 사용하세요."
@@ -3051,25 +3051,25 @@
         "사용자 접근 권한을 업데이트했습니다."
       ],
       "Vault \"${ payload.content.name }\" successfully deleted": [
-        "\"${ payload.content.name }\" 보관함이 삭제되었습니다."
+        "\"${ payload.content.name }\" 금고가 삭제되었습니다."
       ],
       "Vault \"${ payload.share.content.name }\" successfully created": [
-        "\"${ payload.share.content.name }\" 보관함이 생성되었습니다."
+        "\"${ payload.share.content.name }\" 금고가 생성되었습니다."
       ],
       "Vault \"${ payload.share.content.name }\" successfully updated": [
-        "\"${ payload.share.content.name }\" 보관함이 업데이트되었습니다."
+        "\"${ payload.share.content.name }\" 금고가 업데이트되었습니다."
       ],
       "Vault \"${ share.content.name }\" was removed.": [
-        "\"${ share.content.name }\" 보관함이 제거되었습니다."
+        "\"${ share.content.name }\" 금고가 제거되었습니다."
       ],
       "Vault access granted": [
-        "보관함 접근 권한 부여됨"
+        "금고 접근 권한 부여됨"
       ],
       "Vault organization successfully updated": [
-        "보관함 조직을 업데이트했습니다."
+        "금고 조직을 업데이트했습니다."
       ],
       "Vault sharing: ${ vaultMembersCount } member": [
-        "보관함 공유: 구성원 ${ vaultMembersCount }명"
+        "금고 공유: 구성원 ${ vaultMembersCount }명"
       ],
       "Verification code sent.": [
         "인증 코드가 전송되었습니다."
@@ -3099,7 +3099,7 @@
         "활성화하면 인터넷 연결이 끊기거나 ${ BRAND_NAME } 서버에 접속할 수 없을 때도 ${ PASS_SHORT_APP_NAME } 데이터에 접근할 수 있습니다."
       ],
       "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
-        "보관함 간에 항목을 이동할 때 각 항목에 수행된 마지막 50개의 수정 사항까지 유지됩니다."
+        "금고 간에 항목을 이동할 때 각 항목에 수행된 마지막 50개의 수정 사항까지 유지됩니다."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "이 별칭에서 이메일을 전송하면 보낸 사람은 ${ emailSender }입니다."
@@ -3138,10 +3138,10 @@
         "이러한 기능과 다른 premium 기능을 체험할 시간이 ${ daysRemaining }일 남았습니다."
       ],
       "You have exceeded the number of vaults included in your subscription. Items can only be moved to your first two vaults. To move items between all vaults upgrade your subscription.": [
-        "구독에 포함된 보관함 수를 초과했습니다. 항목은 처음 두 보관함으로만 이동할 수 있습니다. 모든 보관함 간에 항목을 이동하려면 구독을 업그레이드하세요."
+        "구독에 포함된 금고 수를 초과했습니다. 항목은 처음 두 금고로만 이동할 수 있습니다. 모든 금고 간에 항목을 이동하려면 구독을 업그레이드하세요."
       ],
       "You have exceeded the number of vaults included in your subscription. New items can only be created in your first two vaults. To create new items in all vaults upgrade your subscription.": [
-        "구독에 포함된 보관함 수를 초과했습니다. 새 항목은 처음 두 보관함에서만 생성할 수 있습니다. 모든 보관함에서 새 항목을 생성하려면 구독을 업그레이드하세요."
+        "구독에 포함된 금고 수를 초과했습니다. 새 항목은 처음 두 금고에서만 생성할 수 있습니다. 모든 금고에서 새 항목을 생성하려면 구독을 업그레이드하세요."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
         "생성할 수 있는 별칭 한도에 도달했습니다. 구독을 업그레이드하여 무제한으로 별칭을 생성하세요."
@@ -3150,7 +3150,7 @@
         "사용자가 생성할 수 있는 최대 신용카드 수에 도달했습니다. 구독을 업그레이드하여 무제한 신용카드를 생성하세요."
       ],
       "You have reached the limit of vaults you can create.": [
-        "생성할 수 있는 보관함 수의 한도에 도달했습니다."
+        "생성할 수 있는 금고 수의 한도에 도달했습니다."
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "최대 허용 길이인 ${ maxLength }자에 도달했습니다."
@@ -3162,16 +3162,16 @@
         "${ PASS_APP_NAME }에 접근성 권한을 부여해야 할 수도 있습니다."
       ],
       "You need a vault with edit permission before you can import items.": [
-        "항목을 불러오려면 편집 권한이 있는 보관함이 필요합니다."
+        "항목을 불러오려면 편집 권한이 있는 금고가 필요합니다."
       ],
       "You no longer have access to some vaults or items because your group ${ groupName }'s access was removed.": [
-        "그룹 ${ groupName }의 접근 권한이 제거되었기 때문에 일부 보관함 또는 항목에 더 이상 접근할 수 없습니다."
+        "그룹 ${ groupName }의 접근 권한이 제거되었기 때문에 일부 금고 또는 항목에 더 이상 접근할 수 없습니다."
       ],
       "You now have access to \"Item ${ itemName }\" because your group ${ groupName } has been granted access.": [
         "사용자의 그룹 ${ groupName }에 접근 권한이 부여되었으므로 \"${ itemName }\" 항목에 접근할 수 있습니다."
       ],
       "You now have access to \"Vault ${ vaultName }\" because your group ${ groupName } has been granted access.": [
-        "사용자의 그룹 ${ groupName }에 접근 권한이 부여되었기 때문에 \"${ vaultName }\" 보관함에 접근할 수 있습니다."
+        "사용자의 그룹 ${ groupName }에 접근 권한이 부여되었기 때문에 \"${ vaultName }\" 금고에 접근할 수 있습니다."
       ],
       "You will be able to customize your domain settings (catch-all email aliases, default display name for aliases etc...) after verifying your domain.": [
         "도메인을 확인한 후 캐치올 이메일 별칭, 별칭의 기본 표시되는 이름 등 도메인 설정을 사용자 지정할 수 있습니다."
@@ -3201,7 +3201,7 @@
         "일정 기간 사용하지 않아 자동으로 잠기면 이 PIN을 사용해 ${ PASS_APP_NAME }의 잠금을 해제합니다."
       ],
       "You're invited to a vault.": [
-        "보관함에 초대되었습니다."
+        "금고에 초대되었습니다."
       ],
       "Your access will be removed on ${ expirationDate }": [
         "${ expirationDate }에 접근 권한이 삭제됩니다."
@@ -3517,7 +3517,7 @@
         "폴더 이름 확인"
       ],
       "Confirm vault name": [
-        "보관함 이름 확인"
+        "금고 이름 확인"
       ],
       "Contact created ${ time } ago.": [
         "연락처가 ${ time } 전에 생성되었습니다."
@@ -3565,7 +3565,7 @@
         "잠금 생성"
       ],
       "Create new vault": [
-        "새 보관함 생성"
+        "새 금고 생성"
       ],
       "Created at": [
         "생성일:"
@@ -4033,7 +4033,7 @@
         "새로운 이메일"
       ],
       "New vault": [
-        "새 보관함"
+        "새 금고"
       ],
       "New-Old": [
         "새로 생성된 순"
@@ -4276,7 +4276,7 @@
         "선호하는 언어 선택"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "SimpleLogin 별칭을 불러올 보관함을 선택하세요."
+        "SimpleLogin 별칭을 불러올 금고를 선택하세요."
       ],
       "Select theme": [
         "테마 선택"
@@ -4501,16 +4501,16 @@
         "값:"
       ],
       "Vault access": [
-        "보관함 접근"
+        "금고 접근"
       ],
       "Vault ID": [
-        "보관함 ID"
+        "금고 ID"
       ],
       "Vault, item & link sharing": [
-        "보관함, 항목 및 링크 공유"
+        "금고, 항목 및 링크 공유"
       ],
       "Vaults": [
-        "보관함"
+        "금고"
       ],
       "View details": [
         "세부사항 보기"
@@ -4626,10 +4626,10 @@
         "와일드카드 패턴 일치 규칙"
       ],
       "You can drag and drop the selected item to another vault": [
-        "선택한 항목을 끌어다 놓아 다른 보관함으로 이동할 수 있습니다."
+        "선택한 항목을 끌어다 놓아 다른 금고로 이동할 수 있습니다."
       ],
       "You selected ${ semiboldText } in this vault.": [
-        "이 보관함에서 선택한 항목: ${ semiboldText }"
+        "이 금고에서 ${ semiboldText }를 선택했습니다."
       ]
     },
     "new_plans: feature": {
@@ -4915,7 +4915,7 @@
         "비밀번호"
       ],
       "Pick a vault": [
-        "보관함 선택"
+        "금고 선택"
       ],
       "Please describe the problem and include any error messages": [
         "문제를 설명해 주시고 오류 메시지를 포함해 주세요."
@@ -5128,7 +5128,7 @@
         "SSH 에이전트를 중지했습니다"
       ],
       "Vaults can’t contain more than ${ targetMaxMembers } user.": [
-        "보관함에는 ${ targetMaxMembers }명보다 많은 사용자를 포함할 수 없습니다."
+        "금고에는 ${ targetMaxMembers }명보다 많은 사용자를 포함할 수 없습니다."
       ],
       "Verification email sent. Please check your inbox to verify your mailbox": [
         "인증 이메일이 전송되었습니다. 메일함 인증을 위해 받은 편지함을 확인해 주세요."
@@ -5274,7 +5274,7 @@
         "브라우저에서 계속하기"
       ],
       "Create a vault": [
-        "보관함 생성"
+        "금고 생성"
       ],
       "Create contact": [
         "연락처 추가"
@@ -5334,7 +5334,7 @@
         "이 항목을 삭제하시겠습니까?"
       ],
       "Delete vault \"${ name }\"?": [
-        "\"${ name }\" 보관함을 삭제하시겠습니까?"
+        "\"${ name }\" 금고를 삭제하시겠습니까?"
       ],
       "Did you know?": [
         "알고 계셨나요?"
@@ -5394,7 +5394,7 @@
         "시작하기"
       ],
       "Hidden vaults": [
-        "숨겨진 보관함"
+        "숨겨진 금고"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email 별칭"
@@ -5406,7 +5406,7 @@
         "불러오기 - ${ date }"
       ],
       "Import to vault(s)": [
-        "보관함으로 불러오기"
+        "금고로 불러오기"
       ],
       "Import your data": [
         "데이터 불러오기"
@@ -5442,7 +5442,7 @@
         "이 항목에서 나가시겠습니까?"
       ],
       "Leave vault?": [
-        "보관함에서 나갈까요?"
+        "금고에서 나갈까요?"
       ],
       "Loading breaches...": [
         "보안 사고를 불러오는 중..."
@@ -5454,7 +5454,7 @@
         "메일함"
       ],
       "Manage vault access": [
-        "보관함 접근 관리"
+        "금고 접근 관리"
       ],
       "Mark as resolved?": [
         "해결됨으로 표시하시겠습니까?"
@@ -5532,7 +5532,7 @@
         "페이지 번호 열기"
       ],
       "Organize vaults": [
-        "보관함 정리"
+        "금고 정리"
       ],
       "Our welcome gift to you": [
         "환영 선물을 드립니다"
@@ -5649,7 +5649,7 @@
         "${ PASS_APP_NAME } SSH 에이전트 설정"
       ],
       "Share vaults with your team": [
-        "팀과 보관함 공유"
+        "팀과 금고 공유"
       ],
       "Share with": [
         "공유 대상:"
@@ -5730,16 +5730,16 @@
         "URL 일치"
       ],
       "Vault": [
-        "보관함"
+        "금고"
       ],
       "Vault shared with a group you administer": [
-        "사용자가 관리하는 그룹과 공유된 보관함"
+        "사용자가 관리하는 그룹과 공유된 금고"
       ],
       "Vault shared with you": [
-        "나와 공유된 보관함"
+        "나와 공유된 금고"
       ],
       "Visible vaults": [
-        "표시되는 보관함"
+        "표시되는 금고"
       ],
       "Want to learn more?": [
         "더 알아보시겠어요?"
@@ -5763,7 +5763,7 @@
         "${ PASS_SHORT_APP_NAME } 메모와 SimpleLogin 메모의 차이점은 무엇인가요?"
       ],
       "You don't have any vaults": [
-        "보관함이 없습니다"
+        "금고가 없습니다"
       ],
       "Your ${ planName } subscription will end on ${ endDate }": [
         "${ planName } 구독이 ${ endDate }에 종료됩니다."
@@ -5778,7 +5778,7 @@
         "새로운 액세스 토큰"
       ],
       "Your vault is empty": [
-        "보관함이 비어 있음"
+        "금고가 비어 있음"
       ],
       "Your welcome gift": [
         "환영 선물"
@@ -5858,7 +5858,7 @@
         "상위 폴더가 하위 폴더 최대 개수에 도달하여 ${ count }개의 폴더를 가져오지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
       ],
       "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
-        "보관함의 폴더 제한에 도달하여 ${ count }개의 폴더를 가져오지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
+        "금고의 폴더 제한에 도달하여 ${ count }개의 폴더를 가져오지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
       ],
       "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
         "${ failed }개의 폴더를 생성하지 못했습니다. 해당 항목은 사용 가능한 가장 가까운 폴더로 가져왔습니다."
@@ -5876,7 +5876,7 @@
         "문제 설명이 필요합니다."
       ],
       "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
-        "액세스 토큰을 생성했지만 일부 보관함 권한을 적용하지 못했습니다. 보관함 접근 관리를 사용해 다시 시도해 주세요."
+        "액세스 토큰을 생성했지만 일부 금고 권한을 적용하지 못했습니다. 금고 접근 관리를 사용해 다시 시도해 주세요."
       ],
       "Addresses already invited.": [
         "이미 초대된 주소입니다."
@@ -5921,7 +5921,7 @@
         "주의: 이 비밀번호를 분실하면 ${ PASS_APP_NAME } 계정에 접근할 수 없게 됩니다."
       ],
       "Could not create vault \"${ vaultName }\"": [
-        "\"${ vaultName }\" 보관함을 생성하지 못했습니다."
+        "\"${ vaultName }\" 금고를 생성하지 못했습니다."
       ],
       "Could not send invitations to the following addresses:": [
         "아래 주소로 초대를 보내지 못했습니다:"
@@ -6071,7 +6071,7 @@
         "일부 항목이 현재 공유 중입니다. 해당 항목을 삭제하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
       ],
       "Some items are currently shared. Moving them to another vault will remove access for all other users.": [
-        "일부 항목이 현재 공유 중입니다. 다른 보관함으로 이동하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
+        "일부 항목이 현재 공유 중입니다. 다른 금고로 이동하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
       ],
       "Something went wrong while starting ${ PASS_APP_NAME }. Please try refreshing or reloading the extension": [
         "${ PASS_APP_NAME } 앱을 시작하는 데 문제가 발생했습니다. 새로고침하거나 확장을 다시 로드해 보세요."
@@ -6095,7 +6095,7 @@
         "이 항목은 현재 공유 중입니다. 삭제하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
-        "이 항목은 현재 공유 중입니다. 다른 보관함으로 이동하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
+        "이 항목은 현재 공유 중입니다. 다른 금고로 이동하면 다른 모든 사용자의 접근 권한이 삭제됩니다."
       ],
       "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
         "이 QR 코드는 2단계 인증 코드가 아닙니다. 2단계 인증 설정 QR 코드로 페이지를 열고 다시 시도하세요."
@@ -6107,16 +6107,16 @@
         "너무 많이 시도하였습니다"
       ],
       "Transfer ownership of this vault to ${ email }?": [
-        "이 보관함의 소유권을 ${ email }님께 이전하시겠습니까?"
+        "이 금고의 소유권을 ${ email }님께 이전하시겠습니까?"
       ],
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
         "${ PASS_APP_NAME }에 로그인할 수 없습니다. ${ additionalMessage }"
       ],
       "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
-        "\"${ name }\" 보관함 및 포함된 모든 항목이 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다."
+        "\"${ name }\" 금고 및 포함된 모든 항목이 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다."
       ],
       "Vault name is required": [
-        "보관함 이름이 필요합니다."
+        "금고 이름이 필요합니다."
       ],
       "Verification code is required": [
         "인증 코드는 필수입니다."
@@ -6128,16 +6128,16 @@
         "이 항목에 접근할 수 있는 최대 구성원 수에 도달했습니다."
       ],
       "You have reached the limit of members who can access this vault.": [
-        "이 보관함에 접근할 수 있는 멤버 한도에 도달했습니다."
+        "이 금고에 접근할 수 있는 멤버 한도에 도달했습니다."
       ],
       "You have reached the limit of users for this item. ${ upgradeLink }": [
         "이 항목의 최대 사용자 수에 도달했습니다. ${ upgradeLink }"
       ],
       "You have reached the limit of users in this vault. ${ upgradeLink }": [
-        "이 보관함의 사용자 한도에 도달했습니다. ${ upgradeLink }"
+        "이 금고의 사용자 한도에 도달했습니다. ${ upgradeLink }"
       ],
       "You have reached the limit of vaults you can have in your plan.": [
-        "요금제에서 사용할 수 있는 보관함 한도에 도달했습니다."
+        "요금제에서 사용할 수 있는 금고 한도에 도달했습니다."
       ],
       "You have unsaved changes.": [
         "저장되지 않은 변경이 있습니다."
@@ -6149,7 +6149,7 @@
         "이 항목과 세부사항에 대한 접근 권한을 잃게 됩니다. 계속하시겠습니까?"
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
-        "이 보관함에 더 이상 접근할 수 없습니다. 다시 참여하려면 새 초대가 필요합니다."
+        "이 금고에 더 이상 접근할 수 없습니다. 다시 참여하려면 새 초대가 필요합니다."
       ],
       "You've reached the maximum folder nesting level": [
         "폴더 중첩 수준이 최대에 도달했습니다."
@@ -6158,13 +6158,13 @@
         "현재 단계에서 최대 폴더 수에 도달했습니다."
       ],
       "You've reached the maximum number of folders for this vault": [
-        "이 보관함의 최대 폴더 개수에 도달했습니다."
+        "이 금고의 최대 폴더 개수에 도달했습니다."
       ],
       "Your administrator needs to create a vault for you before you can create items": [
-        "항목을 만들려면 관리자가 먼저 보관함을 만들어 주어야 합니다."
+        "항목을 만들려면 관리자가 먼저 금고를 만들어 주어야 합니다."
       ],
       "Your organization does not allow creating a vault": [
-        "소속 조직에서는 보관함 생성을 허용하지 않습니다."
+        "소속 조직에서는 금고 생성을 허용하지 않습니다."
       ],
       "Your organization does not allow sharing individual items": [
         "소속 조직에서는 개별 항목 공유를 허용하지 않습니다."
@@ -6182,10 +6182,10 @@
         "세션이 잠겼습니다."
       ],
       "Your subscription does not allow you to create more vaults.": [
-        "현재 구독으로는 보관함을 더 이상 만들 수 없습니다."
+        "현재 구독으로는 금고를 더 이상 만들 수 없습니다."
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
-        "구독에서는 여러 보관함을 만들 수 없습니다. 모든 항목이 첫 번째 보관함으로 불러와집니다. 여러 보관함으로 불러오려면 구독을 업그레이드하세요."
+        "구독에서는 여러 금고를 만들 수 없습니다. 모든 항목이 첫 번째 금고로 불러와집니다. 여러 금고로 불러오려면 구독을 업그레이드하세요."
       ]
     }
   }
