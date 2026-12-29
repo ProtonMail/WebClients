@@ -1,9 +1,9 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 
+import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { Portal } from '@proton/atoms/Portal/Portal';
-import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import { ModalContext } from '@proton/components/components/modalTwo/Modal';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import generateUID from '@proton/utils/generateUID';

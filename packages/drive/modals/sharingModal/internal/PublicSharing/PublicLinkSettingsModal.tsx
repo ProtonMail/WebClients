@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { DateInput } from '@proton/atoms/DateInput/DateInput';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
@@ -14,7 +15,6 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
-import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import useLoading from '@proton/hooks/useLoading';
 import useToggle from '@proton/hooks/useToggle';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
@@ -153,7 +153,7 @@ const PublicLinkSettingsModal = ({
                             <div>
                                 {/* This hack is used to prevent firefox showing autocomplete on the time date picker field */}
                                 <input className="hidden" type="email" />
-                                <DateInputTwo
+                                <DateInput
                                     id="expirationDateInputId"
                                     className="flex-1 grow-2 w-custom max-w-custom"
                                     containerProps={{
