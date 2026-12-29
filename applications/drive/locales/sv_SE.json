@@ -513,7 +513,7 @@
         "Få länk"
       ],
       "Get mobile and desktop apps": [
-        "Skaffa appar för mobil och stationär dator"
+        "Skaffa appar för mobil och skrivbord"
       ],
       "Get secure storage for ${ simplePriceString }": [
         "Skaffa säkert lagringsutrymme för ${ simplePriceString }"
@@ -1771,7 +1771,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "${ MAIL_APP_NAME }-app för stationär dator"
+        "${ MAIL_APP_NAME }-skrivbordsapp"
       ],
       "${ plan } and ${ CALENDAR_SHORT_APP_NAME }": [
         "${ plan } och ${ CALENDAR_SHORT_APP_NAME }"
@@ -1946,7 +1946,7 @@
         "Applikation för stationär dator ${ MAIL_APP_NAME }"
       ],
       "${ appName } Desktop application": [
-        "${ appName }-applikation för stationär dator"
+        "${ appName }-skrivbordsappen"
       ]
     },
     "Bug category": {
@@ -3311,7 +3311,7 @@
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
       ],
       "Connect your CRM, website, printers, and more.": [
-        "Anslut din CRM, webbplats, skrivare m.m."
+        "Anslut din CRM, webbplats, skrivare med mera"
       ],
       "Create groups you can email with a single address.": [
         "Skapa grupper du kan skicka e-post till med en enda adress."
@@ -3323,10 +3323,10 @@
         "Tar bort kontakter... Detta kan ta några minuter. När processen är klar kan du stänga detta fönster."
       ],
       "Easily access your email and calendar on desktop and mobile.": [
-        "Få enkel åtkomst till din e-post och kalender på stationär dator och mobil."
+        "Få enkel åtkomst till din e-post och kalender på skrivbord och mobil."
       ],
       "Easily sync files to the cloud from your desktop and access them from your mobile device.": [
-        "Synkronisera enkelt filer till molnet från din stationära dator och kom åt dem från din mobilenhet."
+        "Synkronisera enkelt filer till molnet från ditt skrivbord och kom åt dem från din mobilenhet."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Uppmuntra användningen av tvåfaktorsautentisering i din organisation för extra säkerhet."
@@ -3455,7 +3455,7 @@
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi importerar endast dina senaste Gmail-meddelanden."
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
-        "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
+        "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera dina data från Google, Outlook och andra."
       ],
       "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
         "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
@@ -4777,7 +4777,7 @@
         "Det gick inte att ladda upp filer"
       ],
       "Could not download logs": [
-        "Det gick inte att ladda ner loggarna."
+        "Kunde inte ladda ner loggar"
       ]
     },
     "error": {
@@ -6482,7 +6482,7 @@
         "Skaffa appen för att säkerhetskopiera foton från din telefon eller ladda upp dem här."
       ],
       "Get the desktop app to sync files from your computer.": [
-        "Skaffa appen för stationär dator för att synkronisera filer från din dator."
+        "Skaffa skrivbordsappen för att synkronisera filer från din dator."
       ],
       "Get to know ${ DRIVE_APP_NAME } and earn your 3 GB storage bonus! Take action today.": [
         "Lär känna ${ DRIVE_APP_NAME } och tjäna din bonus på 3 GB lagringsutrymme! Passa på idag."
@@ -7079,13 +7079,13 @@
         "Konfigurera organisationen"
       ],
       "Setting up ${ feature }…": [
-        "Konfigurerar ${ feature }…"
+        "Konfigurerar ${ feature } …"
       ],
       "Setting up PGP allows you to send end-to-end encrypted emails with a non-${ BRAND_NAME } user that uses a PGP compatible service.": [
         "Konfigurering av PGP låter dig skicka end-to-end-krypterad e-post till någon som inte använder ${ BRAND_NAME } och som har en PGP-kompatibel tjänst."
       ],
       "Setting up your new address…": [
-        "Skapar din nya adress…"
+        "Skapar din nya adress …"
       ],
       "Share files with links": [
         "Dela filer med länkar"
@@ -10961,7 +10961,7 @@
         "Skapa upp till ${ n } e-postadresser/alias som du kan tilldela familjemedlemmar. Använd dem för onlineidentiteter, t.ex. KimShoppare@${ domain } för shoppingkonton."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Anpassade domäner för alias, ytterligare brevlådor, möjligheten att skicka e-post från alias m.m."
+        "Anpassade domäner för alias, ytterligare brevlådor, möjligheten att skicka e-post från alias med mera."
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Dedikerade servrar med dedikerade IP-adresser kan läggas till i privata gateways för att möjliggöra finjusterad åtkomstkontroll."
@@ -11036,7 +11036,7 @@
         "Anpassa din e-postsignatur med loggor, bilder, ikoner för sociala medier, länkar till dina kontaktuppgifter m.m."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "Telefonsupport är tillgänglig från kundsupportteamet hos ${ BRAND_NAME } under europeisk kontorstid, för kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller fler användare"
+        "Telefonsupport är tillgänglig från kundsupportteam hos ${ BRAND_NAME } under europeisk kontorstid, för kunder med ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } eller fler användare"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Förhindrar att meddelanden läses av ${ BRAND_NAME } eller tredje part. De enda som kan läsa meddelandena är avsändaren och den avsedda mottagaren."
@@ -11672,7 +11672,7 @@
         "Erbjudandet löper ut ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
-        "Betala årsvis, säkra vårt bästa erbjudande"
+        "Betala årligen, säkra vårt bästa erbjudande"
       ],
       "Save": [
         "Spara"
@@ -11850,7 +11850,7 @@
         "Frigör hårddiskutrymme på din dator"
       ],
       "Get the desktop app": [
-        "Skaffa appen för stationär dator"
+        "Skaffa skrivbordsappen"
       ],
       "Get the mobile app": [
         "Skaffa mobilappen"
@@ -11880,7 +11880,7 @@
         "Hantera åtkomst"
       ],
       "Organize files right from your desktop": [
-        "Organisera filer direkt från din stationära dator"
+        "Organisera filer direkt från ditt skrivbord"
       ],
       "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
         "Skydda dina finansiella dokument, ID-kort, projektfiler, foton och mer med end-to-end-kryptering."
@@ -11978,7 +11978,7 @@
         "Om du fortsätter efter din provperiod,"
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Har du ångrat dig efter provperioden?** Avbryt inom 30 dagar från din första betalning så betalar vi tillbaka den oanvända tiden."
+        "**Har du ångrat dig efter provperioden?** Avbryt inom 30 dagar från din första betalning så återbetalar vi för den tid som inte har utnyttjats."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**När din fullständiga prenumeration startar...** Du kan fortfarande avbryta inom 30 dagar och få en proportionerlig återbetalning."
@@ -13856,13 +13856,13 @@
         "Bygg förtroende och varumärkesigenkänning med professionella e-postadresser på din egen domän."
       ],
       "Catch-all email address": [
-        "Catch-all e-postadress"
+        "Samlingsadress för e-post"
       ],
       "Comprehensive privacy and security": [
         "Omfattande integritet och säkerhet"
       ],
       "Desktop app and email client support (via IMAP)": [
-        "Stöd för app för stationär dator och e-postklient (via IMAP)"
+        "Stöd för skrivbordsapp och e-postklient (via IMAP)"
       ],
       "Direct contribution to our mission": [
         "Direkt bidrag till vårt uppdrag"
@@ -14036,7 +14036,7 @@
         "Varningar om dataintrång ${ strongArgument }"
       ],
       "Desktop app": [
-        "App för stationär dator"
+        "Skrivbordsapp"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
         "Hjälp oss att hålla internet säkert och privat för alla. Uppgradera till ett betalt paket."
@@ -14676,7 +14676,7 @@
         "Tar bort kontakter"
       ],
       "Desktop": [
-        "Stationär dator"
+        "Skrivbord"
       ],
       "Device": [
         "Enhet"

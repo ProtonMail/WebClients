@@ -12253,6 +12253,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**V-ați răzgândit după versiunea de încercare?** Anulați în termen de 30 de zile de la prima plată, iar noi vă vom rambursa contravaloarea perioadei neutilizate."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Perioada de probare a ${ planTitle } se încheie la ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -17303,6 +17306,14 @@
         "${ itemCount } element",
         "${ itemCount } elemente",
         "${ itemCount } de elemente"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Începând cu luna ianuarie 2027, ${ BRAND_NAME } va necesita iOS sau iPadOS ${ nextMinimum } sau o versiune ulterioară. Actualizați-vă dispozitivul sau utilizați un alt dispozitiv. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Începând cu ianuarie 2027, ${ BRAND_NAME } va necesita Safari ${ nextMinimum } sau o versiune ulterioară. Actualizați Safari sau treceți la un navigator compatibil. ${ learnMore }"
       ]
     }
   }

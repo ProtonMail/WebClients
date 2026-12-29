@@ -4751,7 +4751,7 @@
         "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
       ],
       "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
-        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Vennligst prøv igjen senere, eller koble til et domene du eier."
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv igjen senere, eller koble til et domene du eier."
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Bruk små bokstaver, tall og bindestreker."
@@ -8486,7 +8486,7 @@
         "Ut fra henvendelsen din kan en KI-assistent be deg om mer informasjon eller gi deg en løsning før du blir satt over til en menneskelig rådgiver. ${ learnMoreLink }"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
-        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til ditt eget domene senere når du er klar."
+        "${ subdomain } er ditt. Bruk det til å opprette teamadresser. Du kan koble til ditt eget domene senere, når du er klar."
       ],
       "Subdomains can't be changed after creation.": [
         "Underdomener kan ikke endres etter opprettelse."
@@ -12061,6 +12061,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**Ombestemt deg etter prøveversjonen?** Avbryt innen 30 dager etter første betaling, og vi refunderer den ubrukte tiden."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Prøveperioden av ${ planTitle } slutter ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -15773,14 +15776,14 @@
         "Opprett ${ BRAND_NAME }-subdomenet ditt"
       ],
       "Do you already own a domain?": [
-        "Har du allerede et domene?"
+        "Eier du allerede et domene?"
       ],
       "Move ${ count } item": [
         "Flytt ${ count } element",
         "Flytt ${ count } elementer"
       ],
       "Save to folder": [
-        "Lagre til mappe"
+        "Lagre i mappe"
       ],
       "Stop uploading?": [
         "Stoppe opplastingen?"
@@ -16961,6 +16964,14 @@
       "${ itemCount } item": [
         "${ itemCount } element",
         "${ itemCount } elementer"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Fra og med januar 2027 vil ${ BRAND_NAME } kreve iOS eller iPadOS ${ nextMinimum } eller senere. Oppdater enheten eller bytt til en annen enhet. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Fra og med januar 2027 vil ${ BRAND_NAME } kreve Safari ${ nextMinimum } eller senere. Oppdater Safari eller bytt til en støttet nettleser. ${ learnMore }"
       ]
     }
   }
