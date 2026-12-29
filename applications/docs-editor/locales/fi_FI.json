@@ -42,7 +42,7 @@
         "ja"
       ],
       "Apply": [
-        "Toteuta"
+        "Käytä"
       ],
       "Back": [
         "Takaisin"
@@ -51,7 +51,7 @@
         "Lihavoi"
       ],
       "Bulleted List": [
-        "Luettelo"
+        "Pisteluettelo"
       ],
       "Cancel": [
         "Peruuta"
@@ -63,10 +63,10 @@
         "Tarkistuslista"
       ],
       "Clear contents": [
-        "Poista sisältö"
+        "Tyhjennä sisältö"
       ],
       "Clear formatting": [
-        "Poista muotoilu"
+        "Tyhjennä muotoilu"
       ],
       "Click to open column menu": [
         "Avaa sarakevalikko tästä"
@@ -78,7 +78,7 @@
         "Sulje"
       ],
       "Close outline": [
-        "Sulje ääriviiva"
+        "Sulje rakenne"
       ],
       "Code block": [
         "Koodilohko"
@@ -93,7 +93,7 @@
         "Kopioi linkki"
       ],
       "Decline suggestion": [
-        "Hylkää ehdotus"
+        "Kieltäydy ehdotuksesta"
       ],
       "Delete": [
         "Poista"
@@ -110,11 +110,14 @@
       "Delete thread": [
         "Poista ketju"
       ],
+      "Dismiss notification": [
+        "Hylkää ilmoitus"
+      ],
       "Divider": [
         "Erotin"
       ],
       "Duplicate": [
-        "Luo kopio"
+        "Monista"
       ],
       "Edit": [
         "Muokkaa"
@@ -129,10 +132,10 @@
         "Selvä"
       ],
       "Header column": [
-        "Otsikkosarake"
+        "Otsakesarake"
       ],
       "Header row": [
-        "Otsikkorivi"
+        "Otsakerivi"
       ],
       "Indent": [
         "Sisennä"
@@ -174,7 +177,7 @@
         "Tasaa vasemmalle"
       ],
       "More options": [
-        "Lisää asetuksia"
+        "Lisää vaihtoehtoja"
       ],
       "Next": [
         "Seuraava"
@@ -186,7 +189,7 @@
         "OK"
       ],
       "Open outline": [
-        "Avoin ääriviiva"
+        "Avaa rakenne"
       ],
       "Options": [
         "Valinnat"
@@ -198,7 +201,7 @@
         "Sivunvaihto"
       ],
       "Quote": [
-        "Lainaus"
+        "Lainaa"
       ],
       "Re-open": [
         "Avaa uudelleen"
@@ -234,7 +237,7 @@
         "Näytä ketju"
       ],
       "Signature could not be verified": [
-        "Allekirjoitusta ei voitu vahvistaa"
+        "Allekirjoitusta ei voitu vahvistaa."
       ],
       "Strike-through": [
         "Yliviivaus"
@@ -307,6 +310,9 @@
       ]
     },
     "Emoji category": {
+      "Activities": [
+        "Aktiviteetit"
+      ],
       "Animals and nature": [
         "Eläimet ja luonto"
       ],
@@ -315,6 +321,9 @@
       ],
       "Food and drink": [
         "Ruoka ja juoma"
+      ],
+      "Objects": [
+        "Esineet"
       ],
       "Smileys and people": [
         "Hymiöt ja ihmiset"
@@ -328,10 +337,16 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Dokumentin lataamisessa tapahtui virhe. Editori on lukittu dokumentin korruptoitumisen estämiseksi. Yritä ladata sivu uudelleen. Jos virhe jatkuu, avaa versiohistoria valikkovaihtoehdoista ja yritä palauttaa dokumentti aikaisempaan versioon."
+        "Dokumentin lataamisessa tapahtui virhe. Editori on lukittu dokumentin korruptoitumisen estämiseksi. Lataa sivu uudelleen ja yritä uudelleen. Jos virhe jatkuu, avaa versiohistoria valikkovaihtoehdoista ja yritä palauttaa dokumentti aikaisempaan versioon."
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "Emojien lataaminen epäonnistui. Sulje valitsin ja yritä uudelleen."
       ],
       "Failed to export document.": [
         "Dokumentin vienti epäonnistui."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Asiakirjan tuonti epäonnistui, koska tiedostomuoto ei ole tuettu."
       ],
       "Failed to import HTML due to unknown error.": [
         "HTML:n tuonti epäonnistui tuntemattoman virheen takia."
@@ -340,25 +355,25 @@
         "Markdownin tuonti epäonnistui tuntemattoman virheen takia."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
-        "OpenDocument-tiedoston tuonti epäonnistui tuntemattomasta syystä."
+        "OpenDocument-tiedoston tuonti epäonnistui tuntemattoman virheen vuoksi."
       ],
       "Failed to import Word document due to unknown error.": [
         "Word-dokumentin tuonti epäonnistui tuntemattoman virheen takia."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Editorin valmistelu epäonnistui tuntemattoman virheen takia."
+        "Editorin alustaminen epäonnistui tuntemattoman virheen takia."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Dokumentin päivityksen käsittelyssä tapahtui virhe. Päivitä sivu ja yritä uudelleen."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Laskentataulukon paikallinen synkronointi epäonnistui. Muokkaus on poistettu käytöstä tietojen menetyksen estämiseksi. Lähetä virheraportti ja jos suostut jakamaan sisällön, lataa ja liitä mukaan alla olevat vianselvitystiedot."
+        "Laskentataulukko havaitsi paikallisen synkronointiristiriidan. Muokkaus on poistettu käytöstä tietojen menetyksen estämiseksi. Lähetä virheraportti ja jos suostut jakamaan sisällön, lataa ja liitä mukaan alla olevat vianselvitystiedot."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Tämä laskentataulukko ei ole yhteensopiva nykyisen asiakasversion kanssa. Kokeile päivittää asiakasohjelma. Jos virhe toistuu, ota yhteyttä tukeen."
+        "Tämä laskentataulukko ei ole yhteensopiva nykyisen asiakasversion kanssa. Kokeile ladata asiakasohjelma uudelleen. Jos virhe toistuu, ota yhteyttä tukeen."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Word-asiakirjaa ei voida muuntaa. Jos se on suojattu salasanalla, poista salasana ja yritä uudelleen."
+        "Word-dokumenttia ei voida muuntaa. Jos se on suojattu salasanalla, poista salasana ja yritä uudelleen."
       ]
     },
     "Error message": {
@@ -366,7 +381,7 @@
         "Päivitä sivu tai yritä myöhemmin uudelleen."
       ],
       "Something went wrong": [
-        "Jotain meni pieleen"
+        "Jokin meni vikaan."
       ]
     },
     "Font face option": {
@@ -414,8 +429,14 @@
       "Comments": [
         "Kommentit"
       ],
+      "Copied by ${ name }": [
+        "Kopioinut ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Kopioitu toisesta asiakirjasta. Vain sen kopioinut henkilö takaa tekijän ja ajankohdan."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
-        "Miellyttävämpi silmille pimeään aikaan. Ota käyttöön asiakirjavalikosta, kohdasta Teema."
+        "Miellyttävämpi silmille pimeään aikaan. Ota se käyttöön asiakirjavalikosta kohdasta Teema."
       ],
       "Editing": [
         "Muokkaus"
@@ -429,11 +450,14 @@
       "Highlight": [
         "Korosta"
       ],
+      "Importing document…": [
+        "Tuodaan asiakirjaa…"
+      ],
       "Importing Excel file...": [
-        "Tuodaan Excel-tiedostoa"
+        "Tuodaan Excel-tiedostoa..."
       ],
       "Importing ODS file...": [
-        "Tuodaan ODS-tiedostoa"
+        "Tuodaan ODS-tiedostoa..."
       ],
       "Just now": [
         "Juuri nyt"
@@ -442,7 +466,7 @@
         "Ladataan"
       ],
       "Loading document…": [
-        "Ladataan asiakirjaa..."
+        "Ladataan dokumenttia..."
       ],
       "Loading emoji…": [
         "Ladataan emojia..."
@@ -465,8 +489,14 @@
       "No title": [
         "Ei otsikkoa"
       ],
+      "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
+        "Avaa linkki ladataksesi kuvan ja lisää se sitten tähän asiakirjaan komennolla \"Lisää kuva\"."
+      ],
+      "Remote image blocked": [
+        "Etäkuva estetty"
+      ],
       "Something went wrong:": [
-        "Jotain meni pieleen:"
+        "Jokin meni vikaan:"
       ],
       "Suggesting": [
         "Ehdottaminen"
@@ -487,7 +517,7 @@
         "Katselu"
       ],
       "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
-        "Kirjoita potenssit kuten x², kemialliset kaavat kuten H₂O, ja aloita uusi sivu mistä tahansa. Löydät ne ylävalikosta ⋮ -painikkeen takaa."
+        "Kirjoita x² ja H₂O tai aloita uusi sivu missä tahansa. Löydät ne työkalupalkin ⋮-painikkeen alta."
       ],
       "You cannot undo this action.": [
         "Et voi kumota toimintoa."
@@ -515,8 +545,19 @@
       "Change indent level": [
         "Muuta sisennystasoa"
       ],
+      "character": [
+        "merkki",
+        "merkkiä"
+      ],
+      "character out of": [
+        "merkki /",
+        "merkkiä /"
+      ],
       "Clear formatting": [
-        "Poista muotoilu"
+        "Tyhjennä muotoilu"
+      ],
+      "Comments": [
+        "Kommentit"
       ],
       "Delete": [
         "Poista"
@@ -594,13 +635,25 @@
         "Sivunvaihto"
       ],
       "Recent": [
-        "Käytön mukaan"
+        "Viimeaikaiset"
       ],
       "Replace": [
         "Korvaa"
       ],
       "Replace link": [
         "Korvaa linkki"
+      ],
+      "Resize outline": [
+        "Muuta jäsennyksen kokoa"
+      ],
+      "Scrollable content": [
+        "Vieritettävä sisältö"
+      ],
+      "Search emoji": [
+        "Etsi emoji"
+      ],
+      "Search results": [
+        "Etsinnän tulokset"
       ],
       "Table": [
         "Taulukko"
@@ -610,6 +663,14 @@
       ],
       "with \"${ replaceWith }\"": [
         "tekstillä \"${ replaceWith }\""
+      ],
+      "word": [
+        "sana",
+        "sanaa"
+      ],
+      "word out of": [
+        "sana /",
+        "sanaa /"
       ]
     },
     "Placeholder": {
@@ -639,10 +700,10 @@
     },
     "sheets_2025:Color picker": {
       "Recent colors": [
-        "Viimeksi käytetyt"
+        "Viimeisimmät värit"
       ],
       "Reset": [
-        "Nollaa"
+        "Palauta"
       ],
       "Standard colors": [
         "Vakiovärit"
@@ -653,7 +714,7 @@
     },
     "sheets_2025:Formula bar": {
       "Formula bar": [
-        "Kaavaikkuna"
+        "Kaavarivi"
       ]
     },
     "sheets_2025:Range selector": {
@@ -666,7 +727,7 @@
         "Lisää uusi"
       ],
       "Named ranges": [
-        "Muotoile prosenteiksi"
+        "Nimetyt alueet"
       ],
       "Sheets": [
         "Taulukot"
@@ -700,7 +761,19 @@
     },
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
-        "Tämän niminen laskentataulukko on jo olemassa"
+        "Samanniminen taulukko on jo olemassa."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Historia on varattu nimi, eikä sitä voi käyttää taulukon nimenä."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Taulukon nimi voi olla enintään 31 merkkiä pitkä."
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Taulukon nimessä ei voi olla merkkejä \\ / ? * [ ] tai kaksoispistettä."
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Taulukon nimi ei voi alkaa tai päättyä heittomerkillä."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -744,7 +817,7 @@
         "Yhtenäinen keskipaksu"
       ],
       "Solid thick": [
-        "Yhtenevä tasainen"
+        "Yhtenäinen paksu"
       ],
       "Top border": [
         "Yläreuna"
@@ -768,8 +841,20 @@
       "Accounting": [
         "Kirjanpito"
       ],
+      "Bottom": [
+        "Alas"
+      ],
+      "Center": [
+        "Keskitä"
+      ],
+      "Clip": [
+        "Leikkaa"
+      ],
+      "Currency": [
+        "Valuutta"
+      ],
       "Currency formats are used for general monetary values.": [
-        "Valuuttamuotoiluja käytetään yleisissä rahasummissa."
+        "Valuuttamuotoiluja käytetään yleisiin raha-arvoihin."
       ],
       "Custom": [
         "Mukautettu"
@@ -778,13 +863,13 @@
         "Päivämäärä"
       ],
       "Date formats display date and time serial numbers as date values.": [
-        "Päivämäärä-muotoilut näyttävät päivämäärän ja ajan numerot päivämääräarvoina."
+        "Päivämäärämuotoilut näyttävät päivämäärä- ja aika-arvojen sarjanumerot päivämääräarvoina."
       ],
       "Fraction": [
         "Murtoluku"
       ],
       "General": [
-        "Yleiset"
+        "Yleinen"
       ],
       "General format cells have no specific number format.": [
         "Yleismuotoisilla soluilla ei ole määriteltyä lukumuotoilua."
@@ -793,13 +878,13 @@
         "Vasen"
       ],
       "Number": [
-        "Numero"
+        "Luku"
       ],
       "Number is used for general display of numbers.": [
-        "Numero-tyyppiä käytetään lukujen yleiseen esittämiseen."
+        "Numeroa käytetään lukujen yleiseen esittämiseen."
       ],
       "Overflow": [
-        "Vuodata yli"
+        "Tekstin ylivuoto"
       ],
       "Percentage": [
         "Prosentti"
@@ -817,7 +902,10 @@
         "Aika"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "Aika-muotoilut näyttävät päivämäärän ja ajan numerot päivämääräarvoina."
+        "Aikamuotoilut näyttävät päivämäärän ja ajan sarjanumerot päivämääräarvoina."
+      ],
+      "Top": [
+        "Ylä"
       ],
       "Wrap": [
         "Rivitys"
@@ -831,10 +919,13 @@
         "Lukumäärä"
       ],
       "Max": [
-        "Enintään"
+        "Maksimi"
       ],
       "Median": [
         "Mediaani"
+      ],
+      "Min": [
+        "Min"
       ],
       "Sum": [
         "Summa"
@@ -853,7 +944,7 @@
         "Rinnakkainen pylväs"
       ],
       "Column": [
-        "Sarake"
+        "Pylväs"
       ],
       "Doughnut": [
         "Rengas"
@@ -884,6 +975,9 @@
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "Keskiarvoa suurempi"
+      ],
       "April": [
         "Huhtikuu"
       ],
@@ -896,6 +990,12 @@
       "Between": [
         "Välissä"
       ],
+      "Bottom N items": [
+        "Alimmat N kohdetta"
+      ],
+      "Bottom N percent": [
+        "Alimmat N prosenttia"
+      ],
       "Checkbox": [
         "Valintaruutu"
       ],
@@ -903,7 +1003,10 @@
         "Mukautettu kaava"
       ],
       "Date is after": [
-        "Päivämäärä on jälkeen"
+        "Päivämäärä on myöhempi kuin"
+      ],
+      "Date is before": [
+        "Päivä on ennen"
       ],
       "Date is between": [
         "Päivämäärä on välillä"
@@ -915,13 +1018,25 @@
         "Päivämäärä ei ole välillä"
       ],
       "Date is not equal to": [
-        "Päivämäärä ei ole"
+        "Päivämäärä ei ole sama kuin"
+      ],
+      "Date is on or after": [
+        "Päivä on vähintään"
+      ],
+      "Date is on or before": [
+        "Päivä on enintään"
       ],
       "Date is valid": [
         "Päivämäärä on kelvollinen"
       ],
       "December": [
         "Joulukuu"
+      ],
+      "Dropdown": [
+        "Pudotusvalikko"
+      ],
+      "Dropdown (from a range)": [
+        "Pudotusvalikko (alueelta)"
       ],
       "Equal to": [
         "Yhtä suuri kuin"
@@ -939,10 +1054,13 @@
         "Suurempi tai yhtä suuri kuin"
       ],
       "Greater than or equal to previous": [
-        "Suurempi kuin tai yhtä suuri kuin edellinen"
+        "Suurempi tai yhtä suuri kuin edellinen"
       ],
       "Greater than previous": [
         "Suurempi kuin edellinen"
+      ],
+      "Is empty": [
+        "On tyhjä"
       ],
       "Is not empty": [
         "Ei tyhjä"
@@ -956,11 +1074,26 @@
       "June": [
         "Kesäkuu"
       ],
+      "Last 7 days": [
+        "Viimeiset 7 päivää"
+      ],
+      "Last month": [
+        "Viime kuussa"
+      ],
+      "Last quarter": [
+        "Viime vuosineljännes"
+      ],
       "Last week": [
         "Edellinen viikko"
       ],
       "Last year": [
         "Edellinen vuosi"
+      ],
+      "Less than": [
+        "Pienempi kuin"
+      ],
+      "Less than or equal to": [
+        "Pienempi tai yhtä suuri kuin"
       ],
       "Less than or equal to previous": [
         "Pienempi tai yhtä suuri kuin edellinen"
@@ -970,6 +1103,9 @@
       ],
       "March": [
         "Maaliskuu"
+      ],
+      "May": [
+        "Toukokuu"
       ],
       "Next month": [
         "Seuraava kuukausi"
@@ -987,7 +1123,7 @@
         "Ei virheitä"
       ],
       "Not between": [
-        "Ei välissä"
+        "Ei välillä"
       ],
       "Not equal to": [
         "Ei yhtä suuri kuin"
@@ -998,6 +1134,18 @@
       "October": [
         "Lokakuu"
       ],
+      "Quarter 1": [
+        "Vuosineljännes 1"
+      ],
+      "Quarter 2": [
+        "Neljännes 2"
+      ],
+      "Quarter 3": [
+        "Neljännes 3"
+      ],
+      "Quarter 4": [
+        "Neljännes 4"
+      ],
       "September": [
         "Syyskuu"
       ],
@@ -1007,11 +1155,23 @@
       "Text does not contain": [
         "Teksti ei sisällä"
       ],
+      "Text ends with": [
+        "Teksti päättyy"
+      ],
       "Text is email": [
         "Teksti on sähköpostiosoite"
       ],
       "Text is exactly": [
         "Teksti on täsmälleen"
+      ],
+      "Text is not equal": [
+        "Teksti ei ole sama"
+      ],
+      "Text is URL": [
+        "Teksti on URL"
+      ],
+      "Text starts with": [
+        "Teksti alkaa"
       ],
       "This month": [
         "Tämä kuukausi"
@@ -1031,16 +1191,28 @@
       "Tomorrow": [
         "Huomenna"
       ],
+      "Top N items": [
+        "Ylimmät N kohdetta"
+      ],
+      "Top N percent": [
+        "Ylimmät N %"
+      ],
+      "Year to date": [
+        "Vuoden alusta"
+      ],
       "Yesterday": [
         "Eilen"
       ]
     },
     "sheets_2025:Spreadsheet context menu": {
+      "(Blanks)": [
+        "(Tyhjät)"
+      ],
       "AI Quick Edit": [
         "Tekoälypikamuokkaus"
       ],
       "Auto fit to data": [
-        "Vapauta rivit"
+        "Sovita tietoihin"
       ],
       "Cell value": [
         "Solun arvo"
@@ -1052,13 +1224,13 @@
         "Tyhjennä sisältö"
       ],
       "Clear formatting": [
-        "Poista muotoilu"
+        "Tyhjennä muotoilu"
       ],
       "Comma": [
         "Pilkku"
       ],
       "Conditional format": [
-        "Avaa alueen lukitus"
+        "Ehdollinen muotoilu"
       ],
       "Convert to range": [
         "Muunna alueeksi"
@@ -1076,19 +1248,19 @@
         "Mukautettu"
       ],
       "Data validation": [
-        "Välilyönti"
+        "Datan vahvistus"
       ],
       "Define named range": [
-        "Yläreunaviiva"
+        "Määritä nimetty alue"
       ],
       "Delete": [
         "Poista"
       ],
       "Delete cells and shift cells left": [
-        "Kaikkia sarakkeita ei voi poistaa"
+        "Poista solut ja siirrä solut vasemmalle"
       ],
       "Delete cells and shift cells up": [
-        "Siirry seuraavaan"
+        "Poista solut ja siirrä soluja ylöspäin"
       ],
       "Delete column": [
         "Poista sarake"
@@ -1130,19 +1302,19 @@
         "Lisää soluja ja siirrä soluja alaspäin"
       ],
       "Insert cells and shift cells right": [
-        "Vakiovärit"
+        "Lisää soluja ja siirrä soluja oikealle"
       ],
       "Insert link": [
         "Lisää linkki"
       ],
       "Insert note": [
-        "Tee uudelleen"
+        "Lisää muistiinpano"
       ],
       "Insert table column to the left": [
         "Lisää taulukkoon sarake vasemmalle"
       ],
       "Insert table column to the right": [
-        "Datan vahvistus"
+        "Lisää taulukon sarake oikealle"
       ],
       "Insert table row": [
         "Lisää taulukkoon rivi"
@@ -1151,7 +1323,7 @@
         "Vain linkki"
       ],
       "More cell actions": [
-        "Ehdollinen muotoilu"
+        "Lisää solun toimintoja"
       ],
       "Paste": [
         "Liitä"
@@ -1172,7 +1344,7 @@
         "Muuta sarakkeen kokoa"
       ],
       "Resize row": [
-        "Kaaviotyyppi"
+        "Muuta rivin kokoa"
       ],
       "Semicolon": [
         "Puolipiste"
@@ -1190,16 +1362,16 @@
         "Lajittele taulukko aakkosjärjestykseen"
       ],
       "Sort sheet Z to A": [
-        "Lajittele taulukko käänteisessä aakkosjärjestykseen"
+        "Lajittele taulukko käänteiseen aakkosjärjestykseen"
       ],
       "Space": [
-        "Päivämäärä ja aika"
+        "Välilyönti"
       ],
       "Table": [
         "Taulukko"
       ],
       "Transposed": [
-        "Muistiinpano"
+        "Transponoitu"
       ],
       "Unfreeze columns": [
         "Pura sarakkeiden kiinnitys"
@@ -1233,7 +1405,7 @@
         "vasen"
       ],
       "right": [
-        "oikea"
+        "Oikealle"
       ]
     },
     "sheets_2025:Spreadsheet context menu (sort submenu)": {
@@ -1241,7 +1413,13 @@
         "(A → Ö)"
       ],
       "(Z → A)": [
-        "(Ö - A)"
+        "(Ö → A)"
+      ],
+      "Sort filter by column": [
+        "Lajittele suodatin sarakkeen mukaan"
+      ],
+      "Sort table by column": [
+        "Lajittele taulukko sarakkeen mukaan"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
@@ -1399,7 +1577,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Haluatteko varmasti poistaa taulukon ${ sheetName }?"
+        "Haluatko varmasti poistaa ${ sheetName }?"
       ],
       "Cancel": [
         "Peruuta"
@@ -1413,16 +1591,16 @@
     },
     "sheets_2025:Spreadsheet editing disabled dialog": {
       "Mobile Editing Coming Soon": [
-        "Mobiiliversion muokkaus tulossa pian"
+        "Mobiilimuokkaus tulossa pian"
       ],
       "Screen too small for editing": [
-        "Muokkaus ei käytettävissä pienellä näytöllä"
+        "Näyttö on liian pieni muokkaamiseen."
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
         "Ominaisuus on tulossa pian. Toistaiseksi laskentataulukkoja voi muokata vain työpöytäversiossa."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Laitteen näyttö on liian pieni laskentataulukon muokkaamiseen. Tiedostoa voi vain tarkastella. Muokkaa tiedostoa isommalla näytöllä tai suurentamalla selainikkunaa."
+        "Näyttösi on liian pieni tämän laskentataulukon muokkaamiseen. Olet vain tarkastelutilassa. Voit muokata avaamalla laskentataulukon isommalla näytöllä tai suurentamalla selainikkunaa."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1432,10 +1610,10 @@
     },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
-        "Kaikkia sarakkeita ei voi poistaa"
+        "Kaikkia sarakkeita ei voi poistaa."
       ],
       "Cannot delete all rows": [
-        "Kaikkia rivejä ei voi poistaa"
+        "Kaikkia rivejä ei voi poistaa."
       ],
       "Find in sheet": [
         "Hae taulukosta"
@@ -1455,7 +1633,7 @@
         "Yhdistä pystysuunnassa"
       ],
       "Unmerge": [
-        "Erota"
+        "Pura yhdistäminen"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu": {
@@ -1463,19 +1641,22 @@
         "Luo suodatin"
       ],
       "Data validation": [
-        "Tarkista data"
+        "Tietojen vahvistus"
       ],
       "Protect range": [
-        "Vaakasuora tasaus"
+        "Suojaa alue"
       ],
       "Remove filter": [
         "Poista suodatin"
+      ],
+      "Sort range": [
+        "Lajittele alue"
       ],
       "Sort sheet": [
         "Lajittele taulukko"
       ],
       "Unlock range": [
-        "Datan vahvistus"
+        "Avaa alueen lukitus"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1483,10 +1664,13 @@
         "(A → Ö)"
       ],
       "(Z to A)": [
-        "(Ö - A)"
+        "(Ö–A)"
       ],
       "column ${ columnLetter }": [
         "sarakkeen ${ columnLetter } mukaan"
+      ],
+      "Sort range by": [
+        "Lajittele alue"
       ],
       "Sort sheet by": [
         "Lajittele taulukko"
@@ -1541,7 +1725,7 @@
         "Lataa lokitiedot"
       ],
       "Help": [
-        "Tuki"
+        "Ohje"
       ],
       "Import": [
         "Tuo"
@@ -1586,7 +1770,7 @@
         "Ota vianselvitystila käyttöön tai pois käytöstä"
       ],
       "View recent spreadsheets": [
-        "Mobiilimuokkaus tulossa pian"
+        "Näytä viimeisimmät laskentataulukot"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
@@ -1597,7 +1781,7 @@
         "Vaalea"
       ],
       "Sync with system": [
-        "Järjestelmäasetus"
+        "Synkronoi järjestelmän kanssa"
       ],
       "System": [
         "Järjestelmä"
@@ -1623,7 +1807,7 @@
         "Tyhjennä sisältö"
       ],
       "Clear formatting": [
-        "Poista muotoilu"
+        "Tyhjennä muotoilu"
       ],
       "Conditional formatting": [
         "Ehdollinen muotoilu"
@@ -1638,7 +1822,7 @@
         "Kursivoi"
       ],
       "Number": [
-        "Numero"
+        "Luku"
       ],
       "Strikethrough": [
         "Yliviivaa"
@@ -1681,7 +1865,7 @@
         "Leikkaa"
       ],
       "Overflow": [
-        "Vuodata yli"
+        "Ylivuoto"
       ],
       "Wrap": [
         "Rivitä"
@@ -1704,7 +1888,7 @@
         "Pudotusvalikko"
       ],
       "Function": [
-        "Toiminto"
+        "Funktio"
       ],
       "Image": [
         "Kuva"
@@ -1775,7 +1959,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar view menu": {
       "Formula bar": [
-        "Kiinnitä riviin asti"
+        "Kaavapalkki"
       ],
       "Freeze": [
         "Kiinnitä"
@@ -1798,7 +1982,7 @@
         "rivi ${ rowNumber }"
       ],
       "Up to": [
-        "Asti:"
+        "Enintään"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (hidden sheets submenu)": {
@@ -1814,7 +1998,7 @@
         "Kirjanpito"
       ],
       "CN¥ Chinese Yuan": [
-        "¥ Kiinan juan"
+        "CN¥ Kiinan juan"
       ],
       "Currency": [
         "Valuutta"
@@ -1841,19 +2025,19 @@
         "Kesto"
       ],
       "Financial": [
-        "Rahoitus"
+        "Talous"
       ],
       "General": [
-        "Yleiset"
+        "Yleinen"
       ],
       "Long date": [
         "Pitkä päivämäärä"
       ],
       "More currency": [
-        "Lisää solutoimintoja"
+        "Lisää valuuttoja"
       ],
       "Number": [
-        "Numero"
+        "Luku"
       ],
       "Percent": [
         "Prosentti"
@@ -1862,7 +2046,7 @@
         "Pelkkä teksti"
       ],
       "Scientific": [
-        "Muunna taulukoksi"
+        "Tieteellinen"
       ],
       "Time": [
         "Aika"
@@ -1881,11 +2065,14 @@
       ]
     },
     "sheets_2025:Spreadsheet editor search dialog": {
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
       "Close": [
         "Sulje"
       ],
       "Go to next": [
-        "Sarjat"
+        "Siirry seuraavaan"
       ],
       "Go to previous": [
         "Siirry edelliseen"
@@ -1893,13 +2080,13 @@
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
       "Auto": [
-        "Autom."
+        "Automaattinen"
       ],
       "Cancel": [
         "Peruuta"
       ],
       "Locale": [
-        "Maa-asetus"
+        "Alueasetus"
       ],
       "Save and reload": [
         "Tallenna ja lataa uudelleen"
@@ -1908,7 +2095,7 @@
         "Laskentataulukon asetukset"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Vaikuttaa muotoiluun funktioissa, päivämäärissä ja valuutoissa"
+        "Tämä vaikuttaa muotoilun yksityiskohtiin, kuten funktioihin, päivämääriin ja valuuttaan."
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1928,7 +2115,7 @@
         "Reuna"
       ],
       "Choose border": [
-        "Valitse reuna"
+        "Valitse reunus"
       ],
       "Choose fill color": [
         "Valitse täyteväri"
@@ -1937,7 +2124,7 @@
         "Valitse tekstin väri"
       ],
       "Clear formatting": [
-        "Poista muotoilu"
+        "Tyhjennä muotoilu"
       ],
       "Create a filter": [
         "Luo suodatin"
@@ -1946,7 +2133,7 @@
         "Vähennä desimaaleja"
       ],
       "Decrease font size": [
-        "Pienennä kirjasinkokoa"
+        "Pienennä fonttikokoa"
       ],
       "Default (${ defaultFont })": [
         "Oletus (${ defaultFont })"
@@ -1976,7 +2163,7 @@
         "Lisää desimaaleja"
       ],
       "Increase font size": [
-        "Suurenna kirjasinkokoa"
+        "Suurenna fonttikokoa"
       ],
       "Insert chart": [
         "Lisää kaavio"
@@ -1994,7 +2181,7 @@
         "Kursivoi"
       ],
       "Merge cells": [
-        "Väriasteikko"
+        "Yhdistä solut"
       ],
       "More": [
         "Lisää"
@@ -2016,6 +2203,9 @@
       ],
       "Strikethrough": [
         "Yliviivaa"
+      ],
+      "Text color": [
+        "Tekstin väri"
       ],
       "Text wrapping": [
         "Tekstin rivitys"
@@ -2062,13 +2252,16 @@
         "Suodata arvolla"
       ],
       "Insert 1 table column left": [
-        "Lisää 1 taulukon sarake vasemmalle"
+        "Lisää 1 taulukkosarake vasemmalle"
       ],
       "Insert 1 table column right": [
         "Lisää 1 taulukon sarake oikealle"
       ],
       "Paste": [
         "Liitä"
+      ],
+      "Resize filter menu": [
+        "Muuta suodatinvalikon kokoa"
       ],
       "Select all": [
         "Valitse kaikki"
@@ -2085,6 +2278,11 @@
         "Ei mikään"
       ]
     },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Tulossa pian..."
+      ]
+    },
     "sheets_2025:Spreadsheet formulaBar": {
       "Edit": [
         "Muokkaa"
@@ -2099,6 +2297,14 @@
     "sheets_2025:Spreadsheet gridFooter": {
       "Add": [
         "Lisää"
+      ],
+      "more rows at the bottom": [
+        "Lisää rivejä alareunassa"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Joidenkin kuvien liittäminen ei onnistunut. Kopioi itse kuva tai lataa se ja liitä tiedosto."
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -2123,7 +2329,7 @@
         "Muokkaa linkkiä"
       ],
       "Link copied to clipboard": [
-        "Viimeisimmät värit"
+        "Linkki kopioitu leikepöydälle"
       ],
       "Link removed": [
         "Linkki poistettu"
@@ -2156,11 +2362,20 @@
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Näytä tilapalkissa"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, ei sovellu"
+      ],
       "Average": [
         "Keskiarvo"
       ],
       "Copy": [
         "Kopioi"
+      ],
+      "Copy formula": [
+        "Kopioi kaava"
       ],
       "Copy value": [
         "Kopioi arvo"
@@ -2168,22 +2383,37 @@
       "Count": [
         "Määrä"
       ],
+      "Count numbers": [
+        "Laske numerot"
+      ],
+      "Detach from selection": [
+        "Irrota valinnasta"
+      ],
       "Max": [
         "Max"
       ],
       "Min": [
         "Min"
       ],
+      "Pin by the selection": [
+        "Kiinnitä valinnan viereen"
+      ],
+      "Selection summary": [
+        "Valinnan yhteenveto"
+      ],
       "Sum": [
         "Summa"
       ],
       "Summary": [
         "Yhteenveto"
+      ],
+      "Unpin from selection": [
+        "Poista kiinnitys valinnasta"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
       "Alignment": [
-        "Alareunaan"
+        "Tasaus"
       ],
       "Bold": [
         "Lihavoi"
@@ -2204,7 +2434,7 @@
         "Väri"
       ],
       "Currency Symbol": [
-        "Suurenna"
+        "Valuuttasymboli"
       ],
       "Custom": [
         "Mukautettu"
@@ -2222,13 +2452,13 @@
         "Fonttikoko"
       ],
       "Format cells": [
-        "Kaavapalkki"
+        "Muotoile solut"
       ],
       "General": [
         "Yleiset"
       ],
       "Horizontal Alignment": [
-        "Muotoile solut"
+        "Vaakasuora tasaus"
       ],
       "Indent": [
         "Sisennä"
@@ -2252,7 +2482,7 @@
         "Numero"
       ],
       "Overflow": [
-        "Vuodata yli"
+        "Ylivuoto"
       ],
       "Preview": [
         "Esikatselu"
@@ -2264,10 +2494,10 @@
         "Yliviivaa"
       ],
       "Text control": [
-        "Suojaa alue"
+        "Tekstin hallinta"
       ],
       "Thousands separator": [
-        "Yhtenäinen"
+        "Tuhaterotin"
       ],
       "Type": [
         "Tyyppi"
@@ -2282,7 +2512,7 @@
         "Käytä tuhaterotinta (,)"
       ],
       "Vertical Alignment": [
-        "Rahoitus"
+        "Pystysuuntainen tasaus"
       ]
     },
     "sheets_2025:Spreadsheet sidebar chart editor dialog": {
@@ -2290,7 +2520,7 @@
         "Lisää"
       ],
       "Aggregate": [
-        "Näyttö on liian pieni muokkaamiseen"
+        "Kooste"
       ],
       "Cancel": [
         "Peruuta"
@@ -2302,16 +2532,16 @@
         "Kaaviomuokkain"
       ],
       "Chart title": [
-        "Kirjanpito"
+        "Kaavion otsikko"
       ],
       "Chart type": [
-        "Kiinnitä"
+        "Kaaviotyyppi"
       ],
       "Enter title": [
         "Syötä otsikko"
       ],
       "Horizontal (category) axis labels": [
-        "Vaakasuuntaiset (kategoria) akselin tunnisteet"
+        "Vaaka-akselin (kategoria) tunnisteet"
       ],
       "Horizontal axis title": [
         "Vaaka-akselin otsikko"
@@ -2319,11 +2549,20 @@
       "Labels": [
         "Tunnisteet"
       ],
+      "Level ${ level }": [
+        "Taso ${ level }"
+      ],
       "Name": [
         "Nimi"
       ],
+      "Parent labels": [
+        "Ylätason tunnisteet"
+      ],
       "Range": [
-        "Näytä viimeisimmät laskentataulukot"
+        "Alue"
+      ],
+      "Remove level ${ level }": [
+        "Poista taso ${ level }"
       ],
       "Save": [
         "Tallenna"
@@ -2332,24 +2571,39 @@
         "Valitse alue"
       ],
       "Series": [
-        "Lisää toinen alue"
+        "Sarja"
+      ],
+      "Series ${ seriesNumber }": [
+        "Sarja ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Sarjan ${ seriesNumber } kooste"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "Sarjan ${ seriesNumber } nimi"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "Sarjan ${ seriesNumber } alue"
       ],
       "Show data in hidden rows and columns": [
-        "Ei reunaviivoja"
+        "Näytä tiedot piilotetuissa riveissä ja sarakkeissa"
       ],
       "Size": [
         "Koko"
+      ],
+      "Use first row as headers": [
+        "Käytä ensimmäistä riviä otsakkeina"
       ],
       "Value": [
         "Arvo"
       ],
       "Vertical axis title": [
-        "Liitä määräten"
+        "Pystyakselin otsikko"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
       "Add another range": [
-        "Kaikki reunaviivat"
+        "Lisää toinen alue"
       ],
       "Add another rule": [
         "Lisää toinen sääntö"
@@ -2358,7 +2612,7 @@
         "Lisää sääntö"
       ],
       "Apply to range": [
-        "Käytä alueella"
+        "Käytä alueeseen"
       ],
       "Cancel": [
         "Peruuta"
@@ -2367,13 +2621,13 @@
         "Sulje"
       ],
       "Color scale": [
-        "Kiinnitä sarakkeeseen asti"
+        "Väriasteikko"
       ],
       "Conditional formatting": [
-        "Muunna alueeksi"
+        "Ehdollinen muotoilu"
       ],
       "Delete range": [
-        "Poista datan vahvistussääntö"
+        "Poista alue"
       ],
       "Delete rule": [
         "Poista sääntö"
@@ -2385,25 +2639,25 @@
         "Syötä arvo"
       ],
       "Format rules": [
-        "Raidalliset sarakkeet"
+        "Muotoilusäännöt"
       ],
       "Format style": [
-        "Tekstin hallinta"
+        "Muotoilutyyli"
       ],
       "Max point": [
-        "Enimmäisarvo"
+        "Enimmäispiste"
       ],
       "Max value": [
-        "Muistiinpano"
+        "Enimmäisarvo"
       ],
       "Mid point": [
-        "Tasaus"
+        "Keskipiste"
       ],
       "Min point": [
-        "Vaakasuora tasaus"
+        "Minimipiste"
       ],
       "Min value": [
-        "Poista nimetty alue"
+        "Vähimmäisarvo"
       ],
       "None": [
         "Ei mitään"
@@ -2418,7 +2672,7 @@
         "Tallenna"
       ],
       "Select a range": [
-        "Lisää soluja ja siirrä alaspäin"
+        "Valitse alue"
       ],
       "Single color": [
         "Yksivärinen"
@@ -2429,7 +2683,7 @@
         "Käytä"
       ],
       "Apply to create a custom currency": [
-        "Luo mukautettu valuutta"
+        "Käytä luodaksesi mukautetun valuutan."
       ],
       "Cancel": [
         "Peruuta"
@@ -2446,7 +2700,7 @@
         "Käytä"
       ],
       "Apply to create a custom number format": [
-        "Luo mukautettu numeromuoto"
+        "Käytä luodaksesi mukautetun numeromuodon"
       ],
       "Cancel": [
         "Peruuta"
@@ -2478,7 +2732,10 @@
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
       "Add another range": [
-        "Lisää toinen väli"
+        "Lisää toinen alue"
+      ],
+      "Add another rule": [
+        "Lisää toinen sääntö"
       ],
       "Add rule": [
         "Lisää sääntö"
@@ -2487,16 +2744,16 @@
         "Salli tyhjät"
       ],
       "Apply to range": [
-        "Käytä väliä"
+        "Käytä alueeseen"
       ],
       "Cancel": [
         "Peruuta"
       ],
       "Data validation": [
-        "Tietojen tarkistus"
+        "Tietojen vahvistus"
       ],
       "Delete data validation rule": [
-        "Lajittele taulukko järjestyksessä Z–A"
+        "Poista datan vahvistussääntö"
       ],
       "Enter a formula": [
         "Syötä kaava"
@@ -2511,10 +2768,10 @@
         "Tallenna"
       ],
       "Select a range": [
-        "Lisää toinen alue"
+        "Valitse alue"
       ],
       "Validation rules": [
-        "Tarkistussäännöt"
+        "Vahvistussäännöt"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2524,19 +2781,19 @@
     },
     "sheets_2025:Spreadsheet sidebar named ranges dialog": {
       "Add another named range": [
-        "Näytä tiedot piilotetuilla riveillä ja sarakkeilla"
+        "Lisää toinen nimetty alue"
       ],
       "Add named range": [
-        "Lisää valuuttoja"
+        "Lisää nimetty alue"
       ],
       "Apply to range": [
-        "Käytä alueella"
+        "Käytä alueeseen"
       ],
       "Cancel": [
         "Peruuta"
       ],
       "Delete named range": [
-        "Luo kopio"
+        "Poista nimetty alue"
       ],
       "Enter a formula": [
         "Syötä kaava"
@@ -2548,13 +2805,13 @@
         "Nimi"
       ],
       "Name should not contain spaces": [
-        "Koosta"
+        "Nimessä ei saa olla välilyöntejä."
       ],
       "Named Ranges": [
-        "Poista solut ja siirrä soluja ylöspäin"
+        "Nimetyt alueet"
       ],
       "Range": [
-        "Vapauta sarakkeet"
+        "Alue"
       ],
       "Save": [
         "Tallenna"
@@ -2586,16 +2843,21 @@
         "Tallenna"
       ],
       "Select a range": [
-        "Lisää muotoiluja"
+        "Valitse alue"
       ],
       "Show filter button": [
-        "Alue"
+        "Näytä suodatinpainike"
       ],
       "Table data range": [
         "Taulukon tietoalue"
       ],
       "Table title": [
         "Taulukon otsikko"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Taulukon tyyli"
       ]
     },
     "sheets_2025:Spreadsheet table style menu (style name)": {
@@ -2610,6 +2872,9 @@
       ],
       "Orange": [
         "Oranssi"
+      ],
+      "Plain": [
+        "Tavallinen"
       ]
     },
     "sheets_2025:Spreadsheet viewMenu": {
@@ -2633,6 +2898,9 @@
       ]
     },
     "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
       "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
         "Lisää otsikot, suodattimet ja rivien vuoroväritys. Napsauta soluja hiiren oikealla painikkeella › Muunna taulukoksi."
       ],
@@ -2641,6 +2909,9 @@
       ],
       "Close": [
         "Sulje"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Silmille lempeämpi yöllä. Ota se käyttöön Tiedosto-valikosta kohdasta Teema."
       ],
       "Got it": [
         "Selvä"
@@ -2655,13 +2926,13 @@
         "Pikatilastot valitusta alueesta"
       ],
       "Select cells to see their sum, average, and count at the bottom of the sheet.": [
-        "Laske pikatoiminnolla solujen summa, keskiarvo ja lukumäärä valitsemalla soluja."
+        "Valitse soluja, niin näet niiden summan, keskiarvon ja lukumäärän taulukon alareunassa."
       ],
       "Sheets now has dark mode": [
         "Sheetsissä on nyt tumma tila"
       ],
       "Turn your data into a table": [
-        "Muunna tietoa taulukoksi"
+        "Muunna tiedot taulukoksi"
       ]
     },
     "Title": {
@@ -2686,7 +2957,10 @@
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Koodilohkojen sisälle ei ole mahdollista tehdä ehdotuksia"
+        "Koodilohkojen sisällä ei ole mahdollista tehdä ehdotuksia."
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Etäkuvien liittämistä ei tueta. Lataa kuva ja käytä sen sijaan komentoa \"Lisää kuva\"."
       ]
     }
   }

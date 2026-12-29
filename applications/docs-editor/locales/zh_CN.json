@@ -107,9 +107,6 @@
       "Delete row": [
         "删除行"
       ],
-      "Delete thread": [
-        "删除主题"
-      ],
       "Divider": [
         "分隔线"
       ],
@@ -194,12 +191,6 @@
       "Quote": [
         "引用"
       ],
-      "Re-open": [
-        "重启"
-      ],
-      "Re-open thread": [
-        "重启主题"
-      ],
       "Redo": [
         "重做"
       ],
@@ -223,9 +214,6 @@
       ],
       "Save": [
         "保存"
-      ],
-      "Show thread": [
-        "显示主题"
       ],
       "Signature could not be verified": [
         "无法验证签名"
@@ -281,26 +269,15 @@
         "板岩蓝"
       ]
     },
-    "Confirm": {
-      "Discard comment?": [
-        "放弃评论？"
-      ]
-    },
     "Description": {
       "Edit document directly": [
         "直接编辑文档"
-      ],
-      "Edits become suggestions": [
-        "应用修改建议"
       ],
       "Read or print final document": [
         "阅读或打印终版文档"
       ]
     },
     "Error": {
-      "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "文件加载有误。为了防止文件损坏，编辑器已锁定。请重新加载页面并重试。 如果问错误仍然存在，请从菜单选项中打开版本历史记录以尝试恢复您的文档到更早的版本。"
-      ],
       "Failed to export document.": [
         "文档导出失败。"
       ],
@@ -322,17 +299,11 @@
       "Failed to initialize editor due to unknown error.": [
         "由于未知错误，无法初始化编辑器。"
       ],
-      "There was an error processing updates to the document. Please reload the page and try again.": [
-        "更新文件时出错，请重新加载页面并重试。"
-      ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
         "此电子表格检测到本地同步不一致。为避免数据丢失，编辑功能已被禁用。请提交报告，如果您愿意分享内容，请下载并附上下方的调试信息。"
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
         "此电子表格与当前客户端版本不兼容，请尝试重新加载客户端。如果问题仍然存在，请联系技术支持。"
-      ],
-      "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "无法转换 Word 文档。它是否受密码保护？如果受密码保护，请删除密码并重试。"
       ]
     },
     "Error message": {
@@ -346,9 +317,6 @@
     "Font face option": {
       "System default": [
         "跟随系统"
-      ],
-      "Theme font": [
-        "跟随配色"
       ]
     },
     "Font size option": {
@@ -375,12 +343,6 @@
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } 正在输入..."
       ],
-      "Are you sure you want to delete this comment?": [
-        "你确定要删除此评论吗？"
-      ],
-      "Are you sure you want to delete this thread?": [
-        "您确定要删除该主题吗？"
-      ],
       "Comments": [
         "评论"
       ],
@@ -392,9 +354,6 @@
       ],
       "Font size": [
         "字号"
-      ],
-      "Highlight": [
-        "突出显示颜色"
       ],
       "Importing Excel file...": [
         "正在导入 Excel 文件..."
@@ -485,9 +444,6 @@
       "Delete image": [
         "删除图像"
       ],
-      "Delete link": [
-        "移除链接"
-      ],
       "Delete paragraph": [
         "删除段落"
       ],
@@ -550,9 +506,6 @@
       ],
       "Replace": [
         "替换"
-      ],
-      "Replace link": [
-        "修改链接"
       ],
       "Scrollable content": [
         "可滚动内容"
@@ -1753,6 +1706,9 @@
       "Average": [
         "均值"
       ],
+      "Copy": [
+        "复制"
+      ],
       "Count": [
         "计数"
       ],
@@ -2177,9 +2133,6 @@
     "Title": {
       "Delete comment": [
         "删除评论"
-      ],
-      "Delete thread": [
-        "删除主题"
       ],
       "Language not supported": [
         "不支持的语言"

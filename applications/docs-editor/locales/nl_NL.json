@@ -18,7 +18,7 @@
         "a. b. c. d."
       ],
       "Accept suggestion": [
-        "Accepteer suggestie"
+        "Suggestie accepteren"
       ],
       "Add comment": [
         "Commentaar toevoegen"
@@ -63,7 +63,7 @@
         "Checklist"
       ],
       "Clear contents": [
-        "Inhoud legen"
+        "Inhoud wissen"
       ],
       "Clear formatting": [
         "Opmaak wissen"
@@ -78,7 +78,7 @@
         "Sluiten"
       ],
       "Close outline": [
-        "Sluit overzicht"
+        "Overzicht sluiten"
       ],
       "Code block": [
         "Codeblok"
@@ -90,10 +90,10 @@
         "Kleur"
       ],
       "Copy link": [
-        "Link kopiëren"
+        "Koppeling kopiëren"
       ],
       "Decline suggestion": [
-        "Suggestie verwerpen"
+        "Suggestie afwijzen"
       ],
       "Delete": [
         "Verwijderen"
@@ -108,10 +108,10 @@
         "Rij verwijderen"
       ],
       "Delete thread": [
-        "Gesprek verwijderen"
+        "Discussiedraad verwijderen"
       ],
       "Dismiss notification": [
-        "Melding sluiten"
+        "Melding negeren"
       ],
       "Divider": [
         "Scheidingslijn"
@@ -123,19 +123,19 @@
         "Bewerken"
       ],
       "Edit link": [
-        "Link bewerken"
+        "Koppeling bewerken"
       ],
       "Fit table to page width": [
-        "Pas tabel in breedte van de pagina"
+        "Tabel aan paginabreedte aanpassen"
       ],
       "Got it": [
         "Begrepen"
       ],
       "Header column": [
-        "Kopkolom"
+        "Headercolom"
       ],
       "Header row": [
-        "Koptekstrij"
+        "Headerrij"
       ],
       "Indent": [
         "Inspringen"
@@ -159,7 +159,7 @@
         "Links invoegen"
       ],
       "Insert link": [
-        "Koppeling toevoegen"
+        "Koppeling invoegen"
       ],
       "Insert right": [
         "Rechts invoegen"
@@ -168,10 +168,10 @@
         "Tabel invoegen"
       ],
       "Italic": [
-        "Schuin"
+        "Cursief"
       ],
       "Justify align": [
-        "Uitgevuld uitlijnen"
+        "Uitvullen"
       ],
       "Left align": [
         "Links uitlijnen"
@@ -207,7 +207,7 @@
         "Opnieuw openen"
       ],
       "Re-open thread": [
-        "Heropen gesprek"
+        "Discussiedraad opnieuw openen"
       ],
       "Redo": [
         "Opnieuw"
@@ -216,10 +216,10 @@
         "Pagina vernieuwen"
       ],
       "Remove link": [
-        "Link verwijderen"
+        "Koppeling verwijderen"
       ],
       "Reply": [
-        "Antwoord"
+        "Beantwoorden"
       ],
       "Resolve": [
         "Oplossen"
@@ -234,13 +234,13 @@
         "Opslaan"
       ],
       "Show thread": [
-        "Gesprek tonen"
+        "Discussiedraad tonen"
       ],
       "Signature could not be verified": [
         "Handtekening kon niet worden geverifieerd"
       ],
       "Strike-through": [
-        "Doorstreep"
+        "Doorhalen"
       ],
       "Subscript": [
         "Subscript"
@@ -252,7 +252,7 @@
         "Tabelopties"
       ],
       "Underline": [
-        "Onderstreept"
+        "Onderstrepen"
       ],
       "Undo": [
         "Ongedaan maken"
@@ -275,7 +275,7 @@
         "olijf"
       ],
       "pacific": [
-        "stille oceaan"
+        "oceaanblauw"
       ],
       "pink": [
         "roze"
@@ -295,7 +295,7 @@
     },
     "Confirm": {
       "Discard comment?": [
-        "Opmerking verwijderen?"
+        "Opmerking weggooien?"
       ]
     },
     "Description": {
@@ -303,7 +303,7 @@
         "Document rechtstreeks bewerken"
       ],
       "Edits become suggestions": [
-        "Veranderingen worden suggesties"
+        "Wijzigingen worden suggesties"
       ],
       "Read or print final document": [
         "Einddocument lezen of afdrukken"
@@ -337,7 +337,7 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Er is een fout opgetreden tijdens het laden van het document. Om corruptie te voorkomen is de tekstverwerker vergrendeld. Herlaad de pagina en probeer het opnieuw. Als de fout zich blijft voordoen, open dan Versiegeschiedenis in het menu om te proberen het document terug te zetten naar een eerdere versie."
+        "Er is een fout opgetreden tijdens het laden van het document. Om corruptie te voorkomen is de tekstverwerker vergrendeld. Herlaad de pagina en probeer het opnieuw. Als de fout zich blijft voordoen, open dan versiegeschiedenis in het menu om te proberen het document te herstellen naar een eerdere versie."
       ],
       "Could not load emoji. Close the picker and try again.": [
         "Kan emoji niet laden. Sluit de kiezer en probeer het opnieuw."
@@ -367,10 +367,10 @@
         "Er is een fout opgetreden bij het verwerken van wijzigingen in het document. Laad de pagina opnieuw en probeer het nogmaals."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Deze spreadsheet heeft een lokale synchronisatie-inconsistentie gedetecteerd. Bewerken is uitgeschakeld om gegevensverlies te voorkomen. Dien aanzien een rapport in en als u akkoord gaat met het delen van de inhoud, download dan de onderstaande foutopsporingsinformatie en voeg deze toe."
+        "Deze spreadsheet heeft een lokale synchronisatie-inconsistentie gedetecteerd. Bewerken is uitgeschakeld om gegevensverlies te voorkomen. Dien een rapport in en als u akkoord gaat met het delen van de inhoud, download dan de onderstaande foutopsporingsinformatie en voeg deze toe."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Dit rekenblad is incompatibel met de huidige clientversie. Probeer de client opnieuw te laden. Als de fout blijft optreden, neem dan contact op met de ondersteuning."
+        "Deze spreadsheet is incompatibel met de huidige clientversie. Probeer de client opnieuw te laden. Als de fout blijft optreden, neem dan contact op met de ondersteuning."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "Kan het Word-document niet converteren. Is het met een wachtwoord beveiligd? Verwijder dan het wachtwoord en probeer het opnieuw."
@@ -378,18 +378,18 @@
     },
     "Error message": {
       "Please refresh the page or try again later.": [
-        "Ververs de pagina of probeer het later opnieuw."
+        "Vernieuw de pagina of probeer het later opnieuw."
       ],
       "Something went wrong": [
-        "Er is iets fout gegaan"
+        "Er is iets misgegaan"
       ]
     },
     "Font face option": {
       "System default": [
-        "Systeem standaard"
+        "Systeemstandaard"
       ],
       "Theme font": [
-        "Thema lettertype"
+        "Themalettertype"
       ]
     },
     "Font size option": {
@@ -424,7 +424,7 @@
         "Weet u zeker dat u deze reactie wilt verwijderen?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Weet u zeker dat u deze discussie wilt verwijderen?"
+        "Weet u zeker dat u deze discussiedraad wilt verwijderen?"
       ],
       "Comments": [
         "Reacties"
@@ -448,13 +448,13 @@
         "Lettertypegrootte"
       ],
       "Highlight": [
-        "Markeer"
+        "Markeren"
       ],
       "Importing document…": [
         "Document importeren…"
       ],
       "Importing Excel file...": [
-        "Excel bestand importeren..."
+        "Excel-bestand importeren..."
       ],
       "Importing ODS file...": [
         "ODS-bestand importeren..."
@@ -484,19 +484,19 @@
         "Geen reacties"
       ],
       "No emoji found": [
-        "Geen Emoji gevonden"
+        "Geen emoji gevonden"
       ],
       "No title": [
         "Geen titel"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Open de link om de afbeelding te downloaden, gebruik dan \"afbeelding invoegen\" om het aan dit document toe te voegen."
+        "Open de koppeling om de afbeelding te downloaden, gebruik dan \"Afbeelding invoegen\" om deze aan dit document toe te voegen."
       ],
       "Remote image blocked": [
-        "Afbeelding op afstand geblokkeerd"
+        "Externe afbeelding geblokkeerd"
       ],
       "Something went wrong:": [
-        "Er is iets fout gegaan:"
+        "Er is iets misgegaan:"
       ],
       "Suggesting": [
         "Suggesties"
@@ -528,22 +528,30 @@
         "${ name } achtergrondkleur en witte tekstkleur"
       ],
       "${ name } text color and highlight": [
-        "${ name } tekstkleur en markeer"
+        "${ name } tekstkleur en markeerkleur"
       ],
       "${ name } text color with no background": [
         "${ name } tekstkleur zonder achtergrond"
       ],
       "Add link": [
-        "Link toevoegen"
+        "Koppeling toevoegen"
       ],
       "Align": [
         "Uitlijnen"
       ],
       "Change image size": [
-        "Wijzig afbeeldingsgrootte"
+        "Afbeeldingsgrootte wijzigen"
       ],
       "Change indent level": [
-        "Wijzig inspringniveau"
+        "Inspringniveau wijzigen"
+      ],
+      "character": [
+        "teken",
+        "tekens"
+      ],
+      "character out of": [
+        "teken van",
+        "tekens van"
       ],
       "Clear formatting": [
         "Opmaak wissen"
@@ -561,7 +569,7 @@
         "Afbeelding verwijderen"
       ],
       "Delete link": [
-        "Link verwijderen"
+        "Koppeling verwijderen"
       ],
       "Delete paragraph": [
         "Paragraaf verwijderen"
@@ -579,7 +587,7 @@
         "Dubbele tabelkolom"
       ],
       "Duplicate table row": [
-        "Dubbele tabelrij"
+        "Tabelrij dupliceren"
       ],
       "Emoji": [
         "Emoji"
@@ -588,7 +596,7 @@
         "Emojisuggesties"
       ],
       "Format": [
-        "Formaat"
+        "Opmaak"
       ],
       "Insert": [
         "Invoegen"
@@ -615,10 +623,10 @@
         "Toetsenbordsneltoets: ${ shortcut }"
       ],
       "Link text": [
-        "Tekst linken"
+        "Koppelingstekst"
       ],
       "Link URL": [
-        "Link URL"
+        "Koppelings-URL"
       ],
       "More options": [
         "Meer opties"
@@ -633,16 +641,16 @@
         "Vervangen"
       ],
       "Replace link": [
-        "Link vervangen"
+        "Koppeling vervangen"
       ],
       "Resize outline": [
-        "Lijndikte aanpassen"
+        "Grootte van het overzicht aanpassen"
       ],
       "Scrollable content": [
-        "Scrolbare inhoud"
+        "Scrollbare inhoud"
       ],
       "Search emoji": [
-        "Zoek emoji"
+        "Emoji zoeken"
       ],
       "Search results": [
         "Zoekresultaten"
@@ -651,10 +659,18 @@
         "Tabel"
       ],
       "Text and highlight color": [
-        "Tekst en markeer kleur"
+        "Tekst- en markeerkleur"
       ],
       "with \"${ replaceWith }\"": [
         "met \"${ replaceWith }\""
+      ],
+      "word": [
+        "woord",
+        "woorden"
+      ],
+      "word out of": [
+        "woord van",
+        "woorden van"
       ]
     },
     "Placeholder": {
@@ -665,10 +681,10 @@
         "Reactie bewerken..."
       ],
       "Paste link": [
-        "Link plakken"
+        "Koppeling plakken"
       ],
       "Reply...": [
-        "Antwoorden..."
+        "Beantwoorden..."
       ],
       "Text": [
         "Tekst"
@@ -703,7 +719,7 @@
     },
     "sheets_2025:Range selector": {
       "Range selector": [
-        "Bereik kiezer"
+        "Bereikkiezer"
       ]
     },
     "sheets_2025:Range selector menu": {
@@ -748,13 +764,13 @@
         "Er bestaat al een werkblad met deze naam"
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "History is een gereserveerde naam en kan niet gebruikt worden voor een werkblad"
+        "History is een gereserveerde naam en kan niet gebruikt worden voor een werkblad."
       ],
       "Sheet names can't be longer than 31 characters": [
-        "Werkbladnamen kunnen niet langer zijn dan 31 tekens"
+        "Werkbladnamen kunnen niet langer zijn dan 31 tekens."
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Werkbladnamen mogen de volgende tekens niet bevatten: \\ / ? * [ ] of :"
+        "Werkbladnamen mogen de volgende tekens niet bevatten: \\ / ? * [ ] of :."
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Werkbladnamen kunnen niet beginnen of eindigen met een apostrof."
@@ -798,10 +814,10 @@
         "Vast"
       ],
       "Solid medium": [
-        "Solide middel"
+        "Doorgetrokken medium"
       ],
       "Solid thick": [
-        "Massief dik"
+        "Dikke doorgetrokken lijn"
       ],
       "Top border": [
         "Bovenrand"
@@ -826,13 +842,13 @@
         "Boekhouding"
       ],
       "Bottom": [
-        "Onderaan"
+        "Onder"
       ],
       "Center": [
-        "Centreer"
+        "Centreren"
       ],
       "Clip": [
-        "Clip"
+        "Knippen"
       ],
       "Currency": [
         "Valuta"
@@ -850,7 +866,7 @@
         "Datumnotaties geven datum- en tijdserienummers weer als datumwaarden."
       ],
       "Fraction": [
-        "Fractie"
+        "Breuk"
       ],
       "General": [
         "Algemeen"
@@ -889,7 +905,7 @@
         "Tijdnotaties geven datum- en tijdserienummers weer als datumwaarden."
       ],
       "Top": [
-        "Bovenste"
+        "Boven"
       ],
       "Wrap": [
         "Omsluiten"
@@ -922,7 +938,7 @@
     },
     "sheets_2025:Spreadsheet chartTypes": {
       "2D Pie": [
-        "2D Taart"
+        "2D-cirkeldiagram"
       ],
       "Clustered Column": [
         "Gegroepeerde kolom"
@@ -940,7 +956,7 @@
         "Lijn"
       ],
       "Pie": [
-        "Stuk"
+        "Cirkel"
       ],
       "Smooth line": [
         "Vloeiende lijn"
@@ -952,10 +968,10 @@
         "Gestapelde lijn"
       ],
       "Sunburst": [
-        "Zonnestraal"
+        "Zonnestralen"
       ],
       "Treemap": [
-        "Boomstructuur"
+        "Treemap"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -981,7 +997,7 @@
         "Laagste N procent"
       ],
       "Checkbox": [
-        "Checkbox"
+        "Selectievakje"
       ],
       "Custom formula": [
         "Aangepaste formule"
@@ -1053,7 +1069,7 @@
         "Januari"
       ],
       "July": [
-        "Juli"
+        "juli"
       ],
       "June": [
         "Juni"
@@ -1068,7 +1084,7 @@
         "Laatste kwartaal"
       ],
       "Last week": [
-        "Laatste week"
+        "Vorige week"
       ],
       "Last year": [
         "Afgelopen jaar"
@@ -1089,7 +1105,7 @@
         "Maart"
       ],
       "May": [
-        "Mei"
+        "mei"
       ],
       "Next month": [
         "Volgende maand"
@@ -1131,7 +1147,7 @@
         "Kwartaal 4"
       ],
       "September": [
-        "September"
+        "september"
       ],
       "Text contains": [
         "Tekst bevat"
@@ -1182,7 +1198,7 @@
         "Hoogste N procent"
       ],
       "Year to date": [
-        "Dit jaar"
+        "Dit jaar tot nu toe"
       ],
       "Yesterday": [
         "Gisteren"
@@ -1190,10 +1206,10 @@
     },
     "sheets_2025:Spreadsheet context menu": {
       "(Blanks)": [
-        "(Spaties)"
+        "(Leeg)"
       ],
       "AI Quick Edit": [
-        "AI Snelle Bewerking"
+        "AI snelle bewerking"
       ],
       "Auto fit to data": [
         "Automatisch aanpassen aan gegevens"
@@ -1223,10 +1239,10 @@
         "Converteren naar tabel"
       ],
       "Copy": [
-        "Kopieer"
+        "Kopiëren"
       ],
       "Create a filter": [
-        "Maak een filter"
+        "Filter maken"
       ],
       "Custom": [
         "Aangepast"
@@ -1271,10 +1287,10 @@
         "Alleen formule"
       ],
       "Freeze up to column": [
-        "Vries tot kolom"
+        "Bevriezen tot kolom"
       ],
       "Freeze up to row": [
-        "Vries tot rij"
+        "Bevriezen tot rij"
       ],
       "Hide column": [
         "Kolom verbergen"
@@ -1289,7 +1305,7 @@
         "Cellen invoegen en cellen naar rechts verschuiven"
       ],
       "Insert link": [
-        "Link invoegen"
+        "Koppeling invoegen"
       ],
       "Insert note": [
         "Notitie invoegen"
@@ -1304,7 +1320,7 @@
         "Tabelrij invoegen"
       ],
       "Link only": [
-        "Alleen link"
+        "Alleen koppeling"
       ],
       "More cell actions": [
         "Meer celacties"
@@ -1319,7 +1335,7 @@
         "Periode"
       ],
       "Pipe": [
-        "Pijp"
+        "Pipe"
       ],
       "Remove filter": [
         "Filter verwijderen"
@@ -1328,7 +1344,7 @@
         "Kolomgrootte aanpassen"
       ],
       "Resize row": [
-        "Rij grootte aanpassen"
+        "Rijgrootte aanpassen"
       ],
       "Semicolon": [
         "Puntkomma"
@@ -1411,7 +1427,7 @@
         "Toepassen"
       ],
       "Cancel": [
-        "Annuleer"
+        "Annuleren"
       ],
       "Custom date and time formats": [
         "Aangepaste datum- en tijdformaten"
@@ -1446,7 +1462,7 @@
         "Dag zonder voorloopnul"
       ],
       "Delete": [
-        "Verwijder"
+        "Verwijderen"
       ],
       "Duration": [
         "Duur"
@@ -1464,7 +1480,7 @@
         "Verstreken minuten"
       ],
       "Elapsed minutes with leading zero": [
-        "Verstreken minuten zonder voorloopnul"
+        "Verstreken minuten met voorloopnul"
       ],
       "Elapsed minutes without leading zero": [
         "Verstreken minuten zonder voorloopnul"
@@ -1479,10 +1495,10 @@
         "Verstreken seconden zonder voorloopnul"
       ],
       "First letter of the month": [
-        "Eerste brief van de maand"
+        "Eerste letter van de maand"
       ],
       "Full": [
-        "Vol"
+        "Volledig"
       ],
       "Full numeric year": [
         "Volledig numeriek jaar"
@@ -1539,7 +1555,7 @@
         "Seconde met voorloopnul"
       ],
       "Second without leading zero": [
-        "Seconde met voorloopnul"
+        "Seconde zonder voorloopnul"
       ],
       "Time": [
         "Tijd"
@@ -1553,7 +1569,7 @@
     },
     "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
       "Format": [
-        "Formatteer"
+        "Opmaak"
       ],
       "Symbol": [
         "Symbool"
@@ -1581,10 +1597,10 @@
         "Scherm te klein om te bewerken"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "We werken eraan om deze functie binnenkort naar u toe te brengen. Voorlopig kunnen werkbladen alleen op desktop worden bewerkt"
+        "We werken eraan om deze functie binnenkort naar u toe te brengen. Voorlopig kunnen werkbladen alleen op desktop worden bewerkt."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Uw scherm is te klein om dit spreadsheet te bewerken. U bevindt zich in de alleen-lezenmodus. Om wijzigingen aan te brengen, opent u dit spreadsheet op een groter scherm of vergroot u uw browservenster."
+        "Uw scherm is te klein om deze spreadsheet te bewerken. U bevindt zich in de alleen-lezenmodus. Om wijzigingen aan te brengen, opent u deze spreadsheet op een groter scherm of vergroot u uw browservenster."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1622,7 +1638,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar data menu": {
       "Create a filter": [
-        "Maak een filter"
+        "Filter maken"
       ],
       "Data validation": [
         "Gegevensvalidatie"
@@ -1665,7 +1681,7 @@
         "Kopiëren"
       ],
       "Cut": [
-        "Knip"
+        "Knippen"
       ],
       "Find": [
         "Zoeken"
@@ -1677,7 +1693,7 @@
         "Alleen formule"
       ],
       "Link only": [
-        "Alleen link"
+        "Alleen koppeling"
       ],
       "Paste": [
         "Plakken"
@@ -1715,7 +1731,7 @@
         "Importeren"
       ],
       "Make a copy": [
-        "Maak een kopie"
+        "Kopie maken"
       ],
       "Microsoft Excel (.xlsx)": [
         "Microsoft Excel (.xlsx)"
@@ -1730,13 +1746,13 @@
         "Nieuw document"
       ],
       "New spreadsheet": [
-        "Nieuw spreadsheet"
+        "Nieuwe spreadsheet"
       ],
       "Open Proton Drive": [
-        "Open Proton Drive"
+        "Proton Drive openen"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "OpenDocument Spreadsheet (.ods) (Bèta)"
+        "OpenDocument Spreadsheet (.ods) (bèta)"
       ],
       "Print": [
         "Afdrukken"
@@ -1751,10 +1767,10 @@
         "Tab Separated Values (.tsv)"
       ],
       "Toggle debug mode": [
-        "Debug modus in-/uitschakelen"
+        "Foutopsporingsmodus in-/uitschakelen"
       ],
       "View recent spreadsheets": [
-        "Bekijk recente spreadsheets"
+        "Recente spreadsheets bekijken"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
@@ -1782,7 +1798,7 @@
         "Dikgedrukt"
       ],
       "Cell styles": [
-        "Cel stijlen"
+        "Celstijlen"
       ],
       "Clear": [
         "Wissen"
@@ -1806,7 +1822,7 @@
         "Cursief"
       ],
       "Number": [
-        "Nummer"
+        "Getal"
       ],
       "Strikethrough": [
         "Doorstrepen"
@@ -1821,7 +1837,7 @@
         "Onderstrepen"
       ],
       "Wrapping": [
-        "Inpakken"
+        "Terugloop"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -1846,7 +1862,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
       "Clip": [
-        "Klemmen"
+        "Afknippen"
       ],
       "Overflow": [
         "Overloop"
@@ -1884,7 +1900,7 @@
         "Cellen invoegen en naar rechts verschuiven"
       ],
       "Link": [
-        "Link"
+        "Koppeling"
       ],
       "Note": [
         "Opmerking"
@@ -1938,7 +1954,7 @@
         "Invoegen"
       ],
       "View": [
-        "Bekijken"
+        "Beeld"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu": {
@@ -1955,7 +1971,7 @@
         "Tonen"
       ],
       "Zoom": [
-        "Vergroten"
+        "Zoom"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
@@ -1982,7 +1998,7 @@
         "Boekhouding"
       ],
       "CN¥ Chinese Yuan": [
-        "CN¥ Chinese Yuan"
+        "CN¥ Chinese yuan"
       ],
       "Currency": [
         "Valuta"
@@ -1997,13 +2013,13 @@
         "Aangepaste datum en tijd"
       ],
       "Custom number": [
-        "Aangepast nummer"
+        "Aangepast getal"
       ],
       "Date": [
         "Datum"
       ],
       "Date time": [
-        "Datum tijd"
+        "Datum en tijd"
       ],
       "Duration": [
         "Duur"
@@ -2059,7 +2075,7 @@
         "Ga naar volgende"
       ],
       "Go to previous": [
-        "Ga naar vorige"
+        "Naar vorige gaan"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -2070,16 +2086,16 @@
         "Annuleren"
       ],
       "Locale": [
-        "Taal"
+        "Landinstelling"
       ],
       "Save and reload": [
         "Opslaan en opnieuw laden"
       ],
       "Settings for this spreadsheet": [
-        "Instellingen voor dit spreadsheet"
+        "Instellingen voor deze spreadsheet"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Dit beïnvloedt opmaakdetails zoals functies, datums en valuta"
+        "Dit beïnvloedt opmaakgegevens zoals functies, datums en valuta"
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -2102,22 +2118,22 @@
         "Kies rand"
       ],
       "Choose fill color": [
-        "Kies vulkleur"
+        "Vulkleur kiezen"
       ],
       "Choose text color": [
-        "Kies tekstkleur"
+        "Tekstkleur kiezen"
       ],
       "Clear formatting": [
         "Opmaak wissen"
       ],
       "Create a filter": [
-        "Maak een filter"
+        "Filter maken"
       ],
       "Decrease decimal places": [
         "Aantal decimalen verlagen"
       ],
       "Decrease font size": [
-        "Verklein lettertype"
+        "Lettergrootte kleiner maken"
       ],
       "Default (${ defaultFont })": [
         "Standaard (${ defaultFont })"
@@ -2135,10 +2151,10 @@
         "Lettertypegrootte"
       ],
       "Format as currency": [
-        "Formuleer als valuta"
+        "Opmaak als valuta"
       ],
       "Format as percent": [
-        "Formaat als percentage"
+        "Opmaken als percentage"
       ],
       "Horizontal align": [
         "Horizontale uitlijning"
@@ -2147,7 +2163,7 @@
         "Aantal decimalen verhogen"
       ],
       "Increase font size": [
-        "Vergroot lettertype"
+        "Lettergrootte vergroten"
       ],
       "Insert chart": [
         "Grafiek invoegen"
@@ -2156,7 +2172,7 @@
         "Functie invoegen"
       ],
       "Insert link": [
-        "Link invoegen"
+        "Koppeling invoegen"
       ],
       "Insert note": [
         "Notitie invoegen"
@@ -2174,16 +2190,16 @@
         "Meer formaten"
       ],
       "Paint format": [
-        "Opmaak afdrukken"
+        "Opmaak kopiëren"
       ],
       "Redo": [
-        "Herstellen"
+        "Opnieuw"
       ],
       "Remove filter": [
         "Filter verwijderen"
       ],
       "Select merge type": [
-        "Selecteer paginatype"
+        "Selecteer samenvoegtype"
       ],
       "Strikethrough": [
         "Doorstrepen"
@@ -2207,7 +2223,7 @@
         "Verticale uitlijning"
       ],
       "Zoom": [
-        "Vergroten"
+        "Zoom"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -2221,7 +2237,7 @@
         "Wissen"
       ],
       "Copy": [
-        "Kopieer"
+        "Kopiëren"
       ],
       "Delete table column": [
         "Tabelkolom verwijderen"
@@ -2239,7 +2255,7 @@
         "1 tabelkolom links invoegen"
       ],
       "Insert 1 table column right": [
-        "Voeg 1 tabelkolom rechts in"
+        "1 tabelkolom rechts invoegen"
       ],
       "Paste": [
         "Plakken"
@@ -2299,27 +2315,27 @@
         "Annuleren"
       ],
       "Insert link": [
-        "Link invoegen"
+        "Koppeling invoegen"
       ],
       "Paste link": [
-        "Plak link"
+        "Koppeling plakken"
       ]
     },
     "sheets_2025:Spreadsheet link tooltip": {
       "Copy link": [
-        "Link kopiëren"
+        "Koppeling kopiëren"
       ],
       "Edit link": [
-        "Link bewerken"
+        "Koppeling bewerken"
       ],
       "Link copied to clipboard": [
-        "Link gekopieerd naar klembord"
+        "Koppeling gekopieerd naar het klembord"
       ],
       "Link removed": [
-        "Link verwijderd"
+        "Koppeling verwijderd"
       ],
       "Remove link": [
-        "Link verwijderen"
+        "Koppeling verwijderen"
       ]
     },
     "sheets_2025:Spreadsheet resize dimension dialog": {
@@ -2327,7 +2343,7 @@
         "Annuleren"
       ],
       "Default ${ size }": [
-        "Standaard (${ size }"
+        "Standaard ${ size }"
       ],
       "OK": [
         "OK"
@@ -2347,7 +2363,7 @@
     },
     "sheets_2025:Spreadsheet sheet status bar": {
       "${ label }, ${ value }. Show in the status bar": [
-        "${ label }, ${ value }. Weergeven in de statusbalk"
+        "${ label }, ${ value }. Toon in de statusbalk"
       ],
       "${ label }, not applicable": [
         "${ label }, niet van toepassing"
@@ -2359,7 +2375,7 @@
         "Kopiëren"
       ],
       "Copy formula": [
-        "Kopieer formule"
+        "Formule kopiëren"
       ],
       "Copy value": [
         "Waarde kopiëren"
@@ -2368,10 +2384,10 @@
         "Aantal"
       ],
       "Count numbers": [
-        "Tel getallen"
+        "Getallen tellen"
       ],
       "Detach from selection": [
-        "Losmaken van selectie"
+        "Ontkoppelen van selectie"
       ],
       "Max": [
         "Max"
@@ -2383,7 +2399,7 @@
         "Vastzetten bij de selectie"
       ],
       "Selection summary": [
-        "Samenvatting selectie"
+        "Selectiesamenvatting"
       ],
       "Sum": [
         "Som"
@@ -2406,7 +2422,7 @@
         "Rand"
       ],
       "Border style": [
-        "Kaderstijl"
+        "Randstijl"
       ],
       "Cancel": [
         "Annuleren"
@@ -2436,7 +2452,7 @@
         "Lettergrootte"
       ],
       "Format cells": [
-        "Cel opmaken"
+        "Cellen opmaken"
       ],
       "General": [
         "Algemeen"
@@ -2481,7 +2497,7 @@
         "Tekstcontrole"
       ],
       "Thousands separator": [
-        "Duizendtal scheidingsteken"
+        "Duizendtalscheidingsteken"
       ],
       "Type": [
         "Type"
@@ -2493,10 +2509,10 @@
         "Samenvoegen opheffen"
       ],
       "Use 1000 Separator (,)": [
-        "Gebruik 1000 scheidingsteken (,)"
+        "Gebruik 1000-scheidingsteken (,)"
       ],
       "Vertical Alignment": [
-        "Verticale Uitlijning"
+        "Verticale uitlijning"
       ]
     },
     "sheets_2025:Spreadsheet sidebar chart editor dialog": {
@@ -2504,7 +2520,7 @@
         "Toevoegen"
       ],
       "Aggregate": [
-        "Aggregaat"
+        "Aggregatie"
       ],
       "Cancel": [
         "Annuleren"
@@ -2513,10 +2529,10 @@
         "Bereik van grafiekgegevens"
       ],
       "Chart editor": [
-        "Grafiek bewerker"
+        "Grafiekbewerker"
       ],
       "Chart title": [
-        "Grafiek titel"
+        "Grafiektitel"
       ],
       "Chart type": [
         "Grafiektype"
@@ -2525,7 +2541,7 @@
         "Voer titel in"
       ],
       "Horizontal (category) axis labels": [
-        "Horizontale (categorie) as labels"
+        "Horizontale aslabels (categorie)"
       ],
       "Horizontal axis title": [
         "Titel van de horizontale as"
@@ -2552,7 +2568,7 @@
         "Opslaan"
       ],
       "Select a range": [
-        "Selecteer een bereik"
+        "Bereik selecteren"
       ],
       "Series": [
         "Reeks"
@@ -2570,13 +2586,13 @@
         "Serie ${ seriesNumber } Bereik"
       ],
       "Show data in hidden rows and columns": [
-        "Gegevens weergeven in verborgen rijen en kolommen"
+        "Gegevens tonen in verborgen rijen en kolommen"
       ],
       "Size": [
         "Grootte"
       ],
       "Use first row as headers": [
-        "Eerste rij als koppen gebruiken"
+        "Eerste rij als headers gebruiken"
       ],
       "Value": [
         "Waarde"
@@ -2623,7 +2639,7 @@
         "Waarde invoeren"
       ],
       "Format rules": [
-        "Formateer regels"
+        "Opmaakregels"
       ],
       "Format style": [
         "Opmaakstijl"
@@ -2638,10 +2654,10 @@
         "Middelpunt"
       ],
       "Min point": [
-        "Minpunt"
+        "Minimumpunt"
       ],
       "Min value": [
-        "Min waarde"
+        "Minimumwaarde"
       ],
       "None": [
         "Geen"
@@ -2673,10 +2689,10 @@
         "Annuleren"
       ],
       "Currency symbol": [
-        "Valuta symbool"
+        "Valutasymbool"
       ],
       "Custom currencies": [
-        "Aangepaste valuta"
+        "Aangepaste valuta's"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom number format dialog": {
@@ -2696,7 +2712,7 @@
         "Aangepaste getalnotaties"
       ],
       "Format": [
-        "Formatteren"
+        "Notatie"
       ],
       "Negative": [
         "Negatief"
@@ -2737,7 +2753,7 @@
         "Gegevensvalidatie"
       ],
       "Delete data validation rule": [
-        "Gegevensvalidatie regel verwijderen"
+        "Gegevensvalidatieregel verwijderen"
       ],
       "Enter a formula": [
         "Voer een formule in"
@@ -2792,7 +2808,7 @@
         "Naam mag geen spaties bevatten"
       ],
       "Named Ranges": [
-        "Benoemde Bereiken"
+        "Benoemde bereiken"
       ],
       "Range": [
         "Bereik"
@@ -2812,7 +2828,7 @@
         "Gestreepte kolommen"
       ],
       "Banded rows": [
-        "Gebande rijen"
+        "Gebandeerde rijen"
       ],
       "Cancel": [
         "Annuleren"
@@ -2830,7 +2846,7 @@
         "Selecteer een bereik"
       ],
       "Show filter button": [
-        "Filterknop weergeven"
+        "Filterknop tonen"
       ],
       "Table data range": [
         "Bereik van tabelgegevens"
@@ -2858,7 +2874,7 @@
         "Oranje"
       ],
       "Plain": [
-        "Standaard"
+        "Eenvoudig"
       ]
     },
     "sheets_2025:Spreadsheet viewMenu": {
@@ -2886,7 +2902,7 @@
         "${ page } van ${ pages }"
       ],
       "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
-        "Voeg koppen, filters en gestreepte rijen toe. Klik met de rechtermuisknop op cellen › Omzetten naar tabel."
+        "Voeg headers, filters en gestreepte rijen toe. Klik met de rechtermuisknop op cellen › Omzetten naar tabel."
       ],
       "Back": [
         "Terug"
@@ -2910,7 +2926,7 @@
         "Snelle statistieken voor uw selectie"
       ],
       "Select cells to see their sum, average, and count at the bottom of the sheet.": [
-        "Selecteer cellen om onderaan het blad hun som, gemiddelde en aantal te zien."
+        "Selecteer cellen om onderaan het werkblad hun som, gemiddelde en aantal te zien."
       ],
       "Sheets now has dark mode": [
         "Sheets heeft nu een donkere modus"
@@ -2924,7 +2940,7 @@
         "Reactie verwijderen"
       ],
       "Delete thread": [
-        "Gesprek verwijderen"
+        "Discussiedraad verwijderen"
       ],
       "Docs now has dark mode": [
         "Docs heeft nu een donkere modus"
@@ -2944,7 +2960,7 @@
         "Suggesties maken binnen codeblokken wordt niet ondersteund"
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "Externe afbeeldingen plakken wordt niet ondersteund. Download de afbeelding en gebruik \"afbeelding invoegen\"."
+        "Externe afbeeldingen plakken wordt niet ondersteund. Download de afbeelding en gebruik in plaats daarvan \"Afbeelding invoegen\"."
       ]
     }
   }

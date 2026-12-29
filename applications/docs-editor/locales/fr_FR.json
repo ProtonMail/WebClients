@@ -72,13 +72,13 @@
         "Cliquer pour ouvrir le menu de la colonne"
       ],
       "Click to open row menu": [
-        "Cliquez pour ouvrir le menu de la ligne"
+        "Cliquer pour ouvrir le menu de la ligne"
       ],
       "Close": [
         "Fermer"
       ],
       "Close outline": [
-        "Fermer le projet"
+        "Fermer le plan"
       ],
       "Code block": [
         "Bloc de code"
@@ -111,7 +111,7 @@
         "Supprimer le fil de discussion"
       ],
       "Dismiss notification": [
-        "Ignorer la notification"
+        "Fermer la notification"
       ],
       "Divider": [
         "Séparateur"
@@ -132,7 +132,7 @@
         "J'ai compris"
       ],
       "Header column": [
-        "Colonne d'en-têtes"
+        "Colonne d'en-tête"
       ],
       "Header row": [
         "Ligne d'en-tête"
@@ -144,10 +144,10 @@
         "Insérer au-dessus"
       ],
       "Insert below": [
-        "Insérer en-dessous"
+        "Insérer en dessous"
       ],
       "Insert comment": [
-        "Ajouter un commentaire"
+        "Insérer un commentaire"
       ],
       "Insert emoji": [
         "Insérer un émoji"
@@ -207,7 +207,7 @@
         "Ouvrir à nouveau"
       ],
       "Re-open thread": [
-        "Rouvrir la discussion"
+        "Rouvrir le fil de discussion"
       ],
       "Redo": [
         "Rétablir"
@@ -234,10 +234,10 @@
         "Enregistrer"
       ],
       "Show thread": [
-        "Afficher le fil de discussion"
+        "Montrer le fil de discussion"
       ],
       "Signature could not be verified": [
-        "La signature n’a pu être vérifiée."
+        "La signature n'a pu être vérifiée."
       ],
       "Strike-through": [
         "Texte barré"
@@ -300,10 +300,10 @@
     },
     "Description": {
       "Edit document directly": [
-        "Éditer directement le document"
+        "Modifier directement le document"
       ],
       "Edits become suggestions": [
-        "Les éditions deviennent des suggestions."
+        "Les modifications deviennent des suggestions."
       ],
       "Read or print final document": [
         "Lire ou imprimer le document final"
@@ -352,7 +352,7 @@
         "L'importation du HTML n'a pas abouti en raison d'une erreur inconnue."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "L'importation du balisage/markdown n'a pas abouti en raison d'une erreur inconnue."
+        "L'importation du Markdown n'a pas abouti en raison d'une erreur inconnue."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
         "L'importation du fichier OpenDocument n'a pas abouti en raison d'une erreur inconnue."
@@ -367,10 +367,10 @@
         "Une erreur est survenue lors du traitement des mises à jour du document. Veuillez recharger la page et réessayer."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Cette feuille de calcul a détecté un problème de synchronisation. La modification a été désactivée afin d'éviter toute perte de données. Merci de nous le signaler. Si vous n'avez pas de problème à partager le contenu, téléchargez et incluez les informations ci-dessous dans le rapport"
+        "Cette feuille de calcul a détecté une incohérence de synchronisation locale. La modification a été désactivée afin d'éviter toute perte de données. Veuillez créer un rapport et, si vous n'avez pas de problème à partager le contenu, téléchargez les informations de débogage ci-dessous et incluez-les dans le rapport."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Cette feuille de calcul est incompatible avec la version actuelle du client. Veuillez essayer de recharger le client. Si l’erreur persiste, veuillez contacter le support."
+        "Cette feuille de calcul est incompatible avec la version actuelle du client. Veuillez essayer de recharger le client. Si l'erreur persiste, veuillez contacter le support."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "La conversion du document Word n'a pas abouti. Est-il protégé par un mot de passe ? Si c'est le cas, nous vous invitons à retirer le mot de passe et à réessayer."
@@ -381,12 +381,12 @@
         "Nous vous invitons à actualiser la page ou à réessayer plus tard."
       ],
       "Something went wrong": [
-        "Une erreur s'est produite."
+        "Une erreur s'est produite"
       ]
     },
     "Font face option": {
       "System default": [
-        "Thème par défaut"
+        "Police par défaut du système"
       ],
       "Theme font": [
         "Police du thème"
@@ -421,7 +421,7 @@
         "${ usersTranslation } sont en train d'écrire..."
       ],
       "Are you sure you want to delete this comment?": [
-        "Voulez-vous vraiment supprimer ce commentaire ?"
+        "Voulez-vous vraiment supprimer ce commentaire ?"
       ],
       "Are you sure you want to delete this thread?": [
         "Voulez-vous vraiment supprimer ce fil de discussion ?"
@@ -436,7 +436,7 @@
         "Copié depuis un autre document. Seule la personne qui l'a copié se porte garante de son auteur et de son heure."
       ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
-        "Reposant pour vos yeux la nuit. Activez-le dans le menu du document, sous Thème"
+        "Reposant pour vos yeux la nuit. Activez-le dans le menu du document, sous Thème."
       ],
       "Editing": [
         "Modification"
@@ -490,13 +490,13 @@
         "Sans titre"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Ouvrez le lien pour télécharger l'image, puis utilisez la fonction « Insérer une image » pour l'ajouter à ce document."
+        "Ouvrez le lien pour télécharger l'image, puis utilisez la fonction « Insérer une image » pour l'ajouter à ce document."
       ],
       "Remote image blocked": [
         "Image à distance bloquée"
       ],
       "Something went wrong:": [
-        "Une erreur s’est produite :"
+        "Une erreur s'est produite :"
       ],
       "Suggesting": [
         "Suggestion"
@@ -508,10 +508,10 @@
         "Le contenu que vous essayez de coller est trop volumineux pour être collé en une seule fois. Essayez de le coller à nouveau en plus petites parties."
       ],
       "The language you're using isn’t currently supported in suggestion mode. Please switch to edit mode or change the language.": [
-        "La langue que vous utilisez n'est actuellement pas disponible dans le mode suggestion. Veuillez passer en mode édition ou modifier la langue."
+        "La langue que vous utilisez n'est actuellement pas prise en charge dans le mode suggestion. Veuillez passer en mode édition ou modifier la langue."
       ],
       "This paste was blocked because the text contains invalid characters.": [
-        "Cette copie a été bloquée car le texte contient des caractères non valides."
+        "Ce collage a été bloqué car le texte contient des caractères non valides."
       ],
       "Viewing": [
         "Affichage"
@@ -531,7 +531,7 @@
         "Couleur du texte et surlignage en ${ name }"
       ],
       "${ name } text color with no background": [
-        "Couleur du texte ${ name } sans arrière-plan"
+        "Couleur du texte en ${ name } sans arrière-plan"
       ],
       "Add link": [
         "Ajouter un lien"
@@ -590,7 +590,7 @@
         "Dupliquer une ligne dans le tableau"
       ],
       "Emoji": [
-        "Emoji"
+        "Émoji"
       ],
       "Emoji suggestions": [
         "Suggestions d'émoji"
@@ -602,7 +602,7 @@
         "Insérer"
       ],
       "Insert divider": [
-        "Ajouter une ligne horizontale"
+        "Insérer une ligne horizontale"
       ],
       "Insert image": [
         "Insérer une image"
@@ -635,7 +635,7 @@
         "Saut de page"
       ],
       "Recent": [
-        "Le plus récent"
+        "Récents"
       ],
       "Replace": [
         "Remplacer"
@@ -644,13 +644,13 @@
         "Remplacer le lien"
       ],
       "Resize outline": [
-        "Redimensionner le contour"
+        "Redimensionner le plan"
       ],
       "Scrollable content": [
         "Contenu défilable"
       ],
       "Search emoji": [
-        "Cherchez un émoji"
+        "Rechercher un émoji"
       ],
       "Search results": [
         "Résultats de la recherche"
@@ -764,16 +764,16 @@
         "Une feuille portant ce nom existe déjà."
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "« History » est un nom réservé et ne peut pas être utilisé pour une feuille."
+        "« History » est un nom réservé et ne peut pas être utilisé pour une feuille."
       ],
       "Sheet names can't be longer than 31 characters": [
         "Les noms de feuilles ne doivent pas comporter plus de 31 caractères."
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Les noms de feuilles ne peuvent pas contenir les caractères \\ / ? * [ ] ou :"
+        "Les noms de feuilles ne peuvent pas contenir les caractères \\ / ? * [ ] ou :."
       ],
       "Sheet names can't start or end with an apostrophe": [
-        "Les noms de feuilles ne peuvent pas commencer ni se terminer par une apostrophe"
+        "Les noms de feuilles ne peuvent pas commencer ni se terminer par une apostrophe."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -796,7 +796,7 @@
         "Bordures horizontales"
       ],
       "Inner borders": [
-        "Bordures intérieure"
+        "Bordures intérieures"
       ],
       "Left border": [
         "Bordure gauche"
@@ -811,13 +811,13 @@
         "Bordure droite"
       ],
       "Solid": [
-        "Solide"
+        "Continu"
       ],
       "Solid medium": [
-        "Médium solide"
+        "Trait continu moyen"
       ],
       "Solid thick": [
-        "Solide épais"
+        "Trait continu épais"
       ],
       "Top border": [
         "Bordure supérieure"
@@ -842,19 +842,19 @@
         "Comptabilité"
       ],
       "Bottom": [
-        "Dernier"
+        "Bas"
       ],
       "Center": [
         "Centrer"
       ],
       "Clip": [
-        "Couper"
+        "Rogner"
       ],
       "Currency": [
         "Devise"
       ],
       "Currency formats are used for general monetary values.": [
-        "Les devises monétaires sont utilisés pour les valeurs monétaires générales."
+        "Les formats de devise sont utilisés pour les valeurs monétaires générales."
       ],
       "Custom": [
         "Personnalisé"
@@ -881,7 +881,7 @@
         "Nombre"
       ],
       "Number is used for general display of numbers.": [
-        "Nombre est utilisé pour l'affichage général des nombres."
+        "Le format Nombre est utilisé pour l'affichage général des nombres."
       ],
       "Overflow": [
         "Débordement"
@@ -890,7 +890,7 @@
         "Pourcentage"
       ],
       "Right": [
-        "Droit"
+        "Droite"
       ],
       "Scientific": [
         "Scientifique"
@@ -902,13 +902,13 @@
         "Heure"
       ],
       "Time formats display date and time serial numbers as date values.": [
-        "Les formats de date affichent les numéros de série des dates et des heures comme des valeurs de date."
+        "Les formats d'heure affichent les numéros de série de date et d'heure comme des valeurs de date."
       ],
       "Top": [
         "En haut"
       ],
       "Wrap": [
-        "Ajustement"
+        "Renvoi à la ligne"
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -916,7 +916,7 @@
         "Moyenne"
       ],
       "Count": [
-        "Compte"
+        "Nombre"
       ],
       "Max": [
         "Max"
@@ -941,7 +941,7 @@
         "Diagramme circulaire en 2D"
       ],
       "Clustered Column": [
-        "Histogramme"
+        "Histogramme groupé"
       ],
       "Column": [
         "Colonne"
@@ -979,10 +979,10 @@
         "Supérieur à la moyenne"
       ],
       "April": [
-        "Avril"
+        "avril"
       ],
       "August": [
-        "Août"
+        "août"
       ],
       "Below average": [
         "Inférieur à la moyenne"
@@ -991,10 +991,10 @@
         "Entre"
       ],
       "Bottom N items": [
-        "Les derniers N éléments"
+        "Les N éléments les plus bas"
       ],
       "Bottom N percent": [
-        "Les N derniers éléments"
+        "N % inférieurs"
       ],
       "Checkbox": [
         "Case à cocher"
@@ -1006,7 +1006,7 @@
         "La date est postérieure"
       ],
       "Date is before": [
-        "La date est ultérieure au"
+        "La date est antérieure au"
       ],
       "Date is between": [
         "La date est comprise entre"
@@ -1018,19 +1018,19 @@
         "La date n'est pas comprise entre"
       ],
       "Date is not equal to": [
-        "La date n’est pas égale à"
+        "La date n'est pas égale à"
       ],
       "Date is on or after": [
-        "Date à partir du ou après le"
+        "La date est égale ou postérieure au"
       ],
       "Date is on or before": [
-        "Date à partir du ou avant le"
+        "Date égale ou antérieure à"
       ],
       "Date is valid": [
-        "Date est valide"
+        "La date est valide"
       ],
       "December": [
-        "Décembre"
+        "décembre"
       ],
       "Dropdown": [
         "Menu déroulant"
@@ -1045,7 +1045,7 @@
         "Erreurs"
       ],
       "February": [
-        "Février"
+        "février"
       ],
       "Greater than": [
         "Plus grand que"
@@ -1066,13 +1066,13 @@
         "N'est pas vide"
       ],
       "January": [
-        "Janvier"
+        "janvier"
       ],
       "July": [
         "Juillet"
       ],
       "June": [
-        "Juin"
+        "juin"
       ],
       "Last 7 days": [
         "Les 7 derniers jours"
@@ -1090,7 +1090,7 @@
         "L'année dernière"
       ],
       "Less than": [
-        "Inférieure à"
+        "Inférieur à"
       ],
       "Less than or equal to": [
         "Inférieur ou égal à"
@@ -1102,7 +1102,7 @@
         "Inférieur au précédent"
       ],
       "March": [
-        "Mars"
+        "mars"
       ],
       "May": [
         "Mai"
@@ -1123,16 +1123,16 @@
         "Aucune erreur"
       ],
       "Not between": [
-        "N’est pas entre"
+        "N'est pas entre"
       ],
       "Not equal to": [
         "N'est pas égal à"
       ],
       "November": [
-        "Novembre"
+        "novembre"
       ],
       "October": [
-        "Octobre"
+        "octobre"
       ],
       "Quarter 1": [
         "Trimestre 1"
@@ -1147,7 +1147,7 @@
         "Trimestre 4"
       ],
       "September": [
-        "Septembre"
+        "septembre"
       ],
       "Text contains": [
         "Le texte contient"
@@ -1156,13 +1156,13 @@
         "Le texte ne contient pas"
       ],
       "Text ends with": [
-        "Texte se terminant avec"
+        "Le texte se termine par"
       ],
       "Text is email": [
-        "Texte est un message"
+        "Le texte est un message"
       ],
       "Text is exactly": [
-        "Texte est exactement"
+        "Le texte est exactement"
       ],
       "Text is not equal": [
         "Le texte n'est pas égal à"
@@ -1195,7 +1195,7 @@
         "Les N premiers éléments"
       ],
       "Top N percent": [
-        "N pourcent supérieur"
+        "N % supérieurs"
       ],
       "Year to date": [
         "Cumul de l'année"
@@ -1278,7 +1278,7 @@
         "Modifier le tableau"
       ],
       "Filter": [
-        "Filtre"
+        "Filtrer"
       ],
       "Formatting only": [
         "Mise en forme seulement"
@@ -1311,16 +1311,16 @@
         "Insérer une remarque"
       ],
       "Insert table column to the left": [
-        "Insérer une colonne à gauche"
+        "Insérer une colonne de tableau à gauche"
       ],
       "Insert table column to the right": [
-        "Insérer une colonne à droite"
+        "Insérer une colonne de tableau à droite"
       ],
       "Insert table row": [
         "Insérer une ligne dans le tableau"
       ],
       "Link only": [
-        "Lien seulement"
+        "Lien uniquement"
       ],
       "More cell actions": [
         "Plus d'actions de cellule"
@@ -1335,7 +1335,7 @@
         "Période"
       ],
       "Pipe": [
-        "Tuyau"
+        "Pipe"
       ],
       "Remove filter": [
         "Retirer le filtre"
@@ -1396,7 +1396,7 @@
         "au-dessus"
       ],
       "below": [
-        "en-dessous"
+        "en dessous"
       ],
       "Insert": [
         "Insérer"
@@ -1419,7 +1419,7 @@
         "Trier le filtre par la colonne"
       ],
       "Sort table by column": [
-        "Trier la table par la colonne"
+        "Trier le tableau par la colonne"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
@@ -1456,7 +1456,7 @@
         "Nom complet du jour"
       ],
       "Day with leading zero": [
-        "Jour sans zéro initial"
+        "Jour avec zéro initial"
       ],
       "Day without leading zero": [
         "Jour sans zéro initial"
@@ -1577,7 +1577,7 @@
     },
     "sheets_2025:Spreadsheet delete sheet dialog": {
       "Are you sure you want to delete ${ sheetName }?": [
-        "Voulez-vous vraiment supprimer ${ sheetName } ?"
+        "Voulez-vous vraiment supprimer ${ sheetName } ?"
       ],
       "Cancel": [
         "Annuler"
@@ -1610,7 +1610,7 @@
     },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
-        "Vous ne pouvez pas supprimer toutes les lignes."
+        "Vous ne pouvez pas supprimer toutes les colonnes."
       ],
       "Cannot delete all rows": [
         "Impossible de supprimer toutes les lignes"
@@ -1661,7 +1661,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
       "(A to Z)": [
-        "(De A à Z)"
+        "(de A à Z)"
       ],
       "(Z to A)": [
         "(De Z à A)"
@@ -1708,7 +1708,7 @@
         "Transposé"
       ],
       "Undo": [
-        "Défaire"
+        "Annuler"
       ],
       "Values only": [
         "Valeurs seulement"
@@ -1752,7 +1752,7 @@
         "Ouvrir Proton Drive"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "Feuille de calcul OpenDocument (.ods) (Bêta)"
+        "Feuille de calcul OpenDocument (.ods) (bêta)"
       ],
       "Print": [
         "Imprimer"
@@ -1868,7 +1868,7 @@
         "Dépassement"
       ],
       "Wrap": [
-        "Entourer"
+        "Renvoyer à la ligne"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar insert menu": {
@@ -1948,7 +1948,7 @@
         "Fichier"
       ],
       "Format": [
-        "Mise en page"
+        "Format"
       ],
       "Insert": [
         "Insérer"
@@ -1968,7 +1968,7 @@
         "Quadrillage"
       ],
       "Show": [
-        "Afficher"
+        "Montrer"
       ],
       "Zoom": [
         "Zoom"
@@ -2040,7 +2040,7 @@
         "Nombre"
       ],
       "Percent": [
-        "Pourcent"
+        "Pourcentage"
       ],
       "Plain text": [
         "Texte brut"
@@ -2092,10 +2092,10 @@
         "Enregistrer et recharger"
       ],
       "Settings for this spreadsheet": [
-        "Paramètre de cette feuille de calcul"
+        "Paramètres de cette feuille de calcul"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Cela affecte les détails de mise en forme tels que les fonctions, les dates et la devise"
+        "Cela affecte les informations de mise en forme telles que les fonctions, les dates et la devise"
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -2133,7 +2133,7 @@
         "Diminuer les décimales"
       ],
       "Decrease font size": [
-        "Réduire la taille de la police de caractère"
+        "Réduire la taille de la police de caractères"
       ],
       "Default (${ defaultFont })": [
         "Par défaut (${ defaultFont })"
@@ -2190,7 +2190,7 @@
         "Plus de formats"
       ],
       "Paint format": [
-        "Format de peinture"
+        "Reproduire la mise en forme"
       ],
       "Redo": [
         "Refaire"
@@ -2214,7 +2214,7 @@
         "Souligner"
       ],
       "Undo": [
-        "Défaire"
+        "Annuler"
       ],
       "Unmerge cells": [
         "Dissocier les cellules"
@@ -2372,7 +2372,7 @@
         "Moyenne"
       ],
       "Copy": [
-        "Copie"
+        "Copier"
       ],
       "Copy formula": [
         "Copier la formule"
@@ -2381,13 +2381,13 @@
         "Copier la valeur"
       ],
       "Count": [
-        "Compte"
+        "Nombre"
       ],
       "Count numbers": [
         "Nombre de valeurs numériques"
       ],
       "Detach from selection": [
-        "Désélectionner"
+        "Détacher de la sélection"
       ],
       "Max": [
         "Max"
@@ -2408,7 +2408,7 @@
         "Résumé"
       ],
       "Unpin from selection": [
-        "Désélectionner"
+        "Désépingler de la sélection"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2440,7 +2440,7 @@
         "Personnalisé"
       ],
       "Decimal places": [
-        "Emplacement de la décimale"
+        "Nombre de décimales"
       ],
       "Effects": [
         "Effets"
@@ -2506,7 +2506,7 @@
         "Souligner"
       ],
       "Unmerge": [
-        "Dissocier"
+        "Annuler la fusion"
       ],
       "Use 1000 Separator (,)": [
         "Utiliser le séparateur 1000 (,)"
@@ -2586,7 +2586,7 @@
         "Plage de la série ${ seriesNumber }"
       ],
       "Show data in hidden rows and columns": [
-        "Afficher les données dans les lignes et colonnes masquées"
+        "Montrer les données dans les lignes et colonnes masquées"
       ],
       "Size": [
         "Taille"
@@ -2759,7 +2759,7 @@
         "Saisissez une formule"
       ],
       "Enter value": [
-        "Entrez une valeur"
+        "Saisir une valeur"
       ],
       "Formula": [
         "Formule"
@@ -2805,7 +2805,7 @@
         "Nom"
       ],
       "Name should not contain spaces": [
-        "Le nom ne doit pas contenir d'espaces"
+        "Le nom ne doit pas contenir d'espaces."
       ],
       "Named Ranges": [
         "Plages nommées"
@@ -2825,7 +2825,7 @@
     },
     "sheets_2025:Spreadsheet sidebar table editor dialog": {
       "Banded columns": [
-        "Colonnes colorées"
+        "Colonnes alternées"
       ],
       "Banded rows": [
         "Lignes colorées"
@@ -2911,7 +2911,7 @@
         "Fermer"
       ],
       "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
-        "Reposant pour vos yeux la nuit. Activez-le dans le menu Fichier, dans Thème"
+        "Reposant pour vos yeux la nuit. Activez-le dans le menu Fichier, sous Thème."
       ],
       "Got it": [
         "J'ai compris"
@@ -2929,7 +2929,7 @@
         "Sélectionnez des cellules pour afficher leur somme, leur moyenne et leur nombre au bas de la feuille."
       ],
       "Sheets now has dark mode": [
-        "Sheets a enfin d'un thème sombre"
+        "Sheets dispose désormais d'un thème sombre"
       ],
       "Turn your data into a table": [
         "Transformez vos données en tableau"
@@ -2946,10 +2946,10 @@
         "Docs a maintenant un thème sombre"
       ],
       "Language not supported": [
-        "La langue n'est pas disponible."
+        "Langue non prise en charge"
       ],
       "Outline": [
-        "Structure"
+        "Plan"
       ],
       "Superscript, subscript, and page breaks": [
         "Exposants, indices et sauts de page"
@@ -2960,7 +2960,7 @@
         "L'ajout de suggestions dans des blocs de code n'est pas pris en charge."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
+        "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
       ]
     }
   }

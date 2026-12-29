@@ -33,7 +33,7 @@
         "Lägg till förslag"
       ],
       "Adjust font size": [
-        "Justera textstorlek"
+        "Justera typsnittsstorlek"
       ],
       "Alphabetical": [
         "Alfabetiskt"
@@ -57,7 +57,7 @@
         "Avbryt"
       ],
       "Center align": [
-        "Justera centrerat"
+        "Centrera"
       ],
       "Check List": [
         "Checklista"
@@ -126,7 +126,7 @@
         "Redigera länk"
       ],
       "Fit table to page width": [
-        "Passa tabell till sidbredd"
+        "Anpassa tabell till sidbredd"
       ],
       "Got it": [
         "Förstått"
@@ -171,7 +171,7 @@
         "Kursiv"
       ],
       "Justify align": [
-        "Justera justerat"
+        "Justera"
       ],
       "Left align": [
         "Vänsterjustera"
@@ -243,7 +243,7 @@
         "Genomstruken"
       ],
       "Subscript": [
-        "Nedsänkt text"
+        "Nedsänkt"
       ],
       "Superscript": [
         "Upphöjd"
@@ -252,7 +252,7 @@
         "Tabellalternativ"
       ],
       "Underline": [
-        "Understreck"
+        "Understruken"
       ],
       "Undo": [
         "Ångra"
@@ -275,7 +275,7 @@
         "oliv"
       ],
       "pacific": [
-        "stilla havet"
+        "havsblå"
       ],
       "pink": [
         "rosa"
@@ -303,7 +303,7 @@
         "Redigera dokument direkt"
       ],
       "Edits become suggestions": [
-        "Redigering blir förslag"
+        "Redigeringar blir förslag"
       ],
       "Read or print final document": [
         "Läs eller skriv ut slutdokument"
@@ -337,31 +337,31 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Ett fel uppstod vid laddning av dokumentet. För att förhindra att dokumentet blir korrupt har redigeraren låsts. Ladda om sidan och försök igen. Om felet kvarstår, öppna Versionshistoriken från menyalternativen och försök att återställa dokumentet till en tidigare version."
+        "Ett fel uppstod vid laddning av dokumentet. För att förhindra att dokumentet blir korrupt har redigeraren låsts. Ladda om sidan och försök igen. Om felet kvarstår, öppna versionshistoriken från menyalternativen och försök att återställa dokumentet till en tidigare version."
       ],
       "Could not load emoji. Close the picker and try again.": [
-        "Kunde inte ladda emoji. Stäng väljaren och försök igen."
+        "Det gick inte att ladda emoji. Stäng väljaren och försök igen."
       ],
       "Failed to export document.": [
-        "Misslyckades att exportera dokument."
+        "Det gick inte att exportera dokumentet."
       ],
       "Failed to import document due to unsupported file format.": [
-        "Misslyckades med att importera dokumentet på grund av ett filformat som inte stöds."
+        "Det gick inte att importera dokumentet på grund av ett filformat som inte stöds."
       ],
       "Failed to import HTML due to unknown error.": [
-        "Misslyckades att importera HTML på grund av okänt fel."
+        "Det gick inte att importera HTML på grund av ett okänt fel."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "Misslyckades att importera Markdown på grund av okänt fel."
+        "Det gick inte att importera Markdown på grund av ett okänt fel."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
-        "Misslyckades med att importera OpenDocument-fil på grund av ett okänt fel."
+        "Det gick inte att importera OpenDocument-filen på grund av ett okänt fel."
       ],
       "Failed to import Word document due to unknown error.": [
-        "Misslyckades att importera Word-dokument på grund av okänt fel."
+        "Det gick inte att importera Word-dokumentet på grund av ett okänt fel."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Misslyckades att initiera redigeraren på grund av okänt fel."
+        "Det gick inte att initiera redigeraren på grund av ett okänt fel."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Det uppstod ett fel vid bearbetning av uppdateringar av dokumentet. Ladda om sidan och försök igen."
@@ -373,7 +373,7 @@
         "Detta kalkylblad är inkompatibelt med den nuvarande klientversionen. Försök att ladda om klienten. Om felet kvarstår, kontakta support."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
-        "Kan inte konvertera Word-dokument. Är det lösenordsskyddat? Ta i så fall bort lösenordet och försök igen."
+        "Det gick inte att konvertera Word-dokumentet. Är det lösenordsskyddat? Ta i så fall bort lösenordet och försök igen."
       ]
     },
     "Error message": {
@@ -417,14 +417,14 @@
         "${ page } av ${ pages }"
       ],
       "${ usersTranslation } is typing...": [
-        "${ usersTranslation } skriver …",
-        "${ usersTranslation } skriver …"
+        "${ usersTranslation } skriver…",
+        "${ usersTranslation } skriver…"
       ],
       "Are you sure you want to delete this comment?": [
-        "Är du säker på att du vill ta bort denna kommentar?"
+        "Vill du verkligen ta bort den här kommentaren?"
       ],
       "Are you sure you want to delete this thread?": [
-        "Är du säker på att du vill ta bort denna tråd?"
+        "Vill du verkligen ta bort den här tråden?"
       ],
       "Comments": [
         "Kommentarer"
@@ -445,13 +445,13 @@
         "Typsnitt"
       ],
       "Font size": [
-        "Textstorlek"
+        "Typsnittsstorlek"
       ],
       "Highlight": [
         "Markering"
       ],
       "Importing document…": [
-        "Importerar dokument..."
+        "Importerar dokument…"
       ],
       "Importing Excel file...": [
         "Importerar Excel-fil …"
@@ -466,7 +466,7 @@
         "Laddar"
       ],
       "Loading document…": [
-        "Laddar dokument …"
+        "Laddar dokument…"
       ],
       "Loading emoji…": [
         "Laddar emoji …"
@@ -487,7 +487,7 @@
         "Ingen emoji hittades"
       ],
       "No title": [
-        "Ingen rubrik"
+        "Ingen titel"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
         "Öppna länken för att ladda ner bilden och använd sedan ”Infoga bild” för att lägga till den i detta dokument."
@@ -675,16 +675,16 @@
     },
     "Placeholder": {
       "Add a comment...": [
-        "Lägg till en kommentar …"
+        "Lägg till en kommentar…"
       ],
       "Edit comment...": [
-        "Redigera kommentar …"
+        "Redigera kommentar…"
       ],
       "Paste link": [
         "Klistra in länk"
       ],
       "Reply...": [
-        "Svara …"
+        "Svara…"
       ],
       "Text": [
         "Text"
@@ -761,19 +761,19 @@
     },
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
-        "Ett blad med detta namn finns redan"
+        "Ett kalkylblad med detta namn finns redan."
       ],
       "History is a reserved name and can't be used for a sheet": [
-        "Historia är ett reserverat namn och kan inte användas för ett blad"
+        "Historik är ett reserverat namn och kan inte användas för ett kalkylblad."
       ],
       "Sheet names can't be longer than 31 characters": [
-        "Bladnamn får inte vara längre än 31 tecken"
+        "Kalkylbladsnamn får inte vara längre än 31 tecken."
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Bladnamn kan inte innehålla \\ / ? * [ ] eller :"
+        "Kalkylbladsnamn kan inte innehålla \\ / ? * [ ] eller :"
       ],
       "Sheet names can't start or end with an apostrophe": [
-        "Bladnamn kan inte börja eller sluta med en apostrof"
+        "Kalkylbladsnamn kan inte börja eller sluta med en apostrof."
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -781,7 +781,7 @@
         "Alla ramar"
       ],
       "Bottom border": [
-        "Botten ram"
+        "Nedre kant"
       ],
       "Dashed": [
         "Streckad"
@@ -814,16 +814,16 @@
         "Solid"
       ],
       "Solid medium": [
-        "Solid medium"
+        "Heldragen medeltjock"
       ],
       "Solid thick": [
-        "Solid tjock"
+        "Heldragen tjock"
       ],
       "Top border": [
-        "Toppen ram"
+        "Övre kant"
       ],
       "Vertical borders": [
-        "Vertikala ramar"
+        "Vertikala kantlinjer"
       ]
     },
     "sheets_2025:Spreadsheet cell tooltip": {
@@ -842,13 +842,13 @@
         "Redovisning"
       ],
       "Bottom": [
-        "Bottom"
+        "Nederst"
       ],
       "Center": [
         "Centrerat"
       ],
       "Clip": [
-        "Urklipp"
+        "Klipp"
       ],
       "Currency": [
         "Valuta"
@@ -866,7 +866,7 @@
         "Datumformat visar datum- och tidsserienummer som datumvärden."
       ],
       "Fraction": [
-        "Bråkdel"
+        "Bråk"
       ],
       "General": [
         "Allmänt"
@@ -878,10 +878,10 @@
         "Vänster"
       ],
       "Number": [
-        "Nummer"
+        "Tal"
       ],
       "Number is used for general display of numbers.": [
-        "Nummer används för allmän visning av tal."
+        "Tal används för allmän visning av tal."
       ],
       "Overflow": [
         "Överflöde"
@@ -905,7 +905,7 @@
         "Tidsformat visar datum- och tidsserienummer som datumvärden."
       ],
       "Top": [
-        "Toppen"
+        "Överst"
       ],
       "Wrap": [
         "Radbryt"
@@ -913,7 +913,7 @@
     },
     "sheets_2025:Spreadsheet chartAggregates": {
       "Average": [
-        "Genomsnittlig"
+        "Genomsnitt"
       ],
       "Count": [
         "Antal"
@@ -938,10 +938,10 @@
     },
     "sheets_2025:Spreadsheet chartTypes": {
       "2D Pie": [
-        "2D Paj"
+        "2D-paj"
       ],
       "Clustered Column": [
-        "Grupperat Stapeldiagram"
+        "Grupperat stapeldiagram"
       ],
       "Column": [
         "Kolumn"
@@ -953,7 +953,7 @@
         "Hierarki"
       ],
       "Line": [
-        "Rad"
+        "Linje"
       ],
       "Pie": [
         "Paj"
@@ -968,7 +968,7 @@
         "Staplad linje"
       ],
       "Sunburst": [
-        "Solsken"
+        "Solstrålar"
       ],
       "Treemap": [
         "Trädkarta"
@@ -976,13 +976,13 @@
     },
     "sheets_2025:Spreadsheet conditions": {
       "Above average": [
-        "Över genomsnitt"
+        "Över genomsnittet"
       ],
       "April": [
-        "April"
+        "april"
       ],
       "August": [
-        "Augusti"
+        "augusti"
       ],
       "Below average": [
         "Under genomsnitt"
@@ -991,7 +991,7 @@
         "Mellan"
       ],
       "Bottom N items": [
-        "Botten N objekt"
+        "Nedersta N objekt"
       ],
       "Bottom N percent": [
         "De nedersta N procenten"
@@ -1024,13 +1024,13 @@
         "Datum är på eller efter"
       ],
       "Date is on or before": [
-        "Datum är på eller innan"
+        "Datum är på eller före"
       ],
       "Date is valid": [
         "Datum är giltigt"
       ],
       "December": [
-        "December"
+        "december"
       ],
       "Dropdown": [
         "Rullgardinsmeny"
@@ -1045,7 +1045,7 @@
         "Fel"
       ],
       "February": [
-        "Februari"
+        "februari"
       ],
       "Greater than": [
         "Större än"
@@ -1069,10 +1069,10 @@
         "Januari"
       ],
       "July": [
-        "Juli"
+        "juli"
       ],
       "June": [
-        "Juni"
+        "juni"
       ],
       "Last 7 days": [
         "Senaste 7 dagarna"
@@ -1081,7 +1081,7 @@
         "Förra månaden"
       ],
       "Last quarter": [
-        "Sista kvarteret"
+        "Senaste kvartalet"
       ],
       "Last week": [
         "Förra veckan"
@@ -1198,7 +1198,7 @@
         "Topp N procent"
       ],
       "Year to date": [
-        "År till datum"
+        "Hittills i år"
       ],
       "Yesterday": [
         "Igår"
@@ -1290,7 +1290,7 @@
         "Lås fram till kolumn"
       ],
       "Freeze up to row": [
-        "Lås upp till rad"
+        "Frys upp till rad"
       ],
       "Hide column": [
         "Dölj kolumn"
@@ -1436,7 +1436,7 @@
         "Format"
       ],
       "Sample": [
-        "Prov"
+        "Exempel"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats editor": {
@@ -1594,10 +1594,10 @@
         "Mobilredigering kommer snart"
       ],
       "Screen too small for editing": [
-        "Skärm för liten för redigering"
+        "Skärmen är för liten för redigering"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Vi arbetar på att erbjuda denna funktion till dig snart. För närvarande kan kalkylblad endast redigeras på stationär dator"
+        "Vi arbetar på att snart kunna erbjuda den här funktionen. För närvarande kan kalkylblad endast redigeras på stationär dator."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
         "Din skärm är för liten för att redigera detta kalkylblad. Du är i visningsläge. För att göra ändringar öppnar du kalkylbladet på en större skärm eller förstorar ditt webbläsarfönster."
@@ -1664,7 +1664,7 @@
         "(A till Ö)"
       ],
       "(Z to A)": [
-        "(ö till A)"
+        "(Ö till A)"
       ],
       "column ${ columnLetter }": [
         "kolumn ${ columnLetter }"
@@ -1731,7 +1731,7 @@
         "Importera"
       ],
       "Make a copy": [
-        "Göra en kopia"
+        "Skapa en kopia"
       ],
       "Microsoft Excel (.xlsx)": [
         "Microsoft Excel (.xlsx)"
@@ -1752,7 +1752,7 @@
         "Öppna Proton Drive"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "OpenDocument kalkylblad (.ods) (Beta)"
+        "OpenDocument-kalkylblad (.ods) (beta)"
       ],
       "Print": [
         "Skriv ut"
@@ -1816,16 +1816,16 @@
         "Konvertera till tabell"
       ],
       "Font size": [
-        "Textstorlek"
+        "Typsnittsstorlek"
       ],
       "Italic": [
         "Kursiv"
       ],
       "Number": [
-        "Nummer"
+        "Tal"
       ],
       "Strikethrough": [
-        "Linje igenom"
+        "Genomstrykning"
       ],
       "Text": [
         "Text"
@@ -1842,7 +1842,7 @@
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
       "Bottom": [
-        "Bottom"
+        "Nederst"
       ],
       "Center": [
         "Centrera"
@@ -1857,7 +1857,7 @@
         "Höger"
       ],
       "Top": [
-        "Toppen"
+        "Överst"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
@@ -1865,7 +1865,7 @@
         "Klipp"
       ],
       "Overflow": [
-        "Spill över"
+        "Överflöde"
       ],
       "Wrap": [
         "Radbryt"
@@ -1894,7 +1894,7 @@
         "Bild"
       ],
       "Insert cells and shift down": [
-        "Infoga celler och flytta ner"
+        "Infoga celler och flytta ned"
       ],
       "Insert cells and shift right": [
         "Infoga celler och flytta åt höger"
@@ -1982,7 +1982,7 @@
         "rad ${ rowNumber }"
       ],
       "Up to": [
-        "Up till"
+        "Upp till"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar view menu (hidden sheets submenu)": {
@@ -2037,7 +2037,7 @@
         "Mer valuta"
       ],
       "Number": [
-        "Nummer"
+        "Tal"
       ],
       "Percent": [
         "Procent"
@@ -2055,10 +2055,10 @@
         "£ Pund"
       ],
       "¥ Yen": [
-        "¥ Yen"
+        "¥ yen"
       ],
       "€ Euro": [
-        "€ Euro"
+        "€ euro"
       ],
       "₹ Rupee": [
         "₹ Rupie"
@@ -2086,7 +2086,7 @@
         "Avbryt"
       ],
       "Locale": [
-        "Lokal"
+        "Språk och region"
       ],
       "Save and reload": [
         "Spara och ladda om"
@@ -2133,7 +2133,7 @@
         "Minska decimalplatser"
       ],
       "Decrease font size": [
-        "Minska textstorlek"
+        "Minska typsnittsstorlek"
       ],
       "Default (${ defaultFont })": [
         "Standard (${ defaultFont })"
@@ -2148,7 +2148,7 @@
         "Typsnitt"
       ],
       "Font size": [
-        "Textstorlek"
+        "Typsnittsstorlek"
       ],
       "Format as currency": [
         "Formatera som valuta"
@@ -2157,13 +2157,13 @@
         "Formatera som procent"
       ],
       "Horizontal align": [
-        "Horisontal justering"
+        "Horisontell justering"
       ],
       "Increase decimal places": [
         "Öka decimalplatser"
       ],
       "Increase font size": [
-        "Öka textstorlek"
+        "Öka typsnittsstorlek"
       ],
       "Insert chart": [
         "Infoga diagram"
@@ -2202,7 +2202,7 @@
         "Välj sammanslagningstyp"
       ],
       "Strikethrough": [
-        "Linje igenom"
+        "Genomstrykning"
       ],
       "Text color": [
         "Textfärg"
@@ -2211,7 +2211,7 @@
         "Radbrytning"
       ],
       "Underline": [
-        "Understreck"
+        "Understrykning"
       ],
       "Undo": [
         "Ångra"
@@ -2255,7 +2255,7 @@
         "Infoga 1 tabellkolumn vänster"
       ],
       "Insert 1 table column right": [
-        "Infoga 1 tabellkolumn höger"
+        "Infoga 1 tabellkolumn till höger"
       ],
       "Paste": [
         "Klistra in"
@@ -2264,7 +2264,7 @@
         "Ändra storlek på filtermeny"
       ],
       "Select all": [
-        "Markera alla"
+        "Välj alla"
       ],
       "Sort A → Z": [
         "Sortera A → Ö"
@@ -2280,7 +2280,7 @@
     },
     "sheets_2025:Spreadsheet formatMenu": {
       "Coming soon...": [
-        "Kommer snart …"
+        "Kommer snart…"
       ]
     },
     "sheets_2025:Spreadsheet formulaBar": {
@@ -2363,13 +2363,13 @@
     },
     "sheets_2025:Spreadsheet sheet status bar": {
       "${ label }, ${ value }. Show in the status bar": [
-        "${ label }, ${ value }. Visa i statutsfältet"
+        "${ label }, ${ value }. Visa i statusfältet"
       ],
       "${ label }, not applicable": [
-        "${ label }, inte applicerbart"
+        "${ label }, inte tillämpligt"
       ],
       "Average": [
-        "Genomsnittlig"
+        "Medelvärde"
       ],
       "Copy": [
         "Kopiera"
@@ -2384,10 +2384,10 @@
         "Antal"
       ],
       "Count numbers": [
-        "Räkna antalet"
+        "Antal tal"
       ],
       "Detach from selection": [
-        "Lossa från val"
+        "Koppla loss från valet"
       ],
       "Max": [
         "Max"
@@ -2408,7 +2408,7 @@
         "Sammanfattning"
       ],
       "Unpin from selection": [
-        "Lossa från val"
+        "Lossa från valet"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2449,7 +2449,7 @@
         "Typsnitt"
       ],
       "Font size": [
-        "Textstorlek"
+        "Typsnittsstorlek"
       ],
       "Format cells": [
         "Formatera celler"
@@ -2482,7 +2482,7 @@
         "Nummer"
       ],
       "Overflow": [
-        "Spill över"
+        "Överflöde"
       ],
       "Preview": [
         "Förhandsgranska"
@@ -2491,7 +2491,7 @@
         "Spara"
       ],
       "Strikethrough": [
-        "Linje igenom"
+        "Genomstrykning"
       ],
       "Text control": [
         "Textkontroll"
@@ -2503,7 +2503,7 @@
         "Typ"
       ],
       "Underline": [
-        "Understreck"
+        "Understrykning"
       ],
       "Unmerge": [
         "Dela upp"
@@ -2577,13 +2577,13 @@
         "Serie ${ seriesNumber }"
       ],
       "Series ${ seriesNumber } Aggregate": [
-        "Serie ${ seriesNumber } Aggregerad"
+        "Serie ${ seriesNumber } aggregerad"
       ],
       "Series ${ seriesNumber } Name": [
-        "Serier ${ seriesNumber } Namn"
+        "Serie ${ seriesNumber } namn"
       ],
       "Series ${ seriesNumber } Range": [
-        "Serie ${ seriesNumber } Intervall"
+        "Intervall för serie ${ seriesNumber }"
       ],
       "Show data in hidden rows and columns": [
         "Visa data i dolda rader och kolumner"
@@ -2598,7 +2598,7 @@
         "Värde"
       ],
       "Vertical axis title": [
-        "Vertikalt axelrubrik"
+        "Vertikal axelrubrik"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2645,7 +2645,7 @@
         "Formatstil"
       ],
       "Max point": [
-        "Maxpoäng"
+        "Maxpunkt"
       ],
       "Max value": [
         "Maximalt värde"
@@ -2700,7 +2700,7 @@
         "Tillämpa"
       ],
       "Apply to create a custom number format": [
-        "Tillämpa för att skapa ett anpassat talformat"
+        "Tillämpa för att skapa ett anpassat nummerformat"
       ],
       "Cancel": [
         "Avbryt"
@@ -2709,7 +2709,7 @@
         "Anpassat nummerformat"
       ],
       "Custom number formats": [
-        "Anpassat nummerformat"
+        "Anpassade nummerformat"
       ],
       "Format": [
         "Format"
@@ -2805,7 +2805,7 @@
         "Namn"
       ],
       "Name should not contain spaces": [
-        "Namn får inte innehålla mellanslag"
+        "Namn får inte innehålla mellanslag."
       ],
       "Named Ranges": [
         "Namngivna intervall"
@@ -2946,7 +2946,7 @@
         "Dokument har nu mörkt läge"
       ],
       "Language not supported": [
-        "Språk stöds inte"
+        "Språket stöds inte"
       ],
       "Outline": [
         "Disposition"
@@ -2957,10 +2957,10 @@
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
-        "Ge förslag inuti kodblock stöds inte"
+        "Det går inte att ge förslag i kodblock."
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
-        "Det går inte att klistra in bilder från externa källor. Ladda ned bilden och använd ”Infoga bild” i stället."
+        "Det går inte att klistra in bilder från externa källor. Ladda ner bilden och använd ”Infoga bild” i stället."
       ]
     }
   }
