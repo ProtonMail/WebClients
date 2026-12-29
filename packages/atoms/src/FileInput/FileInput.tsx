@@ -46,7 +46,10 @@ const FileInputBase = (
                 id={id}
                 type="file"
                 className="sr-only"
-                disabled={disabled || loading}
+                disabled={disabled}
+                // Natively disabling the input while loading would drop the focus it got from choosing a file
+                aria-disabled={loading || undefined}
+                onClick={loading ? (event) => event.preventDefault() : rest.onClick}
                 onChange={(event) => {
                     const input = event.currentTarget;
                     try {

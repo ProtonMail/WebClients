@@ -35,7 +35,7 @@ describe('FileInput', () => {
         expect(onFiles.mock.calls).toEqual([[[file]], [[file]]]);
     });
 
-    it.each([{ disabled: true }, { loading: true }])('disables the native file input when %o', async (props) => {
+    it.each([{ disabled: true }, { loading: true }])('does not accept files when %o', async (props) => {
         const user = userEvent.setup();
         const onChange = vi.fn();
         render(
@@ -44,9 +44,24 @@ describe('FileInput', () => {
             </FileInput>
         );
 
-        const input = screen.getByLabelText(/^Choose files/);
-        expect(input).toBeDisabled();
-        await user.upload(input, file);
+        await user.upload(screen.getByLabelText(/^Choose files/), file);
         expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('keeps the focus while loading', () => {
+        const { rerender } = render(<FileInput onChange={vi.fn()}>Choose files</FileInput>);
+        const input = screen.getByLabelText('Choose files');
+        input.focus();
+
+        rerender(
+            <FileInput loading onChange={vi.fn()}>
+                Choose files
+            </FileInput>
+        );
+
+        // jsdom keeps the focus on a disabled input, browsers don't
+        expect(input).toBeEnabled();
+        expect(input).toHaveAttribute('aria-disabled', 'true');
+        expect(input).toHaveFocus();
     });
 });

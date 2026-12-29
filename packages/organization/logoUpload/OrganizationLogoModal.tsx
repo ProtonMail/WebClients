@@ -257,7 +257,6 @@ const OrganizationLogoModal = ({ onClose, organization, app, ...rest }: Props) =
                             accept="image/png, image/jpeg"
                             id="upload-logo"
                             onChange={handleChange}
-                            disabled={uploading}
                             loading={uploading}
                             shape="underline"
                             color="norm"

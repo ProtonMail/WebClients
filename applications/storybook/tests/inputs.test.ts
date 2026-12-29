@@ -33,15 +33,25 @@ test('the multiple file story reports all selected files', async ({ page }) => {
     await expect(page.getByText('Selection 1: sample.txt, notes.txt')).toBeVisible();
 });
 
-for (const state of ['disabled', 'loading']) {
-    test(`the ${state} file picker cannot receive focus`, async ({ page }) => {
-        await page.goto(`/iframe.html?id=atoms-fileinput--${state}`);
-        const input = page.getByLabel(/^Choose a file/);
-        await expect(input).toBeDisabled();
-        await page.keyboard.press('Tab');
-        await expect(input).not.toBeFocused();
-    });
-}
+test('the disabled file picker cannot receive focus', async ({ page }) => {
+    await page.goto('/iframe.html?id=atoms-fileinput--disabled');
+    const input = page.getByLabel('Choose a file');
+    await expect(input).toBeDisabled();
+    await page.keyboard.press('Tab');
+    await expect(input).not.toBeFocused();
+});
+
+test('the loading file picker can be focused but does not open', async ({ page }) => {
+    await page.goto('/iframe.html?id=atoms-fileinput--loading');
+    const input = page.getByLabel(/^Choose a file/);
+    await expect(input).toBeDisabled();
+    await page.keyboard.press('Tab');
+    await expect(input).toBeFocused();
+
+    const chooser = page.waitForEvent('filechooser', { timeout: 1000 }).catch(() => null);
+    await page.keyboard.press('Enter');
+    expect(await chooser).toBeNull();
+});
 
 test('the search story reports the current term and can be cleared', async ({ page }) => {
     await page.goto('/iframe.html?id=atoms-searchinput--controlled');
