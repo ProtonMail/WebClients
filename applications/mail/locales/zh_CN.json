@@ -1358,7 +1358,7 @@
         "正在 ${ folderName } 中搜索。更改文件夹"
       ],
       "See business plans": [
-        "查看商业套餐"
+        "查看企业套餐"
       ],
       "See how": [
         "详细了解"
@@ -2294,6 +2294,14 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } 桌面应用"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 iOS 或 iPadOS ${ nextMinimum } 或更高版本。请更新您的设备或使用其他设备。${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 Safari ${ nextMinimum } 或更高版本。请更新 Safari 或改用受支持的浏览器。${ learnMore }"
       ]
     },
     "Bug category": {
@@ -4162,7 +4170,7 @@
         "${ DRIVE_APP_NAME } 中的 ${ DOCS_SHORT_APP_NAME } 允许您在安全、加密的环境中与他人协同办公。"
       ],
       "${ manageBlockedAddressesSettingsLink } in settings.": [
-        "在设置中的 ${ manageBlockedAddressesSettingsLink }"
+        "在设置中 ${ manageBlockedAddressesSettingsLink }。"
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated 24/7 monitoring of suspicious activity — including escalation to security specialists.": [
         "${ PROTON_SENTINEL_NAME } 对可疑活动进行全天候专门监控，包括上报安全专家，从而保护您的账户。"
@@ -6988,7 +6996,7 @@
         "${ boldBulkDelete }、归档或将旧邮件移至文件夹。"
       ],
       "${ boldQuicklySpot } which subscriptions are no longer relevant.": [
-        "${ boldQuicklySpot } 哪些订阅不再相关。"
+        "${ boldQuicklySpot } 不再相关的订阅。"
       ],
       "${ boldUnsubscribe } from them with one click.": [
         "一键即可 ${ boldUnsubscribe }"
@@ -7255,7 +7263,7 @@
         "${ VPN_APP_NAME } 正在隐藏您的 IP 地址，网站因此无法识别您的身份。"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
+        "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 提供无限的 **Hide-my-email 别名**，并在您的数据遭到泄露时发出**暗网警报**。"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量。${ PASS_SHORT_APP_NAME } 隐藏您的身份，提供无限的 Hide-my-email 别名，并在您的数据遭到泄露时发出暗网警报。"
@@ -7291,10 +7299,10 @@
         "**Kill switch**：当 VPN 意外断开时，立即阻断互联网连接，防止数据泄漏。"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 抵扣金"
+        "如果对方订阅，他们将获得 **${ refereeRewardAmount }** 积分！"
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
-        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 抵扣金！"
+        "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
       ],
       "1 device per user": [
         "1 设备/用户"
@@ -7558,7 +7566,7 @@
         "仅基于您打开过的邮件。"
       ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
-        "以下的基本导航和操作快捷键始终可以使用，不受开关控制。"
+        "无论设置中的键盘快捷键是否启用，基本导航和操作始终可用。"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "重新接收验证码前，请先检查垃圾邮件文件夹，并确认邮箱地址 ${ strong } 是否正确。"
@@ -7648,7 +7656,7 @@
         "清除数据"
       ],
       "Clear selection": [
-        "清除选择"
+        "取消选择"
       ],
       "Clearing browser data also deactivates message content search on this device. All messages will need to be downloaded again to search within them.": [
         "清除浏览器数据还会停用此设备的邮件内容搜索，所有邮件需要重新下载后才能进行搜索。"
@@ -8275,7 +8283,7 @@
         "JCB 徽标"
       ],
       "Join ${ PROTON_SENTINEL_NAME } program for our highest level of account security and support.": [
-        "加入 ${ PROTON_SENTINEL_NAME } 计划，获得最高等级的账户安全保护和客服支持。"
+        "加入 ${ PROTON_SENTINEL_NAME } 计划，获得最高等级的账户安全保护和客户支持。"
       ],
       "Just confirm your selection and we'll do the rest.": [
         "只需确认您的选择，剩下的交给我们即可。"
@@ -8878,7 +8886,7 @@
         "移除 ${ emails } 的星标"
       ],
       "Removes all data associated with this app (including downloaded messages, …)": [
-        "删除与此应用关联的所有数据 (包括已下载的邮件等)"
+        "移除与该应用关联的所有数据 (包括已下载的邮件等)"
       ],
       "Rename folder": [
         "重命名文件夹"
@@ -9508,10 +9516,10 @@
         "关闭自动回复"
       ],
       "Turn off your away message": [
-        "关闭您的暂离邮件"
+        "关闭您的暂离邮件回复"
       ],
       "Turn on your away message": [
-        "开启您的暂离邮件"
+        "开启您的暂离邮件回复"
       ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "无法访问浏览器的存储功能，我们需要此权限才能启用邮件内容搜索。"
@@ -9604,7 +9612,7 @@
         "升级以解锁高级功能"
       ],
       "Upgrade to use ${ MAIL_APP_NAME } with Apple Mail, Outlook or Thunderbird.": [
-        "升级即可通过 Apple Mail、Outlook 或 Thunderbird 中使用 ${ MAIL_APP_NAME }。"
+        "升级即可在 Apple Mail、Outlook 或 Thunderbird 中使用 ${ MAIL_APP_NAME }。"
       ],
       "Upgrade to use auto-reply when you're away.": [
         "升级即可在忙碌时自动回复邮件"
@@ -9958,7 +9966,7 @@
         "您将选择一个新的用户名"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "您将在好友订阅年度套餐 1 个月后获得抵扣金奖励，订阅月度套餐则在 2 个月后获得。"
+        "您将在好友订阅年度套餐 1 个月后获得积分奖励，订阅月度套餐则在 2 个月后获得。"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
@@ -10554,7 +10562,7 @@
         "自动确认和提醒"
       ],
       "Away message": [
-        "离开邮件"
+        "暂离邮件回复"
       ],
       "BCC": [
         "密送"
@@ -13890,7 +13898,7 @@
         "**试用后改变主意了？** 在首次付款后 30 天内取消，我们将退还未使用时间的费用。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**您的完整订阅开始后…** 您仍可在 30 天内取消，并获得按比例退款。"
+        "**您的完整订阅开始后...** 您仍可在 30 天内取消，并获得按比例退款。"
       ],
       "Add a payment method": [
         "添加支付方式"
@@ -13930,6 +13938,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "您可以使用 ${ planTitle } 直到试用期结束，并且不会向您收费。"
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "您的 ${ planTitle } 试用将于 ${ boldEndDate } 结束。"
       ],
       "Your free trial has started": [
         "您的免费试用已开始"
@@ -14456,7 +14467,7 @@
         "您先前套餐订阅未使用部分的抵扣金额"
       ],
       "Credits will be added to your balance": [
-        "抵扣金将添加到您的余额"
+        "积分将添加到您的余额"
       ]
     },
     "Payments.InfoBanner": {
@@ -14980,7 +14991,7 @@
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
       "Earn up to ${ maxRewardAmount } in credit. You’ll get ${ referrerRewardAmount } when the person you invite subscribes to a ${ BRAND_NAME } plan.": [
-        "最高可赚取 ${ maxRewardAmount } 抵扣金。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
+        "最高可赚取 ${ maxRewardAmount } 积分。您邀请的好友订阅 ${ BRAND_NAME } 套餐后，您将获得 ${ referrerRewardAmount }。"
       ],
       "Enjoy **${ planTitle }** for free until **${ textDate }**.": [
         "免费享受 **${ planTitle }** 直至 **${ textDate }**。"
@@ -14992,7 +15003,7 @@
         "好友已订阅"
       ],
       "Invite friends. Get credits.": [
-        "邀请朋友，获取抵扣金。"
+        "邀请朋友，获取积分。"
       ],
       "Invited friends": [
         "已邀请的朋友"
@@ -15010,10 +15021,10 @@
         "邀请好友"
       ],
       "Start earning credits": [
-        "开始赚取抵扣金"
+        "开始赚取积分"
       ],
       "You can get up to **${ maxRewardAmount }** in credit.": [
-        "您最高可获得 **${ maxRewardAmount }** 抵扣金！"
+        "您最高可获得 **${ maxRewardAmount }** 积分！"
       ],
       "You have **${ daysRemaining } day left** to explore all the powerful features that **${ planTitle }** has to offer.": [
         "您还有**${ daysRemaining }天**的时间，可以尽情探索**${ planTitle }**提供的所有强大功能。"
@@ -17234,7 +17245,7 @@
         "转发"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
-        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 抵扣金奖励"
+        "订阅 ${ planTitle } 可获得 **${ referralInfo.uiData.refereeRewardAmount }** 积分奖励"
       ],
       "Get full access to ${ CALENDAR_APP_NAME }": [
         "获取 ${ CALENDAR_APP_NAME } 的完整访问权限"
@@ -17357,7 +17368,7 @@
         "加载外链内容"
       ],
       "Loading...": [
-        "正在加载…"
+        "正在加载..."
       ],
       "Mailing list": [
         "邮件列表"
