@@ -104,32 +104,72 @@
                 window.location.href = buttonTarget;
             });
 
-            const maxCooldown = 300;
-            const cooldownDuration = 1000 * 60 * 60 * 2; // 2 hours
-            const retryCooldownList = [1, 2, 5, 10, 30, 60, 180, maxCooldown];
+            const cooldownsInSeconds = [1, 5, 10, 15, 30, 60];
+            const probeTimeoutInMs = 30_000;
+            const retryDurationInMs = 1000 * 60 * 60 * 2; // 2 hours
+            const openedAt = Date.now();
+
+            let retryUntil = openedAt + retryDurationInMs;
+            let probeCount = 0;
+            let activeRun;
+
+            /** @param {number[]} cooldowns */
+            const reloadOnceReachable = async (cooldowns) => {
+                activeRun?.abort();
+                activeRun = new AbortController();
+                const { signal } = activeRun;
+
+                for (let index = 0; ; index++) {
+                    if (Date.now() > retryUntil) {
+                        console.warn("Still unreachable, waiting for the network to come back online");
+                        return;
+                    }
+
+                    const currentCooldown = cooldowns[Math.min(index, cooldowns.length - 1)];
+                    const jitter = 0.8 + Math.random() * 0.4;
+                    const currentCooldownMS = currentCooldown * 1000 * jitter;
+
+                    await new Promise((resolve) => {
+                        setTimeout(resolve, currentCooldownMS);
+                    });
+
+                    if (signal.aborted) {
+                        return;
+                    }
+
+                    probeCount++;
+
+                    const response = await fetch(buttonTarget, {
+                        signal: AbortSignal.any([signal, AbortSignal.timeout(probeTimeoutInMs)]),
+                    }).catch(() => undefined);
+
+                    if (signal.aborted) {
+                        return;
+                    }
+                    if (response?.ok) {
+                        break;
+                    }
+                }
+
+                const elapsedSeconds = Math.round((Date.now() - openedAt) / 1000);
+
+                console.warn(`Connection restored after ${elapsedSeconds}s and ${probeCount} probes, reloading`);
+                buttonElement.click();
+
+                reloadOnceReachable([60]);
+            };
+
+            // The event may never fire, so the page also probes on its own.
+            window.addEventListener("online", () => {
+                console.warn("Network is back online, probing now");
+                retryUntil = Date.now() + retryDurationInMs;
+                reloadOnceReachable([0, ...cooldownsInSeconds]);
+            });
 
             buttonElement.style.display = "block";
             wrapperElement.removeAttribute("aria-hidden");
 
-            (async () => {
-                const firstCheckDatetime = Date.now();
-
-                while (true) {
-                    if (Date.now() - firstCheckDatetime > cooldownDuration) {
-                        return;
-                    }
-
-                    await new Promise((resolve) => {
-                        const cooldown = retryCooldownList.length ? retryCooldownList.shift() : maxCooldown;
-                        setTimeout(resolve, cooldown * 1000);
-                    });
-
-                    try {
-                        const response = await fetch(buttonTarget);
-                        if (response.ok) buttonElement.click();
-                    } catch {}
-                }
-            })();
+            reloadOnceReachable(cooldownsInSeconds);
         </script>
     </body>
 </html>

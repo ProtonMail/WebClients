@@ -1,6 +1,6 @@
 import { isCalendarCreateBookingURL, isHostAllowed, isMeet, isSameURL, isURLAllowed, trimLocalID } from "./urlTests";
 
-vi.mock("../config", () => {});
+vi.mock("../config", () => ({}));
 
 vi.mock("../../store/urlStore", () => ({
     getAppURL: () => ({
