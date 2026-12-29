@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import BasicModal from '@proton/components/components/modalTwo/BasicModal';
+import { BasicModal } from '@proton/atoms/Modal/BasicModal';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { ACCESS_LEVEL } from '@proton/shared/lib/interfaces/calendar/Link';
 

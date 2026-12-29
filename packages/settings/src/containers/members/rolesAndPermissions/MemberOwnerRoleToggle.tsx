@@ -9,9 +9,9 @@ import { canManageOwnerRole, hasUserSourcedOwnerRole } from '@proton/account/org
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { IcInfoCircleFilled } from '@proton/icons/icons/IcInfoCircleFilled';

@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 import { createContext, useContext, useMemo } from 'react';
 
 import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import AssistantIncompatibleBrowserModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleBrowserModal';
 import AssistantIncompatibleHardwareModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleHardwareModal';
 import useAssistantTelemetry from '@proton/components/hooks/assistant/useAssistantTelemetry';

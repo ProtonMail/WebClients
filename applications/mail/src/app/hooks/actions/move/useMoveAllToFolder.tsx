@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { getMessagesAuthorizedToMove } from '@proton/mail-message/helpers/message/messages';
 import { isCategoryLabel } from '@proton/mail/helpers/location';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';

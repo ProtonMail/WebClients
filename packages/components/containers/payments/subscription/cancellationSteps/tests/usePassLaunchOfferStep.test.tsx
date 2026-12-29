@@ -1,13 +1,13 @@
 import { useSubscription } from '@proton/account/subscription/hooks';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import { usePassLaunchOfferStep } from '../usePassLaunchOfferStep';
 
 vi.mock('@proton/account/subscription/hooks');
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModalTwo');
 
 const mockShowModal = vi.fn();
 const mailSubscription = { ...buildSubscription(PLANS.MAIL), ID: 'sub-mail' };

@@ -1,6 +1,6 @@
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
 import { CancelSubscriptionModal } from '../cancelSubscription/CancelSubscriptionModal';
 import type { CancelSubscriptionResult } from '../cancelSubscription/types';
 import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig } from './types';

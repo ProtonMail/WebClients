@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useContacts } from '@proton/mail/store/contacts/hooks';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';

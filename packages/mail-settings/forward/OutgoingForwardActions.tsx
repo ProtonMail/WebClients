@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';

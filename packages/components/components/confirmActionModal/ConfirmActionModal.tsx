@@ -10,10 +10,9 @@ import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalConten
 import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { KeyboardKey } from '@proton/shared/lib/interfaces/Hotkeys';
-
-import { useModalTwoStatic } from '../modalTwo/useModalTwo';
 
 export interface ConfirmActionModalProps {
     message: string | ReactNode;

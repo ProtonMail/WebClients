@@ -1,4 +1,5 @@
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+
 import CancelSubscriptionViaSupportModal from '../cancelSubscriptionViaSupport/CancelSubscriptionViaSupportModal';
 import type { CancellationStep, CancellationStepConfig } from './types';
 

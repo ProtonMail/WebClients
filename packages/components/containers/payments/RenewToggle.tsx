@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Autopay } from '@proton/payments/core/constants';
 
-import { useModalTwo } from '../../components/modalTwo/useModalTwo';
 import Prompt from '../../components/prompt/Prompt';
 
 type DisableRenewModalPromiseProps = { onResolve: (result: boolean) => void; onReject: () => void };

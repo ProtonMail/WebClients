@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import useIsMounted from '@proton/hooks/useIsMounted';
 
 import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';

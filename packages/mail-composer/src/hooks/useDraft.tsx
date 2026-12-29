@@ -5,7 +5,7 @@ import { useGetUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useCache } from '@proton/app-context/useCache';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { MESSAGE_ACTIONS } from '@proton/mail-message/constants';
 import { cloneDraft, createNewDraft } from '@proton/mail-message/helpers/message/messageDraft';
 import { findSender } from '@proton/mail-message/helpers/message/messageRecipients';

@@ -1,5 +1,5 @@
 import { useApi } from '@proton/app-context/useApi';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
 import type { Download } from '@proton/mail-message/helpers/attachment/attachmentDownloader';
 import { generateDownload } from '@proton/mail-message/helpers/attachment/attachmentDownloader';

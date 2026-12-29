@@ -1,5 +1,6 @@
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import { getShortPlan } from '@proton/payments-hooks/features/plan';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import type { PLANS } from '@proton/payments/core/constants';
@@ -8,7 +9,6 @@ import { getPlan, getRenewalTime } from '@proton/payments/core/subscription/help
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
-import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
 import type { HighlightPlanDowngradeModalOwnProps } from '../HighlightPlanDowngradeModal';
 import HighlightPlanDowngradeModal, { planSupportsCancellationDowngradeModal } from '../HighlightPlanDowngradeModal';
 import type { SubscriptionCancellationStepConfig } from './types';

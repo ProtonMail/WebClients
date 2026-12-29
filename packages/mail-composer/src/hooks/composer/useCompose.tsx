@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useHandler } from '@proton/hooks/useHandler';
 import type { MESSAGE_ACTIONS } from '@proton/mail-message/constants';

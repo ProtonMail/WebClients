@@ -1,16 +1,16 @@
 import { useUser } from '@proton/account/user/hooks';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { FeedbackDowngradeData } from '@proton/payments/core/api/api';
 import { PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import type { FeedbackDowngradeFormData, FeedbackDowngradeResult } from '../../content/interface';
 import { useFeedbackStep } from '../useFeedbackStep';
 import type { FeedbackStepResult } from '../useFeedbackStep';
 
 vi.mock('@proton/account/user/hooks');
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModalTwo');
 
 const mockSendFeedbackModalCancelReport = vi.fn();
 const mockSendFeedbackModalSubmitReport = vi.fn();

@@ -1,7 +1,7 @@
 import type { MouseEvent, MutableRefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { useContactModals } from '@proton/contacts/hooks/useContactModals';
 import ContactSelectorModal from '@proton/contacts/selector/ContactSelectorModal';
 import useToggle from '@proton/hooks/useToggle';

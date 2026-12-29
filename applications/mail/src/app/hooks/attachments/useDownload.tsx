@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import type { Download } from '@proton/mail-message/helpers/attachment/attachmentDownloader';

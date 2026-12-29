@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 
-import { useModalTwoStatic } from '../../../components/modalTwo/useModalTwo';
 import Prompt from '../../../components/prompt/Prompt';
 
 interface Props {

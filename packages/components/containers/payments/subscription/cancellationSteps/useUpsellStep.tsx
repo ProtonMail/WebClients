@@ -1,4 +1,5 @@
-import { useModalTwo } from '../../../../components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
+
 import UpsellModal from '../UpsellModal';
 
 export const useUpsellStep = () => {

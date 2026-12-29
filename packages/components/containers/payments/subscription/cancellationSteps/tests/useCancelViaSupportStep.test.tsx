@@ -1,8 +1,9 @@
-import { useModalTwoPromise } from '../../../../../components/modalTwo/useModalTwo';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
+
 import { componentsHookRenderer } from '../../../../contacts/tests/vitest/render';
 import { useCancelViaSupportStep } from '../useCancelViaSupportStep';
 
-vi.mock('../../../../../components/modalTwo/useModalTwo');
+vi.mock('@proton/atoms/Modal/useModalTwo');
 
 const mockShowModal = vi.fn();
 

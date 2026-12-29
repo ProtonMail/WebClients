@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import { APPS } from '@proton/shared/lib/constants';
 
 import { ApiSyncState } from '../api/api.interface';

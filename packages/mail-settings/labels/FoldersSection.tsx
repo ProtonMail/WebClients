@@ -10,8 +10,8 @@ import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/Dashboa
 import { Info } from '@proton/atoms/Info/Info';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import MailUpsellButton from '@proton/components/components/upsell/MailUpsellButton';
 import LabelsUpsellModal from '@proton/components/components/upsell/modals/LabelsUpsellModal';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';

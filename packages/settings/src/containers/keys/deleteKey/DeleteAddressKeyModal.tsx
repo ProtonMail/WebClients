@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { deleteAddressKeyAction } from '@proton/account/addressKeys/deleteAddressKeyAction';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { PromptProps } from '@proton/components/components/prompt/Prompt';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

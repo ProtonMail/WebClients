@@ -12,7 +12,7 @@ import {
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
 import useLoading from '@proton/hooks/useLoading';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';

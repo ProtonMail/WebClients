@@ -11,7 +11,7 @@ import { HotkeySelectAllMoveModal } from './HotkeySelectAllMoveModal';
 
 // The action hooks keep the real modal state hooks (useModalTwoStatic / useModalState) and only swap the modal content
 vi.mock('../../hooks/actions/markAs/useMarkAs', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalTwoStatic } = await import('@proton/atoms/Modal/useModalTwo');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         useMarkAs: () => {
@@ -21,7 +21,7 @@ vi.mock('../../hooks/actions/markAs/useMarkAs', async () => {
     };
 });
 vi.mock('../../hooks/actions/move/useMoveAllToFolder', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalTwoStatic } = await import('@proton/atoms/Modal/useModalTwo');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         useMoveAllToFolder: () => {
@@ -31,7 +31,7 @@ vi.mock('../../hooks/actions/move/useMoveAllToFolder', async () => {
     };
 });
 vi.mock('../../hooks/actions/delete/usePermanentDeleteAll', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalTwoStatic } = await import('@proton/atoms/Modal/useModalTwo');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         usePermanentDeleteAll: () => {
@@ -41,7 +41,7 @@ vi.mock('../../hooks/actions/delete/usePermanentDeleteAll', async () => {
     };
 });
 vi.mock('../../hooks/actions/delete/usePermanentDeleteSelection', async () => {
-    const { useModalTwoStatic } = await import('@proton/components/components/modalTwo/useModalTwo');
+    const { useModalTwoStatic } = await import('@proton/atoms/Modal/useModalTwo');
     const { StubModal } = await import('./stubModal.testutil');
     return {
         usePermanentDeleteSelection: () => {

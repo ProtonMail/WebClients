@@ -10,6 +10,7 @@ import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldSta
 import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -18,7 +19,6 @@ import b2bBuildings from '@proton/styles/assets/img/onboarding/b2b/img-b2b-build
 
 import AuthModal from '../../../../containers/password/AuthModal';
 import type { AuthModalResult } from '../../../../containers/password/interface';
-import { useModalTwoPromise } from '../../../modalTwo/useModalTwo';
 
 interface Props {
     onNextStep: () => void;

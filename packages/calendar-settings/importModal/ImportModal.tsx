@@ -8,6 +8,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { BasicModal } from '@proton/atoms/Modal/BasicModal';
 import { getProbablyActiveCalendars, getWritableCalendars } from '@proton/calendar/calendar';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
@@ -26,7 +27,6 @@ import {
 import type { ImportCalendarModel, ImportedEvent } from '@proton/calendar/interfaces/Import';
 import { IMPORT_STEPS } from '@proton/calendar/interfaces/Import';
 import { getMemberAndAddress } from '@proton/calendar/members';
-import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { updateMember } from '@proton/shared/lib/api/calendars';
 import { ICAL_METHOD, IMPORT_ERROR_TYPE, MAX_IMPORT_FILE_SIZE } from '@proton/shared/lib/calendar/constants';

@@ -9,12 +9,11 @@ import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalConten
 import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { APPS } from '@proton/shared/lib/constants';
-
-import { useModalTwoPromise } from '../../../components/modalTwo/useModalTwo';
 
 const getVisionaryWarningTitle = () => {
     return c('Payments.ModificationWarning').t`Your plan includes this feature already.`;

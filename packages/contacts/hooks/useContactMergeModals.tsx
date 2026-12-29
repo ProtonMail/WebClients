@@ -1,4 +1,4 @@
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 
 import ContactMergeDetailsModal from '../merge/ContactMergeDetailsModal';
 import type { ContactMergeProps } from '../merge/ContactMergeModal';

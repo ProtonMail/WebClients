@@ -13,6 +13,7 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalTwoPromiseHandlers } from '@proton/atoms/Modal/useModalTwo';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
@@ -26,7 +27,6 @@ import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 import shuffle from '@proton/utils/shuffle';
 
-import type { ModalTwoPromiseHandlers } from '../../../../components/modalTwo/useModalTwo';
 import { getCharacterCountText } from '../../../../helpers/getCharacterCountText';
 import { useFeedbackFirstEligibility } from '../cancellationFlowFeedbackFirst/hooks/useFeedbackFirstEligibility';
 import type { FeedbackDowngradeFormData, FeedbackDowngradeResult, KeepSubscription } from './interface';

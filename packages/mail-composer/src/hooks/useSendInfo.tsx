@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useKTActivation } from '@proton/account/kt/hooks';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo } from '@proton/atoms/Modal/useModalTwo';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import { getAddressFromEmail } from '@proton/mail-message/helpers/addresses';

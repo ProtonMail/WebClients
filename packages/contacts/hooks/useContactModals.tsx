@@ -1,4 +1,4 @@
-import { useModalTwo, useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalTwo, useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import type { ContactGroupLimitReachedProps } from '@proton/shared/lib/contacts/helpers/contactGroup';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import noop from '@proton/utils/noop';
