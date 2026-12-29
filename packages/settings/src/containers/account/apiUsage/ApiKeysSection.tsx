@@ -140,7 +140,7 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
                 subtitle={getIntro(app)}
                 cta={
                     canCreate && (
-                        <Button color="norm" className="shrink-0" onClick={() => setCreateModalOpen(true)}>
+                        <Button color="norm" onClick={() => setCreateModalOpen(true)}>
                             {c('Action').t`Create API key`}
                         </Button>
                     )

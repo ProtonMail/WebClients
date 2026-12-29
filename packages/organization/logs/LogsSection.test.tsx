@@ -138,13 +138,29 @@ describe('LogsSection', () => {
         expect(screen.getByRole('button', { name: 'Export' })).toBeInTheDocument();
     });
 
-    it('puts the title, actions and pagination above the logs card, as on Session management', async () => {
+    it('puts the title and actions above the logs card, as on Session management', async () => {
         setup();
 
         const card = (await screen.findByTestId('logs-list')).parentElement as HTMLElement;
         expect(within(card).queryByRole('heading', { name: 'Security logs' })).not.toBeInTheDocument();
         expect(within(card).queryByRole('button', { name: 'Reload' })).not.toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Security logs' })).toBeInTheDocument();
+    });
+
+    it('shows the pagination at the bottom of the logs card when there is more than one page', async () => {
+        setup({ logs: Array.from({ length: 11 }, () => log) });
+
+        const card = (await screen.findByTestId('logs-list')).parentElement as HTMLElement;
+        expect(within(card).getByRole('button', { name: 'Next' })).toBeInTheDocument();
+        expect(within(card).getByRole('button', { name: 'Previous' })).toBeInTheDocument();
+    });
+
+    it('has no pagination when there is only one page', async () => {
+        setup({ logs: Array.from({ length: 10 }, () => log) });
+
+        await screen.findByText('10 logs');
+        expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Previous' })).not.toBeInTheDocument();
     });
 
     it('loads the organization, and shows the logs as loading until its log policy is known', async () => {
