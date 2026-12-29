@@ -1008,7 +1008,7 @@
         "El protocolo DKIM ${ WIKIPEDIA_LINK_DKIM } es un método de autenticación de correo electrónico diseñado para evitar la suplantación de identidad. Se recomienda encarecidamente configurar DKIM para reducir las posibilidades de que tus correos electrónicos terminen en la carpeta de spam del destinatario."
       ],
       "DMARC ${ WIKIPEDIA_LINK_DMARC } is designed to protect the domain from unauthorized use, commonly known as email spoofing. Built around SPF and DKIM, a DMARC policy tells the receiving mail server what to do if neither of those authentication methods passes.": [
-        "La política DMARC ${ WIKIPEDIA_LINK_DMARC } está diseñada para proteger el dominio de usos no autorizados, comúnmente conocidos como suplantación de identidad de correo electrónico. Desarrollada en torno a SPF y DKIM, una política DMARC le indica al servidor de correo receptor qué hacer si ninguno de esos métodos de autenticación es válido."
+        "La política DMARC ${ WIKIPEDIA_LINK_DMARC } está diseñada para proteger el dominio de usos no autorizados, comúnmente conocidos como suplantación de identidad (spoofing). Desarrollada en torno a SPF y DKIM, una política DMARC le indica al servidor de correo receptor qué hacer si ninguno de esos métodos de autenticación es válido."
       ],
       "Get notified if your email, password or other personal data was leaked.": [
         "Recibe notificaciones si se han filtrado el correo electrónico, la contraseña u otro dato personal."
@@ -2002,7 +2002,7 @@
         "${ PASS_APP_NAME } generará una dirección de reenvío (también denominada alias inverso) que puedes copiar al portapapeles."
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
-        "${ PASS_APP_NAME } solo importará inicios de sesión, notas, tarjetas de débito o crédito e identidades."
+        "${ PASS_APP_NAME } solo importará inicios de sesión, notas, tarjetas de crédito e identidades."
       ],
       "${ PASS_APP_NAME } will prompt you as soon as generated passwords are autofilled.": [
         "${ PASS_APP_NAME } te avisará tan pronto como las contraseñas generadas se rellenen automáticamente."
@@ -2716,7 +2716,7 @@
         "No se han detectado vulneraciones."
       ],
       "No credit cards found": [
-        "No se han encontrado tarjetas de débito o crédito."
+        "No se han encontrado tarjetas de crédito."
       ],
       "No identity item found": [
         "No se ha encontrado ningún elemento de identidad."
@@ -3454,7 +3454,7 @@
         "Has alcanzado el límite de alias que puedes crear. Crea alias ilimitados al mejorar tu suscripción."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
-        "Has alcanzado el límite de tarjetas de débito o crédito que puedes crear. Crea un número ilimitado de tarjetas de débito o crédito al mejorar tu suscripción."
+        "Has alcanzado el límite de tarjetas de crédito que puedes crear. Crea un número ilimitado de tarjetas de crédito al mejorar tu suscripción."
       ],
       "You have reached the limit of vaults you can create.": [
         "Has alcanzado el límite de cajas fuertes que puedes crear."
@@ -3502,7 +3502,7 @@
         "Ya no tendrás acceso a compartir, 2FA y otras funciones avanzadas en ${ PASS_APP_NAME }"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Ya no tendrás acceso a la compartición, 2FA, tarjetas de débito o crédito y otras funciones avanzadas en ${ PASS_APP_NAME }."
+        "Ya no tendrás acceso a la compartición, 2FA, tarjetas de crédito y otras funciones avanzadas en ${ PASS_APP_NAME }."
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "Utilizarás este PIN para desbloquear ${ PASS_APP_NAME } cuando se bloquee automáticamente tras un periodo de inactividad."
@@ -4702,7 +4702,7 @@
         "Desbloquear con:"
       ],
       "Unnamed Credit Card": [
-        "Tarjeta de débito o crédito sin nombre"
+        "Tarjeta de crédito sin nombre"
       ],
       "Unnamed custom item": [
         "Elemento personalizado sin nombre"
