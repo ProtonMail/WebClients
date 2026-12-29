@@ -29,6 +29,8 @@ export interface TaskContext {
     readonly enqueueDelayed: (task: BaseTask, delayMs: number) => void;
     /** Request a broadcast of per-populator progress snapshots (throttled by the queue). */
     readonly notifyIndexingProgress: () => void;
+    // A committed event batch can change matches without changing progress totals.
+    readonly notifyIncrementalUpdate: () => void;
     /**
      * Index populators currently registered in the IndexerTaskQueue.
      */

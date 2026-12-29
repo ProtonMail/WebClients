@@ -37,6 +37,7 @@ export type IndexerState = {
     isSearchable: boolean;
     permanentError: PermanentErrorKind | null;
     indexPopulatorStatuses: IndexPopulatorStatus[];
+    incrementalUpdateCount: number;
     isIndexPartial: boolean;
 };
 
@@ -45,6 +46,7 @@ export const DEFAULT_INDEXER_STATE: IndexerState = {
     isSearchable: false,
     permanentError: null,
     indexPopulatorStatuses: [],
+    incrementalUpdateCount: 0,
     isIndexPartial: false,
 };
 
@@ -89,6 +91,7 @@ export class IndexerTaskQueue {
         isSearchable: false,
         permanentError: null,
         indexPopulatorStatuses: [],
+        incrementalUpdateCount: 0,
         isIndexPartial: false,
     };
     private stateListeners = new Set<IndexerStateListener>();
@@ -183,7 +186,8 @@ export class IndexerTaskQueue {
     }
 
     private async refreshIndexPopulatorStatuses(): Promise<void> {
-        this.state = { ...this.state, ...(await this.buildStatusFields()) };
+        const statusFields = await this.buildStatusFields();
+        this.state = { ...this.state, ...statusFields };
         this.stateListeners.forEach((cb) => cb(this.state));
     }
 
@@ -362,6 +366,10 @@ export class IndexerTaskQueue {
                 this.pendingTimeouts.add(timeout);
             },
             notifyIndexingProgress: () => this.notifyIndexingProgress(),
+            notifyIncrementalUpdate: () => {
+                this.state = { ...this.state, incrementalUpdateCount: this.state.incrementalUpdateCount + 1 };
+                this.notifyIndexingProgress();
+            },
             activeIndexPopulators: [...this.populators.values()],
             getIndexPopulator: (uid: string) => this.populators.get(uid),
         };

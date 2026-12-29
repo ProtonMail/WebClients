@@ -20,7 +20,7 @@ export const useSearchViewModel = (): SearchViewModelAdapter => {
     const abortControllerRef = useRef<AbortController | null>(null);
 
     // Keep latest values in refs so doSearch stays stable and the search effect only re-runs on
-    // real triggers (query change, manual refresh, becoming ready) - not on every indexer state
+    // query changes, refreshes, committed updates or becoming ready - not on every indexer state
     // broadcast during re-indexing, which would clear + refetch results and make them blink.
     const searchModuleRef = useRef(searchModule);
     searchModuleRef.current = searchModule;
@@ -91,16 +91,14 @@ export const useSearchViewModel = (): SearchViewModelAdapter => {
 
     const isReady = searchModule.isAvailable && searchModule.isSearchable;
 
+    const incrementalUpdateCount = searchModule.isAvailable ? searchModule.incrementalUpdateCount : 0;
+
     useEffect(() => {
         if (!isReady) {
             return;
         }
         void doSearch();
-
-        // Triggers: query change, manual refresh, or the index becoming ready. We depend on the
-        // `isReady` boolean (not the searchModule object) so progress broadcasts during
-        // re-indexing don't refetch and blink the results.
-    }, [searchParams, refreshMarker, isReady, doSearch]);
+    }, [searchParams, refreshMarker, incrementalUpdateCount, isReady, doSearch]);
 
     const refresh = useCallback(() => {
         setRefreshMarker((prev) => prev + 1);

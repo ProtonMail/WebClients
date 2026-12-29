@@ -89,6 +89,7 @@ export class SearchModule {
         isSearchable: false,
         permanentError: null,
         indexPopulatorStatuses: [],
+        incrementalUpdateCount: 0,
         isIndexPartial: false,
         isPartialIndexNoticeDismissed: false,
     };
@@ -272,6 +273,7 @@ export class SearchModule {
             permanentError: null,
             isUserOptIn: false,
             indexPopulatorStatuses: [],
+            incrementalUpdateCount: 0,
             isIndexPartial: false,
         });
     }

@@ -50,6 +50,7 @@ export function makeTaskContext(overrides?: Partial<TaskContext>): TaskContext {
         enqueueOnce: vi.fn(),
         enqueueDelayed: vi.fn(),
         notifyIndexingProgress: vi.fn(),
+        notifyIncrementalUpdate: vi.fn(),
         activeIndexPopulators: [],
         getIndexPopulator: vi.fn().mockReturnValue(undefined),
         ...overrides,
