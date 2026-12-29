@@ -9,10 +9,10 @@ import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { addFilter, updateFilter } from '@proton/mail/store/filters/actions';
@@ -292,7 +292,7 @@ const FilterModal = ({ filter, onCloseCustomAction, ...rest }: Props) => {
 
     return (
         <>
-            <ModalTwo
+            <Modal
                 as={Form}
                 className="mail-filter-modal"
                 onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
@@ -301,8 +301,8 @@ const FilterModal = ({ filter, onCloseCustomAction, ...rest }: Props) => {
                 {...rest}
                 onClose={handleClose}
             >
-                <ModalTwoHeader title={title} closeButtonProps={{ disabled: loading }} />
-                <ModalTwoContent>
+                <ModalHeader title={title} closeButtonProps={{ disabled: loading }} />
+                <ModalContent>
                     <HeaderFilterModal
                         model={model}
                         errors={errors}
@@ -320,8 +320,8 @@ const FilterModal = ({ filter, onCloseCustomAction, ...rest }: Props) => {
                             </Checkbox>
                         </div>
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <FooterFilterModal
                         model={model}
                         errors={errors}
@@ -329,8 +329,8 @@ const FilterModal = ({ filter, onCloseCustomAction, ...rest }: Props) => {
                         onClose={handleClose}
                         loading={loading}
                     />
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             <CloseFilterModal {...closeFilterModalProps} handleDiscard={handleCloseModal} />
         </>
     );

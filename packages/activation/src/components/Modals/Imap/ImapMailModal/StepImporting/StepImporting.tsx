@@ -3,10 +3,10 @@ import { useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 
 import { IA_PATHNAME_REGEX } from '../../../../../constants';
@@ -27,9 +27,9 @@ const StepImporting = () => {
     };
 
     return (
-        <ModalTwo onClose={handleClose} size="xlarge" open>
-            <ModalTwoHeader />
-            <ModalTwoContent>
+        <Modal onClose={handleClose} size="xlarge" open>
+            <ModalHeader />
+            <ModalContent>
                 <StepImportingContent
                     importedEmailAddress={mailImport?.email || ''}
                     isCurrentLocationImportPage={isCurrentLocationImportPage}
@@ -38,9 +38,9 @@ const StepImporting = () => {
                     }}
                     toEmail={mailImport?.fields?.importAddress.Email || ''}
                 />
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter className="justify-end">
+            <ModalFooter className="justify-end">
                 {!isCurrentLocationImportPage ? (
                     <Button
                         color="norm"
@@ -56,8 +56,8 @@ const StepImporting = () => {
                 <Button shape="outline" onClick={handleClose} data-testid="StepImport:closeButton">
                     {c('Action').t`Close`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

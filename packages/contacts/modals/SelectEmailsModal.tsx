@@ -10,10 +10,10 @@ import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import type { Contact, ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
@@ -126,9 +126,9 @@ const SelectEmailsModal = ({ contacts, groupIDs, onSubmit, onLock, onResolve, on
           );
 
     return (
-        <ModalTwo size="large" {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal size="large" {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {contactText}
                     <br />
@@ -158,12 +158,12 @@ const SelectEmailsModal = ({ contacts, groupIDs, onSubmit, onLock, onResolve, on
                             </Row>
                         );
                     })}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onReject}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" onClick={handleSubmit}>{c('Action').t`Apply`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

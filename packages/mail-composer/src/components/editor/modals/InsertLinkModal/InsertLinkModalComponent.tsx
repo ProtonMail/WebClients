@@ -9,10 +9,10 @@ import { Form } from '@proton/atoms/Form/Form';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { Row } from '@proton/atoms/Row/Row';
@@ -89,9 +89,9 @@ const InsertLinkModalComponent = ({
 
     return (
         <>
-            <ModalTwo as={Form} onSubmit={handleSubmit} size="large" {...modalStateProps}>
-                <ModalTwoHeader title={url ? c('Info').t`Edit link` : c('Info').t`Insert link`} />
-                <ModalTwoContent>
+            <Modal as={Form} onSubmit={handleSubmit} size="large" {...modalStateProps}>
+                <ModalHeader title={url ? c('Info').t`Edit link` : c('Info').t`Insert link`} />
+                <ModalContent>
                     <div ref={modalContentRef}>
                         <div className="mb-4">{c('Info')
                             .t`Please select the type of link you want to insert and fill in all the fields.`}</div>
@@ -166,16 +166,16 @@ const InsertLinkModalComponent = ({
                             </Row>
                         )}
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={modalStateProps.onClose} data-testid="insert-link:cancel">
                         {c('Action').t`Cancel`}
                     </Button>
                     <Button color="norm" type="submit" disabled={!canSubmit}>
                         {c('Action').t`Insert`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {linkModal}
         </>
     );

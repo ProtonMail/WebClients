@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 
@@ -144,9 +144,9 @@ const ScamCheckModal = ({ message, onReportPhishing, onClose, ...rest }: Props) 
     };
 
     return (
-        <ModalTwo size="medium" className="lumo-ui" onClose={handleClose} {...rest}>
+        <Modal size="medium" className="lumo-ui" onClose={handleClose} {...rest}>
             {renderScreen()}
-        </ModalTwo>
+        </Modal>
     );
 };
 

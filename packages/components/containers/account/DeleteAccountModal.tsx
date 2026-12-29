@@ -15,10 +15,10 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
@@ -293,7 +293,7 @@ const DeleteAccountModal = (props: Props) => {
                     }}
                 />
             )}
-            <ModalTwo
+            <Modal
                 as={Form}
                 onClose={hideHeader ? undefined : onClose}
                 disableCloseOnEscape={disableCloseOnEscape || loading}
@@ -301,9 +301,9 @@ const DeleteAccountModal = (props: Props) => {
                 onSubmit={loading ? noop : onSubmit}
                 {...rest}
             >
-                {!hideHeader && <ModalTwoHeader title={c('Title').t`Delete account`} subline={Email} />}
-                <ModalTwoContent>{content}</ModalTwoContent>
-                <ModalTwoFooter className="flex-column">
+                {!hideHeader && <ModalHeader title={c('Title').t`Delete account`} subline={Email} />}
+                <ModalContent>{content}</ModalContent>
+                <ModalFooter className="flex-column">
                     <div className="flex justify-space-between">{footer}</div>
 
                     <div className="flex justify-center">
@@ -320,8 +320,8 @@ const DeleteAccountModal = (props: Props) => {
                             />
                         </StepDots>
                     </div>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

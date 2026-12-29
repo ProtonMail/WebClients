@@ -1,10 +1,10 @@
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcDevices } from '@proton/icons/icons/IcDevices';
@@ -47,9 +47,9 @@ const PassSwitchToBasicConfirmModal = (modalProps: ModalStateProps) => {
     };
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoHeader title={c('pass_signup_2024: Title').t`Downgrade to ${passBasicPlanTitle}`} />
-            <ModalTwoContent>
+        <Modal {...modalProps}>
+            <ModalHeader title={c('pass_signup_2024: Title').t`Downgrade to ${passBasicPlanTitle}`} />
+            <ModalContent>
                 <p className="mt-0 mb-2">
                     {c('pass_signup_2024: Info')
                         .t`${passBasicPlanTitle} is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.`}
@@ -96,15 +96,15 @@ const PassSwitchToBasicConfirmModal = (modalProps: ModalStateProps) => {
                         {c('pass_signup_2024: Info').t`No ${DARK_WEB_MONITORING_NAME}`}
                     </StripedItem>
                 </StripedList>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column items-stretch gap-2">
+            </ModalContent>
+            <ModalFooter className="flex flex-column items-stretch gap-2">
                 <Button color="norm" onClick={handleConfirm} data-testid="confirm-switch-to-pass-basic">{c(
                     'pass_signup_2024: Action'
                 ).t`Confirm downgrade`}</Button>
                 <Button shape="ghost" color="norm" onClick={modalProps.onClose}>{c('pass_signup_2024: Action')
                     .t`Keep ${passBusinessPlanTitle}`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

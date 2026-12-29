@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
@@ -113,16 +113,16 @@ const InAppPurchaseModal = ({ subscriptions, ...rest }: InAppPurchaseModalProps)
     }
 
     return (
-        <ModalTwo size="large" {...rest}>
-            <ModalTwoHeader title={getTitle(storeSubscriptions)}></ModalTwoHeader>
-            <ModalTwoContent>
+        <Modal size="large" {...rest}>
+            <ModalHeader title={getTitle(storeSubscriptions)}></ModalHeader>
+            <ModalContent>
                 {storeSubscriptions.length > 1 ? (
                     <BothStoresText />
                 ) : (
                     <InAppText subscription={storeSubscriptions[0]} />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     className="mx-auto"
                     color="norm"
@@ -131,8 +131,8 @@ const InAppPurchaseModal = ({ subscriptions, ...rest }: InAppPurchaseModalProps)
                 >
                     {c('Subscription change warning').t`Got it`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

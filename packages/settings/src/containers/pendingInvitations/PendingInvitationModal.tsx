@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
@@ -54,12 +54,12 @@ const PendingInvitationModal = ({ invite, ...modalProps }: Props) => {
     );
 
     return (
-        <ModalTwo {...modalProps} size="large">
-            <ModalTwoHeader
+        <Modal {...modalProps} size="large">
+            <ModalHeader
                 // translator: Title of the modal to accept or reject an invitation to join a family plan, no period at the end of the sentence. Looks like: "You are invited to join Bernie's family"
                 title={c('familyOffer_2023:Family plan').t`You are invited to join ${invite.OrganizationName}`}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="bg-weak p-3 rounded flex gap-2 mb-4">
                     <div>{c('familyOffer_2023:Family plan').jt`Invited by: ${inviteEmail}`}</div>
                     {!!invite.MaxSpace && (
@@ -82,8 +82,8 @@ const PendingInvitationModal = ({ invite, ...modalProps }: Props) => {
                             .t`If you accept the invitation, we'll switch you from your current plan and credit your account with any remaining balance.`}</p>
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     loading={loadingReject}
                     disabled={loadingAccept}
@@ -100,8 +100,8 @@ const PendingInvitationModal = ({ invite, ...modalProps }: Props) => {
                         onClick={() => withLoadingAccept(handleAcceptInvitation())}
                     >{c('familyOffer_2023:Action').t`Switch plans`}</Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

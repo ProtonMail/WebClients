@@ -8,11 +8,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { SimpleEditorActions } from '@proton/components/containers/editor/SimpleEditorContext';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -48,7 +48,7 @@ const EditProfileModal = ({ address, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             {...rest}
             onClose={handleClose}
@@ -61,8 +61,8 @@ const EditProfileModal = ({ address, ...rest }: Props) => {
                 void withLoading(handleSubmit());
             }}
         >
-            <ModalTwoHeader title={c('Title').t`Edit profile`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Edit profile`} />
+            <ModalContent>
                 <InputField
                     id="displayName"
                     autoFocus
@@ -76,16 +76,16 @@ const EditProfileModal = ({ address, ...rest }: Props) => {
                     'Label'
                 ).t`Signature`}</label>
                 <SimpleEditor onReady={handleReady} onChange={setSignature} mailSettings={mailSettings} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleClose} disabled={submitting}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" loading={submitting} color="norm">
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

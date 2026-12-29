@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
@@ -95,8 +95,8 @@ const ProtectInboxModal = (props: ModalStateProps) => {
     };
 
     return (
-        <ModalTwo {...props} size="small" onClose={handleClose}>
-            <ModalTwoHeader />
+        <Modal {...props} size="small" onClose={handleClose}>
+            <ModalHeader />
             <ModalContent>
                 <ProtectInboxStep {...protectedItems[step]} />
 
@@ -124,7 +124,7 @@ const ProtectInboxModal = (props: ModalStateProps) => {
                     </StepDots>
                 </div>
             </ModalContent>
-        </ModalTwo>
+        </Modal>
     );
 };
 

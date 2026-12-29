@@ -4,7 +4,7 @@ import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
@@ -107,7 +107,7 @@ const ContactGroupDetailsModal = ({
     };
 
     return (
-        <ModalTwo size="large" className="contacts-modal" {...rest}>
+        <Modal size="large" className="contacts-modal" {...rest}>
             <ModalHeader
                 title={
                     <div className="flex flex-nowrap items-center gap-2">
@@ -201,7 +201,7 @@ const ContactGroupDetailsModal = ({
                     </Button>
                 )}
             </ModalFooter>
-        </ModalTwo>
+        </Modal>
     );
 };
 

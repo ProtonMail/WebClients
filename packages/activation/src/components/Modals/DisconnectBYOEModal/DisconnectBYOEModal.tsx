@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
@@ -24,13 +24,13 @@ const DisconnectBYOEModal = ({ address, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo size="small" {...rest}>
+        <Modal size="small" {...rest}>
             {skipDisable ? (
-                <ModalTwoHeader title={c('Title').t`Are you sure you want to disconnect this address?`} />
+                <ModalHeader title={c('Title').t`Are you sure you want to disconnect this address?`} />
             ) : (
-                <ModalTwoHeader title={c('Title').t`Are you sure you want to disconnect and disable this address?`} />
+                <ModalHeader title={c('Title').t`Are you sure you want to disconnect and disable this address?`} />
             )}
-            <ModalTwoContent>
+            <ModalContent>
                 {skipDisable ? (
                     <div>{c('Description')
                         .t`Once disconnected, you will no longer be able to send or receive emails as ${address.Email} in ${BRAND_NAME}. Emails sent to this address will still arrive in Gmail, but not in ${MAIL_APP_NAME}.`}</div>
@@ -41,8 +41,8 @@ const DisconnectBYOEModal = ({ address, ...rest }: Props) => {
                 <div>{c('Description')
                     .t`Note that emails sent to this address, even from other ${BRAND_NAME} addresses, will no longer be end-to-end encrypted.`}</div>
                 <div>{c('Description').t`You can reconnect this address at any time.`}</div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button className="w-full" onClick={rest.onClose} disabled={isDisconnecting}>{c('Action')
                     .t`Cancel`}</Button>
                 <Button
@@ -53,8 +53,8 @@ const DisconnectBYOEModal = ({ address, ...rest }: Props) => {
                 >
                     {c('Action').t`Disconnect`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -7,10 +7,10 @@ import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useContact } from '@proton/mail/store/contacts/contactHooks';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import { toMap } from '@proton/shared/lib/helpers/object';
@@ -44,9 +44,9 @@ const ContactMergeDetailsModal = ({ contactID, ...rest }: Props) => {
     }
 
     return (
-        <ModalTwo size="large" className="contacts-modal" {...rest}>
-            <ModalTwoHeader title={c('Title').t`Contact Details`} />
-            <ModalTwoContent>
+        <Modal size="large" className="contacts-modal" {...rest}>
+            <ModalHeader title={c('Title').t`Contact Details`} />
+            <ModalContent>
                 {isLoading || loadingContactEmails || loadingAddresses || loadingContactGroups ? (
                     <Loader />
                 ) : (
@@ -68,11 +68,11 @@ const ContactMergeDetailsModal = ({ contactID, ...rest }: Props) => {
                         onDecryptionError={noop}
                     />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" className="ml-auto" onClick={rest.onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

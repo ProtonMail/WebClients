@@ -16,10 +16,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -79,9 +79,9 @@ const ActivatePasswordlessOrganizationKey = ({ onResetKeys, ...rest }: Props) =>
     const handleClose = loading ? noop : rest.onClose;
 
     return (
-        <ModalTwo open {...rest} onClose={handleClose}>
-            <ModalTwoHeader title={c('Title').t`Activate organization key`} {...rest} />
-            <ModalTwoContent>
+        <Modal open {...rest} onClose={handleClose}>
+            <ModalHeader title={c('Title').t`Activate organization key`} {...rest} />
+            <ModalContent>
                 {(() => {
                     if (payload === null || loadingInit) {
                         return (
@@ -137,8 +137,8 @@ const ActivatePasswordlessOrganizationKey = ({ onResetKeys, ...rest }: Props) =>
                         </>
                     );
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {payload === null || payload.state === 'verified' ? (
                     <>
                         <Button disabled={loading} onClick={handleClose}>
@@ -162,8 +162,8 @@ const ActivatePasswordlessOrganizationKey = ({ onResetKeys, ...rest }: Props) =>
                         </Button>
                     </>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

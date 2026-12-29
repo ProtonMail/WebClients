@@ -12,10 +12,10 @@ import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -52,7 +52,7 @@ export const EditOutgoingEmergencyContactModal = ({ value, ...rest }: EditOutgoi
     );
 
     return (
-        <ModalTwo
+        <Modal
             {...rest}
             size="small"
             as="form"
@@ -80,8 +80,8 @@ export const EditOutgoingEmergencyContactModal = ({ value, ...rest }: EditOutgoi
                 );
             }}
         >
-            <ModalTwoHeader title={c('emergency_access').t`Change access wait time`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('emergency_access').t`Change access wait time`} />
+            <ModalContent>
                 <div className="mb-6">
                     {c('emergency_access')
                         .jt`Change the time that ${user} will have to wait before automatically giving them access.`}
@@ -101,11 +101,11 @@ export const EditOutgoingEmergencyContactModal = ({ value, ...rest }: EditOutgoi
                         ))}
                     </InputField>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" loading={loading} type="submit">{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -6,10 +6,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { getReactivateSubscriptionAction } from '@proton/payments-hooks/subscription/helpers/subscriptionExpires';
@@ -298,15 +298,15 @@ interface ReferralTrialInfoModalProps {
 export const ReferralTrialInfoModal = ({ modalProps }: ReferralTrialInfoModalProps) => {
     return (
         <>
-            <ModalTwo {...modalProps}>
-                <ModalTwoHeader title={<ReferralTrialInfoHeader />} />
-                <ModalTwoContent>
+            <Modal {...modalProps}>
+                <ModalHeader title={<ReferralTrialInfoHeader />} />
+                <ModalContent>
                     <ReferralTrialInfoContent />
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <ReferralTrialInfoFooter modalProps={modalProps} />
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

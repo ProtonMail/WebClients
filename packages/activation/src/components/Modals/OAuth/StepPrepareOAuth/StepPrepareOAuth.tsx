@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { ImportType } from '../../../../interface';
 import StepProductsRowItem from '../StepProducts/StepProductsRowItem';
@@ -36,9 +36,9 @@ const StepPrepare = () => {
     } = useStepPrepare();
 
     return (
-        <ModalTwo size="xlarge" onClose={handleCancel} open>
-            <ModalTwoHeader title={c('Title').t`Customize and confirm`} />
-            <ModalTwoContent>
+        <Modal size="xlarge" onClose={handleCancel} open>
+            <ModalHeader title={c('Title').t`Customize and confirm`} />
+            <ModalContent>
                 <StepPrepareDescription />
 
                 <StepPrepareErrorBox errors={hasErrors} />
@@ -92,15 +92,15 @@ const StepPrepare = () => {
                         </StepProductsRowItem>
                     )}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button shape="outline" onClick={handleCancel}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" onClick={handleSubmit} disabled={hasErrors || allCheckboxUnselected}>{c('Action')
                     .t`Start import`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

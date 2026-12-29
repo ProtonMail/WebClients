@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 import './BYOEModalLayout.scss';
@@ -33,8 +33,8 @@ const BYOEModalLayout = ({
     ...rest
 }: Props) => {
     return (
-        <ModalTwo size="large" fullscreenOnMobile {...rest} className={clsx('byoe-modal-layout', className)}>
-            <ModalTwoHeader closeButtonProps={{ disabled: closeDisabled }} />
+        <Modal size="large" fullscreenOnMobile {...rest} className={clsx('byoe-modal-layout', className)}>
+            <ModalHeader closeButtonProps={{ disabled: closeDisabled }} />
             <div
                 className={
                     layout === 'split'
@@ -61,7 +61,7 @@ const BYOEModalLayout = ({
                     {right}
                 </div>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };
 

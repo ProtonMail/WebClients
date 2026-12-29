@@ -9,11 +9,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
@@ -61,13 +61,13 @@ const CopyPasswordModal = ({
     }, []);
 
     return (
-        <ModalTwo size="small" {...rest}>
-            <ModalTwoHeader title={c('Info').t`Your ${BRAND_NAME} password`} />
-            <ModalTwoContent>
+        <Modal size="small" {...rest}>
+            <ModalHeader title={c('Info').t`Your ${BRAND_NAME} password`} />
+            <ModalContent>
                 {children}
                 <div>{c('Info').t`Be sure to copy your password and store it somewhere safe.`}</div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     onClick={() => {
                         onEdit();
@@ -81,8 +81,8 @@ const CopyPasswordModal = ({
                         rest?.onClose?.();
                     }}
                 >{c('Action').t`Confirm`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

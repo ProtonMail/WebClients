@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
@@ -70,8 +70,8 @@ const StepSuccess = () => {
     );
 
     return (
-        <ModalTwo {...modalProps} size="xlarge">
-            <ModalTwoContent>
+        <Modal {...modalProps} size="xlarge">
+            <ModalContent>
                 <div className="text-center mb-8" data-testid="StepSuccess:Modal">
                     <img src={importStartedSvg} alt="" className="max-w-4/5" />
                     <h3 className="mb-4">{c('Info').t`Import in progress`}</h3>
@@ -92,12 +92,12 @@ const StepSuccess = () => {
                         )}
                     </section>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
             <StepSuccessFooterAction
                 handleModalDisplay={handleModalDisplay}
                 isCurrentLocationImportPage={isCurrentLocationImportPage}
             />
-        </ModalTwo>
+        </Modal>
     );
 };
 

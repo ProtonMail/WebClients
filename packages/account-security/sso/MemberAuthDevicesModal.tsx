@@ -8,10 +8,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Time } from '@proton/atoms/Time/Time';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useEffectOnce from '@proton/hooks/useEffectOnce';
@@ -108,15 +108,15 @@ const MemberAuthDevicesModal = ({ pendingMemberAuthDevice, ...rest }: Props) => 
                     setRejectModalOpen(false);
                 }}
             />
-            <ModalTwo {...rest} size="small">
-                <ModalTwoHeader
+            <Modal {...rest} size="small">
+                <ModalHeader
                     title={
                         isPasswordReset
                             ? c('member_password_reset').t`Approve password reset?`
                             : c('sso').t`Grant access to user?`
                     }
                 />
-                <ModalTwoContent>
+                <ModalContent>
                     <div className="mb-4">
                         {isPasswordReset
                             ? c('member_password_reset')
@@ -171,8 +171,8 @@ const MemberAuthDevicesModal = ({ pendingMemberAuthDevice, ...rest }: Props) => 
                             : c('sso')
                                   .t`This will sign the user out of their other devices and they will have to create a new backup password.`}
                     </Card>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button
                         onClick={() => {
                             setRejectModalOpen(true);
@@ -190,8 +190,8 @@ const MemberAuthDevicesModal = ({ pendingMemberAuthDevice, ...rest }: Props) => 
                     >
                         {isPasswordReset ? c('member_password_reset').t`Approve` : c('sso').t`Grant access`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

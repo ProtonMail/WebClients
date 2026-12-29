@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import useLoading from '@proton/hooks/useLoading';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, DRIVE_APP_NAME, MAIL_APP_NAME, PASS_APP_NAME, WALLET_APP_NAME } from '@proton/shared/lib/constants';
@@ -40,16 +40,16 @@ const PlanUnavailableModal = ({ app, onClose, onContinue, onSignOut, user, descr
     })();
 
     return (
-        <ModalTwo {...rest} disableCloseOnEscape={true} size="small">
-            <ModalTwoContent>
+        <Modal {...rest} disableCloseOnEscape={true} size="small">
+            <ModalContent>
                 <div className="text-center">
                     <div className="my-4 text-bold h3">{c('Payments').t`Offer unavailable`}</div>
                     <div className="mb-6 color-weak">
                         {description ?? c('Payments').t`Sorry, this offer is not available with your current plan.`}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     shape="ghost"
                     color="norm"
@@ -73,8 +73,8 @@ const PlanUnavailableModal = ({ app, onClose, onContinue, onSignOut, user, descr
                         ? c('pass_signup_2023: Action - open web app').t`Continue to ${appName}`
                         : c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

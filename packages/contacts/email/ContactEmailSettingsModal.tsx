@@ -16,10 +16,10 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
@@ -301,13 +301,13 @@ const ContactEmailSettingsModal = ({ contactID, vCardContact, emailProperty, ...
 
     return (
         // NB: actual modal size defined by custom CSS targeting `.contacts-modal`
-        <ModalTwo size="large" className="contacts-modal" {...rest}>
-            <ModalTwoHeader
+        <Modal size="large" className="contacts-modal" {...rest}>
+            <ModalHeader
                 title={c('Title').t`Edit email settings`}
                 titleClassName="text-ellipsis"
                 subline={emailAddress}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {!isMimeTypeFixed ? (
                     <Banner variant="info" className="mb-4">
                         {c('Info')
@@ -378,8 +378,8 @@ const ContactEmailSettingsModal = ({ contactID, vCardContact, emailProperty, ...
                         </CollapsibleContent>
                     </Collapsible>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -391,8 +391,8 @@ const ContactEmailSettingsModal = ({ contactID, vCardContact, emailProperty, ...
                 >
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

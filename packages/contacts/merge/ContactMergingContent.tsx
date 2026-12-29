@@ -6,9 +6,9 @@ import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import useLoading from '@proton/hooks/useLoading';
 import { addContacts, deleteContacts, getContact } from '@proton/shared/lib/api/contacts';
@@ -321,8 +321,8 @@ const ContactMergingContent = ({
 
     return (
         <>
-            <ModalTwoHeader title={isDeleteOnly ? c('Title').t`Deleting contacts` : c('Title').t`Merging contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={isDeleteOnly ? c('Title').t`Deleting contacts` : c('Title').t`Merging contacts`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {totalBeMerged > 0
                         ? c('Description')
@@ -339,8 +339,8 @@ const ContactMergingContent = ({
                     display={loading ? progressMessage : endMessage}
                     data-testid="merge-model:progress-merge-contacts"
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {!mergeFinished && <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>}
                 <Button
                     color="norm"
@@ -351,7 +351,7 @@ const ContactMergingContent = ({
                 >
                     {c('Action').t`Close`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

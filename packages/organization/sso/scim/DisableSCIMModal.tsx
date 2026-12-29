@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
@@ -21,9 +21,9 @@ const DisableSCIMModal = ({ onClose, onConfirm, ...props }: Props) => {
     const [loading, withLoading] = useLoading();
 
     return (
-        <ModalTwo {...props} onClose={onClose}>
-            <ModalTwoHeader title={c('scim: Title').t`Disable SCIM integration?`} {...props} />
-            <ModalTwoContent>
+        <Modal {...props} onClose={onClose}>
+            <ModalHeader title={c('scim: Title').t`Disable SCIM integration?`} {...props} />
+            <ModalContent>
                 <p>
                     <b>{c('scim: Info').t`This will delete your SCIM base URL and token.`}</b>
                 </p>
@@ -49,8 +49,8 @@ const DisableSCIMModal = ({ onClose, onConfirm, ...props }: Props) => {
                     {c('scim: Info')
                         .t`To re-enable syncing with your identity provider, you need to complete the SCIM integration again.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="danger"
@@ -61,8 +61,8 @@ const DisableSCIMModal = ({ onClose, onConfirm, ...props }: Props) => {
                 >
                     {c('scim: Action').t`Disable SCIM`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

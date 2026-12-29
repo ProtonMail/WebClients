@@ -8,10 +8,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Form } from '@proton/atoms/Form/Form';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
@@ -210,9 +210,9 @@ const ContactSelectorModal = ({ onResolve, onReject, inputValue, onGroupDetails,
               );
 
     return (
-        <ModalTwo size="large" as={Form} onSubmit={handleSubmit} data-testid="modal:contactlist" {...rest}>
-            <ModalTwoHeader title={c('Title').t`Insert contacts`} />
-            <ModalTwoContent>
+        <Modal size="large" as={Form} onSubmit={handleSubmit} data-testid="modal:contactlist" {...rest}>
+            <ModalHeader title={c('Title').t`Insert contacts`} />
+            <ModalContent>
                 {!contactEmails.length ? (
                     <ContactSelectorEmptyContacts onClose={rest.onClose} onEdit={onEdit} />
                 ) : (
@@ -284,8 +284,8 @@ const ContactSelectorModal = ({ onResolve, onReject, inputValue, onGroupDetails,
                         )}
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={rest.onClose} disabled={loading}>
                     {c('Action').t`Cancel`}
                 </Button>
@@ -300,8 +300,8 @@ const ContactSelectorModal = ({ onResolve, onReject, inputValue, onGroupDetails,
                         {actionText}
                     </Button>
                 ) : null}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

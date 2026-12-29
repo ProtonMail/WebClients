@@ -8,10 +8,10 @@ import type { EnrichedIncomingDelegatedAccess } from '@proton/account/delegatedA
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -33,9 +33,9 @@ export const RequestIncomingEmergencyContactModal = ({ value, ...rest }: Request
     const days = getDaysFromMilliseconds(value.parsedIncomingDelegatedAccess.accessibleTriggerDelayMs);
 
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoHeader />
-            <ModalTwoContent>
+        <Modal {...rest} size="small">
+            <ModalHeader />
+            <ModalContent>
                 <div className="mb-6 text-center">
                     <div className="mb-6">
                         <img src={shield} alt="" width={56} height={64} />
@@ -71,8 +71,8 @@ export const RequestIncomingEmergencyContactModal = ({ value, ...rest }: Request
                     }
                     return null;
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -96,7 +96,7 @@ export const RequestIncomingEmergencyContactModal = ({ value, ...rest }: Request
                         );
                     }}
                 >{c('Action').t`Continue`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

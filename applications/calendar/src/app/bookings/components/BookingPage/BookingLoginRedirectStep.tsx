@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { IcLock } from '@proton/icons/icons/IcLock';
 
 const BOOKING_LOGIN_REDIRECT_SECONDS = 5;
@@ -47,7 +47,7 @@ export const BookingLoginRedirectStep = ({
 
     return (
         <>
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="flex flex-column items-center text-center mt-8 pt-4">
                     <div
                         className="booking-login-icon flex items-center justify-center rounded-full mb-5"
@@ -70,8 +70,8 @@ export const BookingLoginRedirectStep = ({
                         <output className="block mt-3 text-sm color-weak">{countdown}</output>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="sm:flex *:min-size-auto flex-column sm:flex-row sm:gap-5">
+            </ModalContent>
+            <ModalFooter className="sm:flex *:min-size-auto flex-column sm:flex-row sm:gap-5">
                 <div className="flex-1">
                     <Button size="large" fullWidth className="text-semibold" onClick={onCancel} pill>{c('Action')
                         .t`Cancel`}</Button>
@@ -88,7 +88,7 @@ export const BookingLoginRedirectStep = ({
                         {c('Action').t`Log in now`}
                     </Button>
                 </div>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

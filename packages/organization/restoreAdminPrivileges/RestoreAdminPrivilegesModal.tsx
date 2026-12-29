@@ -10,9 +10,9 @@ import {
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
@@ -129,12 +129,12 @@ const InnerRestoreAdminPrivilegesModal = ({ onClose, ...rest }: ModalProps) => {
             case null:
                 return (
                     <>
-                        <ModalTwoHeader title={c('Title').t`Restore administrator privileges`} />
-                        <ModalTwoContent>
+                        <ModalHeader title={c('Title').t`Restore administrator privileges`} />
+                        <ModalContent>
                             <div className="text-center">
                                 <CircleLoader />
                             </div>
-                        </ModalTwoContent>
+                        </ModalContent>
                     </>
                 );
             case 'data-recovery':
@@ -199,7 +199,7 @@ const InnerRestoreAdminPrivilegesModal = ({ onClose, ...rest }: ModalProps) => {
     })();
 
     return (
-        <ModalTwo
+        <Modal
             open
             size={step !== null && smallSteps.includes(step) ? 'small' : 'medium'}
             disableCloseOnEscape={loading}
@@ -207,7 +207,7 @@ const InnerRestoreAdminPrivilegesModal = ({ onClose, ...rest }: ModalProps) => {
             onClose={loading ? noop : handleClose}
         >
             {content}
-        </ModalTwo>
+        </Modal>
     );
 };
 

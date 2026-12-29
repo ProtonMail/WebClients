@@ -7,9 +7,9 @@ import { useGetUserKeys } from '@proton/account/userKeys/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -121,8 +121,8 @@ const ContactImporting = ({ model, setModel, onClose }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Import contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Import contacts`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`Encrypting and importing contacts... This may take a few minutes. When the process is completed, you can close this modal.`}
@@ -134,13 +134,13 @@ const ContactImporting = ({ model, setModel, onClose }: Props) => {
                     max={totalToProcess}
                     loading
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" disabled type="submit">
                     {c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

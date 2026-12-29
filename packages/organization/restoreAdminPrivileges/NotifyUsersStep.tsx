@@ -7,9 +7,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 
 import { getEstimatedResetMinutes } from './helper';
@@ -31,8 +31,8 @@ const NotifyUsersStep = ({ nonPrivateMembers, onShowUsers, onReset, onClose }: P
 
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Ready to reset your organization key?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Ready to reset your organization key?`} />
+            <ModalContent>
                 <p className="mt-0">
                     {getBoldFormattedText(
                         c('organization key reset').ngettext(
@@ -64,13 +64,13 @@ const NotifyUsersStep = ({ nonPrivateMembers, onShowUsers, onReset, onClose }: P
                             .t`I've notified my users that they'll receive an unprivatization request.`}
                     </span>
                 </Checkbox>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" disabled={!notified} onClick={onReset}>
                     {c('organization key reset').t`Reset key`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

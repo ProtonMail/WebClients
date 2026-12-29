@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { Tab } from '@proton/atoms/Tabs/Tabs';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { LoggerLogsPanel } from '@proton/components/containers/logger/LoggerLogsPanel';
@@ -129,9 +129,9 @@ export const MailDebugModal = ({ ...rest }: Props) => {
     }
 
     return (
-        <ModalTwo {...rest} onClose={rest.onClose} size="large">
-            <ModalTwoHeader title={c('Label').t`Mail debugging information`} />
-            <ModalTwoContent className="h-custom flex flex-column flex-nowrap" style={{ '--h-custom': '30rem' }}>
+        <Modal {...rest} onClose={rest.onClose} size="large">
+            <ModalHeader title={c('Label').t`Mail debugging information`} />
+            <ModalContent className="h-custom flex flex-column flex-nowrap" style={{ '--h-custom': '30rem' }}>
                 <Tabs
                     tabs={tabs}
                     variant="modern"
@@ -140,10 +140,10 @@ export const MailDebugModal = ({ ...rest }: Props) => {
                     className="flex flex-column flex-nowrap flex-1 min-h-0"
                     contentClassName="flex-1 min-h-0 overflow-auto"
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>Close</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

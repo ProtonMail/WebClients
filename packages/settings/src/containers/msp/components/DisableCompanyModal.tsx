@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 interface Props {
     onConfirm: () => void;
@@ -13,9 +13,9 @@ interface Props {
 
 const DisableCompanyModal = ({ onConfirm, onClose }: Props) => {
     return (
-        <ModalTwo open onClose={onClose}>
-            <ModalTwoHeader title={c('Title').t`Disable company`} />
-            <ModalTwoContent>
+        <Modal open onClose={onClose}>
+            <ModalHeader title={c('Title').t`Disable company`} />
+            <ModalContent>
                 <div className="flex flex-column gap-4">
                     <p className="m-0">{c('Info').t`The company and all its members will lose access immediately.`}</p>
                     <div>
@@ -28,14 +28,14 @@ const DisableCompanyModal = ({ onConfirm, onClose }: Props) => {
                     </div>
                     <p className="m-0">{c('Info').t`You can enable this company again at any time.`}</p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" onClick={onConfirm}>
                     {c('Action').t`Disable`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

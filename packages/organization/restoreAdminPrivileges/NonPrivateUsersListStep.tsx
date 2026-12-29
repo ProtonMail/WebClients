@@ -2,9 +2,9 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import { IcSquares } from '@proton/icons/icons/IcSquares';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
@@ -28,8 +28,8 @@ const NonPrivateUsersListStep = ({ nonPrivateMembers, onBack }: Props) => {
 
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Non-private users`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Non-private users`} />
+            <ModalContent>
                 <p className="mt-0">
                     {c('organization key reset')
                         .t`To reset the organization key, the users will be converted to private, and will receive an email invitation to become non-private again.`}
@@ -38,8 +38,8 @@ const NonPrivateUsersListStep = ({ nonPrivateMembers, onBack }: Props) => {
                     {c('organization key reset').ngettext(msgid`User (${n})`, `Users (${n})`, n)}
                 </h3>
                 <MemberRowList members={nonPrivateMembers} withCopy />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onBack}>
                     <IcArrowLeft className="mr-2 shrink-0 align-text-bottom" />
                     {c('Action').t`Back`}
@@ -54,7 +54,7 @@ const NonPrivateUsersListStep = ({ nonPrivateMembers, onBack }: Props) => {
                     <IcSquares className="mr-2 shrink-0 align-text-bottom" />
                     {c('organization key reset').t`Copy email list`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

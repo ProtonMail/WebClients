@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { GroupWithContacts } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import type { RecipientGroup } from '@proton/mail-message/models/address';
@@ -38,9 +38,9 @@ const GroupModal = ({ recipientGroup, group, globalIcon, mapStatusIcons, onClose
     const title = `${recipientGroup?.group?.Name} (${contacts.length} ${members})`;
 
     return (
-        <ModalTwo onClose={onClose} {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal onClose={onClose} {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <ul className="unstyled">
                     {contacts.map((contact) => {
                         const id = `${uid}-${contact.ID}`;
@@ -61,11 +61,11 @@ const GroupModal = ({ recipientGroup, group, globalIcon, mapStatusIcons, onClose
                         );
                     })}
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

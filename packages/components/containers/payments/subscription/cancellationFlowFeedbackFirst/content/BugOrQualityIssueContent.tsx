@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import lifeRing from '@proton/styles/assets/img/illustrations/life-ring.svg';
 import stethoscope from '@proton/styles/assets/img/illustrations/stethoscope.svg';
@@ -35,8 +35,8 @@ export const BugOrQualityIssueContent = ({ onKeepPlan, onContinueCancelling }: P
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Get help with an issue`} titleClassName="text-4xl" />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Get help with an issue`} titleClassName="text-4xl" />
+            <ModalContent>
                 <p className="color-norm">
                     {c('Get help')
                         .t`Many issues can be resolved quickly with our help guides. If you need more support, our team is here to help.`}
@@ -57,15 +57,15 @@ export const BugOrQualityIssueContent = ({ onKeepPlan, onContinueCancelling }: P
                         );
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Get help').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Get help').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

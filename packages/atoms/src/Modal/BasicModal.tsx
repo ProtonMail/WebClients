@@ -3,10 +3,10 @@ import type { ElementType, ReactNode } from 'react';
 import type { PolymorphicPropsWithoutRef } from '@proton/react-polymorphic-types';
 
 import type { ModalOwnProps as MainModalOwnProps } from '../Modal/Modal';
-import { Modal as ModalTwo } from '../Modal/Modal';
-import { ModalContent as ModalTwoContent } from '../Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '../Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '../Modal/ModalHeader';
+import { Modal } from '../Modal/Modal';
+import { ModalContent } from '../Modal/ModalContent';
+import { ModalFooter } from '../Modal/ModalFooter';
+import { ModalHeader } from '../Modal/ModalHeader';
 import { useModalState } from '../Modal/useModalState';
 
 export interface BasicModalProps extends MainModalOwnProps {
@@ -34,10 +34,10 @@ export const BasicModal = <E extends ElementType>({
     const [modalProps] = useModalState({ open: isOpen, onClose, onExit });
 
     return (
-        <ModalTwo {...rest} {...modalProps}>
-            <ModalTwoHeader titleClassName={titleClassName} title={title} subline={subline} hasClose={hasClose} />
-            <ModalTwoContent>{children}</ModalTwoContent>
-            {footer && <ModalTwoFooter>{footer}</ModalTwoFooter>}
-        </ModalTwo>
+        <Modal {...rest} {...modalProps}>
+            <ModalHeader titleClassName={titleClassName} title={title} subline={subline} hasClose={hasClose} />
+            <ModalContent>{children}</ModalContent>
+            {footer && <ModalFooter>{footer}</ModalFooter>}
+        </Modal>
     );
 };

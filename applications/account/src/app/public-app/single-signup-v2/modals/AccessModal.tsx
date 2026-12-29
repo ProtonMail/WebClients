@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import useLoading from '@proton/hooks/useLoading';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -66,8 +66,8 @@ const AccessModal = ({ app = APPS.PROTONMAIL, onClose, onContinue, onSignOut, us
     };
 
     return (
-        <ModalTwo {...rest} disableCloseOnEscape={true} size="small">
-            <ModalTwoContent>
+        <Modal {...rest} disableCloseOnEscape={true} size="small">
+            <ModalContent>
                 <div className="text-center">
                     {svg && <img src={svg} alt="" className="mb-4 mt-4" />}
                     <div className="mb-4 text-bold h3">
@@ -78,8 +78,8 @@ const AccessModal = ({ app = APPS.PROTONMAIL, onClose, onContinue, onSignOut, us
                             .t`You already have access to premium ${appName} features — no need to purchase again.`}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     shape="ghost"
                     color="norm"
@@ -101,8 +101,8 @@ const AccessModal = ({ app = APPS.PROTONMAIL, onClose, onContinue, onSignOut, us
                 >
                     {c('pass_signup_2023: Action').t`Start using ${appName}`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

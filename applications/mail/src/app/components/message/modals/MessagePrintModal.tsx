@@ -6,10 +6,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 
 import { MailboxContainerContextProvider } from '../../../containers/mailbox/MailboxContainerProvider';
@@ -54,9 +54,9 @@ const MessagePrintModal = ({ labelID, message, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo className="print-modal" as={Form} onSubmit={handlePrint} {...rest} onClose={handleClose}>
-            <ModalTwoHeader title={c('Info').t`Print email`} />
-            <ModalTwoContent>
+        <Modal className="print-modal" as={Form} onSubmit={handlePrint} {...rest} onClose={handleClose}>
+            <ModalHeader title={c('Info').t`Print email`} />
+            <ModalContent>
                 <MailboxContainerContextProvider containerRef={null} isResizing={false}>
                     <MessageBody
                         messageLoaded
@@ -70,12 +70,12 @@ const MessagePrintModal = ({ labelID, message, ...rest }: Props) => {
                         onIframeReady={handleIframeReady}
                     />
                 </MailboxContainerContextProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit">{c('Action').t`Print`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

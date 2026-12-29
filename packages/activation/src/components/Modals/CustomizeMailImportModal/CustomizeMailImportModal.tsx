@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useToggle from '@proton/hooks/useToggle';
@@ -67,8 +67,8 @@ const CustomizeMailImportModal = ({
 
     return (
         <>
-            <ModalTwo {...modalProps} size="xlarge" onClose={handleCancel} as={Form} onSubmit={handleSubmit}>
-                <ModalTwoHeader title={c('Title').t`Customize your mail import`} />
+            <Modal {...modalProps} size="xlarge" onClose={handleCancel} as={Form} onSubmit={handleSubmit}>
+                <ModalHeader title={c('Title').t`Customize your mail import`} />
                 <ModalContent>
                     <Header isLabelMapping={isLabelMapping} />
 
@@ -111,15 +111,15 @@ const CustomizeMailImportModal = ({
                         />
                     )}
                 </ModalContent>
-                <ModalTwoFooter>
+                <ModalFooter>
                     <Button shape="outline" onClick={handleCancel} data-testid="CustomizeModal:modalCancel">
                         {c('Action').t`Cancel`}
                     </Button>
                     <Button color="norm" disabled={submitDisabled} type="submit" data-testid="CustomizeModal:modalSave">
                         {c('Action').t`Save`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
 
             {renderConfirmLeaveModal && (
                 <CustomizeMailImportModalConfirmLeaveModal

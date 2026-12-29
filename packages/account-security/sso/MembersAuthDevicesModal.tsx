@@ -5,10 +5,10 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
@@ -118,9 +118,9 @@ const MembersAuthDevicesModal = ({ pendingAdminActivationsWithMembers, ...rest }
                     }}
                 />
             )}
-            <ModalTwo {...rest} size="xlarge">
-                <ModalTwoHeader title={getTitle({ n, passwordResetCount })} />
-                <ModalTwoContent>
+            <Modal {...rest} size="xlarge">
+                <ModalHeader title={getTitle({ n, passwordResetCount })} />
+                <ModalContent>
                     <p className="text-break">{getDescription({ n, passwordResetCount })}</p>
                     <div>
                         <MembersAuthDevicesList
@@ -137,12 +137,12 @@ const MembersAuthDevicesModal = ({ pendingAdminActivationsWithMembers, ...rest }
                             }}
                         />
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <div></div>
                     <Button color="norm" onClick={rest.onClose}>{c('sso').t`Cancel`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

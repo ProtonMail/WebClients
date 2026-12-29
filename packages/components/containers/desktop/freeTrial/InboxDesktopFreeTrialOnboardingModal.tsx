@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import {
     APPS,
     APP_UPSELL_REF_PATH,
@@ -34,8 +34,8 @@ export const InboxDesktopFreeTrialOnboardingModal = ({ ...modalState }: ModalPro
     };
 
     return (
-        <ModalTwo size="small" {...modalState} onClose={startFreeTrial} data-testid="inbox-desktop-free-trial-modal">
-            <ModalTwoContent className="text-center mt-8 mb-4 flex gap-6 flex-column">
+        <Modal size="small" {...modalState} onClose={startFreeTrial} data-testid="inbox-desktop-free-trial-modal">
+            <ModalContent className="text-center mt-8 mb-4 flex gap-6 flex-column">
                 <img src={protonDesktop} alt={c('Free trial desktop').t`${MAIL_APP_NAME} desktop app`} />
                 <div>
                     <h1 className="text-bold mb-2 text-2xl">{c('Free trial desktop').t`Try the new desktop app`}</h1>
@@ -55,8 +55,8 @@ export const InboxDesktopFreeTrialOnboardingModal = ({ ...modalState }: ModalPro
                         <p className="m-0">{c('Free trial desktop').t`No credit card required.`}</p>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex text-sm text-center mb-8 flex-column mt-0">
+            </ModalContent>
+            <ModalFooter className="flex text-sm text-center mb-8 flex-column mt-0">
                 <hr className="mb-4" />
                 <p className="m-0 color-weak">{c('Free trial desktop')
                     .t`Get unlimited access with any ${MAIL_APP_NAME} plan.`}</p>
@@ -66,7 +66,7 @@ export const InboxDesktopFreeTrialOnboardingModal = ({ ...modalState }: ModalPro
                     className="m-0 p-0 text-semibold"
                     onClick={() => freeTrialUpgradeClick(upsellRef, APPS.PROTONMAIL)}
                 >{c('Free trial desktop').t`Upgrade now`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

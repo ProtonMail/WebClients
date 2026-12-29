@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getNormalizedPlanTitles } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlan } from '@proton/payments/core/subscription/helpers';
@@ -36,13 +36,13 @@ const PlusToPlusUpsell = ({ plansMap, unlockPlan, onUpgrade, ...rest }: Props) =
     });
 
     return (
-        <ModalTwo {...rest} size="small" data-testid="plus-block">
-            <ModalTwoHeader
+        <Modal {...rest} size="small" data-testid="plus-block">
+            <ModalHeader
                 title={c('plus_block').jt`More ${BRAND_NAME} services.${br}One easy subscription.`}
                 className="text-center"
                 hasClose={false}
             />
-            <ModalTwoContent className="text-center">
+            <ModalContent className="text-center">
                 <div className="mb-4 color-weak">
                     {getBoldFormattedText(
                         c('plus_block')
@@ -63,8 +63,8 @@ const PlusToPlusUpsell = ({ plansMap, unlockPlan, onUpgrade, ...rest }: Props) =
                         {c('plus_block').t`Stay on ${currentPlanTitle}`}
                     </Button>
                 </PlusUnlimitedComparison>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

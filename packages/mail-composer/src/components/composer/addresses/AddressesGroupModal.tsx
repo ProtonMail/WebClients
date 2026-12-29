@@ -7,10 +7,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Form } from '@proton/atoms/Form/Form';
 import { Label } from '@proton/atoms/Label/Label';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { RecipientGroup } from '@proton/mail-message/models/address';
 import { STATUS_ICONS_FILLS } from '@proton/mail-message/models/crypto';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
@@ -104,9 +104,9 @@ const AddressesGroupModal = ({ recipientGroup, contacts, messageSendInfo, onSubm
     );
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} onClose={onClose} {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <ul className="unstyled">
                     {contacts.map((contact) => (
                         <AddressesGroupModalRow
@@ -119,12 +119,12 @@ const AddressesGroupModal = ({ recipientGroup, contacts, messageSendInfo, onSubm
                         />
                     ))}
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" disabled={!allIconsLoaded}>{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

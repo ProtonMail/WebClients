@@ -23,8 +23,8 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -316,7 +316,7 @@ const AdminRoleModal = ({ detail, canEdit, canAssign, initialTab = AdminRoleModa
     const title = isCreate ? c('Title').t`Create admin role` : c('Title').t`Edit admin role`;
 
     return (
-        <ModalTwo
+        <Modal
             as="form"
             size="xlarge"
             onSubmit={handleSubmit}
@@ -334,7 +334,7 @@ const AdminRoleModal = ({ detail, canEdit, canAssign, initialTab = AdminRoleModa
                 }))}
                 style={{ minBlockSize: '30rem' }}
             />
-            <ModalTwoFooter>
+            <ModalFooter>
                 <div className="flex flex-column gap-4 w-full">
                     {addsSensitivePermissions && (
                         <Banner variant={BannerVariants.WARNING}>
@@ -354,8 +354,8 @@ const AdminRoleModal = ({ detail, canEdit, canAssign, initialTab = AdminRoleModa
                         )}
                     </div>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
@@ -88,8 +88,8 @@ const PlanUpgradeModal = ({
     const upgradeLabel = c('Action').t`Upgrade to ${planTitle}`;
 
     return (
-        <ModalTwo size="large" {...rest} data-testid={`upgrade-window-${offeredPlanName}`}>
-            <ModalTwoHeader
+        <Modal size="large" {...rest} data-testid={`upgrade-window-${offeredPlanName}`}>
+            <ModalHeader
                 title={
                     <>
                         {isVisionary && (
@@ -102,7 +102,7 @@ const PlanUpgradeModal = ({
                 }
                 subline={description}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {price && (
                     <div className="flex flex-nowrap items-center gap-4 mb-6">
                         <PlanOfferLogo planName={offeredPlanName} />
@@ -176,16 +176,16 @@ const PlanUpgradeModal = ({
                         ))}
                     </tbody>
                 </table>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" shape="ghost" onClick={onComparePlans}>
                     {c('Action').t`Compare all plans`}
                 </Button>
                 <Button color="norm" onClick={onUpgrade}>
                     {upgradeLabel}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

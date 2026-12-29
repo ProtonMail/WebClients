@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import accounts from '@proton/styles/assets/img/illustrations/accounts.svg';
@@ -39,8 +39,8 @@ export const DifferentAccountContent = ({ onKeepPlan, onContinueCancelling }: Pr
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Use one account for all your addresses`} titleClassName="text-4xl" />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Use one account for all your addresses`} titleClassName="text-4xl" />
+            <ModalContent>
                 <p className="color-norm">
                     {c('Description')
                         .t`You can manage multiple ${BRAND_NAME} addresses from a single account, without switching. Aliases and address management tools help keep everything in one inbox.`}
@@ -62,15 +62,15 @@ export const DifferentAccountContent = ({ onKeepPlan, onContinueCancelling }: Pr
                         );
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Action').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onContinueCancelling}>
                     {c('Action').t`Continue cancelling`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

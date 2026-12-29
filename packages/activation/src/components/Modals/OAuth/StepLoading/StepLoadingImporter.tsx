@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
 
 interface Props {
@@ -12,8 +12,8 @@ interface Props {
 
 const StepLoadingImporter = ({ onClose }: Props) => {
     return (
-        <ModalTwo open size="large">
-            <ModalTwoContent>
+        <Modal open size="large">
+            <ModalContent>
                 <div className="p-14 text-center w-full" data-testid="StepLoadingImporter:modal">
                     <Loader size="large" className="mb-4" />
 
@@ -26,8 +26,8 @@ const StepLoadingImporter = ({ onClose }: Props) => {
                         </Button>
                     )}
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

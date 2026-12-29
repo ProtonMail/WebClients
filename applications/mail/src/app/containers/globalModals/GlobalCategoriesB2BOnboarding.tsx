@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
@@ -54,14 +54,14 @@ export const GlobalCategoriesB2BOnboarding = ({
     };
 
     return (
-        <ModalTwo {...modalProps} size="small" disableCloseOnEscape>
-            <ModalTwoHeader
+        <Modal {...modalProps} size="small" disableCloseOnEscape>
+            <ModalHeader
                 className="mt-2 mx-2"
                 titleClassName="text-center"
                 hasClose={false}
                 title={c('Title').t`Fewer distractions, more focus`}
             />
-            <ModalTwoContent className="m-6 lg:m-8 b2b-modal-content">
+            <ModalContent className="m-6 lg:m-8 b2b-modal-content">
                 <div className="h-custom" style={{ '--h-custom': '10rem' }}>
                     <img src={onboardingImage} className="categories-img w-custom h-custom" alt="" />
                 </div>
@@ -74,14 +74,14 @@ export const GlobalCategoriesB2BOnboarding = ({
                     <p className="text-sm text-center color-weak m-0 mt-1">{c('Info')
                         .t`Categories work just like spam filters. ${MAIL_APP_NAME} never reads your emails or shares your data.`}</p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">
+            </ModalContent>
+            <ModalFooter className="flex-column">
                 <Button disabled={loading} color="norm" fullWidth onClick={() => withLoading(handleClick(true))}>
                     {c('Action').t`Try categories`}
                 </Button>
                 <Button disabled={loading} fullWidth onClick={() => withLoading(handleClick(false))}>{c('Action')
                     .t`Continue without categories`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

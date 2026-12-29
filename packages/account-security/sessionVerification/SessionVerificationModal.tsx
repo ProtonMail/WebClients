@@ -6,10 +6,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
@@ -75,15 +75,15 @@ const SessionVerificationModal = ({
 
     if (step === 'blocked') {
         return (
-            <ModalTwo {...modalProps} disableCloseOnEscape>
-                <ModalTwoHeader title={c('Title').t`Sign-in blocked`} hasClose={false} />
-                <ModalTwoContent>
+            <Modal {...modalProps} disableCloseOnEscape>
+                <ModalHeader title={c('Title').t`Sign-in blocked`} hasClose={false} />
+                <ModalContent>
                     <p className="mt-0 mb-0">
                         {c('Info')
                             .jt`Since someone else may know your password, change it now and ${reviewSessions} to make sure no one else has access.`}
                     </p>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={modalProps.onClose}>{c('Action').t`Not now`}</Button>
                     <Button
                         color="norm"
@@ -94,24 +94,24 @@ const SessionVerificationModal = ({
                     >
                         {c('Action').t`Change password`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
 
     // Every way out is an answer, until sending one fails
     return (
-        <ModalTwo {...modalProps} disableCloseOnEscape={!callFailed}>
-            <ModalTwoHeader title={c('Title').t`Are you trying to sign in?`} hasClose={callFailed} />
-            <ModalTwoContent>
+        <Modal {...modalProps} disableCloseOnEscape={!callFailed}>
+            <ModalHeader title={c('Title').t`Are you trying to sign in?`} hasClose={callFailed} />
+            <ModalContent>
                 <p className="mt-0 mb-4">
                     {c('Info')
                         .t`A sign-in attempt to your ${BRAND_NAME} Account was made using your password. Confirm it was you to continue.`}
                 </p>
 
                 <SessionVerificationDetails request={request} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     color="danger"
                     shape="outline"
@@ -129,8 +129,8 @@ const SessionVerificationModal = ({
                 >
                     {c('Action').t`Yes, it was me`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

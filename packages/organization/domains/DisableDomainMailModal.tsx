@@ -7,10 +7,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Progress } from '@proton/atoms/Progress/Progress';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -45,11 +45,11 @@ const DisableDomainMailModal = ({ domain, onClose, ...rest }: Props) => {
     );
 
     return (
-        <ModalTwo size="medium" disableCloseOnEscape={loading} {...rest} onClose={loading ? noop : onClose}>
+        <Modal size="medium" disableCloseOnEscape={loading} {...rest} onClose={loading ? noop : onClose}>
             {loading ? (
                 <>
-                    <ModalTwoHeader title={c('Disable domain mail').t`Converting addresses`} hasClose={false} />
-                    <ModalTwoContent>
+                    <ModalHeader title={c('Disable domain mail').t`Converting addresses`} hasClose={false} />
+                    <ModalContent>
                         <div className="flex flex-nowrap items-center gap-3">
                             <CircleLoader className="color-primary shrink-0" />
                             <span>
@@ -73,12 +73,12 @@ const DisableDomainMailModal = ({ domain, onClose, ...rest }: Props) => {
                             {c('Info')
                                 .t`This could take some time. Please do not close this page or disconnect from the internet.`}
                         </p>
-                    </ModalTwoContent>
+                    </ModalContent>
                 </>
             ) : (
                 <>
-                    <ModalTwoHeader title={c('Disable domain mail').t`Use domain for SSO only?`} />
-                    <ModalTwoContent>
+                    <ModalHeader title={c('Disable domain mail').t`Use domain for SSO only?`} />
+                    <ModalContent>
                         <p className="mt-0">
                             {c('Disable domain mail')
                                 .jt`All addresses on ${domainName} will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.`}
@@ -87,8 +87,8 @@ const DisableDomainMailModal = ({ domain, onClose, ...rest }: Props) => {
                             {c('Disable domain mail')
                                 .t`Addresses of private users can't be converted. Disable them before you continue.`}
                         </p>
-                    </ModalTwoContent>
-                    <ModalTwoFooter>
+                    </ModalContent>
+                    <ModalFooter>
                         <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                         <Button
                             color="danger"
@@ -98,10 +98,10 @@ const DisableDomainMailModal = ({ domain, onClose, ...rest }: Props) => {
                         >
                             {c('Disable domain mail').t`Use for SSO only`}
                         </Button>
-                    </ModalTwoFooter>
+                    </ModalFooter>
                 </>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };
 

@@ -9,10 +9,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -38,7 +38,7 @@ const ChangeBackupPasswordModal = ({ ...rest }: Props) => {
     const passwordPolicyError = !passwordPolicyValidation.valid;
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onClose={rest.onClose}
             {...rest}
@@ -65,8 +65,8 @@ const ChangeBackupPasswordModal = ({ ...rest }: Props) => {
                 );
             }}
         >
-            <ModalTwoHeader title={c('sso').t`Change backup password`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('sso').t`Change backup password`} />
+            <ModalContent>
                 <div className="mb-6">
                     {c('Info')
                         .t`${BRAND_NAME}'s encryption technology means that nobody can access your password - not even us.`}
@@ -87,14 +87,14 @@ const ChangeBackupPasswordModal = ({ ...rest }: Props) => {
                     isAboveModal={true}
                     autoFocus={true}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button loading={loading} type="submit" color="norm">
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

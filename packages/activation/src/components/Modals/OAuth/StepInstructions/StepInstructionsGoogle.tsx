@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import VideoInstructions from '@proton/components/components/videoInstructions/VideoInstructions';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import oauthInstructionsMp4 from '@proton/styles/assets/videos/easySwitch/oauth-instructions.mp4';
@@ -53,9 +53,9 @@ const StepInstructionsGoogle = ({ triggerOAuth }: Props) => {
         .t`Select what ${BRAND_NAME} can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.`;
 
     return (
-        <ModalTwo open onClose={handleQuit}>
-            <ModalTwoHeader title={c('Title').t`Sign in and grant access`} />
-            <ModalTwoContent>
+        <Modal open onClose={handleQuit}>
+            <ModalHeader title={c('Title').t`Sign in and grant access`} />
+            <ModalContent>
                 <div className="mb-8" data-testid="StepInstruction:modal">
                     {instructions}
                 </div>
@@ -67,16 +67,16 @@ const StepInstructionsGoogle = ({ triggerOAuth }: Props) => {
                         <source src={oauthInstructionsMp4} type="video/mp4" />
                     </VideoInstructions>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button shape="outline" onClick={handleBack} data-testid="StepInstruction:back">
                     {c('Action').t`Back`}
                 </Button>
                 <Button color="norm" onClick={triggerOAuth} data-testid="StepInstruction:submit">
                     {c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

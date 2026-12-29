@@ -4,9 +4,9 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { Modal as ModalTwo, ModalContext } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { NewsletterSubscription } from '@proton/shared/lib/interfaces/NewsletterSubscription';
@@ -93,8 +93,8 @@ export const BYOEInboxCleanupSuccessModal = ({ unsubscribed, ...modalProps }: BY
     );
 
     return (
-        <ModalTwo {...modalProps} size="large">
-            <ModalTwoContent unstyled className="relative px-10 pt-8 text-center">
+        <Modal {...modalProps} size="large">
+            <ModalContent unstyled className="relative px-10 pt-8 text-center">
                 <ModalHeaderCloseButton buttonProps={{ className: 'absolute right-0 top-0 mt-3 mr-3' }} />
                 <img src={successIllustration} alt="" width={280} height={168} className="mx-auto" />
                 <SuccessTitle />
@@ -105,13 +105,13 @@ export const BYOEInboxCleanupSuccessModal = ({ unsubscribed, ...modalProps }: BY
                         c('Info').jt`Changed your mind? Find it under ${unsubscribedLink}.`
                     }
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="pt-4 pb-5">
+            </ModalContent>
+            <ModalFooter className="pt-4 pb-5">
                 {/* A single child, so the footer's space-between can't push the button to one side */}
                 <div className="flex justify-center w-full">
                     <Button color="norm" onClick={modalProps.onClose}>{c('Action').t`Go to my mailing lists`}</Button>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

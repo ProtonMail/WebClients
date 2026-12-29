@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalSize } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { useModalTwoStatic } from '@proton/atoms/Modal/useModalTwo';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
@@ -77,7 +77,7 @@ const ConfirmActionModal = ({
     ];
 
     return (
-        <ModalTwo
+        <Modal
             as="form"
             disableCloseOnEscape={loading}
             onClose={onClose}
@@ -90,21 +90,21 @@ const ConfirmActionModal = ({
             hotkeys={hotkeys}
             {...modalProps}
         >
-            <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={title} />
-            <ModalTwoContent>
+            <ModalHeader closeButtonProps={{ disabled: loading }} title={title} />
+            <ModalContent>
                 {message}
                 <br />
                 {!canUndo && c('Info').t`You cannot undo this action.`}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={onCancel} disabled={isLoading}>
                     {cancelText}
                 </Button>
                 <Button type="submit" loading={isLoading} shape="solid" color={actionType}>
                     {submitText}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

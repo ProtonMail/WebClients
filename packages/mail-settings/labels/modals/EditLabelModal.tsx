@@ -8,10 +8,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { checkLabelAvailable, createLabel, updateLabel } from '@proton/mail/store/labels/actions';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -178,16 +178,9 @@ const EditLabelModal = ({
     };
 
     return (
-        <ModalTwo
-            as={Form}
-            onSubmit={handleSubmit}
-            size="small"
-            data-testid="label-modal"
-            {...rest}
-            onClose={handleClose}
-        >
-            <ModalTwoHeader title={getTitle()} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} size="small" data-testid="label-modal" {...rest} onClose={handleClose}>
+            <ModalHeader title={getTitle()} />
+            <ModalContent>
                 <NewLabelForm
                     label={model}
                     onChangeName={handleChangeName}
@@ -196,13 +189,13 @@ const EditLabelModal = ({
                     onChangeNotify={handleChangeNotify}
                     validator={validator}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button data-testid="label-modal:cancel" onClick={handleClose}>{c('Action').t`Cancel`}</Button>
                 <Button data-testid="label-modal:save" color="norm" loading={loading} type="submit">{c('Action')
                     .t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

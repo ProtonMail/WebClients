@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { APPS } from '@proton/shared/lib/constants';
 import { getAppSpace, getSpace } from '@proton/shared/lib/user/storage';
@@ -47,9 +47,9 @@ const StepPrepare = () => {
     const space = getAppSpace(getSpace(user), APPS.PROTONMAIL);
 
     return (
-        <ModalTwo onClose={handleCancel} size="xlarge" open as={Form} onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Start import process`} />
-            <ModalTwoContent>
+        <Modal onClose={handleCancel} size="xlarge" open as={Form} onSubmit={handleSubmit}>
+            <ModalHeader title={c('Title').t`Start import process`} />
+            <ModalContent>
                 <ProviderWrapper isConnectingToProvider={isConnectingToProvider}>
                     <StepPrepareError
                         isLabelMapping={isLabelMapping}
@@ -99,15 +99,15 @@ const StepPrepare = () => {
                         )}
                     </div>
                 </ProviderWrapper>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button shape="outline" onClick={handleCancel}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" type="submit" disabled={hasErrors} loading={isConnectingToProvider}>{c('Action')
                     .t`Start import`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

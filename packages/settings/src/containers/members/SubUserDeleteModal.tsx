@@ -8,10 +8,10 @@ import { Card } from '@proton/atoms/Card/Card';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import Alert from '@proton/components/components/alert/Alert';
 import useLoading from '@proton/hooks/useLoading';
 import { NAME_PLACEHOLDER } from '@proton/shared/lib/constants';
@@ -38,7 +38,7 @@ const SubUserDeleteModal = ({ member: initialMember, onDelete, ...rest }: Props)
     const handleClose = loading ? undefined : rest.onClose;
 
     return (
-        <ModalTwo
+        <Modal
             as="form"
             {...rest}
             onSubmit={async (event: FormEvent) => {
@@ -51,8 +51,8 @@ const SubUserDeleteModal = ({ member: initialMember, onDelete, ...rest }: Props)
             }}
             onClose={handleClose}
         >
-            <ModalTwoHeader title={c('Title').t`Delete user?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Delete user?`} />
+            <ModalContent>
                 <div className="mb-4">
                     {c('Info')
                         .t`This will permanently delete the data and all email addresses associated with this user.`}
@@ -72,12 +72,12 @@ const SubUserDeleteModal = ({ member: initialMember, onDelete, ...rest }: Props)
                     autoFocus
                     data-testid="deleteMemberModal:username-input"
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button disabled={loading} onClick={handleClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="danger" loading={loading} type="submit">{c('Action').t`Delete user`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

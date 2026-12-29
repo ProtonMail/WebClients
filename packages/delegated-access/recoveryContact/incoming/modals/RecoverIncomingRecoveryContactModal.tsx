@@ -6,10 +6,10 @@ import type { EnrichedIncomingDelegatedAccess } from '@proton/account/delegatedA
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -27,9 +27,9 @@ export const RecoverIncomingRecoveryContactModal = ({ value, ...rest }: RequestA
     const user = value.parsedIncomingDelegatedAccess.contact.formatted;
 
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoHeader title={c('emergency_access').t`Review recovery request`} />
-            <ModalTwoContent>
+        <Modal {...rest} size="small">
+            <ModalHeader title={c('emergency_access').t`Review recovery request`} />
+            <ModalContent>
                 <div className="border border-primary rounded-xl py-3 px-4 mb-4">
                     <ContactView
                         id={value.incomingDelegatedAccess.DelegatedAccessID}
@@ -63,8 +63,8 @@ export const RecoverIncomingRecoveryContactModal = ({ value, ...rest }: RequestA
                             .t`**If they didn’t request your help**, it is possible that someone else is trying to access their account. In that case, ignore this request.`
                     )}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Ignore`}</Button>
                 <Button
                     color="norm"
@@ -86,7 +86,7 @@ export const RecoverIncomingRecoveryContactModal = ({ value, ...rest }: RequestA
                         );
                     }}
                 >{c('emergency_access').t`Approve recovery`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

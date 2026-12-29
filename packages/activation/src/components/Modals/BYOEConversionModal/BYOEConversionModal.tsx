@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { MAX_SYNC_FREE_USER, MAX_SYNC_PAID_USER } from '@proton/byoe/src/constants';
 import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
@@ -56,9 +56,9 @@ const BYOEConversionModal = ({ openSyncModal, openUpsellModal, openRemoveForward
     };
 
     return (
-        <ModalTwo {...rest} data-testid="converstionModal">
-            <ModalTwoHeader title={c('Title').t`Send and receive Gmail using ${MAIL_APP_NAME}`} />
-            <ModalTwoContent>
+        <Modal {...rest} data-testid="converstionModal">
+            <ModalHeader title={c('Title').t`Send and receive Gmail using ${MAIL_APP_NAME}`} />
+            <ModalContent>
                 <p className="color-weak">
                     {forwardingList.length > 1
                         ? c('Description')
@@ -92,8 +92,8 @@ const BYOEConversionModal = ({ openSyncModal, openUpsellModal, openRemoveForward
                         />
                     </div>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">
+            </ModalContent>
+            <ModalFooter className="flex-column">
                 <Button
                     color="norm"
                     onClick={() => handleConnectGmailAddress('convert-to-byoe')}
@@ -112,8 +112,8 @@ const BYOEConversionModal = ({ openSyncModal, openUpsellModal, openRemoveForward
                         {c('Action').t`Or use a different Gmail address`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 export default BYOEConversionModal;

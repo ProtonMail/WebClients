@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { MspCompany } from '../types';
 import ManagersSettings from './CompanyModal/ManagersSettings';
@@ -13,12 +13,12 @@ interface Props {
 }
 
 const ManageManagersModal = ({ company, onClose }: Props) => (
-    <ModalTwo open onClose={onClose}>
-        <ModalTwoHeader title={c('Title').t`Manage managers`} subline={company.name} />
-        <ModalTwoContent>
+    <Modal open onClose={onClose}>
+        <ModalHeader title={c('Title').t`Manage managers`} subline={company.name} />
+        <ModalContent>
             <ManagersSettings company={company} />
-        </ModalTwoContent>
-    </ModalTwo>
+        </ModalContent>
+    </Modal>
 );
 
 export default ManageManagersModal;

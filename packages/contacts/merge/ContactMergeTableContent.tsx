@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ContactFormatted, ContactMergeModel } from '@proton/shared/lib/interfaces/contacts/Contact';
 import move from '@proton/utils/move';
 
@@ -95,8 +95,8 @@ const ContactMergeTableContent = ({
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Merge contacts`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Merge contacts`} />
+            <ModalContent>
                 <Banner variant="info" className="mb-4">
                     {c('Description')
                         .t`Use Drag and Drop to rank merging priority between contacts. Uncheck the contacts you do not want to merge.`}
@@ -115,8 +115,8 @@ const ContactMergeTableContent = ({
                     onToggleDelete={handleToggleDelete}
                     onClickPreview={handlePreview}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} data-testid="merge-model-cancel-button">{c('Action').t`Cancel`}</Button>
                 {isDeleteOnly ? (
                     <Button color="norm" onClick={onSubmit}>{c('Action').t`Continue`}</Button>
@@ -130,7 +130,7 @@ const ContactMergeTableContent = ({
                         {c('Action').t`Merge`}
                     </Button>
                 )}
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

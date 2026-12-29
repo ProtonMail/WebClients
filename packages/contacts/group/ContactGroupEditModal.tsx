@@ -11,10 +11,10 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import {
     type AddressesAutocompleteItem,
@@ -167,9 +167,9 @@ const ContactGroupEditModal = ({ contactGroupID, selectedContactEmails = [], onD
     );
 
     return (
-        <ModalTwo size="large" className="contacts-modal" as="form" onSubmit={handleSubmit} {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal size="large" className="contacts-modal" as="form" onSubmit={handleSubmit} {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <Row>
                     <Label htmlFor="contactGroupName">{c('Label for contact group name').t`Name`}</Label>
                     <Field className="md:flex-1">
@@ -233,14 +233,14 @@ const ContactGroupEditModal = ({ contactGroupID, selectedContactEmails = [], onD
                         )}
                     </div>
                 ) : null}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" type="submit" disabled={loading} data-testid="create-group:save">
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

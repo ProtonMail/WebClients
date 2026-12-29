@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { importKeysThunk } from '@proton/account/addressKeys/importKeysActions';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { type ProcessedKey, useProcessKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
 import SelectKeyFiles from '@proton/components/containers/keys/shared/SelectKeyFiles';
@@ -182,10 +182,10 @@ Please also note that the public key corresponding to this private key will be p
     })();
 
     return (
-        <ModalTwo size="medium" {...rest}>
-            <ModalTwoHeader title={c('Title').t`Import key`} />
-            <ModalTwoContent>{children}</ModalTwoContent>
-            <ModalTwoFooter>
+        <Modal size="medium" {...rest}>
+            <ModalHeader title={c('Title').t`Import key`} />
+            <ModalContent>{children}</ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose} className={submit === null ? 'ml-auto' : undefined}>
                     {submit === null ? c('Action').t`Close` : c('Action').t`Cancel`}
                 </Button>
@@ -194,8 +194,8 @@ Please also note that the public key corresponding to this private key will be p
                         {submit || c('Action').t`Save`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

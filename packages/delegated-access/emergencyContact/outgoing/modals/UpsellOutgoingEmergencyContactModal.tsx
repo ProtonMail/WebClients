@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
@@ -38,8 +38,8 @@ export const UpsellOutgoingEmergencyContactModal = ({
     ].slice(0, 5);
 
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoContent unstyled>
+        <Modal {...rest} size="small">
+            <ModalContent unstyled>
                 <div className="py-8 relative">
                     <div className="mb-2 text-center">
                         <ModalHeaderCloseButton buttonProps={{ className: 'absolute right-0 top-0' }} />
@@ -124,7 +124,7 @@ export const UpsellOutgoingEmergencyContactModal = ({
                         </div>
                     </div>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

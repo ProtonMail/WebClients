@@ -9,10 +9,10 @@ import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { Row } from '@proton/atoms/Row/Row';
 import { validateEmailAddress } from '@proton/shared/lib/helpers/email';
@@ -83,9 +83,9 @@ const SpamModal = ({ type, onAdd, modalProps }: Props) => {
     }, [email, domain]);
 
     return (
-        <ModalTwo size="large" as={Form} onSubmit={handleSubmit} {...modalProps} data-testid="spam-modal">
-            <ModalTwoHeader title={I18N[type]} />
-            <ModalTwoContent>
+        <Modal size="large" as={Form} onSubmit={handleSubmit} {...modalProps} data-testid="spam-modal">
+            <ModalHeader title={I18N[type]} />
+            <ModalContent>
                 <Row>
                     <Label id="descAddressType">{c('Label').t`Address type`}</Label>
                     <Field className="mt-1 pt-0.5">
@@ -130,14 +130,14 @@ const SpamModal = ({ type, onAdd, modalProps }: Props) => {
                         />
                     </div>
                 </Row>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" disabled={!isValid}>
                     {mode === 'email' ? c('Action').t`Add address` : c('Action').t`Add domain`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
@@ -56,9 +56,9 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
 
     if (secret) {
         return (
-            <ModalTwo {...modalProps} size="medium">
-                <ModalTwoHeader title={c('collider_2025: Title').t`Your new API key`} />
-                <ModalTwoContent>
+            <Modal {...modalProps} size="medium">
+                <ModalHeader title={c('collider_2025: Title').t`Your new API key`} />
+                <ModalContent>
                     <p className="mt-0 mb-4 color-warning">
                         {c('collider_2025: Warning').t`This is the only time you'll see this key. Copy it now.`}
                     </p>
@@ -73,17 +73,17 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                         />
                         <Copy value={secret} shape="outline" className="shrink-0" />
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <span />
                     <Button color="norm" onClick={modalProps.onClose}>{c('Action').t`Done`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
 
     return (
-        <ModalTwo
+        <Modal
             {...modalProps}
             as="form"
             size="medium"
@@ -92,8 +92,8 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                 void handleCreate();
             }}
         >
-            <ModalTwoHeader title={c('collider_2025: Title').t`Create new API key`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('collider_2025: Title').t`Create new API key`} />
+            <ModalContent>
                 <InputField
                     id="api-key-name"
                     label={c('Label').t`Key name`}
@@ -118,16 +118,16 @@ const CreateApiKeyModal = ({ onCreated, ...modalProps }: Props) => {
                         <Option key={value} value={value} title={text} />
                     ))}
                 </InputField>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose} disabled={isSubmitting}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" type="submit" loading={isSubmitting}>
                     {c('Action').t`Create key`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

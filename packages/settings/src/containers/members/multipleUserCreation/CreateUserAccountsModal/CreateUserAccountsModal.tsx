@@ -12,10 +12,10 @@ import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Input } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Progress } from '@proton/atoms/Progress/Progress';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
@@ -593,11 +593,11 @@ const CreateUserAccountsModal = ({
     })();
 
     return (
-        <ModalTwo size={size} onClose={onClose} {...rest}>
-            <ModalTwoHeader title={title} additionalContent={additionalContent} />
-            <ModalTwoContent>{content}</ModalTwoContent>
-            <ModalTwoFooter className={footerClassName}>{footer}</ModalTwoFooter>
-        </ModalTwo>
+        <Modal size={size} onClose={onClose} {...rest}>
+            <ModalHeader title={title} additionalContent={additionalContent} />
+            <ModalContent>{content}</ModalContent>
+            <ModalFooter className={footerClassName}>{footer}</ModalFooter>
+        </Modal>
     );
 };
 

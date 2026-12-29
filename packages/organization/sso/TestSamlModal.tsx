@@ -9,10 +9,10 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { auth, createSession, getInfo, revoke } from '@proton/shared/lib/api/auth';
@@ -136,8 +136,8 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
     }, []);
 
     return (
-        <ModalTwo onClose={onClose} size="small" {...rest}>
-            <ModalTwoHeader
+        <Modal onClose={onClose} size="small" {...rest}>
+            <ModalHeader
                 title={(() => {
                     if (state.type === 'success') {
                         return c('saml: Title').t`It works!`;
@@ -151,7 +151,7 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                     return c('saml: Title').t`Test SAML configuration`;
                 })()}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {(() => {
                     if (state.type === 'success') {
                         return (
@@ -283,8 +283,8 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                         </form>
                     );
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {(() => {
                     if (state.type === 'error') {
                         return (
@@ -323,8 +323,8 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                         );
                     }
                 })()}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

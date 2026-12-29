@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { VerticalStep } from '@proton/atoms/VerticalSteps/VerticalStep';
 import { VerticalSteps } from '@proton/atoms/VerticalSteps/VerticalSteps';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
@@ -15,9 +15,9 @@ import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
 const UpdateMailAddressModal = (props: ModalProps) => {
     return (
-        <ModalTwo {...props}>
-            <ModalTwoHeader title={c('Title').t`How to update your email address`} />
-            <ModalTwoContent>
+        <Modal {...props}>
+            <ModalHeader title={c('Title').t`How to update your email address`} />
+            <ModalContent>
                 <p>{c('Description')
                     .t`Use ${MAIL_APP_NAME} to sign in to online services since, unlike other email providers, we will never track your data and share it with third parties.`}</p>
 
@@ -56,13 +56,13 @@ const UpdateMailAddressModal = (props: ModalProps) => {
                     <span className="flex-1 ml-3 text-sm color-weak">{c('Info')
                         .t`Remember to update this in your password manager or wherever you keep your account and login information.`}</span>
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" fullWidth onClick={props.onClose}>
                     {c('Action').t`Got it`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

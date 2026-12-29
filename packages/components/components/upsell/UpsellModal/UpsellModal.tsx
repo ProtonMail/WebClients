@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import clsx from '@proton/utils/clsx';
@@ -62,8 +62,8 @@ const UpsellModal = ({
     };
 
     return (
-        <ModalTwo {...modalProps} size="xsmall" data-testid={dataTestid} onClose={handleClose}>
-            <ModalTwoContent unstyled>
+        <Modal {...modalProps} size="xsmall" data-testid={dataTestid} onClose={handleClose}>
+            <ModalContent unstyled>
                 <div
                     className="relative flex justify-center items-center h-custom bg-lowered"
                     style={{ '--h-custom': '11rem' }}
@@ -92,8 +92,8 @@ const UpsellModal = ({
                         <p className="mt-2 m-0 text-sm color-weak">{config.footerText}</p>
                     )}
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

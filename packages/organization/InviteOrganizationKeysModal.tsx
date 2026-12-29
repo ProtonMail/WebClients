@@ -9,10 +9,10 @@ import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
@@ -87,9 +87,9 @@ const InviteOrganizationKeysModal = ({ members, ...rest }: Props) => {
     const membersWithoutPayload = result ? members.filter((member) => !result.map[member.ID]) : [];
 
     return (
-        <ModalTwo open {...rest}>
-            <ModalTwoHeader title={c('Title').t`Restore administrator privileges`} {...rest} />
-            <ModalTwoContent>
+        <Modal open {...rest}>
+            <ModalHeader title={c('Title').t`Restore administrator privileges`} {...rest} />
+            <ModalContent>
                 <div className="mb-4">
                     {c('passwordless')
                         .t`This will send the latest organization key to the administrators that currently don't have access to it.`}
@@ -154,8 +154,8 @@ const InviteOrganizationKeysModal = ({ members, ...rest }: Props) => {
                         </div>
                     );
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -174,8 +174,8 @@ const InviteOrganizationKeysModal = ({ members, ...rest }: Props) => {
                 >
                     {result && !result.payload.length ? c('Title').t`Close` : c('Title').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

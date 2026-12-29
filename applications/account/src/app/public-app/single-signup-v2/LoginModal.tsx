@@ -1,7 +1,7 @@
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
 import type { OnLoginCallback } from '../authSession';
@@ -19,9 +19,9 @@ const LoginModalLayout: SignInLayout = {
         return <>{children}</>;
     },
     Header: function LoginModalHeader({ title, subTitle }: SignInLayoutHeaderProps) {
-        return <ModalTwoHeader title={title} subline={subTitle} titleClassName="text-4xl mb-1" />;
+        return <ModalHeader title={title} subline={subTitle} titleClassName="text-4xl mb-1" />;
     },
-    Body: ModalTwoContent,
+    Body: ModalContent,
 };
 
 interface Props extends ModalProps {
@@ -44,7 +44,7 @@ const LoginModal = ({
     ...rest
 }: Props) => {
     return (
-        <ModalTwo size="small" {...rest}>
+        <Modal size="small" {...rest}>
             <SignInContainer
                 metaTags={null}
                 productParam={productParam}
@@ -58,7 +58,7 @@ const LoginModal = ({
                 onStartAuth={onStartAuth}
                 onSessionExpired={onSessionExpired}
             />
-        </ModalTwo>
+        </Modal>
     );
 };
 

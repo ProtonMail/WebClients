@@ -3,9 +3,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
@@ -48,8 +48,8 @@ export const ConfirmCancellationContent = ({ subscription, onKeepPlan, onCancelS
 
     return (
         <>
-            <ModalTwoHeader title={c('Confirm cancellation').t`Confirm cancellation`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Confirm cancellation').t`Confirm cancellation`} />
+            <ModalContent>
                 <p>
                     {endText} <Href href={getKnowledgeBaseUrl('/free-plan-limits')}>{c('Link').t`Learn more`}</Href>
                 </p>
@@ -71,15 +71,15 @@ export const ConfirmCancellationContent = ({ subscription, onKeepPlan, onCancelS
                 <p className="color-weak mt-4">
                     {c('Confirm cancellation').t`Access is restored once usage is back within limits.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex justify-end gap-2">
+            </ModalContent>
+            <ModalFooter className="flex justify-end gap-2">
                 <Button shape="outline" color="weak" onClick={onKeepPlan}>
                     {c('Confirm cancellation').t`Keep current plan`}
                 </Button>
                 <Button color="danger" onClick={onCancelSubscription}>
                     {c('Confirm cancellation').t`Cancel subscription`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

@@ -6,7 +6,7 @@ import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';
 import { TelemetryB2BOnboardingEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
@@ -155,7 +155,7 @@ const B2BOnboardingModal = (props: Props) => {
     }, []);
 
     return (
-        <ModalTwo
+        <Modal
             {...props}
             onClose={handleClose}
             size={step === B2B_ONBOARDING_STEPS.DISCOVER_FEATURES ? 'xlarge' : 'medium'}
@@ -184,7 +184,7 @@ const B2BOnboardingModal = (props: Props) => {
             {step === B2B_ONBOARDING_STEPS.DISCOVER_FEATURES && !loadingOrganization && (
                 <OnboardingDiscoverFeaturesStep onClose={handleClose} />
             )}
-        </ModalTwo>
+        </Modal>
     );
 };
 

@@ -5,10 +5,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import useLumoInMail from '@proton/components/components/drawer/views/lumoAgent/useLumoInMail';
 import ShortcutsSectionView from '@proton/components/components/shortcuts/ShortcutsSectionView';
@@ -43,9 +43,9 @@ const MailShortCutsModal = (props: ModalProps) => {
     const shortcutEnabledSections = mailShortcuts.filter((section) => !section.alwaysActive);
 
     return (
-        <ModalTwo className="shortcut-modal" {...props}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal className="shortcut-modal" {...props}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <Banner className="mb-4" variant="info">
                     {c('Info')
                         .t`Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.`}
@@ -69,11 +69,11 @@ const MailShortCutsModal = (props: ModalProps) => {
                         return <ShortcutsSectionView key={section.name} {...section} />;
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button className="ml-auto" onClick={props.onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

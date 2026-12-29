@@ -7,10 +7,10 @@ import { ItemStatus, Phase } from '@proton/account/scimSetup';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcBroom } from '@proton/icons/icons/IcBroom';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
@@ -304,8 +304,8 @@ const ScimSetupModal = ({ users, groups, cleanUps, pendingMembers, phase, onFini
     }
 
     return (
-        <ModalTwo {...rest} onClose={onClose} size="large">
-            <ModalTwoHeader
+        <Modal {...rest} onClose={onClose} size="large">
+            <ModalHeader
                 title={c('Title').t`Approve changes`}
                 additionalContent={
                     <p className="mt-0 mb-1 color-weak">
@@ -313,7 +313,7 @@ const ScimSetupModal = ({ users, groups, cleanUps, pendingMembers, phase, onFini
                     </p>
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {!isPermissionChangesOnly && (
                     <p className="mb-4 text-md">{c('scim').t`Review users and groups before finishing setup`}</p>
                 )}
@@ -404,8 +404,8 @@ const ScimSetupModal = ({ users, groups, cleanUps, pendingMembers, phase, onFini
                         </span>
                     </div>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} disabled={phase === Phase.Working}>
                     {c('Action').t`Cancel`}
                 </Button>
@@ -416,8 +416,8 @@ const ScimSetupModal = ({ users, groups, cleanUps, pendingMembers, phase, onFini
                 >
                     {phase === Phase.Done ? c('Action').t`Close` : c('Action').t`Approve`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -6,10 +6,10 @@ import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useHandler } from '@proton/hooks/useHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -316,9 +316,9 @@ const ContactEditModal = ({
 
     return (
         <>
-            <ModalTwo size="large" className="contacts-modal" {...rest}>
-                <ModalTwoHeader title={title} />
-                <ModalTwoContent>
+            <Modal size="large" className="contacts-modal" {...rest}>
+                <ModalHeader title={title} />
+                <ModalContent>
                     <div className="mb-4">
                         <ContactEditProperty
                             ref={firstNameFieldRef}
@@ -412,8 +412,8 @@ const ContactEditModal = ({
                         onSelectImage={onSelectImage}
                         onGroupEdit={onGroupEdit}
                     />
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                     <Button
                         color="norm"
@@ -423,8 +423,8 @@ const ContactEditModal = ({
                     >
                         {c('Action').t`Save`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {contactGroupLimitReachedModal}
         </>
     );

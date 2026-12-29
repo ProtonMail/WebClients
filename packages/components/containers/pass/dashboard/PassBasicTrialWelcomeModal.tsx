@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
 import { IcClock } from '@proton/icons/icons/IcClock';
@@ -62,8 +62,8 @@ const PassBasicTrialWelcomeModal = ({ trialEndDate, ...modalProps }: Props) => {
     });
 
     return (
-        <ModalTwo {...modalProps} enableCloseWhenClickOutside>
-            <ModalTwoContent unstyled className="flex flex-column gap-12 pt-12 px-12 pb-6">
+        <Modal {...modalProps} enableCloseWhenClickOutside>
+            <ModalContent unstyled className="flex flex-column gap-12 pt-12 px-12 pb-6">
                 <div className="text-center">
                     <p className="m-0 mb-2 text-rg text-bold color-primary text-uppercase">
                         {c('Info').t`Welcome offer`}
@@ -111,8 +111,8 @@ const PassBasicTrialWelcomeModal = ({ trialEndDate, ...modalProps }: Props) => {
                         {c('Action').t`No thanks, opt out of the trial`}
                     </ButtonLike>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

@@ -6,10 +6,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { openNewTab } from '@proton/shared/lib/helpers/browser';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
@@ -55,13 +55,13 @@ const LinkConfirmationModal = ({
     };
 
     return (
-        <ModalTwo size="large" {...rest}>
-            <ModalTwoHeader
+        <Modal size="large" {...rest}>
+            <ModalHeader
                 title={
                     isPhishingAttempt ? c('Title').t`Warning: suspected fake website` : c('Title').t`Link confirmation`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {isPhishingAttempt ? (
                     <LinkConfirmationModalPhishing
                         link={linkToShow}
@@ -71,8 +71,8 @@ const LinkConfirmationModal = ({
                 ) : (
                     <LinkConfirmationModalLink isPunnyCoded={isPunnyCodeLink} link={linkToShow} />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter className="items-center items-inherit">
+            </ModalContent>
+            <ModalFooter className="items-center items-inherit">
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
 
                 <div className="*:min-size-auto flex flex-1 flex-column flex-nowrap gap-2 items-center sm:ml-2  sm:flex-row">
@@ -99,8 +99,8 @@ const LinkConfirmationModal = ({
                         {c('Action').t`Confirm`}
                     </Button>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

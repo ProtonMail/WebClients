@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { DRAWER_PASS_ALIASES_CREATE_ALIAS_MODAL_CTA_ID } from '@proton/components/components/drawer/views/SecurityCenter/constants';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
@@ -27,9 +27,9 @@ const ProtonPassAliasesModal = ({ ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo {...rest} className="pass-aliases-modal">
-            <ModalTwoHeader title={c('Title').t`Hide your email with ${PASS_APP_NAME}`} />
-            <ModalTwoContent>
+        <Modal {...rest} className="pass-aliases-modal">
+            <ModalHeader title={c('Title').t`Hide your email with ${PASS_APP_NAME}`} />
+            <ModalContent>
                 <div className="text-center mb-4">
                     <img src={passIconSvg} width="120" alt="" />
                 </div>
@@ -47,13 +47,13 @@ const ProtonPassAliasesModal = ({ ...rest }: Props) => {
                     <li>{c('Info')
                         .t`If your alias is sold, leaked, or abused, simply disable it to stop receiving spam.`}</li>
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" onClick={openSecurityCenterInDrawer} className="ml-auto">
                     {appInView === 'security-center' ? c('Action').t`Create alias` : c('Action').t`Hide-my-email`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

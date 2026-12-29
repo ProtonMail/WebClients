@@ -8,10 +8,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Href } from '@proton/atoms/Href/Href';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { addContacts, getContact, updateContact } from '@proton/shared/lib/api/contacts';
@@ -140,9 +140,9 @@ const TrustPublicKeyModal = ({ contact, ...rest }: Props) => {
               .t`Clicking "Trust Key" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.`;
 
     return (
-        <ModalTwo as={Form} onSubmit={() => withLoading(handleSubmit())} size="xlarge" {...rest}>
-            <ModalTwoHeader title={c('Title').t`Trust public key?`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={() => withLoading(handleSubmit())} size="xlarge" {...rest}>
+            <ModalHeader title={c('Title').t`Trust public key?`} />
+            <ModalContent>
                 <div className="mb-4">
                     <span className="mr-2">{alertMessage}</span>
                     <Href href={getKnowledgeBaseUrl('/address-verification')} className="inline-block">{c('Link')
@@ -157,14 +157,14 @@ const TrustPublicKeyModal = ({ contact, ...rest }: Props) => {
                 <div>
                     <SimplePublicKeyTable contact={contact} />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" loading={loading} type="submit" data-testid="trust-key-modal:submit">
                     {c('Action').t`Trust key`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

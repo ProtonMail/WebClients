@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import ProtonSubdomainClaimContent, {
     getProtonSubdomainClaimTitle,
 } from '@proton/components/containers/organization/protonSubdomain/ProtonSubdomainClaimContent';
@@ -77,13 +77,13 @@ const CreateProtonSubdomainModal = ({ onClose, ...rest }: ModalProps) => {
     })();
 
     return (
-        <ModalTwo as={Form} onSubmit={onSubmit} onClose={onClose} {...rest}>
-            {!isSuccess && <ModalTwoHeader title={getProtonSubdomainClaimTitle(claim)} />}
-            <ModalTwoContent unstyled={isSuccess}>
+        <Modal as={Form} onSubmit={onSubmit} onClose={onClose} {...rest}>
+            {!isSuccess && <ModalHeader title={getProtonSubdomainClaimTitle(claim)} />}
+            <ModalContent unstyled={isSuccess}>
                 <ProtonSubdomainClaimContent claim={claim} id="proton-subdomain-name" introClassName="mt-0 mb-6" />
-            </ModalTwoContent>
-            <ModalTwoFooter>{footer}</ModalTwoFooter>
-        </ModalTwo>
+            </ModalContent>
+            <ModalFooter>{footer}</ModalFooter>
+        </Modal>
     );
 };
 

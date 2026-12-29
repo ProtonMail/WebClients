@@ -11,10 +11,10 @@ import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import useLoading from '@proton/hooks/useLoading';
@@ -224,11 +224,11 @@ const SMTPTokenModal = ({ addresses, onCreate, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo as={Form} onSubmit={() => withLoading(handleSubmit())} onClose={handleClose} {...rest}>
-            <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={title} />
-            <ModalTwoContent>{content()}</ModalTwoContent>
-            <ModalTwoFooter>{footer()}</ModalTwoFooter>
-        </ModalTwo>
+        <Modal as={Form} onSubmit={() => withLoading(handleSubmit())} onClose={handleClose} {...rest}>
+            <ModalHeader closeButtonProps={{ disabled: loading }} title={title} />
+            <ModalContent>{content()}</ModalContent>
+            <ModalFooter>{footer()}</ModalFooter>
+        </Modal>
     );
 };
 

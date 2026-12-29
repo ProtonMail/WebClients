@@ -5,10 +5,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Field } from '@proton/atoms/Field/Field';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import ShortcutsSectionView from '@proton/components/components/shortcuts/ShortcutsSectionView';
 import InboxDesktopAppSwitchingShortcuts, {
@@ -31,9 +31,9 @@ const CalendarShortcutsModal = (props: ModalProps) => {
     const { onClose } = props;
 
     return (
-        <ModalTwo className="shortcut-modal" {...props}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal className="shortcut-modal" {...props}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 {showInboxDesktopAppSwitchingShortcuts && (
                     <>
                         <div className="columns-1 md:columns-2 gap-8">
@@ -57,11 +57,11 @@ const CalendarShortcutsModal = (props: ModalProps) => {
                         return <ShortcutsSectionView key={section.name} {...section} />;
                     })}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button className="ml-auto" onClick={onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

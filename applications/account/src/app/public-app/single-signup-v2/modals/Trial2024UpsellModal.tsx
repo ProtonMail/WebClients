@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import useLoading from '@proton/hooks/useLoading';
@@ -156,7 +156,7 @@ const Trial2024UpsellModal = ({
     const planIDs = checkTrialResult.planData.planIDs;
 
     return (
-        <ModalTwo {...rest} size="small">
+        <Modal {...rest} size="small">
             <div
                 className="flex mb-4 items-center justify-center"
                 style={{ color: 'var(--promotion-text-color)', background: 'var(--promotion-background-start)' }}
@@ -172,7 +172,7 @@ const Trial2024UpsellModal = ({
                 </div>
                 <div>{close}</div>
             </div>
-            <ModalTwoContent>
+            <ModalContent>
                 <div>
                     <div className="text-4xl text-bold text-center mb-2">{planTitle}</div>
                     <div className="flex gap-2 items-center justify-center">
@@ -252,8 +252,8 @@ const Trial2024UpsellModal = ({
                 >
                     {c('Action').t`No, thanks`}
                 </Button>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

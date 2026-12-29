@@ -12,10 +12,10 @@ import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
 import ErrorZone from '@proton/components/components/text/ErrorZone';
 import { CONTACT_IMG_SIZE } from '@proton/shared/lib/contacts/constants';
@@ -125,9 +125,9 @@ const ContactImageModal = ({ url: initialUrl = '', onSubmit, ...rest }: ContactI
     };
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} className="contacts-modal" {...rest}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} className="contacts-modal" {...rest}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <Row>
                     <Label htmlFor="contactImageModal-input-url">{c('Label').t`Add image URL`}</Label>
                     <Field>
@@ -150,8 +150,8 @@ const ContactImageModal = ({ url: initialUrl = '', onSubmit, ...rest }: ContactI
                         ).t`Upload picture`}</FileInput>
                     </Field>
                 </Row>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -159,8 +159,8 @@ const ContactImageModal = ({ url: initialUrl = '', onSubmit, ...rest }: ContactI
                     disabled={imageState === ImageState.Error}
                     loading={isImageLoading}
                 >{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

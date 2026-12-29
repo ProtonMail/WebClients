@@ -9,10 +9,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -146,8 +146,8 @@ const ContactDetailsModal = ({
 
     return (
         // NB: actual modal size defined by custom CSS targeting `.contacts-modal`
-        <ModalTwo size="large" className="contacts-modal" data-testid="contact-details-modal" {...rest}>
-            <ModalTwoHeader
+        <Modal size="large" className="contacts-modal" data-testid="contact-details-modal" {...rest}>
+            <ModalHeader
                 actions={[
                     <Tooltip title={c('Action').t`Edit`}>
                         <Button
@@ -187,7 +187,7 @@ const ContactDetailsModal = ({
                     </Tooltip>,
                 ]}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <ErrorBoundary key={contactID} component={<GenericError className="pt-7 view-column-detail flex-1" />}>
                     <div ref={modalRef}>
                         {isLoading ? (
@@ -214,11 +214,11 @@ const ContactDetailsModal = ({
                     </div>
                     {linkModal}
                 </ErrorBoundary>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

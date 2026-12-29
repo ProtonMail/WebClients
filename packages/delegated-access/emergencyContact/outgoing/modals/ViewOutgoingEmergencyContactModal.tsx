@@ -11,10 +11,10 @@ import type { EnrichedOutgoingDelegatedAccess } from '@proton/account/delegatedA
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -55,9 +55,9 @@ export const ViewOutgoingEmergencyContactModal = ({
     );
 
     return (
-        <ModalTwo {...rest} size="small" as="form">
-            <ModalTwoHeader title={c('emergency_access').t`Emergency access request`} />
-            <ModalTwoContent>
+        <Modal {...rest} size="small" as="form">
+            <ModalHeader title={c('emergency_access').t`Emergency access request`} />
+            <ModalContent>
                 <div className="mb-6 text-center p-4 border border-weak rounded-lg">
                     <div className="mb-3">
                         <img src={userExclamation} alt="" />
@@ -78,8 +78,8 @@ export const ViewOutgoingEmergencyContactModal = ({
                         )}
                     </p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     loading={loading && loadingType === 'grant'}
                     fullWidth
@@ -127,7 +127,7 @@ export const ViewOutgoingEmergencyContactModal = ({
                 >
                     {c('emergency_access').t`Refuse access`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

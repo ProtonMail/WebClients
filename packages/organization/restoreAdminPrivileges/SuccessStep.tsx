@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 
 interface Props {
@@ -15,8 +15,8 @@ interface Props {
 const SuccessStep = ({ hasConvertedMembers, onDone }: Props) => {
     return (
         <>
-            <ModalTwoHeader title={c('organization key reset').t`Organization key reset`} hasClose={false} />
-            <ModalTwoContent>
+            <ModalHeader title={c('organization key reset').t`Organization key reset`} hasClose={false} />
+            <ModalContent>
                 <div className="text-center mb-4">
                     <IcCheckmark size={12} className="color-success" />
                 </div>
@@ -30,10 +30,10 @@ const SuccessStep = ({ hasConvertedMembers, onDone }: Props) => {
                             .t`Your users will receive an email to accept the unprivatization request.`}
                     </p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button fullWidth onClick={onDone}>{c('Action').t`Done`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

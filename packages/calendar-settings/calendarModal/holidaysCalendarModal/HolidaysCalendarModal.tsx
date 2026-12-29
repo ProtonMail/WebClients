@@ -6,9 +6,9 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useGetHolidaysDirectory } from '@proton/calendar/holidaysDirectory/hooks';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -75,24 +75,24 @@ const HolidaysCalendarModal = ({
 
     if (error) {
         return (
-            <ModalTwo as={Form} fullscreenOnMobile size="large" {...rest}>
-                <ModalTwoContent className="calendar-modal-content">
+            <Modal as={Form} fullscreenOnMobile size="large" {...rest}>
+                <ModalContent className="calendar-modal-content">
                     <GenericError />
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={() => window.location.reload()} className="ml-auto" color="norm">
                         {c('Action').t`Close`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
 
     if (!directory || (calendar && !bootstrap)) {
         return (
-            <ModalTwo as={Form} fullscreenOnMobile size="large" {...rest}>
+            <Modal as={Form} fullscreenOnMobile size="large" {...rest}>
                 <Loader />
-            </ModalTwo>
+            </Modal>
         );
     }
 

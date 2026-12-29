@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { c, msgid } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
@@ -38,8 +38,8 @@ export const GlobalBYOESpotlightModal = ({
     );
 
     return (
-        <ModalTwo {...modalProps} size="xsmall">
-            <ModalTwoContent unstyled>
+        <Modal {...modalProps} size="xsmall">
+            <ModalContent unstyled>
                 <div
                     className="relative flex justify-center items-center h-custom bg-lowered"
                     style={{ '--h-custom': '11rem' }}
@@ -70,8 +70,8 @@ export const GlobalBYOESpotlightModal = ({
                         </div>
                     )}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="px-4 pb-4">
+            </ModalContent>
+            <ModalFooter className="px-4 pb-4">
                 <ButtonLike
                     as={SettingsLink}
                     path="/identity-addresses#addresses"
@@ -79,7 +79,7 @@ export const GlobalBYOESpotlightModal = ({
                     className="w-full"
                     color="norm"
                 >{c('Action').t`Connect your email`}</ButtonLike>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

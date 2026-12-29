@@ -9,7 +9,7 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Mark } from '@proton/atoms/Mark/Mark';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import type { IconComponent } from '@proton/icons/component';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
@@ -85,7 +85,7 @@ const Commander = ({ onClose, list, ...rest }: Props) => {
     };
 
     return (
-        <ModalTwo
+        <Modal
             className="commander-modal"
             size="small"
             as={Form}
@@ -182,7 +182,7 @@ const Commander = ({ onClose, list, ...rest }: Props) => {
                     </Scroll>
                 </div>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };
 

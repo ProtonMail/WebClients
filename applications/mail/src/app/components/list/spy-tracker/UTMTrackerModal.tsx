@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { Copy as CopyButton } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import cleanLinkImg from '@proton/styles/assets/img/illustrations/clean-utm-trackers.svg';
 
@@ -25,9 +25,9 @@ const UTMTrackerModal = ({ message, ...rest }: Props) => {
     );
 
     return (
-        <ModalTwo data-testid="utmTrackerModal:trackers" {...rest}>
-            <ModalTwoHeader title={utmTrackerText} data-testid="trackersModal:title" />
-            <ModalTwoContent>
+        <Modal data-testid="utmTrackerModal:trackers" {...rest}>
+            <ModalHeader title={utmTrackerText} data-testid="trackersModal:title" />
+            <ModalContent>
                 <div className="border rounded-lg mb-4 p-4 flex flex-nowrap items-center">
                     <img src={cleanLinkImg} alt="" className="shrink-0" />
                     <p className="color-weak flex-1 pl-4 my-0" data-testid="trackersModal:description">
@@ -72,9 +72,9 @@ const UTMTrackerModal = ({ message, ...rest }: Props) => {
                         </div>
                     );
                 })}
-            </ModalTwoContent>
-            <ModalTwoFooter />
-        </ModalTwo>
+            </ModalContent>
+            <ModalFooter />
+        </Modal>
     );
 };
 

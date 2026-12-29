@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { StripedList } from '@proton/components/components/stripedList/StripedList';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
@@ -27,8 +27,8 @@ const VisionaryUpsellModal = ({ plan, appName, onClose, onUpgrade, onContinue, .
     const storage = humanSize({ bytes: plan.MaxSpace, fraction: 0, unitOptions: { max: 'TB' } });
 
     return (
-        <ModalTwo {...rest} disableCloseOnEscape={true} size="small">
-            <ModalTwoContent>
+        <Modal {...rest} disableCloseOnEscape={true} size="small">
+            <ModalContent>
                 <div className="flex flex-column gap-4 pt-4">
                     <img src={svg} alt="" />
                     <div className="text-center text-bold h3">{c('bf2023: Info')
@@ -70,16 +70,16 @@ const VisionaryUpsellModal = ({ plan, appName, onClose, onUpgrade, onContinue, .
                         </StripedList>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button shape="ghost" color="norm" fullWidth onClick={onContinue}>
                     {c('pass_signup_2023: Action').t`Start using ${appName}`}
                 </Button>
                 <Button color="norm" fullWidth className="mb-1" onClick={onUpgrade}>
                     {c('bf2023: Action').t`Become a Visionary`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

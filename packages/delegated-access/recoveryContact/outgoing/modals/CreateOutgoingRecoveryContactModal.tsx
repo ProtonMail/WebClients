@@ -9,10 +9,10 @@ import { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outg
 import { useDispatch } from '@proton/account/store/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -56,9 +56,9 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
     if (delegatedAccess) {
         const contact = delegatedAccess.TargetEmail;
         return (
-            <ModalTwo {...rest} size="small">
-                <ModalTwoHeader />
-                <ModalTwoContent>
+            <Modal {...rest} size="small">
+                <ModalHeader />
+                <ModalContent>
                     {getHeader(c('emergency_access').t`Recovery contact added`, email, shieldSuccess)}
                     <div className="mb-4">
                         {getBoldFormattedText(
@@ -66,18 +66,18 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
                                 .t`**${contact}** is now your recovery contact. They can help you unlock your data after you reset your password.`
                         )}
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={rest.onClose} color="norm" loading={loading} type="submit" fullWidth>
                         {c('emergency_access').t`Got it`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
 
     return (
-        <ModalTwo
+        <Modal
             {...rest}
             size="small"
             as="form"
@@ -112,8 +112,8 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
                 );
             }}
         >
-            <ModalTwoHeader />
-            <ModalTwoContent>
+            <ModalHeader />
+            <ModalContent>
                 {getHeader(c('emergency_access').t`Add recovery contact`, email)}
                 <div className="mb-4">
                     {c('emergency_access')
@@ -145,11 +145,11 @@ export const CreateOutgoingRecoveryContactModal = ({ ...rest }: AddOutgoingTrust
                             .t`Your recovery contacts should be people you know and can contact easily.`}
                     </span>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" loading={loading} type="submit">{c('emergency_access').t`Add`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

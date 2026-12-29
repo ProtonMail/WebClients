@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { useModalTwoPromise } from '@proton/atoms/Modal/useModalTwo';
 import type { FreeSubscription } from '@proton/payments/core/interface';
@@ -43,21 +43,21 @@ const VisionaryDowngradeWarningModal = ({ onConfirm, subscription, ...rest }: Vi
     const planTitle = getPlanTitle(subscription);
 
     return (
-        <ModalTwo {...rest} size="small">
-            <ModalTwoHeader title={getVisionaryWarningTitle()} hasClose={false} />
-            <ModalTwoContent>
+        <Modal {...rest} size="small">
+            <ModalHeader title={getVisionaryWarningTitle()} hasClose={false} />
+            <ModalContent>
                 <div>
                     {getVisionaryWarningText(subscription)}{' '}
                     {c('Payments.ModificationWarning').t`Are you sure you want to proceed?`}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onConfirm} className="w-full">{c('Payments.ModificationWarning')
                     .t`Yes, I'm sure`}</Button>
                 <Button onClick={rest.onClose} color="norm" className="w-full">{c('Payments.ModificationWarning')
                     .t`Keep ${planTitle}`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

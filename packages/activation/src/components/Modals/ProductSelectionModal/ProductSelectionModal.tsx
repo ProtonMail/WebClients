@@ -6,7 +6,7 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircledNumber } from '@proton/atoms/CircledNumber/CircledNumber';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
@@ -124,7 +124,7 @@ export const ProductSelectionModal = ({ onClose, provider, source, onComplete, .
 
     return (
         <>
-            <ModalTwo onClose={onClose} {...rest} data-testid="EasySwitch:ImportModal">
+            <Modal onClose={onClose} {...rest} data-testid="EasySwitch:ImportModal">
                 <ModalHeader title={c('Title').t`Import your data to ${BRAND_NAME}`} />
                 <ModalContent>
                     <div className="flex flex-column gap-5">
@@ -245,7 +245,7 @@ export const ProductSelectionModal = ({ onClose, provider, source, onComplete, .
                         {c('Action').t`Continue`}
                     </Button>
                 </ModalFooter>
-            </ModalTwo>
+            </Modal>
 
             {renderClaimProtonAddressModal && (
                 <BYOEClaimProtonAddressModal

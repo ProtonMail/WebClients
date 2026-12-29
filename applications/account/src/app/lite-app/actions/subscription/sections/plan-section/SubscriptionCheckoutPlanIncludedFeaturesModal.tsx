@@ -1,6 +1,6 @@
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { PlanCardFeaturesShort } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import { getShortPlan } from '@proton/payments-hooks/features/plan';
@@ -17,12 +17,12 @@ const SubscriptionCheckoutPlanIncludedFeaturesModal = ({ ...modalProps }: ModalS
     }
 
     return (
-        <ModalTwo {...modalProps} size="large" fullscreenOnMobile={true}>
-            <ModalTwoHeader title={shortPlan.title} hasClose={true} subline={shortPlan.description} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="large" fullscreenOnMobile={true}>
+            <ModalHeader title={shortPlan.title} hasClose={true} subline={shortPlan.description} />
+            <ModalContent>
                 <PlanCardFeaturesShort plan={shortPlan} icon={false} />
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

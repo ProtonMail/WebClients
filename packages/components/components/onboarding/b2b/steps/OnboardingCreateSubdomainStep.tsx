@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import ProtonSubdomainClaimContent, {
     getProtonSubdomainClaimTitle,
@@ -97,13 +97,9 @@ const OnboardingCreateSubdomainStep = ({ onBack, onNextStep }: Props) => {
     return (
         <>
             {!isSuccess && (
-                <ModalTwoHeader
-                    title={getProtonSubdomainClaimTitle(claim)}
-                    titleClassName="text-4xl"
-                    hasClose={false}
-                />
+                <ModalHeader title={getProtonSubdomainClaimTitle(claim)} titleClassName="text-4xl" hasClose={false} />
             )}
-            <ModalTwoContent unstyled={isSuccess}>
+            <ModalContent unstyled={isSuccess}>
                 <Form id={FORM_ID} onSubmit={onSubmit}>
                     <ProtonSubdomainClaimContent
                         claim={claim}
@@ -111,8 +107,8 @@ const OnboardingCreateSubdomainStep = ({ onBack, onNextStep }: Props) => {
                         introClassName="mt-0 mb-6 color-weak"
                     />
                 </Form>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">{footer}</ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter className="flex-column">{footer}</ModalFooter>
         </>
     );
 };

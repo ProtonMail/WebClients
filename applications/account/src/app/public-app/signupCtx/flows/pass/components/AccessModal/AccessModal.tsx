@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME, PASS_APP_NAME, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -22,16 +22,16 @@ export const AccessModal = ({ onClose, onContinue, onSignOut, ...rest }: Props) 
     const plan = PASS_SHORT_APP_NAME;
 
     return (
-        <ModalTwo {...rest} disableCloseOnEscape={true} size="small">
-            <ModalTwoContent>
+        <Modal {...rest} disableCloseOnEscape={true} size="small">
+            <ModalContent>
                 <div className="text-center">
                     <img src={passAccess} alt="" className="mb-4 mt-4" />
                     <h1 className="mb-4 text-bold h3">{c('pass_signup_2023: Info').t`Welcome to ${plan}`}</h1>
                     <div className="mb-6 color-weak">{c('pass_signup_2023: Info')
                         .t`You already have a ${BRAND_NAME} account and can start using ${PASS_APP_NAME} right away.`}</div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     shape="ghost"
                     color="norm"
@@ -53,7 +53,7 @@ export const AccessModal = ({ onClose, onContinue, onSignOut, ...rest }: Props) 
                 >
                     {c('pass_signup_2023: Action').t`Open ${PASS_APP_NAME} vaults`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

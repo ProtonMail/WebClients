@@ -2,8 +2,8 @@ import { isValidElement, useState } from 'react';
 
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import type { ModalSize } from '@proton/atoms/Modal/Modal';
-import { Modal as ModalTwo } from '@proton/atoms/Modal/Modal';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import clsx from '@proton/utils/clsx';
@@ -116,8 +116,8 @@ const OnboardingModal = ({
     }
 
     return (
-        <ModalTwo {...rest} size={size} className={clsx('onboarding-modal', modalClassname)}>
-            <ModalTwoContent className={modalContentClassname}>
+        <Modal {...rest} size={size} className={clsx('onboarding-modal', modalClassname)}>
+            <ModalContent className={modalContentClassname}>
                 {childStep}
                 {displayDots ? (
                     <div className="text-center">
@@ -136,8 +136,8 @@ const OnboardingModal = ({
                         </StepDots>
                     </div>
                 ) : null}
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

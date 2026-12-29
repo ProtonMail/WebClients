@@ -13,9 +13,9 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
-import { ModalContent as ModalTwoContent } from '@proton/atoms/Modal/ModalContent';
-import { ModalFooter as ModalTwoFooter } from '@proton/atoms/Modal/ModalFooter';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
 import { getMailRouteTitles } from '@proton/components/containers/account/constants/settingsRouteTitles';
@@ -51,8 +51,8 @@ export const ConfirmStep = ({
 
     return (
         <>
-            <ModalTwoHeader title={c('PQC optin').t`Enable post-quantum protection?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('PQC optin').t`Enable post-quantum protection?`} />
+            <ModalContent>
                 <div className="mb-2">
                     {c('PQC key generation')
                         .t`This will generate new quantum-resistant encryption keys for your account.`}
@@ -110,8 +110,8 @@ export const ConfirmStep = ({
                             .t`I understand that I will no longer be able to sign in to older versions of ${BRAND_NAME} apps.`}
                     </Label>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="danger"
@@ -121,7 +121,7 @@ export const ConfirmStep = ({
                 >
                     {c('PQC optin').t`Enable and generate keys`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };
@@ -164,8 +164,8 @@ export const KeepRecoveryPhraseStep = ({
 
     return (
         <>
-            <ModalTwoHeader title={c('PQC optin').t`Keep your current recovery phrase?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('PQC optin').t`Keep your current recovery phrase?`} />
+            <ModalContent>
                 <Form id={keepRecoveryPhraseFormId} onSubmit={handleSubmit}>
                     <p className="mt-0 mb-4 color-weak">
                         {c('PQC optin')
@@ -193,15 +193,15 @@ export const KeepRecoveryPhraseStep = ({
                         data-testid="pqc-keep-recovery-phrase-input"
                     />
                 </Form>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column gap-2">
+            </ModalContent>
+            <ModalFooter className="flex flex-column gap-2">
                 <Button type="submit" form={keepRecoveryPhraseFormId} color="norm" fullWidth loading={submitting}>
                     {c('PQC optin').t`Keep recovery phrase`}
                 </Button>
                 <Button shape="ghost" color="norm" fullWidth disabled={submitting} onClick={onSkip}>
                     {c('PQC optin').t`I don't have it, create a new one`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };
@@ -218,8 +218,8 @@ export const ProgressStep = ({
     isResume: boolean;
 }) => (
     <>
-        <ModalTwoHeader title={c('PQC optin').t`Enabling post-quantum protection...`} hasClose={false} />
-        <ModalTwoContent>
+        <ModalHeader title={c('PQC optin').t`Enabling post-quantum protection...`} hasClose={false} />
+        <ModalContent>
             <div className="text-center" role="alert">
                 <div className="inline-block">
                     <LoadingTextStepper
@@ -236,15 +236,15 @@ export const ProgressStep = ({
                     />
                 </div>
             </div>
-        </ModalTwoContent>
-        <ModalTwoFooter>
+        </ModalContent>
+        <ModalFooter>
             <Button disabled>{c('Action').t`Cancel`}</Button>
             {!isResume && (
                 <Button color="danger" loading data-testid="confirm-pqc-opt-in">
                     {c('PQC optin').t`Enable and generate keys`}
                 </Button>
             )}
-        </ModalTwoFooter>
+        </ModalFooter>
     </>
 );
 
@@ -260,8 +260,8 @@ export const RecoveryKitStep = ({
 
     return (
         <>
-            <ModalTwoHeader title={c('Title').t`Download your recovery phrase`} hasClose={false} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Download your recovery phrase`} hasClose={false} />
+            <ModalContent>
                 <div className="flex flex-column gap-6 pb-6">
                     <RecoveryKitAction
                         cardClasses="rounded-xl border border-solid border-norm"
@@ -285,7 +285,7 @@ export const RecoveryKitStep = ({
                         {c('Action').t`Done`}
                     </Button>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
         </>
     );
 };
@@ -305,13 +305,13 @@ export const SuccessStep = ({
 
     return (
         <>
-            <ModalTwoHeader
+            <ModalHeader
                 title={c('PQC optin').t`Post-quantum protection is on`}
                 leadingContent={<img src={lockWithCheckIllustration} width={80} height={80} alt="" className="mb-4" />}
                 className="flex flex-column items-center text-center"
                 closeButtonProps={{ pill: true, className: 'absolute right-0 top-0 mt-2 mr-2' }}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <p className="m-0 text-center">
                     {c('pqc-optin: Info').t`Your account is now protected by quantum-resistant encryption keys.`}
                 </p>
@@ -327,12 +327,12 @@ export const SuccessStep = ({
                             .jt`Your recovery phrase couldn't be updated. Set up a new one in ${recoverySettingsLink}.`}
                     </Banner>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="weak" fullWidth onClick={onClose} data-testid="pqc-success-done">
                     {c('Action').t`Done`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };
@@ -368,12 +368,12 @@ const getErrorMessage = (failedStage: PqcOptInStage) => {
 
 export const ErrorStep = ({ failedStage, onClose }: { failedStage: PqcOptInStage; onClose?: () => void }) => (
     <>
-        <ModalTwoHeader title={c('PQC optin').t`Couldn't enable post-quantum protection`} />
-        <ModalTwoContent>{getErrorMessage(failedStage)}</ModalTwoContent>
-        <ModalTwoFooter>
+        <ModalHeader title={c('PQC optin').t`Couldn't enable post-quantum protection`} />
+        <ModalContent>{getErrorMessage(failedStage)}</ModalContent>
+        <ModalFooter>
             <Button onClick={onClose} data-testid="pqc-error-close">
                 {c('pqc-optin: Action').t`Close`}
             </Button>
-        </ModalTwoFooter>
+        </ModalFooter>
     </>
 );

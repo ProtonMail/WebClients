@@ -1,5 +1,5 @@
-import { Modal as ModalTwo, type ModalProps } from '@proton/atoms/Modal/Modal';
-import { ModalHeader as ModalTwoHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { FreeTrialSuccessStep } from './FreeTrialSuccessStep';
 
@@ -16,20 +16,20 @@ interface Props extends ModalProps {
 /** Last step of the free trial as a modal: the trial is active, the user is invited to use the first Plus feature. */
 export const FreeTrialSuccessModal = ({ trialEndDate, onCreateAddress, onGoToInbox, noCard, ...rest }: Props) => {
     return (
-        <ModalTwo
+        <Modal
             size="medium"
             fullscreenOnMobile
             {...rest}
             className="free-trial-success-modal overflow-auto"
             data-testid="EasySwitch:FreeTrialSuccessModal"
         >
-            <ModalTwoHeader />
+            <ModalHeader />
             <FreeTrialSuccessStep
                 trialEndDate={trialEndDate}
                 onCreateAddress={onCreateAddress}
                 onGoToInbox={onGoToInbox}
                 noCard={noCard}
             />
-        </ModalTwo>
+        </Modal>
     );
 };
