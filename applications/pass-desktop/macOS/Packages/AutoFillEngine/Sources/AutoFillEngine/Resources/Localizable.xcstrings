@@ -3389,6 +3389,12 @@
             "value" : "Copiar automáticamente el código 2FA después de autorrellenar la contraseña"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi 2FA-koodi automaattisesti salasanan täytön jälkeen"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4212,7 +4218,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velg en lagret passnøkkel for å logge på %@"
+            "value" : "Velg en lagret tilgangsnøkkel for å logge på %@"
           }
         },
         "nl" : {
@@ -5684,7 +5690,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vytvořeno v"
+            "value" : "Vytvořeno"
           }
         },
         "da" : {
@@ -5768,7 +5774,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opprettet den"
+            "value" : "Opprettet"
           }
         },
         "nl" : {
@@ -6109,6 +6115,12 @@
             "value" : "Dispositivo"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laite"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6214,7 +6226,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aygıt"
+            "value" : "Cihaz"
           }
         },
         "uk" : {
@@ -7770,7 +7782,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fyll lösenord"
+            "value" : "Fyll i lösenord"
           }
         },
         "tr" : {
@@ -9782,7 +9794,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naposledy automaticky vyplněno v"
+            "value" : "Poslední automatické vyplnění"
           }
         },
         "da" : {
@@ -9920,7 +9932,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senast autofylld"
+            "value" : "Senast automatiskt ifylld på"
           }
         },
         "tr" : {
@@ -10162,7 +10174,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upraveno v"
+            "value" : "Změněno"
           }
         },
         "da" : {
@@ -10198,7 +10210,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modificado a las"
+            "value" : "Modificado el"
           }
         },
         "fr" : {
@@ -10496,7 +10508,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ için öneri yok"
+            "value" : "%@ için bir öneri yok"
           }
         },
         "uk" : {
@@ -11558,7 +11570,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pass versión"
+            "value" : "Versión de Pass"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passin versio"
           }
         },
         "fr" : {
@@ -11666,7 +11684,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pass Sürümü"
+            "value" : "Pass sürümü"
           }
         },
         "uk" : {
@@ -11947,6 +11965,12 @@
             "value" : "Inicio de sesión con clave de acceso"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu pääsyavaimella"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11992,7 +12016,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passnøkkelpålogging"
+            "value" : "Tilgangsnøkkelpålogging"
           }
         },
         "nl" : {
@@ -12526,7 +12550,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por favor abra Proton Pass para usar la extensión AutoFill de Proton Pass."
+            "value" : "Abra Proton Pass para usar la extensión de completado automático de Proton Pass."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Proton Pass käyttääksesi Proton Passin automaattitäytön laajennusta."
           }
         },
         "fr" : {
@@ -12628,13 +12658,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Proton Pass för att använda Proton Pass autofyll-tillägg."
+            "value" : "Öppna Proton Pass för att använda Proton Pass automatiskt ifyllnings-tillägg."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proton Pass Otomatik Doldurma eklentisini kullanmak için lütfen Proton Pass’i açın."
+            "value" : "Proton Pass otomatik doldurma eklentisini kullanmak için Proton Pass uygulamasını açın."
           }
         },
         "uk" : {
@@ -12716,7 +12746,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por favor desbloquee Proton Pass para usar la extensión AutoFill de Proton Pass."
+            "value" : "Desbloquee Proton Pass para usar la extensión completado automático de Proton Pass."
           }
         },
         "fr" : {
@@ -12818,13 +12848,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lås upp Proton Pass för att använda Proton Pass autofyll-tillägg."
+            "value" : "Lås upp Proton Pass för att använda Proton Pass automatisk tifyllnings-tillägg."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proton Pass Otomatik Doldurma eklentisini kullanmak için lütfen Proton Pass’in kilidini açın."
+            "value" : "Proton Pass otomatik doldurma eklentisini kullanmak için Proton Pass kilidini açın."
           }
         },
         "uk" : {
@@ -13693,6 +13723,12 @@
             "value" : "Proton Pass está bloqueado"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass on lukittu"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13881,6 +13917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proton Pass no se está ejecutando"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass ei ole käynnissä"
           }
         },
         "fr" : {
@@ -16221,6 +16263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este elemento está siendo compartido"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä kohdetta jaetaan"
           }
         },
         "fr" : {
@@ -18569,6 +18617,12 @@
             "value" : "Aún no tiene inicios de sesión"
           }
         },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinulla ei ole vielä kirjautumisia"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18674,7 +18728,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henüz hiçbir oturum açma bilginiz yok"
+            "value" : "Henüz herhangi bir oturum açma kaydınız yok"
           }
         },
         "uk" : {
@@ -19000,7 +19054,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Organisasjonen tillater ikke lagring av passnøkler."
+            "value" : "Organisasjonen tillater ikke lagring av tilgangsnøkler."
           }
         },
         "nl" : {
