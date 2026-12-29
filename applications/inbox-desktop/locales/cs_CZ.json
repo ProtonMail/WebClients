@@ -32,7 +32,7 @@
         "Kontrolovat pravopis během psaní"
       ],
       "Clear application data": [
-        "Vyčistit data aplikace"
+        "Zrušit data aplikace"
       ],
       "Close Window": [
         "Zavřít okno"
@@ -70,6 +70,9 @@
       "Force Reload": [
         "Vynutit obnovení"
       ],
+      "Help and feedback": [
+        "Nápověda a zpětná vazba"
+      ],
       "Hide ${ MAIL_APP_NAME }": [
         "Skrýt ${ MAIL_APP_NAME }"
       ],
@@ -79,6 +82,9 @@
       "Minimize": [
         "Minimalizovat"
       ],
+      "OK": [
+        "OK"
+      ],
       "Paste": [
         "Vložit"
       ],
@@ -86,7 +92,7 @@
         "Vložit a přizpůsobit styl"
       ],
       "Profile app startup": [
-        "Profilovat start aplikace"
+        "Profilovat spuštění aplikace"
       ],
       "Profile on next launch": [
         "Profilovat při příštím spuštění"
@@ -104,13 +110,16 @@
         "Znovu načíst"
       ],
       "Restart and profile now": [
-        "Restartovat a profilovat nyní"
+        "Restartovat a profilovat"
       ],
       "Restart with logging": [
         "Restartovat s logováním"
       ],
       "Select All": [
         "Vybrat vše"
+      ],
+      "Set as default email app": [
+        "Nastavit jako výchozí e-mailovou aplikaci"
       ],
       "Show All": [
         "Zobrazit vše"
@@ -125,10 +134,10 @@
         "Spustit ${ MAIL_APP_NAME } při přihlášení"
       ],
       "Start Speaking": [
-        "Začněte mluvit"
+        "Začít mluvit"
       ],
       "Stop Speaking": [
-        "Přestaňte mluvit"
+        "Přestat mluvit"
       ],
       "Switch to ${ appName }": [
         "Přepnout na ${ appName }"
@@ -143,10 +152,13 @@
         "Přepnout na režim celé obrazovky"
       ],
       "Undo": [
-        "Zpět"
+        "Vzít zpět"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
         "Odinstalovat ${ MAIL_APP_NAME }"
+      ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Verze ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "Pokud je hardwarová akcelerace aktivována, aplikace využívá k vykreslování vyhrazený grafický hardware vašeho zařízení. Na některých systémech to může způsobovat problémy s kompatibilitou."
@@ -192,10 +204,10 @@
         "Řeč"
       ],
       "Start Speaking": [
-        "Začněte mluvit"
+        "Spustit mluvení"
       ],
       "Stop Speaking": [
-        "Přestaňte mluvit"
+        "Zastavit mluvení"
       ]
     },
     "Context Menu": {
@@ -206,7 +218,7 @@
         "Vyjmout"
       ],
       "Look Up “${ text }”": [
-        "Vyhledat “${ text }”"
+        "Vyhledat „${ text }“"
       ],
       "Paste": [
         "Vložit"
@@ -221,7 +233,7 @@
         "Vybrat vše"
       ],
       "Undo": [
-        "Vrátit"
+        "Vzít zpět"
       ]
     },
     "Error dialog": {
@@ -229,7 +241,7 @@
         "${ MAIL_APP_NAME } - Neočekávaná chyba"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Z důvodu chyby bude aplikace ${ MAIL_APP_NAME } ukončena. Zkuste ji spustit znovu a pokud problém přetrvává, kontaktujte nás. Informace o chybě naleznete v logu aplikace."
+        "Z důvodu chyby bude aplikace ${ MAIL_APP_NAME } ukončena. Zkuste ji spustit znovu, a pokud problém přetrvává, kontaktujte nás. Informace o chybě naleznete v logu aplikace."
       ]
     },
     "error screen": {
@@ -255,11 +267,19 @@
       "File": [
         "Soubor"
       ],
+      "Help": [
+        "Nápověda"
+      ],
       "View": [
         "Zobrazit"
       ],
       "Window": [
         "Okno"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "O aplikaci ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {

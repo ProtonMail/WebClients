@@ -6,12 +6,39 @@
   "contexts": {
     "Action": {
       "Cancel": [
-        "Sefsex"
+        "Bṭel"
+      ],
+      "Open external url": [
+        "Ldi URL tuffiɣt"
+      ],
+      "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
+        "Aprotokol ${ parsedProtocol } ur yettusirga ara. Tebɣiḍ ad teldiḍ URL tuffiɣt?"
       ]
     },
     "App menu": {
+      "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
+        "\"Sfuggul syin snulfu-d profil tura\" ad yessfuggul asnas tura, syin ad yessnulfu-d profil n startup.\n\n\"Snulfu-d profil ɣef usenker i d-iteddun\" ad yessnulfu-d profil tikkelt i d-iteddun mi ara teldiḍ asnas. Seqdec aya i uskiles n tazzla n startup deffir usfuggul."
+      ],
+      "About ${ MAIL_APP_NAME }": [
+        "Ɣef ${ MAIL_APP_NAME }"
+      ],
+      "Actual Size": [
+        "Teɣzi taḥeqqanit"
+      ],
+      "Cancel": [
+        "Bṭel"
+      ],
+      "Check spelling while typing": [
+        "Senqed tira mi tettaruḍ"
+      ],
       "Clear application data": [
         "Sfeḍ isefka n usnas"
+      ],
+      "Close Window": [
+        "Mdel takkurt"
+      ],
+      "Collect startup performance data": [
+        "Jmeɛ isefka n tazzla n startup"
       ],
       "Copy": [
         "Nɣel"
@@ -22,51 +49,165 @@
       "Delete": [
         "Kkes"
       ],
+      "Disable": [
+        "Ssexsi"
+      ],
+      "Disable Hardware Acceleration": [
+        "Ssexsi tazzla n tmeẓla"
+      ],
+      "Enable": [
+        "Sredet"
+      ],
+      "Enable diagnostic logs": [
+        "Sredet inekcam n usenqed"
+      ],
+      "Enable diagnostic logs from the Chromium engine.": [
+        "Sredet inekcam n usenqed seg uẓeṭṭa n Chromium."
+      ],
+      "Enable Hardware Acceleration": [
+        "Sredet tazzla n tmeẓla"
+      ],
+      "Force Reload": [
+        "Ales asali s tazmert"
+      ],
       "Help and feedback": [
-        "Tallalt d iwenniten"
+        "Tallalt d awennit"
+      ],
+      "Hide ${ MAIL_APP_NAME }": [
+        "Ffer ${ MAIL_APP_NAME }"
       ],
       "Hide Others": [
         "Ffer wiyaḍ"
       ],
       "Minimize": [
-        "Simẓi"
+        "Asegzel"
+      ],
+      "OK": [
+        "Ih"
+      ],
+      "Paste": [
+        "Qeṣṣ"
+      ],
+      "Paste and Match Style": [
+        "Qeṣṣ yerna sdukkel aɣanib"
+      ],
+      "Profile app startup": [
+        "Snulfu-d profil n startup n usnas"
+      ],
+      "Profile on next launch": [
+        "Snulfu-d profil ɣef usenker i d-iteddun"
       ],
       "Quit": [
         "Ffeɣ"
       ],
+      "Quit ${ MAIL_APP_NAME }": [
+        "Ffɣ seg ${ MAIL_APP_NAME }"
+      ],
+      "Redo": [
+        "Ɛawed"
+      ],
       "Reload": [
         "Smiren"
       ],
+      "Restart and profile now": [
+        "Sfuggul syin snulfu-d profil tura"
+      ],
+      "Restart with logging": [
+        "Sfuggul s yinekcam"
+      ],
       "Select All": [
         "Fren kullec"
+      ],
+      "Set as default email app": [
+        "Sbadu asnas n yimayl d amezwer"
       ],
       "Show All": [
         "Sken akk"
       ],
       "Show logs": [
-        "Sken-d iɣmisen"
+        "Sken-d inekcam"
       ],
       "Speech": [
         "Ameslay"
       ],
+      "Start ${ MAIL_APP_NAME } at login": [
+        "Bdu ${ MAIL_APP_NAME } deg unekcum"
+      ],
+      "Start Speaking": [
+        "Bdu asawal"
+      ],
+      "Stop Speaking": [
+        "Sbedd asawal"
+      ],
+      "Switch to ${ appName }": [
+        "Ddu ɣer ${ appName }"
+      ],
+      "These logs help us diagnose issues. The app will restart to apply the change.": [
+        "Inekcam-a ttɛawen-aɣ akken ad nsenqed uguren. Asnas ad yessfuggul akken ad yessnas ubeddel."
+      ],
+      "This will measure how long the app takes to start and save a report to your logs folder.": [
+        "Aya ad yekiles acḥal n lweqt i yettwaṭṭef usnas i usenker, syin ad yessekles aneqqis deg ukaram-ik·im n yinekcam."
+      ],
+      "Toggle Full Screen": [
+        "Beddel agdil ummid"
+      ],
       "Undo": [
-        "Sefsex"
+        "Sewti"
+      ],
+      "Uninstall ${ MAIL_APP_NAME }": [
+        "Kkes asbeddi n ${ MAIL_APP_NAME }"
+      ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Tasuffa ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
+      ],
+      "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
+        "Mi yettwasred useɣlal n uhardware, asnas yesseqdec hardware n ugrafiku usligen n ubenk-ik·im i uskan. Aya yezmer ad yessebba uguren n umsasa deg kra n yinagrawen."
+      ],
+      "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
+        "Bla aseɣlal n uhardware, asnas yesseqdec asenfar s useɣẓan deg wemkan n tkarḍa-ik·im n ugrafiku. Tzemreḍ ad twaliḍ animasiyun ttɛeḍḍilen yerna CPU yesseqdec ugar."
+      ],
+      "Zoom": [
+        "Asemmeqqer"
+      ],
+      "Zoom In": [
+        "Smeqqer"
+      ],
+      "Zoom Out": [
+        "Smeẓẓi"
       ]
     },
     "App Menu": {
+      "Disable Hardware Acceleration": [
+        "Ssexsi aseɣlal n uhardware"
+      ],
+      "Enable Hardware Acceleration": [
+        "Sredet aseɣlal n uhardware"
+      ],
       "Services": [
         "Imeẓluyen"
       ]
     },
     "Context menu": {
+      "Add to dictionary": [
+        "Rnu ɣer umesgzi"
+      ],
       "Copy link": [
         "Nɣel aseɣwen"
+      ],
+      "Emoji and Symbols": [
+        "Imujiyen d yizamulen"
       ],
       "Save image as…": [
         "Selles tugna am…"
       ],
       "Speech": [
         "Ameslay"
+      ],
+      "Start Speaking": [
+        "Bdu asawal"
+      ],
+      "Stop Speaking": [
+        "Sbedd asawal"
       ]
     },
     "Context Menu": {
@@ -76,16 +217,47 @@
       "Cut": [
         "Gzem"
       ],
+      "Look Up “${ text }”": [
+        "Nadi “${ text }”"
+      ],
+      "Paste": [
+        "Senteḍ"
+      ],
+      "Paste and Match Style": [
+        "Senteḍ, ad yeḍfer uɣanib"
+      ],
+      "Redo": [
+        "Ɛawed"
+      ],
       "Select All": [
         "Fren kullec"
       ],
       "Undo": [
-        "Sefsex"
+        "Sewti"
+      ]
+    },
+    "Error dialog": {
+      "${ MAIL_APP_NAME } - Unexpected error": [
+        "${ MAIL_APP_NAME } - Tuccḍa ur nettwaheggi ara"
+      ],
+      "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
+        "Ɣef tuccḍa, asnas ${ MAIL_APP_NAME } ad yemdel. Ɛreḍ ad t-tesfugguleḍ tikkelt niḍen, ma yella wugur yekkemmel, nermes-aɣ-d. Tilɣa ɣef tuccḍa ttwafent deg unekcam n usnas."
       ]
     },
     "error screen": {
+      "Cannot establish connection": [
+        "Ur yezmir ara ad yessbedd tuqqna"
+      ],
+      "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
+        "Ssenqed tuqqna-ik·im n internet neɣ iɣewwaren n uzeṭṭa. Ma yella ugur yessenṭaṭ, ttxil-k·m nermes tallalt n yimsaɣen."
+      ],
       "Try again": [
-        "Ɛreḍ tikkelt-nniḍen"
+        "Ɛreḍ tikkelt niḍen"
+      ]
+    },
+    "loading screen": {
+      "Loading ${ title }…": [
+        "Aṭṭaṛ ${ title }…"
       ]
     },
     "Menu": {
@@ -95,6 +267,9 @@
       "File": [
         "Afaylu"
       ],
+      "Help": [
+        "Tallalt"
+      ],
       "View": [
         "Sken"
       ],
@@ -102,9 +277,14 @@
         "Asfaylu"
       ]
     },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "Ɣef ${ MAIL_APP_NAME }"
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Yezmer lḥal ibeddlen-nni i d-tgeḍ ur ttwasellek ara."
+        "Yezmer lḥal ibeddilen-nni i d-tgeḍ ur ttwasellek ara."
       ],
       "Leave": [
         "Eǧǧ"

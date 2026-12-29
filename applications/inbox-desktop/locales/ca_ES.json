@@ -9,21 +9,21 @@
         "Cancel·la"
       ],
       "Open external url": [
-        "Obre un url extern"
+        "Obre l'URL externa"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
-        "El protocol ${ parsedProtocol } no està permès. Voleu obrir l'URL extern?"
+        "El protocol ${ parsedProtocol } no està permès. Voleu obrir l'URL externa?"
       ]
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "«Reinicia i analitza el rendiment ara» reiniciarà l'aplicació immediatament i capturarà un perfil d'inici.\n\n«Analitza el rendiment en el pròxim llançament» farà l'anàlisi la pròxima vegada que obriu l'aplicació. Utilitzeu-ho per a mesurar la velocitat d'inici després d'una reinicialització."
+        "«Reinicia i analitza el rendiment ara» reiniciarà l'aplicació immediatament i capturarà un perfil d'inici.\n\n«Analitza el rendiment en el pròxim llançament» farà l'anàlisi la pròxima vegada que obriu l'aplicació. Utilitzeu-ho per mesurar la velocitat d'inici després d'una reinicialització."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Quant a ${ MAIL_APP_NAME }"
       ],
       "Actual Size": [
-        "Mida actual"
+        "Mida real"
       ],
       "Cancel": [
         "Cancel·la"
@@ -38,7 +38,7 @@
         "Tanca la finestra"
       ],
       "Collect startup performance data": [
-        "Recopila les dades de rendiment de l'inici"
+        "Recopila les dades de rendiment de la startup"
       ],
       "Copy": [
         "Copia"
@@ -95,7 +95,7 @@
         "Analitza el rendiment de l'inici de l'aplicació"
       ],
       "Profile on next launch": [
-        "Analitza el rendiment en el pròxim llançament"
+        "Perfila en el pròxim inici"
       ],
       "Quit": [
         "Surt"
@@ -113,13 +113,13 @@
         "Reinicia i analitza el rendiment ara"
       ],
       "Restart with logging": [
-        "Reinicia amb el registre activat"
+        "Reinicia amb els registres activats"
       ],
       "Select All": [
         "Selecciona-ho tot"
       ],
       "Set as default email app": [
-        "Estableix com a aplicació de correu electrònic predeterminada"
+        "Marca com a aplicació de correu electrònic per defecte"
       ],
       "Show All": [
         "Mostra-ho tot"
@@ -128,22 +128,22 @@
         "Mostra els registres"
       ],
       "Speech": [
-        "Dicteu"
+        "Veu"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "Inicia ${ MAIL_APP_NAME } a l'inici de sessió"
       ],
       "Start Speaking": [
-        "Inicia el dictat"
+        "Inicia la locució"
       ],
       "Stop Speaking": [
-        "Atura el dictac"
+        "Atura la locució"
       ],
       "Switch to ${ appName }": [
         "Canvia a ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Aquests registres ens ajuden a diagnosticar problemes. L'aplicació es reiniciarà per a aplicar els canvis."
+        "Aquests registres ens ajuden a diagnosticar problemes. L'aplicació es reiniciarà per aplicar el canvi."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
         "Això mesurarà quant de temps triga l'aplicació a iniciar-se i desarà un informe a la carpeta de registres."
@@ -198,16 +198,16 @@
         "Emoji i símbols"
       ],
       "Save image as…": [
-        "Desa la imatge com a..."
+        "Desa la imatge com a…"
       ],
       "Speech": [
-        "Inicia el dictat"
+        "Parla"
       ],
       "Start Speaking": [
-        "Inicia el dictat"
+        "Inicia la lectura"
       ],
       "Stop Speaking": [
-        "Atura el dictac"
+        "Atura la lectura"
       ]
     },
     "Context Menu": {
@@ -241,7 +241,7 @@
         "${ MAIL_APP_NAME }: s'ha produït un error inesperat"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "A causa d'un error, l'aplicació ${ MAIL_APP_NAME } es tancarà. Torneu a executar-la i, si el problema persisteix, contacteu amb nosaltres. Podeu trobar informació sobre l'error al registre de l'aplicació."
+        "A causa d'un error, l'aplicació ${ MAIL_APP_NAME } es tancarà. Torneu a executar-la i, si el problema persisteix, contacteu amb nosaltres. Podeu trobar informació sobre l'error als registres de l'aplicació."
       ]
     },
     "error screen": {
@@ -249,7 +249,7 @@
         "No es pot establir la connexió."
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Comproveu la connexió a Internet o la configuració de la xarxa. Si el problema persisteix, poseu-vos en contacte amb el servei d'atenció al client."
+        "Comproveu la connexió a internet o la configuració de la xarxa. Si el problema persisteix, poseu-vos en contacte amb el servei d'atenció al client."
       ],
       "Try again": [
         "Torna-ho a provar"
@@ -262,7 +262,7 @@
     },
     "Menu": {
       "Edit": [
-        "Edita"
+        "Editar"
       ],
       "File": [
         "Fitxer"
@@ -287,13 +287,13 @@
         "És possible que els canvis que hàgiu fet no es desin."
       ],
       "Leave": [
-        "Sortir"
+        "Surt"
       ],
       "Leave page?": [
         "Voleu sortir de la pàgina?"
       ],
       "Stay": [
-        "Romandre"
+        "Queda't"
       ]
     }
   }

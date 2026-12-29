@@ -17,7 +17,7 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Herstarten en direct profileren\" start de app onmiddellijk opnieuw op en maakt een profiel van het opstarten aan.\n\n\"Profileer bij volgende lancering\" profileert de volgende keer dat u de app opent. Gebruik dit om de opstartsnelheid na een herstart te meten."
+        "\"Herstarten en direct profileren\" herstart de app onmiddellijk en legt een startupprofiel vast.\n\n\"Profileren bij volgende start\" maakt een profiel aan wanneer u de app de volgende keer opent. Gebruik dit om de startupsnelheid na een herstart te meten."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Over ${ MAIL_APP_NAME }"
@@ -29,16 +29,16 @@
         "Annuleren"
       ],
       "Check spelling while typing": [
-        "Controleer de spelling tijden het typen"
+        "Controleer de spelling tijdens het typen"
       ],
       "Clear application data": [
-        "Verwijder applicatiegegevens"
+        "Toepassingsgegevens wissen"
       ],
       "Close Window": [
         "Venster sluiten"
       ],
       "Collect startup performance data": [
-        "Opstart prestatiegegevens verzamelen"
+        "Opstartprestatiegegevens verzamelen"
       ],
       "Copy": [
         "Kopiëren"
@@ -53,19 +53,19 @@
         "Uitschakelen"
       ],
       "Disable Hardware Acceleration": [
-        "Schakel hardware Acceleratie uit"
+        "Hardwareversnelling uitschakelen"
       ],
       "Enable": [
-        "Activeer"
+        "Inschakelen"
       ],
       "Enable diagnostic logs": [
-        "Diagnostische logs inschakelen"
+        "Diagnostische logboeken inschakelen"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
-        "Schakel diagnostische logboeken van de Chromium-engine in."
+        "Diagnostische logboeken van de Chromium-engine inschakelen."
       ],
       "Enable Hardware Acceleration": [
-        "Schakel hardware Acceleratie in"
+        "Hardwareversnelling inschakelen"
       ],
       "Force Reload": [
         "Opnieuw laden forceren"
@@ -92,19 +92,19 @@
         "Plakken en stijl aanpassen"
       ],
       "Profile app startup": [
-        "Profileer app opstart"
+        "Startup van de app profileren"
       ],
       "Profile on next launch": [
-        "Profileer bij volgende lancering"
+        "Profileren bij volgende start"
       ],
       "Quit": [
         "Afsluiten"
       ],
       "Quit ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }l afsluiten"
+        "${ MAIL_APP_NAME } afsluiten"
       ],
       "Redo": [
-        "Herstel ongedaan maken"
+        "Opnieuw"
       ],
       "Reload": [
         "Opnieuw laden"
@@ -125,7 +125,7 @@
         "Alles tonen"
       ],
       "Show logs": [
-        "Logboeken weergeven"
+        "Logboeken tonen"
       ],
       "Speech": [
         "Spraak"
@@ -140,13 +140,13 @@
         "Stop met spreken"
       ],
       "Switch to ${ appName }": [
-        "Schakel over naar ${ appName }"
+        "Overschakelen naar ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Deze logboeken helpen ons problemen te diagnosticeren. De app wordt opnieuw opgestart om de wijziging toe te passen."
+        "Deze logboeken helpen ons problemen te diagnosticeren. De app wordt herstart om de wijziging toe te passen."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Dit meet hoe lang de app erover doet om te starten en slaat een rapport op in uw logs folder."
+        "Dit meet hoe lang de app erover doet om te starten en slaat een rapport op in uw map met logboeken."
       ],
       "Toggle Full Screen": [
         "Volledig scherm in-/uitschakelen"
@@ -155,13 +155,13 @@
         "Ongedaan maken"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
-        "Deinstalleer ${ MAIL_APP_NAME }"
+        "Deïnstalleren ${ MAIL_APP_NAME }"
       ],
       "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
-        "Versie ${ version } (${ buildInfo }) ${ pkg.config.copyright }"
+        "Versie ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Wanneer hardwareversnelling is ingeschakeld, gebruikt de app de gereserveerde grafische hardware van uw apparaat voor de weergave. Dit kan op sommige systemen compatibiliteitsproblemen veroorzaken."
+        "Wanneer hardwareversnelling is ingeschakeld, gebruikt de app de eigen grafische hardware van uw apparaat voor de weergave. Dit kan op sommige systemen compatibiliteitsproblemen veroorzaken."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
         "Zonder hardwareversnelling gebruikt de app software-rendering in plaats van uw grafische kaart. U kunt tragere animaties en een hoger CPU-verbruik opmerken."
@@ -178,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Schakel hardware Acceleratie uit"
+        "Hardwareversnelling uitschakelen"
       ],
       "Enable Hardware Acceleration": [
-        "Schakel hardware Acceleratie in"
+        "Hardwareversnelling inschakelen"
       ],
       "Services": [
         "Diensten"
@@ -195,7 +195,7 @@
         "Link kopiëren"
       ],
       "Emoji and Symbols": [
-        "Emoji's en Symbolen"
+        "Emoji's en symbolen"
       ],
       "Save image as…": [
         "Afbeelding opslaan als…"
@@ -227,7 +227,7 @@
         "Plakken en stijl aanpassen"
       ],
       "Redo": [
-        "Herstel ongedaan maken"
+        "Opnieuw"
       ],
       "Select All": [
         "Alles selecteren"
@@ -241,7 +241,7 @@
         "${ MAIL_APP_NAME } - Onverwachte fout"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Door een fout wordt de ${ MAIL_APP_NAME } app afgesloten. Probeer deze opnieuw te starten en neem contact met ons op als het probleem zich blijft voordoen. Informatie over de fout vindt u in het applicatielogboek."
+        "Door een fout wordt de ${ MAIL_APP_NAME }-app afgesloten. Probeer deze opnieuw te starten en neem contact met ons op als het probleem zich blijft voordoen. Informatie over de fout vindt u in het toepassingslogboek."
       ]
     },
     "error screen": {
@@ -249,7 +249,7 @@
         "Kan geen verbinding maken"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Controleer uw internetverbinding of netwerkinstellingen. Als het probleem zich blijft voordoen, neem dan contact op met de klantenservice."
+        "Controleer uw internetverbinding of netwerkinstellingen. Als het probleem zich blijft voordoen, neem dan contact op met klantenondersteuning."
       ],
       "Try again": [
         "Opnieuw proberen"
@@ -257,12 +257,12 @@
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "${ title } laden"
+        "${ title } laden…"
       ]
     },
     "Menu": {
       "Edit": [
-        "Bewerk"
+        "Bewerken"
       ],
       "File": [
         "Bestand"
@@ -284,7 +284,7 @@
     },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Veranderingen die u heeft aangebracht worden mogelijk niet opgeslagen."
+        "Veranderingen die u heeft aangebracht, worden mogelijk niet opgeslagen."
       ],
       "Leave": [
         "Verlaten"
@@ -293,7 +293,7 @@
         "Pagina verlaten?"
       ],
       "Stay": [
-        "Blijf"
+        "Blijven"
       ]
     }
   }

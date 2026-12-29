@@ -17,10 +17,10 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Znova zaženi in nastavi profil zdaj\" bo takoj ponovno zagnal aplikacijo in ustvaril profil zagona.\n\n\"Profil ob naslednjem zagonu\" bo ustvaril profil ob naslednjem odprtju aplikacije. Uporabite to za merjenje hitrosti zagona po ponovnem zagonu."
+        "»Znova zaženi in zajemi profil zdaj« bo takoj ponovno zagnal aplikacijo in zajel profil zagona.\n\n»Zajemi profil ob naslednjem zagonu« bo zajel profil ob naslednjem odprtju aplikacije. Uporabite to za merjenje hitrosti zagona po ponovnem zagonu."
       ],
       "About ${ MAIL_APP_NAME }": [
-        "Vizitka ${ MAIL_APP_NAME }"
+        "O aplikaciji ${ MAIL_APP_NAME }"
       ],
       "Actual Size": [
         "Dejanska velikost"
@@ -32,13 +32,13 @@
         "Preverjanje črkovanja med tipkanjem"
       ],
       "Clear application data": [
-        "Počisti podatke o aplikaciji"
+        "Počisti podatke aplikacije"
       ],
       "Close Window": [
         "Zapri okno"
       ],
       "Collect startup performance data": [
-        "Zbirajte podatke o uspešnosti zagona"
+        "Zbiraj podatke o zmogljivosti zagona"
       ],
       "Copy": [
         "Kopiraj"
@@ -80,7 +80,7 @@
         "Skrij druge"
       ],
       "Minimize": [
-        "Pomanjšaj"
+        "Strni"
       ],
       "OK": [
         "V redu"
@@ -89,10 +89,10 @@
         "Prilepi"
       ],
       "Paste and Match Style": [
-        "Prilepi in spoji oblikovanje"
+        "Prilepi in uskladi slog"
       ],
       "Profile app startup": [
-        "Zagon profila aplikacije"
+        "Profiliranje zagona aplikacije"
       ],
       "Profile on next launch": [
         "Profil ob naslednjem zagonu"
@@ -104,13 +104,13 @@
         "Zapri ${ MAIL_APP_NAME }"
       ],
       "Redo": [
-        "Uveljavi"
+        "Ponovi"
       ],
       "Reload": [
         "Ponovno naloži"
       ],
       "Restart and profile now": [
-        "Znova zaženi in nastavi profil zdaj"
+        "Znova zaženi in zajemi profil zdaj"
       ],
       "Restart with logging": [
         "Ponovni zagon z beleženjem"
@@ -118,11 +118,14 @@
       "Select All": [
         "Izberi vse"
       ],
+      "Set as default email app": [
+        "Nastavi kot privzeto aplikacijo za e-pošto"
+      ],
       "Show All": [
         "Pokaži vse"
       ],
       "Show logs": [
-        "Prikaži dnevnike"
+        "Pokaži dnevnike"
       ],
       "Speech": [
         "Govor"
@@ -161,7 +164,7 @@
         "Ko je omogočeno strojno pospeševanje, aplikacija uporablja namensko grafično strojno opremo vaše naprave. To lahko v nekaterih sistemih povzroči težave z združljivostjo."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
-        "Brez strojnega pospeševanja aplikacija namesto grafične kartice uporablja programsko izrisovanje. Zaradi tega so lahko animacije upočasnjene, poraba CPE pa višja."
+        "Brez strojnega pospeševanja aplikacija namesto grafične kartice uporablja programsko izrisovanje. Zaradi tega so lahko animacije upočasnjene, poraba procesorja pa višja."
       ],
       "Zoom": [
         "Povečaj"
@@ -195,7 +198,7 @@
         "Emoji in simboli"
       ],
       "Save image as…": [
-        "Shrani sliko kot …"
+        "Shrani sliko kot…"
       ],
       "Speech": [
         "Govor"
@@ -221,10 +224,10 @@
         "Prilepi"
       ],
       "Paste and Match Style": [
-        "Prilepi in spoji oblikovanje"
+        "Prilepi in uskladi oblikovanje"
       ],
       "Redo": [
-        "Uveljavi"
+        "Ponovi"
       ],
       "Select All": [
         "Izberi vse"
@@ -246,7 +249,7 @@
         "Ni mogoče vzpostaviti povezave"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Preverite vašo spletno povezavo ali nastavitve omrežja. Če se težava ponavlja, se obrnite na podporo strankam."
+        "Preverite internetno povezavo ali nastavitve omrežja. Če težava ostaja, se obrnite na podporo strankam."
       ],
       "Try again": [
         "Poskusi znova"
@@ -254,7 +257,7 @@
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "${ title } se nalaga …"
+        "${ title } se nalaga…"
       ]
     },
     "Menu": {
@@ -276,7 +279,7 @@
     },
     "Title": {
       "About ${ MAIL_APP_NAME }": [
-        "Vizitka ${ MAIL_APP_NAME }"
+        "O aplikaciji ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {

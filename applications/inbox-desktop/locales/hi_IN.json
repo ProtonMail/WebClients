@@ -9,7 +9,7 @@
         "रद्द करें"
       ],
       "Open external url": [
-        "बाहरी यूआरएल खोलें"
+        "बाहरी URL खोलें"
       ],
       "The protocol ${ parsedProtocol } is not allowed. Do you want to open the external url?": [
         "प्रोटोकॉल ${ parsedProtocol } की अनुमति नहीं है। क्या बाहरी URL खोलना है?"
@@ -32,7 +32,7 @@
         "टाइप करते समय वर्तनी जांचें"
       ],
       "Clear application data": [
-        "एप्लिकेशन डेटा साफ़ करें"
+        "एप्लीकेशन डेटा हटाएं"
       ],
       "Close Window": [
         "विंडो बंद करें"
@@ -53,7 +53,7 @@
         "अक्षम करें"
       ],
       "Disable Hardware Acceleration": [
-        "हार्डवेयर एक्सिलरेशन अक्षम करें"
+        "हार्डवेयर एक्सेलरेशन अक्षम करें"
       ],
       "Enable": [
         "सक्षम करें"
@@ -65,25 +65,25 @@
         "Chromium इंजन से डायग्नोस्टिक लॉग सक्षम करें।"
       ],
       "Enable Hardware Acceleration": [
-        "हार्डवेयर एक्सिलरेशन सक्षम करें"
+        "हार्डवेयर एक्सेलरेशन सक्षम करें"
       ],
       "Force Reload": [
-        "जबर्दस्ती पुनः लोड करें"
+        "ज़बरन रिलोड करें"
       ],
       "Help and feedback": [
         "सहायता और सुझाव"
       ],
       "Hide ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } छिपायें"
+        "${ MAIL_APP_NAME } छिपा दें"
       ],
       "Hide Others": [
-        "बाकियों को छुपाएं"
+        "बाकियों को छिपा दें"
       ],
       "Minimize": [
         "छोटा करें"
       ],
       "OK": [
-        "ठीक"
+        "ठीक है"
       ],
       "Paste": [
         "पेस्ट करें"
@@ -92,7 +92,7 @@
         "पेस्ट करें और स्टाइल मैच करें"
       ],
       "Profile app startup": [
-        "प्रोफाइल ऐप स्टार्टअप"
+        "ऐप स्टार्टअप प्रोफाइल करें"
       ],
       "Profile on next launch": [
         "अगली बार लॉन्च होने पर प्रोफाइल करें"
@@ -101,10 +101,10 @@
         "बंद करें"
       ],
       "Quit ${ MAIL_APP_NAME }": [
-        "बाहर निकलें ${ MAIL_APP_NAME }"
+        "${ MAIL_APP_NAME } से बाहर निकलें"
       ],
       "Redo": [
-        "फिर से"
+        "फिर से करें"
       ],
       "Reload": [
         "रिलोड"
@@ -118,50 +118,53 @@
       "Select All": [
         "सब चुनें"
       ],
+      "Set as default email app": [
+        "डिफॉल्ट ईमेल ऐप के तौर पर सेट करें"
+      ],
       "Show All": [
         "सब दिखाएं"
       ],
       "Show logs": [
-        "संलेख दिखाए"
+        "लॉग दिखाएं"
       ],
       "Speech": [
-        "भाषण"
+        "स्पीच"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
-        "लॉगिन पर ${ MAIL_APP_NAME } शुरू करें"
+        "लॉग-इन पर ${ MAIL_APP_NAME } शुरू करें"
       ],
       "Start Speaking": [
-        "कृपया बोलना शुरू करें"
+        "बोलना शुरू करें"
       ],
       "Stop Speaking": [
-        "कृपया बोलना बंद करे"
+        "बोलना बंद करें"
       ],
       "Switch to ${ appName }": [
         "${ appName } पर स्विच करें"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "ये लॉग समस्याओं का निदान करने में हमारी सहायता करते हैं। बदलाव को लागू करने के लिए ऐप रीस्टार्ट होगा।"
+        "ये लॉग समस्याओं का पता लगाने में हमारी मदद करते हैं। बदलाव को लागू करने के लिए ऐप रीस्टार्ट होगा।"
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
         "यह मापेगा कि ऐप शुरू होने में कितना समय लेता है और आपके लॉग फोल्डर में एक रिपोर्ट सहेजता है।"
       ],
       "Toggle Full Screen": [
-        "पूरी स्क्रीन स्विच करें"
+        "फ़ुल स्क्रीन टॉगल करें"
       ],
       "Undo": [
-        "पूर्ववत् करें"
+        "पहले जैसा करें"
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } अनइंस्टाल करें"
+        "${ MAIL_APP_NAME } अनइंस्टॉल करें"
       ],
       "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
         "वर्ज़न ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "जब हार्डवेयर एक्सिलरेशन सक्षम होता है, तो ऐप रेंडरिंग के लिए आपके डिवाइस के समर्पित ग्राफिक्स हार्डवेयर का उपयोग करता है। इससे कुछ सिस्टम पर अनुकूलता संबंधी समस्याएं हो सकती हैं।"
+        "जब हार्डवेयर एक्सेलरेशन सक्षम होता है, तो ऐप रेंडरिंग के लिए आपके डिवाइस के समर्पित ग्राफिक्स हार्डवेयर का उपयोग करता है। इससे कुछ सिस्टम पर अनुकूलता संबंधी समस्याएं हो सकती हैं।"
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
-        "हार्डवेयर एक्सिलरेशन के बिना, ऐप आपके ग्राफिक्स कार्ड के बजाय सॉफ्टवेयर रेंडरिंग का उपयोग करता है। आपको धीमी एनिमेशन और अधिक CPU उपयोग का अनुभव हो सकता है।"
+        "हार्डवेयर एक्सेलरेशन के बिना, ऐप आपके ग्राफिक्स कार्ड के बजाय सॉफ्टवेयर रेंडरिंग का उपयोग करता है। आपको धीमी एनिमेशन और अधिक CPU उपयोग का अनुभव हो सकता है।"
       ],
       "Zoom": [
         "बड़ा करें"
@@ -175,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "हार्डवेयर एक्सिलरेशन अक्षम करें"
+        "हार्डवेयर एक्सेलरेशन अक्षम करें"
       ],
       "Enable Hardware Acceleration": [
-        "हार्डवेयर एक्सिलरेशन सक्षम करें"
+        "हार्डवेयर एक्सेलरेशन सक्षम करें"
       ],
       "Services": [
         "सेवाएं"
@@ -195,16 +198,16 @@
         "इमोजी और सिंबल"
       ],
       "Save image as…": [
-        "इमेज को ऐसे … सेव करें"
+        "इमेज को ऐसे सेव करें…"
       ],
       "Speech": [
         "भाषण"
       ],
       "Start Speaking": [
-        "कृपया बोलना शुरू करें"
+        "बोलना शुरू करें"
       ],
       "Stop Speaking": [
-        "कृपया बोलना बंद करे"
+        "बोलना बंद करें"
       ]
     },
     "Context Menu": {
@@ -224,13 +227,13 @@
         "पेस्ट करें और स्टाइल मैच करें"
       ],
       "Redo": [
-        "पहले जैसा करें"
+        "दोबारा करें"
       ],
       "Select All": [
         "सब चुनें"
       ],
       "Undo": [
-        "पूर्ववत् करें"
+        "पहले जैसा करें"
       ]
     },
     "Error dialog": {
@@ -238,7 +241,7 @@
         "${ MAIL_APP_NAME } - अप्रत्याशित गड़बड़ी"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "एक गड़बड़ी के कारण, ${ MAIL_APP_NAME } ऐप बंद हो जाएगा। इसे दोबारा चलाने का प्रयास करें और यदि समस्या बनी रहती है, तो हमसे संपर्क करें। गड़बड़ी के बारे में जानकारी एप्लीकेशन लॉग में पाई जा सकती है।"
+        "एक गड़बड़ी के कारण, ${ MAIL_APP_NAME } ऐप बंद हो जाएगा। इसे फिर से चलाकर देखें और यदि समस्या बनी रहती है, तो हमसे संपर्क करें। गड़बड़ी के बारे में जानकारी एप्लीकेशन लॉग में पाई जा सकती है।"
       ]
     },
     "error screen": {
@@ -249,7 +252,7 @@
         "अपना इंटरनेट कनेक्शन या नेटवर्क सेटिंग की जांच करें। यदि समस्या बनी रहती है, तो कृपया ग्राहक सहायता से संपर्क करें।"
       ],
       "Try again": [
-        "वापस कोशिश करें"
+        "फिर से कोशिश करें"
       ]
     },
     "loading screen": {
@@ -259,7 +262,7 @@
     },
     "Menu": {
       "Edit": [
-        "बदलाव करें"
+        "एडिट करें"
       ],
       "File": [
         "फाइल"

@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Cancel": [
-        "Batal"
+        "Batalkan"
       ],
       "Open external url": [
         "Buka URL eksternal"
@@ -17,16 +17,16 @@
     },
     "App menu": {
       "\"Restart and profile now\" will restart the app immediately and capture a startup profile.\n\n\"Profile on next launch\" will profile the next time you open the app. Use this to measure startup speed after a reboot.": [
-        "\"Mulai ulang dan buat profil sekarang\" akan segera memulai ulang aplikasi dan merekam profil awal.\n\n\"Buat profil saat peluncuran berikutnya\" akan membuat profil saat aplikasi dibuka kembali. Gunakan ini untuk mengukur kecepatan startup setelah boot ulang."
+        "\"Mulai ulang dan buat profil\" akan segera memulai ulang aplikasi dan merekam profil saat aplikasi dimulai.\n\n\"Buat profil saat peluncuran berikutnya\" akan membuat profil saat aplikasi dibuka berikutnya. Gunakan ini untuk mengukur kecepatan mulai aplikasi setelah dimulai ulang."
       ],
       "About ${ MAIL_APP_NAME }": [
         "Tentang ${ MAIL_APP_NAME }"
       ],
       "Actual Size": [
-        "Ukuran Asli"
+        "Ukuran asli"
       ],
       "Cancel": [
-        "Batal"
+        "Batalkan"
       ],
       "Check spelling while typing": [
         "Periksa ejaan saat mengetik"
@@ -35,10 +35,10 @@
         "Bersihkan data aplikasi"
       ],
       "Close Window": [
-        "Tutup Jendela"
+        "Tutup jendela"
       ],
       "Collect startup performance data": [
-        "Kumpulkan data performa startup"
+        "Kumpulkan data performa saat mulai"
       ],
       "Copy": [
         "Salin"
@@ -53,7 +53,7 @@
         "Nonaktifkan"
       ],
       "Disable Hardware Acceleration": [
-        "Nonaktifkan Akselerasi Perangkat Keras"
+        "Nonaktifkan akselerasi perangkat keras"
       ],
       "Enable": [
         "Aktifkan"
@@ -65,34 +65,37 @@
         "Aktifkan log diagnostik dari mesin Chromium."
       ],
       "Enable Hardware Acceleration": [
-        "Aktifkan Akselerasi Perangkat Keras"
+        "Aktifkan akselerasi perangkat keras"
       ],
       "Force Reload": [
-        "Paksa Muat Ulang"
+        "Paksa muat ulang"
+      ],
+      "Help and feedback": [
+        "Bantuan dan masukan"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "Sembunyikan ${ MAIL_APP_NAME }"
       ],
       "Hide Others": [
-        "Sembunyikan Yang Lain"
+        "Sembunyikan yang lain"
       ],
       "Minimize": [
         "Perkecil"
       ],
       "OK": [
-        "Oke"
+        "OK"
       ],
       "Paste": [
         "Tempel"
       ],
       "Paste and Match Style": [
-        "Tempel dan Samakan Gaya Tulisan"
+        "Tempel dan samakan gaya tulisan"
       ],
       "Profile app startup": [
         "Buat profil saat aplikasi dimulai"
       ],
       "Profile on next launch": [
-        "Buat profil saat peluncuran berikutnya"
+        "Profil saat peluncuran berikutnya"
       ],
       "Quit": [
         "Keluar"
@@ -107,43 +110,46 @@
         "Muat ulang"
       ],
       "Restart and profile now": [
-        "Mulai ulang dan buat profil sekarang"
+        "Mulai ulang dan buat profil"
       ],
       "Restart with logging": [
         "Mulai ulang dengan logging"
       ],
       "Select All": [
-        "Pilih Semua"
+        "Pilih semua"
+      ],
+      "Set as default email app": [
+        "Tetapkan sebagai aplikasi email bawaan"
       ],
       "Show All": [
-        "Tampilkan Semua"
+        "Tampilkan semua"
       ],
       "Show logs": [
         "Tampilkan log"
       ],
       "Speech": [
-        "Suara"
+        "Ucapan"
       ],
       "Start ${ MAIL_APP_NAME } at login": [
         "Mulai ${ MAIL_APP_NAME } saat masuk"
       ],
       "Start Speaking": [
-        "Mulai Berbicara"
+        "Mulai berbicara"
       ],
       "Stop Speaking": [
-        "Berhenti Berbicara"
+        "Berhenti berbicara"
       ],
       "Switch to ${ appName }": [
         "Beralih ke ${ appName }"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Log ini membantu mendiagnosis masalah. Aplikasi akan memulai ulang untuk menerapkan perubahan."
+        "Log ini membantu kami mendiagnosis isu. Aplikasi akan memulai ulang untuk menerapkan perubahan."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Ini akan mengukur berapa lama waktu yang dibutuhkan aplikasi untuk memulai dan menyimpan laporan ke folder log Anda."
+        "Ini akan mengukur lama waktu yang dibutuhkan aplikasi untuk memulai dan menyimpan laporan ke folder log."
       ],
       "Toggle Full Screen": [
-        "Aktif/Nonaktifkan Layar Penuh"
+        "Aktifkan/Nonaktifkan layar penuh"
       ],
       "Undo": [
         "Urungkan"
@@ -151,8 +157,11 @@
       "Uninstall ${ MAIL_APP_NAME }": [
         "Copot pemasangan ${ MAIL_APP_NAME }"
       ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Versi ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
+      ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Saat akselerasi perangkat keras diaktifkan, aplikasi menggunakan perangkat keras grafis khusus perangkat untuk rendering. Hal ini dapat menyebabkan masalah kompatibilitas pada beberapa sistem."
+        "Saat akselerasi perangkat keras diaktifkan, aplikasi menggunakan perangkat keras grafis khusus perangkat untuk rendering. Hal ini dapat menyebabkan isu kompatibilitas pada beberapa sistem."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
         "Tanpa akselerasi perangkat keras, aplikasi menggunakan rendering perangkat lunak alih-alih kartu grafis. Animasi mungkin terasa lebih lambat dan penggunaan CPU lebih tinggi."
@@ -169,10 +178,10 @@
     },
     "App Menu": {
       "Disable Hardware Acceleration": [
-        "Nonaktifkan Akselerasi Perangkat Keras"
+        "Nonaktifkan akselerasi perangkat keras"
       ],
       "Enable Hardware Acceleration": [
-        "Aktifkan Akselerasi Perangkat Keras"
+        "Aktifkan akselerasi perangkat keras"
       ],
       "Services": [
         "Layanan"
@@ -186,19 +195,19 @@
         "Salin tautan"
       ],
       "Emoji and Symbols": [
-        "Emoji dan Simbol"
+        "Emoji dan simbol"
       ],
       "Save image as…": [
         "Simpan gambar sebagai…"
       ],
       "Speech": [
-        "Percakapan"
+        "Ucapan"
       ],
       "Start Speaking": [
-        "Mulai Berbicara"
+        "Mulai berbicara"
       ],
       "Stop Speaking": [
-        "Berhenti Berbicara"
+        "Berhenti berbicara"
       ]
     },
     "Context Menu": {
@@ -215,13 +224,13 @@
         "Tempel"
       ],
       "Paste and Match Style": [
-        "Tempel dan Samakan Gaya Tulisan"
+        "Tempel dan samakan gaya tulisan"
       ],
       "Redo": [
         "Ulangi"
       ],
       "Select All": [
-        "Pilih Semua"
+        "Pilih semua"
       ],
       "Undo": [
         "Urungkan"
@@ -240,7 +249,7 @@
         "Tidak dapat membuat koneksi"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "Periksa koneksi internet Anda atau pengaturan jaringan. Jika masalah berlanjut, silakan hubungi dukungan pelanggan."
+        "Periksa koneksi internet Anda atau pengaturan jaringan. Jika isu berlanjut, silakan hubungi dukungan pelanggan."
       ],
       "Try again": [
         "Coba lagi"
@@ -266,6 +275,11 @@
       ],
       "Window": [
         "Jendela"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "Tentang ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {
