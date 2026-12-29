@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext } from 'react';
 
-import type { PLANS } from '@proton/payments/core/constants';
+import { PLANS } from '@proton/payments/core/constants';
 import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import { requestFork } from '@proton/shared/lib/authentication/fork/consume';
 import { APPS } from '@proton/shared/lib/constants';
@@ -10,7 +10,7 @@ import type { Cycle } from '@proton/shared/lib/payments/interface';
 import type { PlanPair } from '../lib/planPairs';
 import { TierProvider } from './TierProvider';
 
-export type SignUpPlan = PLANS | 'free';
+export type SignUpPlan = PLANS;
 
 export interface AccountContextValue {
     isSignedIn: boolean;
@@ -36,7 +36,7 @@ export const signIn = () => requestFork({ fromApp: APPS.PROTONTRANSLATE, navigat
  * The account app opens Lumo's sign-up page with this plan selected and without its plan picker. Without a plan it
  * would select Lumo Plus, which a free account isn't.
  */
-export const signUp = (plan: SignUpPlan = 'free', cycle?: Cycle) =>
+export const signUp = (plan: SignUpPlan = PLANS.FREE, cycle?: Cycle) =>
     requestFork({
         fromApp: APPS.PROTONTRANSLATE,
         forkType: ForkType.SIGNUP,

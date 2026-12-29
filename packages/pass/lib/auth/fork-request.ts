@@ -1,3 +1,4 @@
+import { PLANS } from '@proton/payments/core/constants';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import {
     ExtraSessionForkSearchParameters,
@@ -93,5 +94,5 @@ export const getExtensionForkOptions = ({ safari, ...options }: ExtensionForkOpt
     app: APPS.PROTONPASSBROWSEREXTENSION,
     hideRememberMe: true,
     independent: true,
-    plan: safari && options.forkType === ForkType.SIGNUP ? 'free' : undefined,
+    plan: safari && options.forkType === ForkType.SIGNUP ? PLANS.FREE : undefined,
 });

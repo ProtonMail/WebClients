@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { PLANS } from '@proton/payments/core/constants';
 import { VPN_APP_NAME } from '@proton/shared/lib/constants';
 
 import tvLogo from '../assets/tv.svg';
@@ -18,7 +19,7 @@ export const TvNotSignedIn = ({
     const isFromAmazon = signupParams.get('source') === 'amazon';
 
     if (isFromAmazon) {
-        signupParams.set('plan', 'free');
+        signupParams.set('plan', PLANS.FREE);
     }
 
     return (

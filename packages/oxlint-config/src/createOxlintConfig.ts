@@ -43,6 +43,7 @@ export const base = defineConfig({
     ],
     rules: {
         'custom-rules/no-package-self-import': 'error',
+        'custom-rules/no-payment-id-literals': 'error',
         'compat/compat': 'error',
     },
     overrides: [
