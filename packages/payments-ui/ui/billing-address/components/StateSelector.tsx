@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SearchableSelect, {
     type SearcheableSelectProps,
 } from '@proton/components/components/selectTwo/SearchableSelect';

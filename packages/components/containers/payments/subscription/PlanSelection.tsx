@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Info } from '@proton/atoms/Info/Info';
+import { Option } from '@proton/atoms/Option/Option';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
@@ -73,7 +74,6 @@ import MeetLogo from '../../../components/logo/MeetLogo';
 import PassLogo from '../../../components/logo/PassLogo';
 import VpnLogo from '../../../components/logo/VpnLogo';
 import WalletLogo from '../../../components/logo/WalletLogo';
-import Option from '../../../components/option/Option';
 import Price from '../../../components/price/Price';
 import SelectTwo from '../../../components/selectTwo/SelectTwo';
 import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../../../components/upsell/UpsellModal/helpers/getUpsellModalOneDollarOfferConfig';

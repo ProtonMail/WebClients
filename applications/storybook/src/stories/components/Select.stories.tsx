@@ -3,8 +3,8 @@ import { useMemo, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
-import Option from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';

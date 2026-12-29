@@ -1,4 +1,4 @@
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { DEFAULT_FONT_SIZE, FONT_SIZES } from '@proton/shared/lib/mail/fontFace';
 

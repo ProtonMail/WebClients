@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { TTL_LABELS, TTL_OPTIONS } from '../../Lock/LockTTLField';

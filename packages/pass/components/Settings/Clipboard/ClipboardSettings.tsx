@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 

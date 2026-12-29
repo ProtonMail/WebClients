@@ -4,12 +4,12 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import { Option } from '@proton/atoms/Option/Option';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import QuickSettingsSectionRow from '@proton/components/components/drawer/views/quickSettings/QuickSettingsSectionRow';
 import DrawerAppHeadline from '@proton/components/components/drawer/views/shared/DrawerAppHeadline';
 import DrawerAppScrollContainer from '@proton/components/components/drawer/views/shared/DrawerAppScrollContainer';
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 const meta: Meta<typeof DrawerAppScrollContainer> = {

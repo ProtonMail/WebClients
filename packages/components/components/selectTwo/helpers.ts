@@ -1,6 +1,5 @@
+import type { OptionProps } from '@proton/atoms/Option/Option';
 import { normalize } from '@proton/shared/lib/helpers/string';
-
-import type { OptionProps } from '../option/Option';
 
 const includesString = (str1: string, str2: string | undefined) =>
     normalize(str1, true).includes(normalize(str2, true));

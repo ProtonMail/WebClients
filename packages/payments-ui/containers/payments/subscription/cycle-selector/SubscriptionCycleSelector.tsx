@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import Option from '@proton/components/components/option/Option';
 import Price from '@proton/components/components/price/Price';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import CycleItemView from '@proton/components/containers/payments/subscription/cycle-selector/CycleItemView';

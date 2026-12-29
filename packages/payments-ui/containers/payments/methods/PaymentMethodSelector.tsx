@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import { Option } from '@proton/atoms/Option/Option';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { IconComponent } from '@proton/icons/component';
 import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';

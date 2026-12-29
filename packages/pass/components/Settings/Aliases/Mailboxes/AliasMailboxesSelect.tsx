@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { mailboxVerificationRequired } from '../../../../lib/alias/alias.utils';

@@ -8,6 +8,7 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
+import { Option } from '@proton/atoms/Option/Option';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import type { DesktopVersion } from '@proton/desktop/DesktopVersion';
@@ -22,7 +23,6 @@ import { isFedoraOrRedHatBased } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
-import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
 import useInboxDesktopVersion from './useInboxDesktopVersion';
 

@@ -6,12 +6,12 @@ import { c } from 'ttag';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import type { OptionProps } from '@proton/atoms/Option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { SearchInput } from '@proton/atoms/SearchInput/SearchInput';
 import clsx from '@proton/utils/clsx';
 
-import type { OptionProps } from '../option/Option';
-import Option from '../option/Option';
 import SelectButton from './SelectButton';
 import { SelectDisplayValue } from './SelectDisplayValue';
 import SelectOptions from './SelectOptions';

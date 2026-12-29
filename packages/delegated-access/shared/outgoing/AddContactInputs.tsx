@@ -5,7 +5,7 @@ import type { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcUser } from '@proton/icons/icons/IcUser';

@@ -7,6 +7,7 @@ import { Card } from '@proton/atoms/Card/Card';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Input } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Radio } from '@proton/atoms/Radio/Radio';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
@@ -20,7 +21,6 @@ import DropdownButton from '@proton/components/components/dropdown/DropdownButto
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import NotificationsContainer from '@proton/components/containers/notifications/Container';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import DateInputTwo from '@proton/components/components/v2/input/DateInputTwo';
 import { IcClock } from '@proton/icons/icons/IcClock';

@@ -3,7 +3,7 @@ import { type FC, type PropsWithChildren, useEffect } from 'react';
 import type { FormikContextType } from 'formik';
 import { c } from 'ttag';
 
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import { IcArrowUpAndRightBig } from '@proton/icons/icons/IcArrowUpAndRightBig';
 import noop from '@proton/utils/noop';
 

@@ -2,9 +2,9 @@ import type { FC } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { Option } from '@proton/atoms/Option/Option';
 import { Slider, SliderSizeEnum } from '@proton/atoms/Slider/Slider';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';
 

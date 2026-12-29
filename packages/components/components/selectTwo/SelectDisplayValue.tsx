@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Fragment } from 'react';
 
-import type { OptionProps } from '../option/Option';
+import type { OptionProps } from '@proton/atoms/Option/Option';
 
 type SelectDisplayValueProps<V> = {
     placeholder?: string;

@@ -4,13 +4,13 @@ import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeet
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Option } from '@proton/atoms/Option/Option';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { BookingLocation } from '@proton/calendar/bookings/types';
 import { getBookingEventDurationOptions } from '@proton/calendar/eventDefaults';
 import { MinimumNoticeMode } from '@proton/calendar/interfaces/Bookings';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcCalendarDay } from '@proton/icons/icons/IcCalendarDay';
 import { IcCalendarLock } from '@proton/icons/icons/IcCalendarLock';

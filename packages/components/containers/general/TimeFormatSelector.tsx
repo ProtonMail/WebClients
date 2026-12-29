@@ -4,6 +4,7 @@ import { userSettingsActions } from '@proton/account/userSettings';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Option } from '@proton/atoms/Option/Option';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { updateTimeFormat } from '@proton/shared/lib/api/settings';
@@ -13,7 +14,6 @@ import { loadDateLocale } from '@proton/shared/lib/i18n/loadLocale';
 import { SETTINGS_TIME_FORMAT, type UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import { getDefaultTimeFormat } from '@proton/shared/lib/settings/helper';
 
-import Option from '../../components/option/Option';
 import SelectTwo from '../../components/selectTwo/SelectTwo';
 import { getAutomaticText } from './helper';
 

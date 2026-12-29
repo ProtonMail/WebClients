@@ -2,10 +2,10 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Option } from '@proton/atoms/Option/Option';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Alert from '@proton/components/components/alert/Alert';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { useRequest } from '../../../../hooks/useRequest';

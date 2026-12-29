@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { Button } from '@proton/atoms/Button/Button';
+import { Option } from '@proton/atoms/Option/Option';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
 import useLoading from '@proton/hooks/useLoading';

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import Option from '@proton/components/components/option/Option';
+import { Option } from '@proton/atoms/Option/Option';
 import type { OptionProps } from '@proton/components/components/select/Select';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import { useFolders } from '@proton/mail/store/labels/hooks';

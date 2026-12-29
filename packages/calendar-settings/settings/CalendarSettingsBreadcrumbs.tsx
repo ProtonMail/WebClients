@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
+import { Option } from '@proton/atoms/Option/Option';
 import CollapsingBreadcrumbs from '@proton/components/components/collapsingBreadcrumbs/CollapsingBreadcrumbs';
-import Option from '@proton/components/components/option/Option';
 import SelectOptions from '@proton/components/components/selectTwo/SelectOptions';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { getCalendarSubpagePath, getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';

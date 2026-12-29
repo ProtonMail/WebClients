@@ -1,8 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react';
 
 import type { NodeOrBoolean } from '@proton/atoms/InputField/InputField';
-
-import type { OptionProps } from '../option/Option';
+import type { OptionProps } from '@proton/atoms/Option/Option';
 
 export type SelectChangeEvent<V> = {
     value: V;

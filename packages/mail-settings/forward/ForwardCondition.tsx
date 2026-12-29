@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Option } from '@proton/atoms/Option/Option';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { ConditionComparator } from '@proton/sieve/filterModel';

@@ -5,10 +5,10 @@ import { startOfDay } from 'date-fns';
 import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { Option } from '@proton/atoms/Option/Option';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import DateInput from '@proton/components/components/input/DateInput';
 import TimeInput from '@proton/components/components/input/TimeInput';
-import Option from '@proton/components/components/option/Option';
 import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';

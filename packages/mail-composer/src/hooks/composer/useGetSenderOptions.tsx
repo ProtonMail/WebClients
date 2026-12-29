@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { Option } from '@proton/atoms/Option/Option';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Option from '@proton/components/components/option/Option';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { getFromAddresses } from '@proton/mail-message/helpers/addresses';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
