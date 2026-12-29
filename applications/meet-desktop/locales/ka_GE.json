@@ -27,7 +27,7 @@
         "წაშლა"
       ],
       "Force Reload": [
-        "ნაძალადევი გადატვირთვა"
+        "იძულებითი გადატვირთვა"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "${ MEET_APP_NAME }-ის დამალვა"
@@ -42,13 +42,13 @@
         "ჩასმა"
       ],
       "Paste and Match Style": [
-        "კოპირებისა და ჩასმის სტილი"
+        "ჩასმა და სტილის დამთხვევა"
       ],
       "Quit": [
         "გასვლა"
       ],
       "Quit ${ MEET_APP_NAME }": [
-        "${ MEET_APP_NAME }-დან გასვლა"
+        "${ MEET_APP_NAME }-იდან გასვლა"
       ],
       "Redo": [
         "გამეორება"
@@ -57,16 +57,16 @@
         "თავიდან ჩატვირთვა"
       ],
       "Select All": [
-        "ყველას მონიშვნა"
+        "ყველას არჩევა"
       ],
       "Show All": [
         "ყველას ჩვენება"
       ],
       "Show logs": [
-        "ჟურნალის ჩვენება"
+        "ჟურნალების ჩვენება"
       ],
       "Speech": [
-        "საუბარი"
+        "მეტყველება"
       ],
       "Start ${ MEET_APP_NAME } at login": [
         "${ MEET_APP_NAME }-ის გაშვება სისტემაში შესვლისას"
@@ -101,6 +101,17 @@
         "სერვისები"
       ]
     },
+    "Clear application data prompt": {
+      "Cancel": [
+        "გაუქმება"
+      ],
+      "Clear application data": [
+        "აპლიკაციის მონაცემების გასუფთავება"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "ეს ამოშლის ამ აპთან დაკავშირებულ ყველა მონაცემს. აპი დაიხურება და აპის გამოსაყენებლად კვლავ შესვლა მოგიწევთ."
+      ]
+    },
     "Download warning": {
       "A recording is still being saved": [
         "ჩანაწერი ჯერ კიდევ ინახება"
@@ -120,7 +131,7 @@
     },
     "Error dialog": {
       "Due to an error, the app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "შეცდომის გამო აპი ახლა დაიხურება. სცადეთ, ის თავიდან გაუშვათ და თუ პრობლემა არ გაქრება, დაგვიკავშირდით. ინფორმაცია შეცდომის შესახებ აპლიკაციის ჟურნალში შეგიძლიათ, იპოვოთ."
+        "შეცდომის გამო აპი დაიხურება. სცადეთ, ის თავიდან გაუშვათ და თუ პრობლემა არ გაქრება, დაგვიკავშირდით. ინფორმაცია შეცდომის შესახებ აპლიკაციის ჟურნალში შეგიძლიათ იპოვოთ."
       ],
       "Unexpected error": [
         "გაუთვალისწინებელი შეცდომა"
@@ -128,23 +139,23 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "დაკავშირების შეცდომა"
+        "კავშირის დამყარება ვერ მოხერხდა"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "შეამოწმეთ თქვენი ინტერნეტკავშირი ან ქსელის პარამეტრები. თუ პრობლემა არ გაქრება. დაუკავშირდით მხარდაჭერის გუნდს."
+        "შეამოწმეთ ინტერნეტ-კავშირი ან ქსელის პარამეტრები. თუ პრობლემა კვლავ გრძელდება, დაუკავშირდით მომხმარებელთა მხარდაჭერას."
       ],
       "Try again": [
-        "კიდევ ცდა"
+        "ხელახლა ცდა"
       ]
     },
     "loading screen": {
       "Loading ${ title }…": [
-        "${ title }-ის ჩატვირთვა..."
+        "${ title } იტვირთება…"
       ]
     },
     "Menu": {
       "Edit": [
-        "ჩასწორება"
+        "რედაქტირება"
       ],
       "File": [
         "ფაილი"
@@ -156,6 +167,67 @@
         "ფანჯარა"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "ეკრანის ჩაწერის დაშვება"
+      ],
+      "Cancel": [
+        "გაუქმება"
+      ],
+      "Open System Settings": [
+        "სისტემის პარამეტრების გახსნა"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "ეკრანის გასაზიარებლად, დაუშვით Proton Meet: სისტემის პარამეტრები > კონფიდენციალურობა და უსაფრთხოება > ეკრანისა და სისტემის აუდიოს ჩაწერა."
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "ჩაშენებული"
+      ],
+      "Cancel": [
+        "გაუქმება"
+      ],
+      "Close": [
+        "დახურვა"
+      ],
+      "Display ${ screenNumber }": [
+        "ეკრანი ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "მთელი ეკრანი"
+      ],
+      "External": [
+        "გარე"
+      ],
+      "Hide advanced options": [
+        "დამატებითი პარამეტრების დამალვა"
+      ],
+      "Just one app": [
+        "მხოლოდ ერთი აპი"
+      ],
+      "No windows available to share": [
+        "გასაზიარებელი ფანჯრები არ არის"
+      ],
+      "Share": [
+        "გაზიარება"
+      ],
+      "Share system audio": [
+        "სისტემის აუდიოს გაზიარება"
+      ],
+      "Share your screen": [
+        "ეკრანის გაზიარება"
+      ],
+      "Show advanced options": [
+        "დამატებითი პარამეტრების ჩვენება"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "მნახველები მხოლოდ ამ აპს ხედავენ, მაშინაც კი, თუ ფანჯრებს გადართავთ."
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "მნახველები ხედავენ მთელ თქვენს ეკრანს, მათ შორის აპებსა და შეტყობინებებს."
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
         "ცვლილებები, რომლებიც შეიტანეთ, შეიძლება, არ იყოს შენახული."
@@ -164,10 +236,24 @@
         "გასვლა"
       ],
       "Leave page?": [
-        "გავიდე გვერდიდან?"
+        "გვერდიდან გასვლა?"
       ],
       "Stay": [
         "დარჩენა"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "${ MEET_APP_NAME } განახლება"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "${ MEET_APP_NAME }-ის ახალი ვერსია ჩამოიტვირთა. განახლებების გამოსაყენებლად გადატვირთეთ აპლიკაცია."
+      ],
+      "Later": [
+        "მოგვიანებით"
+      ],
+      "Restart": [
+        "გადატვირთვა"
       ]
     }
   }

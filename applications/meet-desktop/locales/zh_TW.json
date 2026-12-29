@@ -33,7 +33,7 @@
         "隱藏 ${ MEET_APP_NAME }"
       ],
       "Hide Others": [
-        "隱藏其他"
+        "隱藏其它"
       ],
       "Minimize": [
         "最小化"
@@ -45,13 +45,13 @@
         "貼上並符合樣式"
       ],
       "Quit": [
-        "退出"
+        "結束"
       ],
       "Quit ${ MEET_APP_NAME }": [
         "退出 ${ MEET_APP_NAME }"
       ],
       "Redo": [
-        "復原"
+        "重做"
       ],
       "Reload": [
         "重新載入"
@@ -63,7 +63,7 @@
         "顯示全部"
       ],
       "Show logs": [
-        "顯示記錄檔"
+        "顯示日誌"
       ],
       "Speech": [
         "語音"
@@ -72,10 +72,10 @@
         "在登入時啟動 ${ MEET_APP_NAME }"
       ],
       "Start Speaking": [
-        "開始語音"
+        "開始朗讀"
       ],
       "Stop Speaking": [
-        "停止說話"
+        "停止朗讀"
       ],
       "Toggle Developer Tools": [
         "切換開發人員工具"
@@ -99,6 +99,17 @@
     "App Menu": {
       "Services": [
         "服務"
+      ]
+    },
+    "Clear application data prompt": {
+      "Cancel": [
+        "取消"
+      ],
+      "Clear application data": [
+        "清除應用程式資料"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "這會移除與此應用程式相關聯的所有資料。應用程式將會關閉，您需要重新登入才能使用應用程式。"
       ]
     },
     "Download warning": {
@@ -134,7 +145,7 @@
         "請檢查您的網路連線或網路設定。如果問題持續，請聯絡客戶支援服務。"
       ],
       "Try again": [
-        "重試"
+        "再試一次"
       ]
     },
     "loading screen": {
@@ -156,9 +167,70 @@
         "視窗"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "允許螢幕錄影"
+      ],
+      "Cancel": [
+        "取消"
+      ],
+      "Open System Settings": [
+        "開啟系統設定"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "若要共享螢幕，請在「系統設定」>「隱私權與安全性」>「螢幕與系統音訊錄製」中允許 Proton Meet。"
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "內建"
+      ],
+      "Cancel": [
+        "取消"
+      ],
+      "Close": [
+        "關閉"
+      ],
+      "Display ${ screenNumber }": [
+        "顯示器 ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "整個螢幕"
+      ],
+      "External": [
+        "外部"
+      ],
+      "Hide advanced options": [
+        "隱藏進階選項"
+      ],
+      "Just one app": [
+        "僅限單一應用程式"
+      ],
+      "No windows available to share": [
+        "沒有可共享的視窗"
+      ],
+      "Share": [
+        "共享"
+      ],
+      "Share system audio": [
+        "共享系統音訊"
+      ],
+      "Share your screen": [
+        "共享螢幕"
+      ],
+      "Show advanced options": [
+        "顯示進階選項"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "即使您切換視窗，檢視者也只會看到此應用程式。"
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "檢視者會看到您的整個螢幕，包括應用程式與通知。"
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "您所作的變更將不會儲存。"
+        "您所做的變更可能不會儲存。"
       ],
       "Leave": [
         "離開"
@@ -168,6 +240,20 @@
       ],
       "Stay": [
         "停留"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "${ MEET_APP_NAME } 更新"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "已下載新版 ${ MEET_APP_NAME }。請重新啟動應用程式以套用更新。"
+      ],
+      "Later": [
+        "稍後"
+      ],
+      "Restart": [
+        "重新啟動"
       ]
     }
   }

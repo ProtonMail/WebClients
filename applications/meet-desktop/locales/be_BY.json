@@ -9,7 +9,7 @@
         "Аб ${ MEET_APP_NAME }"
       ],
       "Actual Size": [
-        "Актуальны памер"
+        "Фактычны памер"
       ],
       "Clear application data": [
         "Ачысціць даныя праграмы"
@@ -27,7 +27,7 @@
         "Выдаліць"
       ],
       "Force Reload": [
-        "Прымусовая перазагрузка"
+        "Прымусова перазагрузіць"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "Схаваць ${ MEET_APP_NAME }"
@@ -51,7 +51,7 @@
         "Выйсці з ${ MEET_APP_NAME }"
       ],
       "Redo": [
-        "Узнавіць"
+        "Паўтарыць"
       ],
       "Reload": [
         "Перазагрузіць"
@@ -81,13 +81,13 @@
         "Пераключыць інструменты распрацоўшчыка"
       ],
       "Toggle Full Screen": [
-        "Пераключыцца ў поўнаэкранны рэжым"
+        "Пераключыць поўнаэкранны рэжым"
       ],
       "Undo": [
         "Адрабіць"
       ],
       "Zoom": [
-        "Маштаб"
+        "Маштабаваць"
       ],
       "Zoom In": [
         "Павялічыць"
@@ -107,6 +107,9 @@
       ],
       "Clear application data": [
         "Ачысціць даныя праграмы"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "Гэта выдаліць усе даныя, звязаныя з гэтай праграмай. Праграма зачыніцца, і вам давядзецца зноў увайсці, каб карыстацца ёю."
       ]
     },
     "Download warning": {
@@ -117,7 +120,7 @@
         "Працягнуць спампоўванне"
       ],
       "If you quit now, the file may be incomplete or empty. Quit anyway?": [
-        "Калі выйсці цяпер, то файлы могуць быць незавершаны або пустыя."
+        "Калі выйсці цяпер, файл можа быць няпоўным або пустым. Выйсці ўсё роўна?"
       ],
       "Quit anyway": [
         "Выйсці ўсё роўна"
@@ -128,7 +131,7 @@
     },
     "Error dialog": {
       "Due to an error, the app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Праграма будзе закрыта з прычыны памылкі. Паспрабуйце запусціць яе яшчэ раз. Звяжыцеся з нашай службай падтрымкі, калі праблема застанецца. Звесткі аб памылцы можна знайсці ў журнале праграмы."
+        "Праграма будзе закрыта з прычыны памылкі. Паспрабуйце запусціць яе яшчэ раз. Звяжыцеся з намі, калі праблема застанецца. Звесткі аб памылцы можна знайсці ў журнале праграмы."
       ],
       "Unexpected error": [
         "Нечаканая памылка"
@@ -142,7 +145,7 @@
         "Праверце сваё падключэнне да інтэрнэту або сеткавыя налады. Звярніцеся ў службу падтрымкі кліентаў, калі праблема застанецца."
       ],
       "Try again": [
-        "Паўтарыце спробу"
+        "Паспрабаваць зноў"
       ]
     },
     "loading screen": {
@@ -173,11 +176,14 @@
       ],
       "Open System Settings": [
         "Адкрыць сістэмныя налады"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "Каб абагуліць экран, дазвольце Proton Meet у «Сістэмных наладах» > «Прыватнасць і бяспека» > «Запіс экрана і сістэмнага гуку»."
       ]
     },
     "Screen share picker": {
       "Built-in": [
-        "Убудавана"
+        "Убудаваны"
       ],
       "Cancel": [
         "Скасаваць"
@@ -186,7 +192,7 @@
         "Закрыць"
       ],
       "Display ${ screenNumber }": [
-        "Адлюстраваць ${ screenNumber }"
+        "Дысплей ${ screenNumber }"
       ],
       "Entire screen": [
         "Увесь экран"
@@ -217,14 +223,17 @@
       ],
       "Viewers only see this app, even if you switch windows.": [
         "Праглядальнікі ўбачаць толькі гэту праграму, нават калі вы пераключыце вокны."
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "Гледачы бачаць увесь ваш экран, уключаючы праграмы і апавяшчэнні."
       ]
     },
     "Unload warning": {
       "Changes you made may not be saved.": [
-        "Змены, якія вы зрабілі, магчыма не будуць захаваны."
+        "Змены, якія вы зрабілі, магчыма, не будуць захаваны."
       ],
       "Leave": [
-        "Выйсці"
+        "Пакінуць"
       ],
       "Leave page?": [
         "Пакінуць старонку?"
@@ -236,6 +245,9 @@
     "Update prompt": {
       "${ MEET_APP_NAME } update": [
         "Абнаўленне ${ MEET_APP_NAME }"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "Новая версія ${ MEET_APP_NAME } запампавана. Перазапусціце праграму, каб ужыць абнаўленні."
       ],
       "Later": [
         "Пазней"

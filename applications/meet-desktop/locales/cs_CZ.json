@@ -12,7 +12,7 @@
         "Skutečná velikost"
       ],
       "Clear application data": [
-        "Vyčistit data aplikace"
+        "Zrušit data aplikace"
       ],
       "Close Window": [
         "Zavřít okno"
@@ -72,10 +72,10 @@
         "Spustit ${ MEET_APP_NAME } při přihlášení"
       ],
       "Start Speaking": [
-        "Začněte mluvit"
+        "Začít mluvit"
       ],
       "Stop Speaking": [
-        "Přestaňte mluvit"
+        "Přestat mluvit"
       ],
       "Toggle Developer Tools": [
         "Přepnout nástroje pro vývojáře"
@@ -84,7 +84,7 @@
         "Přepnout na režim celé obrazovky"
       ],
       "Undo": [
-        "Zpět"
+        "Vzít zpět"
       ],
       "Zoom": [
         "Přiblížit"
@@ -109,7 +109,7 @@
         "Vyčistit data aplikace"
       ],
       "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
-        "Tímto odstraníte všechna data spojená s touto aplikací. Aplikace se zavře a k jejímu opětnému používání se budete se potřebovat znovu přihlásit."
+        "Tímto odstraníte všechna data spojená s touto aplikací. Aplikace se zavře a pro její další používání se budete muset znovu přihlásit."
       ]
     },
     "Download warning": {
@@ -175,10 +175,10 @@
         "Zrušit"
       ],
       "Open System Settings": [
-        "Otevřít systémové nastavení"
+        "Otevřít Nastavení systému"
       ],
       "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
-        "Pro sdílení obrazovky, povolte Proton Meet v Systémová Nastavení > Soukromí & Zabezpečení > Obrazovka & Systémové Nahrávání Zvuků"
+        "Pro sdílení obrazovky povolte Proton Meet v Nastavení systému > Soukromí a zabezpečení > Záznam obrazovky a systémového zvuku."
       ]
     },
     "Screen share picker": {
@@ -189,7 +189,7 @@
         "Zrušit"
       ],
       "Close": [
-        "Ukončit"
+        "Zavřít"
       ],
       "Display ${ screenNumber }": [
         "Obrazovka ${ screenNumber }"
@@ -222,7 +222,7 @@
         "Zobrazit pokročilé možnosti"
       ],
       "Viewers only see this app, even if you switch windows.": [
-        "Sledující mohou vydět pouze tuto aplikacy, i když změníte okna."
+        "Sledující vidí pouze tuto aplikaci, i když přepnete okno."
       ],
       "Viewers see your entire screen, including apps and notifications.": [
         "Sledující vidí celou vaši obrazovku, včetně aplikací a oznámení."
@@ -244,10 +244,10 @@
     },
     "Update prompt": {
       "${ MEET_APP_NAME } update": [
-        "${ MEET_APP_NAME } aktualizace"
+        "Aktualizace ${ MEET_APP_NAME }"
       ],
       "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
-        "Byla stažena nová verze ${ MEET_APP_NAME }. Restartujte aplikacy pro aplikování aktualizací."
+        "Byla stažena nová verze ${ MEET_APP_NAME }. Restartujte aplikaci pro použití aktualizací."
       ],
       "Later": [
         "Později"

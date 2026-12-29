@@ -27,7 +27,7 @@
         "Sil"
       ],
       "Force Reload": [
-        "Yeniden yüklemeye zorla"
+        "Zorla yeniden yükle"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "${ MEET_APP_NAME } uygulamasını gizle"
@@ -131,10 +131,10 @@
     },
     "Error dialog": {
       "Due to an error, the app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Bir sorun nedeniyle uygulama kapatılacak. Yeniden çalıştırmayı deneyin ve sorun sürerse bizimle görüşün. Sorunla ilgili bilgiler uygulama günlüğünde bulunabilir."
+        "Bir hata nedeniyle uygulama kapatılacak. Yeniden çalıştırmayı deneyin ve sorun sürerse bizimle görüşün. Hatayla ilgili bilgiler uygulama günlüğünde bulunabilir."
       ],
       "Unexpected error": [
-        "Beklenmeyen bir sorun çıktı"
+        "Beklenmeyen hata"
       ]
     },
     "error screen": {
@@ -142,7 +142,7 @@
         "Bağlantı kurulamadı"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "İnternet bağlantınızı ve ağ ayarlarınızı kontrol edin. Sorun sürerse lütfen müşteri destek ekibiyle görüşün."
+        "İnternet bağlantınızı veya ağ ayarlarınızı kontrol edin. Sorun sürerse lütfen müşteri desteğiyle iletişime geçin."
       ],
       "Try again": [
         "Yeniden dene"
@@ -169,7 +169,7 @@
     },
     "Screen share permission": {
       "Allow screen recording": [
-        "Ekran kaydı alınabilsin"
+        "Ekran kaydına izin ver"
       ],
       "Cancel": [
         "İptal"
@@ -183,7 +183,7 @@
     },
     "Screen share picker": {
       "Built-in": [
-        "İç"
+        "Dahili"
       ],
       "Cancel": [
         "İptal"
@@ -192,13 +192,13 @@
         "Kapat"
       ],
       "Display ${ screenNumber }": [
-        "${ screenNumber }. ekranı görüntüle"
+        "${ screenNumber }. ekran"
       ],
       "Entire screen": [
         "Tüm ekran"
       ],
       "External": [
-        "Dış"
+        "Harici"
       ],
       "Hide advanced options": [
         "Gelişmiş seçenekleri gizle"
@@ -225,7 +225,7 @@
         "İzleyiciler, pencereleri değiştirseniz bile yalnızca bu uygulamayı görür."
       ],
       "Viewers see your entire screen, including apps and notifications.": [
-        "İzleyiciler, uygulamalar ve bildirimler ile tüm ekranınızı görür."
+        "İzleyiciler, uygulamalar ve bildirimler dahil tüm ekranınızı görür."
       ]
     },
     "Unload warning": {
@@ -236,7 +236,7 @@
         "Ayrıl"
       ],
       "Leave page?": [
-        "Sayfadan ayrılınsın mı?"
+        "Sayfadan ayrılmak istiyor musunuz?"
       ],
       "Stay": [
         "Kal"
@@ -244,7 +244,7 @@
     },
     "Update prompt": {
       "${ MEET_APP_NAME } update": [
-        "${ MEET_APP_NAME } uygulamasını güncelle"
+        "${ MEET_APP_NAME } güncellemesi"
       ],
       "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
         "Yeni bir ${ MEET_APP_NAME } sürümü indirildi. Güncellemek için uygulamayı yeniden başlatın."

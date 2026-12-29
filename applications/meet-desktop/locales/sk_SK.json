@@ -12,7 +12,7 @@
         "Skutočná veľkosť"
       ],
       "Clear application data": [
-        "Vymazať dáta aplikácie"
+        "Vyčistiť dáta aplikácie"
       ],
       "Close Window": [
         "Zavrieť okno"
@@ -27,7 +27,7 @@
         "Vymazať"
       ],
       "Force Reload": [
-        "Vynútené obnovenie"
+        "Vynútiť obnovenie"
       ],
       "Hide ${ MEET_APP_NAME }": [
         "Skryť ${ MEET_APP_NAME }"
@@ -78,7 +78,7 @@
         "Prestať hovoriť"
       ],
       "Toggle Developer Tools": [
-        "Prepnúť Nástroje pre vývojárov"
+        "Prepnúť nástroje pre vývojárov"
       ],
       "Toggle Full Screen": [
         "Prepnúť na celú obrazovku"
@@ -106,7 +106,7 @@
         "Zrušiť"
       ],
       "Clear application data": [
-        "Vymazať dáta aplikácie"
+        "Vyčistiť dáta aplikácie"
       ],
       "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
         "Týmto odstránite všetky dáta spojené s touto aplikáciou. Aplikácia sa zavrie a na jej používanie sa budete musieť znovu prihlásiť."
@@ -131,7 +131,7 @@
     },
     "Error dialog": {
       "Due to an error, the app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Kvôli chybe sa aplikácia zatvorí. Skúste ju spustiť znova a ak problém pretrváva, kontaktujte nás. Informácie o chybe nájdete v logu aplikácie."
+        "Kvôli chybe sa aplikácia zatvorí. Skúste ju spustiť znova a ak problém pretrváva, kontaktujte nás. Informácie o chybe nájdete v zázname aplikácie."
       ],
       "Unexpected error": [
         "Neočakávaná chyba"
@@ -139,13 +139,13 @@
     },
     "error screen": {
       "Cannot establish connection": [
-        "Nie je možné nadviazať spojenie"
+        "Nie je možné nadviazať pripojenie"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
         "Skontrolujte internetové pripojenie alebo nastavenia siete. Ak problém pretrváva, kontaktujte zákaznícku podporu, prosím."
       ],
       "Try again": [
-        "Skúste znova"
+        "Skúsiť znova"
       ]
     },
     "loading screen": {
@@ -178,7 +178,7 @@
         "Otvoriť Nastavenia systému"
       ],
       "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
-        "Ak chcete zdieľať svoju obrazovku, povoľte Proton Meet v časti Systémové nastavenia > Súkromie a bezpečnosť > Nahrávanie obrazovky a systémového zvuku."
+        "Ak chcete zdieľať svoju obrazovku, povoľte Proton Meet v časti Nastavenia systému > Súkromie a bezpečnosť > Nahrávanie obrazovky a systémového zvuku."
       ]
     },
     "Screen share picker": {
@@ -192,7 +192,7 @@
         "Zavrieť"
       ],
       "Display ${ screenNumber }": [
-        "Zobraziť ${ screenNumber }"
+        "Displej ${ screenNumber }"
       ],
       "Entire screen": [
         "Celá obrazovka"
@@ -201,7 +201,7 @@
         "Externá"
       ],
       "Hide advanced options": [
-        "Skryť rozšírené nastavenia"
+        "Skryť pokročilé možnosti"
       ],
       "Just one app": [
         "Len jedna aplikácia"
@@ -210,16 +210,16 @@
         "Nie sú k dispozícii žiadne okná, ktoré by bolo možné zdieľať"
       ],
       "Share": [
-        "Zdielať"
+        "Zdieľať"
       ],
       "Share system audio": [
         "Zdieľať systémový zvuk"
       ],
       "Share your screen": [
-        "Zdieľať vašu obrazovku"
+        "Zdieľať obrazovku"
       ],
       "Show advanced options": [
-        "Zobraziť pokročilé nastavenia"
+        "Zobraziť pokročilé možnosti"
       ],
       "Viewers only see this app, even if you switch windows.": [
         "Diváci vidia len túto aplikáciu, aj keď prepnete medzi oknami."
