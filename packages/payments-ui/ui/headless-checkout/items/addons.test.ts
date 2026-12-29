@@ -1,36 +1,11 @@
-import type { CouponConfig } from '@proton/payments-hooks/ui/coupon-config/interface';
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
-import { ADDON_NAMES, COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
-import { getStaticCouponConfig } from '@proton/payments/core/coupon-config/get-static-coupon-config';
+import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 
 import { createHeadlessCheckoutContextInner, getHeadlessCheckout } from '../get-headless-checkout';
 import { createAddonItem } from './addons';
 import { defaultApp as app, makeAddon, makeCheckResult, makePlan, makePricing } from './test-helpers';
-
-// Decouple the integration test from live coupon configs: it supplies its own mockCouponDiscountBreakdown so it
-// exercises the breakdown→checkout pipeline, not whatever data a real campaign config happens to carry.
-vi.mock('@proton/payments/core/coupon-config/get-static-coupon-config', () => ({
-    getStaticCouponConfig: vi.fn(),
-}));
-
-const mockBreakdownConfig = {
-    mockCouponDiscountBreakdown: {
-        EUR: {
-            [CYCLE.YEARLY]: [
-                { Name: PLANS.BUNDLE, Amount: -4200 },
-                { Name: ADDON_NAMES.LUMO_BUNDLE, Amount: -2400 },
-            ],
-        },
-    },
-} as unknown as CouponConfig;
-
-beforeEach(() => {
-    vi.mocked(getStaticCouponConfig).mockImplementation((couponCode) =>
-        couponCode === COUPON_CODES.JUNE26BUNDLESALE ? mockBreakdownConfig : undefined
-    );
-});
 
 const bundleProPlan = makePlan({
     Name: PLANS.BUNDLE_PRO_2024,
@@ -263,14 +238,7 @@ describe('addons line item via getHeadlessCheckout', () => {
     });
 });
 
-/**
- * End-to-end simulation of the Summer Sale bundle deal: a real backend-style check response (carrying only the
- * aggregate CouponDiscount) is enriched from the coupon's mock breakdown, then run through the headless
- * checkout so the members and addon line items show the per-line discounted prices.
- *
- * Summer deal mock for EUR/YEARLY (see summerSale2026bundle.tsx): bundle -4200, lumo -2400 → total -6600.
- */
-describe('Summer Sale bundle deal (integration)', () => {
+describe('Coupon discounts on the base plan and addon', () => {
     // EUR yearly: Proton Unlimited 119.88, Lumo addon 119.88.
     const bundlePlan = makePlan({
         Name: PLANS.BUNDLE,
@@ -293,22 +261,22 @@ describe('Summer Sale bundle deal (integration)', () => {
 
     const planIDs = { [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 };
 
-    it('enriches the yearly estimation and discounts every line item', () => {
+    it('applies the yearly discount breakdown to each line item', () => {
+        const couponCode = 'TEST_BUNDLE_DISCOUNT';
         const data: CheckSubscriptionData = {
             Plans: planIDs,
             Currency: 'EUR',
             Cycle: CYCLE.YEARLY,
-            CouponCode: COUPON_CODES.JUNE26BUNDLESALE,
+            CouponCode: couponCode,
         };
 
-        // Backend-style response: aggregate discount only, no breakdown.
         const checkResult: SubscriptionEstimation = makeCheckResult({
             Amount: 23976, // 11988 + 11988
             AmountDue: 17376, // 23976 - 6600
             Cycle: CYCLE.YEARLY,
             Currency: 'EUR',
             CouponDiscount: -6600,
-            Coupon: { Code: COUPON_CODES.JUNE26BUNDLESALE, Description: '', MaximumRedemptionsPerUser: null },
+            Coupon: { Code: couponCode, Description: '', MaximumRedemptionsPerUser: null },
             requestData: data,
             CouponDiscountBreakdown: [
                 { Name: PLANS.BUNDLE, Amount: -4200 },

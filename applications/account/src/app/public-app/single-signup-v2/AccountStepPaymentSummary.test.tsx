@@ -256,6 +256,7 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
         it('should show the base plan save label when a hidden coupon discounts only the base plan of a checkout with Lumo', async () => {
             const model = createMockModel();
             const planIDs = { [PLANS.DUO]: 1, [ADDON_NAMES.LUMO_DUO]: 1 };
+            const hiddenCoupon = 'TEST_BASE_PLAN_DISCOUNT';
 
             model.subscriptionData.planIDs = planIDs;
             model.subscriptionData.cycle = CYCLE.YEARLY;
@@ -269,12 +270,12 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
                     { Name: PLANS.DUO, Amount: -3600 },
                     { Name: ADDON_NAMES.LUMO_DUO, Amount: 0 },
                 ],
-                Coupon: { Code: COUPON_CODES.BLACK_FRIDAY_2026_BUNDLE } as Coupon,
+                Coupon: { Code: hiddenCoupon } as Coupon,
             };
 
             renderAccountStepPaymentSummary(
                 model,
-                { couponConfig: { coupons: [COUPON_CODES.BLACK_FRIDAY_2026_BUNDLE], hidden: true } },
+                { couponConfig: { coupons: [hiddenCoupon], hidden: true } },
                 mockPlans.find((plan) => plan.Name === PLANS.DUO)
             );
 

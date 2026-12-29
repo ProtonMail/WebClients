@@ -94,7 +94,7 @@ describe('runSecondarySubscriptionEstimation', () => {
             const signal = new AbortController().signal;
 
             const result = await runSecondarySubscriptionEstimation({
-                checkPayload: makePayload({ Codes: ['JUNE26BUNDLESALE'] }),
+                checkPayload: makePayload({ Codes: ['TEST_BUNDLE_DISCOUNT'] }),
                 plansMap,
                 paymentsApi: makePaymentsApi(checkSubscription),
                 addonPrefix: ADDON_PREFIXES.LUMO,
@@ -108,7 +108,7 @@ describe('runSecondarySubscriptionEstimation', () => {
                     Plans: { [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 },
                     Currency: 'EUR',
                     Cycle: CYCLE.YEARLY,
-                    Codes: ['JUNE26BUNDLESALE'],
+                    Codes: ['TEST_BUNDLE_DISCOUNT'],
                 },
                 { signal }
             );
@@ -120,7 +120,7 @@ describe('runSecondarySubscriptionEstimation', () => {
             await runSecondarySubscriptionEstimation({
                 checkPayload: makePayload({
                     Plans: { [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 },
-                    Codes: ['JUNE26BUNDLESALE'],
+                    Codes: ['TEST_BUNDLE_DISCOUNT'],
                 }),
                 plansMap,
                 paymentsApi: makePaymentsApi(checkSubscription),
@@ -138,7 +138,7 @@ describe('runSecondarySubscriptionEstimation', () => {
             const checkSubscription = vi.fn().mockRejectedValue(new Error('network'));
 
             const result = await runSecondarySubscriptionEstimation({
-                checkPayload: makePayload({ Codes: ['JUNE26BUNDLESALE'] }),
+                checkPayload: makePayload({ Codes: ['TEST_BUNDLE_DISCOUNT'] }),
                 plansMap,
                 paymentsApi: makePaymentsApi(checkSubscription),
                 addonPrefix: ADDON_PREFIXES.LUMO,

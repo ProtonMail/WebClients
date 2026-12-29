@@ -73,7 +73,7 @@ const getPlanBadge = ({
         Cycle: cycle,
         Currency: 'EUR',
         CouponDiscount: couponDiscount,
-        Coupon: couponDiscount ? { Code: 'BF2026BUNDLE', Description: '', MaximumRedemptionsPerUser: 1 } : null,
+        Coupon: couponDiscount ? { Code: 'TEST_BUNDLE_DISCOUNT', Description: '', MaximumRedemptionsPerUser: 1 } : null,
         CouponDiscountBreakdown: breakdown,
     });
 
