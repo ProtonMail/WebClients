@@ -9,7 +9,7 @@
         "Hitelesítés"
       ],
       "Cancel": [
-        "Mégsem"
+        "Mégse"
       ],
       "Change password": [
         "Jelszó módosítása"
@@ -18,7 +18,7 @@
         "Bezárás"
       ],
       "Continue": [
-        "Tovább"
+        "Folytatás"
       ],
       "Dismiss": [
         "Elvetés"
@@ -27,10 +27,10 @@
         "Értesítés elvetése"
       ],
       "Edit email address": [
-        "E-mail cím módosítása"
+        "E-mail cím szerkesztése"
       ],
       "Edit phone number": [
-        "Telefonszám módosítása"
+        "Telefonszám szerkesztése"
       ],
       "Edit sign-in details": [
         "Bejelentkezési adatok szerkesztése"
@@ -57,16 +57,16 @@
         "Kód újraküldése"
       ],
       "Search countries": [
-        "Ország keresése"
+        "Országok keresése"
       ],
       "Try another method": [
-        "Másik módszer"
+        "Másik módszer kipróbálása"
       ],
       "Use authentication code": [
         "Hitelesítő kód használata"
       ],
       "Use recovery code": [
-        "Helyreállító kód használata"
+        "Helyreállítási kód használata"
       ],
       "Verify": [
         "Ellenőrzés"
@@ -80,7 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Emelje új szintre az e-mailes produktivitást. Hagyja, hogy a ${ BRAND_NAME } Scribe segítsen megírni, válaszolni és lektorálni az e-mailjeit."
+        "Emelje új szintre az e-mailes produktivitást. Hagyja, hogy a ${ BRAND_NAME } Scribe segítsen megírni, megválaszolni és lektorálni az e-mailjeit."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "Emelje az e-mail-termelékenységét új szintre. Hagyja, hogy a(z) ${ LUMO_SHORT_APP_NAME } segítsen megírni, megválaszolni és ellenőrizni az e-mailjeit."
       ]
     },
     "BF2024: Deal details": {
@@ -88,7 +91,7 @@
         "${ MAIL_APP_NAME } asztali alkalmazás"
       ],
       "Use your own email domain": [
-        "Saját e-mail domain használata"
+        "Saját e-mail domain név használata"
       ]
     },
     "Cancellation upsell": {
@@ -188,7 +191,7 @@
         "Bosznia-Hercegovina"
       ],
       "Botswana": [
-        "Bermuda"
+        "Botswana"
       ],
       "Bouvet Island": [
         "Bouvet-sziget"
@@ -200,7 +203,7 @@
         "Brit Indiai-óceáni Terület"
       ],
       "Brunei Darussalam": [
-        "Brunei Darussalam Állam"
+        "Brunei"
       ],
       "Bulgaria": [
         "Bulgária"
@@ -311,13 +314,13 @@
         "Észtország"
       ],
       "Eswatini": [
-        "Szváziföld"
+        "Eszvatini"
       ],
       "Ethiopia": [
         "Etiópia"
       ],
       "Falkland Islands": [
-        "Aland-szigetek"
+        "Falkland-szigetek"
       ],
       "Faroe Islands": [
         "Feröer-szigetek"
@@ -368,7 +371,7 @@
         "Grönland"
       ],
       "Grenada": [
-        "Gabon"
+        "Grenada"
       ],
       "Guadeloupe": [
         "Guadeloupe"
@@ -431,7 +434,7 @@
         "Írország"
       ],
       "Isle of Man": [
-        "Mann"
+        "Man-sziget"
       ],
       "Israel": [
         "Izrael"
@@ -479,7 +482,7 @@
         "Libanon"
       ],
       "Lesotho": [
-        "Lesothói Királyság"
+        "Lesotho"
       ],
       "Liberia": [
         "Libéria"
@@ -488,7 +491,7 @@
         "Líbia"
       ],
       "Liechtenstein": [
-        "Lichtenstein"
+        "Liechtenstein"
       ],
       "Lithuania": [
         "Litvánia"
@@ -503,7 +506,7 @@
         "Madagaszkár"
       ],
       "Malawi": [
-        "Malawi Köztársaság"
+        "Malawi"
       ],
       "Malaysia": [
         "Malajzia"
@@ -572,7 +575,7 @@
         "Hollandia"
       ],
       "New Caledonia": [
-        "Új Kaledónia"
+        "Új-Kaledónia"
       ],
       "New Zealand": [
         "Új-Zéland"
@@ -623,7 +626,7 @@
         "Pápua Új-Guinea"
       ],
       "Paraguay": [
-        "Paraguayi Köztársaság"
+        "Paraguay"
       ],
       "Peru": [
         "Peru"
@@ -665,13 +668,13 @@
         "Szent Ilona-sziget"
       ],
       "Saint Kitts and Nevis": [
-        "Saint Christopher és Nevis Államszövetség"
+        "Saint Kitts és Nevis"
       ],
       "Saint Lucia": [
         "Szent Lucia"
       ],
       "Saint Martin (French Part)": [
-        "Saint Martin (francia rész)"
+        "Saint-Martin (francia rész)"
       ],
       "Saint Pierre and Miquelon": [
         "Saint-Pierre és Miquelon"
@@ -686,7 +689,7 @@
         "San Marino"
       ],
       "Sao Tome and Principe": [
-        "Sao Tome és Principe"
+        "São Tomé és Príncipe"
       ],
       "Saudi Arabia": [
         "Szaúd-Arábia"
@@ -734,7 +737,7 @@
         "Dél-Oszétia"
       ],
       "South Sudan": [
-        "Dél-szudáni Köztársaság"
+        "Dél-Szudán"
       ],
       "Spain": [
         "Spanyolország"
@@ -746,10 +749,10 @@
         "Szudán"
       ],
       "Suriname": [
-        "Szurinám"
+        "Suriname"
       ],
       "Svalbard and Jan Mayen": [
-        "Svalbard és Jan Mayen-szigetek"
+        "Svalbard és Jan Mayen"
       ],
       "Sweden": [
         "Svédország"
@@ -779,7 +782,7 @@
         "Togo"
       ],
       "Tokelau": [
-        "Tokelau-szigetek"
+        "Tokelau"
       ],
       "Tonga": [
         "Tonga"
@@ -821,7 +824,7 @@
         "Amerikai Egyesült Államok"
       ],
       "United States Minor Outlying Islands": [
-        "USA Amerikai Csendes-óceáni szigetek"
+        "Amerikai Egyesült Államok lakatlan külbirtokai"
       ],
       "Uruguay": [
         "Uruguay"
@@ -860,7 +863,7 @@
         "Zimbabwe"
       ],
       "Åland Islands": [
-        "Aland-szigetek"
+        "Åland-szigetek"
       ]
     },
     "Delinquent modal title": {
@@ -870,28 +873,31 @@
     },
     "Error": {
       "Email is not valid": [
-        "Érvénytelen e-mail cím"
+        "Az e-mail cím nem érvényes."
       ],
       "Enter 6 digits": [
-        "6 számjegyet írjon be"
+        "6 számjegyet írjon be."
+      ],
+      "Enter your username without the domain (@example.com)": [
+        "Adja meg a felhasználónevet domain név nélkül (@pelda.hu)."
       ],
       "Incorrect backup password. Please try again.": [
-        "Hibás biztonsági mentés jelszó. Próbálja meg újra."
+        "A biztonsági mentés jelszava helytelen. Próbálja meg újra."
       ],
       "Incorrect password. Please try again.": [
-        "Hibás jelszó. Próbálja meg újra."
+        "A jelszó helytelen. Próbálja újra."
       ],
       "Incorrect second password. Please try again.": [
-        "Hibás második jelszó. Próbálja meg újra."
+        "A második jelszó helytelen. Próbálja újra."
       ],
       "Invalid verification code": [
-        "Érvénytelen ellenőrző kód"
+        "Az ellenőrző kód nem érvényes."
       ],
       "Not a valid number": [
-        "Érvénytelen szám"
+        "A szám nem érvényes."
       ],
       "Passwords do not match": [
-        "A jelszavak nem egyeznek"
+        "A jelszavak nem egyeznek."
       ],
       "Request timed out": [
         "A kérés túllépte az időkorlátot"
@@ -900,7 +906,7 @@
         "Az e-mail címek nem egyeznek"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "A mező tartalma hosszabb a megengedett maximum ${ maximumLength } karakternél."
+        "A mező tartalma meghaladja a megengedett ${ maximumLength } karaktert."
       ],
       "This field is required": [
         "A mező kitöltése kötelező"
@@ -909,19 +915,22 @@
         "Legalább ${ minimumLength } karakter szükséges ebben a mezőben."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Próbáljon csak betűket, számokat és _.-t használni"
+        "Próbáljon csak betűket, számokat és _.- jeleket használni."
       ],
       "Unknown error": [
         "Ismeretlen hiba"
       ],
       "Username must begin with a letter or digit": [
-        "Felhasználónévnek betűvel vagy számmal kell kezdődnie"
+        "Felhasználónévnek betűvel vagy számmal kell kezdődnie."
       ],
       "Username must end with a letter or digit": [
-        "Felhasználónévnek betűvel vagy számmal kell végződnie"
+        "Felhasználónévnek betűvel vagy számmal kell végződnie."
+      ],
+      "We couldn’t send a verification code using this method.": [
+        "Nem sikerült ellenőrző kódot küldeni ezzel a módszerrel."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Hibás helyreállító jelmondat. Próbálja meg újra vagy próbáljon másik helyreállítási módszert."
+        "A helyreállítási kifejezés nem megfelelő. Próbálja újra vagy használjon másik helyreállítási módszert."
       ]
     },
     "Error message": {
@@ -935,15 +944,35 @@
         "Hiba történt"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Nem sikerült az oldal betöltése. Frissítse az oldalt vagy ellenőrizze az internetkapcsolatát."
+        "Nem sikerült az oldal betöltése. Frissítse az oldalt, vagy ellenőrizze az internetkapcsolatát."
+      ]
+    },
+    "fido2: Error": {
+      "Something went wrong authenticating with your security key. Please try again.": [
+        "Hiba történt a biztonsági kulcsával történő hitelesítés során. Próbálja újra."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A biztonsági kulcsra vonatkozó kérés megszakadt vagy túllépte az időkorlátot. Próbálja újra."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Ez a böngésző nem támogatja a biztonsági kulcsokat. Próbáljon meg egy másik böngészőt."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Az eszköz nem tudta teljesíteni a biztonsági kulcsra vonatkozó kérést. Próbálja újra, vagy használjon másik bejelentkezési módot."
       ]
     },
     "fido2: Info": {
+      "Insert a security key linked to your ${ BRAND_NAME } Account.": [
+        "Helyezzen be egy biztonsági kulcsot, amely a(z) ${ BRAND_NAME } fiókjához kapcsolódik."
+      ],
       "Security key": [
         "Hitelesítési kulcs"
       ],
       "Still waiting?": [
-        "Még mindíg várakozik?"
+        "Még mindig várakozik?"
+      ],
+      "Touch your security key to continue.": [
+        "Érintse meg a biztonsági kulcsot a folytatáshoz."
       ]
     },
     "fido2: Label": {
@@ -993,10 +1022,10 @@
     },
     "Font face option": {
       "System default": [
-        "Rendszer alapértelmezett"
+        "Rendszer alapértelmezése"
       ],
       "Theme font": [
-        "Téma betűtípus"
+        "Téma betűtípusa"
       ]
     },
     "Font size option": {
@@ -1017,6 +1046,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-alkalmazások"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1027,7 +1059,7 @@
         "Kézi"
       ],
       "No verification method available": [
-        "Nincs elérhető ellenőrzési módszer"
+        "Nincs elérhető ellenőrzési módszer."
       ],
       "SMS": [
         "SMS"
@@ -1038,49 +1070,64 @@
         "${ BRAND_NAME } Scribe írási segéd"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } íróasszisztens"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Egy telefonszám csak egy ${ BRAND_NAME } fiók ellenőrzéséhez használható"
+        "Egy telefonszám csak egy ${ BRAND_NAME } fiók ellenőrzéséhez használható."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Mielőtt új megerősítő kódot igényelne, kérjük tekintse meg a spam mappát illetve bizonyosodjon meg arról, hogy ${ strong } a megfelelő cím."
+        "Mielőtt új ellenőrző kódot igényelne, tekintse meg a levélszemét mappát, és ellenőrizze, hogy a(z) ${ strong } cím megfelelő-e."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "Kattintson az \"Új kód kérése\" gombra, hogy a ${ strong } számra új ellenőrzési kódot küldjünk. Ha hibás ez a szám, kattintson a Szerkesztés gombra."
+        "Kattintson az „Új kód kérése” gombra, hogy a ${ strong } számra új ellenőrző kódot küldjünk. Ha ez a telefonszám hibás, kattintson a „Szerkesztés” gombra a kijavításához."
       ],
       "Country code": [
         "Országkód"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Több ingyenes fiók létrehozása nem megengedett a ${ termsLink } oldalunkon."
+        "Több ingyenes fiók létrehozása nem megengedett a ${ termsLink } szerint."
+      ],
+      "Each code can only be used once": [
+        "Minden kód csak egyszer használható."
       ],
       "Edit email address": [
         "E-mail cím szerkesztése"
+      ],
+      "Enter code": [
+        "Kód bevitele"
       ],
       "Enter the code from your authenticator app": [
         "Írja be a kódot a hitelesítő alkalmazásból"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Írja be a ${ destinationText } címre küldött ellenőrző kódot."
+        "Írja be a(z) ${ destinationText } részére küldött ellenőrző kódot."
+      ],
+      "Enter verification code. Digit ${ digit }.": [
+        "Adja meg az ellenőrző kódot. ${ digit }. számjegy."
       ],
       "Enter your own password (as organization admin).": [
         "Adja meg saját jelszavát (mint a szervezet adminisztrátora)."
       ],
+      "Enter your own password (as trusted contact).": [
+        "Adja meg a saját jelszavát (megbízható kapcsolatként)."
+      ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "További információkért és a korlátozások eltávolításához jelentkezzen be a ${ mailLink } címen."
+        "További információkért és a korlátozások eltávolításához jelentkezzen be a ${ mailLink } oldalon."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Ha problémába ütközik a fiók létrehozásakor, kérjen egy meghívót és egy munkanapon belül segítséget nyújtunk."
+        "Ha problémába ütközik a fiók létrehozásakor, kérjen meghívást és egy munkanapon belül válaszolunk."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Ha úgy gondolja, hogy hibát követtünk el, kérjük, ${ contactLink }."
+        "Ha úgy gondolja, hogy hibát követtünk el, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Ha nem találja az e-mailt a beérkező leveleknél, ellenőrizze a Levélszemét közt."
+        "Ha nem találja az e-mailt a beérkezett üzenetek között, ellenőrizze a levélszemét mappát."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Ha elvesztette a hozzáférést a hitelesítő alkalmazásához, használhatja a kétlépcsős hitelesítés beállításakor kapott 16 biztonsági mentési helyreállítási kód egyikét. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "Az internetkapcsolat megszakadt"
+        "Az internetkapcsolat megszakadt."
       ],
       "Learn more": [
         "További információk"
@@ -1092,13 +1139,16 @@
         "Nincs találat"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "A szerverek nem érhetők el. Próbálja meg egy pár perc múlva"
+        "A szerverek nem érhetők el. Próbálja újra néhány perc múlva."
       ],
       "Session timed out": [
-        "A munkamenet lejárt"
+        "A munkamenet lejárt."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "A visszaélések és a levélszemét megakadályozására kérjük bizonyítsa, hogy nem robot."
+        "A levélszemét és a visszaélések elleni küzdelem érdekében bizonyítsa, hogy nem robot."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Hogy segítsen biztonságban tartani a fiókját, a folytatás előtt megerősítse, hogy valóban Ön az."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "A korlátozások eltávolításához váltson egy előfizetéses csomagra."
@@ -1107,33 +1157,36 @@
         "Vannak olyan csomagjaink, amelyeket kifejezetten az olyan felhasználók számára terveztünk, mint Ön, akiknek egynél több e-mail címre van szükségük."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Küldünk egy új ellenőrzési kódot ide: ${ strong }"
+        "Küldünk egy új ellenőrző kódot ide: ${ strong }."
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Új ellenőrző kódot kér, vagy megpróbál egy másik ellenőrzési módszert?"
+        "Szeretne új ellenőrző kódot kapni vagy másik ellenőrzési módszert használni?"
       ],
       "Would you like to receive a new verification code?": [
-        "Szeretne kapni egy új ellenőrzési kódot?"
+        "Szeretne új ellenőrző kódot kapni?"
       ],
       "You can now return to the application to continue": [
-        "Most már visszatérhet az applikációba és fojtathatja"
+        "Most már visszatérhet az alkalmazásba és folytathatja."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "A ${ BRAND_NAME } fiókja jelenleg fel van függesztve. 28 nap múlva az e-mailek nem fognak megérkezni a fiókjába, a Drive megosztások kikapcsolásra kerülnek, és nem lesz lehetősége új fájlokat feltölteni. A szolgáltatások rendes folytatásához rendezzen minden fennálló számlát."
+        "A ${ BRAND_NAME } fiókja jelenleg fel van függesztve. 28 nap múlva az e-mailek már nem érkeznek meg a beérkezett üzenetek közé, a Drive megosztási hivatkozásai letiltódnak, és nem lesz lehetősége új fájlokat feltölteni. A normál szolgáltatás folytatásához rendezze a lejárt számláit."
       ],
       "Your email will only be used for this one-time verification.": [
-        "Az e-mail csak erre az egyszeri ellenőrzésre lesz felhasználva."
+        "Az e-mailt csak erre az egyszeri ellenőrzésre használjuk."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "A telefonszám csak erre az egyszeri ellenőrzésre lesz felhasználva."
+        "A telefonszámot csak erre az egyszeri ellenőrzésre használjuk."
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } fiók jelszava"
+      ],
       "Authenticator app": [
         "Hitelesítő alkalmazás"
       ],
       "Code is 6 digits without spaces": [
-        "A kód hatjegyű, szóközök nélkül"
+        "A kód hatjegyű, szóközök nélkül."
       ],
       "Email address": [
         "E-mail cím"
@@ -1147,11 +1200,17 @@
       "Reveal password": [
         "Jelszó felfedése"
       ],
+      "Scrollable content": [
+        "Görgethető tartalom"
+      ],
       "Verification code": [
         "Ellenőrző kód"
       ],
       "Your password (admin)": [
         "Jelszó (adminisztrátor)"
+      ],
+      "Your password (trusted contact)": [
+        "Jelszava (megbízható kapcsolat)"
       ]
     },
     "Link": {
@@ -1162,7 +1221,7 @@
         "További információk"
       ],
       "Request an invite": [
-        "Meghívó kérése"
+        "Meghívás kérése"
       ],
       "terms of service": [
         "szolgáltatási feltételek"
@@ -1170,17 +1229,20 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Tartsa rendezetten a leveleit, mappák segítésével"
+        "A mappák segítségével tartsa rendezetten a beérkezett üzeneteket"
       ]
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "${ planTitle } beszerzése"
+        "Szerezze meg a(z) ${ planTitle } csomagot"
       ]
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe írási segéd"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } íróasszisztens"
       ],
       "${ n } custom email domain": [
         "${ n } saját e-mail domain név",
@@ -1188,7 +1250,7 @@
       ],
       "${ n } email address": [
         "${ n } e-mail cím",
-        "${ n } e-mail cím / alias"
+        "${ n } e-mail cím vagy e-mail álnév"
       ],
       "${ n } email address per user": [
         "${ n } e-mail cím felhasználónként",
@@ -1214,8 +1276,12 @@
         "${ n } üzenet naponta",
         "${ n } üzenet naponta"
       ],
+      "${ options }-day file version history": [
+        "${ options } napos fájlverzió-előzmények",
+        "${ options } napos fájlverzió-előzmények"
+      ],
       "${ size } attachment size": [
-        "${ size } melléklet méret"
+        "${ size } mellékletméret"
       ],
       "${ size } of secure storage per user": [
         "${ size } biztonságos tárhely felhasználónként"
@@ -1230,19 +1296,19 @@
         "1 TB biztonságos tárhely"
       ],
       "10 email addresses/aliases": [
-        "10 email cím / e-mail álnév"
+        "10 e-mail cím/álnév"
       ],
       "10 more premium features": [
         "További 10 prémium funkció"
       ],
       "10-year file version history": [
-        "10 éves fájlverzió-történet"
+        "10 éves fájlverzió-előzmények"
       ],
       "15 GB storage": [
         "15 GB tárhely"
       ],
       "200 GB of storage": [
-        "200 GB tároló"
+        "200 GB tárhely"
       ],
       "Advanced account protection": [
         "Fejlett fiókvédelem"
@@ -1254,7 +1320,7 @@
         "Minden alapvető ${ BRAND_NAME } szolgáltatás (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Levélszemét és lomtár automatikus törlése"
+        "Levélszemét és Lomtár automatikus törlése"
       ],
       "Auto-reply": [
         "Automatikus válasz"
@@ -1263,7 +1329,7 @@
         "Automatikus e-mail továbbítás"
       ],
       "Calendar sharing": [
-        "Naptár megosztás"
+        "Naptármegosztás"
       ],
       "Catch-all": [
         "Gyűjtő e-mail"
@@ -1281,7 +1347,7 @@
         "Egyéni és biztonságos üzleti e-mail"
       ],
       "Custom email domains": [
-        "Saját domain nevek"
+        "Egyéni e-mail domain nevek"
       ],
       "Data retention policies": [
         "Adatmegőrzési házirendek"
@@ -1293,22 +1359,22 @@
         "Easy Switch importálási segéd"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "E-mail kliens támogatás (IMAP/SMTP)"
+        "E-mail kliens támogatás (IMAP/SMTP-n keresztül)"
       ],
       "Email groups": [
-        "E-mail csoportok"
+        "E-mail-csoportok"
       ],
       "Encrypted contact details": [
-        "Titkosított névjegy adatok"
+        "Titkosított névjegy részletei"
       ],
       "End-to-end encryption": [
         "Végpontok közti titkosítás"
       ],
       "Generate emails with a prompt": [
-        "E-mail létrehozása kérésre"
+        "E-mailek generálása utasítással"
       ],
       "HTML signatures": [
-        "HTML aláírás"
+        "HTML-aláírás"
       ],
       "Online document editor": [
         "Online dokumentumszerkesztő"
@@ -1320,7 +1386,7 @@
         "Jelszóval védett e-mailek"
       ],
       "Private photo backup": [
-        "Privát fotó biztonsági mentés"
+        "Fotók privát biztonsági mentése"
       ],
       "Proofread and refine your emails": [
         "Lektorálja és finomítsa e-mailjeit"
@@ -1335,16 +1401,16 @@
         "E-mailezés közben időt takaríthat meg"
       ],
       "Schedule and snooze emails for any time": [
-        "E-mailek időzítése vagy halasztása"
+        "E-mailek időzítése és némítása bármikor"
       ],
       "Secure file storage and sharing": [
-        "Biztonságos file-tárhely és -megosztás"
+        "Biztonságos fájltárolás és -megosztás"
       ],
       "Share files with no size limit": [
         "Fájlok megosztása méretkorlátozás nélkül"
       ],
       "Short domain (@pm.me)": [
-        "Rövid domain (@pm.me)"
+        "Rövid domain név (@pm.me)"
       ],
       "SMTP submission": [
         "SMTP beküldés"
@@ -1353,7 +1419,7 @@
         "Legfeljebb 2 felhasználó támogatása"
       ],
       "Sync and backup all your files across devices": [
-        "Szinkronizálja az összes fájlt és készítsen biztonsági mentést az eszközök között"
+        "Az összes fájl szinkronizálása és biztonsági mentése minden eszközön"
       ],
       "Unlimited filters": [
         "Korlátlan számú szűrő"
@@ -1376,30 +1442,36 @@
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 saját e-mail domain név"
+        "1 egyéni e-mail domain név"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Hozzon létre több email címet a különböző online személyiségei számára, mint például PistiVasarlas@${ domain } a vásárlási fiókjaihoz, vagy PistiHirek@${ domain2 } a hírleveleinek"
+        "Hozzon létre több e-mail címet az online identitásai számára, mint például PistiVasarlas@${ domain } a vásárlási fiókokhoz vagy PistiHirek@${ domain2 } a hírlevél-feliratkozáshoz"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "A tárhely megoszlik a ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, és a ${ DRIVE_APP_NAME } közt."
+        "A tárhely megoszlik a ${ MAIL_APP_NAME }, a ${ CALENDAR_APP_NAME } és a ${ DRIVE_APP_NAME } között."
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: végpontok közt titkosított dokumentumok létrehozása, szerkesztése és közös szerkesztése."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Tartsa biztonságban fájljait titkosított felhőalapú tárolással. Tartalmazza az automatikus szinkronizálást, a titkosított fájlmegosztást és egyebeket."
+        "${ DRIVE_APP_NAME }: Tartsa biztonságban fájljait titkosított felhőtárhellyel. Tartalmazza az automatikus szinkronizálást, a titkosított fájlmegosztást és egyebeket."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: Tartsa biztonságban e-mailjeit végpontok közti titkosítással. Saját domain név használatát is lehetővé teszi. 15 e-mail cím, korlátlan számú hide-my-email e-mail álnév és további lehetőségek."
+        "${ MAIL_APP_NAME }: Tartsa biztonságban e-mailjeit végpontok közti titkosítással. Az egyéni e-mail domain nevek támogatását, 15 e-mail címet, korlátlan számú hide-my-email e-mail álnevet és további lehetőségeket is tartalmazza."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: végpontok közt titkosított munkalapok létrehozása, szerkesztése és közös szerkesztése."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Használja a ${ MAIL_APP_NAME } és ${ CALENDAR_APP_NAME } alkalmazásokat kényelmesen a számítógépén"
+        "Használja a ${ MAIL_APP_NAME } és a ${ CALENDAR_APP_NAME } alkalmazást kényelmesen a számítógépéről."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "A címek teljes fogadási és küldési lehetőséggel bírnak. Egy felhasználóhoz több cím is létrehozható, de egy cím csak egy felhasználóhoz tartozhat."
+        "A címek teljes küldési és fogadási lehetőséggel bírnak. Egy felhasználóhoz több cím is hozzárendelhető, de egy cím csak egy felhasználóhoz tartozhat."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Lehetőséget biztosít a bejövő levelekre való automatikus válaszok küldésére"
+        "Lehetővé teszi automatikus válaszok beállítását a bejövő üzeneteire"
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "A 30 napnál régebbi üzenetek automatikus ürítése a Lomtárból és a levélszemétből"
@@ -1408,13 +1480,13 @@
         "Automatikusan továbbíthatja a ${ MAIL_APP_NAME } fiókjába küldött e-maileket bármely más e-mail címre."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "Tömeges vagy programozott levélküldés jelenleg nem támogatott. Javasoljuk, hogy ilyen célra erre specializálódott szolgáltatókat vegyen igénybe."
+        "Tömeges promóciós vagy programozott e-mail-küldés jelenleg nem támogatott. Javasoljuk, hogy ilyen célra szakosodott e-mail-szolgáltatót vegyen igénybe."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Válasszon egyéni időpontot, amikor egy e-mailre vagy üzenet megérkezésére emlékeztető üzenetet szeretne kapni."
+        "Válasszon egyéni időpontokat, hogy emlékeztetőt kapjon egy e-mailről, vagy hogy üzenete megérkezzen."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Hozzon létre több email címet a különböző online személyiségei számára, mint például PistiVasarlas@${ domain } a vásárlási fiókjaihoz, vagy PistiHirek@${ domain } a hírleveleinek"
+        "Hozzon létre több e-mail címet a különböző online személyiségei számára, például PistiVasarlas@${ domain } a vásárlási fiókjaihoz, PistiHirek@${ domain } a hírlevél-feliratkozásához"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "Hozzon létre legfeljebb ${ n } e-mail címet/álnevet, amelyet hozzárendelhet családtagokhoz. Használja őket online személyazonosságokhoz, pl. VasarloSanyi@${ domain } a vásárlási fiókokhoz."
@@ -1423,40 +1495,40 @@
         "E-mail küldése a csoport minden tagjának egyetlen e-mail címmel"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Biztosítja, hogy minden a saját domain nevére érkező levelet megkapjon, akkor is, ha a cím nem létezik, már törölték vagy elírás van benne"
+        "Biztosítja, hogy minden, a domain nevére érkező e-mailt megkapjon, akkor is, ha az e-mail cím nem létezik, már nem létezik, vagy elírás van benne"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "Az IMAP támogatás asztali alkalmazásokra korlátozódik (pl. Outlook, Apple Mail, Thunderbird) a ${ MAIL_APP_NAME } Bridge-en keresztül. Felhő alapú IMAP megoldások jelenleg nem támogatottak."
+        "Az IMAP-támogatás az asztali alkalmazások használatára korlátozódik (pl. Outlook, Apple Mail, Thunderbird) a ${ MAIL_APP_NAME } Bridge-en keresztül. A felhőalapú IMAP-integrációk jelenleg nem támogatottak."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "A címkék egyszerű jelölők amelyet az e-mailhez rendelhet, hogy könnyebben megtalálhassa vagy leszűrhesse"
+        "A címkék egyszerű jelölők, amelyeket az üzenetekhez rendelhet, hogy könnyebben megtalálja őket vagy szűrőket alkalmazhasson rájuk"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Alakítsa saját igényeihez az e-mail aláírását, logóval, képpel, közösségi média ikonokkal, hivatkozásokkal az elérhetőségeire stb."
+        "Szabja személyre e-mail-aláírását logókkal, képekkel, közösségi média ikonokkal, a névjegy részleteihez vezető hivatkozásokkal és egyebekkel."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Megakadályozza, hogy a ${ BRAND_NAME } vagy harmadik felek hozzáférjenek az üzenetekhez. Csak a feladó és a szándékozott címzett tudja elolvasni az üzenetek szövegét."
+        "Megakadályozza, hogy a ${ BRAND_NAME } vagy harmadik felek hozzáférjenek az üzenetekhez. Csak a feladó és a szándékolt címzett tudja elolvasni az üzeneteket."
       ],
       "Quickly set up out-of-office messages": [
-        "Állítson be \"nem-elérhető\" üzeneteket könnyedén"
+        "Gyorsan állítson be távolléti üzeneteket"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "Egyszerűen áthozhatja a leveleit, naptárát vagy névjegyeit bármely más szolgáltatótól"
+        "Gyorsan átviheti e-mailjeit, naptárait vagy névjegyeit bármely szolgáltatótól"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Tartsa biztonságban fájljait, titkosított felhőtárhelyen. Automatikus szinkronizálást, titkosított megosztás és további lehetőségeket tartalmaz."
+        "Tartsa biztonságban fájljait titkosított felhőtárhelyen. Automatikus szinkronizálást, titkosított fájlmegosztást és további lehetőségeket tartalmaz."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Tárolja biztonságban a névjegyei adatait, mint például telefonszám, cím, születésnap és személyes jegyzetek. A zéró-hozzáférés titkosítás biztosítja, hogy még a ${ BRAND_NAME } sem fér hozzá."
+        "Tárolja biztonságban a névjegyek részleteit, mint például telefonszám, cím, születésnap és személyes jegyzetek. A zéró-hozzáférésű titkosítás biztosítja, hogy még a ${ BRAND_NAME } sem férhessen hozzájuk."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Küldjön e-mailt nagyobb csoportoknak könnyedén, tetszőleges számú névjegy csoport létrehozásával (maximum 100 címzett csoportonként)"
+        "Küldjön gyorsan és könnyedén e-maileket nagy csoportoknak, tetszőleges számú névjegy csoport létrehozásával (csoportonként legfeljebb 100 névjegy)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Állítson be szűrőket, hogy automatikus választ küldjön, rendszerezze vagy címkékkel jelölje meg leveleit"
+        "Állítson be szűrőket az e-mailjei automatikus megválaszolásához, rendszerezéséhez és/vagy címkézéséhez"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Megoszthatja fájljait vagy mappáit bárkivel egy biztonságos, megosztási hivatkozás használatával"
+        "Fájljait vagy mappáit bárkivel megoszthatja biztonságos, megosztható hivatkozásokkal"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "Az SMTP lehetővé teszi, hogy harmadik féltől származó szolgáltatások vagy eszközök e-maileket küldjenek a(z) ${ MAIL_APP_NAME } szolgáltatáson keresztül."
@@ -1465,16 +1537,16 @@
         "A tárhely megoszlik a ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } és a ${ PASS_APP_NAME } közt."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "A tárhely megoszlik a ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, és a ${ DRIVE_APP_NAME } közt. A szervezet egyes felhasználói közt az adminisztrátorok osztják szét a tárhelyet"
+        "A tárhely megoszlik a ${ MAIL_APP_NAME }, a ${ CALENDAR_APP_NAME } és a ${ DRIVE_APP_NAME } között. Az adminisztrátorok különböző mennyiségű tárhelyet oszthatnak ki a szervezetük felhasználóinak"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "A tárhelyet a ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } és ${ PASS_APP_NAME } felhasználók osztják meg egymás között."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Használja a saját egyedi email domain neveit, pl. on@azonneve.com"
+        "Használja a saját egyedi e-mail-domain-címeit, pl. on@azonneve.hu"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Más ${ MAIL_APP_NAME } felhasználóknak való küldéskor a titkosítás automatikus. Nem ${ MAIL_APP_NAME_TWO } felhasználóknak való küldéskor, egy jelszó megadása szükséges a küldés előtt."
+        "Más ${ MAIL_APP_NAME } felhasználóknak való küldéskor a titkosítás automatikus. Nem ${ MAIL_APP_NAME_TWO } felhasználóknak való küldéskor egy jelszó megadása szükséges a küldés előtt."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -1482,8 +1554,8 @@
         "Emelje meg tárhelyét felhasználónként ${ bundleStorage } méretűre"
       ],
       "Support for ${ n } custom email domain": [
-        "${ n } saját e-mail domain név használata",
-        "${ n } saját e-mail domain név használata"
+        "${ n } egyéni e-mail domain név támogatása",
+        "${ n } egyéni e-mail domain név támogatása"
       ]
     },
     "Placeholder": {
@@ -1538,27 +1610,33 @@
       "Account temporarily locked": [
         "Fiók ideiglenesen zárolva"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
         "Robot ellenőrzés"
       ],
       "Invalid verification code": [
-        "Érvénytelen ellenőrző kód"
+        "Az ellenőrző kód nem érvényes"
       ],
       "Request new code": [
         "Új kód kérése"
       ],
       "Two-factor authentication": [
         "Kétlépcsős hitelesítés"
+      ],
+      "Verify it’s you": [
+        "Igazolja, hogy Ön az"
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "A jelszónak legalább ${ MIN_PASSWORD_LENGTH } karakterből kell állnia",
-        "A jelszónak legalább ${ MIN_PASSWORD_LENGTH } karakterből kell állnia"
+        "A jelszónak legalább ${ MIN_PASSWORD_LENGTH } karakterből kell állnia.",
+        "A jelszónak legalább ${ MIN_PASSWORD_LENGTH } karakterből kell állnia."
       ],
       "Try a shorter username (${ n } character max)": [
-        "Próbáljon egy rövidebb felhasznlónevet használni (maximum ${ n } karakter)",
-        "Próbáljon egy rövidebb felhasznlónevet használni (maximum ${ n } karakter)"
+        "Próbáljon egy rövidebb felhasználónevet használni (maximum ${ n } karakter)",
+        "Próbáljon egy rövidebb felhasználónevet használni (maximum ${ n } karakter)"
       ]
     }
   }

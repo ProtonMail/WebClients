@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Authenticate": [
-        "Preverjanje pristnosti"
+        "Preveri pristnost"
       ],
       "Cancel": [
         "Prekliči"
@@ -22,6 +22,9 @@
       ],
       "Dismiss": [
         "Opusti"
+      ],
+      "Dismiss notification": [
+        "Opusti obvestilo"
       ],
       "Edit email address": [
         "Uredi e-poštni naslov"
@@ -54,7 +57,7 @@
         "Znova pošlji kodo"
       ],
       "Search countries": [
-        "Iskanje držav"
+        "Išči države"
       ],
       "Try another method": [
         "Poskusi z drugim načinom"
@@ -63,7 +66,7 @@
         "Uporabi kodo za preverjanje pristnosti"
       ],
       "Use recovery code": [
-        "Uporabite kode za obnovitev"
+        "Uporabi kodo za obnovitev"
       ],
       "Verify": [
         "Preveri"
@@ -80,12 +83,12 @@
         "Dvignite produktivnost pri e-pošti na novo raven. Naj vam ${ BRAND_NAME } Scribe pomaga pri pisanju, odgovarjanju in lektoriranju vaših e-poštnih sporočil."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Dvignite produktivnost pri e-pošti na novo raven. Naj vam ${ LUMO_SHORT_APP_NAME } pomaga pri pisanju, odgovarjanju in lektoriranju vaših e-poštnih sporočil."
+        "Dvignite produktivnost pri e-pošti na novo raven. Naj vam ${ LUMO_SHORT_APP_NAME } pomaga pisati vaša e-poštna sporočila, odgovarjati nanje in jih lektorirati."
       ]
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Program ${ MAIL_APP_NAME } za namizje"
+        "Namizna aplikacija ${ MAIL_APP_NAME }"
       ],
       "Use your own email domain": [
         "Uporabite svojo e-poštno domeno"
@@ -611,7 +614,7 @@
         "Pakistan"
       ],
       "Palau": [
-        "Palav"
+        "Palau"
       ],
       "Palestine": [
         "Palestina"
@@ -647,7 +650,7 @@
         "Katar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Romunija"
@@ -674,7 +677,7 @@
         "Sveti Martin (francoski del)"
       ],
       "Saint Pierre and Miquelon": [
-        "Sveta Peter in Mihael"
+        "Saint Pierre in Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
         "Sveti Vincencij in Grenadine"
@@ -707,7 +710,7 @@
         "Singapur"
       ],
       "Sint Maarten": [
-        "Sveti Martin"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Slovaška"
@@ -779,7 +782,7 @@
         "Togo"
       ],
       "Tokelau": [
-        "Tokelav"
+        "Tokelau"
       ],
       "Tonga": [
         "Tonga"
@@ -842,7 +845,7 @@
         "Britanski Deviški otoki"
       ],
       "Virgin Islands, U.S.": [
-        "Deviški otoki Združenih držav"
+        "Ameriški Deviški otoki"
       ],
       "Wallis and Futuna": [
         "Wallis in Futuna"
@@ -860,7 +863,7 @@
         "Zimbabve"
       ],
       "Åland Islands": [
-        "Alandski otoki"
+        "Ålandski otoki"
       ]
     },
     "Delinquent modal title": {
@@ -870,19 +873,19 @@
     },
     "Error": {
       "Email is not valid": [
-        "E-pošta ni veljavna"
+        "E-pošta ni veljavna."
       ],
       "Enter 6 digits": [
-        "Vnesite 6 števk"
+        "Vnesite 6 števk."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Vnesite svoje uporabniško ime brez domene (@primer.com)"
+        "Vnesite svoje uporabniško ime brez domene (@primer.si)"
       ],
       "Incorrect backup password. Please try again.": [
         "Nepravilno varnostno geslo. Poskusite znova."
       ],
       "Incorrect password. Please try again.": [
-        "Napačno geslo. Prosimo, poskusite ponovno."
+        "Napačno geslo. Poskusite znova."
       ],
       "Incorrect second password. Please try again.": [
         "Nepravilno drugo geslo. Poskusite znova."
@@ -891,10 +894,10 @@
         "Neveljavna koda za preverjanje"
       ],
       "Not a valid number": [
-        "Ni veljavna številka"
+        "Ni veljavna številka."
       ],
       "Passwords do not match": [
-        "Gesli se ne ujemata"
+        "Gesli se ne ujemata."
       ],
       "Request timed out": [
         "Zahteva se je iztekla"
@@ -903,7 +906,7 @@
         "E-poštna naslova se ne ujemata"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "To polje presega število dovoljenih znakov - ${ maximumLength }."
+        "To polje presega največjo dovoljeno dolžino ${ maximumLength } znakov."
       ],
       "This field is required": [
         "To polje je obvezno"
@@ -924,10 +927,10 @@
         "Uporabniško ime se mora končati s črko ali številko"
       ],
       "We couldn’t send a verification code using this method.": [
-        "S to metodo nam ni uspelo poslati potrditvenega kode."
+        "S to metodo nam ni uspelo poslati kode za preverjanje."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Napačna obnovitvena fraza. Poskusite znova ali uporabite drug način obnovitve."
+        "Napačna fraza za obnovitev. Poskusite znova ali uporabite drug način obnovitve."
       ]
     },
     "Error message": {
@@ -938,7 +941,7 @@
         "Osvežite stran ali poskusite znova pozneje."
       ],
       "Something went wrong": [
-        "Nekaj je šlo narobe"
+        "Prišlo je do napake"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Te strani ni bilo mogoče naložiti. Osvežite stran ali preverite svojo povezavo z internetom."
@@ -946,7 +949,16 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Pri preverjanju vašega varnostnega ključa je prišlo do napake. Prosimo, poskusite znova."
+        "Pri preverjanju pristnosti z vašim varnostnim ključem je prišlo do napake. Poskusite znova."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Zahteva za varnostni ključ je bila preklicana ali je potekla. Poskusite znova."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Ta brskalnik ne podpira varnostnih ključev. Poskusite z drugim brskalnikom."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Naprava ni mogla dokončati zahteve za varnostni ključ. Poskusite znova ali uporabite drug način vpisa."
       ]
     },
     "fido2: Info": {
@@ -955,6 +967,12 @@
       ],
       "Security key": [
         "Varnostni ključ"
+      ],
+      "Still waiting?": [
+        "Še vedno čakate?"
+      ],
+      "Touch your security key to continue.": [
+        "Dotaknite se varnostnega ključa, da nadaljujete."
       ]
     },
     "fido2: Label": {
@@ -1008,10 +1026,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabyte",
-        "Terabytes",
-        "Terabytes",
-        "Terabytes"
+        "terabajt",
+        "terabajta",
+        "terabajti",
+        "terabajtov"
       ]
     },
     "Font face option": {
@@ -1040,6 +1058,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikacije ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1076,10 +1097,10 @@
         "Koda države"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Ustvarjanje več brezplačnih računov ni dovoljeno v skladu z našimi ${ termsLink }."
+        "Naši ${ termsLink } ne dovoljujejo ustvarjanja več brezplačnih računov."
       ],
       "Each code can only be used once": [
-        "Vsaka koda se lahko uporabi samo enkrat"
+        "Vsaka koda se lahko uporabi samo enkrat."
       ],
       "Edit email address": [
         "Uredi e-poštni naslov"
@@ -1093,26 +1114,32 @@
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Vnesite kodo za preverjanje, ki je bila poslana na ${ destinationText }."
       ],
+      "Enter verification code. Digit ${ digit }.": [
+        "Vnesite kodo za preverjanje. Številka ${ digit }."
+      ],
       "Enter your own password (as organization admin).": [
-        "Vpišite vaše lastno geslo (kot skrbnik organizacije)."
+        "Vnesite lastno geslo (kot skrbnik organizacije)."
+      ],
+      "Enter your own password (as trusted contact).": [
+        "Vnesite svoje geslo (kot zaupanja vreden stik)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
         "Za dodatne informacije in odstranitev omejitev se prijavite na ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Če imate težave z ustvarjanjem računa, lahko zahtevate povabilo in odzvali se bomo v enem delovnem dnevu."
+        "Če imate težave z ustvarjanjem računa, zaprosite za povabilo in odzvali se bomo v enem delovnem dnevu."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Če menite, da smo se zmotili, se obrnite na nas ${ contactLink }."
+        "Če menite, da smo se zmotili, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Če sporočila ne najdete v nabiralniku, poglejte v mapo z neželeno pošto."
+        "Če e-poštnega sporočila ne najdete v Prejetem, preverite mapo z neželeno pošto."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Če ste izgubili dostop do aplikacije za preverjanje pristnosti, lahko uporabite 1 od 16. kod za obnovitev, ki ste jih prejeli ob nastavitvi dvojnega preverjanja pristnosti. ${ learnMoreLink }"
+        "Če ste izgubili dostop do aplikacije za preverjanje pristnosti, lahko uporabite 1 od 16 rezervnih kod za obnovitev, ki ste jih prejeli ob nastavitvi dvojnega preverjanja pristnosti. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "Internetna povezava je prekinjena"
+        "Internetna povezava je prekinjena."
       ],
       "Learn more": [
         "Več o tem"
@@ -1127,10 +1154,13 @@
         "Strežniki so nedosegljivi. Poskusite znova čez nekaj minut"
       ],
       "Session timed out": [
-        "Seja je potekla"
+        "Seja je potekla."
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Zaradi boja proti neželeni vsebini in zlorabam najprej potrdite, da ste človek."
+        "Za boj proti neželeni pošti in zlorabam potrdite, da ste človek."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Da pomagate ohraniti varnost računa, potrdite, da ste res vi, preden nadaljujete."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "Če želite odstraniti omejitve, lahko nadgradite na plačljiv paket."
@@ -1151,7 +1181,7 @@
         "Zdaj se lahko vrnete v aplikacijo in nadaljujete"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Vaš račun ${ BRAND_NAME } je trenutno suspendiran. Po 28 dneh e-poštni predal ne bo več prejemal sporočil, vaše povezave za skupno rabo na Disku bodo blokirane in ne boste mogli nalagati novih datotek. Za nadaljnje delovanje storitve plačajte morebitne zapadle račune."
+        "Vaš račun ${ BRAND_NAME } je trenutno suspendiran. Po 28 dneh v Prejeto ne bodo več dostavljena e-poštna sporočila, vaše povezave za skupno rabo v aplikaciji Drive bodo blokirane in ne boste mogli nalagati novih datotek. Za nadaljnje delovanje storitve plačajte morebitne zapadle račune."
       ],
       "Your email will only be used for this one-time verification.": [
         "Vaš e-poštni naslov bo uporabljen le za to enkratno preverjanje."
@@ -1161,6 +1191,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Geslo računa ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
         "Aplikacija za preverjanje pristnosti"
       ],
@@ -1186,7 +1219,10 @@
         "Koda za preverjanje"
       ],
       "Your password (admin)": [
-        "Vaše geslo (admin)"
+        "Vaše geslo (skrbnik)"
+      ],
+      "Your password (trusted contact)": [
+        "Vaše geslo (zaupanja vreden stik)"
       ]
     },
     "Link": {
@@ -1200,17 +1236,17 @@
         "Zahtevaj povabilo"
       ],
       "terms of service": [
-        "pogoji storitve"
+        "pogoji uporabe"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Imejte urejen poštni predal z mapami."
+        "Ohranite Prejeto urejeno z mapami."
       ]
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "Pridobite ${ planTitle }"
+        "Pridobi ${ planTitle }"
       ]
     },
     "new_plans: feature": {
@@ -1228,9 +1264,9 @@
       ],
       "${ n } email address": [
         "${ n } e-poštni naslov",
-        "${ n } e-poštna naslova",
-        "${ n } e-poštni naslovi",
-        "${ n } e-poštnih naslovov"
+        "${ n } e-poštna naslova ali vzdevka",
+        "${ n } e-poštni naslovi ali vzdevki",
+        "${ n } e-poštnih naslovov ali vzdevkov"
       ],
       "${ n } email address per user": [
         "${ n } e-poštni naslov na uporabnika",
@@ -1269,10 +1305,10 @@
         "${ n } sporočil na dan"
       ],
       "${ options }-day file version history": [
-        "${ options }-dnevna zgodovina verzij datoteke",
-        "${ options }-dnevna zgodovina verzij datoteke",
-        "${ options }-dnevna zgodovina verzij datoteke",
-        "${ options }-dnevna zgodovina verzij datoteke"
+        "${ options }-dnevna zgodovina različic datoteke",
+        "${ options }-dnevna zgodovina različic datoteke",
+        "${ options }-dnevna zgodovina različic datoteke",
+        "${ options }-dnevna zgodovina različic datoteke"
       ],
       "${ size } attachment size": [
         "${ size } velikost priponke"
@@ -1287,10 +1323,10 @@
         "${ size } shrambe na uporabnika"
       ],
       "1 TB secure storage": [
-        "1 TB varnega prostora za shranjevanje"
+        "1 TB varne shrambe"
       ],
       "10 email addresses/aliases": [
-        "10 e-poštnih naslovov/psevdonimov"
+        "10 e-poštnih naslovov/vzdevkov"
       ],
       "10 more premium features": [
         "Še 10 premijskih funkcij"
@@ -1299,13 +1335,13 @@
         "Zgodovina različic datotek za 10 let"
       ],
       "15 GB storage": [
-        "15 GB prostora za shranjevanje"
+        "15 GB shrambe"
       ],
       "200 GB of storage": [
-        "200 GB prostora za shranjevanje"
+        "200 GB shrambe"
       ],
       "Advanced account protection": [
-        "Napredni program za zaščito računa"
+        "Napredna zaščita računa"
       ],
       "All ${ BRAND_NAME } products and features": [
         "Vsi izdelki in funkcije ${ BRAND_NAME }"
@@ -1314,25 +1350,25 @@
         "Vse osnovne storitve ${ BRAND_NAME } (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Samodejno brisanje neželene pošte in smeti"
+        "Samodejno brisanje neželene pošte in Smetnjaka"
       ],
       "Auto-reply": [
         "Samodejni odgovor"
       ],
       "Automatic email forwarding": [
-        "Samodejno posredovanje elektronske pošte"
+        "Samodejno posredovanje e-pošte"
       ],
       "Calendar sharing": [
-        "Deljenje koledarja"
+        "Skupna raba koledarjev"
       ],
       "Catch-all": [
-        "Ujemi vse"
+        "Catch-all"
       ],
       "Collaborate and share large files": [
         "Sodelovanje in skupna raba velikih datotek"
       ],
       "Contact groups": [
-        "Skupina stikov"
+        "Skupine stikov"
       ],
       "Contact groups management": [
         "Urejanje skupin stikov"
@@ -1359,10 +1395,10 @@
         "Skupine e-pošte"
       ],
       "Encrypted contact details": [
-        "Šifrirani podatki o stikih"
+        "Šifrirani kontaktni podatki"
       ],
       "End-to-end encryption": [
-        "Celovito šifriranje"
+        "Šifriranje od konca do konca"
       ],
       "Generate emails with a prompt": [
         "Ustvarite e-pošto s pozivom"
@@ -1374,7 +1410,7 @@
         "Spletni urejevalnik dokumentov"
       ],
       "Password health": [
-        "Kakovost gesla"
+        "Stanje gesel"
       ],
       "Password-protected Emails": [
         "E-pošta, zaščitena z geslom"
@@ -1395,13 +1431,13 @@
         "Prihranite čas pri pošiljanju e-pošte"
       ],
       "Schedule and snooze emails for any time": [
-        "Načrtujte pošiljanje ali prestavite dostavo za čas po meri"
+        "Načrtujte pošiljanje e-pošte in jo dajte v dremež za poljuben čas"
       ],
       "Secure file storage and sharing": [
-        "Varna shramba datotek in skupna raba"
+        "Varna shramba in izmenjava datotek"
       ],
       "Share files with no size limit": [
-        "Souporaba datotek brez omejitve velikosti"
+        "Skupna raba datotek brez omejitve velikosti"
       ],
       "Short domain (@pm.me)": [
         "Kratka domena (@pm.me)"
@@ -1413,7 +1449,7 @@
         "Podpora za do 2 uporabnika"
       ],
       "Sync and backup all your files across devices": [
-        "Varno kopirajte vse svoje datoteke in jih sinhronizirajte v vseh napravah."
+        "Sinhronizirajte in varnostno kopirajte vse datoteke na vseh napravah"
       ],
       "Unlimited filters": [
         "Neomejeno število filtrov"
@@ -1431,7 +1467,7 @@
         "Neomejeno število sporočil na dan"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Do ${ totalStorageSize } prostora za shranjevanje"
+        "Do ${ totalStorageSize } shrambe"
       ]
     },
     "new_plans: feature info": {
@@ -1446,11 +1482,17 @@
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Ustvarjajte, urejajte in sodelujte pri dokumentih, šifriranih od konca do konca."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Zavarujte svoje datoteke s šifrirano shrambo v oblaku. Vključuje samodejno sinhronizacijo, šifrirano skupno rabo datotek in drugo."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: Zavarujte vaša sporočila s celovitim šifriranjem. Vključuje podporo za e-poštne domene po meri, 15 e-poštnih naslovov, neomejeno število vzdevkov hide-my-email in drugo."
+        "${ MAIL_APP_NAME }: Zavarujte e-poštna sporočila s šifriranjem od konca do konca. Vključuje podporo za e-poštne domene po meri, 15 e-poštnih naslovov, neomejeno število e-poštnih vzdevkov hide-my-email in drugo."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Ustvarjajte, urejajte in sodelujte pri preglednicah, šifriranih od konca do konca."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Dostopajte do ${ MAIL_APP_NAME } in ${ CALENDAR_APP_NAME } naravnost z vašega namizja."
@@ -1471,7 +1513,7 @@
         "Množično promocijsko ali programsko pošiljanje e-pošte trenutno ni podprto. Za ta primer uporabe priporočamo uporabo namenskega ponudnika e-poštnih storitev."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Nastavite urnik po meri, ko želite biti opomnjeni na e-poštno sporočilo ali prejeti sporočilo."
+        "Izberite čas po meri za opomnik na e-poštno sporočilo ali za prihod sporočila"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "Ustvarite več e-poštnih naslovov za vaše spletne identitete, npr. JanezNakupi@${ domain } za nakupovalne račune in JanezNovice@${ domain } za naročnine na novice."
@@ -1486,7 +1528,7 @@
         "Zagotovi, da prejmete vsa sporočila, ki so poslana v vašo domeno, tudi če e-poštni naslov ne obstaja, ne obstaja več ali je napačno napisan."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "Podpora za IMAP je omejena na uporabo namiznih programov (npr. Outlook, Apple Mail, Thunderbird) s pomočjo ${ MAIL_APP_NAME } Bridge. Trenutno niso podprte integracije IMAP rešitve, ki temeljijo na oblaku."
+        "Podpora za IMAP je omejena na uporabo namiznih aplikacij (npr. Outlook, Apple Mail, Thunderbird) s pomočjo ${ MAIL_APP_NAME } Bridge. Trenutno niso podprte integracije IMAP v oblaku."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
         "Oznake so preproste značke, ki jih lahko dodate sporočilom, da jih lažje najdete ali uporabite filtre."
@@ -1504,37 +1546,37 @@
         "Hitro prenesite svoja sporočila, koledarje ali stike od katerega koli ponudnika."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Zaščitite vaše datoteke s šifrirano shrambo v oblaku. Vključuje samodejno sinhronizacijo, šifrirano delitev datotek in drugo."
+        "Zaščitite svoje datoteke s šifrirano shrambo v oblaku. Vključuje samodejno sinhronizacijo, šifrirano skupno rabo datotek in še več."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Varno shranite podrobnosti vaših stikov, kot so telefonska številka, naslov, rojstni dan in osebni zapiski. Šifriranje na strani odjemalca zagotavlja, da niti ${ BRAND_NAME } nima dostopa do teh podatkov."
+        "Varno shranite podrobnosti vaših stikov, kot so telefonska številka, naslov, rojstni dan in osebni zapiski. Šifriranje z ničelnim dostopom zagotavlja, da niti ${ BRAND_NAME } nima dostopa do teh podatkov."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
         "Pošiljajte e-pošto velikim skupinam hitro in enostavno tako, da ustvarite toliko skupin stikov, kot jih potrebujete (do 100 stikov na skupino)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Vzpostavite filtre za samodejne odgovore, razporejanje in označevanje vaših sporočil."
+        "Nastavite filtre za samodejno odgovarjanje, razvrščanje in/ali označevanje vaših sporočil."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Delite vaše datoteke ali mape s komer koli z uporabo varnih povezav, ki jih lahko delite."
+        "Dajte datoteke ali mape v skupno rabo s komer koli z varnimi povezavami za skupno rabo."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP omogoča zunanjim storitvam ali napravam pošiljati e-pošto prek ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Aplikacije ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } in ${ PASS_APP_NAME } si delijo prostor za shranjevanje"
+        "Aplikacije ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } in ${ PASS_APP_NAME } si delijo prostor za shranjevanje."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "Prostor za shranjevanje se deli med ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } in ${ DRIVE_APP_NAME }. Skrbniki lahko uporabnikom v svoji organizaciji dodelijo različne količine prostora."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Prostor za shranjevanje si uporabniki delijo med aplikacijami ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, in ${ PASS_APP_NAME }"
+        "Prostor za shranjevanje si uporabniki delijo med aplikacijami ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } in ${ PASS_APP_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Uporabite lastno domeno za naslov e-pošte, na primer ime@priimek.com"
+        "Uporabite lastne naslove e-pošte na e-poštni domeni po meri, na primer ime@priimek.si"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Ko pošljete sporočilo drugim uporabnikom ${ MAIL_APP_NAME }, je šifriranje samodejno. Pri pošiljanju sporočil neuporabnikom ${ MAIL_APP_NAME_TWO }, morajo uporabniki pred pošiljanjem določiti geslo."
+        "Ko pošljete sporočilo drugim uporabnikom ${ MAIL_APP_NAME }, je šifriranje samodejno. Pri pošiljanju prejemnikom, ki niso uporabniki ${ MAIL_APP_NAME_TWO }, morate pred pošiljanjem določiti geslo."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -1553,12 +1595,17 @@
         "Geslo"
       ]
     },
+    "saml: Error": {
+      "Sign in wasn't successfully completed.": [
+        "Vpis ni bil uspešno zaključen."
+      ]
+    },
     "sso": {
       "Sign in": [
-        "Prijava"
+        "Vpis"
       ],
       "Sign in to your organization": [
-        "Prijavite se v svojo organizacijo"
+        "Vpišite se v organizacijo"
       ],
       "You'll be redirected to your third-party SSO provider.": [
         "Preusmerjeni boste k ponudniku SSO tretje osebe."
@@ -1595,8 +1642,11 @@
       "Account temporarily locked": [
         "Račun je začasno zaklenjen"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "Ali si človek"
+        "Preverjanje pristnosti osebe"
       ],
       "Invalid verification code": [
         "Neveljavna koda za preverjanje"
@@ -1605,14 +1655,17 @@
         "Zahtevaj novo kodo"
       ],
       "Two-factor authentication": [
-        "Dvojno preverjanja pristnosti"
+        "Dvojno preverjanje pristnosti"
+      ],
+      "Verify it’s you": [
+        "Potrdite, da ste to vi"
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znak",
-        "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znakov",
-        "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znakov",
+        "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znaka",
+        "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znaki",
         "Geslo mora vsebovati vsaj ${ MIN_PASSWORD_LENGTH } znakov"
       ],
       "Try a shorter username (${ n } character max)": [

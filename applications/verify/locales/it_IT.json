@@ -88,10 +88,10 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Applicazione desktop di ${ MAIL_APP_NAME }"
+        "App desktop di ${ MAIL_APP_NAME }"
       ],
       "Use your own email domain": [
-        "Usa il tuo dominio di posta personalizzato"
+        "Usa il tuo dominio email"
       ]
     },
     "Cancellation upsell": {
@@ -200,10 +200,10 @@
         "Brasile"
       ],
       "British Indian Ocean Territory": [
-        "Territori Britannici dell'Oceano Indiano"
+        "Territorio britannico dell'Oceano Indiano"
       ],
       "Brunei Darussalam": [
-        "Sultanato del Brunei"
+        "Brunei Darussalam"
       ],
       "Bulgaria": [
         "Bulgaria"
@@ -338,10 +338,10 @@
         "Francia"
       ],
       "French Guiana": [
-        "Guyana Francese"
+        "Guyana francese"
       ],
       "French Polynesia": [
-        "Polinesia Francese"
+        "Polinesia francese"
       ],
       "French Southern Territories": [
         "Territori australi francesi"
@@ -374,7 +374,7 @@
         "Grenada"
       ],
       "Guadeloupe": [
-        "Guadalupe"
+        "Guadalupa"
       ],
       "Guam": [
         "Guam"
@@ -398,7 +398,7 @@
         "Haiti"
       ],
       "Heard Island and McDonald Islands": [
-        "Isola Heard e Isole McDonald"
+        "Isole Heard e McDonald"
       ],
       "Holy See (Vatican City State)": [
         "Città del Vaticano"
@@ -482,7 +482,7 @@
         "Libano"
       ],
       "Lesotho": [
-        "Lesoto"
+        "Lesotho"
       ],
       "Liberia": [
         "Liberia"
@@ -650,7 +650,7 @@
         "Qatar"
       ],
       "Reunion": [
-        "Riunione"
+        "Réunion"
       ],
       "Romania": [
         "Romania"
@@ -680,7 +680,7 @@
         "Saint Pierre e Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
-        "Saint Vincent e Grenadines"
+        "Saint Vincent e Grenadine"
       ],
       "Samoa": [
         "Samoa"
@@ -737,7 +737,7 @@
         "Ossezia del Sud"
       ],
       "South Sudan": [
-        "Sudan Del Sud"
+        "Sudan del Sud"
       ],
       "Spain": [
         "Spagna"
@@ -845,7 +845,7 @@
         "Isole Vergini Britanniche"
       ],
       "Virgin Islands, U.S.": [
-        "Isole Vergini Americane."
+        "Isole Vergini Americane"
       ],
       "Wallis and Futuna": [
         "Wallis e Futuna"
@@ -885,10 +885,10 @@
         "Password di backup errata. Riprova."
       ],
       "Incorrect password. Please try again.": [
-        "Password errata. Per favore riprova."
+        "Password errata. Riprova."
       ],
       "Incorrect second password. Please try again.": [
-        "Password secondaria errata. Riprova."
+        "Seconda password non corretta. Riprova."
       ],
       "Invalid verification code": [
         "Codice di verifica non valido"
@@ -924,7 +924,7 @@
         "Il nome utente deve iniziare con una lettera o un numero."
       ],
       "Username must end with a letter or digit": [
-        "Il nome utente deve terminare con una lettera o un numero/"
+        "Il nome utente deve terminare con una lettera o un numero."
       ],
       "We couldn’t send a verification code using this method.": [
         "Non è stato possibile inviare un codice di verifica con questo metodo."
@@ -944,18 +944,18 @@
         "Qualcosa è andato storto"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "Non è stato possibile caricare questa pagina. Aggiornar questa pagina o controlla la connessione internet."
+        "Non è stato possibile caricare questa pagina. Aggiorna questa pagina o controlla la connessione internet."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Si è verificato un errore durante l'autenticazione con la tua chiave di sicurezza. Per favore riprova."
+        "Si è verificato un errore durante l'autenticazione con la tua chiave di sicurezza. Riprova."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "La richiesta della chiave di sicurezza è stata annullata o è scaduta. Riprova."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Questo browser non supporta le chiavi di sicurezza. Provare con un altro browser."
+        "Questo browser non supporta le chiavi di sicurezza. Prova con un altro browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Il tuo dispositivo non è riuscito a completare la richiesta della chiave di sicurezza. Riprova oppure utilizza un altro metodo di accesso."
@@ -1073,7 +1073,7 @@
         "Assistente alla scrittura ${ LUMO_SHORT_APP_NAME }"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }"
+        "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Prima di richiedere un nuovo codice di verifica, controlla la tua cartella spam e verifica che ${ strong } sia l'indirizzo corretto."
@@ -1085,7 +1085,7 @@
         "Codice nazione"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Creare account gratuiti multipli non è permesso dal nostro ${ termsLink }."
+        "Creare più account gratuiti non è consentito dai nostri ${ termsLink }."
       ],
       "Each code can only be used once": [
         "Ogni codice può essere utilizzato una sola volta"
@@ -1112,7 +1112,7 @@
         "Inserisci la tua password (come contatto attendibile)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Per maggiori informazioni e per rimuovere le restrizioni, per favore accedere a ${ mailLink }"
+        "Per maggiori informazioni e per rimuovere le restrizioni, accedi a ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Se stai avendo problemi con la creazione del tuo account, chiedi un invito e ti risponderemo entro un giorno lavorativo."
@@ -1121,7 +1121,7 @@
         "Se ritieni che abbiamo commesso un errore, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Se non trovi l'email nella casella di posta, controlla la cartella spam."
+        "Se non trovi l'email nella posta in arrivo, controlla la cartella spam."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Se hai perso l'accesso alla tua app di autenticazione, puoi usare 1 dei 16 codici di recupero forniti durante la configurazione dell'autenticazione a due fattori. ${ learnMoreLink }"
@@ -1139,7 +1139,7 @@
         "Nessun risultato trovato"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "I server sono irraggiungibili. Riprova tra qualche minuto"
+        "I server sono irraggiungibili. Riprova tra qualche minuto."
       ],
       "Session timed out": [
         "Sessione scaduta"
@@ -1166,7 +1166,7 @@
         "Vuoi ricevere un nuovo codice di verifica?"
       ],
       "You can now return to the application to continue": [
-        "Ora puoi tornare all'applicazione per continuare"
+        "Ora puoi tornare all'applicazione per continuare."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Il tuo account ${ BRAND_NAME } è attualmente sospeso. Trascorsi 28 giorni, le email non verranno più consegnate alla tua posta in arrivo, i tuoi link di condivisione di Drive verranno bloccati e non potrai caricare nuovi file. Per ripristinare il normale servizio, paga tutte le fatture scadute."
@@ -1207,7 +1207,7 @@
         "Codice di verifica"
       ],
       "Your password (admin)": [
-        "La tua password (admin)"
+        "La tua password (amministratore)"
       ],
       "Your password (trusted contact)": [
         "La tua password (contatto attendibile)"
@@ -1277,11 +1277,11 @@
         "${ n } messaggi al giorno"
       ],
       "${ options }-day file version history": [
-        "Cronologia delle versioni dei file di ${ options } giorno",
-        "Cronologia delle versioni dei file di ${ options } giorni"
+        "Cronologia versioni dei file di ${ options } giorno",
+        "Cronologia versioni dei file di ${ options } giorni"
       ],
       "${ size } attachment size": [
-        "Dimensioni allegato ${ size }"
+        "Dimensione allegato: ${ size }"
       ],
       "${ size } of secure storage per user": [
         "${ size } di spazio di archiviazione sicuro per utente"
@@ -1320,7 +1320,7 @@
         "Tutti i servizi ${ BRAND_NAME } di base (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "Eliminazione automatica dello spam e dal cestino"
+        "Eliminazione automatica di spam e Cestino"
       ],
       "Auto-reply": [
         "Risposta automatica"
@@ -1353,7 +1353,7 @@
         "Policy di conservazione dei dati"
       ],
       "Desktop app": [
-        "Applicazione desktop"
+        "App desktop"
       ],
       "Easy Switch import assistant": [
         "Assistente di importazione Easy Switch"
@@ -1380,7 +1380,7 @@
         "Editor di documenti online"
       ],
       "Password health": [
-        "Stato delle password"
+        "Stato di integrità della password"
       ],
       "Password-protected Emails": [
         "Email protette da password"
@@ -1389,7 +1389,7 @@
         "Backup privato delle foto"
       ],
       "Proofread and refine your emails": [
-        "Correggi e affina le tue email"
+        "Correggi e affina le email"
       ],
       "Quickly craft replies": [
         "Crea velocemente risposte"
@@ -1413,7 +1413,7 @@
         "Dominio breve (@pm.me)"
       ],
       "SMTP submission": [
-        "Inoltro tramite SMTP"
+        "Invio tramite SMTP"
       ],
       "Support for up to 2 users": [
         "Supporto per un massimo di 2 utenti"
@@ -1471,7 +1471,7 @@
         "Gli indirizzi hanno piena capacità di invio e ricezione. Un utente può avere più indirizzi assegnati; tuttavia, un singolo indirizzo non può essere assegnato a più utenti."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Ti permette di impostare risposte automatiche per i messaggi in arrivo"
+        "Ti permette di configurare risposte automatiche per i messaggi in arrivo."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Cancella automaticamente i messaggi più vecchi di 30 giorni dal Cestino e dallo Spam"
@@ -1486,7 +1486,7 @@
         "Scegli orari personalizzati per ricevere un promemoria di un'email o per l'arrivo del tuo messaggio"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Crea più indirizzi email per le tue identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping, LuigiNotizie@${ domain } per gli abbonamenti alle notizie"
+        "Crea più indirizzi email per le tue identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping, LuigiNotizie@${ domain } per un abbonamento alle notizie."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "Crea fino a ${ n } indirizzi email/alias che puoi assegnare ai membri della famiglia. Utilizzali per le identità online, ad esempio LuigiShopping@${ domain } per gli account di shopping."
@@ -1495,25 +1495,25 @@
         "Invia un'email a tutti i membri di un gruppo con un unico indirizzo email"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Ti assicura la ricezione di tutte le email inviate al tuo dominio, anche se l'indirizzo email non esiste, non esiste più o ha un errore di battitura"
+        "Ti assicura la ricezione di tutte le email inviate al tuo dominio, anche se l'indirizzo email non esiste, non esiste più o ha un errore di battitura."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "Il supporto IMAP è limitato all'uso di applicazioni desktop (ad esempio, Outlook, Apple Mail, Thunderbird) tramite ${ MAIL_APP_NAME } Bridge. Le integrazioni IMAP basate sul cloud non sono attualmente supportate."
+        "Il supporto IMAP è limitato all'uso di app desktop (ad esempio Outlook, Apple Mail e Thunderbird) tramite ${ MAIL_APP_NAME } Bridge. Le integrazioni IMAP basate sul cloud non sono attualmente supportate."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Le etichette sono semplici tag che puoi aggiungere ai messaggi per renderli più facili da trovare o per applicare filtri"
+        "Le etichette sono semplici tag che puoi aggiungere ai messaggi per renderli più facili da trovare o per applicarvi filtri."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "Personalizza la tua firma email con loghi, immagini, icone di social media, link ai tuoi dettagli di contatto e molto altro"
+        "Personalizza la tua firma email con loghi, immagini, icone di social media, link ai tuoi dettagli di contatto e molto altro."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "Impedisce l'accesso ai messaggi da parte di ${ BRAND_NAME } o di terzi. Le uniche persone che possono leggere i messaggi sono il mittente e il destinatario."
+        "Impedisce l'accesso ai messaggi da parte di ${ BRAND_NAME } o di terzi. Le uniche persone che possono leggere i messaggi sono il mittente e il destinatario previsto."
       ],
       "Quickly set up out-of-office messages": [
-        "Imposta rapidamente i messaggi \"non sono in ufficio\""
+        "Configura rapidamente i messaggi di assenza."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "Trasferisci rapidamente le email, i calendari o i contatti da qualsiasi fornitore"
+        "Trasferisci rapidamente le email, i calendari o i contatti da qualsiasi fornitore."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Proteggi i tuoi file con l'archiviazione su cloud crittografata. Include la sincronizzazione automatica, la condivisione crittografata dei file e molto altro."
@@ -1522,13 +1522,13 @@
         "Archivia in modo sicuro i dettagli dei tuoi contatti, come numero di telefono, indirizzo, compleanno e note personali. La crittografia ad accesso zero assicura che nemmeno ${ BRAND_NAME } possa accedervi."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Invia email a grandi gruppi rapidamente e facilmente creando tanti gruppi di contatti quanti ne hai bisogno (fino a 100 contatti per gruppo)"
+        "Invia email a grandi gruppi rapidamente e facilmente creando tutti i gruppi di contatti che ti servono (fino a 100 contatti per gruppo)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Imposta i filtri per rispondere automaticamente, ordinare e/o etichettare le tue email"
+        "Configura i filtri per rispondere automaticamente, ordinare e/o etichettare le tue email."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "Condividi i tuoi file o cartelle con chiunque usando link sicuri e condivisibili"
+        "Condividi i tuoi file o cartelle con chiunque usando link sicuri e condivisibili."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP consente a servizi o dispositivi di terze parti di inviare email tramite ${ MAIL_APP_NAME }."
@@ -1537,13 +1537,13 @@
         "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }. Gli amministratori possono assegnare quantità di spazio di archiviazione differenti agli utenti nella loro organizzazione"
+        "Lo spazio di archiviazione è condiviso tra ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }. Gli amministratori possono assegnare quantità di spazio di archiviazione differenti agli utenti nella loro organizzazione."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Lo spazio di archiviazione è condiviso tra gli utenti su ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Usa gli indirizzi del tuo dominio email personalizzato, ad esempio tu@il-tuo-nome.it"
+        "Usa gli indirizzi del tuo dominio email personalizzato, ad esempio tu@il-tuo-nome.it."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "Quando si invia ad altri utenti ${ MAIL_APP_NAME }, la crittografia è automatica. L'invio a utenti che non utilizzano ${ MAIL_APP_NAME_TWO } richiede l'impostazione di una password prima dell'invio."
@@ -1576,7 +1576,7 @@
         "Accedi alla tua organizzazione"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Verrai reindirizzato al tuo provider SSO di terze parti."
+        "Ti reindirizzeremo al tuo provider SSO di terze parti."
       ]
     },
     "storage_split: feature": {

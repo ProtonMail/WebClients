@@ -15,13 +15,16 @@
         "تغيير كلمة المرور"
       ],
       "Close": [
-        "أغلق"
+        "إغلاق"
       ],
       "Continue": [
         "متابعة"
       ],
       "Dismiss": [
-        "تجاهل"
+        "إغلاق"
+      ],
+      "Dismiss notification": [
+        "إغلاق الإشعار"
       ],
       "Edit email address": [
         "تعديل عنوان البريد الإلكتروني"
@@ -30,13 +33,13 @@
         "تعديل رقم الهاتف"
       ],
       "Edit sign-in details": [
-        "تعديل معلومات الدخول"
+        "تعديل تفاصيل تسجيل الدخول"
       ],
       "Forgot password?": [
         "هل نسيت كلمة المرور؟"
       ],
       "Get verification code": [
-        "احصل على رمز التحقق"
+        "الحصول على رمز التحقق"
       ],
       "More info": [
         "المزيد من المعلومات"
@@ -48,25 +51,25 @@
         "تحديث الصفحة"
       ],
       "Request new code": [
-        "اطلب رمزا جديدًا"
+        "طلب رمز جديد"
       ],
       "Resend code": [
-        "أعِد إرسال الرمز"
+        "إعادة إرسال الرمز"
       ],
       "Search countries": [
         "البحث عن بلد"
       ],
       "Try another method": [
-        "حاول بطريقة أخرى"
+        "تجربة طريقة أخرى"
       ],
       "Use authentication code": [
-        "استخدم رمز المصادقة"
+        "استخدام رمز المصادقة"
       ],
       "Use recovery code": [
         "استخدام رمز الاسترداد"
       ],
       "Verify": [
-        "تحقّق"
+        "التحقق"
       ],
       "Verify account": [
         "التحقق من الحساب"
@@ -77,7 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "ارتقِ بإنتاجية بريدك الإلكتروني إلى مستويات جديدة. دع ${ BRAND_NAME } Scribe يساعدك في كتابة رسائل بريدك الإلكتروني والرد عليها وتدقيقها."
+        "يمكنك الارتقاء بإنتاجية بريدك الإلكتروني إلى مستويات جديدة. يمكن أن يساعدك ${ BRAND_NAME } Scribe في كتابة رسائل بريدك الإلكتروني والرد عليها وتدقيقها."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "الارتقاء بإنتاجية البريد الإلكتروني إلى مستويات جديدة. يمكنك الاستفادة من مساعدة ${ LUMO_SHORT_APP_NAME } في كتابة رسائلك الإلكترونية والرد عليها وتدقيقها."
       ]
     },
     "BF2024: Deal details": {
@@ -85,7 +91,7 @@
         "تطبيق ${ MAIL_APP_NAME } لسطح المكتب"
       ],
       "Use your own email domain": [
-        "استخدم نطاق بريدك الإلكتروني الخاص"
+        "استخدام نطاق بريدك الإلكتروني"
       ]
     },
     "Cancellation upsell": {
@@ -95,7 +101,7 @@
     },
     "Country name": {
       "Abkhazia": [
-        "دولة أبخازيا"
+        "أبخازيا"
       ],
       "Afghanistan": [
         "أفغانستان"
@@ -146,7 +152,7 @@
         "أذربيجان"
       ],
       "Bahamas": [
-        "الباهاماس"
+        "جزر البهاما"
       ],
       "Bahrain": [
         "البحرين"
@@ -167,7 +173,7 @@
         "بليز"
       ],
       "Benin": [
-        "البينين"
+        "بنين"
       ],
       "Bermuda": [
         "برمودا"
@@ -206,7 +212,7 @@
         "بوركينا فاسو"
       ],
       "Burundi": [
-        "بورندي"
+        "بوروندي"
       ],
       "Cambodia": [
         "كمبوديا"
@@ -239,7 +245,7 @@
         "جزيرة كريستماس"
       ],
       "Cocos (Keeling) Islands": [
-        "جزر كوكس (كيلينغ)"
+        "جزر كوكوس (كيلينغ)"
       ],
       "Colombia": [
         "كولومبيا"
@@ -299,7 +305,7 @@
         "السلفادور"
       ],
       "Equatorial Guinea": [
-        "غينيا الإستوائية"
+        "غينيا الاستوائية"
       ],
       "Eritrea": [
         "إرتريا"
@@ -308,16 +314,16 @@
         "إستونيا"
       ],
       "Eswatini": [
-        "اسواتيني"
+        "إسواتيني"
       ],
       "Ethiopia": [
         "إثيوبيا"
       ],
       "Falkland Islands": [
-        "جزر فالكلاند"
+        "جزر فوكلاند"
       ],
       "Faroe Islands": [
-        "جزر فاراو"
+        "جزر فارو"
       ],
       "Federated States of Micronesia": [
         "ولايات ميكرونيزيا الموحدة"
@@ -332,7 +338,7 @@
         "فرنسا"
       ],
       "French Guiana": [
-        "غوايانا الفرنسية"
+        "غويانا الفرنسية"
       ],
       "French Polynesia": [
         "بولينيزيا الفرنسية"
@@ -365,10 +371,10 @@
         "غرينلاند"
       ],
       "Grenada": [
-        "غرناطة"
+        "غرينادا"
       ],
       "Guadeloupe": [
-        "غوادلوبي"
+        "غوادلوب"
       ],
       "Guam": [
         "غوام"
@@ -377,7 +383,7 @@
         "غواتيمالا"
       ],
       "Guernsey": [
-        "جزيرة جيرنزي"
+        "غيرنزي"
       ],
       "Guinea": [
         "غينيا"
@@ -395,7 +401,7 @@
         "جزيرة هيرد وجزر ماكدونالد"
       ],
       "Holy See (Vatican City State)": [
-        "مدينة الفاتيكان"
+        "الكرسي الرسولي (دولة مدينة الفاتيكان)"
       ],
       "Honduras": [
         "الهندوراس"
@@ -413,7 +419,7 @@
         "الهند"
       ],
       "Indonesia": [
-        "اندونيسيا"
+        "إندونيسيا"
       ],
       "International": [
         "عالمي"
@@ -428,7 +434,7 @@
         "أيرلندا"
       ],
       "Isle of Man": [
-        "جزيرة إيل أوف مان"
+        "جزيرة مان"
       ],
       "Israel": [
         "إسرائيل"
@@ -467,7 +473,7 @@
         "قيرغيزستان"
       ],
       "Laos": [
-        "اللاووس"
+        "لاوس"
       ],
       "Latvia": [
         "لاتفيا"
@@ -488,7 +494,7 @@
         "ليشتنشتاين"
       ],
       "Lithuania": [
-        "لتوانيا"
+        "ليتوانيا"
       ],
       "Luxembourg": [
         "لوكسمبورج"
@@ -518,7 +524,7 @@
         "جزر مارشال"
       ],
       "Martinique": [
-        "جزر المارتينيك"
+        "مارتينيك"
       ],
       "Mauritania": [
         "موريتانيا"
@@ -527,7 +533,7 @@
         "موريشيوس"
       ],
       "Mayotte": [
-        "جزيرة مايوت"
+        "مايوت"
       ],
       "Mexico": [
         "المكسيك"
@@ -563,7 +569,7 @@
         "ناورو"
       ],
       "Nepal": [
-        "النيبال"
+        "نيبال"
       ],
       "Netherlands": [
         "هولندا"
@@ -608,7 +614,7 @@
         "باكستان"
       ],
       "Palau": [
-        "باﻻو"
+        "بالاو"
       ],
       "Palestine": [
         "فلسطين"
@@ -620,13 +626,13 @@
         "بابوا غينيا الجديدة"
       ],
       "Paraguay": [
-        "البراغواي"
+        "باراغواي"
       ],
       "Peru": [
-        "البيرو"
+        "بيرو"
       ],
       "Philippines": [
-        "الفيليبين"
+        "الفلبين"
       ],
       "Pitcairn": [
         "جزر بيتكيرن"
@@ -644,7 +650,7 @@
         "قطر"
       ],
       "Reunion": [
-        "جزر Réunion الفرنسية"
+        "ريونيون"
       ],
       "Romania": [
         "رومانيا"
@@ -773,19 +779,19 @@
         "تيمور الشرقية"
       ],
       "Togo": [
-        "الطوغو"
+        "توغو"
       ],
       "Tokelau": [
-        "التوكيلاو"
+        "توكيلاو"
       ],
       "Tonga": [
         "تونغا"
       ],
       "Trinidad and Tobago": [
-        "ترنداد وتوباجو"
+        "ترينيداد وتوباغو"
       ],
       "Tristan da Cunha": [
-        "جزر تريستان دا كونها"
+        "تريستان دا كونيا"
       ],
       "Tunisia": [
         "تونس"
@@ -821,28 +827,28 @@
         "جزر الولايات المتحدة الصغيرة النائية"
       ],
       "Uruguay": [
-        "الأورغواي"
+        "أوروغواي"
       ],
       "Uzbekistan": [
         "أوزبكستان"
       ],
       "Vanuatu": [
-        "فاناتو"
+        "فانواتو"
       ],
       "Venezuela": [
         "فنزويلا"
       ],
       "Vietnam": [
-        "فييتنام"
+        "فيتنام"
       ],
       "Virgin Islands, British": [
         "جزر فيرجن البريطانية"
       ],
       "Virgin Islands, U.S.": [
-        "جزر فيرجن الأمريكية"
+        "جزر العذراء الأمريكية"
       ],
       "Wallis and Futuna": [
-        "جزر واليس وفوتونا"
+        "واليس وفوتونا"
       ],
       "Western Sahara": [
         "الصحراء الغربية"
@@ -862,7 +868,7 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "الفاتورة المتأخرة"
+        "الفاتورة المستحقة"
       ]
     },
     "Error": {
@@ -870,10 +876,10 @@
         "البريد الإلكتروني غير صحيح"
       ],
       "Enter 6 digits": [
-        "أدخل ٦ أرقام"
+        "يرجى إدخال 6 أرقام."
       ],
       "Enter your username without the domain (@example.com)": [
-        "أدخل اسم مستخدمك دون النطاق (@example.com)"
+        "إدخال اسم المستخدم دون النطاق (@example.com)"
       ],
       "Incorrect backup password. Please try again.": [
         "كلمة المرور الاحتياطية غير صحيحة. يُرجى المحاولة مرة أخرى."
@@ -894,25 +900,25 @@
         "كلمتا المرور غير متطابقتين"
       ],
       "Request timed out": [
-        "انتهت مهلة الطلب"
+        "انتهت مهلة الطلب."
       ],
       "The email addresses do not match": [
         "عناوين البريد الإلكتروني غير متطابقة"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "يتجاوز هذا الحقل الحد الأقصى البالغ ${ maximumLength } حرفًا."
+        "يتجاوز هذا الحقل الحد الأقصى لعدد الأحرف البالغ ${ maximumLength }."
       ],
       "This field is required": [
-        "هذه الخانة مطلوبه"
+        "هذا الحقل مطلوب"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "يتطلب هذا الحقل على الأقل ${ minimumLength } حرفا."
+        "يتطلب هذا الحقل ${ minimumLength } من الأحرف على الأقل."
       ],
       "Try using only letters, numerals, and _.-": [
-        "حاول استخدام الأحرف والأرقام و_.- فقط"
+        "يمكنك استخدام الأحرف والأرقام و_.- فقط."
       ],
       "Unknown error": [
-        "‏‏خطأ غير معروف"
+        "خطأ غير معروف"
       ],
       "Username must begin with a letter or digit": [
         "يجب أن يبدأ اسم المستخدم بحرف أو رقم"
@@ -924,7 +930,7 @@
         "تعذر إرسال رمز التحقق باستخدام هذه الطريقة."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "عبارة الاسترداد خاطئة. حاول مرة أخرى أو استخدم طريقة استرداد أخرى."
+        "عبارة الاسترداد خاطئة. يرجى المحاولة مرة أخرى أو استخدام طريقة استرداد أخرى."
       ]
     },
     "Error message": {
@@ -935,7 +941,7 @@
         "يرجى تحديث الصفحة أو المحاولة مرة أخرى لاحقًا."
       ],
       "Something went wrong": [
-        "طرأ خللٌ ما"
+        "حدث خطأ ما"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "لم نتمكن من تحميل هذه الصفحة. يرجى تحديث الصفحة أو التحقق من اتصالك بالإنترنت."
@@ -949,10 +955,10 @@
         "تم إلغاء طلب مفتاح الأمان أو انتهت مهلته. يرجى المحاولة مجددًا."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "لا يدعم هذا المتصفح مفاتيح الأمان. جرّب متصفحًا آخر."
+        "لا يدعم هذا المتصفح مفاتيح الأمان. يُرجى تجربة متصفح آخر."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "تعذّر على جهازك إكمال طلب مفتاح الأمان. حاول مجددًا، أو استخدم طريقة أخرى لتسجيل الدخول."
+        "تعذّر على جهازك إكمال طلب مفتاح الأمان. يُرجى إعادة المحاولة أو استخدام طريقة أخرى لتسجيل الدخول."
       ]
     },
     "fido2: Info": {
@@ -961,6 +967,12 @@
       ],
       "Security key": [
         "مفتاح الأمان"
+      ],
+      "Still waiting?": [
+        "هل لا يزال الأمر قيد الانتظار؟"
+      ],
+      "Touch your security key to continue.": [
+        "يُرجى لمس مفتاح الأمان للمتابعة."
       ]
     },
     "fido2: Label": {
@@ -1034,7 +1046,7 @@
     },
     "Font face option": {
       "System default": [
-        "اتبع النظام"
+        "الخط الافتراضي للنظام"
       ],
       "Theme font": [
         "خط المظهر"
@@ -1065,7 +1077,7 @@
         "CAPTCHA"
       ],
       "Email": [
-        "البريد"
+        "البريد الإلكتروني"
       ],
       "Manual": [
         "يدوي"
@@ -1088,16 +1100,16 @@
         "لا يمكن استخدام رقم الهاتف إلا للتحقق من حساب ${ BRAND_NAME } واحد فقط"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "قبل طلب رمز تحقق جديد ، تحقق من مجلد الرسائل غير المرغوب فيها وتأكد من أن ${ strong } هو العنوان الصحيح."
+        "قبل طلب رمز تحقق جديد، تحقق من مجلد البريد المزعج وتأكد من أن ${ strong } هو العنوان الصحيح."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "انقر فوق \"طلب رمز جديد\" للحصول على رمز تحقق جديد أرسل إلى ${ strong }. إذا كان رقم الهاتف هذا غير صحيح، انقر فوق \"تعديل\" لتصحيحه."
+        "يمكنك النقر على \"طلب رمز جديد\" ليُرسَل رمز تحقق جديد إلى ${ strong }. إذا كان رقم الهاتف هذا غير صحيح، يمكنك النقر على \"تعديل\" لتصحيحه."
       ],
       "Country code": [
         "رمز البلد"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "إنشاء عدة حسابات مجانية غير مسموح به وفقًا لـ ‎${ termsLink }"
+        "إنشاء عدة حسابات مجانية غير مسموح به وفقًا لـ ${ termsLink }."
       ],
       "Each code can only be used once": [
         "يمكن استخدام كل رمز مرة واحدة فقط"
@@ -1106,79 +1118,82 @@
         "تعديل عنوان البريد الإلكتروني"
       ],
       "Enter code": [
-        "أدخل الرمز"
+        "إدخال الرمز"
       ],
       "Enter the code from your authenticator app": [
-        "أدخل الرمز من تطبيق المصادقة لديك"
+        "إدخال الرمز من تطبيق المصادقة"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "أدخل رمز التحقق الذي تم إرساله إلى ${ destinationText }."
+        "إدخال رمز التحقق الذي تم إرساله إلى ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
         "إدخال رمز التحقق. الرقم ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "أدخل كلمة المرور الخاصة بك (كمسؤول للمؤسسة)."
+        "إدخال كلمة مرورك (كمسؤول المؤسسة)."
       ],
       "Enter your own password (as trusted contact).": [
-        "أدخل كلمة مرورك الخاصة (كجهة اتصال موثوق بها)."
+        "يمكنك إدخال كلمة مرورك الخاصة (كجهة اتصال موثوق بها)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
         "لمزيد من المعلومات ولإزالة القيود، يرجى تسجيل الدخول على ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "إذا كنت تواجه مشكلة في إنشاء الحساب الخاص بك، يرجى طلب دعوة وسوف نستجيب في غضون يوم عمل واحد."
+        "إذا كنت تواجه مشكلة في إنشاء حسابك، يُرجى طلب دعوة وسوف نستجيب في غضون يوم عمل واحد."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "إذا كنت تعتقد أننا ارتكبنا خطأً، يُرجى ‎${ contactLink }"
+        "إذا كنت تعتقد أننا ارتكبنا خطأً، يُرجى ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "إذا لم تجد البريد الإلكتروني في علبة الوارد الخاصة بك، يرجى التحقق من مجلد البريد المزعج الخاص بك."
+        "إذا لم تجد البريد الإلكتروني في صندوق الوارد، يُرجى التحقق من مجلد البريد المزعج."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "إذا فقدت إمكانية الوصول إلى تطبيق المصادقة، فيمكنك استخدام أحد رموز الاسترداد الاحتياطية الستة عشر التي حصلت عليها عند إعداد المصادقة الثنائية. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "فُقد الاتصال بالإنترنت"
+        "فُقد الاتصال بالإنترنت."
       ],
       "Learn more": [
-        "أعرف المزيد"
+        "معرفة المزيد"
       ],
       "Loading": [
         "التحميل جارٍ"
       ],
       "No results found": [
-        "لم يعثر على أي نتائج"
+        "لم يتم العثور على أي نتائج"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "لا يمكن الوصول إلى الخوادم. يرجى المحاولة مرة أخرى في بضع دقائق"
+        "لا يمكن الوصول إلى الخوادم. يرجى المحاولة مرة أخرى في بضع دقائق."
       ],
       "Session timed out": [
-        "انتهت مهلة الجلسة"
+        "انتهت مهلة الجلسة."
       ],
       "To fight spam and abuse, please verify you are human.": [
         "لمكافحة البريد المزعج وإساءة المعاملة، يرجى التحقق من أنك بشري."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "للمساعدة في الحفاظ على أمان حسابك، يُرجى تأكيد هويتك قبل المتابعة."
+      ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "لإزالة القيود، يمكنك الترقية إلى خطة اشتراك مدفوعة."
+        "لإزالة القيود، يمكنك الترقية إلى خطة مدفوعة."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "لدينا خطط اشتراك مصممة خصيصًا للمستخدمين من أمثالك، الذين يحتاجون إلى أكثر من عنوان بريد إلكتروني واحد."
+        "لدينا خطط مصممة خصيصًا للمستخدمين من أمثالك، الذين يحتاجون إلى أكثر من عنوان بريد إلكتروني واحد."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "سنرسل رمز تحقق جديدًا إلى ${strong}"
+        "سنرسل رمز تحقق جديدًا إلى ${ strong }."
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "هل ترغب في تلقي رمز تحقق جديد أو استخدام طريقة تحقق بديلة؟"
       ],
       "Would you like to receive a new verification code?": [
-        "هل تريد استقبال رمز تحقق جدبد؟"
+        "هل تريد استقبال رمز تحقق جديد؟"
       ],
       "You can now return to the application to continue": [
         "يمكنك الآن العودة إلى التطبيق للمتابعة"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "حساب ${ BRAND_NAME } الخاص بك معلّق حاليًا. بعد 28 يومًا، لن تصل رسائل البريد الإلكتروني إلى صندوق الوارد الخاص بك، وسيتم حظر روابط مشاركة سحابة التخزين الخاصة بك، ولن تتمكن من تحميل ملفات جديدة. لاستئناف الخدمة العادية، يرجى دفع أي فواتير مستحقة."
+        "حسابك على ${ BRAND_NAME } معلّق حاليًا. بعد 28 يومًا، لن تصل رسائل البريد الإلكتروني إلى صندوق الوارد، وسيتم حظر روابط المشاركة في سحابة التخزين، ولن يكون بإمكانك تحميل ملفات جديدة. لاستئناف الخدمة العادية، يرجى دفع أي فواتير مستحقة."
       ],
       "Your email will only be used for this one-time verification.": [
         "سيتم استخدام بريدك الإلكتروني فقط لهذا التحقق لمرة واحدة."
@@ -1188,6 +1203,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "كلمة مرور حساب ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
         "تطبيق المصادقة"
       ],
@@ -1204,7 +1222,7 @@
         "رقم الهاتف"
       ],
       "Reveal password": [
-        "إظهار كلمة السر"
+        "إظهار كلمة المرور"
       ],
       "Scrollable content": [
         "محتوى قابل للتمرير"
@@ -1213,7 +1231,7 @@
         "رمز التحقق"
       ],
       "Your password (admin)": [
-        "كلمة المرور الخاصة بك (المشرف)"
+        "كلمة مرورك (المسؤول)"
       ],
       "Your password (trusted contact)": [
         "كلمة مرورك (جهة اتصال موثوق بها)"
@@ -1221,7 +1239,7 @@
     },
     "Link": {
       "contact us": [
-        "تواصل معنا"
+        "التواصل معنا"
       ],
       "Learn more": [
         "معرفة المزيد"
@@ -1235,12 +1253,12 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "حافظ على تنظيم صندوق الوارد الخاص بك باستخدام المجلدات"
+        "يمكنك تنظيم صندوق الوارد باستخدام المجلدات."
       ]
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "أحصل على ${ planTitle }"
+        "الحصول على ${ planTitle }"
       ]
     },
     "new_plans: feature": {
@@ -1251,68 +1269,68 @@
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } custom email domains": [
-        "${ n } نطاقات بريد إلكتروني مخصصة",
+        "لا نطاقات بريد إلكترونيّ مخصّصة (${ n })",
         "${ n } نطاق بريد إلكترونيّ مخصّص",
-        "${ n } نطاقا بريد إلكترونيّ مخصّصان",
+        "نطاقا بريد إلكترونيّ مخصّصان (${ n })",
         "${ n } نطاقات بريد إلكترونيّ مخصّصة",
-        "${ n } نطاق/نطاقات بريد إلكترونيّ مخصّص",
-        "${ n } نطاق/نطاقات بريد إلكترونيّ مخصّص"
+        "${ n } نطاق بريد إلكترونيّ مخصّصًا",
+        "${ n } نطاق بريد إلكترونيّ مخصّص"
       ],
       "${ n } email addresses per user": [
-        "${ n } من عناوين البريد الإلكتروني لكل مستخدم",
-        "${ n } عنوان بريد إلكترونيّ لمستخدم",
-        "${ n } عنوانا بريد إلكترونيّ لمستخدم",
-        "${ n } عناوين بريد إلكترونيّ لمستخدم",
-        "${ n } عناوين بريد إلكترونيّ لمستخدم",
-        "${ n } عناوين بريد إلكترونيّ لمستخدم"
+        "لا عناوين بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "عنوانا بريد إلكترونيّ لكل مستخدم (${ n })",
+        "${ n } عناوين بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم",
+        "${ n } عنوان بريد إلكترونيّ لكل مستخدم"
       ],
       "${ n } email addresses/aliases": [
-        "${ n } من عناوين البريد الإلكتروني/الأسماء المستعارة",
-        "${ n } عنوان البريد الإلكتروني",
+        "لا عناوين بريد إلكتروني/أسماء مستعارة (${ n })",
+        "${ n } عنوان بريد إلكتروني",
         "عنوانا بريد إلكتروني/اسمان مستعاران (${ n })",
         "${ n } عناوين بريد إلكتروني/أسماء مستعارة",
         "${ n } عنوان بريد إلكتروني/اسمًا مستعارًا",
         "${ n } عنوان بريد إلكتروني/اسم مستعار"
       ],
       "${ n } filters": [
-        "${ n } مرشحات",
+        "لا مرشحات (${ n })",
         "${ n } مرشح",
-        "${ n } مرشحان",
+        "مرشحان (${ n })",
         "${ n } مرشحات",
         "${ n } مرشحًا",
         "${ n } مرشح"
       ],
       "${ n } folders": [
-        "${ n } مجلدات",
+        "لا مجلّدات (${ n })",
         "${ n } مجلد",
-        "${ n } مجلدان",
+        "مجلدان (${ n })",
         "${ n } مجلّدات",
-        "${ n } مجلّداً",
-        "${ n } مجلّداً"
+        "${ n } مجلّدًا",
+        "${ n } مجلّد"
       ],
       "${ n } folders and labels": [
         "${ n } مجلد وتسمية",
         "${ n } مجلد وتسمية",
-        "${ n } مجلد وتسمية",
+        "مجلدان وتسميتان (${ n })",
         "${ n } مجلدات وتسميات",
-        "${ n } مجلدات وتسميات",
-        "${ n } مجلدات وتسميات"
+        "${ n } مجلدًا وتسميةً",
+        "${ n } مجلد وتسمية"
       ],
       "${ n } labels": [
-        "${ n } تسميات",
+        "لا تسميات (${ n })",
         "${ n } تسمية",
-        "${ n } تسميتان",
+        "تسميتان (${ n })",
         "${ n } تسميات",
-        "${ n } تسمية",
+        "${ n } تسميةً",
         "${ n } تسمية"
       ],
       "${ n } messages per day": [
-        "${ n } رسالة يوميًا",
-        "${ n } رسالة واحدة في اليوم",
-        "${ n } رسالتان اثنتان في اليوم",
+        "${ n } رسالة في اليوم",
+        "${ n } رسالة في اليوم",
+        "رسالتان في اليوم (${ n })",
         "${ n } رسائل في اليوم",
-        "${ n } رسالة/رسائل في اليوم",
-        "${ n } رسالة/رسائل في اليوم"
+        "${ n } رسالةً في اليوم",
+        "${ n } رسالة في اليوم"
       ],
       "${ options }-days file version history": [
         "سجل إصدارات الملف لمدة ${ options } يوم",
@@ -1320,7 +1338,7 @@
         "سجل إصدارات الملف لمدة ${ options } يومين",
         "سجل إصدارات الملف لمدة ${ options } أيام",
         "سجل إصدارات الملف لمدة ${ options } يومًا",
-        "سجل إصدارات الملف لمدة ${ options } يومًا"
+        "سجل إصدارات الملف لمدة ${ options } يوم"
       ],
       "${ size } attachment size": [
         "حجم المرفقات ${ size }"
@@ -1335,7 +1353,7 @@
         "مساحة تخزين ${ size } لكل مستخدم"
       ],
       "1 TB secure storage": [
-        "مساحة تخزين آمنة بسعة 1 تيرابايت"
+        "مساحة تخزين آمنة بسعة تيرابايت واحد"
       ],
       "10 email addresses/aliases": [
         "10 عناوين بريد إلكتروني/أسماء مستعارة"
@@ -1347,7 +1365,7 @@
         "سجل إصدارات الملفات لمدة 10 سنوات"
       ],
       "15 GB storage": [
-        "مساحة تخزينية 15 جيجا"
+        "مساحة تخزين 15 جيجابايت"
       ],
       "200 GB of storage": [
         "مساحة تخزين 200 جيجابايت"
@@ -1407,13 +1425,13 @@
         "مجموعات البريد الإلكتروني"
       ],
       "Encrypted contact details": [
-        "تفاصيل جهات الاتصال المشفرة"
+        "تفاصيل الاتصال المشفرة"
       ],
       "End-to-end encryption": [
         "تشفير من طرف إلى طرف"
       ],
       "Generate emails with a prompt": [
-        "إنشاء رسائل بريد إلكتروني باستخدام مطالبة"
+        "إنشاء رسائل بريد إلكتروني باستخدام موجّه"
       ],
       "HTML signatures": [
         "تواقيع HTML"
@@ -1440,10 +1458,10 @@
         "استرداد إصدارات الملفات السابقة"
       ],
       "Save time emailing": [
-        "وفر الوقت في المراسلة عبر البريد الإلكتروني"
+        "توفير الوقت في المراسلة عبر البريد الإلكتروني"
       ],
       "Schedule and snooze emails for any time": [
-        "جدولة رسائل البريد الإلكتروني وتأجيلها لأي وقت"
+        "جدولة رسائل البريد الإلكتروني ووضعها في غفوة لأي وقت"
       ],
       "Secure file storage and sharing": [
         "تخزين ومشاركة آمنة للملفات"
@@ -1470,7 +1488,7 @@
         "مجلدات غير محدودة"
       ],
       "Unlimited folders, labels, and filters": [
-        "مجلدات ، وبطاقات عنونة ، وعوامل تصفية غير محدودة"
+        "مجلدات وتسميات وعوامل تصفية غير محدودة"
       ],
       "Unlimited labels": [
         "تسميات غير محدودة"
@@ -1487,18 +1505,24 @@
         "نطاق بريد إلكتروني مخصَّص واحد"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "أنشئ عدة عناوين بريد إلكتروني لهوياتك على الإنترنت، على سبيل المثال JohnShopper@${ domain } لحسابات التسوق، وJohnNews@${ domain2 } للاشتراك في الأخبار"
+        "يمكنك إنشاء عدة عناوين بريد إلكتروني لهوياتك على الإنترنت، على سبيل المثال JohnShopper@${ domain } لحسابات التسوق، وJohnNews@${ domain2 } للاشتراك في الأخبار"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "مساحة التخزين مشتركة بين ${ MAIL_APP_NAME } و ${ CALENDAR_APP_NAME } و ${ DRIVE_APP_NAME }"
+        "مساحة التخزين مشتركة بين ${ MAIL_APP_NAME } و${ CALENDAR_APP_NAME } و${ DRIVE_APP_NAME }"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: إنشاء مستندات مشفرة من طرف إلى طرف وتعديلها والتعاون عليها."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: أمِّن ملفاتك بسعة تخزين سحابية مشفرة. تشمل المزامنة التلقائية، ومشاركة الملفات المشفرة، والمزيد."
+        "${ DRIVE_APP_NAME }: تأمين ملفاتك بتخزين سحابي مشفر يتضمن المزامنة التلقائية ومشاركة الملفات المشفرة وغيرها الكثير."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: أمّن رسائل بريدك الإلكتروني بتشفير من طرف إلى طرف. يشمل دعم نطاقات البريد الإلكتروني المخصصة و15 عنوان بريد إلكتروني وأسماء مستعارة غير محدودة من hide-my-email والمزيد."
+        "${ MAIL_APP_NAME }: يمكنك تأمين رسائل بريدك الإلكتروني بتشفير من طرف إلى طرف. يشمل دعم نطاقات البريد الإلكتروني المخصصة و15 عنوان بريد إلكتروني وأسماء مستعارة غير محدودة من hide-my-email والمزيد."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: إنشاء أوراق مشفرة من طرف إلى طرف وتعديلها والتعاون عليها."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "يمكنك الدخول إلى ${ MAIL_APP_NAME } و${ CALENDAR_APP_NAME } بسهولة من سطح المكتب"
@@ -1507,40 +1531,40 @@
         "العناوين لديها القدرة الكاملة على الإرسال والاستقبال. يمكن للمستخدم أن يكون لديه عناوين متعددة مخصصة له؛ ومع ذلك، لا يمكن تخصيص عنوان واحد لعدة مستخدمين."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "يسمح لك بإعداد ردود تلقائية (auto-reply) لرسائلك الواردة"
+        "يسمح لك بإعداد ردود تلقائية (auto-reply) لرسائلك الواردة."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "مسح الرسائل التي يزيد عمرها عن 30 يومًا تلقائيًا من المهملات والبريد المزعج"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
-        "أعد توجيه رسائل البريد الإلكتروني المُرسَلة إلى حسابك على ${ MAIL_APP_NAME } تلقائيًا إلى أي عنوان بريد إلكتروني آخر."
+        "يمكن إعادة توجيه رسائل البريد الإلكتروني المُرسَلة إلى حسابك على ${ MAIL_APP_NAME } تلقائيًا إلى أي عنوان بريد إلكتروني آخر."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
         "إرسال البريد الإلكتروني الترويجي أو المبرمج بكميات كبيرة غير مدعوم حاليًا. نوصي باستخدام مزود خدمة بريد إلكتروني مخصص لحالة الاستخدام هذه."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "اختر أوقاتًا مخصصة ليتم تذكيرك ببريد إلكتروني أو لوصول رسالتك"
+        "يمكنك اختيار أوقات مخصصة ليتم تذكيرك ببريد إلكتروني أو لوصول رسالتك"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "أنشئ عناوين بريد إلكتروني متعددة لهوياتك على الإنترنت، على سبيل المثال، JohnShopper@${ domain } لحسابات التسوق، و JohnNews@${ domain } للاشتراك في الأخبار"
+        "إنشاء عناوين بريد إلكتروني متعددة لهوياتك على الإنترنت، على سبيل المثال، JohnShopper@${ domain } لحسابات التسوق، وJohnNews@${ domain } للاشتراك في الأخبار"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "أنشئ ما يصل إلى ${ n } من عناوين البريد الإلكتروني/الأسماء المستعارة التي يمكنك تخصيصها لأفراد العائلة. استخدمها للهويات على الإنترنت، على سبيل المثال، JohnShopper@${ domain } لحسابات التسوق."
+        "يمكنك إنشاء ما يصل إلى ${ n } من عناوين البريد الإلكتروني/الأسماء المستعارة التي يمكن تخصيصها لأفراد العائلة، واستخدامها للهويات على الإنترنت، على سبيل المثال JohnShopper@${ domain } لحسابات التسوق."
       ],
       "Email everyone in a group with a single email address": [
         "مراسلة جميع أفراد المجموعة عبر البريد الإلكتروني باستخدام عنوان بريد إلكتروني واحد"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "يضمن استلامك لجميع رسائل البريد الإلكتروني المرسلة إلى نطاقك، حتى لو كان عنوان البريد الإلكتروني غير موجود أو لم يعد موجودًا أو به خطأ إملائي"
+        "يضمن استلامك لجميع رسائل البريد الإلكتروني المرسلة إلى نطاقك، حتى لو كان عنوان البريد الإلكتروني غير موجود أو لم يعد موجودًا أو به خطأ إملائي."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "يقتصر دعم IMAP على استخدام تطبيقات سطح المكتب (مثل Outlook و Apple Mail و Thunderbird) عبر ${ MAIL_APP_NAME } Bridge. لا يتم دعم عمليات تكامل IMAP المستندة إلى السحابة حاليًا."
+        "يقتصر دعم IMAP على استخدام تطبيقات سطح المكتب (مثل Outlook وApple Mail وThunderbird) عبر ${ MAIL_APP_NAME } Bridge. لا يتم دعم عمليات تكامل IMAP المستندة إلى السحابة حاليًا."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "التسميات هي علامات بسيطة يمكنك إضافتها إلى الرسائل لتسهيل العثور عليها أو لتطبيق المرشحات عليها"
+        "التسميات هي علامات بسيطة يمكنك إضافتها إلى الرسائل لتسهيل العثور عليها أو لتطبيق المرشحات عليها."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "خصص توقيع بريدك الإلكتروني بالشعارات والصور وأيقونات وسائل التواصل الاجتماعي وروابط تفاصيل الاتصال الخاصة بك والمزيد"
+        "تخصيص توقيع بريدك الإلكتروني بالشعارات والصور وأيقونات وسائل التواصل الاجتماعي وروابط تفاصيل الاتصال وغيرها الكثير"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "يمنع الوصول إلى الرسائل من قِبل ${ BRAND_NAME } أو الأطراف الثالثة. الأشخاص الوحيدون الذين يمكنهم قراءة الرسائل هم المُرسِل والمستلم المقصود."
@@ -1549,37 +1573,37 @@
         "إعداد رسائل \"خارج المكتب\" بسرعة"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "انقل رسائل البريد الإلكتروني أو التقويمات أو جهات الاتصال الخاصة بك بسهولة من أي خدمة"
+        "نقل رسائل البريد الإلكتروني أو التقويمات أو جهات الاتصال بسرعة من أي مزود"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "أمِّن ملفاتك من خلال التخزين السحابي المشفر. يتضمن المزامنة التلقائية ومشاركة الملفات المشفرة وغير ذلك."
+        "يمكنك حماية ملفاتك من خلال التخزين السحابي المشفر. يتضمن المزامنة التلقائية ومشاركة الملفات المشفرة وغيرها الكثير."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "خزّن تفاصيل جهات الاتصال بأمان، مثل رقم الهاتف والعنوان وتاريخ الميلاد والملاحظات الشخصية. يضمن التشفير منعدم الوصول أنه حتى ${ BRAND_NAME } لا يمكنه الوصول إليها."
+        "يمكنك تخزين تفاصيل جهات الاتصال بأمان، مثل رقم الهاتف والعنوان وتاريخ الميلاد والملاحظات الشخصية. يضمن تشفير صفر الوصول أنه حتى ${ BRAND_NAME } لا تستطيع الوصول إليها."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "أرسل رسائل بريد إلكتروني إلى مجموعات كبيرة بسرعة وسهولة عن طريق إنشاء أي عدد تريده من مجموعات جهات الاتصال (حتى 100 جهة اتصال لكل مجموعة)"
+        "إرسال رسائل بريد إلكتروني إلى مجموعات كبيرة بسرعة وسهولة عن طريق إنشاء أي عدد مطلوب من مجموعات جهات الاتصال (حتى 100 جهة اتصال لكل مجموعة)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "أعِدّ مرشحات للرد تلقائيًا على رسائل بريدك الإلكتروني أو فرزها و/أو تسميتها"
+        "إعداد المرشحات للرد على رسائل بريدك الإلكتروني وفرزها و/أو تسميتها تلقائيًا"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "شارك ملفاتك أو مجلداتك مع أي شخص باستخدام روابط آمنة وقابلة للمشاركة"
+        "مشاركة ملفاتك أو مجلداتك مع أي شخص باستخدام روابط آمنة وقابلة للمشاركة"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "يسمح SMTP لخدمات أو أجهزة الطرف الثالث بإرسال البريد الإلكتروني عبر ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "مساحة التخزين مشتركة عبر ${ MAIL_APP_NAME } و ${ CALENDAR_APP_NAME } و ${ DRIVE_APP_NAME } و ${ PASS_APP_NAME }"
+        "مساحة التخزين مشتركة عبر ${ MAIL_APP_NAME } و${ CALENDAR_APP_NAME } و${ DRIVE_APP_NAME } و${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "تتم مشاركة مساحة التخزين عبر ${ MAIL_APP_NAME } و${ CALENDAR_APP_NAME } و${ DRIVE_APP_NAME }. يمكن للمسؤولين تخصيص مساحات تخزين مختلفة للمستخدمين في مؤسستهم."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "مساحة التخزين مشتركة بين المستخدمين عبر ${ MAIL_APP_NAME } و ${ CALENDAR_APP_NAME } و ${ DRIVE_APP_NAME } و ${ PASS_APP_NAME }"
+        "مساحة التخزين مشتركة بين المستخدمين عبر ${ MAIL_APP_NAME } و${ CALENDAR_APP_NAME } و${ DRIVE_APP_NAME } و${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "استخدم عناوين نطاق بريدك الإلكتروني المخصصة، على سبيل المثال، you@yourname.com"
+        "استخدام عناوين نطاق بريدك الإلكتروني المخصص، على سبيل المثال، you@yourname.com"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "عند الإرسال إلى مستخدمي ${ MAIL_APP_NAME } الآخرين، يكون التشفير تلقائيًا. يتطلب الإرسال إلى مستخدمين من خارج ${ MAIL_APP_NAME_TWO } تعيين كلمة مرور قبل الإرسال."
@@ -1587,20 +1611,20 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "عزز مساحة التخزين لديك إلى ${ bundleStorage } لكل مستخدم"
+        "يمكنك زيادة مساحة التخزين لديك إلى ${ bundleStorage } لكل مستخدم."
       ],
       "Support for ${ n } custom email domains": [
-        "دعم نطاقات البريد الإلكتروني المخصصة ${ n }",
-        "الدعم لنطاق البريد الإلكتروني المخصص ${ n }",
-        "دعم نطاقات البريد الإلكتروني المخصصة ${ n }",
-        "دعم نطاقات البريد الإلكتروني المخصصة ${ n }",
-        "دعم نطاقات البريد الإلكتروني المخصصة ${ n }",
-        "دعم نطاقات البريد الإلكتروني المخصصة ${ n }"
+        "دعم ${ n } نطاق بريد إلكتروني مخصص",
+        "دعم ${ n } نطاق بريد إلكتروني مخصص",
+        "دعم ${ n } نطاقَي بريد إلكتروني مخصصين",
+        "دعم ${ n } نطاقات بريد إلكتروني مخصصة",
+        "دعم ${ n } نطاقًا من نطاقات البريد الإلكتروني المخصصة",
+        "دعم ${ n } نطاق بريد إلكتروني مخصص"
       ]
     },
     "Placeholder": {
       "Password": [
-        "كلمة السر"
+        "كلمة المرور"
       ]
     },
     "saml: Error": {
@@ -1621,13 +1645,13 @@
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "مساحة تخزين للبيانات التي أنشأتها تطبيقات ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } و ${ CALENDAR_SHORT_APP_NAME } و ${ CONTACTS_SHORT_APP_NAME } و ${ PASS_SHORT_APP_NAME }"
+        "مساحة تخزين للبيانات التي أنشأتها تطبيقات ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } و${ CALENDAR_SHORT_APP_NAME } و${ CONTACTS_SHORT_APP_NAME } و${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "تخزين سحابي يصل إلى ${ totalStorageSize }"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "تخزين بريد يصل إلى ${ totalStorageSize }"
+        "تخزين Mail يصل إلى ${ totalStorageSize }"
       ]
     },
     "storage_split: info": {
@@ -1640,7 +1664,7 @@
         "تم إرسال الرمز إلى ${ methodTo }"
       ],
       "Verification successful": [
-        "تم التحقق بنجاح"
+        "تم التحقق."
       ]
     },
     "Title": {
@@ -1650,6 +1674,9 @@
       "Account temporarily locked": [
         "الحساب مقفل مؤقتًا"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
         "التحقق البشري"
       ],
@@ -1657,31 +1684,31 @@
         "رمز التحقق خاطئ"
       ],
       "Request new code": [
-        "اطلب رمزا جديدًا"
+        "طلب رمز جديد"
       ],
       "Two-factor authentication": [
         "المصادقة الثنائية"
       ],
       "Verify it’s you": [
-        "تحقق من أنك أنت"
+        "التحقق من هويتك"
       ]
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } characters": [
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل",
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل",
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل",
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل",
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل",
-        "كلمة السر يجب ان تحتوي على ${ MIN_PASSWORD_LENGTH } حرف على الأقل"
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } من الأحرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } أحرف على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرفًا على الأقل.",
+        "يجب أن تحتوي كلمة المرور على ${ MIN_PASSWORD_LENGTH } حرف على الأقل."
       ],
       "Try a shorter username (${ n } characters max)": [
-        "جرّب اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)",
-        "يُرجى تجربة اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
-        "يُرجى تجربة اسم مستخدم أقصر (بحد أقصى ${ n } حرفين)",
-        "جرّب اسم مستخدم أقصر (بحد أقصى ${ n } أحرف)",
-        "جرّب اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)",
-        "جرّب اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)"
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفين)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } أحرف)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرفًا)",
+        "يُرجى استخدام اسم مستخدم أقصر (بحد أقصى ${ n } حرف)"
       ]
     }
   }

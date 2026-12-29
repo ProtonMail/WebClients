@@ -21,10 +21,10 @@
         "Continuar"
       ],
       "Dismiss": [
-        "Descartar"
+        "Dispensar"
       ],
       "Dismiss notification": [
-        "Descartar notificação"
+        "Dispensar notificação"
       ],
       "Edit email address": [
         "Editar endereço de e-mail"
@@ -33,7 +33,7 @@
         "Editar número de telefone"
       ],
       "Edit sign-in details": [
-        "Editar detalhes de Início de sessão"
+        "Editar detalhes de início de sessão"
       ],
       "Forgot password?": [
         "Esqueceu sua senha?"
@@ -80,7 +80,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudar você a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
@@ -158,7 +158,7 @@
         "Bahrein"
       ],
       "Bangladesh": [
-        "Banglasdesh"
+        "Bangladesh"
       ],
       "Barbados": [
         "Barbados"
@@ -281,7 +281,7 @@
         "República Tcheca"
       ],
       "Côte d'Ivoire": [
-        "A Costa do Marfim"
+        "Costa do Marfim"
       ],
       "Denmark": [
         "Dinamarca"
@@ -314,7 +314,7 @@
         "Estônia"
       ],
       "Eswatini": [
-        "Suazilândia"
+        "Essuatíni"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -401,7 +401,7 @@
         "Ilha Heard e Ilhas McDonald"
       ],
       "Holy See (Vatican City State)": [
-        "Santa Sé (estado da cidade do Vaticano)"
+        "Santa Sé (Estado da Cidade do Vaticano)"
       ],
       "Honduras": [
         "Honduras"
@@ -449,7 +449,7 @@
         "Japão"
       ],
       "Jersey": [
-        "Jérsia"
+        "Jersey"
       ],
       "Jordan": [
         "Jordânia"
@@ -560,7 +560,7 @@
         "Moçambique"
       ],
       "Myanmar": [
-        "Birmânia"
+        "Mianmar"
       ],
       "Namibia": [
         "Namíbia"
@@ -674,7 +674,7 @@
         "Santa Lúcia"
       ],
       "Saint Martin (French Part)": [
-        "São Martim (Parte Francesa)"
+        "São Martinho (parte francesa)"
       ],
       "Saint Pierre and Miquelon": [
         "São Pedro e Miquelão"
@@ -710,7 +710,7 @@
         "Singapura"
       ],
       "Sint Maarten": [
-        "São Martinho"
+        "Sint Maarten"
       ],
       "Slovakia": [
         "Eslováquia"
@@ -776,13 +776,13 @@
         "Tailândia"
       ],
       "Timor-Leste": [
-        "Timor Leste"
+        "Timor-Leste"
       ],
       "Togo": [
         "Togo"
       ],
       "Tokelau": [
-        "Toquelau"
+        "Tokelau"
       ],
       "Tonga": [
         "Tonga"
@@ -845,7 +845,7 @@
         "Ilhas Virgens Britânicas"
       ],
       "Virgin Islands, U.S.": [
-        "Ilhas Virgens Americanas."
+        "Ilhas Virgens Americanas"
       ],
       "Wallis and Futuna": [
         "Wallis e Futuna"
@@ -879,13 +879,13 @@
         "Insira 6 dígitos"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Insira seu nome de usuário sem o domínio (@example.com)"
+        "Insira seu nome de usuário sem o domínio (@exemplo.com)"
       ],
       "Incorrect backup password. Please try again.": [
         "Senha de backup incorreta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
-        "A senha não é válida. Tente novamente."
+        "A senha está incorreta. Tente novamente."
       ],
       "Incorrect second password. Please try again.": [
         "Segunda senha incorreta. Tente novamente."
@@ -930,7 +930,7 @@
         "Não conseguimos enviar um código de verificação usando este método."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "Frase de recuperação errada. Tente novamente ou use outro método de autenticação."
+        "Frase de recuperação errada. Tente novamente ou use outro método de recuperação."
       ]
     },
     "Error message": {
@@ -972,7 +972,7 @@
         "Ainda esperando?"
       ],
       "Touch your security key to continue.": [
-        "Toque na sua chave de segurança para continuar"
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -1047,7 +1047,7 @@
     },
     "Human verification method": {
       "${ BRAND_NAME } apps": [
-        "Apps do ${ BRAND_NAME }"
+        "Aplicativos da ${ BRAND_NAME }"
       ],
       "CAPTCHA": [
         "CAPTCHA"
@@ -1070,7 +1070,7 @@
         "Assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Um número de telefone apenas pode ser usado para verificar uma conta da ${ BRAND_NAME }"
@@ -1100,31 +1100,31 @@
         "Insira o código do seu aplicativo de autenticação."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Digite o código de verificação que foi enviado para ${ destinationText }."
+        "Insira o código de verificação que foi enviado para ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Digite o código de verificação. Insira ${ digit }."
+        "Insira o código de verificação. Dígito ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Digite sua própria senha (como administrador da organização)."
+        "Insira sua própria senha (como administrador da organização)."
       ],
       "Enter your own password (as trusted contact).": [
-        "Digite sua própria senha (como contato de confiança)."
+        "Insira sua própria senha (como contato de confiança)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
         "Para informações adicionais e para remover restrições, inicie sessão no ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "Se você estiver tendo problemas para criar sua conta, solicite um convite e nós responderemos no prazo de um dia útil."
+        "Se você estiver tendo problemas para criar sua conta, solicite um convite e responderemos no prazo de um dia útil."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
         "Se você acredita que cometemos um erro, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "Se você não encontrar o e-mail na caixa de entrada. Verifique a pasta de spam."
+        "Se você não encontrar o e-mail na caixa de entrada, verifique a pasta de spam."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "If Se você perdeu o acesso ao seu aplicativo de autenticação, pode usar um dos 16 códigos de recuperação de backup fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+        "Se você perdeu o acesso ao seu aplicativo de autenticação, pode usar um dos 16 códigos de recuperação de backup fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Perda de conexão com a internet"
@@ -1145,7 +1145,7 @@
         "Sessão expirada"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Para combater o spam e/ou abuso, verifique se você é humano."
+        "Para combater o spam e o abuso, verifique se você é humano."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Para ajudar a manter sua conta segura, confirme que é realmente você antes de continuar."
@@ -1154,7 +1154,7 @@
         "Para remover restrições, você pode fazer um upgrade para um plano pago."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "Nós temos planos projetados especificamente para usuários como você, que precisam de mais de um endereço de e-mail."
+        "Temos planos projetados especificamente para usuários como você que precisam de mais de um endereço de e-mail."
       ],
       "We'll send a new verification code to ${ strong }": [
         "Enviaremos um novo código de verificação para ${ strong }"
@@ -1195,19 +1195,19 @@
         "Ocultar senha"
       ],
       "Phone number": [
-        "Número do telefone"
+        "Número de telefone"
       ],
       "Reveal password": [
         "Mostrar senha"
       ],
       "Scrollable content": [
-        "Conteúdo deslizável"
+        "Conteúdo rolável"
       ],
       "Verification code": [
         "Código de verificação"
       ],
       "Your password (admin)": [
-        "Sua senha (admin)"
+        "Sua senha (administrador)"
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
@@ -1234,7 +1234,7 @@
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "Obtenha ${ planTitle }"
+        "Obter o ${ planTitle }"
       ]
     },
     "new_plans: feature": {
@@ -1242,7 +1242,7 @@
         "Assistente de escrita da ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } custom email domain": [
         "${ n } domínio de e-mail personalizado",
@@ -1329,7 +1329,7 @@
         "Encaminhamento de e-mail automático"
       ],
       "Calendar sharing": [
-        "Compartilhar o calendário"
+        "Compartilhamento de calendários"
       ],
       "Catch-all": [
         "Catch-all"
@@ -1380,7 +1380,7 @@
         "Editor de documentos on-line"
       ],
       "Password health": [
-        "Estado da senha"
+        "Integridade da senha"
       ],
       "Password-protected Emails": [
         "E-mails protegidos por senha"
@@ -1456,7 +1456,7 @@
         "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja seus arquivos criptografados com armazenamento na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
+        "${ DRIVE_APP_NAME }: proteja seus arquivos com armazenamento criptografado na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Proteja seus e-mails com criptografia de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados hide-my-email e muito mais."
@@ -1483,13 +1483,13 @@
         "O envio em massa de e-mails promocionais ou programáticos não tem suporte no momento. Recomendamos o uso de um provedor de serviços de e-mail dedicado para esse caso de uso."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Personalize o horário para receber lembretes sobre um e-mail ou enviar sua mensagem"
+        "Escolha horários personalizados para receber lembretes sobre um e-mail ou para sua mensagem chegar."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
         "Crie vários endereços de e-mail para suas identidades on-line (por exemplo JoaoLojas@${ domain } para contas de lojas e JoaoNoticias@${ domain } para assinaturas de notícias)"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Crie até ${ n } endereços de e-mail ou aliases que você pode atribuir aos membros da sua família. Utilize-os como identidades digitais como, por exemplo, JoaoDasCompras@${ domain } para contas em e-commerce."
+        "Crie até ${ n } endereços de e-mail ou aliases que você pode atribuir aos membros da sua família. Use-os como identidades on-line, por exemplo, JoaoDasCompras@${ domain } para contas de compras."
       ],
       "Email everyone in a group with a single email address": [
         "Envie e-mail a todos em um grupo com um único endereço de e-mail"
@@ -1498,7 +1498,7 @@
         "Garante que você receba todos os e-mails enviados ao seu domínio, mesmo que o endereço de e-mail não exista, tenha deixado de existir ou contenha um erro de digitação"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "O suporte a IMAP está limitado ao uso de apps para desktop (por exemplo, Outlook, Apple Mail, Thunderbird) por meio do ${ MAIL_APP_NAME } Bridge. Integrações de IMAP baseadas na nuvem não são compatíveis no momento."
+        "O suporte a IMAP está limitado ao uso de aplicativos para desktop (por exemplo, Outlook, Apple Mail, Thunderbird) por meio do ${ MAIL_APP_NAME } Bridge. Integrações de IMAP baseadas na nuvem não são compatíveis no momento."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
         "Marcadores são tags simples que podem ser adicionadas a mensagens para que fique mais fácil encontrá-las ou aplicar filtros a elas"
@@ -1516,7 +1516,7 @@
         "Transfira rapidamente seus e-mails, calendários ou contatos de qualquer provedor"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja seus arquivos com um armazenamento cloud criptografado. Inclui sincronização automática, compartilhamento de arquivo criptografado, e mais."
+        "Proteja seus arquivos com um armazenamento em nuvem criptografado. Inclui sincronização automática, compartilhamento de arquivos criptografados e mais."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
         "Armazene com segurança os detalhes dos seus contatos, como número de telefone, endereço, aniversário e anotações pessoais. A criptografia de acesso zero garante que nem mesmo a ${ BRAND_NAME } pode acessá-los."
@@ -1534,13 +1534,13 @@
         "O SMTP permite que serviços ou dispositivos de terceiros enviem e-mails através do ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
+        "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, o ${ CALENDAR_APP_NAME }, o ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "O espaço de armazenamento é compartilhado entre o ${ MAIL_APP_NAME }, o ${ CALENDAR_APP_NAME } e o ${ DRIVE_APP_NAME }. Os administradores podem alocar quantidades de armazenamento diferentes aos usuários da organização"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "O espaço de armazenamento é compartilhado entre usuários em ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } e o ${ PASS_APP_NAME }"
+        "O espaço de armazenamento é compartilhado entre usuários no ${ MAIL_APP_NAME }, no ${ CALENDAR_APP_NAME }, no ${ DRIVE_APP_NAME } e no ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Use seu próprio domínio de e-mail personalizado (por exemplo, voce@seunome.com)"
@@ -1573,10 +1573,10 @@
         "Iniciar sessão"
       ],
       "Sign in to your organization": [
-        "Iniciar sessão na sua organização."
+        "Iniciar sessão na sua organização"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Você será redirecionado para o seu provedor de SSO de terceiros."
+        "Vamos redirecionar você para o seu provedor de SSO de terceiros."
       ]
     },
     "storage_split: feature": {
@@ -1617,7 +1617,7 @@
         "Verificação humana"
       ],
       "Invalid verification code": [
-        "O código de verificação não é válido."
+        "Código de verificação inválido"
       ],
       "Request new code": [
         "Solicitar um novo código"

@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Authenticate": [
-        "ავთენტიკაცია"
+        "აუტენტიფიკაცია"
       ],
       "Cancel": [
         "გაუქმება"
@@ -21,22 +21,25 @@
         "გაგრძელება"
       ],
       "Dismiss": [
-        "მოცილება"
+        "დახურვა"
+      ],
+      "Dismiss notification": [
+        "შეტყობინების დახურვა"
       ],
       "Edit email address": [
-        "ელ-ფოსტის მისამართის ჩასწორება"
+        "ელფოსტის მისამართის რედაქტირება"
       ],
       "Edit phone number": [
-        "ტელეფონის ნომრის ჩასწორება"
+        "ტელეფონის ნომრის რედაქტირება"
       ],
       "Edit sign-in details": [
-        "შესვლის დეტალების ჩასწორება"
+        "შესვლის დეტალების რედაქტირება"
       ],
       "Forgot password?": [
         "დაგავიწყდათ პაროლი?"
       ],
       "Get verification code": [
-        "შემოწმების კოდის მიღება"
+        "დამოწმების კოდის მიღება"
       ],
       "More info": [
         "მეტი ინფორმაცია"
@@ -54,13 +57,13 @@
         "კოდის თავიდან გაგზავნა"
       ],
       "Search countries": [
-        "ქვეყნების ძებნა"
+        "ქვეყნების ძიება"
       ],
       "Try another method": [
         "სხვა მეთოდის ცდა"
       ],
       "Use authentication code": [
-        "ავთენტიკაციის კოდის გამოყენება"
+        "ავთენტიფიკაციის კოდის გამოყენება"
       ],
       "Use recovery code": [
         "აღდგენის კოდის გამოყენება"
@@ -77,12 +80,15 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "აიყვანეთ ელფოსტის წარმადობა ახალ დონეებზე. მიეცით საშუალება ${ BRAND_NAME } Scribe-ს, რომ დაგეხმაროთ თქვენი ელფოსტების წერაში, პასუხში და გადამოწმებაში."
+        "აწიეთ ელფოსტაზე მუშაობის პროდუქტიულობა ახალ დონეზე. მიეცით ${ BRAND_NAME } Scribe-ს საშუალება, რომ დაგეხმაროთ თქვენი ელფოსტების წერაში, პასუხის გაცემასა და გადამოწმებაში."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "აიყვანეთ ელფოსტაზე მუშაობის პროდუქტიულობა ახალ დონეზე. დაე, ${ LUMO_SHORT_APP_NAME } დაგეხმაროთ ელფოსტების წერაში, პასუხის გაცემასა და კორექტურაში."
       ]
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "${ MAIL_APP_NAME }-ის კომპიუტერის აპლიკაცია"
+        "${ MAIL_APP_NAME }-ის კომპიუტერის აპი"
       ],
       "Use your own email domain": [
         "გამოიყენეთ თქვენი საკუთარი ელფოსტის დომენი"
@@ -194,7 +200,7 @@
         "ბრაზილია"
       ],
       "British Indian Ocean Territory": [
-        "ბრიტანული ინდოეთის ოკეანის ტერიტორია"
+        "ბრიტანეთის ინდოეთის ოკეანის ტერიტორია"
       ],
       "Brunei Darussalam": [
         "ბრუნეი"
@@ -203,7 +209,7 @@
         "ბულგარეთი"
       ],
       "Burkina Faso": [
-        "ბურკინა ფასო"
+        "ბურკინა-ფასო"
       ],
       "Burundi": [
         "ბურუნდი"
@@ -239,25 +245,25 @@
         "შობის კუნძული"
       ],
       "Cocos (Keeling) Islands": [
-        "ქოქოსის კუნძულები"
+        "ქოქოსის (ქილინგის) კუნძულები"
       ],
       "Colombia": [
         "კოლუმბია"
       ],
       "Comoros": [
-        "კომოროსი"
+        "კომორის კუნძულები"
       ],
       "Congo": [
         "კონგო"
       ],
       "Congo, Democratic Republic of the": [
-        "კონგო, დემოკრატიული რესპუბლიკა"
+        "კონგოს დემოკრატიული რესპუბლიკა"
       ],
       "Cook Islands": [
         "კუკის კუნძულები"
       ],
       "Costa Rica": [
-        "კოსტა რიკა"
+        "კოსტა-რიკა"
       ],
       "Croatia": [
         "ხორვატია"
@@ -296,7 +302,7 @@
         "ეგვიპტე"
       ],
       "El Salvador": [
-        "ელ სალვადორი"
+        "სალვადორი"
       ],
       "Equatorial Guinea": [
         "ეკვატორული გვინეა"
@@ -317,10 +323,10 @@
         "ფოლკლენდის კუნძულები"
       ],
       "Faroe Islands": [
-        "ფაროს კუნძულები"
+        "ფარერის კუნძულები"
       ],
       "Federated States of Micronesia": [
-        "მიკრონეზიის ფედერალური შტატები"
+        "მიკრონეზიის ფედერაციული შტატები"
       ],
       "Fiji": [
         "ფიჯი"
@@ -332,7 +338,7 @@
         "საფრანგეთი"
       ],
       "French Guiana": [
-        "ფრანგული გუიანა"
+        "საფრანგეთის გვიანა"
       ],
       "French Polynesia": [
         "ფრანგული პოლინეზია"
@@ -362,7 +368,7 @@
         "საბერძნეთი"
       ],
       "Greenland": [
-        "გრინლანდია"
+        "გრენლანდია"
       ],
       "Grenada": [
         "გრენადა"
@@ -377,7 +383,7 @@
         "გვატემალა"
       ],
       "Guernsey": [
-        "გერნსი"
+        "გერნზი"
       ],
       "Guinea": [
         "გვინეა"
@@ -401,7 +407,7 @@
         "ჰონდურასი"
       ],
       "Hong Kong": [
-        "ჰონგ კონგი"
+        "ჰონგ-კონგი"
       ],
       "Hungary": [
         "უნგრეთი"
@@ -566,7 +572,7 @@
         "ნეპალი"
       ],
       "Netherlands": [
-        "ჰოლანდია"
+        "ნიდერლანდები"
       ],
       "New Caledonia": [
         "ახალი კალედონია"
@@ -578,7 +584,7 @@
         "ნიკარაგუა"
       ],
       "Niger": [
-        "ნიგერია"
+        "ნიგერი"
       ],
       "Nigeria": [
         "ნიგერია"
@@ -590,10 +596,10 @@
         "ნორფოლკის კუნძული"
       ],
       "North Korea": [
-        "ჩრდილო კორეა"
+        "ჩრდილოეთ კორეა"
       ],
       "North Macedonia": [
-        "ჩრდილოეთი მაკედონია"
+        "ჩრდილოეთ მაკედონია"
       ],
       "Northern Mariana Islands": [
         "ჩრდილოეთ მარიანას კუნძულები"
@@ -656,16 +662,16 @@
         "რუანდა"
       ],
       "Saint Barthélemy": [
-        "სენ-ბართელმი"
+        "სენ-ბართელემი"
       ],
       "Saint Helena": [
-        "სენტ ჰელენა"
+        "სენტ-ჰელენა"
       ],
       "Saint Kitts and Nevis": [
-        "სენტ კიტსი და ნევისი"
+        "სენტ-კიტსი და ნევისი"
       ],
       "Saint Lucia": [
-        "სანტა ლუჩია"
+        "სენტ-ლუსია"
       ],
       "Saint Martin (French Part)": [
         "სენტ მარტინი (ფრანგული ნაწილი)"
@@ -674,13 +680,13 @@
         "სენ-პიერი და მიკელონი"
       ],
       "Saint Vincent and the Grenadines": [
-        "სენტ ვინსენტი და გრენადინები"
+        "სენტ-ვინსენტი და გრენადინები"
       ],
       "Samoa": [
         "სამოა"
       ],
       "San Marino": [
-        "სან მარინო"
+        "სან-მარინო"
       ],
       "Sao Tome and Principe": [
         "სან-ტომე და პრინსიპი"
@@ -698,7 +704,7 @@
         "სეიშელი"
       ],
       "Sierra Leone": [
-        "სიერა ლეონე"
+        "სიერა-ლეონე"
       ],
       "Singapore": [
         "სინგაპური"
@@ -728,7 +734,7 @@
         "სამხრეთ კორეა"
       ],
       "South Ossetia": [
-        "სამაჩაბლო"
+        "სამხრეთ ოსეთი"
       ],
       "South Sudan": [
         "სამხრეთ სუდანი"
@@ -737,7 +743,7 @@
         "ესპანეთი"
       ],
       "Sri Lanka": [
-        "შრი ლანკა"
+        "შრი-ლანკა"
       ],
       "Sudan": [
         "სუდანი"
@@ -839,7 +845,7 @@
         "ბრიტანეთის ვირჯინის კუნძულები"
       ],
       "Virgin Islands, U.S.": [
-        "აშშ-ის ვირჯინის კუნძულები."
+        "აშშ-ის ვირჯინის კუნძულები"
       ],
       "Wallis and Futuna": [
         "უოლისი და ფუტუნა"
@@ -862,7 +868,7 @@
     },
     "Delinquent modal title": {
       "Overdue invoice": [
-        "ინვოისი გადაცილებულია"
+        "ვადაგადაცილებული ინვოისი"
       ]
     },
     "Error": {
@@ -876,7 +882,7 @@
         "შეიყვანეთ თქვენი მომხმარებლის სახელი დომენის (@example.com) გარეშე"
       ],
       "Incorrect backup password. Please try again.": [
-        "არასწორი მარქაფი პაროლი. თავიდან სცადეთ."
+        "არასწორი სარეზერვო პაროლი. სცადეთ ხელახლა."
       ],
       "Incorrect password. Please try again.": [
         "არასწორი პაროლი. თავიდან სცადეთ."
@@ -885,7 +891,7 @@
         "არასწორი მეორე პაროლი. თავიდან სცადეთ."
       ],
       "Invalid verification code": [
-        "შემოწმების არასწორი კოდი"
+        "დამოწმების არასწორი კოდი"
       ],
       "Not a valid number": [
         "არასწორი ნომერი"
@@ -900,7 +906,7 @@
         "ელფოსტის მისამართები არ ემთხვევა"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "ველი ${ maximumLength } დაშვებულ სიმბოლოს აჭარბებს."
+        "ველი აჭარბებს დაშვებულ მაქსიმუმს: ${ maximumLength } სიმბოლო."
       ],
       "This field is required": [
         "ეს ველი აუცილებელია"
@@ -909,7 +915,7 @@
         "ეს ველი მოითხოვს, მინიმუმ, ${ minimumLength } სიმბოლოს."
       ],
       "Try using only letters, numerals, and _.-": [
-        "სცადეთ გამოიყენოთ, მხოლოდ, ანბანის სიმბოლოები, ციფრები და _.-"
+        "სცადეთ გამოიყენოთ მხოლოდ ასოები, ციფრები და _.-"
       ],
       "Unknown error": [
         "უცნობი შეცდომა"
@@ -924,7 +930,7 @@
         "ამ მეთოდით დამოწმების კოდი ვერ გავაგზავნეთ."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "სცადეთ ხელახლა ან გამოიყენეთ აღდგენის სხვა მეთოდი."
+        "აღდგენის ფრაზა არასწორია. სცადეთ ხელახლა ან გამოიყენეთ აღდგენის სხვა მეთოდი."
       ]
     },
     "Error message": {
@@ -935,15 +941,24 @@
         "განაახლეთ გვერდი ან მოგვიანებთ სცადეთ."
       ],
       "Something went wrong": [
-        "რაღაც არასწორად წავიდა"
+        "მოხდა შეცდომა"
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
-        "ეს გვერდი ვერ ჩავტვირთეთ. განაახლეთ ეს გვერდი ან შეამოწმეთ თქვენი ინტერნეტკავშირი."
+        "ეს გვერდი ვერ ჩავტვირთეთ. განაახლეთ ეს გვერდი ან შეამოწმეთ ინტერნეტ-კავშირი."
       ]
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "თქვენი უსაფრთხოების გასაღებით ავტორიზაციისას მოხდა შეცდომა. გთხოვთ, სცადოთ თავიდან."
+        "უსაფრთხოების გასაღებით ავთენტიფიკაციისას მოხდა შეცდომა. სცადეთ ხელახლა."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "უსაფრთხოების გასაღების მოთხოვნა გაუქმდა ან დრო ამოიწურა. სცადეთ ხელახლა."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "ეს ბრაუზერი უსაფრთხოების გასაღებებს არ უჭერს მხარს. სცადეთ სხვა ბრაუზერი."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "თქვენმა მოწყობილობამ უსაფრთხოების გასაღების მოთხოვნა ვერ შეასრულა. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა მეთოდი."
       ]
     },
     "fido2: Info": {
@@ -952,6 +967,12 @@
       ],
       "Security key": [
         "უსაფრთხოების გასაღები"
+      ],
+      "Still waiting?": [
+        "ჯერ კიდევ ელით?"
+      ],
+      "Touch your security key to continue.": [
+        "გასაგრძელებლად შეეხეთ უსაფრთხოების გასაღებს."
       ]
     },
     "fido2: Label": {
@@ -1004,7 +1025,7 @@
         "სისტემის ნაგულისხმევი"
       ],
       "Theme font": [
-        "თემის ფონტი"
+        "თემის შრიფტი"
       ]
     },
     "Font size option": {
@@ -1025,132 +1046,147 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } აპები"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
       "Email": [
-        "ელ-ფოსტა"
+        "ელფოსტა"
       ],
       "Manual": [
         "ხელით"
       ],
       "No verification method available": [
-        "შემოწმების არცერთი მეთოდი წვდომადი არაა"
+        "დამოწმების არცერთი მეთოდი ხელმისაწვდომი არ არის."
       ],
       "SMS": [
-        "SMS"
+        "SMS შეტყობინება"
       ]
     },
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe წერის დამხმარე"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } წერის ასისტენტი"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "ტელეფონის ნომერი, მხოლოდ, ერთი ${ BRAND_NAME }-ის ანგარიშის გადასამოწმებლად შეგიძლიათ, გამოიყენოთ"
+        "ტელეფონის ნომრის გამოყენება მხოლოდ ერთი ${ BRAND_NAME } ანგარიშის დასამოწმებლად შეიძლება."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "შემოწმების ახალი კოდის მოთხოვნამდე შეამოწმეთ თქვენი სპამის საქაღალდე და რომ ${ strong } სწორი მისამართია."
+        "ახალი დამოწმების კოდის მოთხოვნამდე შეამოწმეთ სპამის საქაღალდე და შეამოწმეთ, რომ ${ strong } სწორი მისამართია."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "დააწკაპუნეთ \"ახალი კოდის გამოთხოვნაზე\" და თქვენ ${ strong }-ზე ახალი კოდი გამოგეგზავნებათ. თუ ტელეფონის ეს ნომერი არასწორია, ჩაასწორეთ ის."
+        "დააწკაპუნეთ „ახალი კოდის მოთხოვნაზე“, რათა ახალი დამოწმების კოდი გაიგზავნოს: ${ strong }. თუ ეს ტელეფონის ნომერი არასწორია, დააწკაპუნეთ „რედაქტირებაზე“ მის გამოსასწორებლად."
       ],
       "Country code": [
         "ქვეყნის კოდი"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "ერთზე მეტი უფასო ანგარიშის შექმნა თქვენი ${ termsLink }-სთვის მხარდაჭერილი არაა."
+        "ჩვენი ${ termsLink } კრძალავს ერთზე მეტი უფასო ანგარიშის შექმნას."
       ],
       "Each code can only be used once": [
         "თითოეული კოდის გამოყენება შესაძლებელია მხოლოდ ერთხელ"
       ],
       "Edit email address": [
-        "ელფოსტის მისამართის ჩასწორება"
+        "ელფოსტის მისამართის რედაქტირება"
       ],
       "Enter code": [
         "შეიყვანეთ კოდი"
       ],
       "Enter the code from your authenticator app": [
-        "შეიყვანეთ კოდი თქვენი ავთენტიკატორი აპიდან"
+        "შეიყვანეთ კოდი აუტენტიფიკატორი აპლიკაციიდან"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "შეიყვანეთ ${ destinationText }-ზე გამოგზავნილი შემოწმების კოდი."
+        "შეიყვანეთ დამოწმების კოდი, რომელიც გაიგზავნა: ${ destinationText }."
       ],
       "Enter verification code. Digit ${ digit }.": [
         "შეიყვანეთ დამოწმების კოდი. ციფრი ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "შეიყვანეთ თქვენი საკუთარი პაროლი (როგორც ორგანიზაციის ადმინმა)."
+        "შეიყვანეთ საკუთარი პაროლი (როგორც ორგანიზაციის ადმინისტრატორმა)."
       ],
       "Enter your own password (as trusted contact).": [
         "შეიყვანეთ თქვენი საკუთარი პაროლი (როგორც სანდო კონტაქტმა)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "დამატებითი ინფორმაციისთვის და შეზღუდვების მოსაცილებლად შედით ბმულზე ${ mailLink }."
+        "დამატებითი ინფორმაციისთვის და შეზღუდვების მოსაცილებლად შედით: ${ mailLink }."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
-        "თუ გექმნებათ ანგარიშის შექმნის პრობლემა, გამოითხოვეთ მოსაწვევი და ჩვენ 1 სამუშაო დღეში გიპასუხებთ."
+        "თუ ანგარიშის შექმნა გიჭირთ, გამოითხოვეთ მოწვევა და ერთ სამუშაო დღეში გიპასუხებთ."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "თუ გჯერათ, რომ რამე შეგვეშალა, დაგვიკავშირდით ბმულზე ${ contactLink }"
+        "თუ ფიქრობთ, რომ შეცდომა დავუშვით, ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "თუ ვერ იპოვეთ ელფოსტა თქვენს საფოსტო ყუთში, გადაამოწმეთ სპამის საქაღალდეც."
+        "თუ ელფოსტა შემოსულებში ვერ იპოვეთ, გადაამოწმეთ სპამის საქაღალდეც."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "თუ აუტენტიფიკატორ აპლიკაციაზე წვდომა დაკარგეთ, შეგიძლიათ გამოიყენოთ 16 სარეზერვო აღდგენის კოდიდან 1, რომელიც ორფაქტორიანი აუტენტიფიკაციის აწყობისას მოგეცათ. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
-        "ინტერნეტკავშირი დაკარგულია"
+        "ინტერნეტ-კავშირი გაწყდა"
       ],
       "Learn more": [
-        "მეტის ნახვა"
+        "გაიგეთ მეტი"
       ],
       "Loading": [
         "იტვირთება"
       ],
       "No results found": [
-        "შედეგების გარეშე"
+        "შედეგები ვერ მოიძებნა"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "სერვერი მიუწვდომელია. ცოტა ხანში სცადეთ"
+        "სერვერები მიუწვდომელია. რამდენიმე წუთში ხელახლა სცადეთ."
       ],
       "Session timed out": [
         "სესიის დრო გავიდა"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "სპამისაგან თავდასაცავად გთხოვთ, დაამტკიცოთ, რომ ადამიანი ხართ."
+        "სპამთან და ბოროტად გამოყენებასთან ბრძოლისთვის დაადასტურეთ, რომ ადამიანი ხართ."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "ანგარიშის უსაფრთხოების შესანარჩუნებლად, გაგრძელებამდე დაადასტურეთ, რომ ნამდვილად თქვენ ხართ."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "შეზღუდვების მოსაცილებლად, შეგიძლიათ, ტარიფი ფასიანზე ასწიოთ."
+        "შეზღუდვების მოსაცილებლად შეგიძლიათ ფასიანი პაკეტი განაახლოთ."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "ჩვენ გვაქვს გეგმები, რომლებიც აწყობილია ზუსტად თქვენნაირი მომხმარებლებისთვის, ვისაც ერთზე მეტი ელფოსტის მისამართი სჭირდება."
+        "გვაქვს პაკეტები, რომლებიც აწყობილია ზუსტად თქვენნაირი მომხმარებლებისთვის, ვისაც ერთზე მეტი ელფოსტის მისამართი სჭირდება."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "შემოწმების ახალი კოდი გაიგზავნება ${ strong }-ზე"
+        "ახალ დამოწმების კოდს გავაგზავნით: ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "გნებავთ შემოწმების ახალი კოდის მიღება, თუ შემოწმების ალტერნატიულ მეთოდს გამოიყენებთ?"
+        "გნებავთ ახალი დამოწმების კოდი მიიღოთ ან ალტერნატიული დამოწმების მეთოდი გამოიყენოთ?"
       ],
       "Would you like to receive a new verification code?": [
-        "გნებავთ შემოწმების ახალი კოდის მიღება?"
+        "გნებავთ ახალი დამოწმების კოდი მიიღოთ?"
       ],
       "You can now return to the application to continue": [
-        "ახლა გასაგრძელებლად შეგიძლიათ, აპლიკაციაზე დაბრუნდეთ"
+        "გაგრძელებისთვის შეგიძლიათ აპლიკაციაში დაბრუნდეთ."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "თქვენი ${ BRAND_NAME }-ის ანგარიში ამჟამად შეჩერებულია. 28 დღის შემდეგ ელფოსტებს ვეღარ მიიღებთ, დისკიდან გაზიარებული ბმულები დაიბლოკება და ახალ ფაილებს ვეღარ ატვირთავათ. ჩვენი სერვისების მოხმარების გასაგრძელებლად საჭიროა, გადაიხადოთ ყველა ვადაგადაცილებული ინვოისი."
+        "თქვენი ${ BRAND_NAME }-ის ანგარიში ამჟამად შეჩერებულია. 28 დღის შემდეგ ელფოსტებს ვეღარ მიიღებთ, დისკიდან გაზიარებული ბმულები დაიბლოკება და ახალ ფაილებს ვეღარ ატვირთავთ. ჩვენი სერვისების მოხმარების გასაგრძელებლად საჭიროა, გადაიხადოთ ყველა ვადაგადაცილებული ინვოისი."
       ],
       "Your email will only be used for this one-time verification.": [
-        "თქვენი ელფოსტა, მხოლოდ, ერთხელ შესამოწმებლად იქნება გამოყენებული."
+        "თქვენი ელფოსტა მხოლოდ ამ ერთჯერადი დამოწმებისთვის იქნება გამოყენებული."
       ],
       "Your phone number will only be used for this one-time verification.": [
-        "თქვენი ტელეფონის ნომერი, მხოლოდ, ერთხელ, შესამოწმებლად იქნება გამოყენებული."
+        "თქვენი ტელეფონის ნომერი მხოლოდ ამ ერთჯერადი დამოწმებისთვის იქნება გამოყენებული."
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } ანგარიშის პაროლი"
+      ],
       "Authenticator app": [
-        "ავთენტიკატორი აპი"
+        "აუტენტიფიკატორი აპლიკაცია"
       ],
       "Code is 6 digits without spaces": [
-        "კოდი წარმოადგენს 6 ციფრს გამოტოვებების გარეშე"
+        "კოდი 6 ციფრისგან შედგება, ინტერვალების გარეშე."
       ],
       "Email address": [
         "ელფოსტის მისამართი"
@@ -1164,11 +1200,14 @@
       "Reveal password": [
         "პაროლის ჩვენება"
       ],
+      "Scrollable content": [
+        "გადახვევადი შიგთავსი"
+      ],
       "Verification code": [
-        "შემოწმების კოდი"
+        "დამოწმების კოდი"
       ],
       "Your password (admin)": [
-        "თქვენი პაროლი (admin)"
+        "თქვენი პაროლი (ადმინისტრატორი)"
       ],
       "Your password (trusted contact)": [
         "თქვენი პაროლი (სანდო კონტაქტი)"
@@ -1182,33 +1221,36 @@
         "გაიგეთ მეტი"
       ],
       "Request an invite": [
-        "მოსაწვევის მოთხოვნა"
+        "მოითხოვეთ მოწვევა"
       ],
       "terms of service": [
-        "პირობები და სერვერისები"
+        "მომსახურების პირობები"
       ]
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "დაალაგეთ თქვენი საფოსტო ყუთი საქაღალდეების გამოყენებით"
+        "დაალაგეთ შემოსულები საქაღალდეების გამოყენებით"
       ]
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "${ planTitle }-ის მიღება"
+        "მიიღეთ ${ planTitle }"
       ]
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe წერის დამხმარე"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } წერის ასისტენტი"
+      ],
       "${ n } custom email domain": [
-        "ელფოსტის ${ n } ხელით მითითებული დომენი",
-        "ელფოსტის ${ n } ხელით მითითებული დომენი"
+        "${ n } მორგებული ელფოსტის დომენი",
+        "${ n } მორგებული ელფოსტის დომენი"
       ],
       "${ n } email address": [
         "ელფოსტის ${ n } მისამართი",
-        "ელფოსტის ${ n } მისამართი"
+        "ელფოსტის ${ n } მისამართი/ალიასი"
       ],
       "${ n } email address per user": [
         "ელფოსტის ${ n } მისამართი თითოეული მომხმარებლისთვის",
@@ -1223,12 +1265,12 @@
         "${ n } საქაღალდე"
       ],
       "${ n } folder and label": [
-        "${ n } საქაღალდე და ჭდე",
-        "${ n } საქაღალდე და ჭდე"
+        "${ n } საქაღალდე და იარლიყი",
+        "${ n } საქაღალდე და იარლიყი"
       ],
       "${ n } label": [
-        "${ n } ჭდე",
-        "${ n } ჭდე"
+        "${ n } იარლიყი",
+        "${ n } იარლიყი"
       ],
       "${ n } message per day": [
         "${ n }-მდე შეტყობინება დღეში",
@@ -1236,10 +1278,10 @@
       ],
       "${ options }-day file version history": [
         "${ options }-დღიანი ფაილის ვერსიების ისტორია",
-        "${ options }-დღიანი ფაილის ვერსიის ისტორია"
+        "${ options }-დღიანი ფაილის ვერსიების ისტორია"
       ],
       "${ size } attachment size": [
-        "${ size } მიმაგრებული ფაილი"
+        "${ size } დანართის ზომა"
       ],
       "${ size } of secure storage per user": [
         "${ size } დაცული საცავი თითოეული მომხმარებლისთვის"
@@ -1248,19 +1290,19 @@
         "${ size } საცავი"
       ],
       "${ size } storage per user": [
-        "${ size }/მომხმარებელი"
+        "${ size } საცავი მომხმარებელზე"
       ],
       "1 TB secure storage": [
         "1 ტბ დაცული საცავი"
       ],
       "10 email addresses/aliases": [
-        "10 ელ ფოსტა/ფსევდონიმი"
+        "10 ელფოსტის მისამართი/ალიასი"
       ],
       "10 more premium features": [
-        "და კიდევ 10 ფასიანი ფუნქცია"
+        "კიდევ 10 პრემიუმ ფუნქცია"
       ],
       "10-year file version history": [
-        "10-წლიანი ფაილის ვერსიის ისტორია"
+        "10-წლიანი ფაილის ვერსიების ისტორია"
       ],
       "15 GB storage": [
         "15 გბ საცავი"
@@ -1269,19 +1311,19 @@
         "200 გბ საცავი"
       ],
       "Advanced account protection": [
-        "დამატებითი ანგარიშის დაცვის პროგრამა"
+        "გაფართოებული ანგარიშის დაცვა"
       ],
       "All ${ BRAND_NAME } products and features": [
         "${ BRAND_NAME }-ის ყველა პროდუქტი და ფუნქცია"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
-        "ყველა ${ BRAND_NAME }-ის სერვისი (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
+        "ყველა ძირითადი ${ BRAND_NAME } სერვისი (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
-        "სპამისა და ნაგვის ყუთის ავტომატური წაშლა"
+        "სპამისა და ნაგვის ავტომატური წაშლა"
       ],
       "Auto-reply": [
-        "თვითმოპასუხე"
+        "ავტომოპასუხე"
       ],
       "Automatic email forwarding": [
         "ავტომატური ელფოსტის გადაგზავნა"
@@ -1290,13 +1332,13 @@
         "კალენდრის გაზიარება"
       ],
       "Catch-all": [
-        "ყველას დაჭერა"
+        "ყველაფრის მომცველი"
       ],
       "Collaborate and share large files": [
         "იმუშავეთ ერთად და გააზიარეთ დიდი ფაილები"
       ],
       "Contact groups": [
-        "კონტაქტის ჯგუფები"
+        "კონტაქტების ჯგუფები"
       ],
       "Contact groups management": [
         "კონტაქტების ჯგუფების მართვა"
@@ -1305,7 +1347,7 @@
         "მორგებული და დაცული საქმიანი ელფოსტა"
       ],
       "Custom email domains": [
-        "თქვენი ელფოსტის დომენები"
+        "მორგებული ელფოსტის დომენები"
       ],
       "Data retention policies": [
         "მონაცემთა შენახვის პოლიტიკა"
@@ -1314,7 +1356,7 @@
         "კომპიუტერის აპი"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch-ის შემოტანის დამხმარე"
+        "Easy Switch-ის Import Assistant"
       ],
       "Email client support (via IMAP/SMTP)": [
         "ელფოსტის კლიენტის მხარდაჭერა (IMAP/SMTP-ით)"
@@ -1323,10 +1365,10 @@
         "ელფოსტის ჯგუფები"
       ],
       "Encrypted contact details": [
-        "დაშიფრული კონტაქტის დეტალები"
+        "დაშიფრული საკონტაქტო დეტალები"
       ],
       "End-to-end encryption": [
-        "გამჭოლი შიფრაცია"
+        "ბოლოდან ბოლომდე დაშიფვრა"
       ],
       "Generate emails with a prompt": [
         "ელფოსტების გენერაცია მოთხოვნით"
@@ -1335,49 +1377,49 @@
         "HTML ხელმოწერები"
       ],
       "Online document editor": [
-        "დოკუმენტების რედაქტორი ინტერნეტში"
+        "ონლაინ დოკუმენტების რედაქტორი"
       ],
       "Password health": [
-        "პაროლის სიძლიერე"
+        "Password Health"
       ],
       "Password-protected Emails": [
         "პაროლით დაცული ელფოსტები"
       ],
       "Private photo backup": [
-        "კონფიდენციალური სურათების მარქაფი"
+        "პირადი ფოტოების სარეზერვო ასლი"
       ],
       "Proofread and refine your emails": [
-        "თქვენი ელფოსტების კორექტურა და ოპტიმიზაცია"
+        "ელფოსტების კორექტურა და დახვეწა"
       ],
       "Quickly craft replies": [
-        "უცებ შექმენით პასუხები"
+        "პასუხების სწრაფად შედგენა"
       ],
       "Recover previous file versions": [
-        "წინა ფაილის ვერსიების აღდგენა"
+        "ფაილის წინა ვერსიების აღდგენა"
       ],
       "Save time emailing": [
         "დაზოგეთ ელფოსტის წერის დრო"
       ],
       "Schedule and snooze emails for any time": [
-        "დაგეგმეთ და ჩააჩუმეთ ელფოსტები სასურველი დროით"
+        "ელფოსტების დაგეგმვა და გადადება ნებისმიერ დროს"
       ],
       "Secure file storage and sharing": [
         "დაცული ფაილების საცავი და გაზიარება"
       ],
       "Share files with no size limit": [
-        "გააზიარეთ ფაილები ზომის შეზღუდვის გარეშე"
+        "ფაილების გაზიარება ზომის შეზღუდვის გარეშე"
       ],
       "Short domain (@pm.me)": [
         "მოკლე დომენი (@pm.me)"
       ],
       "SMTP submission": [
-        "SMTP-ის მორგება"
+        "SMTP-ით გაგზავნა"
       ],
       "Support for up to 2 users": [
         "მხარდაჭერა 2 მომხმარებლამდე"
       ],
       "Sync and backup all your files across devices": [
-        "დაასინქრონეთ და დაამარქაფეთ ყველა თქვენი ფაილი ყველა თქვენს მოწყობილობაზე"
+        "ყველა ფაილის სინქრონიზაცია და სარეზერვო ასლი მოწყობილობებზე"
       ],
       "Unlimited filters": [
         "ფილტრების ულიმიტო რაოდენობა"
@@ -1386,13 +1428,13 @@
         "საქაღალდეების ულიმიტო რაოდენობა"
       ],
       "Unlimited folders, labels, and filters": [
-        "ულიმიტო საქაღალდეები, ჭდეები და ფილტრები"
+        "ულიმიტო საქაღალდეები, იარლიყები და ფილტრები"
       ],
       "Unlimited labels": [
-        "ჭდეების ულიმიტო რაოდენობა"
+        "იარლიყების ულიმიტო რაოდენობა"
       ],
       "Unlimited messages per day": [
-        "ულიმიტო დღიური გზავნა/დღეში"
+        "ულიმიტო შეტყობინება დღეში"
       ],
       "Up to ${ totalStorageSize } storage": [
         "${ totalStorageSize }-მდე საცავი"
@@ -1400,69 +1442,75 @@
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 ელფოსტის ხელით მითითებული დომენი"
+        "1 მორგებული ელფოსტის დომენი"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "შექმენით მრავალი ელექტრონული ფოსტის მისამართი თქვენი ონლაინ ვინაობისთვის, მაგ., JohnShopper@p${ domain } სავაჭრო ანგარიშებისთვის, JohnNews@${ domain2 } ახალი ამბების გამოწერებისთვის"
+        "შექმენით მრავალი ელფოსტის მისამართი თქვენი ონლაინ ვინაობებისთვის, მაგ. JohnShopper@${ domain } სავაჭრო ანგარიშებისთვის, JohnNews@${ domain2 } ახალი ამბების გამოწერისთვის"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "საცავის სივრცე გაზიარებულია ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } და ${ DRIVE_APP_NAME } შორის"
+        "საცავის ადგილი გაზიარებულია ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } და ${ DRIVE_APP_NAME } შორის"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: ბოლოდან ბოლომდე დაშიფრული დოკუმენტების შექმნა, რედაქტირება და ერთობლივი მუშაობა."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: დაიცავით თქვენი ფაილები დაშიფრული ღრუბლოვანი საცავით. ეს შეიცავს ავტომატურ სინქრონზაციას, დაშიფრულ ფაილების გაზიარებას და ბევრ სხვას."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: დაიცავით თქვენი ელფოსტა გამჭოლი შიფრაციით. შეიცავს მომხმარებლის დომენების მხარდაჭერას, 15 ელფოსტის მისამართს, განუსაზღვრელ hide-my-email-ის ფსევდონიმს და სხვ."
+        "${ MAIL_APP_NAME }: დაიცავით თქვენი ელფოსტა ბოლოდან ბოლომდე დაშიფვრით. შეიცავს მორგებული ელფოსტის დომენების მხარდაჭერას, 15 ელფოსტის მისამართს, შეუზღუდავ hide-my-email ალიასებს და სხვ."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: ბოლოდან ბოლომდე დაშიფრული ფურცლების შექმნა, რედაქტირება და ერთობლივი მუშაობა."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "წვდომა ${ MAIL_APP_NAME }-სა და ${ CALENDAR_APP_NAME }-ზე თქვენი სამუშაო მაგიდიდან"
+        "წვდომა ${ MAIL_APP_NAME } და ${ CALENDAR_APP_NAME } აპებზე თქვენი დესკტოპიდან"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "მისამართებს მიღების და გაგზავნის ყველა ფუნქცია ჩართული აქვთ. მომხმარებლებს შეიძლება ბევრი მისამართი ჰქონდეს მინიჭებული, მაგრამ ერთ მისამართს ბევრ მომხმარებელს ვერ მიანიჭებთ."
+        "მისამართებს აქვთ გაგზავნისა და მიღების სრული შესაძლებლობა. მომხმარებელს შეიძლება ბევრი მისამართი ჰქონდეს მინიჭებული, თუმცა ერთი მისამართი ვერ მიენიჭება ბევრ მომხმარებელს."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "შემოსული შეტყობინებებისთვის ავტომოპასუხის დაყენება"
+        "საშუალებას გაძლევთ, შემოსული შეტყობინებებისთვის ავტომატური პასუხები (ავტომოპასუხე) ააწყოთ."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "30 დღეზე ძველი შეტყობინებების ავტომატური გასუფთავება ნაგვის ყუთიდან და სპამიდან"
+        "30 დღეზე ძველი შეტყობინებების ავტომატური გასუფთავება ნაგავიდან და სპამიდან"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
-        "გადაამისამართეთ ავტომატურ თქვენს ${ MAIL_APP_NAME }-ზე გამოგზავნილი ელფოსტები ნებისმიერ სხვა ელფოსტის მისამართზე."
+        "ავტომატურად გადააგზავნეთ თქვენს ${ MAIL_APP_NAME } ანგარიშზე გამოგზავნილი ელფოსტები ნებისმიერ სხვა ელფოსტის მისამართზე."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "სარეკლამო ან პროგრამული ელფოსტის მასიური გაგზავნა ამჟამად მხარდაუჭერელია. ამ მიზნისთვის გირჩევთ, ელფოსტის გამოყოფილი სერვისი აირჩიოთ."
+        "სარეკლამო ან პროგრამული ელფოსტის მასიური გაგზავნა ამჟამად არ არის მხარდაჭერილი. ამ მიზნისთვის გირჩევთ, გამოიყენოთ ელფოსტის გამოყოფილი სერვისის მომწოდებელი."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "აირჩიეთ სასურველი დრო, როცა გნებავთ, თქვენი ელფოსტის ან შეტყობინების შესახებ შეგახსენოთ"
+        "აირჩიეთ მორგებული დრო, რომ შეხსენება მიიღოთ ელფოსტის შესახებ ან შეტყობინება მივიდეს"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "შექმენით მრავალი ელექტრონული ფოსტის მისამართი თქვენი ონლაინ ვინაობისთვის, მაგ., JohnShopper@p${ domain } სავაჭრო ანგარიშებისთვის, JohnNews@${ domain } ახალი ამბების გამოწერებისთვის"
+        "შექმენით მრავალი ელფოსტის მისამართი თქვენი ონლაინ ვინაობებისთვის, მაგ., JohnShopper@${ domain } სავაჭრო ანგარიშებისთვის, JohnNews@${ domain } ახალი ამბების გამოწერისთვის"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "შექმენით ${ n }-მდე ელფოსტის მისამართი/ფსევდონიმი, რომლებიც შეგიძლიათ, ოჯახის წევრებს მიანიჭოთ. გამოიყენეთ ისინი, მაგალითად, შოინგისთვის. JemalShpper@${ domain }."
+        "შექმენით ${ n }-მდე ელფოსტის მისამართი/ალიასი, რომლებიც ოჯახის წევრებს შეგიძლიათ მიანიჭოთ. გამოიყენეთ ისინი ონლაინ იდენტობებისთვის, მაგალითად, JohnShopper@${ domain } სავაჭრო ანგარიშებისთვის."
       ],
       "Email everyone in a group with a single email address": [
         "მიწერეთ ყველას ჯგუფში ერთი ელფოსტის მისამართით"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "იძლევა გარანტიას, რომ მიიღებთ ყველა ელფოსტას, რომელიც თქვენს დომენზე იქნება გამოგზავნილი მაშინაც კი, თუ მომხმარებელი არ არსებობს, აღარ არსებობს ან აკრეფის შეცდომაა"
+        "იძლევა გარანტიას, რომ მიიღებთ ყველა ელფოსტას, რომელიც თქვენს დომენზე გაიგზავნება, მაშინაც კი, თუ ელფოსტის მისამართი არ არსებობს, აღარ არსებობს ან შეცდომით არის აკრეფილი."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-ის მხარდაჭერა შეზღუდულია კომპიუტერის აპებზე (მაგ: Outlook, Apple Mail, Thunderbird) ${ MAIL_APP_NAME }-ის ხიდის მიერ. ღრუბლოვანი IMAP ინტეგრაციები ჯერ მხარდაჭერილი არაა."
+        "IMAP-ის მხარდაჭერა შემოიფარგლება დესკტოპის აპების გამოყენებით (მაგ., Outlook, Apple Mail, Thunderbird) ${ MAIL_APP_NAME } Bridge-ის მეშვეობით. ღრუბლოვანი IMAP ინტეგრაციები ამჟამად არ არის მხარდაჭერილი."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "ჭდეები მარტივი ტეგებია, რომლებიც შეგიძლიათ, დაამატოთ შეტყობინებებს, რათა უფრო ადვილად იპოვოთ ისინი ან გამოიყენოთ ფილტრები"
+        "იარლიყები მარტივი ტეგებია, რომლებიც შეგიძლიათ დაამატოთ შეტყობინებებს, რათა უფრო ადვილად იპოვოთ ისინი ან მათზე ფილტრები გამოიყენოთ"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "მოირგეთ თქვენი ელფოსტის ხელმოწერები მათში ლოგოების, გამოსახულებების, სოცმედიის ხატულების, კონტაქტების დეტალებზე ბმულების და ა. შ. დამატებით"
+        "მოირგეთ ელფოსტის ხელმოწერა ლოგოებით, გამოსახულებებით, სოციალური მედიის ხატულებით, საკონტაქტო დეტალებზე ბმულებით და ა.შ."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
-        "კრძალავს შეტყობინებებთან ${ BRAND_NAME }-ის და მესამე პირების წვდომას. შეტყობინების წაკითხვა, მხოლოდ, გამგზავნს და მიმღებს შეუძლიათ."
+        "შეტყობინებებზე წვდომას ვერ მიიღებენ ${ BRAND_NAME } და მესამე პირები. შეტყობინებების წაკითხვა მხოლოდ გამგზავნსა და განკუთვნილ მიმღებს შეუძლიათ."
       ],
       "Quickly set up out-of-office messages": [
-        "სწრაფად დააყენეთ ავტომოპასუხე"
+        "სწრაფად ააწყვეთ ავტომოპასუხე"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
         "ნებისმიერი მომწოდებლისგან სწრაფად გადმოიტანეთ თქვენი ელფოსტა, კალენდარი თუ კონტაქტები"
@@ -1471,31 +1519,31 @@
         "დაიცავით თქვენი ფაილები დაშიფრული ღრუბლოვანი საცავით. ეს მოიცავს ავტომატურ სინქრონიზაციას, დაშიფრულ ფაილების გაზიარებას და ბევრ სხვას."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "შეინახეთ კონტაქტების ისეთი დეტალები, როგორიცაა ტელეფონის ნომერი, მისამართი, დაბადების დღე და პირადი შენიშვნები, უსაფრთხოდ. ნულოვანი წვდომით დაშიფვრა უზრუნველყოფს, რომ მათზე წვდომა ${ BRAND_NAME }-საც კი არ ჰქონდეს."
+        "უსაფრთხოდ შეინახეთ კონტაქტების დეტალები, როგორიცაა ტელეფონის ნომერი, მისამართი, დაბადების დღე და პირადი შენიშვნები. ნულოვანი წვდომის დაშიფვრა უზრუნველყოფს, რომ მათზე წვდომას ვერც ${ BRAND_NAME } მიიღებს."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "გაუგზავნეთ ელფოსტა დიდ ჯგუფებს სწრაფად და ადვილად ჯგუფების გამოყენებით. შექმენით იმდენი ჯგუფი, რამდენიც გნებავთ (100 კონტაქტი თითოეულში)"
+        "გაუგზავნეთ ელფოსტა დიდ ჯგუფებს სწრაფად და მარტივად კონტაქტების ჯგუფების შექმნით. შექმენით იმდენი კონტაქტების ჯგუფი, რამდენიც გჭირდებათ (თითოეულში 100 კონტაქტამდე)"
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "დააყენეთ ფილტრები ელფოსტებზე ავტომოპასუხის მოსარგებად, მათ დასალაგებლად, თუ მათთვის ამა თუ იმ ჭდის მისანიჭებლად"
+        "ააწყვეთ ფილტრები ელფოსტებზე ავტომატურად პასუხის გასაცემად, მათ დასალაგებლად და/ან იარლიყების მისანიჭებლად"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "გაუზიარეთ თქვენი ფაილები და საქაღალდეები ვისაც თქვენ გნებავთ, დაცული, გაზიარებადი ბმულებით"
+        "გაუზიარეთ ფაილები ან საქაღალდეები ნებისმიერს დაცული, გასაზიარებელი ბმულების გამოყენებით"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
-        "SMTP საშუალებას აძლევს მესამე პირებს ან მოწყობილობებს, ელფოსტა ${ MAIL_APP_NAME }-ის გავლით გააგზავნონ."
+        "SMTP საშუალებას აძლევს მესამე მხარის სერვისებს ან მოწყობილობებს, გააგზავნონ ელფოსტა ${ MAIL_APP_NAME }-ის გავლით."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "საცავის სივრცე გაზიარებულია ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }-სა და ${ PASS_APP_NAME }-ს შორის"
+        "საცავის სივრცე გაზიარებულია აპებში: ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } და ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "საცავი გაზიარებულია ${ MAIL_APP_NAME }-ს, ${ CALENDAR_APP_NAME }-სა და ${ DRIVE_APP_NAME }-ს შორის. ადმინისტრატორებს თავის ორგანიზაციებში მომხმარებლებზე მიმაგრებული საცავის ზომის კონტროლი შეუძლიათ"
+        "საცავის ადგილი საერთოა: ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }. ადმინისტრატორებს შეუძლიათ თავიანთ ორგანიზაციაში მომხმარებლებისთვის სხვადასხვა ოდენობის საცავის ადგილის მინიჭება"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "საცავის სივრცე გაზიარებულია მომხმარებლებისთვის ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }-სა და ${ PASS_APP_NAME }-ს შორის"
+        "საცავის სივრცე მომხმარებლებს შორის გაზიარებულია აპებში: ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } და ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "გამოიყენეთ თქვენი ელფოსტის დომენები, მაგ: you@yourname.com"
+        "გამოიყენეთ საკუთარი მორგებული ელფოსტის დომენის მისამართები, მაგ., you@yourname.com"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
         "${ MAIL_APP_NAME }-ის სხვა მომხმარებლებთან გაგზავნისას დაშიფვრა ავტომატურია. არა-${ MAIL_APP_NAME_TWO } მომხმარებლებისთვის კი გაგზავნამდე პაროლის დაყენებაა საჭირო."
@@ -1503,11 +1551,11 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "გაზარდეთ თქვენი საცავი ${ bundleStorage }-მდე თითოეული მომხმარებლისთვის"
+        "გაზარდეთ თქვენი საცავის ადგილი ${ bundleStorage }-მდე თითოეული მომხმარებლისთვის"
       ],
       "Support for ${ n } custom email domain": [
-        "${ n } მომხმარებლის დომენის მხარდაჭერა",
-        "${ n } მომხმარებლის დომენის მხარდაჭერა"
+        "${ n } მორგებული ელფოსტის დომენის მხარდაჭერა",
+        "${ n } მორგებული ელფოსტის დომენის მხარდაჭერა"
       ]
     },
     "Placeholder": {
@@ -1517,7 +1565,7 @@
     },
     "saml: Error": {
       "Sign in wasn't successfully completed.": [
-        "შესვლა წარმატებით არ დასრულდა."
+        "შესვლა ვერ დასრულდა."
       ]
     },
     "sso": {
@@ -1525,21 +1573,21 @@
         "შესვლა"
       ],
       "Sign in to your organization": [
-        "შედით თქვენს ორგანიზაციაში"
+        "შედით ორგანიზაციაში"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "ახლა გადაგამისამართებთ თქვენს SSO პროვაიდერზე."
+        "გადამისამართდებით მესამე მხარის SSO პროვაიდერზე."
       ]
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "საცავი მონაცემებისთვის, რომლებსაც აგენერირებენ ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }. ${ CALENDAR_SHORT_APP_NAME }. ${ CONTACTS_SHORT_APP_NAME } და ${ PASS_SHORT_APP_NAME }"
+        "საცავი მონაცემებისთვის, რომლებსაც აგენერირებენ ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } და ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "${ totalStorageSize }-მდე Drive-ის საცავი"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "${ totalStorageSize }-მდე ელფოსტის საცავი"
+        "${ totalStorageSize }-მდე Mail-ის საცავი"
       ]
     },
     "storage_split: info": {
@@ -1549,10 +1597,10 @@
     },
     "Success": {
       "Code sent to ${ methodTo }": [
-        "კოდი გაგზავნილია ${ methodTo }-თან"
+        "კოდი გაგზავნილია: ${ methodTo }"
       ],
       "Verification successful": [
-        "გადამოწმება წარმატებულია"
+        "დამოწმება დასრულდა"
       ]
     },
     "Title": {
@@ -1562,17 +1610,20 @@
       "Account temporarily locked": [
         "ანგარიში დროებით დაბლოკილია"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
-        "ადამიანის შემოწმება"
+        "ადამიანის დამოწმება"
       ],
       "Invalid verification code": [
-        "შემოწმების არასწორი კოდი"
+        "არასწორი დამოწმების კოდი"
       ],
       "Request new code": [
         "ახალი კოდის გამოთხოვა"
       ],
       "Two-factor authentication": [
-        "2FA"
+        "ორფაქტორიანი აუტენტიფიკაცია"
       ],
       "Verify it’s you": [
         "დაადასტურეთ, რომ ეს თქვენ ხართ"

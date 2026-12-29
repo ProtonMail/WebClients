@@ -24,7 +24,7 @@
         "Verwerfen"
       ],
       "Dismiss notification": [
-        "Benachrichtigung schließen"
+        "Benachrichtigung verwerfen"
       ],
       "Edit email address": [
         "E-Mail-Adresse bearbeiten"
@@ -39,7 +39,7 @@
         "Passwort vergessen?"
       ],
       "Get verification code": [
-        "Verifizierungscode anfordern"
+        "Bestätigungscode anfordern"
       ],
       "More info": [
         "Weitere Informationen"
@@ -66,7 +66,7 @@
         "Authentifizierungscode verwenden"
       ],
       "Use recovery code": [
-        "Wiederherstellungsschlüssel verwenden"
+        "Wiederherstellungscode verwenden"
       ],
       "Verify": [
         "Verifizieren"
@@ -88,7 +88,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "${ MAIL_APP_NAME }-Desktop-App"
+        "Desktop-App von ${ MAIL_APP_NAME }"
       ],
       "Use your own email domain": [
         "Nutze deine eigene E-Mail-Domain"
@@ -101,7 +101,7 @@
     },
     "Country name": {
       "Abkhazia": [
-        "Abkhazia"
+        "Abchasien"
       ],
       "Afghanistan": [
         "Afghanistan"
@@ -113,7 +113,7 @@
         "Algerien"
       ],
       "American Samoa": [
-        "Amerikanisch‐Samoa"
+        "Amerikanisch-Samoa"
       ],
       "Andorra": [
         "Andorra"
@@ -140,7 +140,7 @@
         "Aruba"
       ],
       "Ascension Island": [
-        "Ascension‐Inseln"
+        "Ascension"
       ],
       "Australia": [
         "Australien"
@@ -227,7 +227,7 @@
         "Kap Verde"
       ],
       "Cayman Islands": [
-        "Cayman-Inseln"
+        "Kaimaninseln"
       ],
       "Central African Republic": [
         "Zentralafrikanische Republik"
@@ -245,7 +245,7 @@
         "Weihnachtsinsel"
       ],
       "Cocos (Keeling) Islands": [
-        "Kokos‐/Keelingsinseln"
+        "Kokosinseln (Keelinginseln)"
       ],
       "Colombia": [
         "Kolumbien"
@@ -314,7 +314,7 @@
         "Estland"
       ],
       "Eswatini": [
-        "Königreich Eswatini"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Äthiopien"
@@ -338,13 +338,13 @@
         "Frankreich"
       ],
       "French Guiana": [
-        "Französisch‐Guayana"
+        "Französisch-Guayana"
       ],
       "French Polynesia": [
-        "Französisch‐Polynesien"
+        "Französisch-Polynesien"
       ],
       "French Southern Territories": [
-        "Französische Südgebiete"
+        "Französische Süd- und Antarktisgebiete"
       ],
       "Gabon": [
         "Gabun"
@@ -389,7 +389,7 @@
         "Guinea"
       ],
       "Guinea-Bissau": [
-        "Guinea‐Bissau"
+        "Guinea-Bissau"
       ],
       "Guyana": [
         "Guyana"
@@ -623,7 +623,7 @@
         "Panama"
       ],
       "Papua New Guinea": [
-        "Papua‐Neuguinea"
+        "Papua-Neuguinea"
       ],
       "Paraguay": [
         "Paraguay"
@@ -650,7 +650,7 @@
         "Katar"
       ],
       "Reunion": [
-        "Reunion"
+        "Réunion"
       ],
       "Romania": [
         "Rumänien"
@@ -662,10 +662,10 @@
         "Ruanda"
       ],
       "Saint Barthélemy": [
-        "Saint‐Barthélemy"
+        "Saint-Barthélemy"
       ],
       "Saint Helena": [
-        "St. Helena (Insel)"
+        "St. Helena"
       ],
       "Saint Kitts and Nevis": [
         "St. Kitts und Nevis"
@@ -692,7 +692,7 @@
         "São Tomé und Príncipe"
       ],
       "Saudi Arabia": [
-        "Saudi‐Arabien"
+        "Saudi-Arabien"
       ],
       "Senegal": [
         "Senegal"
@@ -719,7 +719,7 @@
         "Slowenien"
       ],
       "Solomon Islands": [
-        "Salomon‐Inseln"
+        "Salomonen"
       ],
       "Somalia": [
         "Somalia"
@@ -734,7 +734,7 @@
         "Südkorea"
       ],
       "South Ossetia": [
-        "Süd-Ossetien"
+        "Südossetien"
       ],
       "South Sudan": [
         "Südsudan"
@@ -803,7 +803,7 @@
         "Turkmenistan"
       ],
       "Turks and Caicos Islands": [
-        "Turks‐ und Caicosinseln"
+        "Turks- und Caicosinseln"
       ],
       "Tuvalu": [
         "Tuvalu"
@@ -863,7 +863,7 @@
         "Simbabwe"
       ],
       "Åland Islands": [
-        "Åland‐Inseln"
+        "Åland-Inseln"
       ]
     },
     "Delinquent modal title": {
@@ -879,7 +879,7 @@
         "6 Ziffern eingeben"
       ],
       "Enter your username without the domain (@example.com)": [
-        "Deinen Benutzernamen ohne die Domain (@example.com) eingeben"
+        "Gib deinen Benutzernamen ohne die Domain (@example.com) ein."
       ],
       "Incorrect backup password. Please try again.": [
         "Falsches Backup-Passwort. Bitte versuche es erneut."
@@ -888,10 +888,10 @@
         "Ungültiges Passwort. Bitte versuche es erneut."
       ],
       "Incorrect second password. Please try again.": [
-        "Falsches zusätzliches Passwort. Bitte versuche es erneut."
+        "Falsches zweites Passwort. Bitte versuche es erneut."
       ],
       "Invalid verification code": [
-        "Ungültiger Verifizierungscode"
+        "Ungültiger Bestätigungscode"
       ],
       "Not a valid number": [
         "Keine gültige Zahl"
@@ -903,7 +903,7 @@
         "Zeitüberschreitung bei der Anfrage"
       ],
       "The email addresses do not match": [
-        "Die E-Mail-Adressen stimmen nicht überein"
+        "Die E-Mail-Adressen stimmen nicht überein."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Das Feld überschreitet die maximale Länge von ${ maximumLength } Zeichen."
@@ -915,7 +915,7 @@
         "In dieses Feld müssen mindestens ${ minimumLength } Zeichen eingegeben werden."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Bitte nur Buchstaben, Ziffern und die Zeichen _ . - verwenden"
+        "Bitte nur Buchstaben, Ziffern und die Zeichen _.- verwenden"
       ],
       "Unknown error": [
         "Unbekannter Fehler"
@@ -938,10 +938,10 @@
         "Fehler: ${ errorMessage }"
       ],
       "Please refresh the page or try again later.": [
-        "Aktualisiere die Seite oder versuche es später erneut."
+        "Bitte aktualisiere die Seite oder versuche es später erneut."
       ],
       "Something went wrong": [
-        "Etwas ist schief gelaufen."
+        "Etwas ist schiefgelaufen."
       ],
       "We couldn't load this page. Please refresh the page or check your internet connection.": [
         "Diese Seite konnte nicht geladen werden. Bitte aktualisiere die Seite oder überprüfe deine Internetverbindung."
@@ -949,21 +949,21 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Bei der Authentifizierung mit deinem Sicherheitsschlüssel ist ein Fehler aufgetreten. Bitte versuche es erneut."
+        "Bei der Authentifizierung mit deinem Sicherheitsschlüssel ist etwas schiefgelaufen. Bitte versuche es erneut."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "Die Anforderung des Sicherheitsschlüssels wurde abgebrochen oder ist abgelaufen. Bitte versuche es erneut."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Dieser Browser unterstützt keine Sicherheitsschlüssel. Bitte versuchen Sie es mit einem anderen Browser."
+        "Dieser Browser unterstützt keine Sicherheitsschlüssel. Bitte versuche es mit einem anderen Browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "Dein Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Ihr Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Versuche es erneut oder verwende eine andere Anmeldemethode."
+        "Dein Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Versuche es erneut oder verwende eine andere Anmeldemethode."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Füge einen Sicherheitsschlüssel ein, der mit Ihrem ${ BRAND_NAME }-Konto verknüpft ist."
+        "Füge einen Sicherheitsschlüssel ein, der mit deinem ${ BRAND_NAME }-Konto verknüpft ist."
       ],
       "Security key": [
         "Sicherheitsschlüssel"
@@ -1025,7 +1025,7 @@
         "Systemstandard"
       ],
       "Theme font": [
-        "Design-Schriftart"
+        "Schriftart des Farbschemas"
       ]
     },
     "Font size option": {
@@ -1047,7 +1047,7 @@
     },
     "Human verification method": {
       "${ BRAND_NAME } apps": [
-        "${ BRAND_NAME } Apps"
+        "${ BRAND_NAME }-Apps"
       ],
       "CAPTCHA": [
         "CAPTCHA"
@@ -1073,10 +1073,10 @@
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Eine Telefonnummer kann nur zum Verifizieren eines ${ BRAND_NAME }-Kontos verwendet werden."
+        "Eine Telefonnummer kann nur ein ${ BRAND_NAME }-Konto verifizieren."
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
-        "Bevor du einen neuen Bestätigungscode anforderst, überprüfe deinen Spam-Ordner und stelle sicher, dass ${ strong } die richtige Adresse ist."
+        "Bevor du einen neuen Verifizierungscode anforderst, überprüfe deinen Spam-Ordner und stelle sicher, dass ${ strong } die richtige Adresse ist."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klicke auf „Neuen Code anfordern“, um einen neuen Verifizierungscode an ${ strong } senden zu lassen. Wenn diese Telefonnummer nicht stimmt, klicke auf „Bearbeiten“, um sie zu korrigieren."
@@ -1088,7 +1088,7 @@
         "Mehrere kostenlose Konten zu erstellen ist gemäß unseren ${ termsLink } nicht erlaubt."
       ],
       "Each code can only be used once": [
-        "Jeder Code kann nur ein Mal verwendet werden"
+        "Jeder Code kann nur ein Mal verwendet werden."
       ],
       "Edit email address": [
         "E-Mail-Adresse bearbeiten"
@@ -1097,16 +1097,16 @@
         "Code eingeben"
       ],
       "Enter the code from your authenticator app": [
-        "Code aus deiner Authentifizierungs-App eingeben"
+        "Gib den Code aus deiner Authenticator-App ein."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "Gib den an ${ destinationText } gesendeten Verifizierungscode ein."
+        "Gib den an ${ destinationText } gesendeten Bestätigungscode ein."
       ],
       "Enter verification code. Digit ${ digit }.": [
-        "Bestätigungscode eingeben. ${ digit } Ziffern."
+        "Bestätigungscode eingeben. Ziffer ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Eigenes Passwort (als Organisationsadministrator) eingeben."
+        "Gib dein eigenes Passwort ein (als Organisationsadministrator)."
       ],
       "Enter your own password (as trusted contact).": [
         "Gib dein eigenes Passwort ein (als vertrauenswürdiger Kontakt)."
@@ -1118,7 +1118,7 @@
         "Wenn du Probleme bei der Erstellung deines Kontos hast, fordere bitte eine Einladung an. Wir werden dir innerhalb eines Werktages antworten."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Wenn du glaubst, dass wir einen Fehler gemacht haben, wende dich bitte an ${ contactLink }."
+        "Wenn du glaubst, dass wir einen Fehler gemacht haben, ${ contactLink } bitte."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Wenn du die E-Mail nicht in deinem Posteingang finden kannst, überprüfe bitte deinen Spam-Ordner."
@@ -1139,7 +1139,7 @@
         "Keine Ergebnisse gefunden"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut"
+        "Die Server sind unerreichbar. Bitte versuche es in ein paar Minuten erneut."
       ],
       "Session timed out": [
         "Zeitüberschreitung der Sitzung"
@@ -1148,7 +1148,7 @@
         "Bitte beweise, dass du ein Mensch bist, um Spam und Missbrauch zu vermeiden."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "Um die Sicherheit deines Kontos zu gewährleisten, bestätige bitte, dass es wirklich du bist der versucht sich anzumelden, bevor du fortfährst."
+        "Um die Sicherheit deines Kontos zu unterstützen, bestätige, dass du es wirklich bist, bevor du fortfährst."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "Um die Einschränkungen aufzuheben, kannst du auf ein kostenpflichtiges Abonnement upgraden."
@@ -1183,7 +1183,7 @@
         "Passwort für ${ BRAND_NAME }-Konto"
       ],
       "Authenticator app": [
-        "Authentifizierungs-App"
+        "Authenticator-App"
       ],
       "Code is 6 digits without spaces": [
         "Der Code ist 6-stellig ohne Leerzeichen"
@@ -1204,10 +1204,10 @@
         "Scrollbarer Inhalt"
       ],
       "Verification code": [
-        "Verifizierungscode"
+        "Bestätigungscode"
       ],
       "Your password (admin)": [
-        "Dein Passwort (Admin)"
+        "Dein Passwort (Administrator)"
       ],
       "Your password (trusted contact)": [
         "Dein Passwort (vertrauenswürdiger Kontakt)"
@@ -1215,7 +1215,7 @@
     },
     "Link": {
       "contact us": [
-        "Kontaktiere uns"
+        "kontaktiere uns"
       ],
       "Learn more": [
         "Mehr erfahren"
@@ -1281,16 +1281,16 @@
         "${ options }-Tage-Dateiversionsverlauf"
       ],
       "${ size } attachment size": [
-        "Anhänge mit einer Größe von ${ size }"
+        "${ size } Anhangsgröße"
       ],
       "${ size } of secure storage per user": [
-        "${ size } sicherer Speicherplatz pro Benutzer"
+        "${ size } sicherer Speicher pro Benutzer"
       ],
       "${ size } storage": [
-        "${ size } Speicherplatz"
+        "${ size } Speicher"
       ],
       "${ size } storage per user": [
-        "${ size } Speicherplatz pro Benutzer"
+        "${ size } Speicher pro Benutzer"
       ],
       "1 TB secure storage": [
         "1 TB sicherer Speicher"
@@ -1308,22 +1308,22 @@
         "15 GB Speicher"
       ],
       "200 GB of storage": [
-        "200 GB Speicherplatz"
+        "200 GB Speicher"
       ],
       "Advanced account protection": [
         "Erweiterter Kontoschutz"
       ],
       "All ${ BRAND_NAME } products and features": [
-        "Alle ${ BRAND_NAME } Produkte und Funktionen"
+        "Alle ${ BRAND_NAME }-Produkte und Funktionen"
       ],
       "All basic ${ BRAND_NAME } services (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })": [
-        "Alle ${ BRAND_NAME } Standarddienste (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
+        "Alle ${ BRAND_NAME }-Standarddienste (${ MAIL_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME })"
       ],
       "Auto-delete Spam and Trash": [
         "Spam und Papierkorb automatisch löschen"
       ],
       "Auto-reply": [
-        "Automatische Antworten"
+        "Automatisch antworten"
       ],
       "Automatic email forwarding": [
         "Automatische E-Mail-Weiterleitung"
@@ -1332,7 +1332,7 @@
         "Kalenderfreigabe"
       ],
       "Catch-all": [
-        "Catch-All"
+        "Catch-all"
       ],
       "Collaborate and share large files": [
         "Arbeite mit anderen zusammen und tausche große Dateien aus"
@@ -1347,7 +1347,7 @@
         "Benutzerdefinierte und sichere geschäftliche E-Mails"
       ],
       "Custom email domains": [
-        "Eigene E-Mail-Domains"
+        "Benutzerdefinierte E-Mail-Domains"
       ],
       "Data retention policies": [
         "Aufbewahrungsrichtlinien für Daten"
@@ -1356,7 +1356,7 @@
         "Desktop-App"
       ],
       "Easy Switch import assistant": [
-        "Import Assistant Easy Switch"
+        "Import Assistant von Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
         "E-Mail-Client-Unterstützung (über IMAP/SMTP)"
@@ -1389,7 +1389,7 @@
         "Private Fotosicherung"
       ],
       "Proofread and refine your emails": [
-        "Korrigiere und verfeinere deine E-Mails"
+        "E-Mails Korrektur lesen und verfeinern"
       ],
       "Quickly craft replies": [
         "Schnell Antworten erstellen"
@@ -1401,7 +1401,7 @@
         "Spare Zeit beim Verfassen von E-Mails"
       ],
       "Schedule and snooze emails for any time": [
-        "E-Mails für einen beliebigen Zeitpunkt planen und zurückstellen"
+        "E-Mails für einen beliebigen Zeitpunkt planen und später lesen"
       ],
       "Secure file storage and sharing": [
         "Sichere Dateispeicherung und -freigabe"
@@ -1428,7 +1428,7 @@
         "Unbegrenzte Anzahl von Ordnern"
       ],
       "Unlimited folders, labels, and filters": [
-        "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
+        "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern"
       ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
@@ -1437,15 +1437,15 @@
         "Unbegrenzte Anzahl von Nachrichten pro Tag"
       ],
       "Up to ${ totalStorageSize } storage": [
-        "Bis zu ${ totalStorageSize } Speicherplatz"
+        "Bis zu ${ totalStorageSize } Speicher"
       ]
     },
     "new_plans: feature info": {
       "1 custom email domain": [
-        "1 eigene E-Mail-Domain"
+        "1 benutzerdefinierte E-Mail-Domain"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Erstelle mehrere E-Mail-Adressen für deine Online-Identitäten, z.B. MaxEinkaufen@${ domain } für Einkaufskonten oder MaxNachrichten@${ domain2 } für Nachrichten-Abonnements."
+        "Erstelle mehrere E-Mail-Adressen für deine Online-Identitäten, z. B. MaxEinkaufen@${ domain } für Einkaufskonten oder MaxNachrichten@${ domain2 } für Nachrichten-Abonnements."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "Der Speicherplatz wird von ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } und ${ DRIVE_APP_NAME } gemeinsam genutzt."
@@ -1456,40 +1456,40 @@
         "${ DOCS_APP_NAME }: Ende-zu-Ende-verschlüsselte Dokumente erstellen, bearbeiten und gemeinsam daran arbeiten."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Sichern deine Dateien mit verschlüsseltem Cloud-Speicher. Inklusive automatischer Synchronisierung, verschlüsselter Dateifreigabe und mehr."
+        "${ DRIVE_APP_NAME }: Sichere deine Dateien mit verschlüsseltem Cloud-Speicher. Inklusive automatischer Synchronisierung, verschlüsselter Dateifreigabe und mehr."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Sichere deine E-Mails mit Ende-zu-Ende-Verschlüsselung. Enthält Unterstützung für benutzerdefinierte E-Mail-Domains, 15 E-Mail-Adressen, unbegrenzte hide-my-email-Aliase und mehr."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Ende-zu-Ende-verschlüsselte Tabellen erstellen, bearbeiten und gemeinsam daran arbeiten."
+        "${ SHEETS_APP_NAME }: Ende-zu-Ende-verschlüsselte Tabellenblätter erstellen, bearbeiten und gemeinsam nutzen."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Greife bequem von deinem Desktop aus auf ${ MAIL_APP_NAME } und ${ CALENDAR_APP_NAME } zu"
+        "Greife bequem von deinem Desktop aus auf ${ MAIL_APP_NAME } und ${ CALENDAR_APP_NAME } zu."
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
         "E-Mail-Adressen besitzen volle Funktionalität hinsichtlich des Sendens und Empfangens von Nachrichten. Einem Benutzer können mehrere Adressen zugewiesen werden, eine Adresse kann jedoch nicht mehreren Benutzern zugeordnet sein."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Diese Funktion erlaubt dir die Einrichtung automatischer Antworten auf eingehende Nachrichten."
+        "Diese Funktion erlaubt dir, automatische Antworten (automatisch antworten) für deine eingehenden Nachrichten einzurichten."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
-        "Nachrichten im Papierkorb und Spam nach 30 Tagen automatisch löschen"
+        "Nachrichten im Papierkorb und Spam nach 30 Tagen automatisch entfernen"
       ],
       "Automatically forward emails sent to your ${ MAIL_APP_NAME } account to any other email address.": [
         "Leite E-Mails, die an dein Konto ${ MAIL_APP_NAME } gesendet werden, automatisch an eine beliebige andere E-Mail-Adresse weiter."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "Werbe-E-Mails oder programmtechnisch verschickte Nachrichten können derzeit nicht in größeren Mengen versandt werden. Hierzu empfehlen wir speziell dafür ausgelegte E-Mail-Dienstanbieter."
+        "Massenhafte Werbe-E-Mails oder programmgesteuerte E-Mails werden derzeit nicht unterstützt. Wir empfehlen für diesen Anwendungsfall einen speziellen E-Mail-Dienstanbieter."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
-        "Wähle individuelle Zeiten, zu denen du an eine E-Mail erinnert werden möchtest oder zu denen deine Nachricht ankommen soll."
+        "Wähle benutzerdefinierte Zeiten, zu denen du an eine E-Mail erinnert werden möchtest oder zu denen deine Nachricht ankommen soll."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Erstelle mehrere E-Mail-Adressen für deine Online-Identitäten, z.B. MaxEinkaufen@${ domain } für Einkaufskonten oder MaxNachrichten@${ domain } für Nachrichten-Abonnements."
+        "Erstelle mehrere E-Mail-Adressen für deine Online-Identitäten, z. B. MaxEinkaufen@${ domain } für Einkaufskonten oder MaxNachrichten@${ domain } für Nachrichten-Abonnements."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliasse, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z.B. MaxEinkauf@${ domain } für Einkaufskonten."
+        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliasse, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z. B. MaxEinkauf@${ domain } für Einkaufskonten."
       ],
       "Email everyone in a group with a single email address": [
         "Sende E-Mails an alle Mitglieder einer Gruppe mit einer einzigen E-Mail-Adresse"
@@ -1501,7 +1501,7 @@
         "Die IMAP-Unterstützung ist auf die Nutzung von Desktop-Apps (z. B. Outlook, Apple Mail, Thunderbird) über ${ MAIL_APP_NAME } Bridge beschränkt. Cloud-basierte IMAP-Integrationen werden derzeit nicht unterstützt."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Kategorien sind einfache Tags, die du zu Nachrichten hinzufügen kannst, um sie leichter zu finden oder zu filtern."
+        "Kategorien sind einfache Tags, die du zu Nachrichten hinzufügen kannst, um sie leichter zu finden oder Filter auf sie anzuwenden."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
         "Gestalte deine E-Mail-Signatur individuell mit Logos, Bildern, Symbolen sozialer Netzwerke, Links zu deinen Kontaktdaten und mehr."
@@ -1519,7 +1519,7 @@
         "Sichere deine Dateien mit verschlüsseltem Cloud-Speicher. Inklusive automatischer Synchronisierung, verschlüsselter Dateifreigabe und mehr."
       ],
       "Securely store your contacts’ details, such as phone number, address, birthday, and personal notes. Zero-access encryption ensures even ${ BRAND_NAME } can't access them.": [
-        "Speichere die Daten deiner Kontakte wie Telefonnummer, Adresse, Geburtstag und persönliche Notizen sicher. Dank Zero-Access-Verschlüsselung kann nicht einmal ${ BRAND_NAME } auf diese Informationen zugreifen."
+        "Speichere die Kontaktdaten wie Telefonnummer, Adresse, Geburtstag und persönliche Notizen sicher. Dank Zero-Access-Verschlüsselung kann nicht einmal ${ BRAND_NAME } auf diese Informationen zugreifen."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
         "Sende E-Mails schnell und einfach an große Gruppen, indem du so viele Kontaktgruppen wie nötig erstellst (mit bis zu 100 Kontakten pro Gruppe)."
@@ -1531,22 +1531,22 @@
         "Teile deine Dateien oder Ordner über sichere, teilbare Links mit anderen."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
-        "Die SMTP-Übermittlung erlaubt es Drittanbietern oder Geräten E-Mails über ${ MAIL_APP_NAME } zu versenden."
+        "SMTP erlaubt es Drittanbieterdiensten oder Geräten, E-Mails über ${ MAIL_APP_NAME } zu senden."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Der Speicherplatz wird von ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } und ${ PASS_APP_NAME } gemeinsam genutzt."
+        "Der Speicherplatz wird über ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } und ${ PASS_APP_NAME } hinweg gemeinsam genutzt."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "Der Speicherplatz wird von ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } und ${ DRIVE_APP_NAME } gemeinsam genutzt. Administratoren können den Benutzern in ihrer Organisation unterschiedlich viel Speicherplatz zuweisen."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Der Speicherplatz wird von allen Benutzern über die Anwendungen ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } und ${ PASS_APP_NAME } hinweg gemeinsam genutzt."
+        "Der Speicherplatz wird zwischen Benutzern in ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } und ${ PASS_APP_NAME } gemeinsam genutzt."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Verwende deine eigenen E-Mail-Domain-Adressen, z. B. du@deinedomain.de"
+        "Verwende deine eigenen benutzerdefinierten E-Mail-Domain-Adressen, z. B. du@deinedomain.de"
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Beim Versand an andere ${ MAIL_APP_NAME }-Benutzer erfolgt eine automatische Verschlüsselung. Beim Versand an Personen, die ${ MAIL_APP_NAME_TWO } nicht verwenden, muss zunächst ein Passwort festgelegt werden."
+        "Beim Versand an andere Benutzer von ${ MAIL_APP_NAME } erfolgt eine automatische Verschlüsselung. Beim Versand an Personen, die ${ MAIL_APP_NAME_TWO } nicht verwenden, muss zunächst ein Passwort festgelegt werden."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -1576,18 +1576,18 @@
         "Bei deiner Organisation anmelden"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Du wirst zu deinem SSO-Anbieter weitergeleitet."
+        "Du wirst zu deinem SSO-Drittanbieter weitergeleitet."
       ]
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "Speicherplatz für Daten von ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } und ${ PASS_SHORT_APP_NAME }."
+        "Speicher für Daten, die von ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } und ${ PASS_SHORT_APP_NAME } erzeugt werden"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
-        "Bis zu ${ totalStorageSize } Drive-Speicherplatz insgesamt"
+        "Bis zu ${ totalStorageSize } Drive-Speicher"
       ],
       "Up to ${ totalStorageSize } Mail storage": [
-        "Bis zu ${ totalStorageSize } E-Mail-Speicherplatz insgesamt"
+        "Bis zu ${ totalStorageSize } Mail-Speicher"
       ]
     },
     "storage_split: info": {
@@ -1614,16 +1614,16 @@
         "Captcha"
       ],
       "Human verification": [
-        "Captcha"
+        "Menschliche Verifizierung"
       ],
       "Invalid verification code": [
-        "Ungültiger Verifizierungscode"
+        "Ungültiger Bestätigungscode"
       ],
       "Request new code": [
         "Neuen Code anfordern"
       ],
       "Two-factor authentication": [
-        "Zwei‐Faktor‐Authentifizierung"
+        "Zwei-Faktor-Authentifizierung"
       ],
       "Verify it’s you": [
         "Überprüfe, ob du es bist"
@@ -1632,7 +1632,7 @@
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten.",
-        "Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
+        "Das Passwort muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten."
       ],
       "Try a shorter username (${ n } character max)": [
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)",

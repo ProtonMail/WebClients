@@ -23,6 +23,9 @@
       "Dismiss": [
         "I-dismiss"
       ],
+      "Dismiss notification": [
+        "I-dismiss ang abiso"
+      ],
       "Edit email address": [
         "I-edit ang email address"
       ],
@@ -60,7 +63,7 @@
         "Sumubok ng ibang paraan"
       ],
       "Use authentication code": [
-        "Gamitin ang authentication code"
+        "Gamitin ang code ng pag-authenticate"
       ],
       "Use recovery code": [
         "Gamitin ang recovery code"
@@ -77,7 +80,10 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Dalhin ang pagiging produktibo ng email sa bagong antas. Hayaang tulungan ka ng ${ BRAND_NAME } Scribe na magsulat, mag-reply sa, at i-proofread ang mga email."
+        "Dalhin ang pagiging produktibo ng email sa bagong antas. Hayaang tulungan ka ng ${ BRAND_NAME } Scribe na magsulat, mag-reply, at i-proofread ang mga email."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "Itaas sa mga bagong antas ang produktibidad sa email. Hayaan ang ${ LUMO_SHORT_APP_NAME } na tulungan kang magsulat, mag-reply, at mag-proofread ng iyong mga email."
       ]
     },
     "BF2024: Deal details": {
@@ -221,7 +227,7 @@
         "Cape Verde"
       ],
       "Cayman Islands": [
-        "Cayman Islands"
+        "Kapuluang Cayman"
       ],
       "Central African Republic": [
         "Central African Republic"
@@ -293,7 +299,7 @@
         "Ecuador"
       ],
       "Egypt": [
-        "Egypt"
+        "Ehipto"
       ],
       "El Salvador": [
         "El Salvador"
@@ -329,13 +335,13 @@
         "Finland"
       ],
       "France": [
-        "France"
+        "Pransya"
       ],
       "French Guiana": [
         "French Guiana"
       ],
       "French Polynesia": [
-        "French Polynesia"
+        "Polinesya Pranses"
       ],
       "French Southern Territories": [
         "French Southern Territories"
@@ -350,7 +356,7 @@
         "Georgia"
       ],
       "Germany": [
-        "Germany"
+        "Alemanya"
       ],
       "Ghana": [
         "Ghana"
@@ -359,7 +365,7 @@
         "Gibraltar"
       ],
       "Greece": [
-        "Greece"
+        "Gresya"
       ],
       "Greenland": [
         "Greenland"
@@ -395,7 +401,7 @@
         "Heard Island and McDonald Islands"
       ],
       "Holy See (Vatican City State)": [
-        "Holy See (Vatican City State)"
+        "Banal na Sede (Lungsod ng Vaticano)"
       ],
       "Honduras": [
         "Honduras"
@@ -416,7 +422,7 @@
         "Indonesia"
       ],
       "International": [
-        "International"
+        "Internasyonal"
       ],
       "Iran": [
         "Iran"
@@ -515,7 +521,7 @@
         "Malta"
       ],
       "Marshall Islands": [
-        "Marshall Islands"
+        "Kapuluang Marshall"
       ],
       "Martinique": [
         "Martinique"
@@ -590,7 +596,7 @@
         "Norfolk Island"
       ],
       "North Korea": [
-        "North Korea"
+        "Hilagang Korea"
       ],
       "North Macedonia": [
         "North Macedonia"
@@ -599,7 +605,7 @@
         "Northern Mariana Islands"
       ],
       "Norway": [
-        "Norway"
+        "Noruwega"
       ],
       "Oman": [
         "Oman"
@@ -611,7 +617,7 @@
         "Palau"
       ],
       "Palestine": [
-        "Palestine"
+        "Palestina"
       ],
       "Panama": [
         "Panama"
@@ -632,7 +638,7 @@
         "Pitcairn"
       ],
       "Poland": [
-        "Poland"
+        "Polonya"
       ],
       "Portugal": [
         "Portugal"
@@ -662,19 +668,19 @@
         "Saint Helena"
       ],
       "Saint Kitts and Nevis": [
-        "Saint Kitts and Nevis"
+        "Saint Kitts at Nevis"
       ],
       "Saint Lucia": [
         "Saint Lucia"
       ],
       "Saint Martin (French Part)": [
-        "Saint Martin (French Part)"
+        "Saint Martin (Bahaging Pranses)"
       ],
       "Saint Pierre and Miquelon": [
-        "Saint Pierre and Miquelon"
+        "Saint Pierre at Miquelon"
       ],
       "Saint Vincent and the Grenadines": [
-        "Saint Vincent and the Grenadines"
+        "Saint Vincent at Grenadines"
       ],
       "Samoa": [
         "Samoa"
@@ -719,22 +725,22 @@
         "Somalia"
       ],
       "South Africa": [
-        "South Africa"
+        "Timog Aprika"
       ],
       "South Georgia and the South Sandwich Islands": [
-        "South Georgia and the South Sandwich Islands"
+        "South Georgia at ang mga South Sandwich Islands"
       ],
       "South Korea": [
-        "South Korea"
+        "Timog Korea"
       ],
       "South Ossetia": [
-        "South Ossetia"
+        "Timog Ossetia"
       ],
       "South Sudan": [
         "South Sudan"
       ],
       "Spain": [
-        "Spain"
+        "Espanya"
       ],
       "Sri Lanka": [
         "Sri Lanka"
@@ -746,7 +752,7 @@
         "Suriname"
       ],
       "Svalbard and Jan Mayen": [
-        "Svalbard and Jan Mayen"
+        "Svalbard at Jan Mayen"
       ],
       "Sweden": [
         "Sweden"
@@ -815,7 +821,7 @@
         "United Kingdom"
       ],
       "United States": [
-        "United States"
+        "Estados Unidos"
       ],
       "United States Minor Outlying Islands": [
         "United States Minor Outlying Islands"
@@ -842,10 +848,10 @@
         "Virgin Islands, U.S."
       ],
       "Wallis and Futuna": [
-        "Wallis and Futuna"
+        "Wallis at Futuna"
       ],
       "Western Sahara": [
-        "Western Sahara"
+        "Kanlurang Sahara"
       ],
       "Yemen": [
         "Yemen"
@@ -870,10 +876,10 @@
         "Hindi valid ang email"
       ],
       "Enter 6 digits": [
-        "Ilagay ang 6 na digit"
+        "Ilagay ang 6 na digit."
       ],
       "Enter your username without the domain (@example.com)": [
-        "Ilagay ang username nang walang domain (@example.com)"
+        "Ilagay ang username nang walang domain (@halimbawa.com)"
       ],
       "Incorrect backup password. Please try again.": [
         "Maling backup na password. Pakisubukang muli."
@@ -909,7 +915,7 @@
         "Kailangan ng field na ito ng minimum na ${ minimumLength } na character."
       ],
       "Try using only letters, numerals, and _.-": [
-        "Subukan gamit ang mga letra, numero, at _.-"
+        "Subukan gamit lamang ang mga letra, numero, at _.-"
       ],
       "Unknown error": [
         "Hindi tukoy na error"
@@ -944,6 +950,15 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Nagkaroon ng problema sa pag-authenticate gamit ang security key. Pakisubukang muli."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Nakansela o nag-time out ang kahilingan para sa security key. Pakisubukang muli."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Hindi sinusuportahan ng browser na ito ang mga security key. Pakisubukang gumamit ng ibang browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Hindi nakumpleto ng device mo ang kahilingan para sa security key. Subukang muli, o gumamit ng ibang paraan ng pag-sign in."
       ]
     },
     "fido2: Info": {
@@ -952,6 +967,12 @@
       ],
       "Security key": [
         "Security key"
+      ],
+      "Still waiting?": [
+        "Naghihintay pa rin?"
+      ],
+      "Touch your security key to continue.": [
+        "I-touch ang security key mo para magpatuloy."
       ]
     },
     "fido2: Label": {
@@ -962,7 +983,7 @@
     "file size format": {
       "byte": [
         "byte",
-        "bytes"
+        "byte"
       ],
       "GB": [
         "GB"
@@ -980,23 +1001,23 @@
     "file size format, long": {
       "Byte": [
         "Byte",
-        "Bytes"
+        "Byte"
       ],
       "Gigabyte": [
         "Gigabyte",
-        "Gigabytes"
+        "Gigabyte"
       ],
       "Kilobyte": [
         "Kilobyte",
-        "Kilobytes"
+        "Kilobyte"
       ],
       "Megabyte": [
         "Megabyte",
-        "Megabytes"
+        "Megabyte"
       ],
       "Terabyte": [
         "Terabyte",
-        "Terabytes"
+        "Terabyte"
       ]
     },
     "Font face option": {
@@ -1025,6 +1046,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Mga app ng ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1045,23 +1069,26 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe writing assistant"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } writing assistant"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Ang isang numero ng telepono ay magagamit lang upang i-verify ang isang ${ BRAND_NAME } account"
+        "Magagamit lang ang isang numero ng telepono upang i-verify ang isang ${ BRAND_NAME } account"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Bago humiling ng bagong verification code, tingnan ang spam folder at tiyaking tama ang address na ${ strong }."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "I-click ang \"Request new code\" para maipadala ang bagong verification code sa ${ strong }. Kung mali ang numero ng teleponong ito, i-click ang \"Edit\" para itama ito."
+        "I-click ang \"Humiling ng bagong code\" para maipadala ang bagong verification code sa ${ strong }. Kung mali ang numero ng teleponong ito, i-click ang \"I-edit\" para itama ito."
       ],
       "Country code": [
-        "Country code"
+        "Code ng bansa"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Hindi pinahihintulutan ng ${ termsLink } ang paggawa ng maraming libreng account."
+        "Hindi pinahihintulutan ng aming ${ termsLink } ang paggawa ng maraming libreng account."
       ],
       "Each code can only be used once": [
-        "Ang bawat code ay magagamit lang nang isang beses"
+        "Magagamit lang nang isang beses ang bawat code."
       ],
       "Edit email address": [
         "I-edit ang email address"
@@ -1070,7 +1097,7 @@
         "Ilagay ang code"
       ],
       "Enter the code from your authenticator app": [
-        "Ilagay ang code mula sa authenticator app"
+        "Ilagay ang code mula sa authenticator app."
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
         "Ilagay ang verification code na ipinadala sa ${ destinationText }."
@@ -1091,10 +1118,13 @@
         "Kung nagkakaproblema sa paggawa ng account, mangyaring humiling ng imbitasyon at tutugon kami sa loob ng isang araw ng negosyo."
       ],
       "If you believe we made a mistake, please ${ contactLink }.": [
-        "Kung sa palagay ay may pagkakamali, mangyaring ${ contactLink }."
+        "Kung sa palagay mo ay nagkamali kami, mangyaring ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Kung hindi makita ang email sa inbox, mangyaring tingnan ang spam folder."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Kung nawalan ka ng access sa authenticator app mo, maaari kang gumamit ng 1 sa 16 na backup recovery code na ibinigay noong i-set up mo ang two-factor authentication. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Nawala ang koneksyon sa internet"
@@ -1109,34 +1139,37 @@
         "Walang nahanap na resulta"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
-        "Hindi maabot ang mga server. Pakisubukang muli sa ilang minuto"
+        "Hindi maabot ang mga server. Pakisubukang muli sa ilang minuto."
       ],
       "Session timed out": [
         "Nag-time out ang session"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "Upang labanan ang spam at pang-aabuso, mangyaring i-verify na ikaw ay tao."
+        "Upang labanan ang spam at pang-aabuso, mangyaring i-verify na tao ka."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Para makatulong na mapanatiling ligtas ang account mo, kumpirmahin na ikaw talaga bago magpatuloy."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "Upang alisin ang mga paghihigpit, maaari kang mag-upgrade sa isang bayad na plano."
+        "Upang alisin ang mga paghihigpit, maaari kang mag-upgrade sa isang may bayad na plano."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "May mga planong idinisenyo para sa mga user na nangangailangan ng higit sa isang email address."
+        "May mga planong idinisenyo partikular para sa mga user na tulad mo na nangangailangan ng higit sa isang email address."
       ],
       "We'll send a new verification code to ${ strong }": [
-        "Magpapadala ng bagong verification code sa ${ strong }"
+        "Magpapadala kami ng bagong verification code sa ${ strong }."
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "Gustong makatanggap ng bagong verification code o gumamit ng alternatibong paraan ng pag-verify?"
+        "Gusto mo bang makatanggap ng bagong verification code o gumamit ng alternatibong paraan ng pag-verify?"
       ],
       "Would you like to receive a new verification code?": [
-        "Gustong makatanggap ng bagong verification code?"
+        "Gusto mo bang makatanggap ng bagong verification code?"
       ],
       "You can now return to the application to continue": [
         "Maaari nang bumalik sa application upang magpatuloy"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "Kasalukuyang suspendido ang ${ BRAND_NAME } account. Pagkalipas ng 28 araw, hindi na ihahatid ang mga email sa inbox, haharangin ang mga link sa pag-share ng Drive, at hindi na makakapag-upload ng mga bagong file. Upang ipagpatuloy ang normal na serbisyo, pakibayaran ang anumang overdue na invoice."
+        "Kasalukuyang suspendido ang ${ BRAND_NAME } account. Pagkalipas ng 28 araw, hindi na ihahatid ang mga email sa inbox, haharangin ang mga link sa pag-share ng Drive at hindi na makakapag-upload ng mga bagong file. Upang ipagpatuloy ang normal na serbisyo, pakibayaran ang anumang overdue na invoice."
       ],
       "Your email will only be used for this one-time verification.": [
         "Gagamitin lang ang email para sa one-time na pag-verify na ito."
@@ -1146,11 +1179,14 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } account password"
+      ],
       "Authenticator app": [
         "Authenticator app"
       ],
       "Code is 6 digits without spaces": [
-        "Ang code ay 6 na digit na walang mga espasyo"
+        "6 na digit ang code, walang espasyo"
       ],
       "Email address": [
         "Email address"
@@ -1163,6 +1199,9 @@
       ],
       "Reveal password": [
         "Ipakita ang password"
+      ],
+      "Scrollable content": [
+        "Nilalamang maaaring i-scroll"
       ],
       "Verification code": [
         "Verification code"
@@ -1190,7 +1229,7 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "Panatilihing organisado ang inbox gamit ang mga folder"
+        "Panatilihing organisado ang inbox gamit ang mga folder."
       ]
     },
     "new_plans: Action": {
@@ -1200,7 +1239,10 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } Scribe writing assistant"
+        "${ BRAND_NAME } Scribe na katulong sa pagsulat"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } writing assistant"
       ],
       "${ n } custom email domain": [
         "${ n } custom na domain ng email",
@@ -1236,7 +1278,7 @@
       ],
       "${ options }-day file version history": [
         "history ng bersyon ng file para sa ${ options } araw",
-        "history ng bersyon ng file na ${ options } na araw"
+        "history ng bersyon ng file para sa ${ options } araw"
       ],
       "${ size } attachment size": [
         "${ size } na laki ng attachment"
@@ -1314,7 +1356,7 @@
         "Desktop app"
       ],
       "Easy Switch import assistant": [
-        "Easy Switch na assistant sa pag-import"
+        "Import Assistant ng Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
         "Suporta sa email client (sa pamamagitan ng IMAP/SMTP)"
@@ -1341,7 +1383,7 @@
         "Katatagan ng Password"
       ],
       "Password-protected Emails": [
-        "Mga Email na protektado ng password"
+        "Mga email na protektado ng password"
       ],
       "Private photo backup": [
         "Pribadong backup ng larawan"
@@ -1386,7 +1428,7 @@
         "Walang limitasyong mga folder"
       ],
       "Unlimited folders, labels, and filters": [
-        "Walang limitasyong mga folder, label, at filter"
+        "Walang limitasyong mga folder, label at filter"
       ],
       "Unlimited labels": [
         "Walang limitasyong mga label"
@@ -1406,24 +1448,30 @@
         "Gumawa ng maraming email address para sa mga online na pagkakakilanlan hal. JohnShopper@${ domain } para sa mga shopping account, JohnNews@${ domain2 } para sa news subscription"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "Ang espasyo ng storage ay naka-share sa ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } at ${ DRIVE_APP_NAME }"
+        "Naka-share ang espasyo ng storage sa ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } at ${ DRIVE_APP_NAME }."
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Gumawa, i-edit, at makipagtulungan sa mga doc na end-to-end na naka-encrypt."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: I-secure ang mga file gamit ang naka-encrypt na cloud storage. Kasama ang automatic sync, naka-encrypt na pagbabahagi ng file, at iba pa."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: I-secure ang iyong mga email gamit ang end-to-end na encryption. Kasama ang suporta para sa mga custom na domain ng email, 15 email address, walang limitasyong mga alias ng hide-my-email, at higit pa."
       ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Gumawa, i-edit, at makipagtulungan sa mga sheet na end-to-end na naka-encrypt."
+      ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "I-access ang ${ MAIL_APP_NAME } at ${ CALENDAR_APP_NAME } mula sa kaginhawaan ng iyong desktop"
       ],
       "Addresses have full sending and receiving capability. A user can have multiple addresses assigned to them; however, a single address cannot be assigned to multiple users.": [
-        "Ang mga address ay may buong kakayahan sa pagpapadala at pagtanggap. Ang isang user ay maaaring magkaroon ng maraming address na nakatalaga sa kanila; gayunpaman, ang isang address ay hindi maaaring italaga sa maraming user."
+        "May buong kakayahan sa pagpapadala at pagtanggap ang mga address. Maaaring magkaroon ng maraming address na nakatalaga sa kanya ang isang user; gayunpaman, hindi maaaring italaga ang isang address sa maraming user."
       ],
       "Allows you to set up automatic responses (auto-reply) for your incoming messages": [
-        "Pinapayagan kang mag-set up ng mga awtomatikong tugon (auto-reply) para sa iyong mga papasok na mensahe"
+        "Pinapayagan kang i-set up ang mga awtomatikong tugon (auto-reply) para sa iyong mga papasok na mensahe."
       ],
       "Automatically clear out messages older than 30 days from Trash and Spam": [
         "Awtomatikong i-clear ang mga mensaheng mas luma sa 30 araw mula sa Basura at Spam"
@@ -1432,13 +1480,13 @@
         "Awtomatikong i-forward ang mga email na ipinadala sa iyong ${ MAIL_APP_NAME } account sa anumang ibang email address."
       ],
       "Bulk promotional or programmatic email sending is currently not supported. We recommend using a dedicated email service provider for this use case.": [
-        "Ang maramihang promotional o programmatic na pagpapadala ng email ay kasalukuyang hindi sinusuportahan. Inirerekomenda namin ang paggamit ng nakalaang service provider ng email para sa use case na ito."
+        "Kasalukuyang hindi sinusuportahan ang maramihang promotional o programmatic na pagpapadala ng email. Inirerekomenda namin ang paggamit ng nakalaang service provider ng email para sa use case na ito."
       ],
       "Choose custom times to be reminded about an email or for your message to arrive": [
         "Pumili ng mga custom na oras upang mapaalalahanan tungkol sa isang email o para dumating ang iyong mensahe"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Gumawa ng maraming email address para sa mga online na pagkakakilanlan, hal., JohnShopper@${ domain } para sa mga shopping account, JohnNews@${ domain } para sa subscription sa balita"
+        "Gumawa ng maraming email address para sa mga online na pagkakakilanlan, hal., JohnShopper@${ domain } para sa mga shopping account, JohnNews@${ domain } para sa subscription sa balita."
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "Gumawa ng hanggang ${ n } email address/alias na maaaring italaga sa mga miyembro ng pamilya. Gamitin ang mga ito para sa mga online na pagkakakilanlan, hal., JohnShopper@${ domain } para sa mga shopping account."
@@ -1447,25 +1495,25 @@
         "I-email ang lahat sa isang pangkat gamit ang isang email address"
       ],
       "Ensures you receive all emails sent to your domain, even if the email address doesn't exist, no longer exists, or has a typo": [
-        "Tinitiyak na matatanggap mo ang lahat ng email na ipinadala sa iyong domain, kahit na hindi umiiral ang email address, hindi na umiiral o may typo"
+        "Tinitiyak na matatanggap mo ang lahat ng email na ipinadala sa iyong domain, kahit na hindi umiiral ang email address, hindi na umiiral o may typo."
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
         "Limitado ang suporta sa IMAP sa paggamit ng mga desktop app (hal., Outlook, Apple Mail, Thunderbird) sa pamamagitan ng ${ MAIL_APP_NAME } Bridge. Kasalukuyang hindi suportado ang mga cloud-based IMAP integration."
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "Ang mga label ay simpleng tag na maaari mong idagdag sa mga mensahe upang mas madaling mahanap ang mga ito o upang ilapat ang mga filter sa mga ito"
+        "Ang mga label ay simpleng tag na maaari mong idagdag sa mga mensahe upang mas madaling mahanap ang mga ito o upang ilapat ang mga filter sa mga ito."
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
-        "I-personalize ang email signature gamit ang mga logo, larawan, icon ng social media, link sa mga detalye ng contact at higit pa"
+        "I-personalize ang email signature gamit ang mga logo, larawan, icon ng social media, link sa mga detalye ng contact at higit pa."
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Pinipigilan ang mga mensahe na ma-access ng ${ BRAND_NAME } o mga third party. Ang mga tao lang na makakabasa ng mga mensahe ay ang nagpadala at ang nilalayong tatanggap."
       ],
       "Quickly set up out-of-office messages": [
-        "Mabilis na i-set up ang mga out-of-office na mensahe"
+        "Mabilis na i-set up ang mga out-of-office na mensahe."
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "Mabilis na ilipat ang mga email, kalendaryo o contact mula sa anumang provider"
+        "Mabilis na ilipat ang mga email, kalendaryo o contact mula sa anumang provider."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "I-secure ang mga file gamit ang naka-encrypt na cloud storage. Kasama ang automatic sync, naka-encrypt na pagbabahagi ng file, at higit pa."
@@ -1474,36 +1522,36 @@
         "Ligtas na i-store ang mga detalye ng mga contact, tulad ng numero ng telepono, address, kaarawan, at mga personal na tala. Tinitiyak ng zero-access na encryption na kahit ang ${ BRAND_NAME } ay hindi maa-access ang mga ito."
       ],
       "Send emails to large groups quickly and easily by creating as many contact groups as you need (up to 100 contacts per group)": [
-        "Magpadala ng mga email sa malalaking pangkat nang mabilis at madali sa pamamagitan ng paggawa ng mga grupo ng contact hangga't kailangan (hanggang 100 contact bawat pangkat)"
+        "Magpadala ng mga email sa malalaking pangkat nang mabilis at madali sa pamamagitan ng paggawa ng mga grupo ng contact hangga't kailangan (hanggang 100 contact bawat pangkat)."
       ],
       "Set up filters to automatically reply to, sort, and/or label your emails": [
-        "Mag-set up ng mga filter upang awtomatikong mag-reply sa, mag-sort at/o mag-label ng mga email"
+        "I-set up ang mga filter upang awtomatikong mag-reply sa mga email mo, mag-sort at/o mag-label ng mga ito."
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "I-share ang mga file o folder sa sinuman gamit ang mga secure at shareable na link"
+        "I-share ang mga file o folder sa sinuman gamit ang mga secure at shareable na link."
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
-        "Ang SMTP ay nagbibigay-daan sa mga 3rd-party service o device na magpadala ng email sa pamamagitan ng ${ MAIL_APP_NAME }."
+        "Nagbibigay-daan ang SMTP sa mga 3rd-party service o device na magpadala ng email sa pamamagitan ng ${ MAIL_APP_NAME }."
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Naka-share ang espasyo ng storage sa buong ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, at ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "Ang espasyo ng storage ay naka-share sa ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, at ${ DRIVE_APP_NAME }. Maaaring maglaan ang mga administrator ng iba't ibang halaga ng storage sa mga user sa kanilang organisasyon"
+        "Naka-share ang espasyo ng storage sa ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, at ${ DRIVE_APP_NAME }. Maaaring maglaan ang mga admin ng iba't ibang halaga ng storage sa mga user sa kanilang organisasyon."
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
         "Naka-share ang espasyo ng storage sa pagitan ng mga user sa buong ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, at ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
-        "Gamitin ang iyong sariling mga address ng custom na domain ng email, hal., you@yourname.com"
+        "Gamitin ang iyong sariling mga address ng custom na domain ng email, hal., you@yourname.com."
       ],
       "When sending to other ${ MAIL_APP_NAME } users, encryption is automatic. Sending to non-${ MAIL_APP_NAME_TWO } users requires setting a password prior to sending.": [
-        "Kapag nagpapadala sa ibang user ng ${ MAIL_APP_NAME }, automatic ang encryption. Ang pagpapadala sa mga user na hindi ${ MAIL_APP_NAME_TWO } ay nangangailangan ng pagtatakda ng password bago ipadala."
+        "Kapag nagpapadala sa ibang user ng ${ MAIL_APP_NAME }, awtomatiko ang encryption. Kailangang magtakda ng password bago magpadala sa mga user na hindi gumagamit ng ${ MAIL_APP_NAME_TWO }."
       ]
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "Palakihin ang iyong espasyo ng storage sa ${ bundleStorage } kada user"
+        "Palakihin ang iyong espasyo ng storage sa ${ bundleStorage } kada user."
       ],
       "Support for ${ n } custom email domain": [
         "Suporta para sa ${ n } custom na domain ng email",
@@ -1533,7 +1581,7 @@
     },
     "storage_split: feature": {
       "Storage for data generated by ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, and ${ PASS_SHORT_APP_NAME }": [
-        "Storage para sa data na na-generate ng ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME }, at ${ PASS_SHORT_APP_NAME }"
+        "Storage para sa data na na-generate ng ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ CONTACTS_SHORT_APP_NAME } at ${ PASS_SHORT_APP_NAME }"
       ],
       "Up to ${ totalStorageSize } Drive storage": [
         "Hanggang ${ totalStorageSize } na storage ng Drive"
@@ -1562,6 +1610,9 @@
       "Account temporarily locked": [
         "Pansamantalang naka-lock ang account"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
         "Pag-verify ng tao"
       ],
@@ -1584,8 +1635,8 @@
         "Dapat maglaman ang password ng hindi bababa sa ${ MIN_PASSWORD_LENGTH } na character"
       ],
       "Try a shorter username (${ n } character max)": [
-        "Sumubok ng mas maikling username (${ n } character max)",
-        "Sumubok ng mas maikling username (${ n } na character max)"
+        "Sumubok ng mas maikling username (hanggang ${ n } character)",
+        "Sumubok ng mas maikling username (hanggang ${ n } character)"
       ]
     }
   }

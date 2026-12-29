@@ -23,11 +23,14 @@
       "Dismiss": [
         "ปิดไป"
       ],
+      "Dismiss notification": [
+        "ปิดการแจ้งเตือน"
+      ],
       "Edit email address": [
         "แก้ไขที่อยู่อีเมล"
       ],
       "Edit phone number": [
-        "แก้ไขหมายเลขโทรศัพท์มือถือ"
+        "แก้ไขหมายเลขโทรศัพท์"
       ],
       "Edit sign-in details": [
         "แก้ไขรายละเอียดการลงชื่อเข้าใช้"
@@ -36,7 +39,7 @@
         "ลืมรหัสผ่าน?"
       ],
       "Get verification code": [
-        "ใช้รหัสยืนยันตัวตน"
+        "รับรหัสยืนยัน"
       ],
       "More info": [
         "ข้อมูลเพิ่มเติม"
@@ -63,7 +66,7 @@
         "ใช้รหัสการยืนยันตัวตน"
       ],
       "Use recovery code": [
-        "ใช้การกู้คืนโค้ด"
+        "ใช้รหัสกู้คืน"
       ],
       "Verify": [
         "ยืนยัน"
@@ -72,12 +75,15 @@
         "ตรวจสอบบัญชี"
       ],
       "View invoice": [
-        "ดูใบแจ้งการขำระค่าบริการ"
+        "ดูใบแจ้งหนี้"
       ]
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "ยกระดับประสิทธิภาพการทำงานของอีเมลไปอีกขั้น ให้ ${ BRAND_NAME } Scribe ช่วยเขียน ตอบกลับ และพิสูจน์อักษรอีเมลของคุณ"
+        "ยกระดับประสิทธิภาพการทำงานของอีเมลไปอีกขั้น ให้ ${ BRAND_NAME } Scribe ช่วยเขียน ตอบกลับ และพิสูจน์อักษรอีเมล"
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "ยกระดับประสิทธิภาพการใช้อีเมลไปอีกขั้น ให้ ${ LUMO_SHORT_APP_NAME } ช่วยเขียน ตอบกลับ และตรวจทานอีเมลของคุณ"
       ]
     },
     "BF2024: Deal details": {
@@ -101,7 +107,7 @@
         "อัฟกานิสถาน"
       ],
       "Albania": [
-        "อัลบาเนีย"
+        "แอลเบเนีย"
       ],
       "Algeria": [
         "แอลจีเรีย"
@@ -152,7 +158,7 @@
         "บาห์เรน"
       ],
       "Bangladesh": [
-        "บังคลาเทศ"
+        "บังกลาเทศ"
       ],
       "Barbados": [
         "บาร์เบโดส"
@@ -656,7 +662,7 @@
         "รวันดา"
       ],
       "Saint Barthélemy": [
-        "ซางต์ บาร์เตเลมี"
+        "แซ็ง-บาร์เตเลมี"
       ],
       "Saint Helena": [
         "เซนต์เฮเลนา"
@@ -879,13 +885,13 @@
         "รหัสผ่านสำรองไม่ถูกต้อง โปรดลองอีกครั้ง"
       ],
       "Incorrect password. Please try again.": [
-        "รหัสผ่านไม่ถูกต้อง โปรดลองใหม่อีกครั้ง"
+        "รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง"
       ],
       "Incorrect second password. Please try again.": [
-        "รหัสผ่านที่สองไม่ถูกต้อง โปรดลองใหม่อีกครั้ง"
+        "รหัสผ่านที่สองไม่ถูกต้อง โปรดลองอีกครั้ง"
       ],
       "Invalid verification code": [
-        "รหัสการตรวจสอบสิทธิ์ไม่ถูกต้อง"
+        "รหัสยืนยันไม่ถูกต้อง"
       ],
       "Not a valid number": [
         "หมายเลขไม่ถูกต้อง"
@@ -900,16 +906,16 @@
         "ที่อยู่อีเมลไม่ตรงกัน"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
-        "ช่องกรอกนี้เกินขนาดสูงสุด ${ maximumLength } ตัวอักษรแล้ว"
+        "ช่องข้อมูลนี้เกินขนาดสูงสุด ${ maximumLength } ตัวอักษรแล้ว"
       ],
       "This field is required": [
         "ต้องระบุข้อมูลในช่องนี้"
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
-        "ต้องใส่อักษรอย่างน้อย ${ minimumLength } ตัวอักษรซึ่งเป็นจำนวนที่กำหนดไว้ในช่องนี้"
+        "ช่องข้อมูลนี้ต้องกรอกอย่างน้อย ${ minimumLength } ตัวอักษร"
       ],
       "Try using only letters, numerals, and _.-": [
-        "ลองใหม่ให้ใช้ตัวอักษร ตัวเลข และ _ - เท่านั้น"
+        "ลองใช้ตัวอักษร ตัวเลข และ _.- เท่านั้น"
       ],
       "Unknown error": [
         "ข้อผิดพลาดที่ไม่รู้จัก"
@@ -924,7 +930,7 @@
         "ไม่สามารถส่งรหัสยืนยันด้วยวิธีนี้ได้"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
-        "วลีกู้คืนไม่ถูกต้อง โปรดลองใหม่อีกครั้งภายหลัง หรือใช้วิธีการกู้คืนบัญชีอื่น"
+        "วลีกู้คืนไม่ถูกต้อง โปรดลองอีกครั้งหรือใช้วิธีการกู้คืนอื่น"
       ]
     },
     "Error message": {
@@ -943,7 +949,16 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "เกิดข้อผิดพลาดในการยืนยันตัวตนด้วยคีย์ความปลอดภัย โปรดลองใหม่อีกครั้ง"
+        "เกิดข้อผิดพลาดในการยืนยันตัวตนด้วยคีย์ความปลอดภัย โปรดลองอีกครั้ง"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "คำขอคีย์ความปลอดภัยถูกยกเลิกหรือหมดเวลา โปรดลองอีกครั้ง"
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "เบราว์เซอร์นี้ไม่รองรับคีย์ความปลอดภัย โปรดลองใช้เบราว์เซอร์อื่น"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "อุปกรณ์ไม่สามารถดำเนินการตามคำขอคีย์ความปลอดภัยได้ ลองอีกครั้งหรือใช้วิธีเข้าสู่ระบบอื่น"
       ]
     },
     "fido2: Info": {
@@ -952,6 +967,12 @@
       ],
       "Security key": [
         "คีย์ความปลอดภัย"
+      ],
+      "Still waiting?": [
+        "ยังรออยู่ใช่ไหม"
+      ],
+      "Touch your security key to continue.": [
+        "แตะคีย์ความปลอดภัยเพื่อดำเนินการต่อ"
       ]
     },
     "fido2: Label": {
@@ -1019,6 +1040,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "แอป ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1026,7 +1050,7 @@
         "อีเมล"
       ],
       "Manual": [
-        "คู่มือการใช้"
+        "ด้วยตนเอง"
       ],
       "No verification method available": [
         "ไม่พบวิธีการยืนยันตนที่ใช้งานได้"
@@ -1039,6 +1063,9 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "ผู้ช่วยการเขียน ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "ผู้ช่วยเขียน ${ LUMO_SHORT_APP_NAME }"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "หมายเลขโทรศัพท์หนึ่งหมายเลขสามารถใช้ยืนยันบัญชี ${ BRAND_NAME } ได้เพียงหนึ่งบัญชีเท่านั้น"
       ],
@@ -1046,7 +1073,7 @@
         "ก่อนขอรหัสยืนยันใหม่ โปรดตรวจสอบโฟลเดอร์สแปมของคุณและตรวจสอบว่า ${ strong } เป็นที่อยู่ที่ถูกต้อง"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
-        "โปรดคลิก \"ส่งคำร้องขอรหัสใหม่\" เพื่อรับรหัสยืนยันตัวตนใหม่ที่ได้ส่งไปที่ ${ strong } หากหมายเลขโทรศัพท์นี้ไม่ถูกต้อง สามารถเปลี่ยนได้โดยคลิกที่ \"แก้ไข\""
+        "คลิก \"ขอรหัสใหม่\" เพื่อให้ส่งรหัสยืนยันใหม่ไปยัง ${ strong } หากหมายเลขโทรศัพท์นี้ไม่ถูกต้อง คลิก \"แก้ไข\" เพื่อแก้ไขให้ถูกต้อง"
       ],
       "Country code": [
         "รหัสประเทศ"
@@ -1064,10 +1091,10 @@
         "ป้อนรหัส"
       ],
       "Enter the code from your authenticator app": [
-        "ป้อนรหัสจากแอปยืนยันตัวตนของคุณ"
+        "ป้อนรหัสจากแอปยืนยันตัวตน"
       ],
       "Enter the verification code that was sent to ${ destinationText }.": [
-        "โปรดป้อนโค๊ดยืนยันตัวตนที่ได้ส่งไปให้คุณที่ ${ destinationText }"
+        "โปรดป้อนรหัสยืนยันที่ได้ส่งไปที่ ${ destinationText }"
       ],
       "Enter verification code. Digit ${ digit }.": [
         "ป้อนรหัสยืนยัน หลักที่ ${ digit }"
@@ -1088,7 +1115,10 @@
         "หากเชื่อว่ามีข้อผิดพลาด โปรด ${ contactLink }"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "หากไม่พบอีเมลเพื่อการยืนยันตัวตนในกล่องขาเข้าของคุณ โปรดดูที่แฟ้มสแปม"
+        "หากไม่พบอีเมลในกล่องขาเข้า โปรดตรวจสอบโฟลเดอร์สแปม"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "หากไม่สามารถเข้าถึงแอปยืนยันตัวตนได้ สามารถใช้รหัสกู้คืนสำรอง 1 ใน 16 รายการที่ให้ไว้เมื่อตั้งค่าการยืนยันตัวตนผ่านสองขั้นตอน ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "การเชื่อมต่ออินเทอร์เน็ตขาดหาย"
@@ -1109,19 +1139,22 @@
         "เซสชันหมดเวลา"
       ],
       "To fight spam and abuse, please verify you are human.": [
-        "เพื่อป้องกันการโจมตีจากสแปมและการละเมิด โปรดยืนยันว่าคุณไม่ใช่หุ่นยนต์"
+        "เพื่อต่อสู้กับสแปมและการละเมิด โปรดยืนยันว่าคุณเป็นมนุษย์"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "เพื่อช่วยรักษาบัญชีให้ปลอดภัย โปรดยืนยันว่าเป็นคุณจริงก่อนดำเนินการต่อ"
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "สามารถอัปเกรดเป็นแผนแบบชำระเงินเพื่อลบข้อจำกัดออกได้"
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
-        "มีแผนที่ออกแบบมาโดยเฉพาะสำหรับผู้ใช้ที่ต้องการที่อยู่อีเมลมากกว่าหนึ่งที่อยู่"
+        "มีแผนที่ออกแบบมาโดยเฉพาะสำหรับผู้ใช้อย่างคุณที่ต้องการที่อยู่อีเมลมากกว่าหนึ่งที่อยู่"
       ],
       "We'll send a new verification code to ${ strong }": [
         "เราจะส่งรหัสยืนยันใหม่ไปยัง ${ strong }"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
-        "คุณต้องการรับรหัสยืนยันตัวตนใหม่หรือใช้วิธีการยืนยันตัวตนอื่น หรือไม่?"
+        "คุณต้องการรับรหัสยืนยันใหม่หรือใช้วิธีการยืนยันอื่นหรือไม่?"
       ],
       "Would you like to receive a new verification code?": [
         "คุณต้องการรับรหัสยืนยันใหม่หรือไม่?"
@@ -1130,7 +1163,7 @@
         "สามารถกลับไปที่แอปพลิเคชั่นเพื่อดำเนินการต่อได้"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "บัญชี ${ BRAND_NAME } ถูกระงับชั่วคราว หลังจาก 28 วัน อีเมลจะไม่ถูกส่งไปยังกล่องขาเข้าอีก ลิงก์แชร์ไดรฟ์จะถูกบล็อก และจะไม่สามารถอัปโหลดไฟล์ใหม่ได้ เพื่อให้กลับมาใช้งานได้ตามปกติ โปรดชำระใบแจ้งหนี้เกินกำหนดการชำระค่าบริการ"
+        "บัญชี ${ BRAND_NAME } ถูกระงับอยู่ในขณะนี้ หลังจาก 28 วัน อีเมลจะไม่ถูกส่งไปยังกล่องขาเข้าอีก ลิงก์แชร์ไดรฟ์จะถูกบล็อก และจะไม่สามารถอัปโหลดไฟล์ใหม่ได้ เพื่อให้กลับมาใช้งานได้ตามปกติ โปรดชำระใบแจ้งหนี้เกินกำหนดการชำระค่าบริการ"
       ],
       "Your email will only be used for this one-time verification.": [
         "จะมีการใช้อีเมลของคุณในการยืนยันตัวตนเพียงหนึ่งครั้งเท่านั้น"
@@ -1140,6 +1173,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "รหัสผ่านบัญชี ${ BRAND_NAME }"
+      ],
       "Authenticator app": [
         "แอปยืนยันตัวตน"
       ],
@@ -1158,11 +1194,14 @@
       "Reveal password": [
         "เปิดเผยรหัสผ่าน"
       ],
+      "Scrollable content": [
+        "เนื้อหาที่เลื่อนได้"
+      ],
       "Verification code": [
         "รหัสยืนยัน"
       ],
       "Your password (admin)": [
-        "รหัสผ่านของคุณ (สำหรับผู้บริหารบัญชี หรือ admin)"
+        "รหัสผ่านของคุณ (ผู้ดูแลระบบ)"
       ],
       "Your password (trusted contact)": [
         "รหัสผ่านของคุณ (ผู้ติดต่อที่เชื่อถือได้)"
@@ -1184,7 +1223,7 @@
     },
     "new_plans": {
       "Keep your inbox organized with folders": [
-        "จัดระเบียบกล่องขาเข้าของคุณด้วยโฟลเดอร์"
+        "จัดระเบียบกล่องขาเข้าด้วยโฟลเดอร์"
       ]
     },
     "new_plans: Action": {
@@ -1196,29 +1235,32 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "ผู้ช่วยด้านการเขียน ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "ผู้ช่วยเขียน ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ n } custom email domain": [
-        "${ n }คัสตอมอีเมลโดเมน"
+        "${ n } โดเมนอีเมลที่กำหนดเอง"
       ],
       "${ n } email address": [
-        "${ n }ที่อยู่อีเมล"
+        "${ n } ที่อยู่อีเมล/นามแฝง"
       ],
       "${ n } email address per user": [
-        "${ n }ที่อยู่อีเมลต่อบุคคล"
+        "${ n } ที่อยู่อีเมลต่อผู้ใช้"
       ],
       "${ n } filter": [
-        "${ n }ตัวกรอง"
+        "${ n } ตัวกรอง"
       ],
       "${ n } folder": [
-        "${ n }โฟลเดอร์"
+        "${ n } โฟลเดอร์"
       ],
       "${ n } folder and label": [
-        "${ n }โฟลเดอร์และป้ายกำกับ"
+        "${ n } โฟลเดอร์และป้ายกำกับ"
       ],
       "${ n } label": [
-        "${ n }ป้ายกำกับ"
+        "${ n } ป้ายกำกับ"
       ],
       "${ n } message per day": [
-        "${ n }ข้อความต่อวัน"
+        "${ n } ข้อความต่อวัน"
       ],
       "${ options }-day file version history": [
         "ประวัติเวอร์ชันไฟล์ ${ options } วัน"
@@ -1302,13 +1344,13 @@
         "ตัวช่วยนำเข้า Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "ฝ่ายสนับสนุนโปรแกรมอีเมล (ผ่าน IMAP/SMTP)"
+        "รองรับโปรแกรมอีเมล (ผ่าน IMAP/SMTP)"
       ],
       "Email groups": [
         "กลุ่มอีเมล"
       ],
       "Encrypted contact details": [
-        "เข้ารหัสรายละเอียดของชื่อติดต่อแล้ว"
+        "รายละเอียดผู้ติดต่อที่เข้ารหัส"
       ],
       "End-to-end encryption": [
         "การเข้ารหัสลับจากต้นทางถึงปลายทาง"
@@ -1332,7 +1374,7 @@
         "การสำรองข้อมูลรูปภาพส่วนตัว"
       ],
       "Proofread and refine your emails": [
-        "พิสูจน์อักษรและขัดเกลาอีเมลของคุณ"
+        "พิสูจน์อักษรและขัดเกลาอีเมล"
       ],
       "Quickly craft replies": [
         "สร้างคำตอบกลับอย่างรวดเร็ว"
@@ -1391,15 +1433,21 @@
         "สร้างที่อยู่อีเมลหลายรายการสำหรับตัวตนออนไลน์ของคุณ เช่น JohnShopper@${ domain } สำหรับบัญชีช้อปปิ้ง, JohnNews@${ domain2 } สำหรับการสมัครรับข่าวสาร"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
-        "พื้นที่จัดเก็บถูกแชร์ระหว่าง ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } และ ${ DRIVE_APP_NAME }"
+        "พื้นที่จัดเก็บใช้ร่วมกันระหว่าง ${ MAIL_APP_NAME } ${ CALENDAR_APP_NAME } และ ${ DRIVE_APP_NAME }"
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: สร้าง แก้ไข และทำงานร่วมกันในเอกสารที่เข้ารหัสลับจากต้นทางถึงปลายทาง"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: ปกป้องไฟล์ของคุณด้วยพื้นที่จัดเก็บคลาวด์ที่เข้ารหัส รวมถึงการซิงค์อัตโนมัติ การแชร์ไฟล์ที่เข้ารหัส และอื่นๆ"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: ปกป้องอีเมลของคุณด้วยการเข้ารหัสลับจากต้นทางถึงปลายทาง รวมการรองรับโดเมนอีเมลแบบกำหนดเอง ที่อยู่อีเมล 15 รายการ นามแฝง hide-my-email ไม่จำกัด และอื่นๆ"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: สร้าง แก้ไข และทำงานร่วมกันในแผ่นงานที่เข้ารหัสลับจากต้นทางถึงปลายทาง"
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "เข้าถึง ${ MAIL_APP_NAME } และ ${ CALENDAR_APP_NAME } ได้อย่างสะดวกสบายจากเดสก์ท็อป"
@@ -1423,7 +1471,7 @@
         "เลือกเวลากำหนดเองเพื่อรับการแจ้งเตือนเกี่ยวกับอีเมลหรือให้ข้อความส่งถึง"
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "สร้างที่อยู่อีเมลหลายรายการสำหรับข้อมูลระบุตัวตนออนไลน์ของคุณ เช่น JohnShopper@${ domain } สำหรับบัญชีช้อปปิ้ง, JohnNews@${ domain } สำหรับการสมัครสมาชิกข่าวสาร"
+        "สร้างที่อยู่อีเมลหลายรายการสำหรับข้อมูลระบุตัวตนออนไลน์ของคุณ เช่น JohnShopper@${ domain } สำหรับบัญชีช้อปปิ้ง และ JohnNews@${ domain } สำหรับการสมัครสมาชิกข่าวสาร"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "สร้างที่อยู่อีเมล/นามแฝงได้สูงสุด ${ n } รายการเพื่อมอบหมายให้สมาชิกในครอบครัว ใช้สำหรับข้อมูลระบุตัวตนออนไลน์ เช่น JohnShopper@${ domain } สำหรับบัญชีช้อปปิ้ง"
@@ -1435,10 +1483,10 @@
         "ช่วยให้มั่นใจได้ว่าคุณจะได้รับอีเมลทั้งหมดที่ส่งไปยังโดเมนของคุณ แม้ว่าที่อยู่อีเมลจะไม่มีอยู่จริง ไม่มีอยู่อีกต่อไป หรือสะกดผิดก็ตาม"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "ฝ่ายสนับสนุน IMAP จำกัดเฉพาะการใช้งานแอปเดสก์ท็อป (เช่น Outlook, Apple Mail, Thunderbird) ผ่าน ${ MAIL_APP_NAME } Bridge ปัจจุบันยังไม่รองรับการรวม IMAP บนคลาวด์"
+        "การรองรับ IMAP จำกัดเฉพาะการใช้แอปเดสก์ท็อป เช่น Outlook Apple Mail และ Thunderbird ผ่าน ${ MAIL_APP_NAME } Bridge ปัจจุบันยังไม่รองรับการรวม IMAP บนคลาวด์"
       ],
       "Labels are simple tags you can add to messages to make them easier to find or to apply filters to": [
-        "ป้ายกำกับคือแท็กง่ายๆ ที่คุณสามารถเพิ่มลงในข้อความเพื่อให้ค้นหาได้ง่ายขึ้นหรือเพื่อนำไปใช้กับตัวกรอง"
+        "ป้ายกำกับคือแท็กง่ายๆ ที่สามารถเพิ่มลงในข้อความเพื่อให้ค้นหาได้ง่ายขึ้นหรือเพื่อนำตัวกรองไปใช้กับข้อความเหล่านั้น"
       ],
       "Personalize your email signature with logos, images, social media icons, links to your contact details, and more": [
         "ปรับแต่งลายเซ็นอีเมลของคุณด้วยโลโก้ รูปภาพ ไอคอนโซเชียลมีเดีย ลิงก์ไปยังรายละเอียดผู้ติดต่อ และอื่นๆ"
@@ -1450,7 +1498,7 @@
         "ตั้งค่าข้อความไม่อยู่ที่ออฟฟิศได้อย่างรวดเร็ว"
       ],
       "Quickly transfer your emails, calendars or contacts from any provider": [
-        "โอนย้ายอีเมล ปฏิทิน หรือรายชื่อผู้ติดต่อจากผู้ให้บริการรายใดก็ได้รวดเร็วทันใจ"
+        "โอนย้ายอีเมล ปฏิทิน หรือรายชื่อผู้ติดต่อจากผู้ให้บริการรายใดก็ได้อย่างรวดเร็ว"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "ปกป้องไฟล์ด้วยพื้นที่จัดเก็บข้อมูลบนคลาวด์ที่เข้ารหัส รวมถึงการซิงค์อัตโนมัติ การแชร์ไฟล์ที่เข้ารหัส และอื่นๆ"
@@ -1465,19 +1513,19 @@
         "ตั้งค่าตัวกรองเพื่อตอบกลับ จัดเรียง และ/หรือติดป้ายกำกับอีเมลของคุณโดยอัตโนมัติ"
       ],
       "Share your files or folders with anyone by using secure, shareable links": [
-        "แชร์ไฟล์หรือโฟลเดอร์ของคุณกับใครก็ได้โดยใช้ลิงก์ที่ปลอดภัยและแชร์ได้"
+        "แชร์ไฟล์หรือโฟลเดอร์กับใครก็ได้โดยใช้ลิงก์ที่ปลอดภัยและแชร์ได้"
       ],
       "SMTP allows 3rd-party services or devices to send email through ${ MAIL_APP_NAME }.": [
         "SMTP อนุญาตให้บริการหรืออุปกรณ์ของบุคคลที่ 3 ส่งอีเมลผ่าน ${ MAIL_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "พื้นที่จัดเก็บจะถูกแชร์ใน ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } และ ${ PASS_APP_NAME }"
+        "พื้นที่จัดเก็บใช้ร่วมกันระหว่าง ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } และ ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
-        "พื้นที่จัดเก็บถูกแชร์ระหว่าง ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } และ ${ DRIVE_APP_NAME } ผู้ดูแลระบบสามารถจัดสรรพื้นที่จัดเก็บในปริมาณที่แตกต่างกันให้กับผู้ใช้ในองค์กรได้"
+        "พื้นที่จัดเก็บแชร์ร่วมกันระหว่าง ${ MAIL_APP_NAME } ${ CALENDAR_APP_NAME } และ ${ DRIVE_APP_NAME } ผู้ดูแลระบบสามารถจัดสรรพื้นที่จัดเก็บในปริมาณที่แตกต่างกันให้กับผู้ใช้ในองค์กรได้"
       ],
       "Storage space is shared between users across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "พื้นที่จัดเก็บจะถูกแชร์ระหว่างผู้ใช้ใน ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } และ ${ PASS_APP_NAME }"
+        "พื้นที่จัดเก็บใช้ร่วมกันระหว่างผู้ใช้ใน ${ MAIL_APP_NAME } ${ CALENDAR_APP_NAME } ${ DRIVE_APP_NAME } และ ${ PASS_APP_NAME }"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "ใช้ที่อยู่โดเมนอีเมลที่กำหนดเองของคุณ เช่น you@yourname.com"
@@ -1488,7 +1536,7 @@
     },
     "new_plans: Upsell attribute": {
       "Boost your storage space to ${ bundleStorage } per user": [
-        "เพิ่มพื้นที่จัดเก็บข้อมูลของคุณเป็น ${ bundleStorage } ต่อผู้ใช้"
+        "เพิ่มพื้นที่จัดเก็บเป็น ${ bundleStorage } ต่อผู้ใช้"
       ],
       "Support for ${ n } custom email domain": [
         "รองรับโดเมนอีเมลที่กำหนดเอง ${ n } โดเมน"
@@ -1509,7 +1557,7 @@
         "เข้าสู่ระบบ"
       ],
       "Sign in to your organization": [
-        "ลงชื่อเข้าใช้องค์กร"
+        "เข้าสู่ระบบองค์กร"
       ],
       "You'll be redirected to your third-party SSO provider.": [
         "คุณจะถูกเปลี่ยนเส้นทางไปยังผู้ให้บริการ SSO บุคคลที่สามของคุณ"
@@ -1546,6 +1594,9 @@
       "Account temporarily locked": [
         "บัญชีถูกล็อกชั่วคราว"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Human verification": [
         "ยืนยันตัวตนว่าไม่ใช่หุ่นยนต์"
       ],
@@ -1564,7 +1615,7 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "รหัสต้องมีอักขระอย่างน้อย ${ MIN_PASSWORD_LENGTH } อักษร"
+        "รหัสผ่านต้องมีอย่างน้อย ${ MIN_PASSWORD_LENGTH } อักขระ"
       ],
       "Try a shorter username (${ n } character max)": [
         "ลองใช้ชื่อผู้ใช้ที่สั้นกว่านี้ (สูงสุด ${ n } อักขระ)"
