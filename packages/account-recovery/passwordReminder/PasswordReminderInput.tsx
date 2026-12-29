@@ -1,6 +1,6 @@
 import { type Ref, forwardRef } from 'react';
 
-import PasswordInputTwo, { type PasswordInputTwoProps } from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo, type PasswordInputTwoProps } from '@proton/atoms/PasswordInput/PasswordInput';
 
 interface Props extends Omit<PasswordInputTwoProps, ''> {}
 

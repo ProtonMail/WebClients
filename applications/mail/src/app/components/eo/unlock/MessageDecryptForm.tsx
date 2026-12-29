@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
 interface Props {

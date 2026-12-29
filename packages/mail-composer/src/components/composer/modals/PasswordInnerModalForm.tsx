@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import Copy from '@proton/components/components/button/Copy';
 import Info from '@proton/components/components/link/Info';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import { minLengthValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import generateUID from '@proton/utils/generateUID';
 

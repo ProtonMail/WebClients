@@ -11,7 +11,7 @@ import type { FieldProps } from 'formik';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldOwnProps } from '@proton/atoms/InputField/InputField';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import type { PolymorphicPropsWithoutRef } from '@proton/react-polymorphic-types';
 
 import { useFieldControl } from '../../../hooks/useFieldControl';

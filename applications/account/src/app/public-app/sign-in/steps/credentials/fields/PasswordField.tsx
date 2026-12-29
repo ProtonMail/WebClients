@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 
 export const PasswordField = ({
     label,

@@ -4,8 +4,8 @@ import { useMemo, useState } from 'react';
 import { c } from 'ttag';
 
 import { WasmWallet } from '@proton/andromeda';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import useLoading from '@proton/hooks/useLoading';
 import { useWalletDispatch } from '@proton/wallet/store/hooks/app';
 import { setWalletPassphrase } from '@proton/wallet/store/slices';

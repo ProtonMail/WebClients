@@ -6,7 +6,7 @@ import { reactivateKeysByPasswordThunk } from '@proton/account/addressKeys/react
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';

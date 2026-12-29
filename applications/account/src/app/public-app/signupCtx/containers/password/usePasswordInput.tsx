@@ -3,8 +3,8 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import PasswordStrengthIndicator from '@proton/components/components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
 import { getMinPasswordLengthMessage } from '@proton/shared/lib/helpers/formValidators';
 import clsx from '@proton/utils/clsx';
 

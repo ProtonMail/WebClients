@@ -12,6 +12,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { lockSensitiveSettings, unlockPasswordChanges } from '@proton/shared/lib/api/user';
@@ -37,7 +38,6 @@ import { usePasswordPolicyValidation } from '../../components/passwordPolicy/use
 import PasswordStrengthIndicator, {
     useLoadPasswordStrengthIndicatorWasm,
 } from '../../components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import PasswordInputTwo from '../../components/v2/input/PasswordInput';
 import useBeforeUnload from '../../hooks/useBeforeUnload';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import GenericError from '../error/GenericError';
