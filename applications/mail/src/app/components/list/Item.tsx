@@ -240,8 +240,18 @@ const Item = ({
         <div
             className="item-container-wrapper relative"
             data-shortcut-target="item-container-wrapper"
-            onMouseEnter={() => setHovered(true)}
-            // After a reload with the cursor already over the row, no mouseenter fires: the first move mounts the buttons
+            // When a row is removed under the cursor, Firefox can send mouseover without a React mouseenter.
+            // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events -- Keyboard actions are available through the toolbar and shortcuts.
+            onMouseOver={
+                hovered
+                    ? undefined
+                    : (event) => {
+                          if (event.currentTarget.contains(event.target as Node)) {
+                              setHovered(true);
+                          }
+                      }
+            }
+            // After a reload with the cursor already over the row, the first move mounts the buttons.
             onMouseMove={hovered ? undefined : () => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
         >
