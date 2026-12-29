@@ -7,7 +7,7 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import useLoading from '@proton/hooks/useLoading';

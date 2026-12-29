@@ -12,7 +12,7 @@ import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 

@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import {
     addIPCHostUpdateListener,
     getInboxDesktopInfo,
@@ -18,8 +19,6 @@ import { electronAppVersion } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useFlag } from '@proton/unleash/useFlag';
 import { semver } from '@proton/utils/semver';
-
-import Prompt from '../../../components/prompt/Prompt';
 
 interface DefaultAppPromptProps extends ModalProps {
     setDefault: () => void;

@@ -3,7 +3,7 @@ import type { JSX } from 'react';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 import { useBYOEMobile } from '../context/BYOEMobileProvider';

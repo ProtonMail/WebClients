@@ -4,7 +4,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { reportPhishing } from '@proton/shared/lib/api/reports';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';

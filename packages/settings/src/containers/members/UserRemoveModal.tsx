@@ -6,7 +6,7 @@ import { deleteMembers } from '@proton/account/members/actions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';

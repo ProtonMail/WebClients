@@ -13,9 +13,9 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState, useModalStateObject } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 

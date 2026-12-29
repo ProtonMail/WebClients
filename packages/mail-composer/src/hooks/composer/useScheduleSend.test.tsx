@@ -55,9 +55,9 @@ vi.mock('@proton/atoms/Modal/useModalState', () => ({
     ],
 }));
 
-vi.mock('@proton/components/components/prompt/Prompt', () => ({
+vi.mock('@proton/atoms/Prompt/Prompt', () => ({
     __esModule: true,
-    default: ({ children, ...props }: any) => <div data-testid={props['data-testid']}>{children}</div>,
+    Prompt: ({ children, ...props }: any) => <div data-testid={props['data-testid']}>{children}</div>,
 }));
 
 vi.mock('@proton/atoms/Button/Button', () => ({

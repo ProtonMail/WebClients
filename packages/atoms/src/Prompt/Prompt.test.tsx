@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { act, fireEvent, queryByTestId, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { Button } from '@proton/atoms/Button/Button';
 import type { ThemeColorUnion } from '@proton/colors/types';
 
-import Prompt from './Prompt';
+import { Button } from '../Button/Button';
+import { Prompt } from './Prompt';
 
 // Mocked so that the modal renders in the same container
 vi.mock('react-dom', async () => {

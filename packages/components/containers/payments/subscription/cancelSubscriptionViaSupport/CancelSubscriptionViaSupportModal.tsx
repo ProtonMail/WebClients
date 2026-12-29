@@ -15,6 +15,7 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { reportCancelPlan } from '@proton/shared/lib/api/reports';
@@ -22,7 +23,6 @@ import { getBrowser, getOS } from '@proton/shared/lib/helpers/browser';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import noop from '@proton/utils/noop';
 
-import Prompt from '../../../../components/prompt/Prompt';
 import { getClientName } from '../../../../helpers/report';
 import useErrorHandler from '../../../../hooks/useErrorHandler';
 

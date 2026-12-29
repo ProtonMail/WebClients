@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { Button, type ButtonProps } from '@proton/atoms/Button/Button';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 
 // `group`, `shape`, `size` and `color` let a ButtonGroup style it like its other buttons
 interface Props extends Pick<ButtonProps, 'group' | 'shape' | 'size' | 'color'> {

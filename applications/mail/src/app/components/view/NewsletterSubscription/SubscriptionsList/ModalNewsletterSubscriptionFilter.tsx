@@ -7,7 +7,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Label } from '@proton/atoms/Label/Label';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 
 import { useMailDispatch, useMailSelector } from '../../../../store/hooks';
 import {

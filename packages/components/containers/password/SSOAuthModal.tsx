@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { Prompt, type PromptProps } from '@proton/atoms/Prompt/Prompt';
 import { SCOPE_REAUTH_SSO, getInfo } from '@proton/shared/lib/api/auth';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 // eslint-disable-next-line proton/restricted-imports
@@ -16,7 +17,6 @@ import { getVpnAccountUrl } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import noop from '@proton/utils/noop';
 
-import Prompt, { type PromptProps } from '../../components/prompt/Prompt';
 import useErrorHandler from '../../hooks/useErrorHandler';
 import type { OwnAuthModalProps, SSOAuthModalResult } from './interface';
 

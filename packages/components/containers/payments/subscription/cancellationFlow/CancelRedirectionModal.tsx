@@ -3,6 +3,7 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useCancellationTelemetry, { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { PLANS } from '@proton/payments/core/constants';
 import { getRenewalTime } from '@proton/payments/core/subscription/helpers';
@@ -10,7 +11,6 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { dateLocale } from '@proton/shared/lib/i18n';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import Prompt from '../../../../components/prompt/Prompt';
 import useEventManager from '../../../../hooks/useEventManager';
 
 interface Props extends ModalProps {

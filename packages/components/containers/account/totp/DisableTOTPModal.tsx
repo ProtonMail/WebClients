@@ -6,13 +6,13 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disableTotp } from '@proton/shared/lib/api/settings';
 import { getHasFIDO2SettingEnabled } from '@proton/shared/lib/settings/twoFactor';
 
-import Prompt from '../../../components/prompt/Prompt';
 import AuthModal from '../../password/AuthModal';
 import { getSecurityKeySigningWarning } from './getSecurityKeySigningWarning';
 

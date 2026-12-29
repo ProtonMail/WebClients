@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { getCalendarsLimitReachedText } from '@proton/calendar/calendarLimits';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';

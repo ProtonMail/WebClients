@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonGroup } from '@proton/atoms/ButtonGroup/ButtonGroup';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
@@ -16,7 +17,6 @@ import {
     type GroupMembership,
 } from '@proton/shared/lib/interfaces/GroupMember';
 
-import Prompt from '../../../components/prompt/Prompt';
 import useGroupActions from './useGroupActions';
 
 // Colours the icon and the loader, which both follow the button text colour, in every button state

@@ -3,9 +3,9 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { MAX_BOOKING_PAGES } from '@proton/calendar/bookings/eligibility';
 import { useInternalBooking } from '@proton/calendar/bookings/store/hooks';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 

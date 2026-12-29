@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import ConfirmActionModal from './ConfirmActionModal';
+import { ConfirmActionModal } from './ConfirmActionModal';
 
 const renderModal = () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);

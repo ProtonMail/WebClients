@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import type { useConfirmActionModal } from '@proton/atoms/ConfirmActionModal/ConfirmActionModal';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import QuickSettingsButton from '@proton/components/components/drawer/views/quickSettings/QuickSettingsButton';
 
 import { useEncryptedSearchLibrary } from '../../EncryptedSearchLibraryProvider';

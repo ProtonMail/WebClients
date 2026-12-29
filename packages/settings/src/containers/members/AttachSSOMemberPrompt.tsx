@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { PromptProps } from '@proton/components/components/prompt/Prompt';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { shouldDisplayEmailNextToName } from '@proton/shared/lib/helpers/email';
 import type { Member } from '@proton/shared/lib/interfaces/Member';

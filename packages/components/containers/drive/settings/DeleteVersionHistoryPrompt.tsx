@@ -6,8 +6,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
-
-import Prompt from '../../../components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 
 interface Props {
     message: ReactNode;
