@@ -29,17 +29,17 @@ const renderAt = (url: string, pathPrefix?: string) => {
 
 describe('CheckoutLinkRedirect', () => {
     it('moves the plan from the path into the query and keeps the other params', () => {
-        const location = renderAt('/checkout/bundle2022?cycle=12&coupon=BF2026BUNDLE&currency=USD');
+        const location = renderAt('/checkout/bundle2022?cycle=12&coupon=TEST_BUNDLE_DISCOUNT&currency=USD');
 
-        expect(location).toBe('/dashboard?cycle=12&coupon=BF2026BUNDLE&currency=USD&plan=bundle2022');
+        expect(location).toBe('/dashboard?cycle=12&coupon=TEST_BUNDLE_DISCOUNT&currency=USD&plan=bundle2022');
     });
 
     it('produces a query that the subscription link parser reads like the old format', () => {
-        const location = renderAt('/checkout/bundle2022?cycle=12&coupon=BF2026BUNDLE&currency=USD');
+        const location = renderAt('/checkout/bundle2022?cycle=12&coupon=TEST_BUNDLE_DISCOUNT&currency=USD');
         const search = location?.slice(location.indexOf('?')) ?? '';
 
         expect(extractSubscriptionSearchParams(search)).toEqual(
-            extractSubscriptionSearchParams('?plan=bundle2022&cycle=12&coupon=BF2026BUNDLE&currency=USD')
+            extractSubscriptionSearchParams('?plan=bundle2022&cycle=12&coupon=TEST_BUNDLE_DISCOUNT&currency=USD')
         );
     });
 
