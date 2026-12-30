@@ -1379,7 +1379,7 @@
         "Não mostrar novamente"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "regredir para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "mudar para o plano inferior ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Next contact": [
         "Contacto seguinte"
@@ -1978,7 +1978,7 @@
         "Proteção avançada de conta"
       ],
       "Cancel and downgrade": [
-        "Cancelar e regredir"
+        "Cancelar e mudar para um plano inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Armazenamento na nuvem e partilha de ficheiros grandes"
@@ -4271,7 +4271,7 @@
         "Não tem acesso a este item"
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect second password. Please try again.": [
         "A segunda palavra-passe não é correta. Tente novamente."
@@ -5914,7 +5914,7 @@
         "Não está a ver nada? Lembre-se de desativar os bloqueadores de pop-ups."
       ],
       "Downgrade": [
-        "Regredir"
+        "Mudar para um plano inferior"
       ],
       "Downgrading will terminate any connections to paid ${ VPN_APP_NAME } servers.": [
         "A regressão terminará todas as ligações a servidores pagos do ${ VPN_APP_NAME }."
@@ -7097,7 +7097,7 @@
         "Está prestes a abrir o seu navegador predefinido e a visitar:"
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para regredir."
+        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para mudar para um plano inferior."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Também pode combinar calendários importados com calendários existentes de ${ BRAND_NAME }."
@@ -12944,7 +12944,7 @@
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao regredir, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
+        "Ao mudar para um plano inferior, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
       ],
       "contact your administrator": [
         "contacte o seu administrador"
@@ -13424,7 +13424,7 @@
         "Manter o pagamento automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender regredir ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos regredir automaticamente a sua conta, o que implicará a perda de muitas funcionalidades."
+        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender mudar para um plano inferior ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos mudar automaticamente a sua conta para um plano inferior, o que implicará a perda de muitas funcionalidades."
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Não podemos alterar a sua subscrição automaticamente porque, se tiver ultrapassado a quota de armazenamento do plano gratuito ou se estiver a utilizar outras funcionalidades pagas, não podemos eliminar automaticamente ficheiros, e-mails ou outros dados por si. Se desativar o pagamento automático, lembre-se de pagar a sua próxima fatura de subscrição antes da data de vencimento para evitar a suspensão da conta."
@@ -13987,7 +13987,7 @@
         "Descartar alterações?"
       ],
       "Downgrade account": [
-        "Regredir a conta"
+        "Mudar a conta para um plano inferior"
       ],
       "Downgrade to ${ downgradedPlanName }?": [
         "Mudar para ${ downgradedPlanName }?"
@@ -16258,7 +16258,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar regressão"
+        "Confirmar a mudança para um plano inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Manter ${ passBusinessPlanTitle }"
@@ -16266,7 +16266,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Regredir para o ${ passBasicPlanTitle }"
+        "Mudar para o plano inferior ${ passBasicPlanTitle }"
       ]
     },
     "Payments.InfoBanner": {

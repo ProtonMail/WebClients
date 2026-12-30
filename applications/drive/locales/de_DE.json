@@ -4791,6 +4791,9 @@
       ],
       "That subdomain is taken. Choose a different one.": [
         "Diese Subdomain ist bereits vergeben. Wähle eine andere."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Diese ABN ist nicht für die GST registriert. Lass dieses Feld leer, um fortzufahren."
       ]
     },
     "error": {
@@ -5187,7 +5190,7 @@
         "Weitere Premium-Funktionen"
       ],
       "Unlimited hide-my-email aliases": [
-        "Unbegrenzte hide-my-email-Aliasse"
+        "Unbegrenzte hide-my-email-Aliase"
       ],
       "10+ premium features": [
         "Mehr als 10 Premium-Funktionen"
@@ -5498,7 +5501,7 @@
     },
     "Import calendar; import invitation": {
       "Imported invitations appear in ${ CALENDAR_APP_NAME } as simple events without organizer and participant details. To get event updates and see participants, ask organizers to invite you using your ${ BRAND_NAME } email address.": [
-        "Importierte Einladungen werden in ${ CALENDAR_APP_NAME } als einfache Termine ohne Details zu Organisator und Teilnehmenden angezeigt. Um Aktualisierungen von Terminen zu erhalten und die Teilnehmenden zu sehen, bitte die Organisatoren, dich über deine ${ BRAND_NAME }-E-Mail-Adresse einzuladen."
+        "Importierte Einladungen werden in ${ CALENDAR_APP_NAME } als einfache Termine ohne Details zu Organisator und Teilnehmern angezeigt. Um Aktualisierungen von Terminen zu erhalten und die Teilnehmer zu sehen, bitte die Organisatoren, dich über deine ${ BRAND_NAME }-E-Mail-Adresse einzuladen."
       ],
       "This file contains an event invitation:": [
         "Diese Datei enthält eine Termineinladung:",
@@ -8528,7 +8531,7 @@
         "Diese Vorschau kann die DTS-Audiospur nicht wiedergeben. Lade das Video herunter, um es in einem kompatiblen Player mit Ton abzuspielen."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email-Aliassen und Darknet-Warnmeldungen, falls deine Daten je nach außen gelangen."
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email-Aliasen und Darknet-Warnmeldungen, falls deine Daten je nach außen gelangen."
       ],
       "Can't move to another location": [
         "Kann nicht an einen anderen Standort verschoben werden"
@@ -8537,7 +8540,7 @@
         "Berechtigungen des Ordners konnten nicht überprüft werden"
       ],
       "Hide-my-email aliases and dark-web alerts": [
-        "Hide-my-email-Aliasse und Darknet-Warnmeldungen"
+        "Hide-my-email-Aliase und Darknet-Warnmeldungen"
       ],
       "No folders here": [
         "Keine Ordner hier"
@@ -10376,7 +10379,7 @@
       ],
       "${ n } email address": [
         "${ n } E-Mail-Adresse",
-        "${ n } E-Mail-Adressen/Aliasse"
+        "${ n } E-Mail-Adressen/Aliase"
       ],
       "${ n } email address per user": [
         "${ n } E-Mail-Adresse pro Benutzer",
@@ -10396,7 +10399,7 @@
       ],
       "${ n } hide-my-email alias": [
         "${ n } hide-my-email-Alias",
-        "${ n } hide-my-email-Aliasse"
+        "${ n } hide-my-email-Aliase"
       ],
       "${ n } label": [
         "${ n } Kategorie",
@@ -10454,7 +10457,7 @@
         "1 Benutzer"
       ],
       "10 email addresses/aliases": [
-        "10 E-Mail-Adressen/Aliasse"
+        "10 E-Mail-Adressen/Aliase"
       ],
       "10 more premium features": [
         "10 weitere Premium-Funktionen"
@@ -10734,7 +10737,7 @@
         "Unbegrenzte Geräte"
       ],
       "Unlimited devices and aliases": [
-        "Unbegrenzt viele Geräte und Aliasse"
+        "Unbegrenzt viele Geräte und Aliase"
       ],
       "Unlimited filters": [
         "Unbegrenzte Anzahl von Filtern"
@@ -10802,7 +10805,7 @@
         "Tresor mit bis zu ${ n } Personen teilen"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
-        "Wir scannen das Dark Web, um zu überprüfen, ob deine ${ BRAND_NAME }-Adressen oder Aliasse veröffentlicht wurden, und benachrichtigen dich sofort, wenn wir etwas finden."
+        "Wir scannen das Dark Web, um zu überprüfen, ob deine ${ BRAND_NAME }-Adressen oder Aliase veröffentlicht wurden, und benachrichtigen dich sofort, wenn wir etwas finden."
       ],
       "Data retention policies": [
         "Aufbewahrungsrichtlinien für Daten"
@@ -11046,7 +11049,7 @@
         "Erstelle bis zu ${ n } Kalender oder füge Kalender von Freunden, Familie, Kollegen und Organisationen hinzu"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliasse, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z. B. MaxEinkauf@${ domain } für Einkaufskonten."
+        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliase, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z. B. MaxEinkauf@${ domain } für Einkaufskonten."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
         "Eigene Domains für Aliase, zusätzliche Postfächer, Versenden von E-Mails über Aliase und mehr"
@@ -11136,7 +11139,7 @@
         "Schütze deine Familie vor schädlichen Websites und greife auf unsere Hochgeschwindigkeits-VPN-Server zu, um deine Lieblingsinhalte zu streamen."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "Schütze deine echte E-Mail-Adresse davor, offengelegt oder geleakt zu werden, indem du E-Mail-Aliasse (eine zufällig generierte E-Mail-Adresse, die E-Mails direkt an deinen Posteingang weiterleitet) verwendest."
+        "Schütze deine echte E-Mail-Adresse davor, offengelegt oder geleakt zu werden, indem du E-Mail-Aliase (eine zufällig generierte E-Mail-Adresse, die E-Mails direkt an deinen Posteingang weiterleitet) verwendest."
       ],
       "Provides the highest level of account security protection and specialist support": [
         "Bietet ein Höchstmaß an Kontosicherheit und Support durch Experten."
@@ -11243,7 +11246,7 @@
         "Erhöhe deinen Speicherplatz auf insgesamt ${ bundleStorage }."
       ],
       "Browser extension": [
-        "Browser-Erweiterung"
+        "Browsererweiterung"
       ],
       "Censorship circumvention": [
         "Zensurumgehung"
@@ -13657,7 +13660,7 @@
         "Alle unsere Premium-Services mit ihren höchsten Limits: 100 E-Mail-Adressen, Unterstützung für 10 eigene Domains, unbegrenzte Hide-my-email-Aliasse, Kalenderfreigabe, verschlüsselter Cloud-Speicher und Dateifreigabe, und vieles mehr."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
-        "Beinhaltet Unterstützung für 3 eigene E-Mail-Domains, 15 E-Mail-Adressen, unbegrenzte Hide-my-email-Aliasse, Kalenderfreigabe und mehr."
+        "Beinhaltet Unterstützung für 3 eigene E-Mail-Domains, 15 E-Mail-Adressen, unbegrenzte Hide-my-email-Aliase, Kalenderfreigabe und mehr."
       ],
       "Perfect for families or small teams, each can have their own inbox and aliases. Requires a custom domain.": [
         "Perfekt geeignet für Familien oder kleine Teams; jeder kann über seinen eigenen Posteingang und Aliase verfügen. Erfordert eine eigene Domain."
@@ -16877,7 +16880,7 @@
         "E-Mail-Adressen"
       ],
       "Hide-my-email aliases": [
-        "Hide-my-email-Aliasse"
+        "Hide-my-email-Aliase"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "Benannt nach den Crowdfunding-Unterstützern, die ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } im Jahr 2014 möglich gemacht haben. Alle Premium-Dienste von ${ BRAND_NAME } in einem Abonnement."

@@ -2382,7 +2382,7 @@
         "Foto"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ],
       "Time zone": [
         "Fus horari"
@@ -4791,6 +4791,9 @@
       ],
       "Could not download logs": [
         "No s'han pogut descarregar els registres"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Aquest ABN no està registrat per a l'impost sobre béns i serveis. Deixeu aquest camp buit per continuar."
       ]
     },
     "error": {
@@ -10641,7 +10644,7 @@
         "Gestió dels permisos i l'accés dels usuaris"
       ],
       "Multiple admin roles": [
-        "Varis càrrecs d'administrador"
+        "Varis rols d'administrador"
       ],
       "Online document editor": [
         "Editor de documents en línia"
@@ -16421,19 +16424,19 @@
     },
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Podreu assignar càrrecs un cop l'usuari hagi acceptat la invitació."
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per a utilitzar càrrecs d'administrador."
+        "Milloreu a un pla compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "No podeu canviar els vostres propis càrrecs. Demaneu a un altre administrador que ho faci."
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
       ],
       "This user gets administrator rights the next time they sign in.": [
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "No podeu canviar el càrrec d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
+        "No podeu canviar el rol d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ]
     },
     "Role": {

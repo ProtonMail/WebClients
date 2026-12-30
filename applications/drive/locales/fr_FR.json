@@ -3975,7 +3975,7 @@
         "Le code n'est pas valide."
       ],
       "Invalid coupon": [
-        "Le code cadeau n'est pas valide."
+        "Le code promo n'est pas valide."
       ],
       "Invalid email address": [
         "L'adresse e-mail n'est pas valide."
@@ -4782,6 +4782,9 @@
       ],
       "Could not download logs": [
         "Impossible de télécharger les journaux"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Cet ABN n'est pas enregistré pour la GST. Laissez ce champ vide pour continuer."
       ]
     },
     "error": {
@@ -6943,7 +6946,7 @@
         "Les versions précédentes ne sont pas enregistrées."
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes cadeau non expirés enregistrés sur votre compte."
+        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes promo non expirés enregistrés sur votre compte."
       ],
       "Primary": [
         "Principale"
@@ -14729,7 +14732,7 @@
         "Continuer l'importation partielle ?"
       ],
       "Coupon": [
-        "Code cadeau"
+        "Code promo"
       ],
       "Create a new file": [
         "Créer un nouveau fichier"

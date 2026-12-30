@@ -4778,6 +4778,9 @@
       ],
       "Could not download logs": [
         "Kunde inte ladda ner loggar"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Detta ABN är inte registrerat för GST. Lämna fältet tomt för att fortsätta."
       ]
     },
     "error": {
@@ -6660,7 +6663,7 @@
         "Länk kopierad till urklipp"
       ],
       "Link owner has the password": [
-        "Länkägaren har lösenordet"
+        "Länkägare har lösenordet"
       ],
       "Loading": [
         "Laddar"
@@ -6853,7 +6856,7 @@
         "PGP/Inline är endast kompatibelt med oformaterat textformat."
       ],
       "PGP/MIME automatically sends the message using the current composer mode.": [
-        "PGP/MIME skickar automatiskt meddelandet med det aktuella författarläget."
+        "PGP/MIME skickar automatiskt meddelandet med det aktuella redigeringsfönsterläget."
       ],
       "Photo is not saved to your library": [
         "Foto är inte sparat till ditt bibliotek"
@@ -8502,7 +8505,7 @@
         "Baserat på de senaste läsningarna, inklusive nedladdning och dekryptering."
       ],
       "Can't move to another location": [
-        "Det går inte att flytta till en annan plats"
+        "Kan inte flytta till annan plats"
       ],
       "Hide-my-email aliases and dark-web alerts": [
         "Hide-my-email-alias och darkweb-larm"
@@ -9742,7 +9745,7 @@
         "Betala den"
       ],
       "Cancel your import in settings": [
-        "Avbryt din import i inställningar"
+        "Avbryt din import i Inställningar"
       ],
       "Resume or cancel your import in settings": [
         "Återuppta eller avbryt din import i inställningar"
@@ -9800,7 +9803,7 @@
         "Ditt konto riskerar att tas bort. För att undvika dataförlust, be din admin att uppgradera. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "Lagringsutrymmet är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
+        "Ditt lagringsutrymme är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Din prenumeration har upphört. ${ cta } och för att undvika dataförlust."
@@ -10571,7 +10574,7 @@
         "Privat säkerhetskopiering av foton"
       ],
       "Proofread and refine your emails": [
-        "Korrekturläs och finjustera din e-post"
+        "Korrekturläs och finjustera dina e-postmeddelanden"
       ],
       "Quickly craft replies": [
         "Skapa svar snabbt"
@@ -15711,7 +15714,7 @@
         "Lägg till denna delade fil på din ${ DRIVE_APP_NAME } för enkel åtkomst senare."
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
-        "Automatisk indikerar att formatet i författaren används för att skicka till denna användare. Oformaterad text indikerar att meddelandet alltid kommer att konverteras till oformaterad text vid sändning."
+        "Automatisk indikerar att formatet i redigeringsfönstret används för att skicka till denna användare. Oformaterad text indikerar att meddelandet alltid kommer att konverteras till oformaterad text vid sändning."
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "Växla automatiskt mellan dina föredragna teman för dag och natt i synk med ditt systems dag- och nattlägen"
@@ -15999,7 +16002,7 @@
         "Vill du verkligen ta bort ${ count } kontakter permanent?"
       ],
       "Are you sure you want to permanently delete these contact groups?": [
-        "Vill du verkligen ta bort dessa kontaktgrupper permanent?"
+        "Är du säker på att du vill ta bort dessa kontaktgrupper permanent?"
       ],
       "Are you sure you want to permanently delete this contact group?": [
         "Är du säker på att du vill ta bort denna kontaktgrupp permanent?"

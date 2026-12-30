@@ -1439,7 +1439,7 @@
         "No mostrar esto de nuevo"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "degradar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "cambiar a un plan inferior (${ PLAN_NAMES[PLANS.PASS_BASIC] })"
       ],
       "No, it wasn't me": [
         "No, no fui yo"
@@ -2112,7 +2112,7 @@
         "Todas las funciones premium de ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar y degradar"
+        "Cancelar y cambiar a un plan inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Almacenamiento en la nube e intercambio de archivos grandes"
@@ -2233,7 +2233,7 @@
         "Acceso a búsqueda web"
       ],
       "Zero-access encryption": [
-        "Encriptación de acceso cero"
+        "Cifrado de acceso cero"
       ],
       "More daily chats": [
         "Más chats diarios"
@@ -3399,7 +3399,7 @@
         "Use arrastrar y soltar para clasificar la prioridad de combinación entre contactos. Desmarque los contactos que no quiere combinar."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use esta guía para que su organización se beneficie inmediatamente de la encriptación y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
+        "Use esta guía para que su organización se beneficie inmediatamente del cifrado y el ecosistema de privacidad de ${ BRAND_NAME }, líderes en la industria."
       ],
       "With contact groups, you can send emails to everyone in the group with one click.": [
         "Con los grupos de contactos, puede enviar correos electrónicos a todos los miembros del grupo con un clic."
@@ -4791,6 +4791,9 @@
       ],
       "Could not download logs": [
         "No se pudieron descargar los registros"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN no está registrado para GST. Deje este campo vacío para continuar."
       ]
     },
     "error": {
@@ -4836,7 +4839,7 @@
     },
     "Error importing contact": {
       "Encryption failed": [
-        "No se pudo encriptar"
+        "No se pudo cifrar"
       ],
       "Missing FN property": [
         "Falta la propiedad FN"
@@ -4885,7 +4888,7 @@
         "Elemento"
       ],
       "Encryption failed": [
-        "Error de encriptación"
+        "Error de cifrado"
       ],
       "Event": [
         "Evento"
@@ -5752,7 +5755,7 @@
         "Asistente de escritura ${ BRAND_NAME } Scribe"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
-        "La tecnología de encriptación de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
+        "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie puede acceder a la contraseña, ni siquiera nosotros."
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } requiere una dirección de ${ BRAND_NAME } para la sincronización segura de eventos y cifrado. ${ claimAddressButton }."
@@ -6314,7 +6317,7 @@
         "¿No aparece nada? No olvide desactivar los bloqueadores de elementos emergentes."
       ],
       "Downgrade": [
-        "Degradar"
+        "Cambiar a un plan inferior"
       ],
       "Downgrading will terminate any connections to paid ${ VPN_APP_NAME } servers.": [
         "Al darse de baja finalizará cualquier conexión a servidores de pago de ${ VPN_APP_NAME }."
@@ -6860,7 +6863,7 @@
         "Pausado"
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
-        "Los pagos están protegidos con encriptación TLS y las leyes de privacidad suizas."
+        "Los pagos están protegidos con cifrado TLS y las leyes de privacidad suizas."
       ],
       "Permanently delete all files in your locked drive": [
         "Eliminar permanentemente todos los archivos en su drive bloqueado"
@@ -7225,7 +7228,7 @@
         "El recuento de descargas incluye tanto las descargas reales como las veces que se previsualizan los archivos."
       ],
       "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
-        "Los datos cifrados son un poco más grandes debido a la sobrecarga de la encriptación y las firmas, que garantizan la seguridad de los datos."
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas, que garantizan la seguridad de los datos."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "La información expuesta fue filtrada desde un servicio de terceros. La información de su cuenta de ${ BRAND_NAME } permanece segura y cifrada. ${ learnMoreLink }"
@@ -7571,7 +7574,7 @@
         "Al trabajar de forma remota"
       ],
       "When you connect to VPN, it uses encryption technology to hide your IP address (a unique code assigned to your device).": [
-        "Cuando se conecta a una VPN, esta usa tecnología de encriptación para ocultar su dirección IP (un código único asignado a su dispositivo)."
+        "Cuando se conecta a una VPN, esta usa tecnología de cifrado para ocultar su dirección IP (un código único asignado a su dispositivo)."
       ],
       "When you remove ${ deviceName } as a synced device, all folders added to My Computers from this device will be permanently deleted from ${ DRIVE_APP_NAME }.": [
         "Cuando borre ${ deviceName } como dispositivo sincronizado, todas las carpetas añadidas a Mis computadoras desde este dispositivo se eliminarán permanentemente de ${ DRIVE_APP_NAME }."
@@ -7635,7 +7638,7 @@
         "Actualmente tiene la sesión iniciada como ${ username }."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder degradar el plan."
+        "Está usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimine o borre datos para poder cambiar a un plan inferior."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "También puede fusionar calendarios importados con calendarios existentes de ${ BRAND_NAME }."
@@ -11240,7 +11243,7 @@
         "Agregue más personalización con 15 direcciones de correo y soporte para 3 dominios de correo personalizados"
       ],
       "AES 256-bit VPN encryption": [
-        "Encriptación VPN AES 256-bit"
+        "Cifrado VPN AES 256-bit"
       ],
       "Auto-connect": [
         "Conexión automática"
@@ -12091,6 +12094,9 @@
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
         "**¿Cambió de parecer después de la prueba?** Cancele dentro de 30 días de su primer pago y le reembolsaremos el tiempo no usado."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "La prueba gratuita de ${ planTitle } termina el ${ boldEndDate }."
       ]
     },
     "Option": {
@@ -12685,12 +12691,12 @@
     },
     "PGP key encryption warning": {
       "Key cannot be used for encryption": [
-        "La clave no puede usarse para la encriptación"
+        "La clave no puede usarse para el cifrado"
       ]
     },
     "PGP Key info": {
       "${ emailAddress } has marked this key as compromised. This key cannot be used neither for encryption nor for signature verification.": [
-        "${ emailAddress } marcó esta clave como comprometida. Esta clave no puede usarse ni para la encriptación ni para verificar la firma."
+        "${ emailAddress } marcó esta clave como comprometida. Esta clave no puede usarse ni para el cifrado ni para verificar la firma."
       ],
       "${ emailAddress } has marked this key as obsolete. This key can only be used for signature verification.": [
         "${ emailAddress } marcó esta clave como obsoleta. Esta clave solo puede usarse para verificar la firma."
@@ -14234,7 +14240,7 @@
         "Mantener pago automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea degradar la suscripción o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que degrademos automáticamente la cuenta, lo que provocará la pérdida de muchas funciones."
+        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si desea cambiar la suscripción a un plan inferior o cambiarla, aún debe hacerlo por su cuenta antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que cambiemos automáticamente la cuenta a un plan inferior, lo que provocará la pérdida de muchas funciones."
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si quiere pasar a un plan inferior o cambiar la suscripción, debe hacerlo usted mismo antes del final del periodo de facturación. No podemos pasar automáticamente la cuenta a un plan inferior porque si supera la cuota de almacenamiento del plan gratuito o si usa otras funciones de pago, no podemos eliminar automáticamente archivos, correos electrónicos u otros datos por usted. Si desactiva el pago automático, recuerde pagar su próxima factura de suscripción antes de la fecha de vencimiento para evitar la suspensión de la cuenta."
@@ -14872,7 +14878,7 @@
         "¿Descartar cambios?"
       ],
       "Downgrade account": [
-        "Degradar cuenta"
+        "Cambiar la cuenta a un plan inferior"
       ],
       "Downgrade to ${ downgradedPlanName }?": [
         "¿Bajar a ${ downgradedPlanName }?"
@@ -15895,7 +15901,7 @@
         "Editar nombres de etiquetas"
       ],
       "Email encryption forces email signature to help authenticate your sent messages": [
-        "La encriptación de correo electrónico obliga a la firma de correo electrónico a ayudar a autenticar los mensajes enviados"
+        "El cifrado de correo electrónico obliga a la firma de correo electrónico a ayudar a autenticar los mensajes enviados"
       ],
       "Encrypted data": [
         "Datos cifrados"
@@ -16998,7 +17004,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar degradación"
+        "Confirmar cambio a un plan inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Seguir en ${ passBusinessPlanTitle }"
@@ -17006,7 +17012,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Degradar a ${ passBasicPlanTitle }"
+        "Cambiar a un plan inferior (${ passBasicPlanTitle })"
       ]
     },
     "Admin role name": {
@@ -17027,6 +17033,14 @@
       "${ itemCount } item": [
         "${ itemCount } elemento",
         "${ itemCount } elementos"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá iOS o iPadOS ${ nextMinimum } o posterior. Actualice su dispositivo o utilice otro. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá Safari ${ nextMinimum } o posterior. Actualice Safari o cambie a un navegador compatible. ${ learnMore }"
       ]
     }
   }
