@@ -8,7 +8,6 @@ import { useLoadAllowedTimeZones } from '@proton/calendar-settings/hooks/useLoad
 import { InboxDesktopSettingsSection } from '@proton/components/containers/desktop/InboxDesktopSettingsSection';
 import { SimpleEditorProvider } from '@proton/components/containers/editor/SimpleEditorContext';
 import PmMeSection from '@proton/components/containers/general/PmMeSection';
-import ImportExportAppSection from '@proton/components/containers/importExportApp/ImportExportAppSection';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getIsSectionAvailable, getSectionPath } from '@proton/components/containers/layout/helper';
@@ -17,7 +16,6 @@ import {
     SettingsCardMaxWidth,
     SettingsLayoutVariant,
 } from '@proton/components/containers/layout/interface';
-import MobileAppSettingsSection from '@proton/components/containers/mobile/MobileAppSettingsSection';
 import useIsInboxElectronApp from '@proton/components/hooks/useIsInboxElectronApp';
 import SimpleEditor from '@proton/mail-composer/components/editor/SimpleEditor';
 import AliasPromotionSection from '@proton/mail-settings/addresses/AliasPromotionSection';
@@ -42,10 +40,12 @@ import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import CatchAllSection from '@proton/organization/domains/CatchAllSection';
 import DomainsSection, { useShowDomainsUpsell } from '@proton/organization/domains/DomainsSection';
 
+import { MobileAppSettingsSection } from '../MobileAppSettingsSection';
 import AddressesSection from '../addresses/AddressesSection';
 import AddressKeysSection from '../keys/AddressKeysSection';
 import PostQuantumKeysOptInSection from '../keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection';
 import UserKeysSection from '../keys/UserKeysSection';
+import { ImportExportAppSection } from './ImportExportAppSection';
 import MessagesGeneralSection from './MessagesGeneralSection';
 import type { getMailAppRoutes } from './routes';
 import { getHasPmMeAddress } from './routes';

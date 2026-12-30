@@ -2,12 +2,11 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getImportExportAppUrl } from '@proton/shared/lib/helpers/url';
 
-import { SettingsCardSection } from '../account/SettingsCardSection';
-
-const ImportExportAppSection = () => {
+export const ImportExportAppSection = () => {
     return (
         <SettingsCardSection
             title={c('Title').t`${MAIL_APP_NAME} Export Tool`}
@@ -27,5 +26,3 @@ const ImportExportAppSection = () => {
         />
     );
 };
-
-export default ImportExportAppSection;

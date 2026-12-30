@@ -3,15 +3,14 @@ import { c } from 'ttag';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
+import QRCode from '@proton/components/components/image/QRCode';
+import Logo from '@proton/components/components/logo/Logo';
 import { CALENDAR_MOBILE_APP_LINKS } from '@proton/shared/lib/calendar/constants';
 import { CALENDAR_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getAppStoreLink, getPlayStoreLink } from '@proton/shared/lib/helpers/mobileAppLinks';
 import { MAIL_MOBILE_APP_LINKS } from '@proton/shared/lib/mail/constants';
 import appStoreSvg from '@proton/styles/assets/img/illustrations/app-store.svg';
 import playStoreSvg from '@proton/styles/assets/img/illustrations/play-store.svg';
-
-import QRCode from '../../components/image/QRCode';
-import Logo from '../../components/logo/Logo';
 
 type SupportedAPPS = 'proton-mail' | 'proton-calendar';
 
@@ -63,7 +62,7 @@ const ProductDownloadCard = ({ app, qrCodeLink, appStoreLink, playStoreLink }: P
     );
 };
 
-const MobileAppSecttingsSection = () => {
+export const MobileAppSettingsSection = () => {
     return (
         <DashboardGrid columns={2}>
             <DashboardGridSectionHeader title={c('Title').t`Download the mobile apps`} />
@@ -82,5 +81,3 @@ const MobileAppSecttingsSection = () => {
         </DashboardGrid>
     );
 };
-
-export default MobileAppSecttingsSection;

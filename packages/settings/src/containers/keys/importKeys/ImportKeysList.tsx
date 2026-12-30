@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Badge } from '@proton/atoms/Badge/Badge';
+import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import LoaderIcon from '@proton/components/components/loader/LoaderIcon';
 
 import type { ImportKeyState } from './interface';
 import { Status } from './interface';
@@ -27,7 +27,11 @@ const ImportKeysList = ({ keys }: Props) => {
             if (status === Status.SUCCESS) {
                 return <Badge type="success">{c('Title').t`Success`}</Badge>;
             }
-            return <LoaderIcon />;
+            return (
+                <div className="p-4" aria-busy="true">
+                    <CircleLoader />
+                </div>
+            );
         })();
 
         return (
