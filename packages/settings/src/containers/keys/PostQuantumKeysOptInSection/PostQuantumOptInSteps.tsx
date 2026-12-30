@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import lockWithCheckIllustration from '@proton/account-recovery/passwordReminder/lockwithcheck.svg';
 import { RecoveryKitAction } from '@proton/account-recovery/recovery/recoveryKit/RecoveryKitAction';
 import type { DeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
 import { useSaveRecoveryKit } from '@proton/account-recovery/recovery/recoveryKit/useSaveRecoveryKit';
@@ -31,7 +32,6 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
-import lockWithCheckIllustration from '../../account/recovery/lockwithcheck.svg';
 import type { PqcOptInStage } from './postQuantumOptInState';
 
 export const ConfirmStep = ({

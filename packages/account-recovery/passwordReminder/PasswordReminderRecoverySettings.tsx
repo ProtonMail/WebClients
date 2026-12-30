@@ -1,6 +1,5 @@
 import { c } from 'ttag';
 
-import PasswordReminderModal from '@proton/account-recovery/passwordReminder/PasswordReminderModal';
 import { usePasswordReminder } from '@proton/account/passwordReminder/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
@@ -8,6 +7,7 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
+import PasswordReminderModal from './PasswordReminderModal';
 import lock from './lockwithcheck.svg';
 
 const PasswordReminderRecoverySettings = () => {
