@@ -91,10 +91,18 @@ const getOnlyWebSubscription = (subscriptions: Subscription[]): Subscription | u
     return webSubscriptions.length === 1 ? webSubscriptions[0] : undefined;
 };
 
-export const getPurchaseOutcome = (context: MultiSubscriptionContext, planIDs: PlanIDs): PurchaseOutcome => {
+type CheckoutOutcome = PurchaseOutcome | { type: 'managed-externally' };
+
+interface CheckoutOptions {
+    outcome: CheckoutOutcome;
+    subscription: Subscription | undefined;
+    checkCycle: (cycle: CYCLE) => SubscriptionCheckForbiddenReason;
+}
+
+const resolvePurchaseOutcome = (context: MultiSubscriptionContext, planIDs: PlanIDs): CheckoutOutcome => {
     const { subscriptions, entitlementCatalog } = context;
     if (subscriptions.length === 0 || canRunAlongside(context, planIDs)) {
-        return { type: 'new-subscription' };
+        return { type: 'new-subscription' } as const;
     }
 
     const subscriptionsSharingAProduct = subscriptions.filter((subscription) =>
@@ -105,7 +113,10 @@ export const getPurchaseOutcome = (context: MultiSubscriptionContext, planIDs: P
     }
 
     const replacedSubscription = subscriptionsSharingAProduct[0] ?? getOnlyWebSubscription(subscriptions);
-    if (!replacedSubscription || isManagedExternally(replacedSubscription)) {
+    if (replacedSubscription && isManagedExternally(replacedSubscription)) {
+        return { type: 'managed-externally' } as const;
+    }
+    if (!replacedSubscription) {
         return refused;
     }
 
@@ -118,7 +129,15 @@ export const getPurchaseOutcome = (context: MultiSubscriptionContext, planIDs: P
         return refused;
     }
 
-    return { type: 'replaces', subscription: replacedSubscription };
+    return { type: 'replaces', subscription: replacedSubscription } as const;
+};
+
+const isRefusedCheckoutOutcome = (outcome: CheckoutOutcome): outcome is { type: 'refused' | 'managed-externally' } =>
+    outcome.type === 'refused' || outcome.type === 'managed-externally';
+
+export const getPurchaseOutcome = (context: MultiSubscriptionContext, planIDs: PlanIDs): PurchaseOutcome => {
+    const outcome = resolvePurchaseOutcome(context, planIDs);
+    return isRefusedCheckoutOutcome(outcome) ? refused : outcome;
 };
 
 export const getChangedSubscription = (
@@ -142,6 +161,23 @@ export const getSubscriptionChangedByPlan = (
     planName: keyof PlanIDs
 ): Subscription | undefined => getChangedSubscription(context, { [planName]: 1 });
 
+function isModificationForbidden(
+    multiSubscriptionContext: MultiSubscriptionContext,
+    selectedPlan: PLANS | ADDON_NAMES | PlanIDs | Plan,
+    purchaseOutcome?: CheckoutOutcome
+) {
+    if (multiSubscriptionContext.lumoMultiSubscriptions) {
+        return (
+            isForbiddenForStoreLumoSubscriber(multiSubscriptionContext, selectedPlan) ||
+            isRefusedCheckoutOutcome(
+                purchaseOutcome ?? resolvePurchaseOutcome(multiSubscriptionContext, toPlanIDs(selectedPlan))
+            )
+        );
+    }
+
+    return hasStoreB2CLumoSubscription(multiSubscriptionContext) && isMultiUserPersonalPlan(selectedPlan);
+}
+
 /**
  * In some cases it's completely forbidden to buy a plan, given the current subscription and the selected plan.
  */
@@ -149,14 +185,7 @@ export function isForbiddenModification(
     multiSubscriptionContext: MultiSubscriptionContext,
     selectedPlan: PLANS | ADDON_NAMES | PlanIDs | Plan
 ) {
-    if (multiSubscriptionContext.lumoMultiSubscriptions) {
-        return (
-            isForbiddenForStoreLumoSubscriber(multiSubscriptionContext, selectedPlan) ||
-            getPurchaseOutcome(multiSubscriptionContext, toPlanIDs(selectedPlan)).type === 'refused'
-        );
-    }
-
-    return hasStoreB2CLumoSubscription(multiSubscriptionContext) && isMultiUserPersonalPlan(selectedPlan);
+    return isModificationForbidden(multiSubscriptionContext, selectedPlan);
 }
 
 type SubscriptionCheckForbiddenEstimationParameters = {
@@ -297,9 +326,10 @@ function getCheckForbiddenReasonForSubscription(
     return { forbidden: false };
 }
 
-export function isSubscriptionCheckForbiddenWithReason(
+function getSubscriptionCheckForbiddenReason(
     multiSubscriptionContext: MultiSubscriptionContext,
-    estimationParameters: SubscriptionCheckForbiddenEstimationParameters
+    estimationParameters: SubscriptionCheckForbiddenEstimationParameters,
+    purchaseOutcome?: CheckoutOutcome
 ): SubscriptionCheckForbiddenReason {
     const { planIDs } = estimationParameters;
 
@@ -310,7 +340,7 @@ export function isSubscriptionCheckForbiddenWithReason(
         };
     }
 
-    if (isForbiddenModification(multiSubscriptionContext, planIDs)) {
+    if (isModificationForbidden(multiSubscriptionContext, planIDs, purchaseOutcome)) {
         return { forbidden: true, reason: 'offer-not-available' };
     }
 
@@ -323,6 +353,22 @@ export function isSubscriptionCheckForbiddenWithReason(
         reasons.find(({ reason }) => reason === 'possibly-invalid-coupon') ?? { forbidden: false }
     );
 }
+
+export function isSubscriptionCheckForbiddenWithReason(
+    multiSubscriptionContext: MultiSubscriptionContext,
+    estimationParameters: SubscriptionCheckForbiddenEstimationParameters
+): SubscriptionCheckForbiddenReason {
+    return getSubscriptionCheckForbiddenReason(multiSubscriptionContext, estimationParameters);
+}
+
+export const getCheckoutOptions = (context: MultiSubscriptionContext, planIDs: PlanIDs): CheckoutOptions => {
+    const outcome = resolvePurchaseOutcome(context, planIDs);
+    return {
+        outcome,
+        subscription: outcome.type === 'replaces' ? outcome.subscription : undefined,
+        checkCycle: (cycle: CYCLE) => getSubscriptionCheckForbiddenReason(context, { planIDs, cycle }, outcome),
+    };
+};
 
 /**
  * Ticket P2-1927. We now allow subscription estimation calls when user selects the same plan+cycle as the existing

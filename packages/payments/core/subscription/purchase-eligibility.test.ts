@@ -15,6 +15,7 @@ import {
     canModify,
     canPurchasePlan,
     getAvailableSubscriptionActions,
+    getCheckoutOptions,
     getChangedSubscription,
     getChangedSubscriptionTerm,
     getPurchaseOutcome,
@@ -94,6 +95,37 @@ describe('getPurchaseOutcome', () => {
 
     it('refuses to replace a store subscription', () => {
         expect(getOutcome([iosLumoPlus], PLANS.LUMO_ULTRA)).toEqual({ type: 'refused' });
+    });
+});
+
+describe('getCheckoutOptions', () => {
+    it('reports a store replacement as externally managed while legacy callers see a refusal', () => {
+        const context = buildMultiSubscriptionContext([iosLumoPlus]);
+        const planIDs = { [PLANS.LUMO_ULTRA]: 1 };
+        const options = getCheckoutOptions(context, planIDs);
+
+        expect(options.outcome).toEqual({ type: 'managed-externally' });
+        expect(options.subscription).toBeUndefined();
+        expect(options.checkCycle(CYCLE.MONTHLY)).toEqual({ forbidden: true, reason: 'offer-not-available' });
+        expect(getPurchaseOutcome(context, planIDs)).toEqual({ type: 'refused' });
+    });
+
+    it('uses the web replacement for a same-plan checkout preview', () => {
+        const context = buildMultiSubscriptionContext([webMailPlus, webLumoPlus]);
+        const options = getCheckoutOptions(context, { [PLANS.MAIL]: 1 });
+
+        expect(options.outcome).toEqual({ type: 'replaces', subscription: webMailPlus });
+        expect(options.subscription).toBe(webMailPlus);
+        expect(options.checkCycle(webMailPlus.Cycle)).toEqual({ forbidden: true, reason: 'already-subscribed' });
+    });
+
+    it('allows Mail checkout when there is no web subscription to replace and the flag is off', () => {
+        const context = buildMultiSubscriptionContext([iosLumoPlus], false);
+        const options = getCheckoutOptions(context, { [PLANS.MAIL]: 1 });
+
+        expect(options.outcome).toEqual({ type: 'refused' });
+        expect(options.subscription).toBeUndefined();
+        expect(options.checkCycle(CYCLE.MONTHLY)).toEqual({ forbidden: false });
     });
 });
 
