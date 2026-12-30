@@ -21,8 +21,13 @@ import { PictureInPictureTile } from './PictureInPictureTile';
 
 const REMOTE_IDENTITY = 'remote';
 
-const cameraPublication = { trackSid: 'TR_camera', track: { isMuted: false } } as unknown as TrackPublication;
+const cameraPublication = {
+    trackSid: 'TR_camera',
+    isEnabled: true,
+    track: { isMuted: false },
+} as unknown as TrackPublication;
 let isCameraOn = false;
+let isFrozenVideoIndicatorEnabled = false;
 
 vi.mock('@livekit/components-react', () => ({
     useParticipantTracks: ([source]: Track.Source[]) =>
@@ -46,7 +51,7 @@ vi.mock('../../contexts/MediaManagementProvider/MediaManagementContext', () => (
 }));
 
 vi.mock('@proton/unleash/useFlag', () => ({
-    useFlag: () => false,
+    useFlag: (flag: string) => flag === 'MeetFrozenVideoIndicator' && isFrozenVideoIndicatorEnabled,
 }));
 
 const renderTile = ({ isHandRaised = false }: { isHandRaised?: boolean } = {}) => {
@@ -80,6 +85,8 @@ const renderTile = ({ isHandRaised = false }: { isHandRaised?: boolean } = {}) =
 describe('PictureInPictureTile', () => {
     beforeEach(() => {
         isCameraOn = false;
+        isFrozenVideoIndicatorEnabled = false;
+        (cameraPublication as unknown as { isEnabled: boolean }).isEnabled = true;
         vi.clearAllMocks();
     });
 
@@ -105,6 +112,7 @@ describe('PictureInPictureTile', () => {
 
         afterEach(() => {
             vi.useRealTimers();
+            vi.restoreAllMocks();
         });
 
         it('replaces the video with the placeholder while a reconnect stalls it, as the call does', async () => {
@@ -121,6 +129,47 @@ describe('PictureInPictureTile', () => {
             expect(screen.queryByText('camera video')).not.toBeInTheDocument();
             expect(screen.getByText('Reconnecting…')).toBeInTheDocument();
             expect(screen.getByRole('group', { name: /^Lin Park, .*camera off/ })).toBeInTheDocument();
+        });
+
+        it('covers a video whose frames stopped with the placeholder, even with the call tab hidden', async () => {
+            isFrozenVideoIndicatorEnabled = true;
+            // The Picture-in-Picture window is the one place the call shows while its tab is in the background
+            vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+            renderTile();
+
+            // Two samples without new frames, then the wait before the video counts as lost
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(2_000);
+            });
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(5_000);
+            });
+
+            expect(screen.getByText('camera video')).toBeInTheDocument();
+            expect(screen.getByRole('group', { name: /^Lin Park, .*poor connection/ })).toBeInTheDocument();
+            expect(screen.getByText('LP')).toBeInTheDocument();
+        });
+
+        it('starts watching a camera the subscription manager enables after the tile rendered', async () => {
+            isFrozenVideoIndicatorEnabled = true;
+            // As on returning to the tab, where videos are re-enabled after a debounce, without a re-render
+            (cameraPublication as unknown as { isEnabled: boolean }).isEnabled = false;
+            renderTile();
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(7_000);
+            });
+            expect(screen.queryByText('LP')).not.toBeInTheDocument();
+
+            (cameraPublication as unknown as { isEnabled: boolean }).isEnabled = true;
+            // One step per second: the read that notices it, two samples without new frames, the wait before lost
+            for (let second = 0; second < 9; second += 1) {
+                await act(async () => {
+                    await vi.advanceTimersByTimeAsync(1_000);
+                });
+            }
+
+            expect(screen.getByRole('group', { name: /^Lin Park, .*poor connection/ })).toBeInTheDocument();
+            expect(screen.getByText('LP')).toBeInTheDocument();
         });
 
         it('only drops its own pin on the camera when it closes, so the call keeps receiving it', () => {

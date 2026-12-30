@@ -12,6 +12,7 @@ import { resetCurrentMeeting, stopMeetingDurationTimer } from './slices/currentM
 import { resetLayout } from './slices/layoutSlice';
 import { resetMeetingInfoModel } from './slices/meetingInfoModel';
 import { clearMeetingSnackbars } from './slices/meetingSnackbarsSlice';
+import { resetNetworkLoad } from './slices/networkLoadSlice';
 import { resetAgentParticipants } from './slices/participants/agentParticipantsSlice';
 import { resetParticipants } from './slices/participants/participantsSlice';
 import { resetSortedParticipants } from './slices/participants/sortedParticipantsSlice';
@@ -42,6 +43,7 @@ export const resetMeetingState =
         dispatch(resetWaitingRoomSetting());
         dispatch(resetBackgroundEffectStatus());
         dispatch(resetCpuLoad());
+        dispatch(resetNetworkLoad());
         dispatch(resetWhiteboard());
         dispatch(stopBreakoutCountdown());
         dispatch(resetBreakoutRooms());

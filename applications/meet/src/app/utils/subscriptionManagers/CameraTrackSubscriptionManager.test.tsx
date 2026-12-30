@@ -30,6 +30,8 @@ const lowQualityPolicy = {
     disableVideos: false,
     participantsWithDisabledVideos: [],
     participantQuality: VideoQuality.LOW,
+    spotlightQuality: VideoQuality.HIGH,
+    pauseFrozenTrackResets: false,
 };
 
 const flushPendingWork = async () => {
@@ -76,6 +78,8 @@ describe('CameraTrackSubscriptionCache', () => {
             disableVideos: false,
             participantsWithDisabledVideos: [],
             participantQuality: VideoQuality.MEDIUM,
+            spotlightQuality: VideoQuality.HIGH,
+            pauseFrozenTrackResets: false,
         });
 
         const pub = createCameraPublication('track-1', {
@@ -117,6 +121,8 @@ describe('CameraTrackSubscriptionCache', () => {
             disableVideos: true,
             participantsWithDisabledVideos: [],
             participantQuality: VideoQuality.MEDIUM,
+            spotlightQuality: VideoQuality.HIGH,
+            pauseFrozenTrackResets: false,
         });
         await waitFor(() => {
             expect(pub.isSubscribed).toBe(true);
@@ -130,6 +136,8 @@ describe('CameraTrackSubscriptionCache', () => {
             disableVideos: false,
             participantsWithDisabledVideos: [],
             participantQuality: VideoQuality.MEDIUM,
+            spotlightQuality: VideoQuality.HIGH,
+            pauseFrozenTrackResets: false,
         });
         await waitFor(() => {
             expect(setEnabledSpy).toHaveBeenLastCalledWith(true);
@@ -441,6 +449,8 @@ describe('CameraTrackSubscriptionCache', () => {
             disableVideos: false,
             participantsWithDisabledVideos: [],
             participantQuality: VideoQuality.MEDIUM,
+            spotlightQuality: VideoQuality.HIGH,
+            pauseFrozenTrackResets: false,
         });
 
         const pub = createCameraPublication('track-1');
@@ -567,6 +577,44 @@ describe('CameraTrackSubscriptionCache', () => {
         }
 
         expect(setSubscribedSpy.mock.calls.filter(([subscribed]) => subscribed === false)).toHaveLength(3);
+    });
+
+    it('should not reset a frozen track while frozen track resets are paused', async () => {
+        const manager = new CameraTrackSubscriptionManager(10, mockRoom);
+        manager.setPolicy({ ...lowQualityPolicy, pauseFrozenTrackResets: true });
+
+        const pub = createCameraPublication('track-1');
+        manager.register(pub, 'p1');
+        await waitFor(() => {
+            expect(pub.isSubscribed).toBe(true);
+        });
+
+        defineWritable(pub, 'track', {
+            receiver: {
+                getStats: async () => new Map([['inbound', { type: 'inbound-rtp', framesDecoded: 10 }]]),
+            },
+        });
+        const setSubscribedSpy = vi.spyOn(pub, 'setSubscribed');
+
+        for (let i = 0; i < 3; i++) {
+            manager.reconcileCameraTracks();
+            await flushPendingWork();
+        }
+
+        expect(setSubscribedSpy).not.toHaveBeenCalled();
+    });
+
+    it('should give the spotlight participant the spotlight quality from the policy', async () => {
+        const manager = new CameraTrackSubscriptionManager(10, mockRoom);
+        manager.setPolicy({ ...lowQualityPolicy, spotlightQuality: VideoQuality.MEDIUM });
+
+        const pub = createCameraPublication('track-1');
+        manager.register(pub, 'p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
+
+        await waitFor(() => {
+            expect(pub.videoQuality).toBe(VideoQuality.MEDIUM);
+        });
     });
 
     it('should not reset a frozen track that the server paused', async () => {

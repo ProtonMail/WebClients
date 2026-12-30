@@ -41,6 +41,7 @@ import {
 } from '../../utils/audioOutputDebug';
 import { BackgroundBlurComparison } from './BackgroundBlurComparison/BackgroundBlurComparison';
 import { CustomBackgroundTester } from './CustomBackground/CustomBackgroundTester';
+import { VideoStreamStats } from './VideoStreamStats';
 
 import './DebugOverlay.scss';
 
@@ -1002,6 +1003,13 @@ export const DebugOverlay = ({ isOpen, onClose, onSimulateReconnection }: DebugO
                                                         <span className="debug-label">{c('Label').t`Track SID`}:</span>
                                                         <span className="debug-monospace">{pub.trackSid}</span>
                                                     </div>
+                                                    {pub.source === Track.Source.ScreenShare && (
+                                                        <VideoStreamStats
+                                                            publication={localParticipant?.trackPublications.get(
+                                                                pub.trackSid
+                                                            )}
+                                                        />
+                                                    )}
                                                 </div>
                                             ))}
                                         </div>
@@ -1147,6 +1155,13 @@ export const DebugOverlay = ({ isOpen, onClose, onSimulateReconnection }: DebugO
                                                                             : c('Status').t`No`}
                                                                     </span>
                                                                 </div>
+                                                                {pub.source === Track.Source.ScreenShare && (
+                                                                    <VideoStreamStats
+                                                                        publication={participant?.trackPublications.get(
+                                                                            pub.trackSid
+                                                                        )}
+                                                                    />
+                                                                )}
                                                             </div>
                                                         ))}
                                                     </div>

@@ -14,8 +14,14 @@ interface FramesSample {
 /**
  * While `isActive`, samples the remote video's decoded frame count and tells whether it still grows.
  * It reads true until two samples of the same track can be compared, so a playing video is never hidden on a guess.
+ * With `countsUnstartedAsReceiving`, a track that has not decoded its first frame (a fresh subscription waiting for
+ * a keyframe) reads true too; the reconnecting placeholder still treats it as not receiving.
  */
-export const useIsReceivingVideoFrames = (publication: RemoteTrackPublication | undefined, isActive: boolean) => {
+export const useIsReceivingVideoFrames = (
+    publication: RemoteTrackPublication | undefined,
+    isActive: boolean,
+    countsUnstartedAsReceiving: boolean
+) => {
     const [sample, setSample] = useState<FramesSample>();
     const [wasActive, setWasActive] = useState(isActive);
 
@@ -46,7 +52,14 @@ export const useIsReceivingVideoFrames = (publication: RemoteTrackPublication | 
                     return;
                 }
                 if (previous && previous.track === track) {
-                    setSample({ track, isReceiving: framesDecoded > previous.framesDecoded });
+                    const isReceiving =
+                        (countsUnstartedAsReceiving && framesDecoded === 0) || framesDecoded > previous.framesDecoded;
+                    // Keeping the same object skips the re-render, so a smoothly playing tile does not render every second
+                    setSample((current) =>
+                        current && current.track === track && current.isReceiving === isReceiving
+                            ? current
+                            : { track, isReceiving }
+                    );
                 }
                 previous = { track, framesDecoded };
             } finally {
@@ -63,7 +76,7 @@ export const useIsReceivingVideoFrames = (publication: RemoteTrackPublication | 
             isSampling = false;
             clearInterval(interval);
         };
-    }, [publication, isActive]);
+    }, [publication, isActive, countsUnstartedAsReceiving]);
 
     if (!isActive || !sample || sample.track !== publication?.track) {
         return true;

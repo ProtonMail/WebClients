@@ -15,6 +15,8 @@ interface NetworkQualityIndicatorProps {
     size: number;
     participant: Participant;
     indicatorSize?: number;
+    /** Frames stopped arriving on this side, which LiveKit's quality score can miss. */
+    isVideoStalled: boolean;
 }
 
 const getPathVisibilityClasses = (connectionQuality: ConnectionQuality | undefined) => {
@@ -29,7 +31,12 @@ const getPathVisibilityClasses = (connectionQuality: ConnectionQuality | undefin
     }
 };
 
-export const NetworkQualityIndicator = ({ size, participant, indicatorSize = 24 }: NetworkQualityIndicatorProps) => {
+export const NetworkQualityIndicator = ({
+    size,
+    participant,
+    indicatorSize = 24,
+    isVideoStalled,
+}: NetworkQualityIndicatorProps) => {
     const room = useRoomContext();
     const [connectionQuality, setConnectionQuality] = useState<ConnectionQuality | undefined>(
         participant.connectionQuality
@@ -52,16 +59,18 @@ export const NetworkQualityIndicator = ({ size, participant, indicatorSize = 24 
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [participant.identity, room]);
 
-    const pathVisibilityClasses = getPathVisibilityClasses(connectionQuality);
-    const isDanger = connectionQuality === ConnectionQuality.Poor || connectionQuality === ConnectionQuality.Lost;
+    const isReportedPoor = connectionQuality === ConnectionQuality.Poor || connectionQuality === ConnectionQuality.Lost;
+    const shownQuality = isVideoStalled && !isReportedPoor ? ConnectionQuality.Poor : connectionQuality;
+    const pathVisibilityClasses = getPathVisibilityClasses(shownQuality);
+    const isDanger = isReportedPoor || isVideoStalled;
 
     useEffect(() => {
-        if (participant.isLocal && isDanger) {
+        if (participant.isLocal && isReportedPoor) {
             sendMeetActionsEvent(TelemetryMeetActionsEvents.poor_connection_indicator_shown, {
                 networkQuality: connectionQuality === ConnectionQuality.Lost ? 'lost' : 'poor',
             });
         }
-    }, [participant.isLocal, isDanger, connectionQuality]);
+    }, [participant.isLocal, isReportedPoor, connectionQuality]);
 
     if (!isDanger) {
         // Only display icon when connection quality is poor or lost

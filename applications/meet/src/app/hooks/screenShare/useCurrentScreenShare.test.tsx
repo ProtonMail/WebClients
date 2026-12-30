@@ -11,6 +11,7 @@ import type { Mock } from 'vitest';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import { PermissionsModalType } from '@proton/meet/store/slices/deviceManagementSlice/types';
+import { networkLoadReducer } from '@proton/meet/store/slices/networkLoadSlice';
 import {
     screenShareStatusReducer,
     toggleLocalScreenSharePreview,
@@ -94,7 +95,7 @@ vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
 
 const createTestStore = () =>
     configureStore({
-        reducer: { ...deviceManagementReducer, ...screenShareStatusReducer },
+        reducer: { ...deviceManagementReducer, ...networkLoadReducer, ...screenShareStatusReducer },
     });
 
 type TestStore = ReturnType<typeof createTestStore>;

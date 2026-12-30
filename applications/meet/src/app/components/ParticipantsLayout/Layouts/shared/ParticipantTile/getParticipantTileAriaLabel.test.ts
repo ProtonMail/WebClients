@@ -6,6 +6,7 @@ const baseParameters = {
     isSpeaking: false,
     isMicrophoneOn: false,
     isCameraOn: false,
+    isPoorConnection: false,
 };
 
 describe('getParticipantTileAriaLabel', () => {
@@ -41,7 +42,14 @@ describe('getParticipantTileAriaLabel', () => {
                 isSpeaking: true,
                 isMicrophoneOn: true,
                 isCameraOn: true,
+                isPoorConnection: false,
             })
         ).toBe('Alice, host, speaking, microphone on, camera on');
+    });
+
+    it('ends with poor connection while the video is stalled', () => {
+        expect(getParticipantTileAriaLabel({ ...baseParameters, isCameraOn: true, isPoorConnection: true })).toBe(
+            'Alice, microphone muted, camera on, poor connection'
+        );
     });
 });

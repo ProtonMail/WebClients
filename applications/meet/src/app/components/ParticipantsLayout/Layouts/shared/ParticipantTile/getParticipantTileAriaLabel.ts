@@ -6,6 +6,7 @@ interface ParticipantTileAriaLabelParameters {
     isSpeaking: boolean;
     isMicrophoneOn: boolean;
     isCameraOn: boolean;
+    isPoorConnection: boolean;
 }
 
 export const getParticipantTileAriaLabel = ({
@@ -14,6 +15,7 @@ export const getParticipantTileAriaLabel = ({
     isSpeaking,
     isMicrophoneOn,
     isCameraOn,
+    isPoorConnection,
 }: ParticipantTileAriaLabelParameters): string => {
     const labelParts = [participantName];
 
@@ -29,6 +31,11 @@ export const getParticipantTileAriaLabel = ({
 
     labelParts.push(isMicrophoneOn ? c('Accessibility').t`microphone on` : c('Accessibility').t`microphone muted`);
     labelParts.push(isCameraOn ? c('Accessibility').t`camera on` : c('Accessibility').t`camera off`);
+
+    if (isPoorConnection) {
+        // translator: the participant's video stopped arriving, read by screen readers in a comma-separated list after the camera state, e.g. "Alice, microphone on, camera on, poor connection"
+        labelParts.push(c('Accessibility').t`poor connection`);
+    }
 
     return labelParts.join(', ');
 };

@@ -24,10 +24,11 @@ const advanceSample = async () => {
     });
 };
 
-const renderActive = async (publication: RemoteTrackPublication) => {
-    const rendered = renderHook(({ isActive }) => useIsReceivingVideoFrames(publication, isActive), {
-        initialProps: { isActive: true },
-    });
+const renderActive = async (publication: RemoteTrackPublication, countsUnstartedAsReceiving = false) => {
+    const rendered = renderHook(
+        ({ isActive }) => useIsReceivingVideoFrames(publication, isActive, countsUnstartedAsReceiving),
+        { initialProps: { isActive: true } }
+    );
     await act(async () => {});
     return rendered;
 };
@@ -53,6 +54,26 @@ describe('useIsReceivingVideoFrames', () => {
         expect(result.current).toBe(true);
     });
 
+    it('does not re-render while each sample reads the same as the last', async () => {
+        framesDecodedSequence(10, 20, 30, 40, 50, 60, 70);
+        let renderCount = 0;
+        const publication = createPublication();
+        renderHook(() => {
+            renderCount += 1;
+            return useIsReceivingVideoFrames(publication, true, false);
+        });
+        await act(async () => {});
+        await advanceSample();
+        const renderCountAfterFirstComparison = renderCount;
+
+        for (let i = 0; i < 5; i += 1) {
+            await advanceSample();
+        }
+
+        // React may render once more before it starts bailing out of same-state updates, but not once per sample
+        expect(renderCount - renderCountAfterFirstComparison).toBeLessThanOrEqual(1);
+    });
+
     it('turns false once the decoded frame count stops growing, and true when it grows again', async () => {
         framesDecodedSequence(10, 10, 15);
         const { result } = await renderActive(createPublication());
@@ -62,6 +83,26 @@ describe('useIsReceivingVideoFrames', () => {
 
         await advanceSample();
         expect(result.current).toBe(true);
+    });
+
+    it('reads true while the track has not decoded its first frame, when asked to', async () => {
+        framesDecodedSequence(0, 0, 0);
+        const { result } = await renderActive(createPublication(), true);
+
+        await advanceSample();
+        await advanceSample();
+
+        expect(result.current).toBe(true);
+    });
+
+    it('reads a track with no decoded frame as not receiving otherwise', async () => {
+        framesDecodedSequence(0, 0, 0);
+        const { result } = await renderActive(createPublication());
+
+        await advanceSample();
+        await advanceSample();
+
+        expect(result.current).toBe(false);
     });
 
     it('keeps the video when a sample has no inbound video stats', async () => {

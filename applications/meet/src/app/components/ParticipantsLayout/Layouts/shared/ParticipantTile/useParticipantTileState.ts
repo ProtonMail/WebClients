@@ -15,15 +15,28 @@ import {
     selectParticipantName,
 } from '@proton/meet/store/slices/participants/participantsSlice';
 import { selectMeetSettings, selectParticipantsWithDisabledVideos } from '@proton/meet/store/slices/settings';
+import { useFlag } from '@proton/unleash/useFlag';
 
+import { useIsDocumentVisible } from '../../../../../hooks/useIsDocumentVisible';
 import { useParticipantDisplayColors } from '../../../../../hooks/useParticipantDisplayColors';
 import { shouldShowParticipantVideo } from '../../../../../utils/shouldShowParticipantVideo';
 import { getParticipantTileAriaLabel } from './getParticipantTileAriaLabel';
 import { useDebouncedSpeakingStatus } from './useDebouncedSpeakingStatus';
+import { useFrozenVideoStage } from './useFrozenVideoStage';
+import { useIsPublicationEnabled } from './useIsPublicationEnabled';
 import { useIsReceivingVideoFrames } from './useIsReceivingVideoFrames';
 
-export const useParticipantTileState = (participant: Participant) => {
+interface ParticipantTileStateOptions {
+    isRefreshing?: boolean;
+    isInPictureInPicture?: boolean;
+}
+
+export const useParticipantTileState = (
+    participant: Participant,
+    { isRefreshing = false, isInPictureInPicture = false }: ParticipantTileStateOptions = {}
+) => {
     const { identity, isLocal } = participant;
+    const isFrozenVideoIndicatorEnabled = useFlag('MeetFrozenVideoIndicator');
 
     const displayName = useMeetSelector(selectDisplayName);
     const participantName =
@@ -50,11 +63,31 @@ export const useParticipantTileState = (participant: Participant) => {
     const isMicrophoneOn = !!microphonePublication?.track && !microphonePublication.track.isMuted;
     const isCameraOn = !!cameraPublication?.track && !cameraPublication.track.isMuted;
 
+    const isDocumentVisible = useIsDocumentVisible();
+    // A hidden page unsubscribes its videos, except those a Picture-in-Picture window shows
+    const isVideoPlayable = isDocumentVisible || isInPictureInPicture;
+    // Frames stop by design in these cases, which the subscription manager's frozen-track check also leaves out.
+    // A track the server paused stays expected: the SFU pauses it when this side's downlink cannot carry it, which
+    // the tile should show as a poor connection, while the manager skips it because a resubscribe would not help.
+    const isRemoteVideoShown =
+        !isLocal &&
+        isCameraOn &&
+        isVideoPlayable &&
+        !isRefreshing &&
+        !disableVideos &&
+        !participantsWithDisabledVideos.includes(identity);
+    const isFrozenVideoWatchable = isFrozenVideoIndicatorEnabled && isRemoteVideoShown && !isWebsocketReconnecting;
+    const isCameraPublicationEnabled = useIsPublicationEnabled(cameraPublication, isFrozenVideoWatchable);
+    const isWatchingForFrozenVideo = isFrozenVideoWatchable && isCameraPublicationEnabled;
+
     const isReceivingVideoFrames = useIsReceivingVideoFrames(
         cameraPublication as RemoteTrackPublication | undefined,
-        isWebsocketReconnecting && !isLocal && isCameraOn
+        (isWebsocketReconnecting && !isLocal && isCameraOn) || isWatchingForFrozenVideo,
+        isWatchingForFrozenVideo
     );
     const isRemoteVideoReconnecting = isWebsocketReconnecting && !isLocal && !(isCameraOn && isReceivingVideoFrames);
+    const frozenVideoStage = useFrozenVideoStage(isReceivingVideoFrames, isWatchingForFrozenVideo);
+    const isVideoStalled = frozenVideoStage !== 'playing';
 
     const { participantColors } = useParticipantDisplayColors(identity);
 
@@ -72,6 +105,7 @@ export const useParticipantTileState = (participant: Participant) => {
         isSpeaking,
         isMicrophoneOn,
         isCameraOn: shouldShowVideo,
+        isPoorConnection: isVideoStalled,
     });
 
     return {
@@ -83,6 +117,8 @@ export const useParticipantTileState = (participant: Participant) => {
         isMicrophoneOn,
         placeholderStatusLabel: isRemoteVideoReconnecting ? c('Info').t`Reconnecting…` : undefined,
         shouldShowVideo,
+        isVideoStalled,
+        isPlaceholderShown: !shouldShowVideo || frozenVideoStage === 'lost',
         participantColors,
         ariaLabel,
     };

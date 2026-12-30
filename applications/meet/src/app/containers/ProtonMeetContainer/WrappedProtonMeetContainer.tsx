@@ -39,6 +39,7 @@ const MeetCallProviders = () => {
     const isMeetSimulcast = useFlag('MeetSimulcast');
 
     const isCpuOptimizations = useFlag('MeetCpuOptimizations');
+    const isMeetAudioDtx = useFlag('MeetAudioDtx');
 
     const { reportMeetError } = useMeetErrorReporting();
     const dispatch = useMeetDispatch();
@@ -101,7 +102,7 @@ const MeetCallProviders = () => {
                 screenShareEncoding: screenShareQuality.encoding,
                 screenShareSimulcastLayers: [],
                 videoCodec: isMeetVp9Allowed ? 'vp9' : primaryCodec,
-                dtx: isCpuOptimizations,
+                dtx: isCpuOptimizations || isMeetAudioDtx,
             },
             disconnectOnPageLeave: false,
         });

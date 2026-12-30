@@ -26,5 +26,9 @@ export const qualityConstants = {
 
 export const screenShareQuality = h1080screenshare;
 
+// Adaptive stream asks the server for the smallest layer at least 90 % as tall as the tile, so a 720p layer served
+// every laptop spotlight; at 540p it only reaches tiles under 600 px tall and viewers short on bandwidth
+export const screenShareLowLayer = new VideoPreset(VideoPresets.h540.width, VideoPresets.h540.height, 300_000, 5);
+
 // Plenty for Opus speech, and leaves headroom on weak or lossy uplinks
 export const audioQuality = 32_000;

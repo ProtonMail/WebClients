@@ -12,6 +12,7 @@ import { meetAppStateReducer } from './meetAppStateSlice';
 import { meetingInfoModelReducer } from './meetingInfoModel';
 import { meetingSnackbarsReducer } from './meetingSnackbarsSlice';
 import { meetingsReducer } from './meetings';
+import { networkLoadReducer } from './networkLoadSlice';
 import { agentParticipantsReducer } from './participants/agentParticipantsSlice';
 import { participantsReducer } from './participants/participantsSlice';
 import { sortedParticipantsReducer } from './participants/sortedParticipantsSlice';
@@ -40,6 +41,7 @@ export const meetReducers = {
     ...meetingInfoModelReducer,
     ...meetingSnackbarsReducer,
     ...meetingsReducer,
+    ...networkLoadReducer,
     ...participantsReducer,
     ...agentParticipantsReducer,
     ...sortedParticipantsReducer,
