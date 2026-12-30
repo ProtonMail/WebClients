@@ -9,7 +9,6 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { IcArrowRotateRight } from '@proton/icons/icons/IcArrowRotateRight';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
@@ -18,6 +17,7 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import { ValidateRecoveryPhraseModal } from './ValidateRecoveryPhraseModal';
 import darkIllustration from './assets/recovery-phrase-dark.svg';
 import illustration from './assets/recovery-phrase.svg';

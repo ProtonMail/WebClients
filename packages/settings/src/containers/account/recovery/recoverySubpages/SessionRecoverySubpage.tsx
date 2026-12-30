@@ -19,7 +19,6 @@ import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import useLoading from '@proton/hooks/useLoading';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
@@ -31,6 +30,7 @@ import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import darkIllustration from './assets/session-recovery-dark.svg';
 import illustration from './assets/session-recovery.svg';
 import RecoveryWarning from './shared/RecoveryWarning';

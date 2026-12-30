@@ -9,7 +9,6 @@ import TwoFactorSection from '@proton/account-security/twoFactor/TwoFactorSectio
 import EasySwitchSettingsArea from '@proton/activation/src/components/SettingsArea/SettingsArea';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
 import DeleteSection from '@proton/components/containers/account/DeleteSection';
-import LanguageAndTimeSection from '@proton/components/containers/general/LanguageAndTimeSection';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getIsSectionAvailable, getSectionPath, getSubroutePath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
@@ -54,6 +53,7 @@ import ApiUsageSettings from './apiUsage/ApiUsageSettings';
 import AccountDashboard from './dashboard/dashboard';
 import DigitalLegacyBanner from './dataPrivacy/DigitalLegacyBanner';
 import GroupMembershipSection from './groups/GroupMembershipSection';
+import { LanguageAndTimeSection } from './languageAndTime/LanguageAndTimeSection';
 import EmailSubscriptionSettings from './notifications/EmailSubscriptionSettings';
 import RecoverySettingsRouter from './recovery/RecoverySettingsRouter';
 import type { getAccountAppRoutes } from './routes';

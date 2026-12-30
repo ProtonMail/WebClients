@@ -8,7 +8,6 @@ import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
@@ -16,6 +15,7 @@ import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import darkIllustration from './assets/device-based-recovery-dark.svg';
 import illustration from './assets/device-based-recovery.svg';
 import PasswordResetOptionRequiredWarning from './shared/PasswordResetOptionRequiredWarning';

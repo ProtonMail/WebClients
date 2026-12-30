@@ -2,17 +2,17 @@ import { c } from 'ttag';
 
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import LanguageSection, { LanguageTranslationHelp } from '@proton/components/containers/general/LanguageSection';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { IS_DATE_FORMAT_ENABLED } from '@proton/shared/lib/i18n/dateFnLocale';
 import { locales } from '@proton/shared/lib/i18n/locales';
 
-import SettingsDescription from '../account/SettingsDescription';
-import DateFormatSection from './DateFormatSection';
-import LanguageSection, { LanguageTranslationHelp } from './LanguageSection';
-import TimeFormatSection from './TimeFormatSection';
-import WeekStartSection from './WeekStartSection';
+import { SettingsDescription } from '../SettingsDescription';
+import { DateFormatSection } from './DateFormatSection';
+import { TimeFormatSection } from './TimeFormatSection';
+import { WeekStartSection } from './WeekStartSection';
 
-const LanguageAndTimeSection = () => {
+export const LanguageAndTimeSection = () => {
     return (
         <DashboardGrid>
             <SettingsDescription>
@@ -48,5 +48,3 @@ const LanguageAndTimeSection = () => {
         </DashboardGrid>
     );
 };
-
-export default LanguageAndTimeSection;

@@ -13,10 +13,10 @@ import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { GROUP_MEMBERSHIP_STATUS } from '@proton/shared/lib/interfaces/GroupMember';
 import type { GroupMembership } from '@proton/shared/lib/interfaces/GroupMember';
 
+import { SettingsDescription } from '../SettingsDescription';
 import GroupActions from './GroupActions';
 import GroupState from './GroupState';
 

@@ -7,7 +7,6 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcTrashCross } from '@proton/icons/icons/IcTrashCross';
@@ -16,6 +15,7 @@ import { RECOVERY_FILE_FILE_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import darkIllustration from './assets/recovery-file-dark.svg';
 import illustration from './assets/recovery-file.svg';
 import PasswordResetOptionRequiredWarning from './shared/PasswordResetOptionRequiredWarning';
