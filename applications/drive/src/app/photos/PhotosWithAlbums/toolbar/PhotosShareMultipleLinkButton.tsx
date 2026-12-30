@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { IcUserPlus } from '@proton/icons/icons/IcUserPlus';
 import clsx from '@proton/utils/clsx';
 

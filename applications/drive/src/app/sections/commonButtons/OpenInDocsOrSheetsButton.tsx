@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import type { MimeIconComponent } from '@proton/file-icons/component';
 import { MimeProtonDoc } from '@proton/file-icons/icons/MimeProtonDoc';
 import { MimeProtonSheet } from '@proton/file-icons/icons/MimeProtonSheet';

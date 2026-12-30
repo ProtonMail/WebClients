@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { uploadManager } from '@proton/drive/modules/upload';
 import { IcPlus } from '@proton/icons/icons/IcPlus';

@@ -233,7 +233,7 @@ function isAdmin(role: `${MemberRole}` | undefined) {
 }
 
 /**
- * As Proton's `ContextMenu` (packages/components/components/contextMenu/ContextMenu.tsx) and its dropdown: any
+ * As Proton's `ContextMenu` (packages/atoms/src/ContextMenu/ContextMenu.tsx) and its dropdown: any
  * right-click and any click outside the menu close it, and the dropdown's focus trap tells whether a pointer or a key
  * came last. Ariakit's own outside check skips the element focused when the menu opened, such as the row.
  */

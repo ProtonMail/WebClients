@@ -1,4 +1,4 @@
-import Toolbar from '@proton/components/components/toolbar/Toolbar';
+import { Toolbar } from '@proton/atoms/Toolbar/Toolbar';
 
 import { LayoutButton } from '../../../legacy/components/sections/ToolbarButtons';
 import { useSelectionStore } from '../../../modules/selection';

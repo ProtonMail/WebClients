@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { IcArrowsCross } from '@proton/icons/icons/IcArrowsCross';
 
 import { ContextMenuButton } from '../../statelessComponents/ContextMenu';

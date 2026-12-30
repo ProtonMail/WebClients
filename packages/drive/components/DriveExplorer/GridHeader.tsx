@@ -9,7 +9,7 @@ import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
+import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';

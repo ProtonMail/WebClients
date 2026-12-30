@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import useLoading from '@proton/hooks/useLoading';
 import { IcWindowImage } from '@proton/icons/icons/IcWindowImage';
 import clsx from '@proton/utils/clsx';

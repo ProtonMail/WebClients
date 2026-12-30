@@ -1,6 +1,6 @@
 import { useShallow } from 'zustand/react/shallow';
 
-import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
+import { ContextSeparator } from '@proton/atoms/ContextMenu/ContextSeparator';
 import { isNativeProtonDocsAppFile } from '@proton/shared/lib/helpers/mimetype';
 import { useFlag } from '@proton/unleash/useFlag';
 
