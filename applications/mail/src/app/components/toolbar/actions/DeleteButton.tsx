@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';

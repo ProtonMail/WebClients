@@ -2,7 +2,7 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 
 import { setParamsInLocation } from '../../../helpers/mailboxUrl';

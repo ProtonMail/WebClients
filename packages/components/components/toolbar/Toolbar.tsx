@@ -1,22 +1,2 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-
-import { c } from 'ttag';
-
-import clsx from '@proton/utils/clsx';
-
-interface Props extends HTMLAttributes<HTMLDivElement> {
-    children?: ReactNode;
-    className?: string;
-}
-
-const Toolbar = ({ children, className, ...rest }: Props) => (
-    <nav
-        className={clsx(['toolbar flex flex-nowrap shrink-0 no-print', className])}
-        aria-label={c('Label').t`Toolbar`}
-        {...rest}
-    >
-        <div className="flex flex-nowrap toolbar-inner w-full">{children}</div>
-    </nav>
-);
-
-export default Toolbar;
+// TODO(INWEB-1942): remove once Drive imports @proton/atoms/Toolbar/Toolbar directly.
+export { Toolbar as default } from '@proton/atoms/Toolbar/Toolbar';
