@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
-import DropdownMenuContainer from '@proton/components/components/dropdown/DropdownMenuContainer';
 import { FONT_SIZES } from '@proton/shared/lib/mail/fontFace';
 import clsx from '@proton/utils/clsx';
 
+import { DropdownMenuContainer } from './DropdownMenuContainer';
 import ToolbarDropdown from './ToolbarDropdown';
 
 interface Props {

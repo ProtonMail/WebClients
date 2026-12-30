@@ -13,10 +13,10 @@ interface Props extends DropdownMenuButtonProps {
     buttonClassName?: string;
 }
 
-const DropdownMenuContainer = (
+export const DropdownMenuContainer = forwardRef(function DropdownMenuContainer(
     { buttonContent, extraContent, buttonRef, className, buttonClassName, ...rest }: Props,
     ref: Ref<HTMLDivElement>
-) => {
+) {
     return (
         <div
             ref={ref}
@@ -28,6 +28,4 @@ const DropdownMenuContainer = (
             {extraContent || null}
         </div>
     );
-};
-
-export default forwardRef(DropdownMenuContainer);
+});
