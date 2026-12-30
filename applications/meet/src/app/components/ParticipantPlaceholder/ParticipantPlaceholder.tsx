@@ -14,7 +14,7 @@ interface ParticipantPlaceholderProps {
 }
 
 const sizeByViewSize = {
-    xsmall: 2.5, // 24
+    xsmall: 2.5, // 40
     small: 2.5, // 40
     medium: 3, // 48
     midLarge: 4, // 64
@@ -33,7 +33,7 @@ export const ParticipantPlaceholder = ({
             case 'large':
                 return 'text-3xl';
             case 'xsmall':
-                return 'text-md';
+                return 'text-rg';
             default:
                 return 'text-lg';
         }
