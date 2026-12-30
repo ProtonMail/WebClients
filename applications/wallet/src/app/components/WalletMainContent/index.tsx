@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import type { WasmApiWalletAccount } from '@proton/andromeda';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownCaret from '@proton/components/components/dropdown/DropdownCaret';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import clsx from '@proton/utils/clsx';
 import type { IWasmApiWalletData } from '@proton/wallet/types/wasm';
 

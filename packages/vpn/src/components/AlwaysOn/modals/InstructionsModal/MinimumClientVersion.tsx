@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { Href } from '@proton/atoms/Href/Href';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
 import { IcArrowDownToSquare } from '@proton/icons/icons/IcArrowDownToSquare';
 import { VPN_APP_NAME } from '@proton/shared/lib/constants';
 

@@ -2,8 +2,8 @@ import type { RefObject } from 'react';
 
 import { c } from 'ttag';
 
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 
 import { MenuDropdown } from '../../../components/Composer/components/MenuDropdown';

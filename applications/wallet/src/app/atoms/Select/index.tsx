@@ -6,10 +6,10 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { Option } from '@proton/atoms/Option/Option';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
-import type { SearcheableSelectProps as _CoreSearchableSelectProps } from '@proton/components/components/selectTwo/SearchableSelect';
-import CoreSearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import type { SearcheableSelectProps as _CoreSearchableSelectProps } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SearchableSelect as CoreSearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import type { SelectTwoProps } from '@proton/atoms/SelectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import clsx from '@proton/utils/clsx';
 

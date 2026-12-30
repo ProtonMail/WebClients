@@ -5,7 +5,7 @@ import type { FieldProps } from 'formik';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';
 
 import { useFieldControl } from '../../../hooks/useFieldControl';

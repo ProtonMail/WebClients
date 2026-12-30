@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { SelectButton } from '@proton/atoms/SelectTwo/SelectButton';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import SelectButton from '@proton/components/components/selectTwo/SelectButton';
 import type { IconComponent } from '@proton/icons/component';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 

@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { DateInput } from '@proton/atoms/DateInput/DateInput';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
-import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import type { SETTINGS_TIME_FORMAT } from '@proton/shared/lib/interfaces/UserSettings';
 import clsx from '@proton/utils/clsx';

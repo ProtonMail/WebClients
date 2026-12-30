@@ -2,9 +2,9 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownCaret from '@proton/components/components/dropdown/DropdownCaret';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectIsLocalScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';

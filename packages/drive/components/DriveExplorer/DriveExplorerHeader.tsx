@@ -3,8 +3,8 @@ import { type ReactNode, type RefObject, useCallback, useMemo } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Table from '@proton/components/components/table/Table';
-import TableHeader from '@proton/components/components/table/TableHeader';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import TableRowSticky from '@proton/components/components/table/TableRowSticky';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';

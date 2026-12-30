@@ -4,10 +4,10 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 
 import type { Formality, Gender, TranslationStyle, TranslationType } from '../lib/translationStyle';
 import { CONTEXT_MAX_LENGTH, DEFAULT_STYLE, isDefaultStyle } from '../lib/translationStyle';

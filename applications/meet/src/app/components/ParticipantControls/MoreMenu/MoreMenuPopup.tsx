@@ -2,8 +2,8 @@ import { type RefObject, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 

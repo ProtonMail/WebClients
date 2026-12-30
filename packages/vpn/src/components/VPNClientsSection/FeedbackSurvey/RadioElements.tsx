@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Option, type OptionProps } from '@proton/atoms/Option/Option';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import { defaultFilterFunction } from '@proton/components/components/selectTwo/helpers';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { defaultFilterFunction } from '@proton/atoms/SelectTwo/helpers';
 import clsx from '@proton/utils/clsx';
 
 import { normalizeSupplementaryValue } from './normalizeSupplementaryValue';

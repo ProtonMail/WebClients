@@ -3,10 +3,10 @@ import { Fragment, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { Popper } from '@proton/atoms/Popper/Popper';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import type { SkillCommand } from '../../skills/skillInvocation';

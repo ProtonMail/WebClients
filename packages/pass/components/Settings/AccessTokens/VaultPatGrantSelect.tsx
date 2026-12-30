@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Option } from '@proton/atoms/Option/Option';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';
 
 import { PAT_UI_ROLES, type PatUiGrantRole } from '../../../lib/access-token/access-token.grants';

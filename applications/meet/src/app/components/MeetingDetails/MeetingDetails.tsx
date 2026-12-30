@@ -5,11 +5,11 @@ import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
 import { Info } from '@proton/atoms/Info/Info';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
 import { IcMeetCopy } from '@proton/icons/icons/IcMeetCopy';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { useMeetings } from '@proton/meet/store/hooks/useMeetings';

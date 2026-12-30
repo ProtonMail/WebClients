@@ -2,10 +2,10 @@ import type { PropsWithChildren } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import SidebarPrimaryButton from '@proton/components/components/sidebar/SidebarPrimaryButton';
 import { useCreateFolderModal } from '@proton/drive/modals/createFolderModal';
 import { uploadManager } from '@proton/drive/modules/upload';

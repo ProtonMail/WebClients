@@ -2,15 +2,15 @@ import React, { useMemo, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
 
 import type { Location, VpnLocationFilterPolicyLocal } from '../constants';

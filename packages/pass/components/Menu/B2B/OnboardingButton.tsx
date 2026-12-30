@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { default as DropdownMenuButtonCore } from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton as DropdownMenuButtonCore } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcStar } from '@proton/icons/icons/IcStar';
 import clsx from '@proton/utils/clsx';

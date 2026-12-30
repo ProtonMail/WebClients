@@ -2,8 +2,8 @@ import { type RefObject, useEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcMeetLayout } from '@proton/icons/icons/IcMeetLayout';
 

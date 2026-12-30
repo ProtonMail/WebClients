@@ -3,8 +3,8 @@ import type { FC, MouseEvent } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 
 import { isTrashed } from '../../../../lib/items/item.predicates';

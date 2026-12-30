@@ -1,7 +1,7 @@
 import type { FC, PropsWithChildren } from 'react';
 
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import clsx from '@proton/utils/clsx';
 
 import { LIST_MAX_HEIGHT, LIST_MAX_VISIBLE_ITEMS } from './ListItem';

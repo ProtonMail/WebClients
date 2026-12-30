@@ -4,8 +4,8 @@ import { useHistory } from 'react-router-dom';
 
 import { c, msgid } from 'ttag';
 
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 

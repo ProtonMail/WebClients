@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { IcPassHome } from '@proton/icons/icons/IcPassHome';
 import { IcPlus } from '@proton/icons/icons/IcPlus';

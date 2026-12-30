@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import type { WasmNetwork } from '@proton/andromeda';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { IcArrowLeftAndDown } from '@proton/icons/icons/IcArrowLeftAndDown';
 import { IcCrossCircleFilled } from '@proton/icons/icons/IcCrossCircleFilled';
 import { IcLightbulb } from '@proton/icons/icons/IcLightbulb';

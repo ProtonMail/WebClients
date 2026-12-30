@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 
 import { ImportProviderValues } from '../../../../lib/importers/types';
 import { useItemsActions } from '../../../providers/ItemActionsProvider';

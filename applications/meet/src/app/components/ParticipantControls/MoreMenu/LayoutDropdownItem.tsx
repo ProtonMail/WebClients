@@ -2,9 +2,9 @@ import { type RefObject, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit, type Unit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit, type Unit } from '@proton/components/components/dropdown/utils';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcMeetLayout } from '@proton/icons/icons/IcMeetLayout';
 import clsx from '@proton/utils/clsx';

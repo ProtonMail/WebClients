@@ -3,7 +3,7 @@ import { type ReactNode, type Ref, useId } from 'react';
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 
 interface Props {
     participantName: string;

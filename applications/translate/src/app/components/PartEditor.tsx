@@ -6,9 +6,9 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Progress } from '@proton/atoms/Progress/Progress';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 
 import { isUsageLimitError } from '../lib/errors';
 import type { DocumentComments } from '../lib/revisions';

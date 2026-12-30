@@ -2,10 +2,10 @@ import { type FC, useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 
 import { resolveFolderPath } from '../../../lib/folders/folder.utils';
 import { fromFolderKey, getFolderKey } from '../../../lib/items/item.utils';

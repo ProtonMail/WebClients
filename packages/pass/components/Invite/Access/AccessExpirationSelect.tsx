@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DateInput } from '@proton/atoms/DateInput/DateInput';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 
 import type { MaybeNull } from '../../../types/utils';

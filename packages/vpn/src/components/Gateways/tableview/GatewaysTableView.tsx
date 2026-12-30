@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
 import type { CountryOptions } from '@proton/payments/core/countries';
 
 import type { Gateway, GatewayGroup, GatewayLogical, GatewayUser } from '../../../types/Gateway';

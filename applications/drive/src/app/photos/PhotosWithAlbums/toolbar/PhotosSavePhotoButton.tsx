@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCloudArrowDown } from '@proton/icons/icons/IcCloudArrowDown';

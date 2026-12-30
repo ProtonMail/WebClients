@@ -4,11 +4,11 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 
 import { useVaultCreationPolicy } from '../../hooks/organization/useVaultCreationPolicy';
