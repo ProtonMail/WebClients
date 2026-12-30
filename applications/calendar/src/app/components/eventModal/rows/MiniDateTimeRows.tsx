@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { DateInputField } from '@proton/atoms/DateInput/DateInput';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { DATE_INPUT_ID, MAXIMUM_DATE, MINIMUM_DATE } from '@proton/shared/lib/calendar/constants';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';

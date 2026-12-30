@@ -1,9 +1,9 @@
 import { c, msgid } from 'ttag';
 
+import { DynamicProgress } from '@proton/atoms/DynamicProgress/DynamicProgress';
 import { extractTotals } from '@proton/calendar/import/import';
 import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
 import Alert from '@proton/components/components/alert/Alert';
-import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 
 import ErrorDetails from './ErrorDetails';
 

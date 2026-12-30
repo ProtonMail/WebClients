@@ -1,8 +1,9 @@
 import type { ReactElement, ReactNode } from 'react';
 
-import { Label } from '@proton/atoms/Label/Label';
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
+
+import { Label } from '../Label/Label';
+import { Tooltip } from '../Tooltip/Tooltip';
 
 interface IconRowProps {
     className?: string;
@@ -14,7 +15,7 @@ interface IconRowProps {
     id?: string;
 }
 
-const IconRow = ({
+export const IconRow = ({
     children,
     icon,
     className,
@@ -39,5 +40,3 @@ const IconRow = ({
         </div>
     );
 };
-
-export default IconRow;

@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DateInputField } from '@proton/atoms/DateInput/DateInput';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { TimeZoneSelector } from '@proton/components/components/timezoneSelector/TimeZoneSelector';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcClock } from '@proton/icons/icons/IcClock';

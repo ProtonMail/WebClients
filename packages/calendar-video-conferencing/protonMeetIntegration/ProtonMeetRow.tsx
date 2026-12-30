@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import IconRow from '@proton/components/components/iconRow/IconRow';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { IcVideoCamera } from '@proton/icons/icons/IcVideoCamera';
 import { MEET_APP_NAME } from '@proton/shared/lib/constants';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';

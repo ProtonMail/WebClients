@@ -3,11 +3,11 @@ import { c, msgid } from 'ttag';
 import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { Details } from '@proton/atoms/Details/Details';
 import { Summary } from '@proton/atoms/Details/Summary';
+import { DynamicProgress } from '@proton/atoms/DynamicProgress/DynamicProgress';
 import { Href } from '@proton/atoms/Href/Href';
 import type { ExportCalendarModel, ExportError } from '@proton/calendar/interfaces/Export';
 import { EXPORT_ERRORS, EXPORT_EVENT_ERROR_TYPES } from '@proton/calendar/interfaces/Export';
 import Alert from '@proton/components/components/alert/Alert';
-import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import partition from '@proton/utils/partition';
 

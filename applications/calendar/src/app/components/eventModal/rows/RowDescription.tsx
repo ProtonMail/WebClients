@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { removeVideoConfInfoFromDescription } from '@proton/calendar-video-conferencing/videoConferencing/videoConfHelpers';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { IcTextAlignLeft } from '@proton/icons/icons/IcTextAlignLeft';
 import { DESCRIPTION_INPUT_ID, MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';

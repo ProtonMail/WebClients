@@ -3,10 +3,10 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import Notifications from '@proton/calendar-settings/notifications/Notifications';
 import NotificationsInDrawer from '@proton/calendar-settings/notifications/NotificationsInDrawer';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';
 import { IcBell } from '@proton/icons/icons/IcBell';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';

@@ -1,8 +1,9 @@
-import { Loader } from '@proton/atoms/Loader/Loader';
-import { Progress } from '@proton/atoms/Progress/Progress';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import clsx from '@proton/utils/clsx';
+
+import { Loader } from '../Loader/Loader';
+import { Progress } from '../Progress/Progress';
 
 interface Props {
     id: string;
@@ -13,7 +14,7 @@ interface Props {
     success?: boolean;
     partialSuccess?: boolean;
 }
-const DynamicProgress = ({
+export const DynamicProgress = ({
     id,
     display,
     value,
@@ -74,5 +75,3 @@ const DynamicProgress = ({
         </div>
     );
 };
-
-export default DynamicProgress;
