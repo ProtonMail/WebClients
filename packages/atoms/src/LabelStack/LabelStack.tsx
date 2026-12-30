@@ -2,10 +2,12 @@ import type { MouseEvent } from 'react';
 
 import { c } from 'ttag';
 
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
 
-import LabelStackItem from './LabelStackItem';
+import { Tooltip } from '../Tooltip/Tooltip';
+import { LabelStackItem } from './LabelStackItem';
+
+import './LabelStack.scss';
 
 export interface LabelDescription {
     name: string;
@@ -28,7 +30,14 @@ interface Props {
     showDropDown?: boolean;
 }
 
-const LabelStack = ({ labels, isStacked = false, leftToRight = false, maxNumber, showDropDown, className }: Props) => {
+export const LabelStack = ({
+    labels,
+    isStacked = false,
+    leftToRight = false,
+    maxNumber,
+    showDropDown,
+    className,
+}: Props) => {
     const labelsToShow = maxNumber ? labels.slice(0, maxNumber) : labels;
     const labelsOverflow = maxNumber ? labels.slice(maxNumber) : [];
 
@@ -57,5 +66,3 @@ const LabelStack = ({ labels, isStacked = false, leftToRight = false, maxNumber,
         </ul>
     );
 };
-
-export default LabelStack;

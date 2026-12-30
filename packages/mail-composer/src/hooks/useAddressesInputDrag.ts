@@ -2,7 +2,7 @@ import type { Dispatch, DragEvent, RefObject, SetStateAction } from 'react';
 import { useEffect, useState } from 'react';
 
 import { useCache } from '@proton/app-context/useCache';
-import useDragOver from '@proton/components/hooks/useDragOver';
+import { useDragOver } from '@proton/atoms/Dropzone/useDragOver';
 import { useHandler } from '@proton/hooks/useHandler';
 import {
     matchRecipientOrGroup,

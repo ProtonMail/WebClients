@@ -1,5 +1,5 @@
-import type { Props as AutocompleteProps } from './Autocomplete';
-import Autocomplete from './Autocomplete';
+import type { Props as AutocompleteProps } from '@proton/atoms/Autocomplete/Autocomplete';
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 
 interface Props extends Omit<AutocompleteProps<string>, 'getData' | 'onSelect'> {}
 

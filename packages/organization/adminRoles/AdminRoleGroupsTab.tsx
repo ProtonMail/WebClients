@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useGroups } from '@proton/account/groups/hooks';
-import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 import type { Group } from '@proton/shared/lib/interfaces/Group';
 
 import { GroupIcon, InviteLabel, RemoveButton, TabLoader, getMemberCount } from './RoleHolderRows';

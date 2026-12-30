@@ -1,6 +1,8 @@
 import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
+import { AutocompleteList } from '@proton/atoms/Autocomplete/AutocompleteList';
+import { useAutocomplete, useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import type { Input } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import type { InputFieldProps } from '@proton/atoms/InputField/InputField';
@@ -24,8 +26,6 @@ import {
     getNumberOfMembersText,
     getRecipientFromAutocompleteItem,
 } from '../../addressesAutocomplete/helper';
-import AutocompleteList from '../../autocomplete/AutocompleteList';
-import { useAutocomplete, useAutocompleteFilter } from '../../autocomplete/useAutocomplete';
 
 interface Props extends Omit<InputFieldProps<typeof Input>, 'value' | 'onChange'> {
     id: string;

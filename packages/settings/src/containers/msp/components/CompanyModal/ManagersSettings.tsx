@@ -8,9 +8,9 @@ import { getSubsidiaryManagersThunk, unassignMemberFromCompanyThunk } from '@pro
 import { useMspSubsidiaries } from '@proton/account/mspSubsidiaries/hooks';
 import { assignMemberToCompanyThunk } from '@proton/account/mspSubsidiaries/manageCompanyAction';
 import { useMspDispatch } from '@proton/account/mspSubsidiaries/useMspDispatch';
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { Button } from '@proton/atoms/Button/Button';
-import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { useErrorWrapper } from '@proton/components/hooks/useErrorHandler';
 import { useLoadingByKey } from '@proton/hooks/useLoading';

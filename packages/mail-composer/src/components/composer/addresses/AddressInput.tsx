@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
+import { AutocompleteList } from '@proton/atoms/Autocomplete/AutocompleteList';
+import { useAutocomplete, useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import { Input } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import { Option } from '@proton/atoms/Option/Option';
@@ -9,8 +11,6 @@ import {
     getContactsAutocompleteItems,
     getRecipientFromAutocompleteItem,
 } from '@proton/components/components/addressesAutocomplete/helper';
-import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
-import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 
 interface Props {
     id: string;

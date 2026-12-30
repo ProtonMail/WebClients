@@ -3,10 +3,10 @@ import { useMemo, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import { Option } from '@proton/atoms/Option/Option';
 import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcBrandChrome } from '@proton/icons/icons/IcBrandChrome';

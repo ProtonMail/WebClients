@@ -7,6 +7,8 @@ import { useGetSamlSSO } from '@proton/account/samlSSO/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
+import dragAndDrop from '@proton/atoms/Dropzone/drag-and-drop-img.svg';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Href } from '@proton/atoms/Href/Href';
@@ -18,7 +20,6 @@ import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import useLoading from '@proton/hooks/useLoading';
 import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
@@ -27,7 +28,6 @@ import { setupSAMLFields, setupSAMLUrl, setupSAMLXml } from '@proton/shared/lib/
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
-import dragAndDrop from '@proton/styles/assets/img/illustrations/drag-and-drop-img.svg';
 
 import type { IdentityProviderEndpointsContentProps } from './IdentityProviderEndpointsContent';
 import IdentityProviderEndpointsContent from './IdentityProviderEndpointsContent';

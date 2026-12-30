@@ -5,6 +5,7 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
@@ -14,7 +15,6 @@ import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import { SettingsCardActions, SettingsCardBody } from '@proton/components/containers/account/SettingsCardSection';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

@@ -1,6 +1,7 @@
 import type { DragEvent } from 'react';
 
-import useDragOver from '../../hooks/useDragOver';
+import { useDragOver } from '@proton/atoms/Dropzone/useDragOver';
+
 import { DRAG_ITEM_ID_KEY, DRAG_ITEM_KEY } from './constants';
 
 /**

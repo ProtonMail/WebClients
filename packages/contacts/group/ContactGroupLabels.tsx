@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 
-import type { LabelDescription } from '@proton/components/components/labelStack/LabelStack';
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import type { LabelDescription } from '@proton/atoms/LabelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import type { ContactGroup } from '@proton/shared/lib/interfaces/contacts/Contact';
 
 interface Props {

@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 import { Button } from '@proton/atoms/Button/Button';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { RetentionRuleProduct, RetentionRuleScopeType } from '@proton/shared/lib/interfaces/RetentionRule';
 

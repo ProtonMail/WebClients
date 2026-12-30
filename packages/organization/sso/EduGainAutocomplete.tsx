@@ -3,12 +3,12 @@ import { useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { AutocompleteList } from '@proton/atoms/Autocomplete/AutocompleteList';
+import { useAutocomplete, useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import { Option } from '@proton/atoms/Option/Option';
-import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
-import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { isValidHttpUrl } from '@proton/shared/lib/helpers/url';
 import type { EduGainOrganization } from '@proton/shared/lib/interfaces/SSO';

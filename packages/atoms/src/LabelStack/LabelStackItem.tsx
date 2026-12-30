@@ -3,12 +3,12 @@ import type { MouseEvent } from 'react';
 import tinycolor from 'tinycolor2';
 import { c } from 'ttag';
 
-import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
-import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
-import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import genAccentShades from '@proton/colors/gen-accent-shades';
 
+import { Dropdown } from '../Dropdown/Dropdown';
+import { DropdownMenu } from '../Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '../Dropdown/DropdownMenuButton';
+import { usePopperAnchor } from '../Popper/usePopperAnchor';
 import type { LabelDescription } from './LabelStack';
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
     showDropdown?: boolean;
 }
 
-const LabelStackItem = ({ label, showDropdown = false }: Props) => {
+export const LabelStackItem = ({ label, showDropdown = false }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
 
     const handleLabelClick = (e: MouseEvent<HTMLButtonElement>) => {
@@ -110,5 +110,3 @@ const LabelStackItem = ({ label, showDropdown = false }: Props) => {
         </li>
     );
 };
-
-export default LabelStackItem;

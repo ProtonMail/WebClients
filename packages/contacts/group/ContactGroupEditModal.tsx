@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { ColorPicker } from '@proton/atoms/ColorPicker/ColorPicker';
@@ -20,7 +21,6 @@ import {
     type AddressesAutocompleteItem,
     getContactsAutocompleteItems,
 } from '@proton/components/components/addressesAutocomplete/helper';
-import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getRandomAccentColor } from '@proton/shared/lib/colors';
