@@ -69,6 +69,7 @@ const DrawerApp = ({
     const getBreachesCount = useGetBreachesCounts();
     const canDisplayBreachNotifications = useFlag('BreachAlertsNotificationsCommon');
     const isNGCWebDrawer = useFlag('NGCWebDrawer');
+    const isNGCNewDomain = useFlag('NGCWebDrawerNewDomain');
     const { canShowDrawerApp } = useReferralDiscover();
 
     const isDisplayedOnMobile =
@@ -130,7 +131,16 @@ const DrawerApp = ({
                                     key={app}
                                     id={`drawer-app-iframe-${app}`}
                                     className={clsx(['drawer-app-view h-full w-full', appInView !== app && 'hidden'])}
-                                    src={src && getDrawerIframeSrc(app, src, APP_NAME, isNGCWebDrawer)}
+                                    src={
+                                        src &&
+                                        getDrawerIframeSrc({
+                                            app,
+                                            src,
+                                            parentApp: APP_NAME,
+                                            isNGCWebDrawer,
+                                            isNGCNewDomain,
+                                        })
+                                    }
                                     title={c('Info').t`Calendar side panel`}
                                     allow="clipboard-read; clipboard-write"
                                 />

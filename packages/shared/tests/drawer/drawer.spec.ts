@@ -8,6 +8,7 @@ import {
     drawerNativeApps,
     getDisplayContactsInDrawer,
     getDisplayDrawerApp,
+    getDrawerAppFromURL,
     getDrawerIframeSrc,
     getIsAuthorizedApp,
     getIsDrawerPostMessage,
@@ -209,25 +210,69 @@ describe('drawer helpers', () => {
         });
     });
 
+    describe('getDrawerAppFromURL', () => {
+        it('should resolve the temporary NGC subdomain to calendar', () => {
+            expect(getDrawerAppFromURL(`https://new-calendar.${windowHostname.split('.').slice(1).join('.')}`)).toEqual(
+                APPS.PROTONCALENDAR
+            );
+        });
+    });
+
     describe('getDrawerIframeSrc', () => {
         it('should force the old gen calendar', () => {
             const src = 'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID';
 
-            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src, APPS.PROTONMAIL, false)).toEqual(
-                'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID&gen=old'
-            );
+            expect(
+                getDrawerIframeSrc({ app: APPS.PROTONCALENDAR, src, parentApp: APPS.PROTONMAIL, isNGCWebDrawer: false })
+            ).toEqual('https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID&gen=old');
         });
 
         it('should not duplicate the old gen parameter', () => {
             const src = 'https://calendar.proton.pink/u/0/mail?gen=old';
 
-            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src, APPS.PROTONMAIL, false)).toEqual(src);
+            expect(
+                getDrawerIframeSrc({ app: APPS.PROTONCALENDAR, src, parentApp: APPS.PROTONMAIL, isNGCWebDrawer: false })
+            ).toEqual(src);
+        });
+
+        it('should load NGC from the temporary subdomain only when both flags are on', () => {
+            const src = 'https://calendar.proton.pink/u/0/mail/week';
+
+            expect(
+                getDrawerIframeSrc({
+                    app: APPS.PROTONCALENDAR,
+                    src,
+                    parentApp: APPS.PROTONMAIL,
+                    isNGCWebDrawer: true,
+                    isNGCNewDomain: true,
+                })
+            ).toEqual('https://new-calendar.proton.pink/u/0/week?gen=new&embedded=mail');
+            expect(
+                getDrawerIframeSrc({
+                    app: APPS.PROTONCALENDAR,
+                    src,
+                    parentApp: APPS.PROTONMAIL,
+                    isNGCWebDrawer: true,
+                    isNGCNewDomain: false,
+                })
+            ).toEqual('https://calendar.proton.pink/u/0/week?gen=new&embedded=mail');
+            expect(
+                getDrawerIframeSrc({
+                    app: APPS.PROTONCALENDAR,
+                    src,
+                    parentApp: APPS.PROTONMAIL,
+                    isNGCWebDrawer: false,
+                    isNGCNewDomain: true,
+                })
+            ).toEqual('https://calendar.proton.pink/u/0/mail/week?gen=old');
         });
 
         it('should not change the src of other apps', () => {
             const src = 'https://mail.proton.pink/u/0/inbox';
 
-            expect(getDrawerIframeSrc(APPS.PROTONMAIL, src, APPS.PROTONMAIL, false)).toEqual(src);
+            expect(
+                getDrawerIframeSrc({ app: APPS.PROTONMAIL, src, parentApp: APPS.PROTONMAIL, isNGCWebDrawer: false })
+            ).toEqual(src);
         });
     });
 
