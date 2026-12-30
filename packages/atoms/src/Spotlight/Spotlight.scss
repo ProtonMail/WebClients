@@ -1,23 +1,26 @@
 @use 'sass:map';
 @use 'sass:math';
-@use '../lib/config' as *;
-@use '../lib/transform-origins' as *;
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/transform-origins' as *;
 
 .spotlight {
 	$arrow-width: 1em;
 
-	position: fixed;
-	z-index: map.get($z-indexes, 'spotlights');
-	min-inline-size: 10em;
-	max-inline-size: 25em;
-	transform: scale(1);
-	border-radius: var(--border-radius-md);
-	background-color: var(--background-norm);
-	box-shadow: var(--shadow-lifted);
-	border: 1px solid var(--border-norm);
-	text-align: start;
-	word-break: break-word;
-	animation: 0.15s ease-out both anime-spotlight-in;
+	// Keep the defaults overridable by utilities now that Spotlight loads its own stylesheet.
+	:where(&) {
+		position: fixed;
+		z-index: map.get($z-indexes, 'spotlights');
+		min-inline-size: 10em;
+		max-inline-size: 25em;
+		transform: scale(1);
+		border-radius: var(--border-radius-md);
+		background-color: var(--background-norm);
+		box-shadow: var(--shadow-lifted);
+		border: 1px solid var(--border-norm);
+		text-align: start;
+		word-break: break-word;
+		animation: 0.15s ease-out both anime-spotlight-in;
+	}
 
 	&--is-above-modal {
 		z-index: calc(#{map.get($z-indexes, 'modals')} + 1);
@@ -55,13 +58,15 @@
 	@include transform-origins;
 
 	&-inner {
-		position: relative;
-		z-index: 1;
-		padding-block: 1em;
-		padding-inline: 1.5em 3em;
-		border-radius: var(--border-radius-md);
-		color: var(--text-norm);
-		background-color: var(--background-norm);
+		:where(&) {
+			position: relative;
+			z-index: 1;
+			padding-block: 1em;
+			padding-inline: 1.5em 3em;
+			border-radius: var(--border-radius-md);
+			color: var(--text-norm);
+			background-color: var(--background-norm);
+		}
 
 		&--center {
 			padding-inline: 1.5em;

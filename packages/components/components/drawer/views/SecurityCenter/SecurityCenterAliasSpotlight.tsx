@@ -4,13 +4,13 @@ import { useEffect, useRef } from 'react';
 import { c } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { useHandler } from '@proton/hooks/useHandler';
 import { isAppInView } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 
 import useDrawer from '../../../../hooks/drawer/useDrawer';
 import useActiveBreakpoint from '../../../../hooks/useActiveBreakpoint';
-import Spotlight from '../../../spotlight/Spotlight';
 
 interface Props {
     show: boolean;

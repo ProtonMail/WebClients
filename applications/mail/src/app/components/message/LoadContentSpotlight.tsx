@@ -3,8 +3,8 @@ import type { ReactElement, RefObject } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
 import { FeatureCode } from '@proton/features/interface';

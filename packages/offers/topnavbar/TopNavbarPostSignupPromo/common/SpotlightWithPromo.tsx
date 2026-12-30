@@ -1,8 +1,8 @@
 import { type ReactNode, useRef } from 'react';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import type { IconComponent } from '@proton/icons/component';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import clsx from '@proton/utils/clsx';

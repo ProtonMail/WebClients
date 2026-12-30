@@ -1,9 +1,9 @@
 import { type MutableRefObject, type ReactNode, useState } from 'react';
 
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import PasswordStrengthIndicator, {
     useLoadPasswordStrengthIndicatorWasm,
 } from '@proton/components/components/passwordStrengthIndicator/PasswordStrengthIndicator';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 
 export const usePasswordStrengthIndicatorSpotlight = () => {

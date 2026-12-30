@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import useUpsellConfig from '@proton/components/components/upsell/config/useUpsellConfig';
 import { FeatureCode } from '@proton/features/interface';

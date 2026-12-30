@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 
 import { useProtonMeetSpotlight } from '../../hooks/useProtonMeetSpotlight';
 
@@ -9,7 +9,7 @@ interface ProtonMeetSpotlightWrapperProps {
 }
 
 export const ProtonMeetSpotlightWrapper = forwardRef<HTMLDivElement, ProtonMeetSpotlightWrapperProps>(
-    ({ children }, ref) => {
+    function ProtonMeetSpotlightWrapper({ children }, ref) {
         const { shouldShowSpotlight, onDisplayed, onClose, spotlightContent } = useProtonMeetSpotlight();
 
         return (
@@ -21,6 +21,7 @@ export const ProtonMeetSpotlightWrapper = forwardRef<HTMLDivElement, ProtonMeetS
                 originalPlacement="left"
                 onClose={onClose}
             >
+                {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- Dismiss when the nested button fires a click, including keyboard activation. */}
                 <div ref={ref} onClick={onClose}>
                     {children}
                 </div>

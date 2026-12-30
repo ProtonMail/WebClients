@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { TextAreaWithCounter } from '@proton/atoms/TextAreaWithCounter/TextAreaWithCounter';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import CalendarInviteButtons from '@proton/calendar-settings/CalendarInviteButtons';
 import { DeleteNoteButton, EditNoteButton } from '@proton/calendar-settings/RsvpSection/RsvpSectionButtons';
 import { stripAllTags } from '@proton/calendar/sanitize';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
 import { ICAL_ATTENDEE_STATUS, VIEWS } from '@proton/shared/lib/calendar/constants';

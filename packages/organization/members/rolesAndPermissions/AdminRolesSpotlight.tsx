@@ -3,8 +3,8 @@ import type { PropsWithChildren } from 'react';
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
-import type { SpotlightProps } from '@proton/components/components/spotlight/Spotlight';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import type { SpotlightProps } from '@proton/atoms/Spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 
 interface Props extends Omit<SpotlightProps, 'content' | 'type'> {
     title: string;

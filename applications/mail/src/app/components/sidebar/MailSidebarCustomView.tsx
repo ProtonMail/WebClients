@@ -3,9 +3,9 @@ import { useHistory } from 'react-router-dom';
 import { c, msgid } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import NewFeatureTag from '@proton/components/components/newFeatureTag/NewFeatureTag';
 import SimpleSidebarListItemHeader from '@proton/components/components/sidebar/SimpleSidebarListItemHeader';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { IcEnvelopeCheck } from '@proton/icons/icons/IcEnvelopeCheck';

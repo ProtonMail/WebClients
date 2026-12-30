@@ -10,6 +10,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { ContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
@@ -25,7 +26,6 @@ import ErrorBoundary from '../../containers/app/ErrorBoundary';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import useIsB2BAdmin from '../../hooks/useIsB2BAdmin';
 import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
-import Spotlight from '../spotlight/Spotlight';
 import useSpotlightShow from '../spotlight/useSpotlightShow';
 import TopNavbarListItemButton from './TopNavbarListItemButton';
 

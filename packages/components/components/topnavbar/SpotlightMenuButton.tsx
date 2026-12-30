@@ -6,6 +6,7 @@ import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import useToggle from '@proton/hooks/useToggle';
 import type { IconComponent } from '@proton/icons/component';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
@@ -13,7 +14,6 @@ import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 
 import SettingsLink from '../link/SettingsLink';
-import Spotlight from '../spotlight/Spotlight';
 import { GetStartedButton } from './GetStartedButton';
 
 export type DisplayItem = DropdownDisplayItem | LinkDisplayItem;

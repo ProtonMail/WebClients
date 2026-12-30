@@ -6,6 +6,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { FeatureCode } from '@proton/features/interface';
 import { PLANS } from '@proton/payments/core/constants';
 import { DARK_WEB_MONITORING_NAME, SECOND } from '@proton/shared/lib/constants';
@@ -13,7 +14,6 @@ import { isUserAccountOlderThanOrEqualToDays } from '@proton/shared/lib/user/hel
 import spotlightImg from '@proton/styles/assets/img/illustrations/sentinel-shield-bolt-breach-alert.svg';
 
 import useSpotlightOnFeature from '../../../../hooks/useSpotlightOnFeature';
-import Spotlight from '../../../spotlight/Spotlight';
 import useSpotlightShow from '../../../spotlight/useSpotlightShow';
 
 interface Props {

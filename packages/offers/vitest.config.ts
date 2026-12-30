@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import path from 'node:path';
 import { mergeConfig } from 'vitest/config';
 
 import { sharedVitestConfig } from '@proton/vitest-config/shared';
@@ -9,7 +10,8 @@ export default mergeConfig(sharedVitestConfig, {
         alias: [
             {
                 find: /^.*\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm)$/,
-                replacement: '@proton/components/__mocks__/fileMock.js',
+                // Resolve independently of the asset importer, which may not depend on Components.
+                replacement: path.resolve(__dirname, '../components/__mocks__/fileMock.js'),
             },
         ],
     },

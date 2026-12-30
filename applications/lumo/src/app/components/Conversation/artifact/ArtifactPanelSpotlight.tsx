@@ -2,7 +2,7 @@ import type { MouseEventHandler, ReactElement, RefObject } from 'react';
 
 import { c } from 'ttag';
 
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 interface ArtifactPanelSpotlightContentProps {

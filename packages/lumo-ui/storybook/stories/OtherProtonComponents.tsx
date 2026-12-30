@@ -15,10 +15,10 @@ import { Kbd } from '@proton/atoms/Kbd/Kbd';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import { ProgressRing } from '@proton/charts/ProgressRing';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
 import { Catalog, ComponentName } from './ComponentGallery';
