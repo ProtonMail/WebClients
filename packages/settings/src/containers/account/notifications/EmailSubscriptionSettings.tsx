@@ -1,8 +1,8 @@
+import { PasswordRemindersRow } from '@proton/account-security/passwordReminders/PasswordRemindersSettings';
 import { usePasswordReminder } from '@proton/account/passwordReminder/hooks';
 import { DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { EmailSubscriptionDescription } from '@proton/components/containers/account/EmailSubscriptionSection';
 import { EmailSubscriptionCardToggles } from '@proton/components/containers/account/EmailSubscriptionToggles';
-import { PasswordRemindersRow } from '@proton/components/containers/account/passwordReminders/PasswordRemindersSettings';
 import { useEmailSubscriptions } from '@proton/components/containers/account/useEmailSubscriptions';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import {

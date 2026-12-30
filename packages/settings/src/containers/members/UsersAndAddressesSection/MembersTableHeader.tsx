@@ -7,10 +7,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
-import { SetupOrgSpotlight } from '@proton/components/containers/account/spotlights/passB2bOnboardingSpotlights/PassB2bOnboardingSpotlights';
 import useCanClaimProtonSubdomain from '@proton/components/containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
 import { type APP_NAMES, BRAND_NAME } from '@proton/shared/lib/constants';
 
+import { SetupOrgSpotlight } from '../../pass/spotlights/PassB2bOnboardingSpotlights';
 import SetUpDomainBanner from './SetUpDomainBanner';
 import { getInvitationAcceptLimit, getInvitationLimit } from './helper';
 import type { UseUserMemberActions } from './useMemberActions';

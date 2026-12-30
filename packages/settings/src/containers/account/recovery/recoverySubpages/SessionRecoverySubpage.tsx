@@ -5,6 +5,9 @@ import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import { toggleSignedInReset } from '@proton/account-recovery/recovery/userSettingsActions';
+import ChangePasswordModal, { MODES } from '@proton/account-security/password/ChangePasswordModal';
+import ReauthUsingRecoveryModal from '@proton/account-security/password/ReauthUsingRecoveryModal';
+import InitiateSessionRecoveryModal from '@proton/account-security/sessionRecovery/InitiateSessionRecoveryModal';
 import {
     selectAvailableRecoveryMethods,
     selectSessionRecoveryData,
@@ -16,11 +19,8 @@ import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import ChangePasswordModal, { MODES } from '@proton/components/containers/account/ChangePasswordModal';
-import ReauthUsingRecoveryModal from '@proton/components/containers/account/ReauthUsingRecoveryModal';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
-import InitiateSessionRecoveryModal from '@proton/components/containers/account/sessionRecovery/InitiateSessionRecoveryModal';
 import useLoading from '@proton/hooks/useLoading';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
 import { IcShieldExclamationFilled } from '@proton/icons/icons/IcShieldExclamationFilled';

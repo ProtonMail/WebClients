@@ -9,7 +9,6 @@ import SidebarNav from '@proton/components/components/sidebar/SidebarNav';
 import { Tree } from '@proton/components/components/sidebar/nav/Tree';
 import AppVersion from '@proton/components/components/version/AppVersion';
 import { useAccountSpotlights } from '@proton/components/containers/account/spotlights/AccountSpotlightsProvider';
-import { StartUsingPassSpotlight } from '@proton/components/containers/account/spotlights/passB2bOnboardingSpotlights/PassB2bOnboardingSpotlights';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, MEET_SHORT_APP_NAME, TRANSLATE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
@@ -21,6 +20,7 @@ import SidebarAppsList from './SidebarAppsList';
 import SidebarNavSkeleton from './SidebarNavSkeleton';
 import SidebarListWrapper from './containers/SidebarListWrapper';
 import CalendarSettingsSidebar from './containers/calendar/CalendarSettingsSidebar';
+import { StartUsingPassSpotlight } from './containers/pass/spotlights/PassB2bOnboardingSpotlights';
 import type { Routes } from './routes';
 import { sidebarBackButtonSlugs } from './sidebarBackButton';
 

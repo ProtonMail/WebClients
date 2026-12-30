@@ -1,0 +1,95 @@
+import type { FormEvent } from 'react';
+import { useState } from 'react';
+
+import { c } from 'ttag';
+
+import { userSettingsThunk } from '@proton/account/userSettings';
+import { useApi } from '@proton/app-context/useApi';
+import { useNotifications } from '@proton/app-context/useNotifications';
+import { Button } from '@proton/atoms/Button/Button';
+import { Form } from '@proton/atoms/Form/Form';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import useErrorHandler from '@proton/components/hooks/useErrorHandler';
+import useLoading from '@proton/hooks/useLoading';
+import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
+import { CacheType } from '@proton/redux-utilities/interface';
+import { renameSecurityKey } from '@proton/shared/lib/api/settings';
+import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
+
+import { maxSecurityKeyNameLength } from './constants';
+
+interface Props extends ModalProps {
+    id: string;
+    name: string;
+}
+
+const EditSecurityKeyModal = ({ id, name, onClose, ...rest }: Props) => {
+    const [loading, withLoading] = useLoading();
+    const normalApi = useApi();
+    const errorHandler = useErrorHandler();
+    const silentApi = <T,>(config: any) => normalApi<T>({ ...config, silence: true });
+    const dispatch = useDispatch();
+    const { validator, onFormSubmit } = useFormErrors();
+    const [newName, setNewName] = useState(name);
+    const { createNotification } = useNotifications();
+
+    const handleUpdate = () => {
+        const run = async () => {
+            try {
+                await silentApi(renameSecurityKey(id, { Name: newName }));
+                await dispatch(userSettingsThunk({ cache: CacheType.None }));
+                createNotification({
+                    text: c('fido2: Info').t`Security key updated`,
+                });
+                onClose?.();
+            } catch (e) {
+                errorHandler(e);
+                return;
+            }
+        };
+        void withLoading(run());
+    };
+
+    return (
+        <Modal
+            as={Form}
+            onSubmit={(event: FormEvent<HTMLFormElement>) => {
+                if (!onFormSubmit(event.currentTarget)) {
+                    return;
+                }
+                handleUpdate();
+            }}
+            onClose={onClose}
+            size="small"
+            {...rest}
+        >
+            <ModalHeader title={c('fido2: Title').t`Name your security key`} />
+            <ModalContent>
+                <InputField
+                    autoFocus
+                    maxLength={maxSecurityKeyNameLength}
+                    label={c('fido2: Label').t`Key name`}
+                    error={validator([requiredValidator(newName)])}
+                    value={newName}
+                    onValue={setNewName}
+                />
+            </ModalContent>
+            <ModalFooter>
+                <Button onClick={onClose} disabled={loading}>
+                    {c('Action').t`Cancel`}
+                </Button>
+                <Button loading={loading} type="submit" color="norm">
+                    {c('Action').t`Save`}
+                </Button>
+            </ModalFooter>
+        </Modal>
+    );
+};
+
+export default EditSecurityKeyModal;

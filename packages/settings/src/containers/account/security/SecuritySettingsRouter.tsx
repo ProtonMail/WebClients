@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
 import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
+import TwoFactorSection from '@proton/account-security/twoFactor/TwoFactorSection';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
-import TwoFactorSection from '@proton/components/containers/account/TwoFactorSection';
 import CredentialLeakSection from '@proton/components/containers/credentialLeak/CredentialLeakSection';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import PrivateMainSubSettingsArea from '@proton/components/containers/layout/PrivateMainSubSettingsArea';

@@ -44,7 +44,7 @@ vi.mock('@proton/account-security/sso/AuthDevicesSettings', () => ({
     __esModule: true,
     default: mockSection('AuthDevicesSettings'),
 }));
-vi.mock('@proton/components/containers/account/TwoFactorSection', () => ({
+vi.mock('@proton/account-security/twoFactor/TwoFactorSection', () => ({
     __esModule: true,
     default: mockSection('TwoFactorSection'),
 }));
