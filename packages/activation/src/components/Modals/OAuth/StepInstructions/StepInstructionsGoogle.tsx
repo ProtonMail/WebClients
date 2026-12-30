@@ -7,7 +7,6 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import VideoInstructions from '@proton/components/components/videoInstructions/VideoInstructions';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import oauthInstructionsMp4 from '@proton/styles/assets/videos/easySwitch/oauth-instructions.mp4';
 import oauthInstructionsWebm from '@proton/styles/assets/videos/easySwitch/oauth-instructions.webm';
@@ -20,6 +19,7 @@ import {
 } from '../../../../logic/draft/oauthDraft/oauthDraft.selector';
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../../logic/store';
 import { trackAccountImportEasySwitchInstructionsViewed } from '../../../../telemetry/accountImportFlow';
+import { VideoInstructions } from './VideoInstructions';
 
 interface Props {
     triggerOAuth: () => void;
