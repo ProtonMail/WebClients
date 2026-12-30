@@ -17,8 +17,6 @@ import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import useSortedList from '@proton/components/hooks/useSortedList';
-import useUserVPN from '@proton/components/hooks/useUserVPN';
-import useVPNLogicals from '@proton/components/hooks/useVPNLogicals';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { getCheckoutPath } from '@proton/payments/core/checkout';
@@ -29,6 +27,8 @@ import { SORT_DIRECTION, VPN_APP_NAME, VPN_CONNECTIONS, VPN_HOSTNAME } from '@pr
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import type { Logical } from '@proton/shared/lib/vpn/Logical';
 
+import { useUserVPN } from '../../hooks/useUserVPN';
+import { useVPNLogicals } from '../../hooks/useVPNLogicals';
 import ConfigsTable, { CATEGORY } from './ConfigsTable';
 import ServerConfigs from './ServerConfigs';
 import type { EnhancedLogical } from './interface';

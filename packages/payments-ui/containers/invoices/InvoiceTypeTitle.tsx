@@ -49,8 +49,6 @@ interface Props {
     invoice: Invoice;
 }
 
-const InvoiceTypeTitle = ({ invoice }: Props) => {
+export const InvoiceTypeTitle = ({ invoice }: Props) => {
     return <>{getType(invoice)}</>;
 };
-
-export default InvoiceTypeTitle;

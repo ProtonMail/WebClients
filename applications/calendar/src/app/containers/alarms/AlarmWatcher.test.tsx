@@ -26,7 +26,13 @@ vi.mock('@proton/calendar/calendarEvent/useGetCalendarEventRaw', () => {
     const getCalendarEventRaw = () => Promise.resolve({ veventComponent: {} });
     return { useGetCalendarEventRaw: () => getCalendarEventRaw };
 });
-vi.mock('@proton/components/hooks/useHasSuspendedCounter', () => ({ default: () => false }));
+vi.mock('./useHasSuspendedCounter', () => {
+    return {
+        useHasSuspendedCounter: () => {
+            return 0;
+        },
+    };
+});
 
 const alarmDueNow = {
     ID: 'alarm-id',

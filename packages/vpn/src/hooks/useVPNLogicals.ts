@@ -5,7 +5,7 @@ import { useCache } from '@proton/app-context/useCache';
 import { queryVPNLogicalServerInfo, queryVPNLogicalServerLookup } from '@proton/shared/lib/api/vpn';
 import type { Logical } from '@proton/shared/lib/vpn/Logical';
 
-const useVPNLogicals = () => {
+export const useVPNLogicals = () => {
     const api = useApi();
     const mountedRef = useRef(true);
     const cache = useCache();
@@ -108,5 +108,3 @@ const useVPNLogicals = () => {
         [state]
     );
 };
-
-export default useVPNLogicals;

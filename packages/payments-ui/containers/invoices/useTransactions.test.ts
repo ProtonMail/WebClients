@@ -1,12 +1,12 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import { hookWrapper } from '@proton/components/testing/hocs/helpers';
+import { withApi } from '@proton/components/testing/with-api';
 import { queryTransactions } from '@proton/payments/core/api/api';
 import { InvoiceOwner, TransactionState, TransactionType } from '@proton/payments/core/constants';
 import { addApiMock } from '@proton/test-api/vitest/api';
 
-import { hookWrapper } from '../../testing/hocs/helpers';
-import { withApi } from '../../testing/with-api';
-import useTransactions from './useTransactions';
+import { useTransactions } from './useTransactions';
 
 const wrapper = hookWrapper(withApi());
 

@@ -9,7 +9,7 @@ interface Props {
     className?: string;
 }
 
-const AutoSaveContactsToggle = ({ autoSaveContacts, id, className }: Props) => {
+export const AutoSaveContactsToggle = ({ autoSaveContacts, id, className }: Props) => {
     const { update, isLoading } = useUpdateMailSetting();
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -26,5 +26,3 @@ const AutoSaveContactsToggle = ({ autoSaveContacts, id, className }: Props) => {
         />
     );
 };
-
-export default AutoSaveContactsToggle;

@@ -2,15 +2,14 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { SettingsCardBody } from '@proton/components/containers/account/SettingsCardSection';
+import { PrivateMainSettingsAreaBase } from '@proton/components/containers/layout/PrivateMainSettingsArea';
+import type { SettingsAreaConfig, SettingsCardMaxWidth } from '@proton/components/containers/layout/interface';
+import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 import type { FeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
-
-import { SettingsCardBody } from '../../containers/account/SettingsCardSection';
-import { PrivateMainSettingsAreaBase } from '../../containers/layout/PrivateMainSettingsArea';
-import type { SettingsAreaConfig, SettingsCardMaxWidth } from '../../containers/layout/interface';
-import { SettingsLayoutVariant } from '../../containers/layout/interface';
 
 interface Props {
     config: SettingsAreaConfig;
@@ -40,7 +39,7 @@ const MaintenanceLayout = ({ card = false }: { card?: boolean }) => {
     );
 };
 
-const SettingsMaintenanceLayoutWrapper = ({
+export const SettingsMaintenanceLayoutWrapper = ({
     config,
     isSubsection,
     children,
@@ -79,5 +78,3 @@ const SettingsMaintenanceLayoutWrapper = ({
 
     return <>{children}</>;
 };
-
-export default SettingsMaintenanceLayoutWrapper;

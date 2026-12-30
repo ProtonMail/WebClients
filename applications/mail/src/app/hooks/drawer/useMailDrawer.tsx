@@ -6,7 +6,6 @@ import ContactDrawerAppButton from '@proton/components/components/drawer/drawerA
 import ReferralAppButton from '@proton/components/components/drawer/drawerAppButtons/ReferralAppButton';
 import SecurityCenterDrawerAppButton from '@proton/components/components/drawer/drawerAppButtons/SecurityCenterDrawerAppButton';
 import VPNDrawerAppButton from '@proton/components/components/drawer/drawerAppButtons/VPNDrawerAppButton';
-import useDisplayFeatureTourDrawerButton from '@proton/components/components/featureTour/useDisplayFeatureTourDrawerButton';
 import useAllowedProducts from '@proton/components/containers/organization/accessControl/useAllowedProducts';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { FeatureCode } from '@proton/features/interface';
@@ -26,6 +25,7 @@ import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { layoutActions } from '../../store/layout/layoutSlice';
 import { selectAliasSpotlightDue } from '../../store/layout/layoutSliceSelectors';
 import { trackAliasSpotlightClicked, trackAliasSpotlightShown } from '../../telemetry/byoeInboxCleanupEvents';
+import { useDisplayFeatureTourDrawerButton } from './useDisplayFeatureTourDrawerButton';
 
 const useMailDrawer = () => {
     const { appInView, showDrawerSidebar } = useDrawer();

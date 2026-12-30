@@ -8,7 +8,6 @@ import { useApi } from '@proton/app-context/useApi';
 import { getAlarmMessage, getNextEventTime } from '@proton/calendar/alarms';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
-import useHasSuspendedCounter from '@proton/components/hooks/useHasSuspendedCounter';
 import { create, createElectronNotification } from '@proton/desktop/desktopNotification';
 import { getEvent as getEventRoute } from '@proton/shared/lib/api/calendars';
 import { MINUTE } from '@proton/shared/lib/constants';
@@ -21,6 +20,7 @@ import noop from '@proton/utils/noop';
 
 import notificationIcon from '../../../assets/notification.png';
 import type { CalendarsEventsCache } from '../calendar/eventStore/interface';
+import { useHasSuspendedCounter } from './useHasSuspendedCounter';
 
 const MIN_CUTOFF = -MINUTE;
 

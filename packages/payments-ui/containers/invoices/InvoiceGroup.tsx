@@ -9,8 +9,6 @@ import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
-import InvoiceStateBadge from '@proton/components/containers/invoices/InvoiceStateBadge';
-import InvoiceTypeTitle from '@proton/components/containers/invoices/InvoiceTypeTitle';
 import { getInvoicePaymentsVersion } from '@proton/payments-hooks/invoices/helpers';
 import { getInvoicePDF } from '@proton/payments/core/api/api';
 import type { Invoice } from '@proton/payments/core/interface';
@@ -19,6 +17,8 @@ import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 
 import InvoiceActions from './InvoiceActions';
 import InvoiceAmount from './InvoiceAmount';
+import { InvoiceStateBadge } from './InvoiceStateBadge';
+import { InvoiceTypeTitle } from './InvoiceTypeTitle';
 import type { PdfPreviewControls } from './PaymentsPdfPreview';
 import PaymentsPdfPreview from './PaymentsPdfPreview';
 import type { InvoicesHook } from './useInvoices';

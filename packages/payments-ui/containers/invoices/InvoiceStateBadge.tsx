@@ -36,12 +36,10 @@ interface Props {
     invoice: Invoice;
 }
 
-const InvoiceStateBadge = ({ invoice }: Props) => {
+export const InvoiceStateBadge = ({ invoice }: Props) => {
     return (
         <Badge type={TYPES[invoice.State] || 'default'} data-testid="invoice-state">
             {getStatesI18N(invoice.State)}
         </Badge>
     );
 };
-
-export default InvoiceStateBadge;

@@ -1,8 +1,9 @@
 import { c } from 'ttag';
 
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
-import TipsAndInsightsToggle from '@proton/components/containers/general/TipsAndTricksToggle';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
+
+import { TipsAndInsightsToggle } from './TipsAndInsightsToggle';
 
 export const TipsAndInsights = () => {
     return (

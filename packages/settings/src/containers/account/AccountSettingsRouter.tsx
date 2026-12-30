@@ -6,7 +6,6 @@ import NonPrivateRecoverySection from '@proton/account-recovery/recovery/NonPriv
 import SignInWithAnotherDeviceSettings from '@proton/account-recovery/recovery/SignInWithAnotherDeviceSettings';
 import EasySwitchSettingsArea from '@proton/activation/src/components/SettingsArea/SettingsArea';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
-import SettingsMaintenanceLayoutWrapper from '@proton/components/components/maintenanceLayout/SettingsMaintenanceLayoutWrapper';
 import AccessibilitySection from '@proton/components/containers/account/AccessibilitySection';
 import DeleteSection from '@proton/components/containers/account/DeleteSection';
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
@@ -49,6 +48,7 @@ import { VpnBlogSection } from '@proton/vpn/components/VpnBlogSection';
 
 import FamilyPlanSection from './FamilyPlanSection';
 import { SettingsLinkRedirect, type SettingsLinkRedirectRule } from './SettingsLinkRedirect';
+import { SettingsMaintenanceLayoutWrapper } from './SettingsMaintenanceLayoutWrapper';
 import UpgradePage from './UpgradePage';
 import UsernameSection from './UsernameSection';
 import ApiUsageSettings from './apiUsage/ApiUsageSettings';

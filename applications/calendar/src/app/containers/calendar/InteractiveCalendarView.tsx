@@ -55,7 +55,6 @@ import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonic
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
 import { useModalsMap } from '@proton/components/hooks/useModalsMap';
-import usePreventCloseTab from '@proton/components/hooks/usePreventCloseTab';
 import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
 import getSendPreferences from '@proton/mail-message/helpers/send/getSendPreferences';
 import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
@@ -229,6 +228,7 @@ import { openEventInEditMode } from './openEventInEditMode';
 import { useCalendarSearch } from './search/CalendarSearchProvider';
 import { getInitialTargetEventData } from './targetEventHelper';
 import { useCalendarActionsOnLoad } from './useCalendarActionsOnLoad';
+import { usePreventCloseTab } from './usePreventCloseTab';
 
 const getNormalizedTime = (isAllDay: boolean, initial: DateTimeModel, dateFromCalendar: Date) => {
     if (!isAllDay) {

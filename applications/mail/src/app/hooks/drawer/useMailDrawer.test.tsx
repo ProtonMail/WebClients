@@ -1,7 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 
 import SecurityCenterDrawerAppButton from '@proton/components/components/drawer/drawerAppButtons/SecurityCenterDrawerAppButton';
-import useDisplayFeatureTourDrawerButton from '@proton/components/components/featureTour/useDisplayFeatureTourDrawerButton';
 import useAllowedProducts from '@proton/components/containers/organization/accessControl/useAllowedProducts';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { FeatureCode } from '@proton/features/interface';
@@ -15,16 +14,16 @@ import { getStoreWrapper } from '../../helpers/tests/render';
 import { useHasLumoFloatingPanel } from '../../lumo/floating/LumoFloatingPanelProvider';
 import { layoutActions } from '../../store/layout/layoutSlice';
 import { selectAliasSpotlightDue, selectAliasesOpenedFromSpotlight } from '../../store/layout/layoutSliceSelectors';
+import { useDisplayFeatureTourDrawerButton } from './useDisplayFeatureTourDrawerButton';
 import useMailDrawer from './useMailDrawer';
 
 vi.mock('../../lumo/floating/LumoFloatingPanelProvider', async () => ({
     ...(await vi.importActual('../../lumo/floating/LumoFloatingPanelProvider')),
     useHasLumoFloatingPanel: vi.fn(),
 }));
-vi.mock('@proton/components/components/featureTour/useDisplayFeatureTourDrawerButton', () => ({
-    __esModule: true,
-    default: vi.fn(),
-}));
+vi.mock('./useDisplayFeatureTourDrawerButton', () => {
+    return { useDisplayFeatureTourDrawerButton: vi.fn() };
+});
 vi.mock('@proton/components/containers/organization/accessControl/useAllowedProducts', () => ({
     __esModule: true,
     default: vi.fn(),

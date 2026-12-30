@@ -16,7 +16,7 @@ interface Props {
     dropdownExpanded?: boolean;
 }
 
-const DrawerAppHeaderCustomTitle = ({
+export const DrawerAppHeaderCustomTitle = ({
     onToggleDropdown,
     onCloseDropdown,
     dropdownTitle,
@@ -52,5 +52,3 @@ const DrawerAppHeaderCustomTitle = ({
         </div>
     );
 };
-
-export default DrawerAppHeaderCustomTitle;

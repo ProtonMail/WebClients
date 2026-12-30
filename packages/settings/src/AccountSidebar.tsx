@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import Sidebar from '@proton/components/components/sidebar/Sidebar';
-import SidebarBackButton from '@proton/components/components/sidebar/SidebarBackButton';
 import SidebarList from '@proton/components/components/sidebar/SidebarList';
 import SidebarNav from '@proton/components/components/sidebar/SidebarNav';
 import { Tree } from '@proton/components/components/sidebar/nav/Tree';
@@ -16,6 +15,7 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, MEET_SHORT_APP_NAME, TRANSLATE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { useB2BAdminNavigation } from '@proton/vpn/contexts/navigation';
 
+import { AccountSidebarBackButton } from './AccountSidebarBackButton';
 import { HideMsp } from './HideMsp';
 import SidebarAppsList from './SidebarAppsList';
 import SidebarNavSkeleton from './SidebarNavSkeleton';
@@ -90,7 +90,7 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
                 backButtonText && (
                     <HideMsp>
                         <StartUsingPassSpotlight app={app}>
-                            <SidebarBackButton
+                            <AccountSidebarBackButton
                                 to="/"
                                 toApp={app}
                                 target="_self"
@@ -100,7 +100,7 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
                                 onClick={handleClick}
                             >
                                 {backButtonText}
-                            </SidebarBackButton>
+                            </AccountSidebarBackButton>
                         </StartUsingPassSpotlight>
                     </HideMsp>
                 )

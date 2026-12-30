@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { InvoiceState, InvoiceType } from '@proton/payments/core/constants';
 import type { Invoice } from '@proton/payments/core/interface';
 
-import InvoiceTypeTitle from './InvoiceTypeTitle';
+import { InvoiceTypeTitle } from './InvoiceTypeTitle';
 
 it('should render', () => {
     const invoice: Invoice = {
