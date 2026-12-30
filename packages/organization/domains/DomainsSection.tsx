@@ -10,6 +10,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
@@ -17,7 +18,6 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import PermissionTooltip from '@proton/components/components/orgPermissions/PermissionTooltip';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';

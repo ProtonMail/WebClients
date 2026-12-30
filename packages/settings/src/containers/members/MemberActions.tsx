@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import type { getSSODomainsSet } from '@proton/account/samlSSO/helper';
-import DropdownActionsIcon from '@proton/components/components/dropdown/DropdownActionsIcon';
+import { DropdownActionsIcon } from '@proton/atoms/Dropdown/DropdownActionsIcon';
 import useLoading from '@proton/hooks/useLoading';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import type { APP_NAMES } from '@proton/shared/lib/constants';

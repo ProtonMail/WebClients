@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import useLoading from '@proton/hooks/useLoading';
 import type { Transaction } from '@proton/payments/core/interface';
 import isTruthy from '@proton/utils/isTruthy';

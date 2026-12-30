@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Info } from '@proton/atoms/Info/Info';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
 import { Table } from '@proton/atoms/Table/Table';
@@ -11,7 +12,6 @@ import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import SettingsPageTitle from '@proton/components/containers/account/SettingsPageTitle';

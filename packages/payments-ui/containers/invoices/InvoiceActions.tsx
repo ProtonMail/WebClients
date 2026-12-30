@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { useRedirectToAccountApp } from '@proton/components/containers/desktop/useRedirectToAccountApp';
 import useModals from '@proton/components/hooks/useModals';
 import useLoading from '@proton/hooks/useLoading';
