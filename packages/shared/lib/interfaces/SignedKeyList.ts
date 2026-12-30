@@ -4,16 +4,6 @@ export interface SignedKeyList {
     Signature: string;
 }
 
-// Metadata of a public key included in the SKL's Data property
-// NB: some old users have duplicate keys (same fingerprints) which result in duplicate,
-// potentially identical SignedKeyListItems.
-export interface SignedKeyListItem {
-    Primary: 0 | 1;
-    Flags: number;
-    Fingerprint: string;
-    SHA256Fingerprints: string[];
-}
-
 interface SKLEpochs {
     Data: string | null;
     Signature: string | null;

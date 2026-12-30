@@ -1,13 +1,13 @@
 import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { Button } from '@proton/atoms/Button/Button';
 import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 
 interface Props extends Omit<PromptProps, 'title' | 'buttons' | 'children'> {
     onConfirm: () => void;

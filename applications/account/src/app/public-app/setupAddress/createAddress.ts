@@ -1,3 +1,5 @@
+import { type AddressGenerationPayload, handleAddressGeneration } from '@proton/account/addresses/setupAddress';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { getUser } from '@proton/shared/lib/authentication/getUser';
@@ -5,8 +7,6 @@ import { sendPasswordChangeMessageToTabs } from '@proton/shared/lib/authenticati
 import { persistSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { type AddressGenerationPayload, handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AuthSession } from '../authSession';
 

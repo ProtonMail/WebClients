@@ -1,11 +1,11 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
+import { AuthDeviceState } from '@proton/account/sso/device';
 import { PLANS } from '@proton/payments/core/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { UserType } from '@proton/shared/lib/interfaces/User';
 import { SETTINGS_PASSWORD_MODE } from '@proton/shared/lib/interfaces/UserSettings';
-import { AuthDeviceState } from '@proton/shared/lib/keys/device';
 import { isAdmin } from '@proton/shared/lib/user/helpers';
 
 import type { AuthStore } from '../../lib/auth/store';

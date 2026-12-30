@@ -1,14 +1,11 @@
 import { AUTH_VERSION } from '@protontech/crypto/srp';
 import { c } from 'ttag';
 
-import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { auth2FA, getInfo } from '@proton/shared/lib/api/auth';
-import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getKeySalts } from '@proton/shared/lib/api/keys';
 import { upgradePassword } from '@proton/shared/lib/api/settings';
 import { getUser } from '@proton/shared/lib/api/user';
-import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { SecondPasswordError, TOTPError } from '@proton/shared/lib/authentication/error';
 import type { AuthResponse, AuthVersion, Fido2Data, InfoResponse } from '@proton/shared/lib/authentication/interface';
@@ -23,7 +20,6 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { KeySalt as tsKeySalt } from '@proton/shared/lib/interfaces/KeySalt';
 import type { User as tsUser } from '@proton/shared/lib/interfaces/User';
 import { getRequiresPasswordSetup } from '@proton/shared/lib/keys/accountType';
-import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
 import { srpVerify } from '@proton/shared/lib/srp';
 
 import type { AuthSession } from '../app/interface';
@@ -41,10 +37,8 @@ export interface AuthCacheResult {
     authResponse: AuthResponse;
     authVersion: AuthVersion;
     authTypes: AuthTypes;
-    username: string;
     loginPassword: string;
     persistent: boolean;
-    productParam: ProductParam;
     /** Loaded after the second factor; the unlock step needs them. */
     account?: { user: tsUser; salts: tsKeySalt[] };
 }
@@ -154,36 +148,6 @@ export const handleUnlock = async ({
     return unlock({ cache, ...cache.account, clearKeyPassword });
 };
 
-/** Accounts without keys that need an address: set it up with the login password, then sign in. */
-const setupPassword = async ({ cache }: { cache: AuthCacheResult }) => {
-    const { api, username, loginPassword } = cache;
-
-    const [domains, addresses] = await Promise.all([
-        api<{ Domains: string[] }>(queryAvailableDomains('signup')).then(({ Domains }) => Domains),
-        getAllAddresses(api),
-    ]);
-
-    const keyPassword = await handleSetupAddressKeys({
-        api,
-        username,
-        password: loginPassword,
-        addresses,
-        domains,
-        // Key transparency is off in the standalone app
-        preAuthKTVerify: () => async () => {},
-        productParam: cache.productParam,
-    });
-
-    return finalizeLogin({
-        cache,
-        // The keys were just created
-        user: await fetchUser(api),
-        loginPassword,
-        keyPassword,
-        clearKeyPassword: loginPassword,
-    });
-};
-
 const next = async ({ cache, from }: { cache: AuthCacheResult; from: AuthStep }): Promise<AuthActionResponse> => {
     const { api, authTypes, authResponse, loginPassword } = cache;
 
@@ -194,12 +158,9 @@ const next = async ({ cache, from }: { cache: AuthCacheResult; from: AuthStep })
     const [user, salts] = await Promise.all([fetchUser(api), fetchSalts(api)]);
 
     if (user.Keys.length === 0) {
-        if (authResponse.TemporaryPassword) {
-            // Neither caller has a new password step; the account sign-in handles temporary passwords
-            throw new Error('Temporary passwords are not supported here');
-        }
-        if (getRequiresPasswordSetup(user, false)) {
-            return setupPassword({ cache });
+        if (authResponse.TemporaryPassword || getRequiresPasswordSetup(user, false)) {
+            // Only the account sign-in can set a new password or create the keys
+            throw new Error('Sign in to the account app first to finish setting up this account');
         }
         return finalizeLogin({ cache, user, loginPassword });
     }
@@ -272,31 +233,25 @@ export const handleLogin = async ({
 export const handleNextLogin = async ({
     authResponse,
     authVersion,
-    username,
     password,
     persistent,
     api,
     appName,
-    productParam,
 }: {
     authVersion: AuthVersion;
     authResponse: AuthResponse;
-    username: string;
     password: string;
     persistent: boolean;
     api: Api;
     appName: APP_NAMES;
-    productParam: ProductParam;
 }): Promise<AuthActionResponse> => {
     const cache: AuthCacheResult = {
         api,
         authResponse,
         authVersion,
         authTypes: getAuthTypes({ info: authResponse, app: appName, location: window.location }),
-        username,
         loginPassword: password,
         persistent,
-        productParam,
     };
     return next({ cache, from: AuthStep.LOGIN });
 };

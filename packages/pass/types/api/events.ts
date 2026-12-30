@@ -1,3 +1,4 @@
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import type { Invoice } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 /* TODO: add all server events
@@ -10,7 +11,6 @@ import type { GroupMember, GroupMembershipReturn } from '@proton/shared/lib/inte
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 
 export enum EventActions {
     DELETE = 0,

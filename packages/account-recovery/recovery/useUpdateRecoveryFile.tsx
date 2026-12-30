@@ -1,9 +1,9 @@
-import { updateDeviceRecoverySettingsThunk } from '@proton/account/recovery/deviceRecovery';
-import type { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
+import type { selectRecoveryFileData } from '@proton/account/recovery/recoveryFileActions';
 import { useDispatch } from '@proton/account/store/hooks';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import VoidRecoveryFilesModal from './VoidRecoveryFilesModal';
+import { updateDeviceRecoverySettingsThunk } from './deviceRecovery';
 import { useRecoverySettingsTelemetry } from './recoverySettingsTelemetry';
 
 interface UseUpdateRecoveryFileOptions {

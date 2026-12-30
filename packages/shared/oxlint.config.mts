@@ -14,6 +14,16 @@ export default createOxlintConfig({
                 group: ['@proton/desktop', '@proton/desktop/*'],
                 message: '@proton/shared must not import @proton/desktop.',
             },
+            {
+                // Both depend on this package.
+                group: [
+                    '@proton/account',
+                    '@proton/account/*',
+                    '@proton/key-transparency',
+                    '@proton/key-transparency/*',
+                ],
+                message: '@proton/shared must not import @proton/account or @proton/key-transparency.',
+            },
         ],
     },
 });

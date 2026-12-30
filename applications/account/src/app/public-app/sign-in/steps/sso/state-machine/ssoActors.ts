@@ -1,9 +1,10 @@
 import { fromCallback, fromPromise } from 'xstate';
 
+import type { DeviceSecretUser } from '@proton/account/sso/authDevice';
+import { AuthDeviceInvalidError } from '@proton/account/sso/device';
 import { askAdminConfig } from '@proton/shared/lib/api/authDevice';
 import { getApiError, getIs401Error } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
-import { AuthDeviceInvalidError, type DeviceSecretUser } from '@proton/shared/lib/keys/device';
 
 import type { AuthSession } from '../../../../authSession';
 import type { SSODataTypes } from '../../../auth/interface';

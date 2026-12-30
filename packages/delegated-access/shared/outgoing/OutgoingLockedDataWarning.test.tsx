@@ -2,8 +2,8 @@ import { render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
+import type { KeyReactivationRequest } from '@proton/account/keys/reactivation/interface';
 import useFeature from '@proton/features/useFeature';
-import type { KeyReactivationRequest } from '@proton/shared/lib/keys/reactivation/interface';
 
 import { OutgoingLockedDataWarning, useShouldShowLockedDataWarning } from './OutgoingLockedDataWarning';
 

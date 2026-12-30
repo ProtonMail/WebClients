@@ -2,6 +2,7 @@ import { CryptoProxy } from '@protontech/crypto';
 import { fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
+import type { VerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import { getEvent, queryEventsIDs } from '@proton/shared/lib/api/calendars';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { SECOND } from '@proton/shared/lib/constants';
@@ -17,7 +18,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Key } from '@proton/shared/lib/interfaces/Key';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
 import type { CalendarEventsIDsQuery } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { CalendarSettings, VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';

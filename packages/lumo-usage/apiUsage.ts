@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { getIsMemberDisabled, getIsMemberInvited } from '@proton/account/members/memberHelper';
 import { LUMO_APP_NAME, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberDisabled, getIsMemberInvited } from '@proton/shared/lib/keys/memberHelper';
 
 import {
     API_TOKEN_CREDITS_PER_MILLION,

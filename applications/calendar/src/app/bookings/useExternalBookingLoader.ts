@@ -12,13 +12,13 @@ import { deriveBookingUid } from '@proton/calendar/bookings/crypto/bookingEncryp
 import { bookingCalendarKeySignatureContextValue } from '@proton/calendar/bookings/crypto/cryptoHelpers';
 import type { ExternalBookingPagePayload, ExternalBookingPageSlotsPayload } from '@proton/calendar/interfaces/Bookings';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
+import type { GetVerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
+import { shouldCheckSignatureVerificationStatus } from '@proton/key-transparency/keys/verificationPreferences';
 import { getWeekStartsOn } from '@proton/shared/lib/date/date';
 import { SentryCalendarInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
-import { shouldCheckSignatureVerificationStatus } from '@proton/shared/lib/keys/verificationPreferencesHelpers';
 
 import { type BookingTimeslot, useBookingStore } from './booking.store';
 import { generateWeeklyRangeSimple, transformAvailableSlotToTimeslot } from './utils/bookingsHelpers';

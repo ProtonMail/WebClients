@@ -1,6 +1,7 @@
 import { CryptoProxy, type PrivateKeyReference, type PublicKeyReference } from '@protontech/crypto';
 import { type ThunkAction, type UnknownAction, miniSerializeError } from '@reduxjs/toolkit';
 
+import { KT_VERIFICATION_STATUS } from '@proton/key-transparency/interfaces';
 import { getAndVerifyApiKeys } from '@proton/key-transparency/keys/getAndVerifyApiKeys';
 import { verifyAddressKeyToRecover } from '@proton/key-transparency/verification/verifyKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -18,14 +19,13 @@ import type {
     OutgoingDelegatedAccessOutput,
 } from '@proton/shared/lib/interfaces/DelegatedAccess';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import { KT_VERIFICATION_STATUS } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { FetchedSignedKeyList } from '@proton/shared/lib/interfaces/SignedKeyList';
-import type { ReactivateKeysResult } from '@proton/shared/lib/keys/reactivation/interface';
 import noop from '@proton/utils/noop';
 
 import { addressKeysThunk } from '../addressKeys';
 import { reactivateKeysThunk } from '../addressKeys/reactivateKeysActions';
 import { addressesThunk } from '../addresses';
+import type { ReactivateKeysResult } from '../keys/reactivation/interface';
 import { getKTUserContext } from '../kt/actions';
 import { userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';

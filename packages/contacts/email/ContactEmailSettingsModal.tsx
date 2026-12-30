@@ -25,9 +25,13 @@ import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import getPublicKeysEmailHelper from '@proton/key-transparency/keys/getPublicKeysEmailHelper';
+import { getVerifyingKeys } from '@proton/key-transparency/keys/verificationPreferences';
+import { getContactPublicKeyModel } from '@proton/mail-message/helpers/encryptionPreferences/contactPublicKeyModel';
+import type { ContactPublicKeyModelWithApiKeySource } from '@proton/mail-message/helpers/encryptionPreferences/interface';
+import { extractScheme } from '@proton/mail-message/helpers/encryptionPreferences/mailSettings';
+import { sortApiKeys, sortPinnedKeys } from '@proton/mail-message/helpers/encryptionPreferences/publicKeys';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
-import { extractScheme } from '@proton/shared/lib/api/helpers/mailSettings';
 import type { CONTACT_MIME_TYPES } from '@proton/shared/lib/constants';
 import { MIME_TYPES, MIME_TYPES_MORE, PGP_SCHEMES } from '@proton/shared/lib/constants';
 import { VCARD_KEY_FIELDS } from '@proton/shared/lib/contacts/constants';
@@ -37,14 +41,7 @@ import {
     fromVCardProperties,
     getVCardProperties,
 } from '@proton/shared/lib/contacts/properties';
-import type { ContactPublicKeyModelWithApiKeySource } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import type { VCardContact, VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';
-import {
-    getContactPublicKeyModel,
-    getVerifyingKeys,
-    sortApiKeys,
-    sortPinnedKeys,
-} from '@proton/shared/lib/keys/publicKeys';
 import clsx from '@proton/utils/clsx';
 import uniqueBy from '@proton/utils/uniqueBy';
 

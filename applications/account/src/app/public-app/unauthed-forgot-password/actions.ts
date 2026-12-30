@@ -3,6 +3,12 @@ import { computeKeyPassword, generateKeySalt } from '@protontech/crypto/srp';
 
 import type { MemberResetSession } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import { changeMemberPasswordWithApprovedDevice } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import { getResetAddressesKeysV2 } from '@proton/account/keys/resetKeys';
+import { handleSetupAddressKeys } from '@proton/account/keys/setupAddressKeys';
+import { getKeysFromDeviceRecovery } from '@proton/account/recoveryFile/deviceRecovery';
+import { deviceRecovery } from '@proton/account/recoveryFile/deviceRecoveryHelper';
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { resetSelfAudit } from '@proton/key-transparency/shared/resetSelfAudit';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
@@ -21,15 +27,9 @@ import { persistSession } from '@proton/shared/lib/authentication/persistedSessi
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import { getRequiresPasswordSetup } from '@proton/shared/lib/keys/accountType';
-import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { getResetAddressesKeysV2 } from '@proton/shared/lib/keys/resetKeys';
-import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
 import { mnemonicToBase64RandomBytes } from '@proton/shared/lib/mnemonic/bip39Wrapper';
-import { getKeysFromDeviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecovery';
-import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHelper';
 import { srpAuth, srpVerify } from '@proton/shared/lib/srp';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';

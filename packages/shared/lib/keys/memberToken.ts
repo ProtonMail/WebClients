@@ -1,5 +1,9 @@
-import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
-import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto';
+import {
+    type PrivateKeyReference,
+    type PublicKeyReference,
+    CryptoProxy,
+    VERIFICATION_STATUS,
+} from '@protontech/crypto';
 
 /**
  * Decrypts a member token with the organization private key
@@ -22,27 +26,4 @@ export const decryptMemberToken = async (
     }
 
     return `${decryptedToken}`;
-};
-
-/**
- * Generates the member token to decrypt its member key
- */
-export const generateMemberToken = () => {
-    const token = crypto.getRandomValues(new Uint8Array(128));
-    return token.toBase64();
-};
-
-/**
- * Encrypt the member key password with a key.
- * @param token - The member key token in base64
- * @param privateKey - The key to encrypt the token with
- */
-export const encryptMemberToken = async (token: string, privateKey: PrivateKeyReference) => {
-    const { message: encryptedToken } = await CryptoProxy.encryptMessage({
-        textData: token,
-        stripTrailingSpaces: true,
-        encryptionKeys: [privateKey],
-        signingKeys: [privateKey],
-    });
-    return encryptedToken;
 };

@@ -3,7 +3,7 @@ import { selectEnrichedOutgoingDelegatedAccess } from '../../delegatedAccess/sha
 import { selectPasswordReminder } from '../../passwordReminder';
 import { selectAccountRecovery } from '../../recovery/accountRecovery';
 import { selectMnemonicData } from '../../recovery/mnemonic';
-import { selectRecoveryFileData } from '../../recovery/recoveryFile';
+import { selectRecoveryFileData } from '../../recovery/recoveryFileActions';
 import { selectSessionRecoveryData } from '../../recovery/sessionRecoverySelectors';
 import { selectUser } from '../../user';
 import { selectUserSettings } from '../../userSettings';
@@ -17,7 +17,7 @@ vi.mock('../../delegatedAccess/shared/outgoing/selector', () => ({
 vi.mock('../../passwordReminder', () => ({ selectPasswordReminder: vi.fn() }));
 vi.mock('../../recovery/accountRecovery', () => ({ selectAccountRecovery: vi.fn() }));
 vi.mock('../../recovery/mnemonic', () => ({ selectMnemonicData: vi.fn() }));
-vi.mock('../../recovery/recoveryFile', () => ({ selectRecoveryFileData: vi.fn() }));
+vi.mock('../../recovery/recoveryFileActions', () => ({ selectRecoveryFileData: vi.fn() }));
 vi.mock('../../recovery/sessionRecoverySelectors', () => ({ selectSessionRecoveryData: vi.fn() }));
 vi.mock('../../user', () => ({ selectUser: vi.fn() }));
 vi.mock('../../userSettings', () => ({ selectUserSettings: vi.fn() }));

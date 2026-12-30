@@ -1,8 +1,6 @@
-import type { KeyMigrationKTVerifier } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
-
 import { fetchLatestEpoch } from '../helpers/apiHelpers';
 import { KT_ERROR_TYPE, KeyTransparencyError, ktSentryReport, ktSentryReportError } from '../helpers/utils';
+import { type KeyMigrationKTVerifier, KeyTransparencyActivation } from '../interfaces';
 import { verifyAddressIsAbsent, verifyAddressIsObsolete } from '../verification/verifyAddress';
 
 export const createKeyMigrationKTVerifier = (ktActivation: KeyTransparencyActivation): KeyMigrationKTVerifier => {

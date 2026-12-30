@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { OutgoingDelegatedAccessProvider } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
+import { getInitialStates } from '@proton/account/keys/getInactiveKeys';
+import type { KeyReactivationRequest, KeyReactivationRequestState } from '@proton/account/keys/reactivation/interface';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
@@ -11,11 +13,6 @@ import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { pick } from '@proton/shared/lib/helpers/object';
-import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';
-import type {
-    KeyReactivationRequest,
-    KeyReactivationRequestState,
-} from '@proton/shared/lib/keys/reactivation/interface';
 
 import type { ReactivateKeysContentProps } from './interface';
 import { useReactivateKeysForms } from './useReactivateKeysForms';

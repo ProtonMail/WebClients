@@ -1,19 +1,15 @@
 import { CryptoProxy, type PrivateKeyReferenceV4 } from '@protontech/crypto';
 
+import { generateForwardingAddressKey } from '@proton/account/keys/generateForwardingAddressKey';
+import type { KTUserContext, KeyTransparencyCommit, KeyTransparencyVerify } from '@proton/key-transparency/interfaces';
 import { getAndVerifyApiKeys } from '@proton/key-transparency/keys/getAndVerifyApiKeys';
+import { getActiveAddressKeys } from '@proton/key-transparency/signedKeyList/getActiveKeys';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { IncomingAddressForwarding } from '@proton/shared/lib/interfaces/AddressForwarding';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import type {
-    KTUserContext,
-    KeyTransparencyCommit,
-    KeyTransparencyVerify,
-} from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { getAddressKeyToken } from '@proton/shared/lib/keys/addressKeys';
-import { generateForwardingAddressKey } from '@proton/shared/lib/keys/forward/generateForwardingAddressKey';
-import { getActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
 import { getEmailFromKey, splitKeys } from '@proton/shared/lib/keys/keys';
 import { decryptMemberToken } from '@proton/shared/lib/keys/memberToken';
 

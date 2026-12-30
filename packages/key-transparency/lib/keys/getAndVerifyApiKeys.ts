@@ -2,16 +2,12 @@ import { CryptoProxy, KeyCompatibilityLevel } from '@protontech/crypto';
 
 import { getAllPublicKeys } from '@proton/shared/lib/api/keys';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type {
-    ApiAddressKey,
-    GetAllPublicKeysResponse,
-    ProcessedApiKey,
-} from '@proton/shared/lib/interfaces/EncryptionPreferences';
-import type { KTUserContext, KeyTransparencyVerificationResult } from '@proton/shared/lib/interfaces/KeyTransparency';
+import type { ApiAddressKey, GetAllPublicKeysResponse } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import type { FetchedSignedKeyList } from '@proton/shared/lib/interfaces/SignedKeyList';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { verifyOutboundPublicKeys } from '../helpers/verifyOutboundPublicKeys';
+import type { KTUserContext, KeyTransparencyVerificationResult, ProcessedApiKey } from '../interfaces';
 
 export interface ApiKeysWithKTStatus {
     Address: {

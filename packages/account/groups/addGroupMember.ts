@@ -1,6 +1,7 @@
 import { CryptoProxy, type PrivateKeyReference, type PublicKeyReference } from '@protontech/crypto';
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
+import type { ApiKeysConfig } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
 import {
@@ -12,7 +13,6 @@ import { MEMBER_PRIVATE, RECIPIENT_TYPES } from '@proton/shared/lib/constants';
 import { getIsEncryptionDisabled } from '@proton/shared/lib/helpers/address';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import type { ApiKeysConfig } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import { GroupMemberType } from '@proton/shared/lib/interfaces/Group';
 import { GROUP_MEMBER_TYPE } from '@proton/shared/lib/interfaces/GroupMember';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
@@ -20,11 +20,8 @@ import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import { getAddressKeyToken } from '@proton/shared/lib/keys/addressKeys';
-import { getInternalParameters, getInternalParametersPrivate } from '@proton/shared/lib/keys/forward/forward';
 import { getDecryptedUserKeys } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { getGroupMemberPublicKeys } from '@proton/shared/lib/keys/groupKeys';
 import { getEmailFromKey, splitKeys } from '@proton/shared/lib/keys/keys';
-import { getMemberByEmail } from '@proton/shared/lib/keys/memberHelper';
 
 import type { AddressesState } from '../addresses';
 import { replaceMemberAddressTokensIfNeeded } from '../addresses/replaceAddressToken';
@@ -32,6 +29,7 @@ import { type GroupMembersState, groupMembersThunk } from '../groupMembers';
 import { getGroupKey } from '../groups/getGroupKey';
 import { type GroupsState, getGroupRoles } from '../groups/index';
 import { disableGroupAddressEncryption } from '../groups/setGroupAddressFlags';
+import { getInternalParameters, getInternalParametersPrivate } from '../keys/forwardingMaterial';
 import type { KtState } from '../kt';
 import {
     type MembersState,
@@ -41,10 +39,12 @@ import {
     membersThunk,
 } from '../members';
 import { provideOrgKeyAccessToMember } from '../members/actions';
+import { getMemberByEmail } from '../members/memberHelper';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import type { OrganizationRolesState } from '../organizationRoles';
 import { type OrgKeyRolesState, getRolesRequireOrgKey } from '../organizationRoles/actions';
 import type { UserKeysState } from '../userKeys';
+import { getGroupMemberPublicKeys } from './groupKeys';
 
 type RequiredState = AddressesState &
     UserKeysState &

@@ -2,6 +2,7 @@ import { CryptoProxy, type PrivateKeyReference, type PublicKeyReference } from '
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
+import type { KTUserContext } from '@proton/key-transparency/interfaces';
 import { getVerifiedPublicKeys } from '@proton/key-transparency/keys/getVerifiedPublicKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -22,34 +23,17 @@ import { captureMessage, getSentryError } from '@proton/shared/lib/helpers/sentr
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Group } from '@proton/shared/lib/interfaces/Group';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_ORG_KEY_STATE } from '@proton/shared/lib/interfaces/Member';
-import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
-import { reencryptAddressKeyTokenUsingOrgKey } from '@proton/shared/lib/keys/addressKeys';
-import { getOrganizationKeyToken } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
+import type {
+    CachedOrganizationKey,
+    OrganizationKeyActivation,
+    OrganizationKeyInvitation,
+} from '@proton/shared/lib/interfaces/OrganizationKey';
+import { getOrganizationKeyToken, getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { getDecryptedUserKeys } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-import { getHasMigratedAddressKeys } from '@proton/shared/lib/keys/keyMigration';
 import { splitKeys } from '@proton/shared/lib/keys/keys';
-import { getIsMemberSetup, getIsNonPrivateMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import type { OrganizationKeyActivation, OrganizationKeyInvitation } from '@proton/shared/lib/keys/organizationKeyDto';
-import {
-    type OrganizationKeyTokenData,
-    type OrganizationKeyTokenDataSigner,
-    acceptInvitation,
-    generateOrganizationKeySignature,
-    generateOrganizationKeyToken,
-    generateOrganizationKeys,
-    generatePasswordlessOrganizationKey,
-    generatePrivateMemberInvitation,
-    generatePublicMemberActivation,
-    getDecryptedOrganizationKeyTokenData,
-    getIsPasswordless,
-    getOrganizationKeyTokenDataSigner,
-    getReEncryptedPublicMemberTokensPayloadLegacy,
-    getReEncryptedPublicMemberTokensPayloadV2,
-} from '@proton/shared/lib/keys/organizationKeys';
 import { OrganizationKeyError, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
@@ -61,10 +45,25 @@ import type { EntitlementsState } from '../entitlements';
 import type { GroupsState } from '../groups';
 import { groupThunk } from '../groups';
 import { getIsSystemGroup } from '../groups/groupFlags';
+import { reencryptAddressKeyTokenUsingOrgKey } from '../keys/addressKeyTokens';
+import { getHasMigratedAddressKeys } from '../keys/keyMigration';
+import { generateOrganizationKeySignature } from '../keys/organizationKeySignature';
+import {
+    type OrganizationKeyTokenData,
+    type OrganizationKeyTokenDataSigner,
+    acceptInvitation,
+    generateOrganizationKeyToken,
+    generatePrivateMemberInvitation,
+    generatePublicMemberActivation,
+    getDecryptedOrganizationKeyTokenData,
+    getOrganizationKeyTokenDataSigner,
+} from '../keys/organizationKeyToken';
+import { generateOrganizationKeys, generatePasswordlessOrganizationKey } from '../keys/organizationKeys';
 import type { KtState } from '../kt';
 import { getKTUserContext } from '../kt/actions';
 import type { MemberState } from '../member';
 import { getMemberAddresses, membersThunk } from '../members';
+import { getIsMemberSetup, getIsNonPrivateMemberSetup } from '../members/memberHelper';
 import { unprivatizeSelfForMsp } from '../members/unprivatizeActions';
 import { type OrganizationState, organizationActions, organizationThunk } from '../organization';
 import type { OrganizationRolesState } from '../organizationRoles';
@@ -73,6 +72,10 @@ import type { SubscriptionState } from '../subscription';
 import { userKeysThunk } from '../userKeys';
 import type { RoleChangeClassification } from './classifyRoleChange';
 import { type OrganizationKeyState, organizationKeyThunk } from './index';
+import {
+    getReEncryptedPublicMemberTokensPayloadLegacy,
+    getReEncryptedPublicMemberTokensPayloadV2,
+} from './reEncryptMemberTokens';
 import { selectOrganizationKeyInfo } from './selectors';
 
 const keyGenConfig = KEYGEN_CONFIGS[KEYGEN_TYPES.CURVE25519];

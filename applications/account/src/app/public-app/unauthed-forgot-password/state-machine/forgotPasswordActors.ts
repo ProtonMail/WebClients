@@ -13,14 +13,14 @@ import {
     startMemberReset,
     waitForMemberDeviceApproval,
 } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { AutoResetTokenPayload, RecoveryMethod, ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { requestLoginResetToken, validateResetToken } from '@proton/shared/lib/api/reset';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import type { OnLoginCallback } from '../../authSession';
 import type { useResetPasswordTelemetry } from '../../reset/resetPasswordTelemetry';

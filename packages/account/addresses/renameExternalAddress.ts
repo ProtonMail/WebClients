@@ -6,8 +6,8 @@ import { renameExternalAddress } from '@proton/shared/lib/api/addresses';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getEmailParts } from '@proton/shared/lib/helpers/email';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { getRenamedAddressKeys } from '@proton/shared/lib/keys/addressKeys';
 
+import { getRenamedAddressKeys } from '../keys/reformatAddressKeys';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';

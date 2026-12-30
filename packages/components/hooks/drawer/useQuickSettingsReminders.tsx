@@ -1,13 +1,10 @@
 import type { ReactNode } from 'react';
 import { useContext } from 'react';
 
-import { useConfig } from '@proton/app-context/useConfig';
 import type { ThemeColor } from '@proton/colors/types';
-import { APPS } from '@proton/shared/lib/constants';
 import isTruthy from '@proton/utils/isTruthy';
 
-import { QuickSettingsRemindersContext } from '../../containers/drawer/MailQuickSettingsReminderContext';
-import MailQuickSettingsReminderContextProvider from '../../containers/drawer/MailQuickSettingsReminderContextProvider';
+import { QuickSettingsRemindersContext } from '../../containers/drawer/QuickSettingsRemindersContext';
 import { useRecoveryIndicator } from '../useRecoveryIndicators';
 
 /**
@@ -30,19 +27,9 @@ export default function useQuickSettingsReminders() {
 }
 
 export const QuickSettingsRemindersProvider = ({ children }: { children: ReactNode }) => {
-    const { APP_NAME } = useConfig();
-
     const recoveryNotification = useRecoveryIndicator('quickSettings');
 
     const reminders: ThemeColor[] = [recoveryNotification?.color].filter(isTruthy);
-
-    if (APP_NAME === APPS.PROTONMAIL) {
-        return (
-            <MailQuickSettingsReminderContextProvider defaultReminders={reminders}>
-                {children}
-            </MailQuickSettingsReminderContextProvider>
-        );
-    }
 
     return (
         <QuickSettingsRemindersContext.Provider value={{ reminders }}>

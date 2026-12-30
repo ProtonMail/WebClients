@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { usePasswordPolicies } from '@proton/account/passwordPolicies/hooks';
+import { AuthDeviceNonExistingError } from '@proton/account/sso/authDevice';
 import { changeSSOUserBackupPassword } from '@proton/account/sso/passwordActions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -16,7 +17,6 @@ import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
-import { AuthDeviceNonExistingError } from '@proton/shared/lib/keys/device';
 
 import PasswordWithPolicyInputs from '../../components/passwordPolicy/PasswordWithPolicyInputs';
 import { usePasswordPolicyValidation } from '../../components/passwordPolicy/usePasswordPolicyValidation';

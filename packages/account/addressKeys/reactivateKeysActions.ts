@@ -12,8 +12,14 @@ import type { MnemonicKeyResponse } from '@proton/shared/lib/api/settingsMnemoni
 import { getMnemonicUserKeys } from '@proton/shared/lib/api/settingsMnemonic';
 import { lockSensitiveSettings } from '@proton/shared/lib/api/user';
 import type { KeySalt } from '@proton/shared/lib/interfaces/KeySalt';
-import { getHasMigratedAddressKey } from '@proton/shared/lib/keys/keyMigration';
 import { decryptPrivateKeyWithSalt } from '@proton/shared/lib/keys/keys';
+import { mnemonicToBase64RandomBytes } from '@proton/shared/lib/mnemonic/bip39Wrapper';
+import isTruthy from '@proton/utils/isTruthy';
+import noop from '@proton/utils/noop';
+
+import type { AddressKeysState } from '../addressKeys/index';
+import { addressesThunk } from '../addresses';
+import { getHasMigratedAddressKey } from '../keys/keyMigration';
 import type {
     KeyReactivationData,
     KeyReactivationRecord,
@@ -21,14 +27,8 @@ import type {
     KeyReactivationRequestStateData,
     ReactivateKeyResult,
     ReactivateKeysResult,
-} from '@proton/shared/lib/keys/reactivation/interface';
-import { reactivateKeysProcess } from '@proton/shared/lib/keys/reactivation/reactivateKeysProcess';
-import { mnemonicToBase64RandomBytes } from '@proton/shared/lib/mnemonic/bip39Wrapper';
-import isTruthy from '@proton/utils/isTruthy';
-import noop from '@proton/utils/noop';
-
-import type { AddressKeysState } from '../addressKeys/index';
-import { addressesThunk } from '../addresses';
+} from '../keys/reactivation/interface';
+import { reactivateKeysProcess } from '../keys/reactivation/reactivateKeysProcess';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';

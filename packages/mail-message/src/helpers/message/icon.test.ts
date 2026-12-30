@@ -7,19 +7,19 @@ import { IcLockOpenCheckFilled } from '@proton/icons/icons/IcLockOpenCheckFilled
 import { IcLockOpenExclamationFilled } from '@proton/icons/icons/IcLockOpenExclamationFilled';
 import { IcLockOpenPenFilled } from '@proton/icons/icons/IcLockOpenPenFilled';
 import { IcLockPenFilled } from '@proton/icons/icons/IcLockPenFilled';
+import { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { MIME_TYPES } from '@proton/shared/lib/constants';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { Message } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS, SIGNATURE_START } from '@proton/shared/lib/mail/constants';
-import {
-    ENCRYPTION_PREFERENCES_ERROR_TYPES,
-    EncryptionPreferencesError,
-} from '@proton/shared/lib/mail/encryptionPreferences';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
 
 import type { StatusIcon } from '../../models/crypto';
 import { STATUS_ICONS_FILLS, X_PM_HEADERS } from '../../models/crypto';
 import type { MessageState, MessageVerification } from '../../store/messages/messagesTypes';
+import {
+    ENCRYPTION_PREFERENCES_ERROR_TYPES,
+    EncryptionPreferencesError,
+} from '../encryptionPreferences/encryptionPreferences';
 import {
     getGlobalSentStatusIcon,
     getReceivedStatusIcon,

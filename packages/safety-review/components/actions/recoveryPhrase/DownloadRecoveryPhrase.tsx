@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { RecoveryKitAction } from '@proton/account-recovery/recovery/recoveryKit/RecoveryKitAction';
+import type { DeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
+import { generateRecoveryKitData } from '@proton/account-recovery/recovery/recoveryKit/recoveryPhraseActions';
 import { useSaveRecoveryKit } from '@proton/account-recovery/recovery/recoveryKit/useSaveRecoveryKit';
-import { RecoveryKitAction } from '@proton/account/recovery/recoveryKit/RecoveryKitAction';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { generateRecoveryKitData } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';

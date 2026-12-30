@@ -3,11 +3,11 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { generateDeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
+import { usePrefetchGenerateRecoveryKit } from '@proton/account-recovery/recovery/recoveryKit/usePrefetchGenerateRecoveryKit';
 import { useGetEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useGetPaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useGetPlans } from '@proton/account/plans/hooks';
-import { generateDeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { usePrefetchGenerateRecoveryKit } from '@proton/account/recovery/recoveryKit/usePrefetchGenerateRecoveryKit';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useModalState } from '@proton/atoms/Modal/useModalState';

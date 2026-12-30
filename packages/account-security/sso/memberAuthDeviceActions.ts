@@ -2,10 +2,19 @@ import { CryptoProxy } from '@protontech/crypto';
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
+import { getMemberKeys } from '@proton/account/keys/memberKeys';
 import { getMemberAddresses } from '@proton/account/members';
 import { getIsMemberInManualApproveState } from '@proton/account/members/memberUnprivatization';
 import { unprivatizeMembersManual } from '@proton/account/members/unprivatizeMembers';
 import { organizationKeyThunk } from '@proton/account/organizationKey';
+import type { DeviceSecretData, MemberAuthDeviceOutput } from '@proton/account/sso/device';
+import {
+    AuthDeviceState,
+    decryptAuthDeviceActivationToken,
+    encryptAuthDeviceSecret,
+    getValidActivation,
+    isValidAuthDeviceConfirmationCode,
+} from '@proton/account/sso/device';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import {
     activateMemberAuthDeviceConfig,
@@ -15,16 +24,7 @@ import {
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import type { DeviceSecretData, MemberAuthDeviceOutput } from '@proton/shared/lib/keys/device';
-import {
-    AuthDeviceState,
-    decryptAuthDeviceActivationToken,
-    encryptAuthDeviceSecret,
-    getValidActivation,
-    isValidAuthDeviceConfirmationCode,
-} from '@proton/shared/lib/keys/device';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { generatePassword } from '@proton/shared/lib/password';
 import noop from '@proton/utils/noop';
 

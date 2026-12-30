@@ -9,10 +9,7 @@ import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { updateFlags } from '@proton/shared/lib/api/settings';
 import { KEYGEN_CONFIGS } from '@proton/shared/lib/constants';
 import { DelegatedAccessStateEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
-import { addAddressKeysProcess, addUserKeysProcess } from '@proton/shared/lib/keys/add/addKeysProcess';
 import { getPrimaryAddressKeysForSigning } from '@proton/shared/lib/keys/getPrimaryKey';
-import { getIsDeviceRecoveryEnabled } from '@proton/shared/lib/recoveryFile/deviceRecovery';
-import { getIsRecoveryFileAvailable } from '@proton/shared/lib/recoveryFile/recoveryFile';
 import noop from '@proton/utils/noop';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys/index';
@@ -23,9 +20,13 @@ import { listOutgoingDelegatedAccess, updateDelegatedAccess } from '../delegated
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
+import { getIsDeviceRecoveryEnabled } from '../recoveryFile/deviceRecovery';
+import { getIsRecoveryFileAvailable } from '../recoveryFile/recoveryFile';
 import { userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';
+import { addUserKeysProcess } from '../userKeys/addUserKeysProcess';
 import { type UserSettingsState, userSettingsActions, userSettingsThunk } from '../userSettings';
+import { addAddressKeysProcess } from './addAddressKeysProcess';
 
 export const generatePqcAddressKeys = (): ThunkAction<
     Promise<void>,

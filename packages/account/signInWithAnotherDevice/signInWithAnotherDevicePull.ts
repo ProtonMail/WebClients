@@ -1,3 +1,4 @@
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { getForks, pullForkSession, querySessions, revoke } from '@proton/shared/lib/api/auth';
 import { getApiError, getIsOfflineError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -16,11 +17,10 @@ import { omit } from '@proton/shared/lib/helpers/object';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/sessionStorage';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHelper';
 import noop from '@proton/utils/noop';
 
+import { deviceRecovery } from '../recoveryFile/deviceRecoveryHelper';
 import {
     type QRCodePayload,
     deserializeQrCodePayload,

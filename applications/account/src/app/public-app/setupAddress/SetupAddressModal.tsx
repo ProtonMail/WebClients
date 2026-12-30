@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { setupExternalUserForProton } from '@proton/account/addresses/actions';
+import { getRequiresProtonAddressFromAdmin } from '@proton/account/addresses/setupAddress';
 import { useUser } from '@proton/account/user/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
@@ -17,7 +18,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getToAppName } from '@proton/shared/lib/authentication/apps';
 import { type APP_NAMES, BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import { getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 
 import GenerateAddressContent, { getGenerateAddressTitle } from './GenerateAddressContent';
 import GenerateAddressSkeleton from './GenerateAddressSkeleton';

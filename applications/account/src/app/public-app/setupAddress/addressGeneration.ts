@@ -1,14 +1,14 @@
+import {
+    type AddressGenerationSetup,
+    type ClaimableAddress,
+    getClaimableAddress,
+} from '@proton/account/addresses/setupAddress';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { ADDRESS_TYPE } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { User as tsUser } from '@proton/shared/lib/interfaces/User';
-import {
-    type AddressGenerationSetup,
-    type ClaimableAddress,
-    getClaimableAddress,
-} from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
 /** What the address setup step needs: the account's external address, the domains, and how to create keys. */

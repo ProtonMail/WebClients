@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
+import { getMemberEmailOrName } from '@proton/account/members/memberHelper';
 import { Button } from '@proton/atoms/Button/Button';
 import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { shouldDisplayEmailNextToName } from '@proton/shared/lib/helpers/email';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getMemberEmailOrName } from '@proton/shared/lib/keys/memberHelper';
 
 interface Props extends Omit<PromptProps, 'title' | 'children' | 'buttons'> {
     member: Member;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { handleSetupKeys } from '@proton/account/keys/setupKeys';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
@@ -11,6 +12,7 @@ import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
+import { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
@@ -19,9 +21,7 @@ import { getPersistedSessionByUID } from '@proton/shared/lib/authentication/pers
 import { APPS, BRAND_NAME, VPN_APP_NAME } from '@proton/shared/lib/constants';
 import { getMinPasswordLengthMessage, passwordLengthValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { handleSetupKeys } from '@proton/shared/lib/keys/setupKeys';
 
 const handleSetup = async ({ user, password, api, uid }: { user: User; password: string; api: Api; uid: string }) => {
     const { preAuthKTVerify, preAuthKTCommit } = createPreAuthKTVerifier(KeyTransparencyActivation.DISABLED);

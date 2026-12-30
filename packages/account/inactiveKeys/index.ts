@@ -1,10 +1,10 @@
 import { type PayloadAction, createSelector, createSlice } from '@reduxjs/toolkit';
 
 import type { InactiveKey } from '@proton/shared/lib/interfaces/Key';
-import { getAllKeysReactivationRequests } from '@proton/shared/lib/keys/getInactiveKeys';
-import type { KeyReactivationRequest } from '@proton/shared/lib/keys/reactivation/interface';
 
 import { type AddressesState, selectAddresses } from '../addresses';
+import { getAllKeysReactivationRequests } from '../keys/getInactiveKeys';
+import type { KeyReactivationRequest } from '../keys/reactivation/interface';
 import { type UserState, selectUser } from '../user';
 
 interface State {

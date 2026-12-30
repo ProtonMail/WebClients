@@ -1,6 +1,7 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
+import type { KTUserContext } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
 import {
@@ -12,9 +13,7 @@ import { MEMBER_PRIVATE, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address';
 import { captureMessage, getSentryError } from '@proton/shared/lib/helpers/sentry';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { Member, MemberReadyForAutomaticUnprivatization } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 import noop from '@proton/utils/noop';
 
 import type { EntitlementCatalogState } from '../entitlementCatalog';
@@ -31,6 +30,7 @@ import { userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';
 import MemberCreationValidationError from './errors/MemberCreationValidationError';
 import { type MembersState, getMemberAddresses } from './index';
+import { getIsMemberSetup } from './memberHelper';
 import { getIsMemberInAutomaticApproveState, getIsMemberInManualAcceptState } from './memberUnprivatization';
 import { getInvitationData, getSignedInvitationData, getUnprivatizeMemberPayload } from './unprivatization';
 

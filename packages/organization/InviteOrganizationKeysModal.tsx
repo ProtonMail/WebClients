@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { getKTUserContext } from '@proton/account/kt/actions';
+import { getMemberEmailOrName } from '@proton/account/members/memberHelper';
 import { type MemberKeyPayload, getMemberKeyPayloads, setAdminRoles } from '@proton/account/organizationKey/actions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
@@ -19,7 +20,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
-import { getMemberEmailOrName } from '@proton/shared/lib/keys/memberHelper';
 
 import AdministratorList, { AdministratorItem } from './AdministratorList';
 

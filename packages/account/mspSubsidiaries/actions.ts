@@ -17,16 +17,16 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { KeyPair } from '@proton/shared/lib/interfaces/Key';
 import type { MspSubsidiary } from '@proton/shared/lib/interfaces/Msp';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
-import { generateSubsidiaryOrganizationKeys } from '@proton/shared/lib/keys/organizationKeys';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
 import { addressesThunk } from '../addresses';
+import { getMemberKeys } from '../keys/memberKeys';
 import type { KtState } from '../kt';
 import type { MemberState } from '../member';
 import { type MembersState, getMemberAddresses, membersThunk } from '../members';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import { userOrganizationsActions } from '../userOrganizations';
+import { generateSubsidiaryOrganizationKeys } from './generateSubsidiaryOrganizationKeys';
 import { mspSubsidiariesActions } from './index';
 
 type RequiredState = OrganizationKeyState & MemberState & MembersState & KtState & AddressKeysState;

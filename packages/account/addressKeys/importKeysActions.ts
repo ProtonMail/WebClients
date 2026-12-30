@@ -5,17 +5,17 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { importKeysProcess } from '@proton/shared/lib/keys/import/importKeysProcess';
-import type { ImportKeyData } from '@proton/shared/lib/keys/import/interface';
-import type { ReactivateKeysResult } from '@proton/shared/lib/keys/reactivation/interface';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys/index';
 import { addressThunk, addressesThunk } from '../addresses';
+import type { ReactivateKeysResult } from '../keys/reactivation/interface';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import type { OrganizationKeyState } from '../organizationKey';
 import { userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';
+import { importKeysProcess } from './import/importKeysProcess';
+import type { ImportKeyData } from './import/interface';
 
 export const importKeysThunk = ({
     importKeyData,
@@ -51,7 +51,6 @@ export const importKeysThunk = ({
                 addresses,
                 userKeys,
                 keyImportRecords: importKeyData,
-                keyPassword: extra.authentication.getPassword(),
                 keyTransparencyVerify,
             });
             await keyTransparencyCommit(user, userKeys);

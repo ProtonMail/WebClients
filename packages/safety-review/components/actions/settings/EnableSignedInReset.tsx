@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { toggleSignedInReset } from '@proton/account/recovery/userSettingsActions';
+import { toggleSignedInReset } from '@proton/account-recovery/recovery/userSettingsActions';
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';

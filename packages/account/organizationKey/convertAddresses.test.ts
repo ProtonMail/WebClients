@@ -1,3 +1,6 @@
+import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
+import { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
+import { getSignedKeyListWithDeferredPublish } from '@proton/key-transparency/signedKeyList/signedKeyList';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { ADDRESS_STATUS, ADDRESS_TYPE, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
@@ -20,6 +23,7 @@ import { userReducer } from '../user';
 import { userKeysReducer } from '../userKeys';
 import { userPermissionsReducer } from '../userPermissions';
 import {
+    convertExternalAddress,
     convertMemberAddresses,
     getAddressesToConvert,
     getDomainsReadyForSsoOnly,
@@ -27,6 +31,9 @@ import {
     runConversionOnce,
 } from './convertAddresses';
 import { organizationKeyReducer } from './index';
+
+vi.mock('@proton/key-transparency/helpers/createKTVerifier', { spy: true });
+vi.mock('@proton/key-transparency/signedKeyList/signedKeyList', { spy: true });
 
 const getDomain = (DomainName: string, flags: Partial<Domain['Flags']>): Domain =>
     ({
@@ -247,5 +254,69 @@ describe('convertMemberAddresses', () => {
         ]);
         const [storedMember] = selectMembers(store.getState()).value ?? [];
         expect(storedMember.Addresses?.[0].Type).toBe(ADDRESS_TYPE.TYPE_EXTERNAL);
+    });
+});
+
+describe('convertExternalAddress', () => {
+    const address = {
+        ID: 'address-id',
+        Email: 'partner@mail.test',
+        Type: ADDRESS_TYPE.TYPE_EXTERNAL,
+        Status: ADDRESS_STATUS.STATUS_ENABLED,
+        HasKeys: 1,
+        Keys: [],
+    } as unknown as Address;
+
+    it('converts the address with a signed key list verified and committed through key transparency', async () => {
+        const keyTransparencyVerify = vi.fn();
+        const keyTransparencyCommit = vi.fn();
+        const onSKLPublishSuccess = vi.fn();
+        const signedKeyList = { Data: 'data', Signature: 'signature' };
+        vi.mocked(createKTVerifier).mockReturnValueOnce({ keyTransparencyVerify, keyTransparencyCommit });
+        vi.mocked(getSignedKeyListWithDeferredPublish).mockResolvedValueOnce([signedKeyList, onSKLPublishSuccess]);
+
+        const api = vi.fn(async ({ url }: { url: string }) => {
+            return url === 'core/v4/addresses' ? { Addresses: [address], Total: 1 } : {};
+        });
+        const user = formatUser({ Flags: {}, Keys: [] } as unknown as UserModel);
+        const { store } = getTestStore({
+            reducer: {
+                ...userReducer,
+                ...userKeysReducer,
+                ...addressesReducer,
+                ...addressKeysReducer,
+                [ktSlice.name]: ktSlice.reducer,
+            },
+            preloadedState: {
+                user: getModelState(user),
+                userKeys: getModelState([]),
+                addresses: getModelState([address]),
+                kt: { ...ktSlice.getInitialState(), value: KeyTransparencyActivation.SHOW_UI },
+            },
+            extraThunkArguments: {
+                api,
+                config: {},
+                authentication: { getPassword: () => 'password' },
+            } as unknown as ProtonThunkArguments,
+        });
+
+        await store.dispatch(convertExternalAddress({ externalAddress: address }));
+
+        expect(createKTVerifier).toHaveBeenLastCalledWith(
+            expect.objectContaining({ ktActivation: KeyTransparencyActivation.SHOW_UI })
+        );
+        expect(getSignedKeyListWithDeferredPublish).toHaveBeenCalledWith(
+            expect.anything(),
+            address,
+            keyTransparencyVerify
+        );
+        expect(api).toHaveBeenCalledWith(
+            expect.objectContaining({
+                url: `core/v4/addresses/${address.ID}/type`,
+                data: { Type: ADDRESS_TYPE.TYPE_CUSTOM_DOMAIN, SignedKeyList: signedKeyList },
+            })
+        );
+        expect(onSKLPublishSuccess).toHaveBeenCalledTimes(1);
+        expect(keyTransparencyCommit).toHaveBeenCalledWith(user, []);
     });
 });

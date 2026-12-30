@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { QuickSettingsRemindersContext } from '@proton/components/containers/drawer/MailQuickSettingsReminderContext';
+import { QuickSettingsRemindersContext } from '@proton/components/containers/drawer/QuickSettingsRemindersContext';
 
 interface Props {
     children: ReactNode;

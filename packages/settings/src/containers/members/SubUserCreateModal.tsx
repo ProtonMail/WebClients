@@ -62,7 +62,7 @@ import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
 import { CreateMemberMode } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import clamp from '@proton/utils/clamp';
 import isTruthy from '@proton/utils/isTruthy';
 

@@ -5,7 +5,7 @@ import { selectEnrichedOutgoingDelegatedAccess } from '../../delegatedAccess/sha
 import { selectPasswordReminder } from '../../passwordReminder';
 import { selectAccountRecovery } from '../../recovery/accountRecovery';
 import { selectMnemonicData } from '../../recovery/mnemonic';
-import { selectRecoveryFileData } from '../../recovery/recoveryFile';
+import { selectRecoveryFileData } from '../../recovery/recoveryFileActions';
 import { selectSessionRecoveryData } from '../../recovery/sessionRecoverySelectors';
 import { selectUser } from '../../user';
 import { selectUserSettings } from '../../userSettings';

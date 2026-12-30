@@ -4,7 +4,6 @@ import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerif
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { EnhancedGroup, Group } from '@proton/shared/lib/interfaces/Group';
-import { createGroupAddressKey } from '@proton/shared/lib/keys/groupKeys';
 import isTruthy from '@proton/utils/isTruthy';
 
 import type { AddressesState } from '../addresses';
@@ -14,6 +13,7 @@ import { getKTActivation } from '../kt/actions';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import type { UserKeysState } from '../userKeys';
 import { getIsSystemGroup } from './groupFlags';
+import { createGroupAddressKey } from './groupKeys';
 
 type RequiredState = AddressesState & UserKeysState & OrganizationKeyState & KtState & GroupsState;
 

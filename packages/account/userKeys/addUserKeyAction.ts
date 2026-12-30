@@ -6,9 +6,6 @@ import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { DelegatedAccessStateEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
 import type { KeyGenConfig, KeyGenConfigV6 } from '@proton/shared/lib/interfaces/KeyGenConfig';
-import { addUserKeysProcess } from '@proton/shared/lib/keys/add/addKeysProcess';
-import { getIsDeviceRecoveryEnabled } from '@proton/shared/lib/recoveryFile/deviceRecovery';
-import { getIsRecoveryFileAvailable } from '@proton/shared/lib/recoveryFile/recoveryFile';
 
 import { type AddressesState, addressesThunk } from '../addresses';
 import type { DelegatedAccessState } from '../delegatedAccess';
@@ -16,9 +13,12 @@ import { getHasAccountKeyChangeBlockingDelegatedAccess } from '../delegatedAcces
 import { listOutgoingDelegatedAccess, updateDelegatedAccess } from '../delegatedAccess/outgoingActions';
 import type { KtState } from '../kt';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
+import { getIsDeviceRecoveryEnabled } from '../recoveryFile/deviceRecovery';
+import { getIsRecoveryFileAvailable } from '../recoveryFile/recoveryFile';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import { type UserSettingsState, userSettingsThunk } from '../userSettings';
+import { addUserKeysProcess } from './addUserKeysProcess';
 
 export const addUserKeyAction = ({
     keyGenConfig,

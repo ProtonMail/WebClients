@@ -2,11 +2,11 @@ import { CryptoProxy } from '@protontech/crypto';
 import type { MockInstance } from 'vitest';
 
 import { getEncryptedDelegatedAccessToken } from '@proton/account/delegatedAccess/crypto';
+import { createMemberAddressKeysV2, setupMemberKeys } from '@proton/account/keys/memberKeys';
 import { getAndVerifyApiKeys } from '@proton/key-transparency/keys/getAndVerifyApiKeys';
 import { getAllMemberAddresses } from '@proton/shared/lib/api/members';
 import { getDecryptedAddressKeys } from '@proton/shared/lib/keys/getDecryptedAddressKeys';
 import { getDecryptedUserKeys } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { createMemberAddressKeysV2, setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 
 import {
     clearServiceAccountKeys,
@@ -23,7 +23,7 @@ vi.mock('@proton/shared/lib/api/members', async () => ({
     ...(await vi.importActual('@proton/shared/lib/api/members')),
     getAllMemberAddresses: vi.fn(),
 }));
-vi.mock('@proton/shared/lib/keys/memberKeys', () => ({
+vi.mock('@proton/account/keys/memberKeys', () => ({
     setupMemberKeys: vi.fn(async () => ({ userPrivateKey: 'generated-user-private' })),
     createMemberAddressKeysV2: vi.fn(),
 }));

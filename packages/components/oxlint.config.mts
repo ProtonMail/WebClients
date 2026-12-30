@@ -41,6 +41,11 @@ export default createOxlintConfig({
                 message: '@proton/components must not import @proton/file-preview.',
             },
             {
+                // Only Mail shows key transparency; its UI lives in the app.
+                group: ['@proton/key-transparency', '@proton/key-transparency/*'],
+                message: '@proton/components must not import @proton/key-transparency.',
+            },
+            {
                 // Depends on this package.
                 group: ['@proton/mail-settings', '@proton/mail-settings/*'],
                 message: '@proton/components must not import @proton/mail-settings.',

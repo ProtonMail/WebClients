@@ -1,15 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import RecoveryEmailSubpage from './RecoveryEmailSubpage';
 
-vi.mock('@proton/account/recovery/sentinelHooks');
+vi.mock('@proton/account-recovery/recovery/sentinelHooks');
 vi.mock('@proton/account-recovery/recovery/useUpdateAccountRecovery');
 vi.mock('@proton/theme/ThemeProvider');
 vi.mock('@proton/account/user/hooks');

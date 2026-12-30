@@ -2,7 +2,7 @@ import { type ReactNode, createContext, useContext, useEffect, useState } from '
 
 import { useActorRef, useSelector } from '@xstate/react';
 
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
+import type { DeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useSilentApi } from '@proton/app-context/useSilentApi';

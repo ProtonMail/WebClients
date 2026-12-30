@@ -10,7 +10,6 @@ import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { SortableList } from '@proton/components/components/dnd/SortableList';
-import useKTVerifier from '@proton/components/containers/keyTransparency/useKTVerifier';
 import useAddressFlags from '@proton/components/hooks/useAddressFlags';
 import { mockUseFeature } from '@proton/features/testing/mockUseFeature';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -77,9 +76,6 @@ const mockLoginIdentifierPolicy = (LoginIdentifierPolicy: number) => {
 vi.mock('@proton/account/addressKeys/hooks');
 const mockedUseAddressesKeys = useAddressesKeys as MockedFunction<typeof useAddressesKeys>;
 
-vi.mock('@proton/components/containers/keyTransparency/useKTVerifier');
-const mockedUseKTVerifier = useKTVerifier as MockedFunction<typeof useKTVerifier>;
-
 vi.mock('@proton/unleash/useFlag');
 const mockedUseFlag = useFlag as MockedFunction<any>;
 
@@ -141,7 +137,6 @@ describe('addresses table', () => {
     mockedUseNotifications.mockReturnValue({} as any);
     mockedUseUser.mockReturnValue([user] as any);
     mockedUseAddressesKeys.mockReturnValue([{}] as any);
-    mockedUseKTVerifier.mockReturnValue({} as any);
     mockedUseOrganizationKey.mockReturnValue([{}] as any);
     mockedUseFlag.mockReturnValue(true);
     mockLoginIdentifierPolicy(LOGIN_IDENTIFIER_POLICY.ALL);

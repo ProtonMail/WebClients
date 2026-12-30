@@ -1,6 +1,7 @@
 import { c, msgid } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
+import { getCanGenerateMemberKeys } from '@proton/account/keys/memberKeys';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { Button } from '@proton/atoms/Button/Button';
@@ -9,7 +10,6 @@ import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getCanAddAddressToMember } from '@proton/shared/lib/helpers/address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getCanGenerateMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import clsx from '@proton/utils/clsx';
 

@@ -1,10 +1,12 @@
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import { getRecoveryAuthDeviceKeyPassword } from '@proton/account/sso/authDevice';
+import { changeSSOUserKeysPasswordHelper } from '@proton/account/sso/changeSSOUserKeysPassword';
+import type { DeviceSecretData } from '@proton/account/sso/device';
+import { deserializeAuthDeviceSecretData } from '@proton/account/sso/device';
 import { AuthDeviceErrorCodes } from '@proton/shared/lib/api/authDevice';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { DeviceSecretData, RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
-import { deserializeAuthDeviceSecretData, getRecoveryAuthDeviceKeyPassword } from '@proton/shared/lib/keys/device';
-import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
 
 import {
     changeMemberPasswordWithApprovedDevice,
@@ -22,9 +24,13 @@ import {
     MemberResetNotAvailableError,
 } from './memberRecoveryErrors';
 
-vi.mock('@proton/shared/lib/keys/device', async (importOriginal) => ({
+vi.mock('@proton/account/sso/authDevice', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     getRecoveryAuthDeviceKeyPassword: vi.fn(),
+}));
+
+vi.mock('@proton/account/sso/device', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
     deserializeAuthDeviceSecretData: vi.fn(async (_deviceID: string, serializedData: string) => ({ serializedData })),
 }));
 
@@ -37,7 +43,7 @@ vi.mock('@proton/shared/lib/authentication/getUser', () => ({ getUser: vi.fn(asy
 
 vi.mock('@proton/shared/lib/keys/getDecryptedUserKeys', () => ({ getDecryptedUserKeysHelper: vi.fn(async () => []) }));
 
-vi.mock('@proton/shared/lib/keys/password', () => ({ changeSSOUserKeysPasswordHelper: vi.fn() }));
+vi.mock('@proton/account/sso/changeSSOUserKeysPassword', () => ({ changeSSOUserKeysPasswordHelper: vi.fn() }));
 
 const apiError = (status: number, code: number) => ({ status, data: { Code: code, Error: `error ${code}` } });
 

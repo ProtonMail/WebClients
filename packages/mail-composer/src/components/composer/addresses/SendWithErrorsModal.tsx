@@ -6,8 +6,8 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import type { EncryptionPreferencesError } from '@proton/shared/lib/mail/encryptionPreferences';
-import { ENCRYPTION_PREFERENCES_ERROR_TYPES } from '@proton/shared/lib/mail/encryptionPreferences';
+import type { EncryptionPreferencesError } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
+import { ENCRYPTION_PREFERENCES_ERROR_TYPES } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
 import clsx from '@proton/utils/clsx';
 
 interface Props {

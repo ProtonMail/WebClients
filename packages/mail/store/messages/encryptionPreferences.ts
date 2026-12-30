@@ -5,28 +5,42 @@ import { addressesThunk } from '@proton/account/addresses';
 import type { KtState } from '@proton/account/kt';
 import { getPublicKeysForInboxThunk } from '@proton/account/publicKeys/publicKeysForInbox';
 import { type UserKeysState, userKeysThunk } from '@proton/account/userKeys';
+import type { ApiKeysConfig } from '@proton/key-transparency/interfaces';
+import { KT_VERIFICATION_STATUS } from '@proton/key-transparency/interfaces';
+import { getActiveAddressKeys } from '@proton/key-transparency/signedKeyList/getActiveKeys';
+import { getContactPublicKeyModel } from '@proton/mail-message/helpers/encryptionPreferences/contactPublicKeyModel';
+import extractEncryptionPreferences, {
+    type EncryptionPreferences,
+} from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
+import type { SelfSend } from '@proton/mail-message/helpers/encryptionPreferences/interface';
+import { getKeyEncryptionCapableStatus } from '@proton/mail-message/helpers/encryptionPreferences/publicKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
-import getPublicKeysVcardHelper from '@proton/shared/lib/api/helpers/getPublicKeysVcardHelper';
 import { RECIPIENT_TYPES } from '@proton/shared/lib/constants';
+import getPublicKeysVcardHelper from '@proton/shared/lib/contacts/getPublicKeysVcardHelper';
 import { getSelfSendAddresses } from '@proton/shared/lib/helpers/address';
 import { canonicalizeEmail, canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
-import type { ApiKeysConfig, PinnedKeysConfig, SelfSend } from '@proton/shared/lib/interfaces/EncryptionPreferences';
-import { KT_VERIFICATION_STATUS } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type {
-    GetEncryptionPreferencesArguments,
-    GetEncryptionPreferencesResult,
-} from '@proton/shared/lib/interfaces/hooks/GetEncryptionPreferences';
-import { getActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
+import type { PinnedKeysConfig } from '@proton/shared/lib/interfaces/EncryptionPreferences';
+import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import { getPrimaryActiveAddressKeyForEncryption } from '@proton/shared/lib/keys/getPrimaryKey';
 import { getKeyHasFlagsToEncrypt } from '@proton/shared/lib/keys/keyFlags';
 import { splitKeys } from '@proton/shared/lib/keys/keys';
-import { getContactPublicKeyModel, getKeyEncryptionCapableStatus } from '@proton/shared/lib/keys/publicKeys';
-import extractEncryptionPreferences, {
-    type EncryptionPreferences,
-} from '@proton/shared/lib/mail/encryptionPreferences';
 import { type Record, getPromiseValue } from '@proton/shared/lib/models/cache';
 
 import { type MailSettingState, mailSettingsThunk } from '../mailSettings';
+
+export interface GetEncryptionPreferencesArguments {
+    email: string;
+    /**
+     * Whether the preferences are used in the context of email encryption.
+     * If true, internal keys with e2ee disabled are not returned.
+     */
+    intendedForEmail?: boolean;
+    lifetime?: number;
+    contactEmailsMap?: { [email: string]: ContactEmail | undefined };
+}
+
+export type GetEncryptionPreferencesResult = Promise<EncryptionPreferences>;
+export type GetEncryptionPreferences = (args: GetEncryptionPreferencesArguments) => GetEncryptionPreferencesResult;
 
 // Encryption preferences need to be fresh to e.g. apply the latest contact
 // or address changes

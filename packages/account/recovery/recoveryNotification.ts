@@ -1,13 +1,12 @@
 import { createSelector } from '@reduxjs/toolkit';
 
-import { getLikelyHasKeysToReactivate } from '@proton/shared/lib/keys/getInactiveKeys';
-
 import { selectAddresses } from '../addresses';
+import { getLikelyHasKeysToReactivate } from '../keys/getInactiveKeys';
 import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';
 import { selectIsDataRecoveryAvailable } from './dataRecovery';
 import { selectMnemonicData } from './mnemonic';
-import { selectRecoveryFileData } from './recoveryFile';
+import { selectRecoveryFileData } from './recoveryFileActions';
 import { selectLegacySentinel } from './sentinelSelectors';
 
 export type RecoveryStatus = 'complete' | 'intermediate' | 'incomplete';

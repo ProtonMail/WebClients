@@ -2,13 +2,13 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 import noop from '@proton/utils/noop';
 
 import AuthDeviceConfirmCodeInput from './AuthDeviceConfirmCodeInput';

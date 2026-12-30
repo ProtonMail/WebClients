@@ -1,3 +1,5 @@
+import { handleSetupKeys } from '@proton/account/keys/setupKeys';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { auth, getInfo } from '@proton/shared/lib/api/auth';
@@ -10,9 +12,7 @@ import { persistSession } from '@proton/shared/lib/authentication/persistedSessi
 import type { ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { handleSetupKeys } from '@proton/shared/lib/keys/setupKeys';
 import { srpAuth, srpVerify } from '@proton/shared/lib/srp';
 
 export interface ActivationParams {

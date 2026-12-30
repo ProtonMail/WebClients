@@ -2,8 +2,11 @@ import { type ReactNode, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { RecoveryKitAction, type RecoveryKitActionProps } from '@proton/account/recovery/recoveryKit/RecoveryKitAction';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
+import {
+    RecoveryKitAction,
+    type RecoveryKitActionProps,
+} from '@proton/account-recovery/recovery/recoveryKit/RecoveryKitAction';
+import type { DeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';

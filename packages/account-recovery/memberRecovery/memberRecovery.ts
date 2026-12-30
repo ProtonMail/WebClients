@@ -1,5 +1,10 @@
 import { c } from 'ttag';
 
+import type { DeviceData, RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import { createRecoveryAuthDevice, getRecoveryAuthDeviceKeyPassword } from '@proton/account/sso/authDevice';
+import { changeSSOUserKeysPasswordHelper } from '@proton/account/sso/changeSSOUserKeysPassword';
+import type { ConfirmationCodeVersion } from '@proton/account/sso/device';
+import { deserializeAuthDeviceSecretData } from '@proton/account/sso/device';
 import { AuthDeviceErrorCodes } from '@proton/shared/lib/api/authDevice';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ResetNonPrivateMemberResponse } from '@proton/shared/lib/api/reset';
@@ -13,14 +18,7 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { AddressKey } from '@proton/shared/lib/interfaces/Key';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import type { ConfirmationCodeVersion, DeviceData, RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
-import {
-    createRecoveryAuthDevice,
-    deserializeAuthDeviceSecretData,
-    getRecoveryAuthDeviceKeyPassword,
-} from '@proton/shared/lib/keys/device';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
 
 import {
     MemberApprovalExpiredError,

@@ -1,7 +1,6 @@
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
 
-import type { SelfAuditResult } from '../interfaces';
+import type { KTUserContext, SelfAuditResult } from '../interfaces';
 import { getKTLocalStorage } from './ktStorageAPI';
 import { getAuditResult, storeAuditResult } from './storageHelpers';
 

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 import { checkHasLockedDataThunk } from '@proton/account/inactiveKeys/actions';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import { useModalState, useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
@@ -20,6 +19,7 @@ import SentinelBanner from './SentinelBanner/SentinelBanner';
 import ReactivateKeysModal from './reactivateKeys/ReactivateKeysModal';
 import type { ReactivateKeysEntryPoint } from './reactivateKeys/interface';
 import { useRecoveryEventTelemetry } from './recoverySettingsTelemetry';
+import { useHasSentinelRecoveryRules } from './sentinelHooks';
 
 interface Props {
     variant?: SettingsLayoutVariant;

@@ -1,9 +1,9 @@
 import { selectFeatures } from '@proton/features/reducer';
 import type { SharedStartListening } from '@proton/redux-shared-store-types/interface';
 import { MNEMONIC_STATUS } from '@proton/shared/lib/interfaces/User';
-import { getPrimaryRecoverySecret } from '@proton/shared/lib/recoveryFile/recoveryFile';
 import { getHasFIDO2SettingEnabled, getHasTOTPSettingEnabled } from '@proton/shared/lib/settings/twoFactor';
 
+import { getPrimaryRecoverySecret } from '../recoveryFile/recoveryFile';
 import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';
 import type { AccountSecuritySlice } from './accountSecuritySlice';

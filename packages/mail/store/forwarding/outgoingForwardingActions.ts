@@ -6,10 +6,12 @@ import { setAddressFlags } from '@proton/account/addressKeys/actions';
 import { getAddressKeysByUsageThunk } from '@proton/account/addressKeys/getAddressKeysByUsage';
 import { setAddressKeyPrimaryAction } from '@proton/account/addressKeys/setAddressKeyPrimaryAction';
 import { type AddressesState, addressesThunk } from '@proton/account/addresses';
+import { getInternalParametersPrivate } from '@proton/account/keys/forwardingMaterial';
 import type { KtState } from '@proton/account/kt';
 import type { OrganizationKeyState } from '@proton/account/organizationKey';
 import { getPublicKeysForInboxThunk } from '@proton/account/publicKeys/publicKeysForInbox';
 import type { UserKeysState } from '@proton/account/userKeys';
+import { getActiveAddressKeys } from '@proton/key-transparency/signedKeyList/getActiveKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import {
     type SetupForwardingParameters,
@@ -25,8 +27,6 @@ import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getAddressFlagsData } from '@proton/shared/lib/helpers/address';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { ForwardingType, type OutgoingAddressForwarding } from '@proton/shared/lib/interfaces/AddressForwarding';
-import { getInternalParametersPrivate } from '@proton/shared/lib/keys/forward/forward';
-import { getActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
 import { getPrimaryActiveAddressKeyForEncryption } from '@proton/shared/lib/keys/getPrimaryKey';
 
 import { getOutgoingAddressForwarding, outgoingAddressForwardingsActions } from './outgoing';

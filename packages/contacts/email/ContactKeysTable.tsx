@@ -11,18 +11,19 @@ import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import ContactKeyWarningIcon from '@proton/components/components/icon/ContactKeyWarningIcon';
 import KeyVersionBadge from '@proton/components/containers/keys/KeyVersionBadge';
+import { getVerifyingKeys } from '@proton/key-transparency/keys/verificationPreferences';
+import type { ContactPublicKeyModelWithApiKeySource } from '@proton/mail-message/helpers/encryptionPreferences/interface';
 import { API_KEY_SOURCE } from '@proton/shared/lib/constants';
 import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { dateLocale } from '@proton/shared/lib/i18n';
-import type { ContactPublicKeyModelWithApiKeySource } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import { getFormattedAlgorithmNames } from '@proton/shared/lib/keys/keyAlgorithm';
-import { getVerifyingKeys } from '@proton/shared/lib/keys/publicKeys';
 import clsx from '@proton/utils/clsx';
 import move from '@proton/utils/move';
 import uniqueBy from '@proton/utils/uniqueBy';
+
+import ContactKeyWarningIcon from './ContactKeyWarningIcon';
 
 interface Props {
     model: ContactPublicKeyModelWithApiKeySource;

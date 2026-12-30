@@ -1,4 +1,4 @@
-import type { KeyReactivationRequestState } from '@proton/shared/lib/keys/reactivation/interface';
+import type { KeyReactivationRequestState } from '@proton/account/keys/reactivation/interface';
 
 export type ReactivateKeysEntryPoint = 'banner' | 'direct_link' | 'other';
 

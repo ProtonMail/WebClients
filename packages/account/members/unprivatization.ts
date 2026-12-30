@@ -3,13 +3,13 @@ import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto';
 import { c } from 'ttag';
 
 import { fetchSignedKeyLists } from '@proton/key-transparency/helpers/apiHelpers';
+import type { KTUserContext } from '@proton/key-transparency/interfaces';
 import { getAndVerifyApiKeys } from '@proton/key-transparency/keys/getAndVerifyApiKeys';
 import { getVerifiedPublicKeys } from '@proton/key-transparency/keys/getVerifiedPublicKeys';
 import { setupKeys } from '@proton/shared/lib/api/keys';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type {
     MemberInvitationData,
     MemberReadyForAutomaticUnprivatization,
@@ -17,26 +17,22 @@ import type {
     PrivateMemberUnprivatizationOutput,
     PublicMemberUnprivatizationOutput,
 } from '@proton/shared/lib/interfaces/Member';
-import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
-import type { Unwrap } from '@proton/shared/lib/interfaces/utils';
-import { decryptKeyPacket, encryptAndSignKeyPacket } from '@proton/shared/lib/keys/keypacket';
-import { encryptMemberToken } from '@proton/shared/lib/keys/memberToken';
-import type { OrganizationKeyActivation } from '@proton/shared/lib/keys/organizationKeyDto';
-import {
-    generatePublicMemberActivation,
-    getDecryptedOrganizationKeyTokenData,
-    getIsPasswordless,
-    validateOrganizationKeySignature,
-} from '@proton/shared/lib/keys/organizationKeys';
-import type { ResetAddressKeysPayload } from '@proton/shared/lib/keys/resetKeys';
+import type { CachedOrganizationKey, OrganizationKeyActivation } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type {
     UnprivatizeMemberAddressKeyDto,
     UnprivatizeMemberPayload,
     UnprivatizeMemberUserKeyDto,
-} from '@proton/shared/lib/keys/unprivatizationDto';
+} from '@proton/shared/lib/interfaces/UnprivatizeMember';
+import type { Unwrap } from '@proton/shared/lib/interfaces/utils';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { srpVerify } from '@proton/shared/lib/srp';
 import noop from '@proton/utils/noop';
 
+import { encryptMemberToken } from '../keys/generateMemberToken';
+import { decryptKeyPacket, encryptAndSignKeyPacket } from '../keys/keypacket';
+import { validateOrganizationKeySignature } from '../keys/organizationKeySignature';
+import { generatePublicMemberActivation, getDecryptedOrganizationKeyTokenData } from '../keys/organizationKeyToken';
+import type { ResetAddressKeysPayload } from '../keys/resetKeys';
 import { parseInvitationData } from './memberUnprivatization';
 
 const MEMBER_SIGNATURE_CONTEXT = {

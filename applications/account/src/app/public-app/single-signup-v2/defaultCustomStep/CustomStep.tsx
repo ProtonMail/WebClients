@@ -8,8 +8,8 @@ import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
+import { getLocalPart } from '@proton/shared/lib/helpers/email';
 import { wait } from '@proton/shared/lib/helpers/promise';
-import { getLocalPart } from '@proton/shared/lib/keys/setupAddress';
 import { getIsB2BAudienceFromPlan, getPlanFromPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
 import onboardingFamilyPlan from '@proton/styles/assets/img/onboarding/familyPlan.svg';
 

@@ -1,7 +1,6 @@
 import { ADDRESS_FLAGS, KEY_FLAG } from '../constants';
 import { clearBit, hasBit, setBit } from '../helpers/bitset';
 import type { Address } from '../interfaces/Address';
-import type { ProcessedApiKey } from '../interfaces/EncryptionPreferences';
 
 export const clearKeyFlagsToEnableEmailE2EE = (flags: number) => {
     flags = clearBit(flags, KEY_FLAG.FLAG_EMAIL_NO_ENCRYPT);
@@ -26,12 +25,4 @@ export const getKeyHasFlagsToVerify = (flags: KEY_FLAG) => {
 
 export const getKeyHasFlagsToEncrypt = (flags: KEY_FLAG) => {
     return hasBit(flags, KEY_FLAG.FLAG_NOT_OBSOLETE);
-};
-
-export const supportsMail = (flags: number): Boolean => {
-    return !hasBit(flags, KEY_FLAG.FLAG_EMAIL_NO_ENCRYPT);
-};
-
-export const getMailCapableKeys = (keys: ProcessedApiKey[]) => {
-    return keys.filter(({ flags }) => supportsMail(flags));
 };

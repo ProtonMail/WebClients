@@ -1,27 +1,8 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
 import type { MIME_TYPES } from '../../constants';
-import type { EncryptionPreferencesError } from '../../mail/encryptionPreferences';
 import type { PACKAGE_TYPE } from '../../mail/mailSettings';
-import type { KeyTransparencyVerificationResult } from '../KeyTransparency';
 import type { SimpleMap } from '../utils';
-
-export interface SendPreferences {
-    encrypt: boolean;
-    sign: boolean;
-    pgpScheme: PACKAGE_TYPE;
-    mimeType: MIME_TYPES;
-    publicKeys?: PublicKeyReference[];
-    isPublicKeyPinned?: boolean;
-    hasApiKeys: boolean;
-    hasPinnedKeys: boolean;
-    encryptionDisabled: boolean; // if `encryptionDisabled` is true, `encrypt` will always be false
-    warnings?: string[];
-    error?: EncryptionPreferencesError;
-    ktVerificationResult?: KeyTransparencyVerificationResult;
-    /** @dev needed for BYOE exception, see `getMaybeAlteredSendInfoForBYOE` */
-    isInternal: boolean;
-}
 
 export interface Packets {
     Filename: string;

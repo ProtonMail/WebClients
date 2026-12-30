@@ -4,6 +4,7 @@ import { Redirect, matchPath, useHistory, useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account-recovery/recovery/memberRecovery';
 import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import AuthDevicesTopBanner from '@proton/account-security/sso/AuthDevicesTopBanner';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
@@ -20,7 +21,6 @@ import { useGroups } from '@proton/account/groups/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePasswordReminder } from '@proton/account/passwordReminder/hooks';
 import { useIsDataRecoveryAvailable } from '@proton/account/recovery/dataRecovery';
-import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSessionRecoveryAvailable } from '@proton/account/recovery/sessionRecoveryHooks';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';

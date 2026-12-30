@@ -1,3 +1,4 @@
+import { deviceRecoveryListener } from '@proton/account-recovery/recovery/deviceRecovery';
 import { sessionVerificationLoop } from '@proton/account-security/sessionVerification/eventLoopV6';
 import { sessionVerificationListener } from '@proton/account-security/sessionVerification/listener';
 import { authDevicesLoop } from '@proton/account-security/sso/eventLoopV6';
@@ -16,7 +17,6 @@ import { organizationKeysManagementListener } from '@proton/account/organization
 import { resetOrganizationKeyListener } from '@proton/account/organizationKey/resetOrganizationKeyListener';
 import { passwordReminderListener } from '@proton/account/passwordReminder/listener';
 import { startPersistListener } from '@proton/account/persist/listener';
-import { deviceRecoveryListener } from '@proton/account/recovery/deviceRecovery';
 import { safetyReviewTelemetryListener } from '@proton/account/safetyReview/telemetry/safetyReviewTelemetryListener';
 import { startListeningToPlanNameChange } from '@proton/account/subscription/startListeningToPlanNameChange';
 import { userKeysListener } from '@proton/account/userKeys/listener';

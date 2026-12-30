@@ -1,10 +1,10 @@
 import type { PrivateKeyReference, PublicKeyReference, SessionKey } from '@protontech/crypto';
 
+import type { VerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import { ICAL_ATTENDEE_STATUS } from '@proton/shared/lib/calendar/constants';
 import { getIsAddressActive, getIsAddressExternal } from '@proton/shared/lib/helpers/address';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
 import type { CalendarNotificationSettings, CalendarSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type {
@@ -13,7 +13,6 @@ import type {
     VcalVeventComponent,
 } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { Nullable, SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import { toSessionKey } from '@proton/shared/lib/keys/sessionKey';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { modelToValarmComponent } from './alarms/modelToValarm';
@@ -25,6 +24,7 @@ import {
     getDecryptedSessionKey,
 } from './crypto/decrypt';
 import type { OnLegacyVerification } from './crypto/decrypt';
+import { toSessionKey } from './crypto/sessionKey';
 import { unwrap } from './helper';
 import { getAttendeePartstat, getIsEventComponent } from './vcalHelper';
 import { parseWithFoldingRecovery } from './vcalRecovery';

@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { memberAcceptUnprivatization, memberRejectUnprivatization } from '@proton/account/member/actions';
+import { getMemberHasOrgKeyResetPrivatization } from '@proton/account/members/memberHelper';
 import type { ParsedUnprivatizationData } from '@proton/account/members/unprivatization';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -19,7 +20,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getMemberHasOrgKeyResetPrivatization } from '@proton/shared/lib/keys/memberHelper';
 
 interface Props extends Omit<ModalProps<'div'>, 'children' | 'buttons'> {
     onChange: () => void;

@@ -1,12 +1,12 @@
 import { type EventObject, fromCallback, fromPromise } from 'xstate';
 
 import { signInWithAnotherDevicePull } from '@proton/account/signInWithAnotherDevice/signInWithAnotherDevicePull';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
 import type { ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { type APP_NAMES, SECOND } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import noop from '@proton/utils/noop';
 
 import type { AuthSession } from '../authSession';

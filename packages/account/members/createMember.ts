@@ -28,13 +28,13 @@ import { CreateMemberMode } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { getOrganizationKeyInfo } from '@proton/shared/lib/organization/helper';
 import { srpVerify } from '@proton/shared/lib/srp';
 import noop from '@proton/utils/noop';
 
 import { addressesThunk } from '../addresses';
+import { setupMemberKeys } from '../keys/memberKeys';
 import type { KtState } from '../kt';
 import { getKTActivation, getKTUserContext } from '../kt/actions';
 import { organizationThunk } from '../organization';

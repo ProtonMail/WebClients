@@ -17,7 +17,7 @@ import type { UserState } from '../user';
 import type { UserInvitationsState } from '../userInvitations';
 import type { UserKeysState } from '../userKeys';
 import type { UserSettingsState } from '../userSettings';
-import { activateMemberAddressKeysThunk } from './activateMemberAddressKeys';
+import { activateMemberAddressKeysThunk } from './activateMemberAddressKeysAction';
 import { activeKeysCheckThunk } from './activeKeysCheck';
 import { createSelfMissingAddressKeysThunk } from './createSelfMissingAddressKeys';
 import { migrateKeysThunk } from './migrateKeys';

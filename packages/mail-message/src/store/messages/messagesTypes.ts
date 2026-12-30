@@ -2,11 +2,11 @@ import type { MutableRefObject } from 'react';
 
 import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
 
+import type { KeyTransparencyVerificationResult } from '@proton/key-transparency/interfaces';
+import type { VerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import type { MIME_TYPES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyVerificationResult } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
 import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import type {

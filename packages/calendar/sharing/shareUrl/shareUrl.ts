@@ -1,7 +1,7 @@
 import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 
-import { AES256, EVENT_ACTIONS } from '@proton/shared/lib/constants';
+import { EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import { generateRandomBytes, getSHA256Base64String, xorEncryptDecrypt } from '@proton/shared/lib/helpers/crypto';
 import type {
     CalendarUrlEventManager,
@@ -151,7 +151,7 @@ export const getCreatePublicLinkPayload = async ({
     passphraseID: string;
     encryptedPurpose?: Nullable<string>;
 }) => {
-    const passphraseKey = await CryptoProxy.generateSessionKeyForAlgorithm(AES256);
+    const passphraseKey = await CryptoProxy.generateSessionKeyForAlgorithm('aes256');
     const encryptedPassphrase =
         accessLevel === ACCESS_LEVEL.FULL ? generateEncryptedPassphrase({ passphraseKey, passphrase }) : null;
 

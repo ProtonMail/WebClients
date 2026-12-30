@@ -7,10 +7,10 @@ import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { DecryptedKey, KeyPair } from '@proton/shared/lib/interfaces/Key';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getRenamedAddressKeys } from '@proton/shared/lib/keys/addressKeys';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import noop from '@proton/utils/noop';
 
+import { getMemberKeys } from '../keys/memberKeys';
+import { getRenamedAddressKeys } from '../keys/reformatAddressKeys';
 import { type MemberState, memberThunk } from '../member';
 import { getMemberAddresses } from '../members';
 import type { OrganizationKeyState } from '../organizationKey';

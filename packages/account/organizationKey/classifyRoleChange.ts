@@ -1,7 +1,7 @@
 import { MEMBER_PRIVATE, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 
+import { getIsMemberSetup } from '../members/memberHelper';
 import { getMemberUnprivatizationMode } from '../members/memberUnprivatization';
 
 export type RoleChangeClassification =

@@ -4,7 +4,7 @@ import { FeatureCode } from '@proton/features/interface';
 import { type FeaturesReducerState, selectFeatures } from '@proton/features/reducer';
 
 import type { selectMnemonicData } from './mnemonic';
-import type { selectRecoveryFileData } from './recoveryFile';
+import type { selectRecoveryFileData } from './recoveryFileActions';
 import { type RecoveryStatus, selectRecoveryNotification } from './recoveryNotification';
 
 /** Recovery problems that need the user's attention */

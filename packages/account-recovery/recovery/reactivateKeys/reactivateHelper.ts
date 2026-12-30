@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import type { ReactivateKeysResult } from '@proton/shared/lib/keys/reactivation/interface';
+import type { ReactivateKeysResult } from '@proton/account/keys/reactivation/interface';
 
 export const getKeyReactivationNotification = ({ details }: ReactivateKeysResult) => {
     const { success, failure } = details.reduce(

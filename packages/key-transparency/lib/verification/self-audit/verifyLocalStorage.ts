@@ -1,8 +1,6 @@
 import type { PrivateKeyReference } from '@protontech/crypto';
 
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KTLocalStorageAPI } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { ParsedSignedKeyList } from '@proton/shared/lib/keys/parsedSignedKeyList';
 
 import { fetchProof, fetchSignedKeyList } from '../../helpers/apiHelpers';
 import {
@@ -13,8 +11,15 @@ import {
     isTimestampTooOld,
     throwKTError,
 } from '../../helpers/utils';
-import type { Epoch, KTBlobContent, KTBlobValuesWithInfo, LocalStorageAuditResult } from '../../interfaces';
+import type {
+    Epoch,
+    KTBlobContent,
+    KTBlobValuesWithInfo,
+    KTLocalStorageAPI,
+    LocalStorageAuditResult,
+} from '../../interfaces';
 import { KTPROOF_TYPE } from '../../interfaces';
+import { ParsedSignedKeyList } from '../../signedKeyList/parsedSignedKeyList';
 import { encryptKTtoLS, getAllKTBlobValuesWithInfo, removeKTFromLS } from '../../storage/storageHelpers';
 import { verifyProofOfExistenceOrObsolescence } from './../verifyProofs';
 

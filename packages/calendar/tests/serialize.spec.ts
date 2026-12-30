@@ -1,6 +1,7 @@
 import type { PublicKeyReference, SessionKey } from '@protontech/crypto';
 import { CryptoProxy, toPublicKeyReference } from '@protontech/crypto';
 
+import type { VerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import {
     ATTENDEE_MORE_ATTENDEES,
     ATTENDEE_STATUS_API,
@@ -11,7 +12,6 @@ import { setVcalProdId } from '@proton/shared/lib/calendar/vcalConfig';
 import { ACCENT_COLORS_MAP } from '@proton/shared/lib/colors';
 import { omit } from '@proton/shared/lib/helpers/object';
 import { toCRLF } from '@proton/shared/lib/helpers/string';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
 import type { CreateOrUpdateCalendarEventData } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { Attendee, CalendarEventData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';

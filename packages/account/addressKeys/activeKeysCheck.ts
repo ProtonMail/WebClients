@@ -5,7 +5,6 @@ import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerif
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { captureMessage, getSentryError } from '@proton/shared/lib/helpers/sentry';
-import { hasActiveKeysMismatch, updateActiveKeys } from '@proton/shared/lib/keys/updateActiveKeys';
 
 import { type AddressesState, addressesThunk } from '../addresses';
 import type { KtState } from '../kt';
@@ -18,6 +17,7 @@ import type { UserInvitationsState } from '../userInvitations';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import type { UserSettingsState } from '../userSettings';
 import { addressKeysThunk } from './index';
+import { hasActiveKeysMismatch, updateActiveKeys } from './updateActiveKeys';
 
 export const activeKeysCheckThunk = (): ThunkAction<
     Promise<void>,

@@ -4,6 +4,8 @@ import { c } from 'ttag';
 
 import type { ReactivateKeysContentProps } from '@proton/account-recovery/recovery/reactivateKeys/interface';
 import { useReactivateKeysForms } from '@proton/account-recovery/recovery/reactivateKeys/useReactivateKeysForms';
+import { getInitialStates } from '@proton/account/keys/getInactiveKeys';
+import type { KeyReactivationRequest, KeyReactivationRequestState } from '@proton/account/keys/reactivation/interface';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
@@ -12,11 +14,6 @@ import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';
-import type {
-    KeyReactivationRequest,
-    KeyReactivationRequestState,
-} from '@proton/shared/lib/keys/reactivation/interface';
 
 interface Props {
     keyReactivationRequests: KeyReactivationRequest[];

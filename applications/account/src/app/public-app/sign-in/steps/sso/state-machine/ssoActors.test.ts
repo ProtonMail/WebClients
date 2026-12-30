@@ -1,6 +1,6 @@
 import { createActor, createMachine } from 'xstate';
 
-import { AuthDeviceInvalidError } from '@proton/shared/lib/keys/device';
+import { AuthDeviceInvalidError } from '@proton/account/sso/device';
 
 import type { SignInActorServices } from '../../../state-machine/signInActors';
 import type { SignInAuthState } from '../../../state-machine/signInAuthState';
@@ -9,8 +9,8 @@ import type { SSODeviceEvent } from './ssoStateMachine';
 
 // Each poll asks whether another device or an administrator approved this one
 const mockGetAuthDeviceDataByUser = vi.fn();
-vi.mock('@proton/shared/lib/keys/device', async () => ({
-    ...(await vi.importActual<any>('@proton/shared/lib/keys/device')),
+vi.mock('@proton/account/sso/authDevice', async () => ({
+    ...(await vi.importActual<any>('@proton/account/sso/authDevice')),
     getAuthDeviceDataByUser: () => mockGetAuthDeviceDataByUser(),
     deleteAuthDevice: () => Promise.resolve(),
 }));

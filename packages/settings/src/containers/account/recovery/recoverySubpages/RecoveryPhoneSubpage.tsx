@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFieldForm';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account-recovery/recovery/memberRecovery';
 import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
-import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { useUser } from '@proton/account/user/hooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';

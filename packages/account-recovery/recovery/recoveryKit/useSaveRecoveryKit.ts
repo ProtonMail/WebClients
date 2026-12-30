@@ -1,13 +1,14 @@
 import { c } from 'ttag';
 
-import type { RecoveryKitActionProps } from '@proton/account/recovery/recoveryKit/RecoveryKitAction';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { setRecoveryPhrase } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
 import { useDispatch } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import noop from '@proton/utils/noop';
+
+import type { RecoveryKitActionProps } from './RecoveryKitAction';
+import type { DeferredMnemonicData } from './generateDeferredMnemonicData';
+import { setRecoveryPhrase } from './recoveryPhraseActions';
 
 /**
  * Downloads or copies a generated recovery kit. The first time, it also saves the phrase, then passes the saved

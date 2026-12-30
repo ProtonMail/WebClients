@@ -4,17 +4,21 @@ import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto';
 import { KEY_FLAG } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { ProcessedApiKey } from '@proton/shared/lib/interfaces/EncryptionPreferences';
-import type { KTUserContext, KeyTransparencyVerificationResult } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { KT_VERIFICATION_STATUS } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { FetchedSignedKeyList, SignedKeyListItem } from '@proton/shared/lib/interfaces/SignedKeyList';
-import { ParsedSignedKeyList } from '@proton/shared/lib/keys/parsedSignedKeyList';
-import { KT_SKL_VERIFICATION_CONTEXT } from '@proton/shared/lib/keys/signedKeyListContext';
+import type { FetchedSignedKeyList } from '@proton/shared/lib/interfaces/SignedKeyList';
 
 import { NO_KT_DOMAINS } from '../constants/domains';
 import { fetchEpochByEpochID, fetchProof } from '../helpers/apiHelpers';
 import { KT_ERROR_TYPE, KeyTransparencyError, StaleEpochError, getEmailDomain, throwKTError } from '../helpers/utils';
-import type { GetLatestEpoch, Proof } from '../interfaces';
+import {
+    type GetLatestEpoch,
+    type KTUserContext,
+    type Proof,
+    type KeyTransparencyVerificationResult,
+    KT_VERIFICATION_STATUS,
+    type ProcessedApiKey,
+} from '../interfaces';
+import { ParsedSignedKeyList, type SignedKeyListItem } from '../signedKeyList/parsedSignedKeyList';
+import { KT_SKL_VERIFICATION_CONTEXT } from '../signedKeyList/signedKeyListContext';
 import { saveSKLToLS } from '../storage/saveSKLToLS';
 import {
     verifyProofOfAbsenceForAllRevision,

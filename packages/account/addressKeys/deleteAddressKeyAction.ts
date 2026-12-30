@@ -5,7 +5,6 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { deleteAddressKey } from '@proton/shared/lib/keys/addressKeyActions';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
 import { addressThunk } from '../addresses';
@@ -13,6 +12,7 @@ import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
+import { deleteAddressKey } from './addressKeyUpdates';
 
 export const deleteAddressKeyAction = ({
     address,

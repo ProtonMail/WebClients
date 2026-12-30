@@ -3,6 +3,9 @@ import { forwardRef, useEffect, useRef } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import type { ArmoredKeyWithInfo } from '@proton/account/keyFiles/parseKeys';
+import { parseKeys } from '@proton/account/keyFiles/parseKeys';
+import { parseRecoveryFiles } from '@proton/account/recoveryFile/recoveryFile';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
@@ -10,14 +13,11 @@ import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { KEY_FILE_EXTENSION } from '@proton/shared/lib/constants';
 import { readFileAsString } from '@proton/shared/lib/helpers/file';
 import type { KeyWithRecoverySecret } from '@proton/shared/lib/interfaces/Key';
-import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
-import { parseKeys } from '@proton/shared/lib/keys/keyImport';
-import { parseRecoveryFiles } from '@proton/shared/lib/recoveryFile/recoveryFile';
 
 const RECOVERY_FILE_EXPR = /-----BEGIN PGP MESSAGE-----(?:(?!-----)[\s\S])*-----END PGP MESSAGE-----/g;
 
 const BACKUP_PRIVATE_KEY_EXPR =
-    /-----BEGIN PGP PRIVATE KEY BLOCK-----(?:(?!-----)[\s\S])*-----END PGP PRIVATE KEY BLOCK-----/g;
+    /-{5}BEGIN PGP PRIVATE KEY BLOCK-{5}(?:(?!-{5})[\s\S])*-{5}END PGP PRIVATE KEY BLOCK-{5}/g;
 
 export interface Props {
     recoverySecrets: KeyWithRecoverySecret[];

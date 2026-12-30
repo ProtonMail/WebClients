@@ -4,6 +4,7 @@ import type { Action, ThunkDispatch } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
 import { getMemberAddresses } from '@proton/account/members';
+import { getValidActivation } from '@proton/account/sso/device';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
@@ -21,7 +22,6 @@ import { IcUser } from '@proton/icons/icons/IcUser';
 import { baseUseDispatch } from '@proton/react-redux-store/ProtonStoreContext';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
-import { getValidActivation } from '@proton/shared/lib/keys/device';
 import noop from '@proton/utils/noop';
 
 import AuthDeviceConfirmCodeInput from './AuthDeviceConfirmCodeInput';

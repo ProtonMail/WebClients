@@ -2,7 +2,7 @@ import { createSelector } from '@reduxjs/toolkit';
 
 import { useSelector } from '../store/hooks';
 import { selectMnemonicData } from './mnemonic';
-import { selectRecoveryFileData } from './recoveryFile';
+import { selectRecoveryFileData } from './recoveryFileActions';
 
 export const selectIsDataRecoveryAvailable = createSelector(
     [selectRecoveryFileData, selectMnemonicData],

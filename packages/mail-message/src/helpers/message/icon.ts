@@ -9,11 +9,10 @@ import { IcLockOpenCheckFilled } from '@proton/icons/icons/IcLockOpenCheckFilled
 import { IcLockOpenExclamationFilled } from '@proton/icons/icons/IcLockOpenExclamationFilled';
 import { IcLockOpenPenFilled } from '@proton/icons/icons/IcLockOpenPenFilled';
 import { IcLockPenFilled } from '@proton/icons/icons/IcLockPenFilled';
+import { KT_VERIFICATION_STATUS, KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { KEY_VERIFICATION_ERROR_MESSAGE } from '@proton/key-transparency/keys/getPublicKeysEmailHelper';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import { KT_VERIFICATION_STATUS, KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import { MAIL_VERIFICATION_STATUS, SIGNATURE_START } from '@proton/shared/lib/mail/constants';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
 import { getParsedHeadersFirstValue, hasProtonSender, inSigningPeriod } from '@proton/shared/lib/mail/messages';
@@ -21,6 +20,7 @@ import { getParsedHeadersFirstValue, hasProtonSender, inSigningPeriod } from '@p
 import type { MapStatusIcons, StatusIcon } from '../../models/crypto';
 import { STATUS_ICONS_FILLS, X_PM_HEADERS } from '../../models/crypto';
 import type { MessageState, MessageVerification, MessageWithOptionalBody } from '../../store/messages/messagesTypes';
+import type { SendPreferences } from '../send/interface';
 
 // The logic for determining the status icons can be found in Confluence under the title
 // Encryption status for outgoing and incoming email

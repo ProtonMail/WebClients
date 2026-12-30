@@ -12,6 +12,9 @@ import { serverEvent } from '@proton/account/eventLoop';
 import type { MembersState } from '@proton/account/members';
 import { selectMembers } from '@proton/account/members';
 import { type OrganizationKeyState, selectOrganizationKey } from '@proton/account/organizationKey';
+import { getMemberAuthDevice, getPendingMemberAuthDevices } from '@proton/account/sso/authDevice';
+import type { MemberAuthDeviceOutput } from '@proton/account/sso/device';
+import { AuthDeviceState } from '@proton/account/sso/device';
 import { userThunk } from '@proton/account/user';
 import type { UserKeysState } from '@proton/account/userKeys';
 import { type UserPermissionsState, selectUserPermissions } from '@proton/account/userPermissions';
@@ -28,8 +31,6 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import type { MemberAuthDeviceOutput } from '@proton/shared/lib/keys/device';
-import { AuthDeviceState, getMemberAuthDevice, getPendingMemberAuthDevices } from '@proton/shared/lib/keys/device';
 
 const name = 'memberAuthDevices' as const;
 

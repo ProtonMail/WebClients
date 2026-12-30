@@ -1,11 +1,11 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
+import type { GetVerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import { CALENDAR_CARD_TYPE } from '@proton/shared/lib/calendar/constants';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
 import type { CalendarEvent, CalendarEventData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import isTruthy from '@proton/utils/isTruthy';
 import unique from '@proton/utils/unique';

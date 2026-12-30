@@ -1,7 +1,6 @@
 import { c } from 'ttag';
 
 import { selectAccountRecovery } from '@proton/account/recovery/accountRecovery';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import SettingsNavItem from '@proton/components/containers/layout/SettingsNavItem';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { IcMobile } from '@proton/icons/icons/IcMobile';
@@ -9,6 +8,7 @@ import { IcShieldExclamationFilled } from '@proton/icons/icons/IcShieldExclamati
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 
 import { LastChanged } from '../LastChanged';
+import { useHasSentinelRecoveryRules } from '../sentinelHooks';
 import { NavItemStatus } from './NavItemStatus';
 
 interface Props {

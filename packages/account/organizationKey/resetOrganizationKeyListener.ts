@@ -1,8 +1,8 @@
 import type { SharedStartListening } from '@proton/redux-shared-store-types/interface';
-import { getIsMemberPendingOrgKeyResetUnprivatization } from '@proton/shared/lib/keys/memberHelper';
 import noop from '@proton/utils/noop';
 
 import { selectMembers } from '../members';
+import { getIsMemberPendingOrgKeyResetUnprivatization } from '../members/memberHelper';
 import { type ResetOrganizationKeyState, resumeOrganizationKeyResetUnprivatization } from './resetOrganizationKey';
 
 /**

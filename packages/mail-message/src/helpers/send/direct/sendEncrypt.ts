@@ -1,0 +1,311 @@
+/**
+ * Currently this is basically a copy of sendEncrypt from the mail repo. TO BE IMPROVED
+ */
+import type { PrivateKeyReference, PublicKeyReference, SessionKey } from '@protontech/crypto';
+import { CryptoProxy } from '@protontech/crypto';
+
+import { MIME_TYPES } from '@proton/shared/lib/constants';
+import { hasBit } from '@proton/shared/lib/helpers/bitset';
+import type { AddressKeysByUsage } from '@proton/shared/lib/interfaces/hooks/GetAddressKeysByUsage';
+import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
+import type { PackageDirect } from '@proton/shared/lib/interfaces/mail/crypto';
+import type { RequireOnly, SimpleMap } from '@proton/shared/lib/interfaces/utils';
+import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
+import { getSessionKey } from '@proton/shared/lib/mail/send/attachments';
+import isTruthy from '@proton/utils/isTruthy';
+import mergeUint8Arrays from '@proton/utils/mergeUint8Arrays';
+
+interface AttachmentKeys {
+    Attachment: Attachment;
+    SessionKey: SessionKey;
+}
+
+const { SEND_CLEAR, SEND_CLEAR_MIME } = PACKAGE_TYPE;
+
+const packToBase64 = ({ data, algorithm: Algorithm = 'aes256' }: SessionKey) => {
+    return { Key: data.toBase64(), Algorithm };
+};
+
+const encryptKeyPacket = async ({
+    sessionKeys = [],
+    publicKeys = [],
+    passwords = [],
+}: {
+    sessionKeys?: SessionKey[];
+    publicKeys?: PublicKeyReference[];
+    passwords?: string[];
+}) =>
+    Promise.all(
+        sessionKeys.map(async (sessionKey) => {
+            const encryptedSessionKey = await CryptoProxy.encryptSessionKey({
+                data: sessionKey.data,
+                algorithm: sessionKey.algorithm,
+                encryptionKeys: publicKeys,
+                passwords,
+                format: 'binary',
+            });
+
+            return encryptedSessionKey.toBase64();
+        })
+    );
+
+/**
+ * Encrypt the attachment session keys and add them to the package
+ */
+const encryptAttachmentKeys = async ({
+    pack,
+    attachmentKeys,
+}: {
+    pack: PackageDirect;
+    attachmentKeys: AttachmentKeys[];
+}) => {
+    // multipart/mixed bodies already include the attachments so we don't add them here
+    if (pack.MIMEType === MIME_TYPES.MIME) {
+        return;
+    }
+
+    const promises = Object.values(pack.Addresses || {}).map(async (address) => {
+        if (!address?.PublicKey) {
+            return;
+        }
+
+        const keys = await encryptKeyPacket({
+            sessionKeys: attachmentKeys.map(({ SessionKey }) => SessionKey),
+            publicKeys: [address.PublicKey],
+        });
+
+        address.AttachmentKeyPackets = keys;
+    });
+
+    if (hasBit(pack.Type, PACKAGE_TYPE.SEND_CLEAR)) {
+        const AttachmentKeys: { Key: string; Algorithm: string }[] = [];
+        attachmentKeys.forEach(({ SessionKey }) => {
+            AttachmentKeys.push(packToBase64(SessionKey));
+        });
+        pack.AttachmentKeys = AttachmentKeys;
+    }
+
+    return Promise.all(promises);
+};
+
+/**
+ * Generate random session key in the format openpgp creates them
+ */
+const generateSessionKeyHelper = async (): Promise<SessionKey> => ({
+    algorithm: 'aes256',
+    data: await CryptoProxy.generateSessionKeyForAlgorithm('aes256'),
+});
+
+/**
+ * Encrypts the draft body. This is done separately from the other bodies so we can make sure that the send body
+ * (the encrypted body in the message object) is the same as the other emails so we can use 1 blob for them in the api
+ * (i.e. deduplication)
+ */
+const encryptDraftBodyPackage = async ({
+    body,
+    addressKeysByUsage,
+    publicKeysList = [],
+}: {
+    body?: string;
+    addressKeysByUsage: AddressKeysByUsage;
+    publicKeysList?: (PublicKeyReference | undefined)[];
+}) => {
+    const cleanPublicKeys = [addressKeysByUsage.encryptionKey, ...publicKeysList].filter(isTruthy);
+
+    // pass all public keys to make sure the generated session key is compatible with them all
+    const sessionKey = await CryptoProxy.generateSessionKey({ recipientKeys: cleanPublicKeys });
+    // we encrypt using `sessionKey` directly instead of `encryptionKeys` so that returned message only includes
+    // symmetrically encrypted data
+    const { message: encryptedData } = await CryptoProxy.encryptMessage({
+        textData: body || '',
+        stripTrailingSpaces: true,
+        sessionKey,
+        signingKeys: addressKeysByUsage.signingKeys,
+        format: 'binary',
+    });
+
+    // Encrypt to each public key separetely to get separate serialized session keys.
+    const [selfEncryptedSessionKey, ...otherEncryptedSessionKeys] = await Promise.all(
+        cleanPublicKeys.map((publicKey) =>
+            CryptoProxy.encryptSessionKey({
+                ...sessionKey,
+                encryptionKeys: publicKey,
+                format: 'binary',
+            })
+        )
+    );
+
+    const armoredBody = await CryptoProxy.getArmoredMessage({
+        binaryMessage: mergeUint8Arrays([selfEncryptedSessionKey, encryptedData]),
+    });
+
+    return { keys: otherEncryptedSessionKeys, encrypted: encryptedData, sessionKey, armoredBody };
+};
+
+/**
+ * Encrypt the body in the given package. Should only be used if the package body differs from message body
+ * (i.e. the draft body)
+ */
+const encryptBodyPackage = async ({
+    body,
+    signingKeys,
+    publicKeysList,
+}: {
+    body?: string;
+    signingKeys: PrivateKeyReference[];
+    publicKeysList: (PublicKeyReference | undefined)[];
+}) => {
+    const cleanPublicKeys = publicKeysList.filter(isTruthy);
+
+    const sessionKey = cleanPublicKeys.length
+        ? await CryptoProxy.generateSessionKey({ recipientKeys: cleanPublicKeys })
+        : await generateSessionKeyHelper();
+    // we encrypt using `sessionKey` directly instead of `encryptionKeys` so that returned message only includes
+    // symmetrically encrypted data
+    const { message: encryptedData } = await CryptoProxy.encryptMessage({
+        textData: body || '',
+        stripTrailingSpaces: true,
+        sessionKey,
+        signingKeys,
+        format: 'binary',
+    });
+
+    // encrypt to each public key separetely to get separate serialized session keys
+    const encryptedSessionKeys = await Promise.all(
+        cleanPublicKeys.map((publicKey) =>
+            CryptoProxy.encryptSessionKey({
+                ...sessionKey,
+                encryptionKeys: publicKey,
+                format: 'binary',
+            })
+        )
+    );
+
+    return { keys: encryptedSessionKeys, encrypted: encryptedData, sessionKey };
+};
+
+/**
+ * Temporary helper to encrypt the draft body. Get rid of this mutating function with refactor
+ */
+const encryptDraftBody = async ({
+    addressKeysByUsage,
+    message,
+}: {
+    addressKeysByUsage: AddressKeysByUsage;
+    message: RequireOnly<Message, 'Body' | 'MIMEType'>;
+}) => {
+    const { armoredBody } = await encryptDraftBodyPackage({ body: message.Body, addressKeysByUsage });
+    message.Body = armoredBody;
+};
+
+/**
+ * Encrypts the body of the package and then overwrites the body in the package and adds the encrypted session keys
+ * to the subpackages. If we send clear message the unencrypted session key is added to the (top-level) package too.
+ */
+const encryptBody = async ({
+    pack,
+    addressKeysByUsage,
+    message,
+}: {
+    pack: PackageDirect;
+    addressKeysByUsage: AddressKeysByUsage;
+    message: RequireOnly<Message, 'Body' | 'MIMEType'>;
+}): Promise<void> => {
+    const addressKeys = Object.keys(pack.Addresses || {}).filter(isTruthy);
+    const addresses = Object.values(pack.Addresses || {}).filter(isTruthy);
+    const publicKeysList = addresses.map(({ PublicKey }) => PublicKey);
+
+    const { keys, encrypted, sessionKey } =
+        message.MIMEType === pack.MIMEType
+            ? await encryptDraftBodyPackage({
+                  body: pack.Body,
+                  addressKeysByUsage,
+                  publicKeysList,
+              })
+            : await encryptBodyPackage({
+                  body: pack.Body,
+                  signingKeys: addressKeysByUsage.signingKeys,
+                  publicKeysList,
+              });
+
+    let counter = 0;
+    publicKeysList.forEach((publicKey, index) => {
+        if (!publicKey) {
+            return;
+        }
+
+        const key = keys[counter++];
+        const address = pack.Addresses?.[addressKeys[index]];
+        if (!address) {
+            return;
+        }
+        address.BodyKeyPacket = key.toBase64();
+    });
+
+    if ((pack.Type || 0) & (SEND_CLEAR | SEND_CLEAR_MIME)) {
+        pack.BodyKey = packToBase64(sessionKey);
+    }
+
+    pack.Body = encrypted.toBase64();
+};
+
+const encryptPackage = async ({
+    pack,
+    addressKeysByUsage,
+    attachmentKeys,
+    message,
+}: {
+    pack: PackageDirect;
+    addressKeysByUsage: AddressKeysByUsage;
+    attachmentKeys: AttachmentKeys[];
+    message: RequireOnly<Message, 'Body' | 'MIMEType'>;
+}): Promise<void> => {
+    await Promise.all([
+        encryptBody({ pack, addressKeysByUsage, message }),
+        encryptAttachmentKeys({ pack, attachmentKeys }),
+    ]);
+
+    Object.values(pack.Addresses || {}).forEach((address: any) => delete address.PublicKey);
+};
+
+const getAttachmentKeys = async (
+    attachments: Attachment[],
+    privateKeys: PrivateKeyReference[]
+): Promise<AttachmentKeys[]> =>
+    Promise.all(
+        attachments.map(async (attachment) => ({
+            Attachment: attachment,
+            SessionKey: await getSessionKey(attachment, privateKeys),
+        }))
+    );
+
+/**
+ * Encrypts the packages and removes all temporary values that should not be send to the API
+ */
+export const encryptPackages = async ({
+    packages,
+    attachments,
+    addressKeysByUsage,
+    message,
+}: {
+    packages: SimpleMap<PackageDirect>;
+    attachments: Attachment[];
+    addressKeysByUsage: AddressKeysByUsage;
+    message: RequireOnly<Message, 'Body' | 'MIMEType'>;
+}): Promise<SimpleMap<PackageDirect>> => {
+    const attachmentKeys = await getAttachmentKeys(attachments, addressKeysByUsage.decryptionKeys);
+    const packageList = Object.values(packages) as PackageDirect[];
+    await Promise.all([
+        ...packageList.map((pack) =>
+            encryptPackage({
+                pack,
+                addressKeysByUsage,
+                attachmentKeys,
+                message,
+            })
+        ),
+        encryptDraftBody({ addressKeysByUsage, message }),
+    ]);
+
+    return packages;
+};

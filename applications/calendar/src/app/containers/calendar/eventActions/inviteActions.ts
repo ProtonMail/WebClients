@@ -12,6 +12,8 @@ import {
 } from '@proton/calendar/mailIntegration/invite';
 import { getIsEquivalentOrganizer } from '@proton/calendar/vcalConverter';
 import { getAttendeePartstat, getAttendeeRole, getHasAttendees } from '@proton/calendar/vcalHelper';
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
+import type { GetEncryptionPreferences } from '@proton/mail/store/messages/encryptionPreferences';
 import type { ICAL_ATTENDEE_ROLE } from '@proton/shared/lib/calendar/constants';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -20,8 +22,6 @@ import { canonicalizeEmailByGuess } from '@proton/shared/lib/helpers/email';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import type { VcalAttendeeProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { GetEncryptionPreferences } from '@proton/shared/lib/interfaces/hooks/GetEncryptionPreferences';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { getSupportedPlusAlias } from '@proton/shared/lib/mail/addresses';
 import unary from '@proton/utils/unary';

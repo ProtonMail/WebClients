@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { createAddressKeysThunk, getCreateAddressKeysPayload } from '@proton/account/addressKeys/createAddressKeys';
+import { getShouldSetupMemberKeys } from '@proton/account/keys/memberKeys';
 import { usePasswordPolicies } from '@proton/account/passwordPolicies/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -24,7 +25,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 
 interface Props extends ModalProps<'form'> {
     member?: Member;

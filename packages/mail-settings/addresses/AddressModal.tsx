@@ -5,6 +5,8 @@ import { c } from 'ttag';
 
 import { createAddress } from '@proton/account/addresses/actions';
 import { useCustomDomains } from '@proton/account/domains/hooks';
+import { getCanGenerateMemberKeys, getShouldSetupMemberKeys } from '@proton/account/keys/memberKeys';
+import { getIsMemberDisabled, getIsMemberInvited } from '@proton/account/members/memberHelper';
 import { usePasswordPolicies } from '@proton/account/passwordPolicies/hooks';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -30,8 +32,6 @@ import { getAvailableAddressDomains } from '@proton/shared/lib/helpers/address';
 import { getEmailParts } from '@proton/shared/lib/helpers/email';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberDisabled, getIsMemberInvited } from '@proton/shared/lib/keys/memberHelper';
-import { getCanGenerateMemberKeys, getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 
 interface Props extends ModalProps<'form'> {
     member?: Member;

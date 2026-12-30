@@ -16,6 +16,7 @@ import type { Participant, SavedInviteData } from '@proton/calendar/interfaces/I
 import { getAttendeePartstat, getAttendeeToken } from '@proton/calendar/vcalHelper';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useLoading from '@proton/hooks/useLoading';
+import { EncryptionPreferencesError } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { ICAL_ATTENDEE_STATUS, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
@@ -26,7 +27,6 @@ import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { omit } from '@proton/shared/lib/helpers/object';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
-import { EncryptionPreferencesError } from '@proton/shared/lib/mail/encryptionPreferences';
 import { RE_PREFIX, formatSubject } from '@proton/shared/lib/mail/messages';
 
 import type { InvitationModel } from '../../../../../helpers/calendar/invite';

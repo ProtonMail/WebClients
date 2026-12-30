@@ -1,10 +1,8 @@
 import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 
-import type { KTLocalStorageAPI } from '@proton/shared/lib/interfaces/KeyTransparency';
-
 import { KT_ERROR_TYPE, ktSentryReportError, throwKTError } from '../helpers/utils';
-import type { KTBlobContent, KTBlobValuesWithInfo, SelfAuditResult } from '../interfaces';
+import type { KTBlobContent, KTBlobValuesWithInfo, KTLocalStorageAPI, SelfAuditResult } from '../interfaces';
 
 /**
  * Get all KT-related blobs from localStorage for the specified user
@@ -49,6 +47,7 @@ export const getAllKTBlobValuesWithInfo = async (
                 armoredMessage,
                 decryptionKeys: userPrivateKeys,
             }).catch((error) => {
+                // oxlint-disable-next-line no-console
                 console.warn(error, 'This is expected after a password reset');
                 return null;
             });

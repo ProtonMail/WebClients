@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { deleteMembers } from '@proton/account/members/actions';
+import { getIsMemberInvited } from '@proton/account/members/memberHelper';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
@@ -12,7 +13,6 @@ import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import { getIsMemberInvited } from '@proton/shared/lib/keys/memberHelper';
 
 interface Props extends ModalProps {
     member: Member | undefined;

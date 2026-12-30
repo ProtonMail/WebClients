@@ -6,7 +6,7 @@ import { updateAI, updateLumo, updateName, updateQuota, updateVPN } from '@proto
 import { MEMBER_PRIVATE, MEMBER_ROLE, VPN_CONNECTIONS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Member';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import noop from '@proton/utils/noop';
 
 import type { KtState } from '../kt';

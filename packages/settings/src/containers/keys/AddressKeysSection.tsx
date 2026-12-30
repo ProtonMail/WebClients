@@ -9,6 +9,7 @@ import { setAddressKeyFlagAction } from '@proton/account/addressKeys/setAddressK
 import { setAddressKeyPrimaryAction } from '@proton/account/addressKeys/setAddressKeyPrimaryAction';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
+import { FlagAction } from '@proton/account/keys/getNewAddressKeyFlags';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { Button } from '@proton/atoms/Button/Button';
@@ -20,7 +21,6 @@ import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useActiveOutgoingE2EEForwardings } from '@proton/mail/store/forwarding/hooks';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { FlagAction } from '@proton/shared/lib/keys/getNewAddressKeyFlags';
 
 import AddressKeysHeaderActions from './AddressKeysHeaderActions';
 import KeysTable from './KeysTable';

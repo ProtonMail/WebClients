@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { toggleRecoveryPhoneReset } from '@proton/account/recovery/accountRecoveryActions';
+import { toggleRecoveryPhoneReset } from '@proton/account-recovery/recovery/accountRecoveryActions';
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';

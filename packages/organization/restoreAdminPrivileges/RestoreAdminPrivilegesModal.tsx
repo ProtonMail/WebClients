@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { OutgoingDelegatedAccessProvider } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
+import { getMemberHasOrgKeyResetPrivatization } from '@proton/account/members/memberHelper';
 import {
     resetOrganizationKeyWithPrivatization,
     selectOrganizationKeyResetState,
@@ -16,7 +17,6 @@ import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
-import { getMemberHasOrgKeyResetPrivatization } from '@proton/shared/lib/keys/memberHelper';
 import noop from '@proton/utils/noop';
 
 import ContactAdministratorsStep from './ContactAdministratorsStep';

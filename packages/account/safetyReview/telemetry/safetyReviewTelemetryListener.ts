@@ -5,7 +5,7 @@ import type { DelegatedAccessState } from '../../delegatedAccess';
 import { selectEnrichedOutgoingDelegatedAccess } from '../../delegatedAccess/shared/outgoing/selector';
 import { selectAccountRecovery } from '../../recovery/accountRecovery';
 import { selectMnemonicData } from '../../recovery/mnemonic';
-import { selectRecoveryFileData } from '../../recovery/recoveryFile';
+import { selectRecoveryFileData } from '../../recovery/recoveryFileActions';
 import { userThunk } from '../../user';
 import type { UserSettingsState } from '../../userSettings';
 import { getSafetyReviewRecoveryState } from './getSafetyReviewRecoveryState';

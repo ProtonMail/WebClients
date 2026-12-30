@@ -12,13 +12,13 @@ import { USER_ROLES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import type { EnhancedGroup, Group, GroupFlags, GroupPermissions } from '@proton/shared/lib/interfaces/Group';
-import { createGroupAddressKey } from '@proton/shared/lib/keys/groupKeys';
 
 import { domainsThunk } from '../domains';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { organizationKeyThunk } from '../organizationKey';
 import { userThunk } from '../user';
+import { createGroupAddressKey } from './groupKeys';
 import { type GroupsState, addGroup, removeGroup, updateGroup } from './index';
 
 interface SaveGroupPayload {

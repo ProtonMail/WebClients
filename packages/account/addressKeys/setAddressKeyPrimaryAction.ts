@@ -6,7 +6,6 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { setPrimaryAddressKey } from '@proton/shared/lib/keys/addressKeyActions';
 import { getPrimaryAddressKeysForSigning } from '@proton/shared/lib/keys/getPrimaryKey';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
@@ -15,6 +14,7 @@ import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
+import { setPrimaryAddressKey } from './addressKeyUpdates';
 
 export const setAddressKeyPrimaryAction = ({
     address,

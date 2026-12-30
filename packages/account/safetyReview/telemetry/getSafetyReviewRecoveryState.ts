@@ -1,7 +1,7 @@
 import type { selectEnrichedOutgoingDelegatedAccess } from '../../delegatedAccess/shared/outgoing/selector';
 import type { selectAccountRecovery } from '../../recovery/accountRecovery';
 import type { selectMnemonicData } from '../../recovery/mnemonic';
-import type { selectRecoveryFileData } from '../../recovery/recoveryFile';
+import type { selectRecoveryFileData } from '../../recovery/recoveryFileActions';
 import type { SafetyReviewRecoveryState } from './interfaces';
 
 export const getSafetyReviewRecoveryState = ({

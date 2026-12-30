@@ -4,11 +4,10 @@ import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, DecryptedKey, KeyPair } from '@proton/shared/lib/interfaces/Key';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 
 import { getLatestEpoch } from '../helpers/getLatestEpoch';
 import { KT_ERROR_TYPE, StaleEpochError, getSelfAuditInterval, ktSentryReportError } from '../helpers/utils';
-import type { SelfAuditResult, SelfAuditState } from '../interfaces';
+import type { KTUserContext, SelfAuditResult, SelfAuditState } from '../interfaces';
 import { getKTLocalStorage } from '../storage/ktStorageAPI';
 import { selfAudit } from '../verification/self-audit/selfAudit';
 import { reportSelfAuditErrors } from './reportSelfAuditErrors';

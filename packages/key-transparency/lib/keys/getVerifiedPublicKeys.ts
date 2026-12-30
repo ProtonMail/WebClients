@@ -1,6 +1,6 @@
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 
+import type { KTUserContext } from '../interfaces';
 import { getAndVerifyApiKeys } from './getAndVerifyApiKeys';
 
 export const getVerifiedPublicKeys = async ({

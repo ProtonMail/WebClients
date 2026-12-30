@@ -3,6 +3,8 @@ import { type ChangeEvent, type Dispatch, type SetStateAction, useState } from '
 import { CryptoProxy, KeyCompatibilityLevel } from '@protontech/crypto';
 import { c } from 'ttag';
 
+import SelectKeyFiles from '@proton/account/keyFiles/SelectKeyFiles';
+import type { ArmoredKeyWithInfo } from '@proton/account/keyFiles/parseKeys';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Field } from '@proton/atoms/Field/Field';
@@ -11,14 +13,13 @@ import { Info } from '@proton/atoms/Info/Info';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import SelectKeyFiles from '@proton/components/containers/keys/shared/SelectKeyFiles';
+import { getIsValidForSending } from '@proton/mail-message/helpers/encryptionPreferences/contactPublicKeyModel';
+import type { ContactPublicKeyModelWithApiKeySource } from '@proton/mail-message/helpers/encryptionPreferences/interface';
+import { getKeyEncryptionCapableStatus } from '@proton/mail-message/helpers/encryptionPreferences/publicKeys';
 import type { CONTACT_PGP_SCHEMES } from '@proton/shared/lib/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import type { ContactPublicKeyModelWithApiKeySource } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
-import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
-import { getIsValidForSending, getKeyEncryptionCapableStatus } from '@proton/shared/lib/keys/publicKeys';
 
 import ContactKeysTable, { activeSignerText } from './ContactKeysTable';
 import ContactSchemeSelect from './ContactSchemeSelect';

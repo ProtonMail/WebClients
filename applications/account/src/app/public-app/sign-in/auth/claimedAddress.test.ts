@@ -1,10 +1,10 @@
+import { handleAddressGeneration } from '@proton/account/addresses/setupAddress';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { type User, UserType } from '@proton/shared/lib/interfaces/User';
-import { handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
 
 import { upgradeKeysAndFinalize } from './accountKeys';
 import { UnavailableUsernameError, createClaimedAddressAndFinalize, loadClaimedAddressSetup } from './claimedAddress';
@@ -12,8 +12,8 @@ import { finalizeSignIn } from './finalizeSignIn';
 import type { LoginFlowContext } from './loginFlowContext';
 
 vi.mock('@proton/shared/lib/api/addresses', () => ({ getAllAddresses: vi.fn() }));
-vi.mock('@proton/shared/lib/keys/setupAddress', async () => ({
-    ...(await vi.importActual<any>('@proton/shared/lib/keys/setupAddress')),
+vi.mock('@proton/account/addresses/setupAddress', async () => ({
+    ...(await vi.importActual<any>('@proton/account/addresses/setupAddress')),
     handleAddressGeneration: vi.fn(),
 }));
 vi.mock('./accountKeys', () => ({ upgradeKeysAndFinalize: vi.fn() }));

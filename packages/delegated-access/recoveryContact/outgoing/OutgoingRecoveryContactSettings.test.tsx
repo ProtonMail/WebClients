@@ -1,15 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import {
     type OutgoingDelegatedAccessProviderValue,
     useOutgoingController,
 } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import type { OutgoingItemsResult } from '@proton/account/delegatedAccess/shared/outgoing/useOutgoingItems';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
+import type { KeyReactivationRequest } from '@proton/account/keys/reactivation/interface';
 import useFeature from '@proton/features/useFeature';
-import type { KeyReactivationRequest } from '@proton/shared/lib/keys/reactivation/interface';
 
 import { OutgoingRecoveryContactSettings } from './OutgoingRecoveryContactSettings';
 
@@ -17,7 +17,7 @@ vi.mock('@proton/account/inactiveKeys/hooks', () => ({
     useInactiveKeys: vi.fn(),
 }));
 
-vi.mock('@proton/account/recovery/sentinelHooks', () => ({
+vi.mock('@proton/account-recovery/recovery/sentinelHooks', () => ({
     useHasSentinelRecoveryRules: vi.fn(),
 }));
 

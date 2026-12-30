@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 import { fromPromise } from 'xstate';
 
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 
 import type { AuthSession } from '../authSession';
 import type { GenerateAddressSubmitPayload } from './GenerateAddressContent';

@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { importKeysThunk } from '@proton/account/addressKeys/importKeysActions';
+import SelectKeyFiles from '@proton/account/keyFiles/SelectKeyFiles';
+import { type ProcessedKey, useProcessKey } from '@proton/account/keyFiles/useProcessKey';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Modal } from '@proton/atoms/Modal/Modal';
@@ -10,8 +12,6 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { type ProcessedKey, useProcessKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
-import SelectKeyFiles from '@proton/components/containers/keys/shared/SelectKeyFiles';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';

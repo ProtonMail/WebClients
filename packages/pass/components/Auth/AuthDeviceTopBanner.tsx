@@ -4,8 +4,8 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { AbstractAuthDevicesModal } from '@proton/account-security/sso/AbstractAuthDeviceModal';
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { Button } from '@proton/atoms/Button/Button';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 
 import { useRequest } from '../../hooks/useRequest';
 import { confirmPendingAuthDevice, rejectPendingAuthDevice } from '../../store/actions/creators/sso';

@@ -1,7 +1,7 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
+import type { KTUserContext, KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
-import type { KTUserContext, KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 
 import { type UserState, userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';

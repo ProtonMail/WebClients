@@ -1,14 +1,17 @@
 import { c } from 'ttag';
 
-import { MAX_CHARS_API } from '@proton/account/organization';
-import { getPassB2BAdminStorage, isAdminStorageReduction } from '@proton/account/organization/storage';
 import {
     type DeferredMnemonicData,
     generateDeferredMnemonicData,
-} from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
+} from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
+import { generatePasswordlessOrganizationKey } from '@proton/account/keys/organizationKeys';
+import { handleSetupKeys } from '@proton/account/keys/setupKeys';
+import { MAX_CHARS_API } from '@proton/account/organization';
+import { getPassB2BAdminStorage, isAdminStorageReduction } from '@proton/account/organization/storage';
 import { startEasySwitchSignupImportTask } from '@proton/activation/src/api/api';
 import { BYOE_QUOTA_THRESHOLD_RATIO } from '@proton/activation/src/constants';
 import { EASY_SWITCH_SOURCES, OAUTH_PROVIDER } from '@proton/activation/src/interface';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { disableStorageSelection } from '@proton/organization/members/helper';
 import { pollCondition } from '@proton/payments-hooks/ui/hooks/usePollCondition';
@@ -37,13 +40,10 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { isElectronMail, isElectronMeet } from '@proton/shared/lib/helpers/desktop';
 import { localeCode } from '@proton/shared/lib/i18n';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { generatePasswordlessOrganizationKey } from '@proton/shared/lib/keys/organizationKeys';
-import { handleSetupKeys } from '@proton/shared/lib/keys/setupKeys';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 import { srpAuth } from '@proton/shared/lib/srp';
 import { hasPaidVpn, isPaid } from '@proton/shared/lib/user/helpers';

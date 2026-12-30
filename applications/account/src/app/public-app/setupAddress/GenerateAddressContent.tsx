@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { AddressGenerationPayload } from '@proton/account/addresses/setupAddress';
+import { ClaimableAddressType } from '@proton/account/addresses/setupAddress';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import AuthModal from '@proton/components/containers/password/AuthModal';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -11,8 +13,6 @@ import { queryCheckUsernameAvailability, queryUnlock } from '@proton/shared/lib/
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { AddressGenerationPayload } from '@proton/shared/lib/keys/setupAddress';
-import { ClaimableAddressType } from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
 import ClaimInternalAddressForm from './ClaimInternalAddressForm';

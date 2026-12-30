@@ -35,12 +35,9 @@ import type {
     CalendarMemberEventManager,
 } from '@proton/shared/lib/interfaces/calendar/EventManager';
 import type { Contact, ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { AuthDeviceOutput, MemberAuthDeviceOutput } from '@proton/shared/lib/keys/device';
 import type { Filter } from '@proton/sieve/filterModel';
 
 export interface EventLoop {
-    AuthDevices?: EventItemUpdate<AuthDeviceOutput, 'AuthDevice'>[];
-    MemberAuthDevices?: EventItemUpdate<MemberAuthDeviceOutput, 'MemberAuthDevice'>[];
     User?: User;
     Filters?: EventItemUpdate<Filter, 'Filter'>[];
     Domains?: EventItemUpdate<Domain, 'Domain'>[];

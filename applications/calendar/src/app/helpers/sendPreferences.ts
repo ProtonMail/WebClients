@@ -1,8 +1,8 @@
 import { reformatApiErrorMessage } from '@proton/calendar/api';
 import { getAttendeeEmail } from '@proton/calendar/attendees';
 import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 
 import type { InviteActions } from '../interfaces/Invite';

@@ -1,8 +1,8 @@
 import { render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
-import { RecoveryFileShareAbortedError } from '@proton/shared/lib/recoveryFile/recoveryFile';
+import type { selectRecoveryFileData } from '@proton/account/recovery/recoveryFileActions';
+import { RecoveryFileShareAbortedError } from '@proton/account/recoveryFile/recoveryFile';
 
 import ExportRecoveryFileButton from './ExportRecoveryFileButton';
 import { useUpdateRecoveryFile } from './useUpdateRecoveryFile';
@@ -26,13 +26,13 @@ const recoveryFileData: ReturnType<typeof selectRecoveryFileData> = {
     loading: false,
 };
 
-vi.mock('@proton/account/recovery/deviceRecovery', () => ({
+vi.mock('./deviceRecovery', () => ({
     updateDeviceRecoverySettingsThunk:
         ({ deviceRecovery }: { deviceRecovery: boolean }) =>
         () =>
             mockUpdateDeviceRecovery(deviceRecovery),
 }));
-vi.mock('@proton/account/recovery/recoveryFile', () => ({
+vi.mock('@proton/account/recovery/recoveryFileActions', () => ({
     downloadRecoveryFileThunk: () => mockDownloadRecoveryFile,
 }));
 vi.mock('@proton/account/store/hooks', () => ({ useDispatch: () => mockDispatch }));
@@ -42,7 +42,7 @@ vi.mock('@proton/redux-shared-store/sharedProvider', () => ({
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: mockCreateNotification }),
 }));
-vi.mock('@proton/shared/lib/recoveryFile/recoveryFile', () => ({
+vi.mock('@proton/account/recoveryFile/recoveryFile', () => ({
     exportRecoveryFile: (contents: string) => mockExportRecoveryFile(contents),
     RecoveryFileShareAbortedError: class extends Error {},
 }));

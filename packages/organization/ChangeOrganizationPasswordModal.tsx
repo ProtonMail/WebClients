@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { PrivateKeyReference } from '@protontech/crypto';
 import { c } from 'ttag';
 
+import { getBackupKeyData } from '@proton/account/keys/organizationKeys';
 import { organizationKeyThunk } from '@proton/account/organizationKey';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -27,7 +28,6 @@ import {
     passwordLengthValidator,
     requiredValidator,
 } from '@proton/shared/lib/helpers/formValidators';
-import { getBackupKeyData } from '@proton/shared/lib/keys/organizationKeys';
 import noop from '@proton/utils/noop';
 
 interface Props extends ModalProps {

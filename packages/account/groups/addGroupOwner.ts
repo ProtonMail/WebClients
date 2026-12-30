@@ -2,6 +2,7 @@ import { CryptoProxy } from '@protontech/crypto';
 import type { SessionKey } from '@protontech/crypto';
 import type { ThunkAction, ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 
+import type { ApiKeysConfig } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import {
     type InviteGroupOwnerParameters,
@@ -11,23 +12,19 @@ import {
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { ApiKeysConfig } from '@proton/shared/lib/interfaces/EncryptionPreferences';
 import type { AddressKey, DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
 import { getDecryptedAddressKey } from '@proton/shared/lib/keys/addressKeys';
+import { getGroupAddressKeyPassword } from '@proton/shared/lib/keys/getDecryptedGroupAddressKey';
 import { getDecryptedUserKeys } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import {
-    encryptGroupOwnerTokenPackets,
-    getGroupAddressKeyPassword,
-    getGroupMemberPublicKeys,
-} from '@proton/shared/lib/keys/groupKeys';
-import { getMemberByAddressId } from '@proton/shared/lib/keys/memberHelper';
 
 import type { AddressesState } from '../addresses';
 import type { KtState } from '../kt';
 import { getMemberAddresses, membersThunk } from '../members';
+import { getMemberByAddressId } from '../members/memberHelper';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import type { UserKeysState } from '../userKeys';
+import { encryptGroupOwnerTokenPackets, getGroupMemberPublicKeys } from './groupKeys';
 
 type RequiredState = AddressesState & UserKeysState & OrganizationKeyState & KtState;
 

@@ -6,11 +6,11 @@ import type { Action, ThunkAction, ThunkDispatch } from '@reduxjs/toolkit';
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { getVerificationPreferencesThunk } from '@proton/account/publicKeys/verificationPreferences';
+import type { GetVerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import { baseUseDispatch } from '@proton/react-redux-store/ProtonStoreContext';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
 

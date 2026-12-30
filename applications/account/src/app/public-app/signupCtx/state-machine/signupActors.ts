@@ -1,6 +1,7 @@
 import { fromCallback, fromPromise } from 'xstate';
 
 import { shouldTraceError } from '@proton/components/hooks/useErrorHandler';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import metrics from '@proton/metrics/metricsInstance';
 import { observeError } from '@proton/metrics/observeApiError';
 import type { InitializeProps } from '@proton/payments-hooks/ui/context/paymentsContext';
@@ -17,7 +18,6 @@ import {
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { captureMessage, traceError } from '@proton/shared/lib/helpers/sentry';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { ReferralData } from '@proton/shared/lib/interfaces/referral';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
