@@ -1,9 +1,8 @@
-import type { PublicKeyReference, SessionKey } from '@protontech/crypto';
+import type { PublicKeyReference } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 
 import { MIME_TYPES } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
-import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import type { Package, Packages } from '@proton/shared/lib/interfaces/mail/crypto';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
 import { getAttachments } from '@proton/shared/lib/mail/messages';
@@ -11,41 +10,11 @@ import { getSessionKey } from '@proton/shared/lib/mail/send/attachments';
 import isTruthy from '@proton/utils/isTruthy';
 
 import type { MessageState, PublicPrivateKey } from '../../../store/messages/messagesTypes';
+import { type AttachmentKeys, encryptKeyPacket, generateAES256SessionKey, packToBase64 } from '../sessionKeys';
 
 const MEGABYTE = 1024 * 1024;
 
 // Reference: Angular/src/app/composer/services/encryptPackages.js
-
-interface AttachmentKeys {
-    Attachment: Attachment;
-    SessionKey: SessionKey;
-}
-
-const packToBase64 = ({ data, algorithm: Algorithm = 'aes256' }: SessionKey) => {
-    return { Key: data.toBase64(), Algorithm };
-};
-
-const encryptKeyPacket = async ({
-    sessionKeys = [],
-    publicKeys = [],
-    passwords = [],
-}: {
-    sessionKeys?: SessionKey[];
-    publicKeys?: PublicKeyReference[];
-    passwords?: string[];
-}) =>
-    Promise.all(
-        sessionKeys.map(async (sessionKey) => {
-            const encryptedSessionKey = await CryptoProxy.encryptSessionKey({
-                data: sessionKey.data,
-                algorithm: sessionKey.algorithm,
-                encryptionKeys: publicKeys,
-                passwords,
-                format: 'binary',
-            });
-            return encryptedSessionKey.toBase64();
-        })
-    );
 
 /**
  * Encrypt the attachment session keys and add them to the package
@@ -88,14 +57,6 @@ const encryptAttachmentKeys = async (pack: Package, message: MessageState, attac
 };
 
 /**
- * Generate random session key in the format openpgp creates them
- */
-const generateSessionKeyHelper = async (): Promise<SessionKey> => ({
-    algorithm: 'aes256',
-    data: await CryptoProxy.generateSessionKeyForAlgorithm('aes256'),
-});
-
-/**
  * Encrypt the body in the given package. Should only be used if the package body differs from message body
  * (i.e. the draft body)
  */
@@ -116,7 +77,7 @@ const encryptBodyPackage = async (
 
     const sessionKey = cleanPublicKeys.length
         ? await CryptoProxy.generateSessionKey({ recipientKeys: cleanPublicKeys })
-        : await generateSessionKeyHelper();
+        : await generateAES256SessionKey();
 
     const data = pack.Body || '';
     const dataType = data instanceof Uint8Array ? 'binaryData' : 'textData';
