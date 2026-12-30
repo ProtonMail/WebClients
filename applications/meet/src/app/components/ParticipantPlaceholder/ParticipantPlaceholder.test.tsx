@@ -93,13 +93,20 @@ describe('ParticipantPlaceholder', () => {
         expect(label).not.toHaveClass('sr-only');
     });
 
-    it('keeps the status label for screen readers only in the extra small view', () => {
-        render(
-            <ParticipantPlaceholder participantName={participantName} statusLabel="Reconnecting…" viewSize="xsmall" />
-        );
+    it.each(['xsmall', 'pictureInPicture'] as const)(
+        'keeps the status label for screen readers only in the %s view',
+        (viewSize) => {
+            render(
+                <ParticipantPlaceholder
+                    participantName={participantName}
+                    statusLabel="Reconnecting…"
+                    viewSize={viewSize}
+                />
+            );
 
-        expect(screen.getByText('Reconnecting…')).toHaveClass('sr-only');
-    });
+            expect(screen.getByText('Reconnecting…')).toHaveClass('sr-only');
+        }
+    );
 
     it('shows no status label when none is given', () => {
         const { container } = render(<ParticipantPlaceholder participantName={participantName} />);

@@ -9,11 +9,14 @@ interface ParticipantPlaceholderProps {
     smallView?: boolean;
     backgroundColor?: string;
     profileColor?: string;
-    viewSize?: 'xsmall' | 'small' | 'medium' | 'large' | 'midLarge';
+    viewSize?: ViewSize;
     statusLabel?: string;
 }
 
+type ViewSize = 'pictureInPicture' | 'xsmall' | 'small' | 'medium' | 'large' | 'midLarge';
+
 const sizeByViewSize = {
+    pictureInPicture: 2.5,
     xsmall: 2.5, // 40
     small: 2.5, // 40
     medium: 3, // 48
@@ -28,12 +31,14 @@ export const ParticipantPlaceholder = ({
     viewSize = 'large',
     statusLabel,
 }: ParticipantPlaceholderProps) => {
-    const getFontSizeClassName = (viewSize: 'xsmall' | 'small' | 'medium' | 'large' | 'midLarge') => {
+    const getFontSizeClassName = (viewSize: ViewSize) => {
         switch (viewSize) {
             case 'large':
                 return 'text-3xl';
             case 'xsmall':
                 return 'text-rg';
+            case 'pictureInPicture':
+                return 'text-sm';
             default:
                 return 'text-lg';
         }
@@ -64,7 +69,7 @@ export const ParticipantPlaceholder = ({
                 <span
                     className={clsx(
                         'color-norm text-sm text-ellipsis max-w-full px-2',
-                        viewSize === 'xsmall' && 'sr-only'
+                        (viewSize === 'xsmall' || viewSize === 'pictureInPicture') && 'sr-only'
                     )}
                 >
                     {statusLabel}

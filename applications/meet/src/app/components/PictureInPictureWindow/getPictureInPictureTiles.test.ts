@@ -13,6 +13,7 @@ describe('getPictureInPictureTiles', () => {
             participants,
             speakerIdentity: 'bob',
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('bob');
@@ -25,6 +26,7 @@ describe('getPictureInPictureTiles', () => {
             participants: [local, createRemote('alice'), createRemote('bob')],
             speakerIdentity: null,
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('alice');
@@ -36,6 +38,7 @@ describe('getPictureInPictureTiles', () => {
             participants: [local, createRemote('alice')],
             speakerIdentity: 'gone',
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('alice');
@@ -46,6 +49,7 @@ describe('getPictureInPictureTiles', () => {
             participants: [local],
             speakerIdentity: null,
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('local');
@@ -58,6 +62,7 @@ describe('getPictureInPictureTiles', () => {
             participants: [local, createRemote('alice'), createRemote('bob'), createRemote('carol')],
             speakerIdentity: 'alice',
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(getIdentities(others)).toEqual(['local', 'bob', 'carol']);
@@ -71,6 +76,7 @@ describe('getPictureInPictureTiles', () => {
             participants,
             speakerIdentity: 'carol',
             selfView: true,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('carol');
@@ -83,6 +89,7 @@ describe('getPictureInPictureTiles', () => {
             participants: [local, createRemote('alice'), createRemote('bob')],
             speakerIdentity: 'bob',
             selfView: false,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('bob');
@@ -95,8 +102,39 @@ describe('getPictureInPictureTiles', () => {
             participants: [local],
             speakerIdentity: null,
             selfView: false,
+            isScreenShare: false,
         });
 
         expect(speaker?.identity).toBe('local');
+    });
+
+    describe('while someone shares', () => {
+        const participants = [local, ...['alice', 'bob', 'carol'].map(createRemote)];
+
+        it('shows the speaker, one person and the count of the others when more people are in the call than fit', () => {
+            const { speaker, others, hiddenCount } = getPictureInPictureTiles({
+                participants,
+                speakerIdentity: 'bob',
+                selfView: true,
+                isScreenShare: true,
+            });
+
+            expect(speaker?.identity).toBe('bob');
+            expect(getIdentities(others)).toEqual(['local']);
+            expect(hiddenCount).toBe(2);
+        });
+
+        it('shows everyone when the speaker and two people are in the call', () => {
+            const { speaker, others, hiddenCount } = getPictureInPictureTiles({
+                participants: participants.slice(0, 3),
+                speakerIdentity: 'bob',
+                selfView: true,
+                isScreenShare: true,
+            });
+
+            expect(speaker?.identity).toBe('bob');
+            expect(getIdentities(others)).toEqual(['local', 'alice']);
+            expect(hiddenCount).toBe(0);
+        });
     });
 });
