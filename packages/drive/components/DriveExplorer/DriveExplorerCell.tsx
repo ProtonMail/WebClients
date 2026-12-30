@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import TableCell from '@proton/components/components/table/TableCell';
+import { TableCell } from '@proton/atoms/Table/TableCell';
 import clsx from '@proton/utils/clsx';
 
 import type { CellDefinition } from './types';

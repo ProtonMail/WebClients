@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
 
 import { ProjectIcon } from '../../../components/ProjectIcon/ProjectIcon';
 import { PROJECT_ICONS } from '../constants';

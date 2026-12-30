@@ -4,10 +4,10 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { Badge } from '@proton/atoms/Badge/Badge';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { IcMagicWand } from '@proton/icons/icons/IcMagicWand';
 
 import { UpsellRef } from '../../../constants';

@@ -6,11 +6,11 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { DateInputField } from '@proton/atoms/DateInput/DateInput';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
+import { SearchableSelect } from '@proton/atoms/SelectTwo/SearchableSelect';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TimeInput } from '@proton/atoms/TimeInput/TimeInput';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import SearchableSelect from '@proton/components/components/selectTwo/SearchableSelect';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
 
 import { LumoIcon } from '../LumoIcon/LumoIcon';

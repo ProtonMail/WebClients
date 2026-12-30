@@ -1,8 +1,8 @@
 import React from 'react';
 
-import Dropdown, { type DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import { type DropdownSize, DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { Dropdown, type DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { type DropdownSize, DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 
 export interface MenuItemProps {
     icon?: React.ReactNode;

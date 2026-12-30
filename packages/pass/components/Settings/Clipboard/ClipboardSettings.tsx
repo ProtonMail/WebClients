@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import { ClipboardTTL } from '../../../lib/clipboard/types';

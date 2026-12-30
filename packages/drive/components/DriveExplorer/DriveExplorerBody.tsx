@@ -1,8 +1,8 @@
 import { type ReactNode, useCallback } from 'react';
 
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
 import clsx from '@proton/utils/clsx';
 
 import { VirtualListItem } from './VirtualListItem';

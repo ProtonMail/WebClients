@@ -3,7 +3,7 @@ import { type FC, useMemo } from 'react';
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 
 import { UNIX_DAY, UNIX_HOUR, UNIX_WEEK } from '../../../../utils/time/constants';
 import { InlineFieldBox } from '../Layout/InlineFieldBox';

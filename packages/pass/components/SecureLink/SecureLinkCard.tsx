@@ -2,8 +2,8 @@ import { type FC, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import Alert from '@proton/components/components/alert/Alert';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { IcLink } from '@proton/icons/icons/IcLink';
 import clsx from '@proton/utils/clsx';

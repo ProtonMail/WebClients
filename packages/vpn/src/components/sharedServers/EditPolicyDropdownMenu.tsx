@@ -2,8 +2,8 @@ import React from 'react';
 
 import { c } from 'ttag';
 
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import { IcEarth } from '@proton/icons/icons/IcEarth';
 import { IcPen } from '@proton/icons/icons/IcPen';

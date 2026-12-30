@@ -3,9 +3,9 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownCaret from '@proton/components/components/dropdown/DropdownCaret';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import clsx from '@proton/utils/clsx';

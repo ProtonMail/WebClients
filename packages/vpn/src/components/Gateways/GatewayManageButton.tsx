@@ -1,10 +1,10 @@
 import { c, msgid } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import { IcPen } from '@proton/icons/icons/IcPen';
 import { IcServers } from '@proton/icons/icons/IcServers';

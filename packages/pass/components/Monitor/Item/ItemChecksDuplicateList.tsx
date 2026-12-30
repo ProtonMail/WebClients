@@ -3,9 +3,9 @@ import { type FC, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 
 import { getItemKey } from '../../../lib/items/item.utils';
 import type { ItemRevision } from '../../../types/data/items';

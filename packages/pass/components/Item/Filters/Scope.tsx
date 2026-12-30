@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import type { IconComponent } from '@proton/icons/component';
 
 type Props = {

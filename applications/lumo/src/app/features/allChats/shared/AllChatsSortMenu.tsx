@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 
 import { MenuDropdown } from '../../../components/Composer/components/MenuDropdown';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';

@@ -6,8 +6,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import isTruthy from '@proton/utils/isTruthy';
 

@@ -1,6 +1,6 @@
 import type { PropsWithChildren, ReactElement } from 'react';
 
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 
 interface Props {
     name: string;

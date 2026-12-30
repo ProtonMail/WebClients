@@ -1,6 +1,6 @@
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 
 import type { GatewayGroup, GatewayUser } from '../../types/Gateway';
 

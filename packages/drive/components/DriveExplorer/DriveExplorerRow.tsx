@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import DragMoveContainer from '@proton/components/components/dragMoveContainer/DragMoveContainer';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
 import useDragMove from '@proton/components/hooks/useDragMove';
 import { CUSTOM_DATA_FORMAT } from '@proton/shared/lib/drive/constants';
 import clsx from '@proton/utils/clsx';

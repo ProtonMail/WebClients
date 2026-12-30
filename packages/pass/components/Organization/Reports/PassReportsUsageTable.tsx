@@ -3,13 +3,13 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Info } from '@proton/atoms/Info/Info';
+import { Table } from '@proton/atoms/Table/Table';
+import { TableBody } from '@proton/atoms/Table/TableBody';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
-import Table from '@proton/components/components/table/Table';
-import TableBody from '@proton/components/components/table/TableBody';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
-import TableRow from '@proton/components/components/table/TableRow';
 
 import type { UsageReport } from '../../../lib/organization/types';
 import { TableRowLoading } from '../../Layout/Table/TableRowLoading';

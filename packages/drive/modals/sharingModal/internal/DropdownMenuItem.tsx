@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import type { IconComponent } from '@proton/icons/component';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 

@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectMeetingName } from '@proton/meet/store/slices/currentMeeting';

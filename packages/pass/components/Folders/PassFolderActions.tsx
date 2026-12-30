@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
+import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 
 import { useMemoSelector } from '../../hooks/useMemoSelector';

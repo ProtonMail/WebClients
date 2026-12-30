@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import type { DropdownSize } from '@proton/components/components/dropdown/utils';
 
 import { ArtifactActionsDropdown } from '../../components/Conversation/artifact/ArtifactActionsDropdown';
 import type {

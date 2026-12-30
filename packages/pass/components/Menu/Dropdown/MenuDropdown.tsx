@@ -3,12 +3,12 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
+import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { verticalPopperPlacements } from '@proton/atoms/Popper/utils';
-import type { DropdownProps } from '@proton/components/components/dropdown/Dropdown';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { IcArrowOutFromRectangle } from '@proton/icons/icons/IcArrowOutFromRectangle';
 import { IcArrowWithinSquare } from '@proton/icons/icons/IcArrowWithinSquare';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';

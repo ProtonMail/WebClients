@@ -2,8 +2,8 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Copy } from '@proton/atoms/Copy/Copy';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import TableRow from '@proton/components/components/table/TableRow';
 import { type CountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
 import clsx from '@proton/utils/clsx';
 

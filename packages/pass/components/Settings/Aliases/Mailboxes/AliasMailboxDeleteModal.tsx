@@ -2,11 +2,11 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Alert from '@proton/components/components/alert/Alert';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { useRequest } from '../../../../hooks/useRequest';
 import { mailboxVerificationRequired } from '../../../../lib/alias/alias.utils';

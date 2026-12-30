@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 
 import { TTL_LABELS, TTL_OPTIONS } from '../../Lock/LockTTLField';
 

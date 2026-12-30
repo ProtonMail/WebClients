@@ -1,11 +1,11 @@
 import { NonProtonInvitationState } from '@protontech/drive-sdk';
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcLink } from '@proton/icons/icons/IcLink';

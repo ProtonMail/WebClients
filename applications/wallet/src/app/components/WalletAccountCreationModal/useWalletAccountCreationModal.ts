@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { WasmDerivationPath, WasmScriptType } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
+import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
 import { DEFAULT_INDEX } from '@proton/wallet/constants/bitcoin';
 import { useWalletApiClients } from '@proton/wallet/contexts/ExtendedApiContext';
 import { useWalletDispatch } from '@proton/wallet/store/hooks/app';

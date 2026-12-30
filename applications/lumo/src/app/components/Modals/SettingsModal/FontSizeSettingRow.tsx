@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ThemeFontSizeSettingMap, getThemeFontSizeEntries } from '@proton/theme/themes';
 import clsx from '@proton/utils/clsx';

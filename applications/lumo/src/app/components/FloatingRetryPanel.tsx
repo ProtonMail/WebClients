@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 
 import type { RetryStrategy } from '../types';
 import { RetryPanel } from './RetryPanel';

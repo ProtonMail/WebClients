@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { DropdownSize } from '@proton/atoms/Dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
-import type { DropdownSize } from '@proton/components/components/dropdown/utils';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 import type { BITCOIN_CURRENCY } from '@proton/wallet/constants/bitcoin';

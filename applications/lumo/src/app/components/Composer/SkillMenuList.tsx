@@ -3,7 +3,7 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 
 import { getSkillCommands, groupSkillCommands } from '../../features/skills/skillInvocation';
 import { useSkills } from '../../features/skills/useSkills';

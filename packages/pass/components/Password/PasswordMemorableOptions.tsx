@@ -3,9 +3,9 @@ import type { FC } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Slider, SliderSizeEnum } from '@proton/atoms/Slider/Slider';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';
 
 import type { PasswordGeneratorResult } from '../../hooks/usePasswordGenerator';

@@ -4,11 +4,11 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownCaret } from '@proton/atoms/Dropdown/DropdownCaret';
+import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import DropdownCaret from '@proton/components/components/dropdown/DropdownCaret';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';

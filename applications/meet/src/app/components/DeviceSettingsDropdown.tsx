@@ -2,9 +2,9 @@ import type { ReactNode, RefObject } from 'react';
 
 import { c } from 'ttag';
 
+import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import type { PopperPlacement, PopperPosition } from '@proton/atoms/Popper/interface';
-import Dropdown from '@proton/components/components/dropdown/Dropdown';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 
 interface DeviceSettingsDropdownProps {
     anchorRef: RefObject<HTMLElement | null>;

@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 

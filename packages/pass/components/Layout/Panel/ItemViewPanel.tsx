@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { IcArrowOutFromRectangle } from '@proton/icons/icons/IcArrowOutFromRectangle';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcClockRotateLeft } from '@proton/icons/icons/IcClockRotateLeft';

@@ -4,8 +4,8 @@ import { Link, useHistory, useParams } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import TableCell from '@proton/components/components/table/TableCell';
-import TableRow from '@proton/components/components/table/TableRow';
+import { TableCell } from '@proton/atoms/Table/TableCell';
+import { TableRow } from '@proton/atoms/Table/TableRow';
 import ReadableDate from '@proton/components/containers/credentialLeak/ReadableDate';
 import { getBreachIcon } from '@proton/components/containers/credentialLeak/helpers';
 import type { FetchedBreaches } from '@proton/components/containers/credentialLeak/models';

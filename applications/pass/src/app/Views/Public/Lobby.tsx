@@ -6,7 +6,7 @@ import { AccountSwitcherList } from 'proton-pass-web/app/Views/AccountSwitcher/A
 import { AccountSwitcherTooltip } from 'proton-pass-web/app/Views/AccountSwitcher/AccountSwitcherTooltip';
 import { c } from 'ttag';
 
-import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
+import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
 import { useAppState } from '@proton/pass/components/Core/AppStateProvider';

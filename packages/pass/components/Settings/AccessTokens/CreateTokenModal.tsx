@@ -7,11 +7,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
+import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 
 import { useRequest } from '../../../hooks/useRequest';
 import type { PatUiGrantRole, PatVaultGrant } from '../../../lib/access-token/access-token.grants';
