@@ -89,7 +89,7 @@ export const PictureInPictureTile = ({ participant, size }: Props) => {
             ) : (
                 <ParticipantPlaceholder
                     participantName={participantName}
-                    viewSize="xsmall"
+                    viewSize="pictureInPicture"
                     backgroundColor={backgroundColor}
                     profileColor={profileColor}
                     statusLabel={placeholderStatusLabel}

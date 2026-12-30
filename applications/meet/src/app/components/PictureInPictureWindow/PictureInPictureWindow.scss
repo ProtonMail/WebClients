@@ -1,5 +1,8 @@
 $large-radius: 1.25rem;
 
+// `rounded-xl` would follow the account theme's radius (6px with Classic).
+$small-radius: 1rem;
+
 .picture-in-picture-stage {
 	padding-inline: 0.6875rem;
 
@@ -35,10 +38,9 @@ $large-radius: 1.25rem;
 	border-radius: $large-radius;
 }
 
-// `rounded-xl` would follow the account theme's radius (6px with Classic).
 .picture-in-picture-tile--small,
 .picture-in-picture-more-tile {
-	border-radius: 1rem;
+	border-radius: $small-radius;
 }
 
 .picture-in-picture-tile-border {
@@ -49,10 +51,12 @@ $large-radius: 1.25rem;
 	.picture-in-picture-people {
 		grid-template-rows: none;
 		grid-auto-rows: minmax(0, 1fr);
+		padding-block-end: var(--space-2);
 	}
 
 	.picture-in-picture-tile--large {
 		grid-column: auto;
+		border-radius: $small-radius;
 	}
 }
 

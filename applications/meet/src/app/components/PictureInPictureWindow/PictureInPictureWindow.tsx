@@ -103,6 +103,7 @@ export const PictureInPictureWindow = () => {
         participants,
         speakerIdentity,
         selfView,
+        isScreenShare,
     });
 
     return (
