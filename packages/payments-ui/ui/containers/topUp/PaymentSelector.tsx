@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Label } from '@proton/atoms/Label/Label';
+import CurrencySelector from '@proton/components/containers/payments/CurrencySelector';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import {
     getAvailableCurrencies,
@@ -14,8 +15,7 @@ import {
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { isNumber } from '@proton/shared/lib/helpers/validators';
 
-import AmountButton from './AmountButton';
-import CurrencySelector from './CurrencySelector';
+import { AmountButton } from './AmountButton';
 import { getAmountButtonProps } from './getAmountButtonProps';
 
 const DEFAULT_PRESET_USD_CENTS = [500, 1000, 5000, 10000];
@@ -33,7 +33,7 @@ interface Props {
     onOtherAmountInvalid?: (invalid: boolean) => void;
 }
 
-const PaymentSelector = ({
+export const PaymentSelector = ({
     currency,
     amount,
     onChangeCurrency,
@@ -119,5 +119,3 @@ const PaymentSelector = ({
         </>
     );
 };
-
-export default PaymentSelector;

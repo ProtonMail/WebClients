@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 
-import type { Props } from './CheckoutRow';
-import CheckoutRow from './CheckoutRow';
+import { CheckoutRow, type Props } from './CheckoutRow';
 
 let props: Props;
 

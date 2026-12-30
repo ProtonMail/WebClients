@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 
 import { getReadableTime } from '@proton/atoms/Time/Time';
 
-import StartDateCheckoutRow from './StartDateCheckoutRow';
+import { StartDateCheckoutRow } from './StartDateCheckoutRow';
 
 describe('StartDateCheckoutRow', () => {
     it('names the info button with the start date as text', () => {

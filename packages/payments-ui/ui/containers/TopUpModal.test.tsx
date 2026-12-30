@@ -55,14 +55,12 @@ vi.mock('../../containers/payments/PaymentWrapper', () => ({
     default: () => null,
 }));
 
-vi.mock('@proton/components/containers/payments/PaymentInfo', () => ({
-    __esModule: true,
-    default: () => null,
+vi.mock('./topUp/PaymentInfo', () => ({
+    PaymentInfo: () => null,
 }));
 
-vi.mock('@proton/components/containers/payments/AmountRow', () => ({
-    __esModule: true,
-    default: ({
+vi.mock('./topUp/AmountRow', () => ({
+    AmountRow: ({
         onChangeAmount,
         disableCurrencySelector,
     }: {

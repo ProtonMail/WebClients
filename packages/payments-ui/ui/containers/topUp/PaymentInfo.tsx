@@ -8,7 +8,7 @@ interface Props {
     paymentMethodType?: PlainPaymentMethodType;
 }
 
-const PaymentInfo = ({ paymentMethodType }: Props) => {
+export const PaymentInfo = ({ paymentMethodType }: Props) => {
     if (methodMatches(paymentMethodType, [PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN, PAYMENT_METHOD_TYPES.CASH])) {
         return null;
     }
@@ -18,5 +18,3 @@ const PaymentInfo = ({ paymentMethodType }: Props) => {
             .t`Your payment details are protected with TLS encryption and Swiss privacy laws.`}</div>
     );
 };
-
-export default PaymentInfo;

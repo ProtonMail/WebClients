@@ -5,7 +5,7 @@ import { Label } from '@proton/atoms/Label/Label';
 import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { Currency, PaymentStatus, PlainPaymentMethodType } from '@proton/payments/core/interface';
 
-import PaymentSelector from './PaymentSelector';
+import { PaymentSelector } from './PaymentSelector';
 
 interface Props {
     paymentMethodType?: PlainPaymentMethodType;
@@ -19,7 +19,7 @@ interface Props {
     onOtherAmountInvalid?: (invalid: boolean) => void;
 }
 
-const AmountRow = ({
+export const AmountRow = ({
     paymentMethodType,
     amount,
     onChangeAmount,
@@ -52,5 +52,3 @@ const AmountRow = ({
         </div>
     );
 };
-
-export default AmountRow;

@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
+import Price from '@proton/components/components/price/Price';
 import type { Currency } from '@proton/payments/core/interface';
 import clsx from '@proton/utils/clsx';
-
-import Price from '../../../../../components/price/Price';
 
 export interface Props {
     title: ReactNode;
@@ -16,7 +15,15 @@ export interface Props {
     'data-testid'?: string;
 }
 
-const CheckoutRow = ({ title, amount, currency, className, suffix, loading, 'data-testid': dataTestId }: Props) => {
+export const CheckoutRow = ({
+    title,
+    amount,
+    currency,
+    className,
+    suffix,
+    loading,
+    'data-testid': dataTestId,
+}: Props) => {
     return (
         <>
             <div
@@ -40,5 +47,3 @@ const CheckoutRow = ({ title, amount, currency, className, suffix, loading, 'dat
         </>
     );
 };
-
-export default CheckoutRow;

@@ -1,9 +1,8 @@
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
+import Price from '@proton/components/components/price/Price';
 import type { Currency } from '@proton/payments/core/interface';
 import clsx from '@proton/utils/clsx';
-
-import Price from '../../components/price/Price';
 
 interface Props extends Omit<ButtonProps, 'onSelect' | 'onClick'> {
     value?: number;
@@ -12,7 +11,7 @@ interface Props extends Omit<ButtonProps, 'onSelect' | 'onClick'> {
     onSelect: (value: number) => void;
 }
 
-const AmountButton = ({ value = 0, amount = 0, currency, onSelect, className = '', ...rest }: Props) => {
+export const AmountButton = ({ value = 0, amount = 0, currency, onSelect, className = '', ...rest }: Props) => {
     return (
         <Button
             aria-pressed={value === amount}
@@ -24,5 +23,3 @@ const AmountButton = ({ value = 0, amount = 0, currency, onSelect, className = '
         </Button>
     );
 };
-
-export default AmountButton;
