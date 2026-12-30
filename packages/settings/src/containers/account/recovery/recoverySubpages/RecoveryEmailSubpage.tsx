@@ -13,7 +13,6 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
@@ -22,6 +21,7 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import darkIllustration from './assets/recovery-email-dark.svg';
 import illustration from './assets/recovery-email.svg';
 import SentinelBadge from './shared/SentinelBadge';

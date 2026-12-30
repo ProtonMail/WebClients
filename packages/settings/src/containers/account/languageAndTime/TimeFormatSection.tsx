@@ -1,12 +1,14 @@
 import { c } from 'ttag';
 
+import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
+import {
+    SettingsSelectRow,
+    getSettingsSelectRowLabelId,
+} from '@proton/components/containers/account/SettingsSelectRow';
+import TimeFormatSelector from '@proton/components/containers/general/TimeFormatSelector';
 import { IcClock } from '@proton/icons/icons/IcClock';
 
-import { SettingsIconRow } from '../account/SettingsIconRow';
-import { SettingsSelectRow, getSettingsSelectRowLabelId } from '../account/SettingsSelectRow';
-import TimeFormatSelector from './TimeFormatSelector';
-
-const TimeSection = () => {
+export const TimeFormatSection = () => {
     return (
         <SettingsIconRow icon={<IcClock size={6} className="color-weak" />}>
             <SettingsSelectRow
@@ -22,5 +24,3 @@ const TimeSection = () => {
         </SettingsIconRow>
     );
 };
-
-export default TimeSection;

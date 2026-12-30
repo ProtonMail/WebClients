@@ -10,7 +10,7 @@ interface Props {
     right?: ReactNode;
 }
 
-const SettingsDescription = ({ children, right }: Props) => {
+export const SettingsDescription = ({ children, right }: Props) => {
     return (
         <div
             className="flex items-start justify-space-between gap-4 flex-nowrap mb-2 color-weak w-full max-w-custom"
@@ -30,5 +30,3 @@ const SettingsDescription = ({ children, right }: Props) => {
 };
 
 SettingsDescription.Item = SettingsDescriptionItem;
-
-export default SettingsDescription;

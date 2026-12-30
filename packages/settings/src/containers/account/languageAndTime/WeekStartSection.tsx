@@ -1,12 +1,14 @@
 import { c } from 'ttag';
 
+import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
+import {
+    SettingsSelectRow,
+    getSettingsSelectRowLabelId,
+} from '@proton/components/containers/account/SettingsSelectRow';
+import WeekStartSelector from '@proton/components/containers/general/WeekStartSelector';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 
-import { SettingsIconRow } from '../account/SettingsIconRow';
-import { SettingsSelectRow, getSettingsSelectRowLabelId } from '../account/SettingsSelectRow';
-import WeekStartSelector from './WeekStartSelector';
-
-const WeekStartSection = () => {
+export const WeekStartSection = () => {
     return (
         <SettingsIconRow icon={<IcCalendarGrid size={6} className="color-weak" />}>
             <SettingsSelectRow
@@ -18,5 +20,3 @@ const WeekStartSection = () => {
         </SettingsIconRow>
     );
 };
-
-export default WeekStartSection;

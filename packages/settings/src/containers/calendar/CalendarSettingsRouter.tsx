@@ -26,7 +26,6 @@ import { useSubscribedCalendars } from '@proton/calendar/calendarSubscriptions/h
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import { useGetHolidaysDirectory } from '@proton/calendar/holidaysDirectory/hooks';
-import { InboxDesktopSettingsSection } from '@proton/components/containers/desktop/InboxDesktopSettingsSection';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getSectionPath } from '@proton/components/containers/layout/helper';
@@ -37,6 +36,7 @@ import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import noop from '@proton/utils/noop';
 
 import { MobileAppSettingsSection } from '../MobileAppSettingsSection';
+import { InboxDesktopSettingsSection } from '../inboxDesktop/InboxDesktopSettingsSection';
 import CalendarImportSection from './CalendarImportSection';
 import type { getCalendarAppRoutes } from './routes';
 

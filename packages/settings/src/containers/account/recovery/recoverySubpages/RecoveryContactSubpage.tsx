@@ -5,7 +5,6 @@ import { OutgoingDelegatedAccessProvider } from '@proton/account/delegatedAccess
 import { selectAvailableRecoveryMethods } from '@proton/account/recovery/sessionRecoverySelectors';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
-import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { IncomingRecoveryContactParams } from '@proton/delegated-access/recoveryContact/incoming/IncomingRecoveryContactParams';
 import { IncomingRecoveryContactSettings } from '@proton/delegated-access/recoveryContact/incoming/IncomingRecoveryContactSettings';
 import { OutgoingRecoveryContactParams } from '@proton/delegated-access/recoveryContact/outgoing/OutgoingRecoveryContactParams';
@@ -17,6 +16,7 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
 
+import { SettingsDescription } from '../../SettingsDescription';
 import darkIllustration from './assets/recovery-contacts-dark.svg';
 import illustration from './assets/recovery-contacts.svg';
 import PasswordResetOptionRequiredWarning from './shared/PasswordResetOptionRequiredWarning';

@@ -5,7 +5,6 @@ import { Redirect, Route, Switch, useRouteMatch } from 'react-router-dom';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useLoadAllowedTimeZones } from '@proton/calendar-settings/hooks/useLoadAllowedTimeZones';
-import { InboxDesktopSettingsSection } from '@proton/components/containers/desktop/InboxDesktopSettingsSection';
 import { SimpleEditorProvider } from '@proton/components/containers/editor/SimpleEditorContext';
 import PmMeSection from '@proton/components/containers/general/PmMeSection';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
@@ -42,6 +41,7 @@ import DomainsSection, { useShowDomainsUpsell } from '@proton/organization/domai
 
 import { MobileAppSettingsSection } from '../MobileAppSettingsSection';
 import AddressesSection from '../addresses/AddressesSection';
+import { InboxDesktopSettingsSection } from '../inboxDesktop/InboxDesktopSettingsSection';
 import AddressKeysSection from '../keys/AddressKeysSection';
 import PostQuantumKeysOptInSection from '../keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection';
 import UserKeysSection from '../keys/UserKeysSection';

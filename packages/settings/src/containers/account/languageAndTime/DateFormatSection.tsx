@@ -5,6 +5,8 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Option } from '@proton/atoms/Option/Option';
+import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
+import { SettingsSelectRow } from '@proton/components/containers/account/SettingsSelectRow';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCalendarToday } from '@proton/icons/icons/IcCalendarToday';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -15,11 +17,9 @@ import { loadDateLocale } from '@proton/shared/lib/i18n/loadLocale';
 import { SETTINGS_DATE_FORMAT, type UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import { getDefaultDateFormat } from '@proton/shared/lib/settings/helper';
 
-import { SettingsIconRow } from '../account/SettingsIconRow';
-import { SettingsSelectRow } from '../account/SettingsSelectRow';
-import { getAutomaticText } from './helper';
+const getAutomaticText = (value: string) => c('Option').t`Automatic (${value})`;
 
-const DateFormatSection = () => {
+export const DateFormatSection = () => {
     const api = useApi();
     const [userSettings] = useUserSettings();
     const dispatch = useDispatch();
@@ -56,5 +56,3 @@ const DateFormatSection = () => {
         </SettingsIconRow>
     );
 };
-
-export default DateFormatSection;

@@ -12,6 +12,7 @@ import { Option } from '@proton/atoms/Option/Option';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import useInboxDesktopVersion from '@proton/components/containers/desktop/useInboxDesktopVersion';
 import type { DesktopVersion } from '@proton/desktop/DesktopVersion';
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import type { IconComponent } from '@proton/icons/component';
@@ -23,8 +24,6 @@ import { DESKTOP_PLATFORMS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { isFedoraOrRedHatBased } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-
-import useInboxDesktopVersion from './useInboxDesktopVersion';
 
 interface DownloadSectionProps extends PropsWithChildren {
     version: string;
