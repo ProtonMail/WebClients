@@ -53,7 +53,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: mockCreateNotification }),
 }));
 vi.mock('@proton/components/hooks/useErrorHandler', () => ({ default: () => mockHandleError }));
-vi.mock('@proton/components/containers/mnemonic/DisableMnemonicModal', () => ({ default: () => null }));
+vi.mock('./DisableMnemonicModal', () => ({ DisableMnemonicModal: () => null }));
 vi.mock('@proton/atoms/Modal/Modal', () => ({
     Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));

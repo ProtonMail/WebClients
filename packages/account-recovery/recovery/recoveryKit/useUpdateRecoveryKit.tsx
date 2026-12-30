@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 import type { selectMnemonicData } from '@proton/account/recovery/mnemonic';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
-import DisableMnemonicModal from '@proton/components/containers/mnemonic/DisableMnemonicModal';
 
 import { useRecoverySettingsTelemetry } from '../recoverySettingsTelemetry';
+import { DisableMnemonicModal } from './DisableMnemonicModal';
 import RecoveryKitModal from './RecoveryKitModal';
 
 export const useUpdateRecoveryKit = (mnemonicData: ReturnType<typeof selectMnemonicData>) => {

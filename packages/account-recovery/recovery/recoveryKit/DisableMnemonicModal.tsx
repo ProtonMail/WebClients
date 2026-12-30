@@ -6,11 +6,10 @@ import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
+import AuthModal from '@proton/components/containers/password/AuthModal';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disableMnemonicPhrase } from '@proton/shared/lib/api/settingsMnemonic';
-
-import AuthModal from '../password/AuthModal';
 
 interface DisableMnemonicModalProps {
     onClose: ModalProps['onClose'];
@@ -18,7 +17,7 @@ interface DisableMnemonicModalProps {
     open: ModalProps['open'];
 }
 
-const DisableMnemonicModal = ({ open, onClose, onExit }: DisableMnemonicModalProps) => {
+export const DisableMnemonicModal = ({ open, onClose, onExit }: DisableMnemonicModalProps) => {
     const [authModalProps, setAuthModalOpen, renderAuthModal] = useModalState();
 
     const { createNotification } = useNotifications();
@@ -59,5 +58,3 @@ const DisableMnemonicModal = ({ open, onClose, onExit }: DisableMnemonicModalPro
         </>
     );
 };
-
-export default DisableMnemonicModal;
