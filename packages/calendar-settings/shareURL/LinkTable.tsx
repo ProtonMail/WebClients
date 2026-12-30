@@ -3,12 +3,12 @@ import type { MouseEvent } from 'react';
 import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Info } from '@proton/atoms/Info/Info';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import { IcLink } from '@proton/icons/icons/IcLink';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { CalendarLink } from '@proton/shared/lib/interfaces/calendar/Link';

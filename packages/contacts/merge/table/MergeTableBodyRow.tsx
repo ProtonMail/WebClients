@@ -4,9 +4,9 @@ import { useSortable } from '@dnd-kit/react/sortable';
 import { c } from 'ttag';
 
 import { useUserKeys } from '@proton/account/userKeys/hooks';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import { Handle } from '@proton/components/components/table/Handle';
 import { useContact } from '@proton/mail/store/contacts/contactHooks';
 import type { ContactFormatted } from '@proton/shared/lib/interfaces/contacts/Contact';

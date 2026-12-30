@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import type { useSortable } from '@dnd-kit/react/sortable';
 import { c } from 'ttag';
 
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { IcTextAlignJustify } from '@proton/icons/icons/IcTextAlignJustify';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { IcUsers } from '@proton/icons/icons/IcUsers';

@@ -4,6 +4,7 @@ import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks'
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import type { DropdownActionProps } from '@proton/atoms/Dropdown/DropdownActions';
 import useLoading from '@proton/hooks/useLoading';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { changeRenewState } from '@proton/payments/core/api/api';
@@ -12,7 +13,6 @@ import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
-import type { DropdownActionProps } from '../../../../components/dropdown/DropdownActions';
 import useEventManager from '../../../../hooks/useEventManager';
 import type { SubscriptionRow } from './getSubscriptionRows';
 

@@ -8,13 +8,13 @@ import {
 import { getMetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/helper';
 import type { MetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/interface';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import { DelegatedAccessStateEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
 import isTruthy from '@proton/utils/isTruthy';

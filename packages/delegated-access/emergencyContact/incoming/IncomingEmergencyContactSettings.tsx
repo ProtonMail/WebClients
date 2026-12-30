@@ -15,6 +15,7 @@ import {
 import { getMetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/helper';
 import type { MetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/incoming/interface';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { Info } from '@proton/atoms/Info/Info';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { Table } from '@proton/atoms/Table/Table';
@@ -23,7 +24,6 @@ import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
 import { ACCOUNT_APP_NAME, SECOND } from '@proton/shared/lib/constants';

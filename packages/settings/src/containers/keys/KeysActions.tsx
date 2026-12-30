@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { getKeyStatusBadgeTitles } from './KeysStatus';

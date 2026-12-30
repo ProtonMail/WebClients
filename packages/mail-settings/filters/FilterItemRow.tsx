@@ -6,12 +6,12 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import type { DropdownActionProps } from '@proton/atoms/Dropdown/DropdownActions';
+import { DropdownActions } from '@proton/atoms/Dropdown/DropdownActions';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import type { DropdownActionProps } from '@proton/components/components/dropdown/DropdownActions';
-import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import { Handle } from '@proton/components/components/table/Handle';
 import FiltersUpsellModal from '@proton/components/components/upsell/modals/FiltersUpsellModal';
 import useLoading from '@proton/hooks/useLoading';
