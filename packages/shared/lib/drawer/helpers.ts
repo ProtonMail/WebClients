@@ -10,10 +10,17 @@ import type { DRAWER_ACTION, DrawerApp } from './interfaces';
 import { DRAWER_EVENTS, DRAWER_NATIVE_APPS } from './interfaces';
 
 const { PROTONMAIL, PROTONCALENDAR, PROTONDRIVE } = APPS;
+/**
+ * TEMPORARY: the new gen calendar (NGC) is deployed on its own subdomain until it replaces the calendar one.
+ * Remove this constant, its usages and the NGCWebDrawerNewDomain flag once NGC is served from the calendar subdomain.
+ */
+export const NGC_TEMPORARY_SUBDOMAIN = 'new-calendar';
+
 export const drawerAuthorizedApps = [
     APPS_CONFIGURATION[PROTONMAIL].subdomain,
     APPS_CONFIGURATION[PROTONCALENDAR].subdomain,
     APPS_CONFIGURATION[PROTONDRIVE].subdomain,
+    NGC_TEMPORARY_SUBDOMAIN,
 ] as string[];
 
 export const authorizedApps: string[] = [APPS.PROTONMAIL, APPS.PROTONCALENDAR, APPS.PROTONDRIVE];
@@ -101,7 +108,20 @@ export const postMessageToIframe = (message: DRAWER_ACTION, iframedApp: DrawerAp
         return;
     }
     const iframe = document.querySelector('[id^=drawer-app-iframe]') as HTMLIFrameElement | null;
-    const targetOrigin = getAppHref('/', iframedApp, getLocalIDFromPathname(location.pathname), location);
+    const defaultTargetOrigin = getAppHref('/', iframedApp, getLocalIDFromPathname(location.pathname), location);
+
+    // The iframe can be served from another subdomain than the app one (e.g. NGC), so we target what is really loaded
+    let targetOrigin = defaultTargetOrigin;
+    try {
+        if (iframe?.src) {
+            const iframeOrigin = new URL(iframe.src).origin;
+            if (isAuthorizedDrawerUrl(iframeOrigin, location.hostname)) {
+                targetOrigin = iframeOrigin;
+            }
+        }
+    } catch {
+        // keep the default target origin
+    }
 
     iframe?.contentWindow?.postMessage(message, targetOrigin);
 };
@@ -159,7 +179,19 @@ const removeParentAppFromPathname = (pathname: string, parentAppSubdomain: strin
  * The `gen` URL parameter makes the infra serve the old or the new gen calendar.
  * Old gen reads its parent app from the path, NGC from the `embedded` URL parameter.
  */
-export const getDrawerIframeSrc = (app: string, src: string, parentApp: APP_NAMES, isNGCWebDrawer: boolean) => {
+export const getDrawerIframeSrc = ({
+    app,
+    src,
+    parentApp,
+    isNGCWebDrawer,
+    isNGCNewDomain = false,
+}: {
+    app: string;
+    src: string;
+    parentApp: APP_NAMES;
+    isNGCWebDrawer: boolean;
+    isNGCNewDomain?: boolean;
+}) => {
     if (app !== APPS.PROTONCALENDAR) {
         return src;
     }
@@ -167,6 +199,12 @@ export const getDrawerIframeSrc = (app: string, src: string, parentApp: APP_NAME
     const url = new URL(src);
 
     if (isNGCWebDrawer) {
+        if (isNGCNewDomain) {
+            const calendarPrefix = `${APPS_CONFIGURATION[PROTONCALENDAR].subdomain}.`;
+            if (url.hostname.startsWith(calendarPrefix)) {
+                url.hostname = `${NGC_TEMPORARY_SUBDOMAIN}.${url.hostname.slice(calendarPrefix.length)}`;
+            }
+        }
         const parentAppSubdomain = APPS_CONFIGURATION[parentApp].subdomain;
         url.pathname = removeParentAppFromPathname(url.pathname, parentAppSubdomain);
         url.searchParams.set('gen', 'new');
@@ -239,6 +277,10 @@ export const getDrawerAppFromURL = (url: string) => {
 
     // Get subdomain of the url => e.g. mail, calendar, drive
     const subdomainFromUrl = originURL.hostname.split('.')[0];
+
+    if (subdomainFromUrl === NGC_TEMPORARY_SUBDOMAIN) {
+        return PROTONCALENDAR as DrawerApp;
+    }
 
     const appName = Object.keys(APPS_CONFIGURATION).find((app) => {
         return APPS_CONFIGURATION[app as APP_NAMES].subdomain === subdomainFromUrl;

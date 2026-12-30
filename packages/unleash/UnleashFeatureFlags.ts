@@ -151,6 +151,7 @@ export enum CommonFeatureFlag {
     NgcUplift = 'NgcUplift',
     NgcUpliftDrive = 'NgcUpliftDrive',
     NGCWebDrawer = 'NGCWebDrawer',
+    NGCWebDrawerNewDomain = 'NGCWebDrawerNewDomain',
     OrganizationLevelEasySwitch = 'OrganizationLevelEasySwitch',
     PassNewOnboarding = 'PassNewOnboarding',
     PassSimpleLoginLifetimeOffer = 'PassSimpleLoginLifetimeOffer',
