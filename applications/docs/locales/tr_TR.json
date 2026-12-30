@@ -225,7 +225,7 @@
         "Oturum açma ayrıntılarını düzenle"
       ],
       "enable desktop notifications": [
-        "masaüstü bildirimlerini açmak"
+        "masaüstü bildirimlerini etkinleştir"
       ],
       "Encrypted": [
         "Şifrelenmiş"
@@ -2707,7 +2707,7 @@
         "Çöpe atılmış bazı belgeler yüklenemedi"
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Something went wrong, please try again later": [
         "Bir sorun oluştu. Lütfen bir süre sonra yeniden deneyin."
@@ -3932,7 +3932,7 @@
         "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "Açığa çıkan bilgiler bir üçüncü taraf hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The file could not be loaded.": [
         "Dosya yüklenemedi."
@@ -7500,7 +7500,7 @@
         "VPN hizmetinizden fazlasını alın"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Help and feedback": [
         "Yardım ve geri bildirim"
@@ -7567,7 +7567,7 @@
         "Gece teması"
       ],
       "No breaches detected": [
-        "Ele geçirilme algılanmadı"
+        "Herhangi bir veri sızıntısı bulunamadı"
       ],
       "Offline": [
         "Çevrim dışı"
@@ -7802,7 +7802,7 @@
         "E-postaya eklendiğinde, ileti ve dosya adı sıfır erişim şifrelemesi ile kaydedilir"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
+        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
       ],
       "Shared with end-to-end encryption": [
         "Uçtan uca şifreleme ile paylaşıldı"
