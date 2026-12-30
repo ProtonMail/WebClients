@@ -60,6 +60,10 @@ export const Descending: Story = {
     args: { direction: SORT_DIRECTION.DESC, onSort: noop },
 };
 
+export const CompactLink: Story = {
+    args: { ...Ascending.args, sortButtonAppearance: 'link' },
+};
+
 export const Loading: Story = {
     args: { ...Ascending.args, isLoading: true },
 };

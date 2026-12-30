@@ -4,13 +4,13 @@ import { getUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { SortingTableHeader } from '@proton/atoms/Table/SortingTableHeader';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
 import AppLink from '@proton/components/components/link/AppLink';
-import { SortingTableHeader } from '@proton/components/components/table/SortingTableHeader';
 import { getShareID } from '@proton/shared/lib/api/b2bevents';
 import { APPS, SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { parseISOSafely } from '@proton/shared/lib/helpers/time';
