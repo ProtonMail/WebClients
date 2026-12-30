@@ -8,7 +8,6 @@ import EasySwitchStoreInitializer from '@proton/activation/src/logic/EasySwitchS
 import EasySwitchStoreProvider from '@proton/activation/src/logic/StoreProvider';
 import { useConfig } from '@proton/app-context/useConfig';
 import ApiModalsHVUpsell from '@proton/components/containers/api/ApiModalsHVUpsell';
-import { useEventNotifier } from '@proton/components/containers/eventNotifier/useEventNotifier';
 import ModalsChildren from '@proton/components/containers/modals/Children';
 import { DrawerThemeInjector } from '@proton/components/containers/themes/ThemeInjector';
 import { QuickSettingsRemindersProvider } from '@proton/components/hooks/drawer/useQuickSettingsReminders';
@@ -31,6 +30,7 @@ import { MailComposerHost } from './containers/MailComposerHost';
 import { GlobalModalProvider } from './containers/globalModals/GlobalModalProvider';
 import ChecklistsProvider from './containers/onboardingChecklist/provider/ChecklistsProvider';
 import { MailDriveProvider } from './drive/MailDriveProvider';
+import { useEventNotifier } from './hooks/useEventNotifier';
 import { useInboxDesktopHeartbeat } from './hooks/useInboxDesktopHeartbeat';
 import { useMessageDeliveryDelayMetric } from './metrics/messageDelivery/useMessageDeliveryDelayMetric';
 import MailAppShell from './router/MailAppShell';
