@@ -55,6 +55,7 @@ import {
 import { ADDON_PREFIXES, CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
 import { getPrice } from '@proton/payments/core/price-helpers';
+import { getAllowedCycles } from '@proton/payments/core/subscription/allowed-cycles';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import {
     hasBundle,
@@ -113,8 +114,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
-
-import { getAllowedCycles } from './getAllowedCycles';
 
 export const defaultUpsellCycleB2C = CYCLE.YEARLY;
 const defaultUpsellCycleB2B = CYCLE.YEARLY;

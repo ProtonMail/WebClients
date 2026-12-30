@@ -38,7 +38,6 @@ import PlusToPlusUpsell from '@proton/components/containers/payments/subscriptio
 import { useVisionaryDowngradeWarningModal } from '@proton/components/containers/payments/subscription/VisionaryDowngradeWarningModal';
 import { useCancelSubscriptionFlow } from '@proton/components/containers/payments/subscription/cancelSubscription/useCancelSubscriptionFlow';
 import SubscriptionCheckoutCycleItem from '@proton/components/containers/payments/subscription/cycle-selector/SubscriptionCheckoutCycleItem';
-import { getAllowedCycles } from '@proton/components/containers/payments/subscription/helpers/getAllowedCycles';
 import { getInitialCycle } from '@proton/components/containers/payments/subscription/helpers/getInitialCycle';
 import SubscriptionThanks from '@proton/components/containers/payments/subscription/modal-components/SubscriptionThanks';
 import { canShowGiftCodeInput } from '@proton/components/containers/payments/subscription/modal-components/helpers/canShowGiftCodeInput';
@@ -83,6 +82,7 @@ import { InvalidChargebeeCardDataError } from '@proton/payments/core/payment-pro
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
 import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
 import { hasPlanIDs, switchPlan } from '@proton/payments/core/planIDs';
+import { getAllowedCycles } from '@proton/payments/core/subscription/allowed-cycles';
 import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
 import {
     getAppliedOffer,
