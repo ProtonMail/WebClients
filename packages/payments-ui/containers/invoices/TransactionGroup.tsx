@@ -10,7 +10,6 @@ import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
 import Price from '@proton/components/components/price/Price';
-import type { TransactionsHook } from '@proton/components/containers/invoices/useTransactions';
 import { getTransactionPDF } from '@proton/payments/core/api/api';
 import type { Transaction } from '@proton/payments/core/interface';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -20,6 +19,7 @@ import PaymentsPdfPreview, { type PdfPreviewControls } from './PaymentsPdfPrevie
 import TransactionActions from './TransactionActions';
 import TransactionState from './TransactionState';
 import TransactionType from './TransactionType';
+import type { TransactionsHook } from './useTransactions';
 
 const TransactionGroup = ({ transactions, loading, error, page }: TransactionsHook) => {
     const previewRef = useRef<PdfPreviewControls>(null);

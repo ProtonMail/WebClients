@@ -2,11 +2,11 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock, MockedFunction } from 'vitest';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import type { Invoice } from '@proton/payments/core/interface';
 
-import { renderWithProviders } from '../../../testing/renderWithProviders';
 import { EditInvoiceModal } from './EditInvoiceModal';
 
 vi.mock('@proton/app-context/useNotifications', () => ({
@@ -86,6 +86,18 @@ function renderEditInvoiceModal({
 
 describe('EditInvoiceModal', () => {
     let createNotification: Mock;
+    let dialogStyle: HTMLStyleElement;
+
+    beforeAll(() => {
+        // The app's CSS shows rendered dialogs without the native open attribute.
+        dialogStyle = document.createElement('style');
+        dialogStyle.textContent = 'dialog { display: block; }';
+        document.head.append(dialogStyle);
+    });
+
+    afterAll(() => {
+        dialogStyle.remove();
+    });
 
     beforeEach(() => {
         vi.clearAllMocks();

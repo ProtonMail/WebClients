@@ -2,9 +2,10 @@ import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
-import AutoSaveContactsToggle from '@proton/components/containers/general/AutoSaveContactsToggle';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
+
+import { AutoSaveContactsToggle } from './AutoSaveContactsToggle';
 
 const AutomaticallySaveContacts = () => {
     const [mailSettings] = useMailSettings();

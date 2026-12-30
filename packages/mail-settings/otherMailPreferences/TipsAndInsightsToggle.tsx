@@ -14,7 +14,7 @@ import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
 const TIP_HIDDEN = -1 as const;
 
-const TipsAndInsightsToggle = ({ id }: { id?: string }) => {
+export const TipsAndInsightsToggle = ({ id }: { id?: string }) => {
     const api = useApi();
     const [loading, withLoading] = useLoading();
     const { update, feature, loading: featureLoading } = useFeature(FeatureCode.ProtonTipsSnoozeTime);
@@ -56,5 +56,3 @@ const TipsAndInsightsToggle = ({ id }: { id?: string }) => {
         />
     );
 };
-
-export default TipsAndInsightsToggle;

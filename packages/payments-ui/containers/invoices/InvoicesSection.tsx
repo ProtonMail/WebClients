@@ -14,7 +14,6 @@ import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { useEventManagerV6 } from '@proton/components/containers/eventManager/EventManagerV6Provider';
-import useTransactions, { type TransactionsHook } from '@proton/components/containers/invoices/useTransactions';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { InvoiceDocument } from '@proton/payments/core/api/api';
@@ -29,6 +28,7 @@ import { InvoiceEmailBouncedBanner } from './SetInvoiceEmail/InvoiceEmailBounced
 import TransactionGroup from './TransactionGroup';
 import { useInvoiceOptions } from './useInvoiceOptions';
 import useInvoices, { ELEMENTS_PER_PAGE, type InvoicesHook } from './useInvoices';
+import { type TransactionsHook, useTransactions } from './useTransactions';
 
 enum DocumentType {
     Invoice = InvoiceDocument.Invoice,

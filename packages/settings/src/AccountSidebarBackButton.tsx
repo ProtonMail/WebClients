@@ -1,15 +1,16 @@
-import type { Ref } from 'react';
 import { forwardRef } from 'react';
 
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { AppLinkProps } from '@proton/components/components/link/AppLink';
+import AppLink from '@proton/components/components/link/AppLink';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 
-import type { AppLinkProps } from '../link/AppLink';
-import AppLink from '../link/AppLink';
-
-const SidebarBackButton = ({ children, ...rest }: AppLinkProps, ref: Ref<HTMLAnchorElement>) => {
+export const AccountSidebarBackButton = forwardRef<HTMLAnchorElement, AppLinkProps>(function AccountSidebarBackButton(
+    { children, ...rest },
+    ref
+) {
     return (
         <ButtonLike
             ref={ref}
@@ -25,6 +26,4 @@ const SidebarBackButton = ({ children, ...rest }: AppLinkProps, ref: Ref<HTMLAnc
             <span className="text-ellipsis">{children ? children : c('Navigation').t`Back`}</span>
         </ButtonLike>
     );
-};
-
-export default forwardRef<HTMLAnchorElement, AppLinkProps>(SidebarBackButton);
+});

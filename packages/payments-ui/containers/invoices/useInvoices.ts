@@ -1,11 +1,12 @@
 import { useCallback } from 'react';
 
 import { usePaginationAsync } from '@proton/atoms/Pagination/usePaginationAsync';
-import type { DocumentHook } from '@proton/components/containers/invoices/types';
 import useApiResult from '@proton/components/hooks/useApiResult';
 import { type InvoiceDocument, queryInvoices } from '@proton/payments/core/api/api';
 import type { InvoiceOwner } from '@proton/payments/core/constants';
 import type { Invoice, InvoiceResponse } from '@proton/payments/core/interface';
+
+import type { DocumentHook } from './types';
 
 export const ELEMENTS_PER_PAGE = 10;
 

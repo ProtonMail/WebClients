@@ -4,20 +4,20 @@ import { Button } from '@proton/atoms/Button/Button';
 import { NotificationDot } from '@proton/atoms/NotificationDot/NotificationDot';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ThemeColor } from '@proton/colors/types';
+import type { Props as DrawerAppButtonProps } from '@proton/components/components/drawer/drawerAppButtons/DrawerAppButton';
+import DrawerAppButton from '@proton/components/components/drawer/drawerAppButtons/DrawerAppButton';
+import useDrawer from '@proton/components/hooks/drawer/useDrawer';
+import useQuickSettingsReminders from '@proton/components/hooks/drawer/useQuickSettingsReminders';
 import { IcCogDrawer } from '@proton/icons/icons/IcCogDrawer';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 
-import useDrawer from '../../../hooks/drawer/useDrawer';
-import useQuickSettingsReminders from '../../../hooks/drawer/useQuickSettingsReminders';
-import type { Props } from './DrawerAppButton';
-import DrawerAppButton from './DrawerAppButton';
+interface Props extends Optional<Omit<DrawerAppButtonProps, 'tooltipText' | 'buttonContent'>, 'onClick'> {
+    ngcDesign?: boolean;
+}
 
 // Required to avoid showing desktop app spotlight on other apps
-const InboxQuickSettingsAppButton = ({
-    onClick,
-    ngcDesign = false,
-}: Optional<Omit<Props, 'tooltipText' | 'buttonContent'>, 'onClick'> & { ngcDesign?: boolean }) => {
+export const InboxQuickSettingsAppButton = ({ onClick, ngcDesign = false }: Props) => {
     const { toggleDrawerApp } = useDrawer();
 
     const reminders = useQuickSettingsReminders();
@@ -69,5 +69,3 @@ const InboxQuickSettingsAppButton = ({
         />
     );
 };
-
-export default InboxQuickSettingsAppButton;

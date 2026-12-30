@@ -1,11 +1,13 @@
-import { render } from '@testing-library/react';
-import type { MockedFunction } from 'vitest';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 
+import { render as renderComponent } from '@testing-library/react';
+
+import type { SettingsAreaConfig } from '@proton/components/containers/layout/interface';
+import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import type { SettingsAreaConfig } from '../../containers/layout/interface';
-import { SettingsLayoutVariant } from '../../containers/layout/interface';
-import SettingsMaintenanceLayoutWrapper from './SettingsMaintenanceLayoutWrapper';
+import { SettingsMaintenanceLayoutWrapper } from './SettingsMaintenanceLayoutWrapper';
 
 const config: SettingsAreaConfig = {
     text: 'text',
@@ -17,12 +19,11 @@ const config: SettingsAreaConfig = {
     ],
 };
 
-const mockUseFlag = useFlag as unknown as MockedFunction<any>;
-vi.mock('../../hooks/useAppTitle');
-vi.mock('react-router', () => ({
-    __esModule: true,
-    useLocation: vi.fn().mockReturnValue({ location: { pathname: '/' } }),
-}));
+const mockUseFlag = vi.mocked(useFlag);
+
+vi.mock('@proton/components/hooks/useAppTitle');
+
+const render = (element: ReactElement) => renderComponent(element, { wrapper: MemoryRouter });
 
 describe('SettingsMaintenanceLayoutWrapper', () => {
     it('should handle is in Maintenance', () => {

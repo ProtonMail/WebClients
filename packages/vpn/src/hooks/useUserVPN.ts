@@ -28,7 +28,7 @@ interface VPNUserInfo {
     Currency: Currency;
 }
 
-const useUserVPN = () => {
+export const useUserVPN = () => {
     const api = useApi();
     const mountedRef = useRef(true);
     const cache = useCache();
@@ -92,5 +92,3 @@ const useUserVPN = () => {
         [state]
     );
 };
-
-export default useUserVPN;

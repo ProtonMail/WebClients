@@ -2,12 +2,12 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
-import type { EditInvoiceModalInputs } from '@proton/components/containers/invoices/EditBillingAddress/EditInvoiceModal';
-import { EditInvoiceModal } from '@proton/components/containers/invoices/EditBillingAddress/EditInvoiceModal';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import type { Invoice } from '@proton/payments/core/interface';
+
+import { EditInvoiceModal, type EditInvoiceModalInputs } from './EditInvoiceModal';
 
 export const useEditInvoiceModal = () => {
     const [editInvoiceModal, showEditBillingAddressModal] = useModalTwoPromise<EditInvoiceModalInputs>(() => ({

@@ -7,7 +7,7 @@ import useFeature from '@proton/features/useFeature';
  * Hook that determines if the feature tour drawer button should be displayed
  * based on a configured spotlight display date
  */
-const useDisplayFeatureTourDrawerButton = () => {
+export const useDisplayFeatureTourDrawerButton = () => {
     const featureTourExpirationDateFlag = useFeature(FeatureCode.FeatureTourExpirationDate);
 
     if (!featureTourExpirationDateFlag.feature?.Value) {
@@ -18,5 +18,3 @@ const useDisplayFeatureTourDrawerButton = () => {
 
     return isBefore(new Date(), spotlightExpirationDate);
 };
-
-export default useDisplayFeatureTourDrawerButton;

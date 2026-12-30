@@ -4,7 +4,7 @@ interface Props {
     refreshInterval: number;
     tolerance: number;
 }
-const useHasSuspendedCounter = ({ refreshInterval, tolerance }: Props) => {
+export const useHasSuspendedCounter = ({ refreshInterval, tolerance }: Props) => {
     const [counter, setCounter] = useState(0);
 
     useEffect(() => {
@@ -29,5 +29,3 @@ const useHasSuspendedCounter = ({ refreshInterval, tolerance }: Props) => {
 
     return counter;
 };
-
-export default useHasSuspendedCounter;

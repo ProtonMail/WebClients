@@ -30,14 +30,14 @@ import SettingsSectionWide from '@proton/components/containers/account/SettingsS
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { getObjectKeys } from '@proton/components/helpers/getObjectKeys';
 import useApiResult from '@proton/components/hooks/useApiResult';
-import useUserVPN from '@proton/components/hooks/useUserVPN';
-import useVPNLogicals from '@proton/components/hooks/useVPNLogicals';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { getCountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
 import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 import { readableTime } from '@proton/shared/lib/helpers/time';
 import type { Logical } from '@proton/shared/lib/vpn/Logical';
 
+import { useUserVPN } from '../../hooks/useUserVPN';
+import { useVPNLogicals } from '../../hooks/useVPNLogicals';
 import type { Certificate } from '../../types/Certificate';
 import { CATEGORY } from '../OpenVPNConfigurationSection/ConfigsTable';
 import OpenVPNConfigurationSection from '../OpenVPNConfigurationSection/OpenVPNConfigurationSection';

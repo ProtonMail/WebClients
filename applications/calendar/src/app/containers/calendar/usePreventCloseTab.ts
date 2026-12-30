@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 // Prevent loss of unsaved data
-const usePreventCloseTab = (condition: boolean): void => {
+export const usePreventCloseTab = (condition: boolean): void => {
     const messageAlert = c('Alert')
         .t`Please do not close this tab. Some requests are still being processed in the background.`;
 
@@ -22,7 +22,5 @@ const usePreventCloseTab = (condition: boolean): void => {
         return () => {
             window.removeEventListener('beforeunload', handleBeforeUnload);
         };
-    }, [condition]);
+    }, [condition, messageAlert]);
 };
-
-export default usePreventCloseTab;

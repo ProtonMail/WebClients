@@ -10,6 +10,8 @@
         "./client-extensions/useMethods": "./client-extensions/useMethods.ts",
         "./client-extensions/usePaymentFacade": "./client-extensions/usePaymentFacade.ts",
         "./containers/invoices/InvoiceOptionsSection": "./containers/invoices/InvoiceOptionsSection.tsx",
+        "./containers/invoices/InvoiceStateBadge": "./containers/invoices/InvoiceStateBadge.tsx",
+        "./containers/invoices/InvoiceTypeTitle": "./containers/invoices/InvoiceTypeTitle.tsx",
         "./containers/invoices/InvoicesSection": "./containers/invoices/InvoicesSection.tsx",
         "./containers/payments/CreditsSection": "./containers/payments/CreditsSection.tsx",
         "./containers/payments/PaymentWrapper": "./containers/payments/PaymentWrapper.tsx",
