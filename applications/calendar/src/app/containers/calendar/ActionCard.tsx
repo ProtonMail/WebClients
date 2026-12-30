@@ -4,6 +4,8 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 
+import './ActionCard.scss';
+
 interface ActionCardProps extends ComponentPropsWithoutRef<'button'> {
     onClick: () => void;
     icon: ReactElement;
@@ -12,7 +14,7 @@ interface ActionCardProps extends ComponentPropsWithoutRef<'button'> {
     loading?: boolean;
 }
 
-const ActionCard = ({ icon, title, subtitle, loading, disabled, ...rest }: ActionCardProps) => {
+export const ActionCard = ({ icon, title, subtitle, loading, disabled, ...rest }: ActionCardProps) => {
     return (
         <button
             type="button"
@@ -31,5 +33,3 @@ const ActionCard = ({ icon, title, subtitle, loading, disabled, ...rest }: Actio
         </button>
     );
 };
-
-export default ActionCard;

@@ -3,10 +3,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { BasicModal } from '@proton/atoms/Modal/BasicModal';
 import type { ModalOwnProps as MainModalOwnProps } from '@proton/atoms/Modal/Modal';
-import ActionCard from '@proton/components/components/actionCard/ActionCard';
 import { IcLink } from '@proton/icons/icons/IcLink';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
+
+import { ActionCard } from './ActionCard';
 
 interface CalendarSidebarCreateCalendarModalProps extends MainModalOwnProps {
     isOpen: boolean;
