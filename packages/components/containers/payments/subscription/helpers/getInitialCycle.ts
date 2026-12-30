@@ -1,15 +1,17 @@
 import { CYCLE, DEFAULT_CYCLE } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
 import {
+    getAllowedCycles,
+    isSamePlanCheckout,
+    isSupportedCycle,
+} from '@proton/payments/core/subscription/allowed-cycles';
+import {
     getNormalCycleFromCustomCycle,
     notHigherThanAvailableOnBackend,
 } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { APPS } from '@proton/shared/lib/constants';
-
-import { getAllowedCycles, isSupportedCycle } from './getAllowedCycles';
-import { isSamePlanCheckout } from './isSamePlanCheckout';
 
 interface GetInitialCycleParams {
     cycleParam: Cycle | undefined;

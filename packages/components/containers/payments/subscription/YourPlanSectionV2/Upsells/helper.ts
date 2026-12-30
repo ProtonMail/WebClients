@@ -5,6 +5,7 @@ import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferr
 import { CYCLE, type PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
 import { getPrice } from '@proton/payments/core/price-helpers';
+import { getAllowedCycles } from '@proton/payments/core/subscription/allowed-cycles';
 import { getMaximumCycleForApp, getPlan, getPlanIDs } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
@@ -19,7 +20,6 @@ import {
     defaultUpsellCycleB2C,
     getUpsell,
 } from '../../helpers/dashboard-upsells';
-import { getAllowedCycles } from '../../helpers/getAllowedCycles';
 
 const noPriceComparison = {
     priceDifference: 0,

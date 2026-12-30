@@ -30,6 +30,7 @@ import { getPlanFeatureLimit } from '@proton/payments/core/plan/feature-limits';
 import { switchPlan } from '@proton/payments/core/planIDs';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getIpPricePerMonth } from '@proton/payments/core/price-helpers';
+import { getAllowedCycles } from '@proton/payments/core/subscription/allowed-cycles';
 import {
     getAutoCoupon,
     getIsB2BAudienceFromSubscription,
@@ -90,7 +91,6 @@ import {
     getUpgradeWindowPrice,
 } from './YourPlanSectionV2/Upsells/visionary/helpers';
 import useIsVisionaryUpsellEnabled from './YourPlanSectionV2/Upsells/visionary/useIsVisionaryUpsellEnabled';
-import { getAllowedCycles } from './helpers/getAllowedCycles';
 
 import './PlanSelection.scss';
 

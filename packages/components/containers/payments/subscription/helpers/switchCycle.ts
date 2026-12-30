@@ -1,7 +1,6 @@
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
+import { getAllowedCycles } from '@proton/payments/core/subscription/allowed-cycles';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
-
-import { getAllowedCycles } from './getAllowedCycles';
 
 export const switchCycle = ({
     preferredCycle,
