@@ -4,18 +4,18 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import { Cell } from '@proton/atoms/Table/Cell';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import { IcPlusCircleFilled } from '@proton/icons/icons/IcPlusCircleFilled';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { MAX_IPS_ADDON } from '@proton/payments/core/constants';
@@ -61,8 +61,8 @@ export const GatewayServersModal = ({
     onUpsell,
     ...rest
 }: Props) => {
-    const [addServersModal, showAddServersModal] = useModalTwoStatic(GatewayAddServersModal);
-    const [removeServerConfirmation, showRemoveServerConfirmation] = useModalTwoStatic(RemoveServerConfirmationModal);
+    const [addServersModal, showAddServersModal] = useModalStatic(GatewayAddServersModal);
+    const [removeServerConfirmation, showRemoveServerConfirmation] = useModalStatic(RemoveServerConfirmationModal);
     const [deleted, setDeleted] = useState<Record<string, boolean>>({});
     const [added, setAdded] = useState<Record<string, number>>({});
     const [loading, setLoading] = useState(false);
@@ -197,9 +197,9 @@ export const GatewayServersModal = ({
 
     return (
         <>
-            <ModalTwo size="xlarge" {...rest} as={Form} onSubmit={handleSubmit}>
-                <ModalTwoHeader title={c('Title').t`Edit servers`} />
-                <ModalTwoContent>
+            <Modal size="xlarge" {...rest} as={Form} onSubmit={handleSubmit}>
+                <ModalHeader title={c('Title').t`Edit servers`} />
+                <ModalContent>
                     <Table className="my-2" responsive="cards">
                         <thead>
                             <tr>
@@ -437,8 +437,8 @@ export const GatewayServersModal = ({
                             </Button>
                         )
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     {showCancelButton ? (
                         <Button color="weak" onClick={rest.onClose}>
                             {c('Action').t`Cancel`}
@@ -449,8 +449,8 @@ export const GatewayServersModal = ({
                     <Button color={newNumberOfServers ? 'norm' : 'danger'} type="submit" loading={loading}>
                         {newNumberOfServers ? c('Action').t`Save` : c('Action').t`Delete Gateway`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {addServersModal}
             {removeServerConfirmation}
         </>

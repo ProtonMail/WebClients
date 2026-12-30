@@ -3,12 +3,12 @@ import { type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { ChatSearchSelect, FileSearchSelect } from '../../../components/ChatSearchSelect/ChatSearchSelect';
@@ -102,9 +102,9 @@ export const ProjectSearchModal = ({ space, ...modalProps }: ProjectSearchModalP
     const visibleId = `project-search-visible-${space.id}`;
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoHeader title={c('collider_2025:Title').t`What can ${LUMO_SHORT_APP_NAME} see?`} />
-            <ModalTwoContent>
+        <Modal {...modalProps}>
+            <ModalHeader title={c('collider_2025:Title').t`What can ${LUMO_SHORT_APP_NAME} see?`} />
+            <ModalContent>
                 <p className="mt-0 mb-6 lumo-color-glyph-mid">
                     {c('collider_2025:Info')
                         .t`When answering in this project, ${LUMO_SHORT_APP_NAME} can look things up in your past chats and files. These settings decide how far it looks. What you don't change here follows your general settings.`}
@@ -167,15 +167,15 @@ export const ProjectSearchModal = ({ space, ...modalProps }: ProjectSearchModalP
                         }
                     />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose} color="weak">
                     {c('collider_2025:Button').t`Cancel`}
                 </Button>
                 <Button onClick={handleSave} color="norm">
                     {c('collider_2025:Button').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

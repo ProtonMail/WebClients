@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { GroupMember } from '../../lib/groups/groups.types';
 import { truthy } from '../../utils/fp/predicates';

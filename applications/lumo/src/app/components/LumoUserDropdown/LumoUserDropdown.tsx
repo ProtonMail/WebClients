@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import UserDropdownButton, {
     type Props as UserDropdownButtonProps,
 } from '@proton/components/containers/heading/UserDropdownButton';

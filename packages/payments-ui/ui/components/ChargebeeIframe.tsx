@@ -4,6 +4,9 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { CHARGEBEE_IFRAME_INITIAL_SIZES } from '@proton/chargebee/lib/constants';
 import { type ChargebeeCssVariables, chargebeeCssVariablesSet } from '@proton/chargebee/lib/css-variables';
 import {
@@ -29,9 +32,6 @@ import {
     isThreeDsSuccessMessage,
     isUnhandledErrorMessage,
 } from '@proton/chargebee/lib/types';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { ThemeCode } from '@proton/payments-hooks/client-extensions/helpers';
 import type { WalletProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
@@ -708,11 +708,11 @@ export const useCbIframe = (): CbIframeHandles => {
 
 const ThreeDsModal = ({ url, ...rest }: any) => {
     return (
-        <ModalTwo {...rest} disableCloseOnEscape={true} size="large">
-            <ModalTwoContent>
+        <Modal {...rest} disableCloseOnEscape={true} size="large">
+            <ModalContent>
                 <iframe src={url} title="3ds challenge" />
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

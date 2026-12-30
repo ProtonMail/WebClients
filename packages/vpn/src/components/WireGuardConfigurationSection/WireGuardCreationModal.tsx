@@ -5,14 +5,14 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import QRCode from '@proton/components/components/image/QRCode';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 interface WireGuardCreationModalProps extends ModalProps {
     text?: string;
@@ -36,7 +36,7 @@ const WireGuardCreationModal = ({
     };
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             open={open}
             size="large"
@@ -46,8 +46,8 @@ const WireGuardCreationModal = ({
             }}
             onClose={close}
         >
-            <ModalTwoHeader title={serverName} />
-            <ModalTwoContent>
+            <ModalHeader title={serverName} />
+            <ModalContent>
                 {config ? (
                     <Tabs
                         fullWidth
@@ -82,14 +82,14 @@ const WireGuardCreationModal = ({
                         <Loader />
                     </div>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={close}>{c('Action').t`Close`}</Button>
                 <Button color="norm" type="submit" loading={!config} disabled={!config}>
                     {c('Action').t`Download`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

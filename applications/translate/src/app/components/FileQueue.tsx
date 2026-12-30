@@ -4,11 +4,11 @@ import { clsx } from 'clsx';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Progress } from '@proton/atoms/Progress/Progress';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { useOverflowEdges } from '../hooks/useOverflowEdges';
 import type { DocumentProgress, QueuedDocument } from '../lib/documentQueue';
@@ -246,11 +246,11 @@ export const FileQueue = ({
                 </span>
                 <IconChevronDown className="shrink-0 lumo-color-glyph-mid" />
             </button>
-            <ModalTwo open={isOpen} onClose={close} size="small">
-                <ModalTwoHeader title={count} subline={translatedCount} />
-                <ModalTwoContent className="translate-queue__sheet">{list}</ModalTwoContent>
-                <ModalTwoFooter className="flex-column flex-nowrap gap-2">{actions}</ModalTwoFooter>
-            </ModalTwo>
+            <Modal open={isOpen} onClose={close} size="small">
+                <ModalHeader title={count} subline={translatedCount} />
+                <ModalContent className="translate-queue__sheet">{list}</ModalContent>
+                <ModalFooter className="flex-column flex-nowrap gap-2">{actions}</ModalFooter>
+            </Modal>
         </nav>
     );
 };

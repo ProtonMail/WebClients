@@ -1,6 +1,6 @@
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { PlanChoiceProps } from './PlanChoice';
 import { PlanChoice } from './PlanChoice';
@@ -16,15 +16,15 @@ interface Props extends PlanChoiceProps {
 
 /** A dialog that offers plans under the reason they are offered. */
 export const PlanChoiceModal = ({ open, onClose, onExit, title, messages, ...choice }: Props) => (
-    <ModalTwo open={open} onClose={onClose} onExit={onExit} size={choice.onChooseFree ? 'xlarge' : 'large'}>
-        <ModalTwoHeader title={title} />
-        <ModalTwoContent className="pb-6">
+    <Modal open={open} onClose={onClose} onExit={onExit} size={choice.onChooseFree ? 'xlarge' : 'large'}>
+        <ModalHeader title={title} />
+        <ModalContent className="pb-6">
             {messages.map((message) => (
                 <p key={message} className="mt-0 mb-2 lumo-body-medium lumo-color-glyph-mid">
                     {message}
                 </p>
             ))}
             <PlanChoice {...choice} />
-        </ModalTwoContent>
-    </ModalTwo>
+        </ModalContent>
+    </Modal>
 );

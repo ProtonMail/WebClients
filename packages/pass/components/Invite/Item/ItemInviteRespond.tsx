@@ -3,9 +3,9 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { selectInviteByToken } from '../../../store/selectors/invites';
 import type { Invite } from '../../../types/data/invites';
@@ -57,17 +57,17 @@ export const ItemInviteRespond: FC<Props> = ({ token }) => {
             onClose={() => onInviteResponse({ ok: false, error: null })}
             enableCloseWhenClickOutside
         >
-            <ModalTwoHeader
+            <ModalHeader
                 className="text-center text-break-all"
                 hasClose={false}
                 title={c('Info').t`Shared item invitation`}
             />
 
-            <ModalTwoContent className="text-center">{content}</ModalTwoContent>
+            <ModalContent className="text-center">{content}</ModalContent>
 
-            <ModalTwoFooter className="flex flex-column items-stretch text-center">
+            <ModalFooter className="flex flex-column items-stretch text-center">
                 <InviteStepResponse invite={itemInvite} acceptText={acceptText} />
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { fireEvent, render, renderHook, screen } from '@testing-library/react';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import { IsGuestProvider } from '../../../providers/IsGuestProvider';
 import { triggerFileDownload } from '../../../util/triggerFileDownload';
@@ -43,11 +43,11 @@ vi.mock('./SaveArtifactToDriveModal', async () => {
             onClose,
             onExit,
         }: ModalStateProps & { artifact: ParsedArtifact; format: ArtifactSaveFormat }) => (
-            <div role="dialog">
+            <dialog open>
                 <span>{artifact.content}</span>
                 <span>{format}</span>
                 <button onClick={open ? onClose : onExit}>{open ? 'Close' : 'Finish exit'}</button>
-            </div>
+            </dialog>
         ),
     };
 });

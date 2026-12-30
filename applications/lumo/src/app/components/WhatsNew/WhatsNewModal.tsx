@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import range from '@proton/utils/range';
 
@@ -81,7 +81,7 @@ const WhatsNewModal = ({ feature, onCallToAction, onCancel, open, ...modalProps 
     };
 
     return (
-        <ModalTwo
+        <Modal
             size="large"
             className="whats-new-modal"
             rootClassName="whats-new-modal-root"
@@ -125,7 +125,7 @@ const WhatsNewModal = ({ feature, onCallToAction, onCancel, open, ...modalProps 
                         {renderFeaturePoints()}
                     </div>
                 </ModalContent>
-                <ModalTwoFooter className="mt-0">
+                <ModalFooter className="mt-0">
                     <div
                         className="flex flex-row flex-nowrap items-center justify-space-between w-full gap-4 min-h-custom"
                         style={{ '--min-h-custom': '2.25rem' }}
@@ -160,9 +160,9 @@ const WhatsNewModal = ({ feature, onCallToAction, onCancel, open, ...modalProps 
                             </Button>
                         </div>
                     </div>
-                </ModalTwoFooter>
+                </ModalFooter>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };
 

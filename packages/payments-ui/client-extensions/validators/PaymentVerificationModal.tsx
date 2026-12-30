@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import errorSvg from '@proton/styles/assets/img/errors/error-generic.svg';
 
 const STEPS = {
@@ -108,15 +108,15 @@ const PaymentVerificationModal = ({
     }, []);
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             size="small"
             onSubmit={() => handleSubmit(onProcess())}
             {...rest}
             onClose={() => rest.onClose('cancelled')}
         >
-            <ModalTwoHeader hasClose={false} title={TITLES[step]} />
-            <ModalTwoContent>
+            <ModalHeader hasClose={false} title={TITLES[step]} />
+            <ModalContent>
                 {{
                     [STEPS.REDIRECT]: () => (
                         <>
@@ -173,8 +173,8 @@ const PaymentVerificationModal = ({
                         </div>
                     ),
                 }[step]()}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {(() => {
                     if (step === STEPS.REDIRECT) {
                         return (
@@ -193,8 +193,8 @@ const PaymentVerificationModal = ({
                     }
                     return null;
                 })()}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { GenerationInterruptedError, ToolRetryConfirmationRequiredError } from '@proton/lumo-api-client/core/recovery';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
@@ -479,15 +479,15 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
     }, [api, conversationId, hasGeneratingStatus, ready, recoveryReady, store]);
 
     const modal = confirmRetry ? (
-        <ModalTwo open onClose={() => confirmRetry(false)}>
-            <ModalTwoHeader title={c('collider_2025:Title').t`Retry interrupted action?`} />
-            <ModalTwoContent>{c('collider_2025:Info')
-                .t`The app closed while an action was running. It may already have completed. Retrying could run it twice.`}</ModalTwoContent>
-            <ModalTwoFooter>
+        <Modal open onClose={() => confirmRetry(false)}>
+            <ModalHeader title={c('collider_2025:Title').t`Retry interrupted action?`} />
+            <ModalContent>{c('collider_2025:Info')
+                .t`The app closed while an action was running. It may already have completed. Retrying could run it twice.`}</ModalContent>
+            <ModalFooter>
                 <Button onClick={() => confirmRetry(false)}>{c('Action').t`Keep paused`}</Button>
                 <Button color="norm" onClick={() => confirmRetry(true)}>{c('Action').t`Retry action`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     ) : pausedConversation && pausedConversation === conversationId ? (
         <Button
             onClick={() => {

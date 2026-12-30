@@ -1,4 +1,4 @@
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { MEET_APP_NAME } from '@proton/shared/lib/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import brand from '@proton/styles/assets/img/meet/brand-dual-colors.svg';
@@ -19,7 +19,7 @@ export const TranslucentModal = ({
     children: React.ReactNode;
     headerButtons?: React.ReactNode;
 }) => (
-    <ModalTwo open={open} onClose={onClose} rootClassName="translucent-modal" size="full" fullscreen>
+    <Modal open={open} onClose={onClose} rootClassName="translucent-modal" size="full" fullscreen>
         <div className="w-full meet-container-padding-x overflow-y-auto h-full flex flex-column relative">
             <div
                 className={clsx(
@@ -38,5 +38,5 @@ export const TranslucentModal = ({
                 <div className="flex flex-column flex-1 items-center py-6">{children}</div>
             </div>
         </div>
-    </ModalTwo>
+    </Modal>
 );

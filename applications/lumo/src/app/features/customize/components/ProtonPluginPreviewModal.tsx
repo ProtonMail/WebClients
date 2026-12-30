@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import type { ProtonPlugin } from '../../skills/protonCatalog';
@@ -34,9 +34,9 @@ export const ProtonPluginPreviewModal = ({
     primaryAction,
     ...modalProps
 }: ProtonPluginPreviewModalProps) => (
-    <ModalTwo size="large" {...modalProps}>
-        <ModalTwoHeader title={plugin.getTitle()} subline={getPluginMeta(plugin)} />
-        <ModalTwoContent>
+    <Modal size="large" {...modalProps}>
+        <ModalHeader title={plugin.getTitle()} subline={getPluginMeta(plugin)} />
+        <ModalContent>
             <div className="flex flex-nowrap items-start gap-3 mb-6">
                 <PluginIcon plugin={plugin} size="large" />
                 <div className="flex flex-column flex-nowrap gap-2 min-w-0">
@@ -54,8 +54,8 @@ export const ProtonPluginPreviewModal = ({
                     </li>
                 ))}
             </ul>
-        </ModalTwoContent>
-        <ModalTwoFooter>
+        </ModalContent>
+        <ModalFooter>
             <Button onClick={modalProps.onClose}>{c('collider_2025:Action').t`Close`}</Button>
             {primaryAction ??
                 (added ? (
@@ -80,6 +80,6 @@ export const ProtonPluginPreviewModal = ({
                         </span>
                     </Button>
                 ) : null)}
-        </ModalTwoFooter>
-    </ModalTwo>
+        </ModalFooter>
+    </Modal>
 );

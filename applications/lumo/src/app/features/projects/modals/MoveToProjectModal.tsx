@@ -3,11 +3,11 @@ import { useEffect, useRef } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import { ProjectIcon } from '../../../components/ProjectIcon/ProjectIcon';
 import { useMoveConversationToProject } from '../../../hooks/useMoveConversationToProject';
@@ -43,15 +43,15 @@ export const MoveToProjectModal = ({ conversation, ...modalProps }: MoveToProjec
     };
 
     return (
-        <ModalTwo {...modalProps} onClose={close} size="small" enableCloseWhenClickOutside={!recovery}>
-            <ModalTwoHeader
+        <Modal {...modalProps} onClose={close} size="small" enableCloseWhenClickOutside={!recovery}>
+            <ModalHeader
                 title={
                     recovery
                         ? c('collider_2025:Title').t`Move without missing files?`
                         : c('collider_2025:Title').t`Move to project`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {isMoving && <output className="block mb-4">{c('collider_2025:Info').t`Moving chat…`}</output>}
                 {recovery ? (
                     <>
@@ -101,8 +101,8 @@ export const MoveToProjectModal = ({ conversation, ...modalProps }: MoveToProjec
                         ))}
                     </ul>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button ref={cancelRef} onClick={close} color="weak">
                     {isMoving ? c('collider_2025:Button').t`Close` : c('collider_2025:Button').t`Cancel`}
                 </Button>
@@ -120,7 +120,7 @@ export const MoveToProjectModal = ({ conversation, ...modalProps }: MoveToProjec
                         {c('collider_2025:Button').t`Confirm move`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

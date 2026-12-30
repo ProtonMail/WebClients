@@ -5,9 +5,9 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { Field } from '../Form/Field/Field';
 import { FieldsetCluster } from '../Form/Field/Layout/FieldsetCluster';
@@ -44,8 +44,8 @@ export const FolderFormModal: FC<Props> = ({ title, submitText, initialName = ''
 
     return (
         <PassModal onClose={onClose} open onReset={onClose}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID}>
                         <FieldsetCluster>
@@ -59,15 +59,15 @@ export const FolderFormModal: FC<Props> = ({ title, submitText, initialName = ''
                         </FieldsetCluster>
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" type="submit" form={FORM_ID} loading={loading} disabled={!form.isValid}>
                     {submitText}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

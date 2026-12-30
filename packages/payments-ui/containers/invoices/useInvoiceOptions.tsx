@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import noop from '@proton/utils/noop';
 
 import { useEditBillingAddressModal } from '../../ui/billing-address/containers/useEditBillingAddressModal';

@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import app from '../../../../lib/app';
 import { CONTACT_URL } from '../../../../lib/constants';
@@ -194,15 +194,15 @@ export const ImportInstructionsModal: FC<Props> = ({ onClose, provider, onImport
     const available = !UnsupportedImportProviders.includes(provider);
 
     return (
-        <ModalTwo open onClose={onClose} size="small">
-            <ModalTwoHeader
+        <Modal open onClose={onClose} size="small">
+            <ModalHeader
                 title={
                     available
                         ? c('authenticator-2025:Title').t`Import codes from ${provider}`
                         : c('authenticator-2025:Title').t`No export available`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="flex flex-column gap-3 h-full">
                     <>
                         {instruction}
@@ -228,7 +228,7 @@ export const ImportInstructionsModal: FC<Props> = ({ onClose, provider, onImport
                         </div>
                     </>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

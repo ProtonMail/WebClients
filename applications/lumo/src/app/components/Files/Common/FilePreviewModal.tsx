@@ -1,5 +1,5 @@
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { Attachment } from '../../../types';
 import { FilePreviewPanel } from './FilePreviewPanel';
@@ -14,8 +14,8 @@ export const FilePreviewModal = ({ attachment, ...modalProps }: FilePreviewModal
     const handleClose = () => modalProps.onClose?.();
 
     return (
-        <ModalTwo {...modalProps} size="large" className="file-preview-modal">
+        <Modal {...modalProps} size="large" className="file-preview-modal">
             <FilePreviewPanel attachment={attachment} onBack={handleClose} onClose={handleClose} />
-        </ModalTwo>
+        </Modal>
     );
 };

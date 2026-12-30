@@ -3,8 +3,8 @@ import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import type { IconComponent } from '@proton/icons/component';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcEye } from '@proton/icons/icons/IcEye';
@@ -72,7 +72,7 @@ export const SecureLinkDetails: FC<Props> = ({
 
     return (
         <>
-            <ModalTwoContent>
+            <ModalContent>
                 <section className="flex flex-nowrap align-center gap-3 mb-5">
                     {optionCards.map(({ title, subtitle, icon: Icon }) => (
                         <Card type="primary" className="flex justify-center flex-1" key={title}>
@@ -94,8 +94,8 @@ export const SecureLinkDetails: FC<Props> = ({
                         {secureLink}
                     </div>
                 </Card>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column items-stretch text-center">
+            </ModalContent>
+            <ModalFooter className="flex flex-column items-stretch text-center">
                 <Button
                     color={linkCopied ? 'success' : 'norm'}
                     shape="solid"
@@ -106,7 +106,7 @@ export const SecureLinkDetails: FC<Props> = ({
                 >
                     {linkCopied ? c('Action').t`Link copied to clipboard` : c('Action').t`Copy link`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

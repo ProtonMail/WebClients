@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getLumoTierFeatures } from '@proton/payments-hooks/features/lumo';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -136,9 +136,9 @@ export const LumoLimitUpsellModal = ({ feature, plan, ...modalProps }: Props) =>
     }
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoHeader />
-            <ModalTwoContent className="mb-6">
+        <Modal {...modalProps}>
+            <ModalHeader />
+            <ModalContent className="mb-6">
                 <div className="flex flex-column flex-nowrap items-center gap-2.5 text-center">
                     <img
                         src={lumoCatIdea}
@@ -179,7 +179,7 @@ export const LumoLimitUpsellModal = ({ feature, plan, ...modalProps }: Props) =>
                         {c('collider_2025:Action').t`See all plans`}
                     </Button>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { GatewayLogical, GatewayServer } from '../../../types/Gateway';
 import { ServerFlagAndPlace } from './ServerFlagAndPlace';
@@ -45,13 +45,13 @@ export const ServerLoadModal = ({ gatewayName, logical, server, timelinesState, 
     const ip = server.ExitIPv4;
 
     return (
-        <ModalTwo size="large" {...modalProps}>
-            <ModalTwoHeader
+        <Modal size="large" {...modalProps}>
+            <ModalHeader
                 title={<ServerFlagAndPlace logical={logical} />}
                 titleClassName="flex flex-nowrap items-center gap-2"
                 subline={`${ip} · ${gatewayName}`}
             />
-            <ModalTwoContent className="flex flex-column gap-6">
+            <ModalContent className="flex flex-column gap-6">
                 <div className="flex flex-column-reverse md:flex-row md:flex-nowrap md:items-end justify-space-between gap-4">
                     <div className="flex-1 flex gap-x-8 gap-y-4">
                         <Figure label={c('Label').t`Current load`} value={currentLoad} />
@@ -63,7 +63,7 @@ export const ServerLoadModal = ({ gatewayName, logical, server, timelinesState, 
                 <div className="w-full h-custom" style={CHART_HEIGHT}>
                     <ServerLoadChart serverLoad={serverLoad} ip={ip} withValueGuides />
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

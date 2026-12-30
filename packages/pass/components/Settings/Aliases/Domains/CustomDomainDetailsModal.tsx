@@ -1,8 +1,8 @@
 import { c, msgid } from 'ttag';
 
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { epochToRelativeDaysAgo } from '../../../../utils/time/format';
 import { PassModal } from '../../../Layout/Modal/PassModal';
@@ -43,7 +43,7 @@ export const CustomDomainDetailsModal = ({ tab, domainID }: Props) => {
 
     return (
         <PassModal onClose={onClose} open onReset={onClose} size="xlarge">
-            <ModalTwoHeader
+            <ModalHeader
                 title={domain?.Domain}
                 subline={
                     <>
@@ -57,13 +57,13 @@ export const CustomDomainDetailsModal = ({ tab, domainID }: Props) => {
                     </>
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <Tabs
                     tabs={tabs}
                     value={tabIndex(tab)}
                     onChange={(index) => setAction({ type: tabs[index].name, domainID })}
                 />
-            </ModalTwoContent>
+            </ModalContent>
         </PassModal>
     );
 };

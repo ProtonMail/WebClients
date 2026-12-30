@@ -6,7 +6,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { PostSubscriptionFlowName } from '@proton/components/containers/payments/subscription/postSubscription/interface';
 import type { SubscriptionOverridableStep } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import { PLANS } from '@proton/payments/core/constants';

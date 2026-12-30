@@ -3,9 +3,9 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { ClipboardTTL, DEFAULT_CLIPBOARD_TTL } from '../../../lib/clipboard/types';
 import { PassModal } from '../../Layout/Modal/PassModal';
@@ -20,8 +20,8 @@ export const ClipboardSettingsModal: FC<Props> = ({ onSubmit }) => {
 
     return (
         <PassModal onClose={() => onSubmit()} size="small" open>
-            <ModalTwoHeader title={c('Title').t`Clear clipboard`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Clear clipboard`} />
+            <ModalContent>
                 <p>{
                     // translator: `timeoutDurationHumanReadable` may be 15 seconds, 1 minute or 2 minutes
                     c('Confirm')
@@ -30,15 +30,15 @@ export const ClipboardSettingsModal: FC<Props> = ({ onSubmit }) => {
                 {!DESKTOP_BUILD && (
                     <p className="color-weak">{c('Permission').t`Will require a permission from your browser`}</p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter className="justify-between">
+            </ModalContent>
+            <ModalFooter className="justify-between">
                 <Button color="weak" onClick={() => onSubmit(ClipboardTTL.TTL_NEVER)}>
                     {c('Action').t`No`}
                 </Button>
                 <Button color="norm" onClick={() => onSubmit(DEFAULT_CLIPBOARD_TTL)}>
                     {c('Action').t`Yes`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

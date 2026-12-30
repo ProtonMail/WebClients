@@ -9,11 +9,11 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import RenewToggle, { useRenewToggle } from '@proton/components/containers/payments/RenewToggle';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentPollers } from '@proton/payments-hooks/ui/hooks/usePaymentPollers';
@@ -189,7 +189,7 @@ const EditCardModal = ({
     );
 
     return (
-        <ModalTwo
+        <Modal
             size="small"
             as="form"
             onSubmit={(event: FormEvent) => {
@@ -202,17 +202,17 @@ const EditCardModal = ({
             }}
             {...rest}
         >
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>{content}</ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>{content}</ModalContent>
             {chargebeeFormInitialized && (
-                <ModalTwoFooter>
+                <ModalFooter>
                     <Button disabled={processing} onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                     <Button loading={processing} color="norm" type="submit" data-testid="edit-card-action-save">{c(
                         'Action'
                     ).t`Save`}</Button>
-                </ModalTwoFooter>
+                </ModalFooter>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };
 

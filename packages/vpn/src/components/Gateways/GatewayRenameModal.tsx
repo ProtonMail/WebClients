@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { GatewayDto } from '../../types/Gateway';
 import { GatewayNameField } from './GatewayNameField';
@@ -48,12 +48,12 @@ export const GatewayRenameModal = ({ currentName, showCancelButton = false, onSu
     };
 
     return (
-        <ModalTwo size="large" {...rest} as={Form} onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Edit Gateway ${currentName}`} />
-            <ModalTwoContent>
+        <Modal size="large" {...rest} as={Form} onSubmit={handleSubmit}>
+            <ModalHeader title={c('Title').t`Edit Gateway ${currentName}`} />
+            <ModalContent>
                 <GatewayNameField model={model} changeModel={changeModel} validator={validator} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {showCancelButton ? (
                     <Button color="weak" onClick={rest.onClose}>
                         {c('Action').t`Cancel`}
@@ -64,7 +64,7 @@ export const GatewayRenameModal = ({ currentName, showCancelButton = false, onSu
                 <Button color="norm" type="submit" loading={loading}>
                     {c('Action').t`Rename`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

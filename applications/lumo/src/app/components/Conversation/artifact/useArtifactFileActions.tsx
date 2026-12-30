@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 
 import { useIsGuest } from '../../../providers/IsGuestProvider';
 import { createThrottledProgressCallback, yieldToMainThreadPaint } from '../../../util/export/exportUiHelpers';

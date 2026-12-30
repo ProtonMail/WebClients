@@ -1,4 +1,4 @@
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import AuthenticatedBugModal from '@proton/components/containers/support/AuthenticatedBugModal';
 import BugModal from '@proton/components/containers/support/BugModal';
 import HelpModal from '@proton/components/containers/support/HelpModal';

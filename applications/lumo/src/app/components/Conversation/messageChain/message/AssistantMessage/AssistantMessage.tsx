@@ -3,7 +3,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { isTauriApp } from '@proton/shared/lib/helpers/desktop';

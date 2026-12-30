@@ -6,13 +6,13 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { IcPassHome } from '@proton/icons/icons/IcPassHome';
 
@@ -42,9 +42,9 @@ export const AliasSyncModal: FC<Props> = ({ aliasCount, onClose }) => {
     });
 
     return (
-        <ModalTwo open onClose={onClose} size="medium" className="mt-10">
-            <ModalTwoHeader title={c('Title').t`Sync alias`} />
-            <ModalTwoContent>
+        <Modal open onClose={onClose} size="medium" className="mt-10">
+            <ModalHeader title={c('Title').t`Sync alias`} />
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID}>
                         <Card className="mb-3" rounded>
@@ -95,13 +95,13 @@ export const AliasSyncModal: FC<Props> = ({ aliasCount, onClose }) => {
                         </Card>
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={onClose} color="weak">
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" loading={loading} color="norm" form={FORM_ID}>{c('Action').t`Confirm`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -7,11 +7,11 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcExclamationFilled } from '@proton/icons/icons/IcExclamationFilled';
 import { IcShield } from '@proton/icons/icons/IcShield';
 
@@ -52,22 +52,22 @@ const LinkWarningModal = ({ url, onClose, ...modalProps }: Props) => {
 
     if (!urlParts) {
         return (
-            <ModalTwo {...modalProps} onClose={onClose} size="medium">
-                <ModalTwoHeader title={c('collider_2025: Title').t`Invalid Link`} />
-                <ModalTwoContent>
+            <Modal {...modalProps} onClose={onClose} size="medium">
+                <ModalHeader title={c('collider_2025: Title').t`Invalid Link`} />
+                <ModalContent>
                     <p className="m-0">{c('collider_2025: Error').t`The provided URL is invalid.`}</p>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={onClose} fullWidth>{c('collider_2025: Button').t`Close`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         );
     }
 
     return (
-        <ModalTwo {...modalProps} onClose={onClose} size="small">
-            <ModalTwoHeader title={c('collider_2025: Title').t`Opening External Link`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} onClose={onClose} size="small">
+            <ModalHeader title={c('collider_2025: Title').t`Opening External Link`} />
+            <ModalContent>
                 <div className="flex flex-column flex-nowrap gap-4">
                     <p className="m-0">{c('collider_2025: Info').t`You are about to visit an external website:`}</p>
 
@@ -188,14 +188,14 @@ const LinkWarningModal = ({ url, onClose, ...modalProps }: Props) => {
                             .t`External links may pose security risks. We are not responsible for the content of external sites. Please proceed at your own risk.`}
                     </p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column gap-2">
+            </ModalContent>
+            <ModalFooter className="flex flex-column gap-2">
                 <ButtonLike as={Href} href={url} color="norm" onClick={onClose} fullWidth>
                     {c('collider_2025: Button').t`Open Link`}
                 </ButtonLike>
                 <Button onClick={onClose} fullWidth>{c('collider_2025: Button').t`Close`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Header from '@proton/components/components/header/Header';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Hamburger from '@proton/components/components/sidebar/Hamburger';
 import AuthenticatedBugModal from '@proton/components/containers/support/AuthenticatedBugModal';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';

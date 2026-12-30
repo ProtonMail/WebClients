@@ -3,11 +3,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { parseEmailLink } from '../../util/emailLinks';
@@ -29,9 +29,9 @@ const EmailWarningModal = ({ url, onClose, ...modalProps }: Props) => {
     };
 
     return (
-        <ModalTwo {...modalProps} onClose={onClose} size={email ? 'medium' : 'small'}>
-            <ModalTwoHeader title={email ? labels.openTitle : labels.invalidTitle} />
-            <ModalTwoContent>
+        <Modal {...modalProps} onClose={onClose} size={email ? 'medium' : 'small'}>
+            <ModalHeader title={email ? labels.openTitle : labels.invalidTitle} />
+            <ModalContent>
                 {email ? (
                     <div className="flex flex-column flex-nowrap gap-4">
                         <p className="m-0">
@@ -131,8 +131,8 @@ const EmailWarningModal = ({ url, onClose, ...modalProps }: Props) => {
                         }
                     </p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <div className="flex flex-column gap-3 w-full">
                     {email && (
                         <ButtonLike as={Href} href={email.href} color="norm" fullWidth onClick={onClose}>
@@ -147,8 +147,8 @@ const EmailWarningModal = ({ url, onClose, ...modalProps }: Props) => {
                         c('collider_2025:Action').t`Cancel`
                     }</Button>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

@@ -6,12 +6,12 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { getCanMakePaymentsWithActiveCard } from '@proton/chargebee/lib/getCanMakePaymentsWithActiveCard';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useModals from '@proton/components/hooks/useModals';
 import { abortSignalAny } from '@proton/payments-hooks/client-extensions/validators/AbortSignalAny';
 import type { WalletModalHandles } from '@proton/payments-hooks/payment-processors/useChargebeeWallet';
@@ -178,17 +178,17 @@ const PendingValidationModal = ({
             : c('Payments').t`You will soon be redirected to verify your payment.`;
 
     return (
-        <ModalTwo {...props}>
-            <ModalTwoHeader title={c('Title').t`Verifying your payment...`} hasClose={hasClose} />
-            <ModalTwoContent>
+        <Modal {...props}>
+            <ModalHeader title={c('Title').t`Verifying your payment...`} hasClose={hasClose} />
+            <ModalContent>
                 {hasRedirect && <p>{redirectionWarningText}</p>}
                 <Loader />
                 {hasRedirect && <p>{c('Info').t`Don’t see anything? Remember to turn off pop-up blockers.`}</p>}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={props.onClose}>{c('Action').t`Cancel`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

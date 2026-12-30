@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
@@ -245,7 +245,7 @@ export const DesktopAppOnboardingModal = ({
     };
 
     return (
-        <ModalTwo {...modalProps} className="desktop-app-onboarding" aria-labelledby={titleId}>
+        <Modal {...modalProps} className="desktop-app-onboarding" aria-labelledby={titleId}>
             {/* flex-auto, not flex-1: on narrow windows the dialog has no set height, and a 0 basis collapses it. */}
             {/* Two columns need the full 840px dialog, so they start at lg; narrower windows get the text column only. */}
             <div className="flex flex-column lg:flex-row flex-nowrap flex-auto overflow-auto">
@@ -275,6 +275,6 @@ export const DesktopAppOnboardingModal = ({
             >
                 <LumoIcon name="X" size={20} strokeWidth={1.4} aria-hidden />
             </Button>
-        </ModalTwo>
+        </Modal>
     );
 };

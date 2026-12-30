@@ -4,10 +4,10 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { Item } from '../../../lib/db/entities/items';
 import type { EntryDTO } from '../../../lib/entries/items';
@@ -44,22 +44,22 @@ export const ItemEdit: FC<Props> = ({ item, onClose }) => {
     });
 
     return (
-        <ModalTwo open onClose={onClose} onBackdropClick={onClose}>
-            <ModalTwoHeader title={c('authenticator-2025:Title').t`Edit code`} />
-            <ModalTwoContent>
+        <Modal open onClose={onClose} onBackdropClick={onClose}>
+            <ModalHeader title={c('authenticator-2025:Title').t`Edit code`} />
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID} className="flex flex-col">
                         <ItemForm form={form} />
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <div className="flex w-full justify-end">
                     <Button className="ml-auto cta-button" type="submit" color="norm" form={FORM_ID} pill>{c(
                         'authenticator-2025:Action'
                     ).t`Save code`}</Button>
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

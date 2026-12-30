@@ -5,7 +5,7 @@ import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { useFlag } from '@proton/unleash/useFlag';
 

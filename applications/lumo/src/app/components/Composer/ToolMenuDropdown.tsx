@@ -4,8 +4,8 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 

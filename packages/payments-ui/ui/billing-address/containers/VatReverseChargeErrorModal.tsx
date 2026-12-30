@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { getInvoicesPathname } from '@proton/payments-hooks/invoices/helpers';
 
 interface VatReverseChargeErrorModalInputs {
@@ -30,13 +30,13 @@ export const VatReverseChargeErrorModal = (props: VatReverseChargeErrorModalProp
         : { as: SettingsLink, path: getInvoicesPathname(), children: editBillingAddressActionName };
 
     return (
-        <ModalTwo size="small" disableCloseOnEscape {...rest}>
-            <ModalTwoHeader title={c('Title').t`Reverse charge not supported`} hasClose={false} />
-            <ModalTwoContent>
+        <Modal size="small" disableCloseOnEscape {...rest}>
+            <ModalHeader title={c('Title').t`Reverse charge not supported`} hasClose={false} />
+            <ModalContent>
                 <p>{c('Info')
                     .t`Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.`}</p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button
                     onClick={() => {
                         onCancel?.();
@@ -46,7 +46,7 @@ export const VatReverseChargeErrorModal = (props: VatReverseChargeErrorModalProp
                     {c('Action').t`Close`}
                 </Button>
                 <ButtonLike color="norm" onClick={onEditAddress} {...editBillingAddressProps} />
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -3,7 +3,7 @@ import { type ReactNode, useRef } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useVisibilityTracker } from '@proton/hooks/useVisibilityTracker';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcServers } from '@proton/icons/icons/IcServers';

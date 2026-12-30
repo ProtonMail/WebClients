@@ -6,9 +6,9 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import type { WasmApiEmailAddress } from '@proton/andromeda';
 import { Href } from '@proton/atoms/Href/Href';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { WALLET_APP_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 

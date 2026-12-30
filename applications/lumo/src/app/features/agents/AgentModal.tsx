@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
@@ -114,13 +114,13 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
 
     return (
         <>
-            <ModalTwo {...modalProps} onClose={handleClose} size="large">
-                <ModalTwoHeader
+            <Modal {...modalProps} onClose={handleClose} size="large">
+                <ModalHeader
                     title={title}
                     subline={c('collider_2025:Subline')
                         .t`Custom ${LUMO_SHORT_APP_NAME}s turn a chat into a focused assistant with its own instructions. Pick one from the composer to start a conversation with it.`}
                 />
-                <ModalTwoContent>
+                <ModalContent>
                     <div className="flex flex-column gap-4">
                         <div className="flex flex-nowrap items-center p-1 border radius-12">
                             <IconPicker selectedIcon={selectedIcon} onSelectIcon={handleIconSelect} />
@@ -215,8 +215,8 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
                             </div>
                         </div>
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     {existing ? (
                         <Button
                             onClick={() => {
@@ -236,8 +236,8 @@ export const AgentModal = ({ agentId, onAgentCreated, ...modalProps }: AgentModa
                     <Button onClick={handleSave} color="norm" disabled={isSaveDisabled}>
                         {existing ? c('collider_2025:Button').t`Save` : c('collider_2025:Button').t`Create`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {customAgentLimitModal.render && <CustomAgentLimitModal {...customAgentLimitModal.modalProps} />}
         </>
     );

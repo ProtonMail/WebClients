@@ -11,14 +11,14 @@ import type { Input } from '@proton/atoms/Input/Input';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowUpAndRightBig } from '@proton/icons/icons/IcArrowUpAndRightBig';
@@ -129,9 +129,9 @@ const CreatePassAliasesForm = ({ modalProps, onSubmit, passAliasesURL }: Props) 
     );
 
     return (
-        <ModalTwo size="small" {...modalProps}>
-            <ModalTwoHeader />
-            <ModalTwoContent data-testid="pass-aliases:create">
+        <Modal size="small" {...modalProps}>
+            <ModalHeader />
+            <ModalContent data-testid="pass-aliases:create">
                 <div className="text-center mb-4">
                     <img src={passAliasesLogo} alt="" />
                 </div>
@@ -240,14 +240,14 @@ const CreatePassAliasesForm = ({ modalProps, onSubmit, passAliasesURL }: Props) 
                         </InputFieldStackedGroup>
                     </Form>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={modalProps.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button type="submit" form={FORM_ID} color="norm" loading={loadingSubmit} disabled={loadingData}>
                     {c('Action').t`Create and copy alias`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

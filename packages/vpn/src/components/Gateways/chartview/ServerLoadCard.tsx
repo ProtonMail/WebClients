@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Meter } from '@proton/atoms/Meter/Meter';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { ChartCard } from '@proton/charts/ChartCard';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 
 import { ServerFlagAndPlace } from './ServerFlagAndPlace';

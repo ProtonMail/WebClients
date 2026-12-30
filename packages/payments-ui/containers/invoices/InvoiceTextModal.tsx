@@ -8,12 +8,12 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { updateInvoiceText } from '@proton/shared/lib/api/settings';
@@ -35,9 +35,9 @@ const InvoiceTextModal = (props: ModalProps) => {
     };
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} {...props}>
-            <ModalTwoHeader title={c('Title').t`Edit invoice note`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} {...props}>
+            <ModalHeader title={c('Title').t`Edit invoice note`} />
+            <ModalContent>
                 <div className="mb-4">
                     {c('Info message for custom invoice modal')
                         .t`Enter a note for the invoices. These details will be added to both personal and organizational invoices. They will appear only on invoices issued in the future.`}
@@ -50,9 +50,9 @@ const InvoiceTextModal = (props: ModalProps) => {
                     onValue={setInvoiceText}
                     label={c('Label').t`Note`}
                 />
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button onClick={props.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -61,8 +61,8 @@ const InvoiceTextModal = (props: ModalProps) => {
                     }}
                     loading={loading}
                 >{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

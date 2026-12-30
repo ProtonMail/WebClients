@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import walletBitcoinDark from '@proton/styles/assets/img/wallet/wallet-bitcoin-dark.jpg';
 import walletBitcoin from '@proton/styles/assets/img/wallet/wallet-bitcoin.jpg';
 import { WalletThemeOption } from '@proton/wallet/utils/theme';

@@ -1,9 +1,9 @@
 import type { JSX, PropsWithChildren, ReactNode } from 'react';
 
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Modal as BaseModal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 import './Modal.scss';
@@ -28,9 +28,9 @@ export const Modal = ({
     ...rest
 }: PropsWithChildren<Props>) => {
     return (
-        <ModalTwo {...rest}>
+        <BaseModal {...rest}>
             {header ?? (
-                <ModalTwoHeader
+                <ModalHeader
                     title={title}
                     titleClassName={clsx('mx-auto text-center', titleClassName)}
                     subline={subline && <p className="text-center">{subline}</p>}
@@ -39,7 +39,7 @@ export const Modal = ({
                 />
             )}
 
-            <ModalTwoContent className="pb-6">{children}</ModalTwoContent>
-        </ModalTwo>
+            <ModalContent className="pb-6">{children}</ModalContent>
+        </BaseModal>
     );
 };

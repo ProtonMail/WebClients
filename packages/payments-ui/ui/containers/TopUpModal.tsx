@@ -10,11 +10,11 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import Price from '@proton/components/components/price/Price';
 import AmountRow from '@proton/components/containers/payments/AmountRow';
 import PaymentInfo from '@proton/components/containers/payments/PaymentInfo';
@@ -371,7 +371,7 @@ export const TopUpModal = ({
         );
 
     return (
-        <ModalTwo
+        <Modal
             className="credits-modal"
             size="large"
             as={Form}
@@ -386,8 +386,8 @@ export const TopUpModal = ({
             }
             {...props}
         >
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <PaymentInfo paymentMethodType={paymentFacade.selectedMethodType} />
                 <div className="mb-4">{renderDescription(currency)}</div>
                 <AmountRow
@@ -444,14 +444,14 @@ export const TopUpModal = ({
                         <IdealAuthorizationText />
                     </div>
                 )}
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <div className="w-full flex justify-space-between">
                     <Button onClick={props.onClose}>{c('Action').t`Close`}</Button>
                     {submit}
                 </div>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

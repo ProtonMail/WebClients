@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * Body of the "Your subdomain is ready" state. Both entry points show this unchanged, without a header and inside an
- * `unstyled` `ModalTwoContent`, so the illustration runs edge to edge like `UpsellModal`.
+ * `unstyled` `ModalContent`, so the illustration runs edge to edge like `UpsellModal`.
  *
  * This state has no modal title, so its heading carries the id the dialog is labelled by. Without it the dialog
  * is announced with no name at all, because `Modal` always sets `aria-labelledby` while `ModalHeader` only

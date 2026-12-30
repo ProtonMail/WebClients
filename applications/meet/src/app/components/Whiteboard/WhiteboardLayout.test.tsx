@@ -12,7 +12,7 @@ import type { WhiteboardSession } from '../../hooks/whiteboard/whiteboardSession
 import { endWhiteboardSession, setWhiteboardSession } from '../../hooks/whiteboard/whiteboardSession';
 import { WhiteboardLayout } from './WhiteboardLayout';
 
-// ModalTwo renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
+// Modal renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
 // so happy-dom's default `display: none` for a <dialog> without `open` would hide it from role queries.
 beforeAll(() => {
     const style = document.createElement('style');

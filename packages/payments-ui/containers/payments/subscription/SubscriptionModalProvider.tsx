@@ -11,7 +11,7 @@ import { useGetSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { useRedirectToAccountApp } from '@proton/components/containers/desktop/useRedirectToAccountApp';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';

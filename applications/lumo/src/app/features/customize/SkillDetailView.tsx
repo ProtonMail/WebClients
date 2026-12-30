@@ -7,9 +7,9 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import {
     getDesktopConnectorCatalog,
     isDesktopEnvironment,

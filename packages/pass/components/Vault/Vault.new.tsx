@@ -5,7 +5,7 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import noop from '@proton/utils/noop';
 

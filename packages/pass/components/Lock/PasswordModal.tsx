@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { usePasswordForm } from '../../hooks/auth/usePasswordForm';
 import type { AsyncModalState } from '../../hooks/useAsyncModalHandles';
@@ -66,7 +66,7 @@ export const PasswordModal: FC<PasswordModalProps> = ({
     const disabled = Boolean(loading || !state.touched || state.error);
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onClose={onClose}
             onSubmit={onFormSubmit}
@@ -74,8 +74,8 @@ export const PasswordModal: FC<PasswordModalProps> = ({
             size="small"
             data-protonpass-autosave-ignore="true"
         >
-            <ModalTwoHeader title={title} closeButtonProps={{ pill: true, disabled: loading }} />
-            <ModalTwoContent>
+            <ModalHeader title={title} closeButtonProps={{ pill: true, disabled: loading }} />
+            <ModalContent>
                 {message && (
                     <Card className="mb-4 text-sm" type="primary">
                         {message}
@@ -98,15 +98,15 @@ export const PasswordModal: FC<PasswordModalProps> = ({
                 />
 
                 {warning && <div className="mt-4 mb-4 text-sm color-danger">{warning}</div>}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="danger" shape="outline" onClick={onClose} disabled={loading}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" color="norm" loading={loading} disabled={disabled}>
                     {submitLabel ?? c('Action').t`Authenticate`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

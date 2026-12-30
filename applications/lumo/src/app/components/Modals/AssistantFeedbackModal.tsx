@@ -9,13 +9,13 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { APERTUS_15_MODEL } from '@proton/lumo-api-client/core/chat-completions';
@@ -373,9 +373,9 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                     <LumoIcon name="ThumbsDown" size={16} aria-label={c('collider_2025: Action').t`Report an issue`} />
                 </Button>
             </Tooltip>
-            <ModalTwo {...introModal.modalProps}>
-                <ModalTwoHeader title={c('collider_2025: Header').t`Help us improve`} />
-                <ModalTwoContent>
+            <Modal {...introModal.modalProps}>
+                <ModalHeader title={c('collider_2025: Header').t`Help us improve`} />
+                <ModalContent>
                     {introType === 'positive' && (
                         <p className="m-0 lumo-color-glyph-mid">{c('collider_2025: Info')
                             .t`This shares your general sentiment and response metadata with ${BRAND_NAME}. Your prompt and the response are not included.`}</p>
@@ -396,19 +396,19 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                             </p>
                         </div>
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter className="flex justify-end">
+                </ModalContent>
+                <ModalFooter className="flex justify-end">
                     <Button type="button" color="norm" onClick={handleIntroContinue}>{c('collider_2025: Action')
                         .t`Continue`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
-            <ModalTwo
+                </ModalFooter>
+            </Modal>
+            <Modal
                 as="form"
                 onSubmit={(e: FormEvent<HTMLFormElement>) => withLoading(handleSubmit(e))}
                 {...feedbackModal.modalProps}
             >
-                <ModalTwoHeader title={c('collider_2025: Header').t`Tell us more`} />
-                <ModalTwoContent>
+                <ModalHeader title={c('collider_2025: Header').t`Tell us more`} />
+                <ModalContent>
                     <ul className="unstyled m-0 mb-2">
                         {feedbackOptions.map(({ label, value }) => {
                             const isSelected = selectedOption === value;
@@ -458,8 +458,8 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                               c('collider_2025:Info')
                                   .t`Your prompt and this response will be sent to ${BRAND_NAME} for analysis and improvement. Images and other attachments are not included.`}
                     </p>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button
                         type="button"
                         className="mr-1"
@@ -473,8 +473,8 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                         color="norm"
                         className="mr-1"
                     >{c('collider_2025: Action').t`Submit`}</Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

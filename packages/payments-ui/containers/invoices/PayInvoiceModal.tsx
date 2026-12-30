@@ -11,11 +11,11 @@ import { Field } from '@proton/atoms/Field/Field';
 import { Form } from '@proton/atoms/Form/Form';
 import { Input } from '@proton/atoms/Input/Input';
 import { Label } from '@proton/atoms/Label/Label';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Row } from '@proton/atoms/Row/Row';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Price from '@proton/components/components/price/Price';
 import useApiResult from '@proton/components/hooks/useApiResult';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -174,14 +174,14 @@ const PayInvoiceModal = ({ invoice, fetchInvoices, app, ...rest }: Props) => {
     })();
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onSubmit={() => process(paymentFacade.selectedProcessor)}
             data-testid="pay-invoice-modal"
             {...rest}
         >
-            <ModalTwoHeader title={c('Title').t`Pay invoice`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Pay invoice`} />
+            <ModalContent>
                 {amountLoading ? (
                     <EllipsisLoader />
                 ) : (
@@ -226,12 +226,12 @@ const PayInvoiceModal = ({ invoice, fetchInvoices, app, ...rest }: Props) => {
                         )}
                     </>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
                 {submitButton}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

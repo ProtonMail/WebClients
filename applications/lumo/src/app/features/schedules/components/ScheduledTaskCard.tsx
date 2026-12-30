@@ -8,7 +8,7 @@ import { Card } from '@proton/atoms/Card/Card';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import type { LumoLocationState } from '../../../entrypoint/lumoRoutes';

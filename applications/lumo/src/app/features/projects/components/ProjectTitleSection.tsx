@@ -6,8 +6,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import { ConversationExportModal } from '../../../components/Modals/ConversationExportModal/ConversationExportModal';

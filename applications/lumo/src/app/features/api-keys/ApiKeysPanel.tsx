@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { getCreationDisabledNotice, getNoSeatNotice } from '@proton/lumo-usage/apiKeysHelpers';
 import type { PersonalAccessToken } from '@proton/lumo-usage/personalAccessToken';
 import { usePersonalAccessTokens } from '@proton/lumo-usage/usePersonalAccessTokens';

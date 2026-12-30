@@ -1,8 +1,8 @@
 import { type FC, useEffect, useState } from 'react';
 
 import { Card } from '@proton/atoms/Card/Card';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useLockAutoSubmit } from '../../hooks/auth/useLockAutoSubmit';
 import type { AsyncModalState } from '../../hooks/useAsyncModalHandles';
@@ -26,15 +26,15 @@ export const PinUnlockModal: FC<Props> = ({ title, assistiveText, loading, onSub
 
     return (
         <PassModal {...modalProps} size="small">
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent className="mb-8">
+            <ModalHeader title={title} />
+            <ModalContent className="mb-8">
                 {assistiveText && (
                     <Card rounded className="text-sm mb-7">
                         {assistiveText}
                     </Card>
                 )}
                 <PinCodeInput loading={loading} value={value} onValue={setValue} />
-            </ModalTwoContent>
+            </ModalContent>
         </PassModal>
     );
 };

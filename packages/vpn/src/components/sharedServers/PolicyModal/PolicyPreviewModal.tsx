@@ -7,13 +7,13 @@ import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { Form } from '@proton/atoms/Form/Form';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcCircleSlash } from '@proton/icons/icons/IcCircleSlash';
 import { IcPencil } from '@proton/icons/icons/IcPencil';
@@ -96,8 +96,8 @@ const PolicyPreviewModal = ({
     );
 
     return (
-        <ModalTwo size="xlarge" as={Form} {...rest}>
-            <ModalTwoHeader
+        <Modal size="xlarge" as={Form} {...rest}>
+            <ModalHeader
                 title={policyName}
                 actions={
                     <Button
@@ -112,7 +112,7 @@ const PolicyPreviewModal = ({
                     </Button>
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="flex items-start justify-start flex-nowrap w-full h-full">
                     <div
                         className="w-custom max-w-custom h-full shrink-0 bg-norm border-norm m-2"
@@ -188,11 +188,11 @@ const PolicyPreviewModal = ({
                         ))}
                     </div>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button color="norm" type="button" onClick={rest.onClose}>{c('Info').t`Got it`}</Button>
-            </ModalTwoFooter>
+            </ModalFooter>
 
             <Dropdown isOpen={isOpen} anchorRef={anchorRef} onClose={close} originalPlacement="bottom-start">
                 <EditPolicyDropdownMenu
@@ -202,7 +202,7 @@ const PolicyPreviewModal = ({
                     onClose={rest.onClose}
                 />
             </Dropdown>
-        </ModalTwo>
+        </Modal>
     );
 };
 

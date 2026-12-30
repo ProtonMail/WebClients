@@ -3,9 +3,9 @@ import type { FC } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
@@ -31,9 +31,9 @@ export const ProtonSyncModal: FC<Props> = ({ onClose }) => {
     };
 
     return (
-        <ModalTwo open onClose={onClose}>
-            <ModalTwoHeader />
-            <ModalTwoContent>
+        <Modal open onClose={onClose}>
+            <ModalHeader />
+            <ModalContent>
                 <div className={clsx('flex justify-center items-center w-full m-auto pt-14 pb-14 min-h-full')}>
                     <div className="flex flex-column gap-3 text-center h-full">
                         <>
@@ -65,7 +65,7 @@ export const ProtonSyncModal: FC<Props> = ({ onClose }) => {
                         </>
                     </div>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

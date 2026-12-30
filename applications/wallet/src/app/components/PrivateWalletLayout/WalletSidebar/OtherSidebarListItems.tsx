@@ -6,9 +6,9 @@ import { signoutAction } from '@proton/account/authenticationService/authenticat
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import SidebarExpandButton from '@proton/components/components/button/SidebarExpandButton';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
 import SidebarListItemButton from '@proton/components/components/sidebar/SidebarListItemButton';
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';

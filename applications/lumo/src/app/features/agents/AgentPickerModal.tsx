@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
@@ -121,9 +121,9 @@ export const AgentPickerModal = ({ conversationId }: AgentPickerModalProps) => {
 
     return (
         <>
-            <ModalTwo open={isOpen} onClose={close} size="medium">
-                <ModalTwoHeader title={c('collider_2025:Title').t`Custom ${LUMO_SHORT_APP_NAME}s`} />
-                <ModalTwoContent>
+            <Modal open={isOpen} onClose={close} size="medium">
+                <ModalHeader title={c('collider_2025:Title').t`Custom ${LUMO_SHORT_APP_NAME}s`} />
+                <ModalContent>
                     <InputField
                         dir="auto"
                         placeholder={c('collider_2025:Placeholder').t`Search custom ${LUMO_SHORT_APP_NAME}`}
@@ -277,8 +277,8 @@ export const AgentPickerModal = ({ conversationId }: AgentPickerModalProps) => {
                             onClick={handleUpgradeForMore}
                         />
                     )}
-                </ModalTwoContent>
-            </ModalTwo>
+                </ModalContent>
+            </Modal>
 
             {editorModal.render && (
                 <AgentModal

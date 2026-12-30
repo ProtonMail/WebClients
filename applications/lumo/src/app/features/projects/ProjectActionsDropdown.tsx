@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import type { DropdownOptions } from '../../components/DropdownMenu';
 import DropdownMenu from '../../components/DropdownMenu';

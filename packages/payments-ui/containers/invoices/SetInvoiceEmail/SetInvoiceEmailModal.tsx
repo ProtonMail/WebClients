@@ -6,12 +6,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import { INVOICE_EMAIL_STATE } from '@proton/shared/lib/constants';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -75,9 +75,9 @@ export const SetInvoiceEmailModal = (props: Props) => {
     };
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Set invoice email`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} {...rest}>
+            <ModalHeader title={c('Title').t`Set invoice email`} />
+            <ModalContent>
                 <p className="mb-6 color-weak">
                     {c('Set invoice email form note')
                         .t`Turn on automatic invoicing to receive bills via email. Enter the email address where you want to receive invoices.`}
@@ -107,13 +107,13 @@ export const SetInvoiceEmailModal = (props: Props) => {
                     value={invoiceEmail}
                     onValue={handleInvoiceEmailChange}
                 />
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" loading={loading} disabled={!canSubmit}>{c('Action')
                     .t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import { useIsGuest } from '../../providers/IsGuestProvider';
 import type { DictationLanguage } from '../../util/dictationLanguages';
@@ -23,9 +23,9 @@ export const DictationLanguageModal = ({ initialLanguage, onConfirm, ...modalPro
     const [language, setLanguage] = useState<DictationLanguage>(initialLanguage);
 
     return (
-        <ModalTwo {...modalProps} size="small">
-            <ModalTwoHeader title={c('collider_2025: Title').t`Choose your dictation language`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="small">
+            <ModalHeader title={c('collider_2025: Title').t`Choose your dictation language`} />
+            <ModalContent>
                 <p className="mt-0">
                     {c('collider_2025: Info')
                         .t`Telling us which language you speak helps dictation transcribe your voice accurately.`}
@@ -38,8 +38,8 @@ export const DictationLanguageModal = ({ initialLanguage, onConfirm, ...modalPro
                         : c('collider_2025: Info')
                               .t`You can change this at any time in Settings → General → Dictation language.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('collider_2025: Action').t`Cancel`}</Button>
                 <Button
                     color="norm"
@@ -50,7 +50,7 @@ export const DictationLanguageModal = ({ initialLanguage, onConfirm, ...modalPro
                 >
                     {c('collider_2025: Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import { hasVisionary } from '@proton/payments/core/subscription/helpers';
 import walletAtSignDark from '@proton/styles/assets/img/wallet/wallet-at-sign-dark.png';
 import walletAtSign from '@proton/styles/assets/img/wallet/wallet-at-sign.png';

@@ -6,9 +6,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
 import { useRequest } from '../../../hooks/useRequest';
@@ -80,8 +80,8 @@ export const ManageAccessModal: FC<Props> = ({ token, onClose }) => {
 
     return (
         <PassModal open onClose={onClose} onReset={onClose} size="large" enableCloseWhenClickOutside>
-            <ModalTwoHeader title={c('Title').t`Manage vault access`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Manage vault access`} />
+            <ModalContent>
                 <p className="color-weak mt-0 mb-3 text-break">
                     {c('Info')
                         .t`Choose vaults for "${token.Name}" and set Viewer or Editor for each. Manager access (if any) is shown read-only.`}
@@ -99,8 +99,8 @@ export const ManageAccessModal: FC<Props> = ({ token, onClose }) => {
                         onRoleChange={setVaultRole}
                     />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} disabled={updateAccess.loading}>
                     {c('Action').t`Cancel`}
                 </Button>
@@ -112,7 +112,7 @@ export const ManageAccessModal: FC<Props> = ({ token, onClose }) => {
                 >
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

@@ -2,11 +2,11 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -70,16 +70,16 @@ const ProjectLimitReachedModal = ({ isAdminPath, ...modalProps }: ProjectLimitRe
           c('collider_2025:Info').t`Delete a project to create another.`;
 
     return (
-        <ModalTwo {...modalProps} size="small">
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="small">
+            <ModalHeader title={title} />
+            <ModalContent>
                 <p className="m-0 lumo-color-glyph-mid">{`${limitText} ${nextStep}`}</p>
-            </ModalTwoContent>
-            <ModalTwoFooter className="justify-end">
+            </ModalContent>
+            <ModalFooter className="justify-end">
                 <Button color="norm" onClick={modalProps.onClose}>
                     {c('collider_2025:Action').t`Got it`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

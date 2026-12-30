@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { LumoPlansProvider } from '@proton/lumo-plans/LumoPlansContext';
 import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { useLumoPlanState } from '@proton/lumo-plans/useLumoPlanState';

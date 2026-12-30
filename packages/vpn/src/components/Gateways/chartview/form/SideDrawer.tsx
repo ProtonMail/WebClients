@@ -55,7 +55,7 @@ const SideDrawerRoot = <E extends ElementType = 'div'>({
     />
 );
 
-// ModalTwoHeader spreads `rest` after its own className, so a passed className would replace its layout classes
+// ModalHeader spreads `rest` after its own className, so a passed className would replace its layout classes
 const SideDrawerHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof ModalHeader>>(
     ({ className, ...rest }, ref) => (
         <div ref={ref} className={className}>

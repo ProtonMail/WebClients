@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useNativeComposerVisibilityApi } from '../../../components/Composer/hooks/useNativeComposerVisibilityApi';
 
@@ -24,22 +24,22 @@ export const ConfirmRemoveAllFilesModal = ({
     useNativeComposerVisibilityApi({ hideComposer: open });
 
     return (
-        <ModalTwo onClose={onClose} size="small" open={open}>
-            <ModalTwoHeader title={c('collider_2025:Title').t`Remove all files?`} />
-            <ModalTwoContent>
+        <Modal onClose={onClose} size="small" open={open}>
+            <ModalHeader title={c('collider_2025:Title').t`Remove all files?`} />
+            <ModalContent>
                 <p className="m-0">
                     {c('collider_2025:Info')
                         .t`This will remove all ${fileCount} files from this project. This action cannot be undone.`}
                 </p>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="danger" onClick={onConfirm}>
                     {c('collider_2025:Action').t`Remove all`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -10,10 +10,10 @@ import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -141,9 +141,9 @@ const BYOEClaimProtonAddressModal = ({
     const suffix = domain && !loadingAddressData ? `@${domain}` : undefined;
 
     return (
-        <ModalTwo as={Form} onSubmit={(e: FormEvent) => withLoading(handleSubmit(e))} onClose={onClose} {...rest}>
-            <ModalTwoHeader />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={(e: FormEvent) => withLoading(handleSubmit(e))} onClose={onClose} {...rest}>
+            <ModalHeader />
+            <ModalContent>
                 <div className="text-center mb-4">
                     <img src={claimProtonAddressImg} alt="" />
                 </div>
@@ -171,8 +171,8 @@ const BYOEClaimProtonAddressModal = ({
                         ])}
                     />
                 </InputFieldStacked>
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex-column">
+            </ModalContent>
+            <ModalFooter className="flex-column">
                 <Button
                     color="norm"
                     disabled={loadingAddressData || loadingSubmit}
@@ -184,8 +184,8 @@ const BYOEClaimProtonAddressModal = ({
                 <Button shape="outline" onClick={() => onClose?.()}>
                     {c('Action').t`Cancel`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

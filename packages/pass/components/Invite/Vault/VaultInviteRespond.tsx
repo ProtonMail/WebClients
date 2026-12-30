@@ -3,9 +3,9 @@ import { useSelector } from 'react-redux';
 
 import { c, msgid } from 'ttag';
 
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { formatItemsCount } from '../../../lib/items/item.utils';
 import { selectInviteByToken } from '../../../store/selectors/invites';
@@ -69,8 +69,8 @@ export const VaultInviteRespond: FC<Props> = ({ token }) => {
 
     return (
         <PassModal size="small" open onClose={() => onInviteResponse({ ok: false })} enableCloseWhenClickOutside>
-            <ModalTwoHeader className="text-center text-break-all" hasClose={false} {...modalTexts} />
-            <ModalTwoContent className="flex flex-column items-center">
+            <ModalHeader className="text-center text-break-all" hasClose={false} {...modalTexts} />
+            <ModalContent className="flex flex-column items-center">
                 <VaultIcon
                     color={vault.content.display.color}
                     icon={vault.content.display.icon}
@@ -86,9 +86,9 @@ export const VaultInviteRespond: FC<Props> = ({ token }) => {
                         {c('Info').ngettext(msgid`${memberCount} member`, `${memberCount} members`, memberCount)}
                     </span>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter className="flex flex-column items-stretch text-center">
+            <ModalFooter className="flex flex-column items-stretch text-center">
                 {vaultLimitReached && (
                     <Card className="mb-2 text-sm" type="primary">
                         {c('Warning').t`You have reached the limit of vaults you can have in your plan.`}
@@ -96,7 +96,7 @@ export const VaultInviteRespond: FC<Props> = ({ token }) => {
                 )}
 
                 <InviteStepResponse invite={vaultInvite} acceptText={acceptText} disabled={vaultLimitReached} />
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

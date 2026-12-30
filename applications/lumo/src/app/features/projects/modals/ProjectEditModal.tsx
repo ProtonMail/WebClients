@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useNativeComposerVisibilityApi } from '../../../components/Composer/hooks/useNativeComposerVisibilityApi';
@@ -64,9 +64,9 @@ export const ProjectEditModal = ({
     };
 
     return (
-        <ModalTwo {...modalProps} onClose={handleCancel} size="large">
-            <ModalTwoHeader title={c('collider_2025:Title').t`Edit Project`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} onClose={handleCancel} size="large">
+            <ModalHeader title={c('collider_2025:Title').t`Edit Project`} />
+            <ModalContent>
                 <InputField
                     dir="auto"
                     {...name.bind}
@@ -100,8 +100,8 @@ export const ProjectEditModal = ({
                     }}
                     rows={5}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleCancel} color="weak">
                     {c('collider_2025:Button').t`Cancel`}
                 </Button>
@@ -116,7 +116,7 @@ export const ProjectEditModal = ({
                 >
                     {c('collider_2025:Button').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

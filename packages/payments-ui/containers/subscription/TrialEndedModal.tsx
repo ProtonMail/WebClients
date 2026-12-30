@@ -9,12 +9,12 @@ import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Time } from '@proton/atoms/Time/Time';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { useRedirectToAccountApp } from '@proton/components/containers/desktop/useRedirectToAccountApp';
 import useModals from '@proton/components/hooks/useModals';
 import useLoading from '@proton/hooks/useLoading';
@@ -39,14 +39,14 @@ interface TrialEndedModalLayoutProps extends Omit<ModalStateProps, 'onClose'> {
 }
 
 const TrialEndedModalLayout = ({ title, illustrationSrc, footer, children, ...rest }: TrialEndedModalLayoutProps) => (
-    <ModalTwo size="small" className="p-3" {...rest}>
-        <ModalTwoHeader title={title} titleClassName="text-center mx-auto" hasClose={false} />
-        <ModalTwoContent className="flex flex-column items-center">
+    <Modal size="small" className="p-3" {...rest}>
+        <ModalHeader title={title} titleClassName="text-center mx-auto" hasClose={false} />
+        <ModalContent className="flex flex-column items-center">
             <img src={illustrationSrc} alt="" />
             {children}
-        </ModalTwoContent>
-        <ModalTwoFooter>{footer}</ModalTwoFooter>
-    </ModalTwo>
+        </ModalContent>
+        <ModalFooter>{footer}</ModalFooter>
+    </Modal>
 );
 
 interface PaymentfulTrialEndedModalProps extends ModalStateProps {

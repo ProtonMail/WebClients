@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 type Props = {
     onSubmit: (password?: string) => void;
@@ -27,7 +27,7 @@ export const ExportModal: FC<Props> = ({ onSubmit, onClose, title, unsafeCTA }) 
     const valid = isValidPassword(password, passwordConfirmation);
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onClose={onClose}
             onReset={onClose}
@@ -35,8 +35,8 @@ export const ExportModal: FC<Props> = ({ onSubmit, onClose, title, unsafeCTA }) 
             open
             size="small"
         >
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent className="my-2 flex gap-2">
+            <ModalHeader title={title} />
+            <ModalContent className="my-2 flex gap-2">
                 <InputField
                     as={PasswordInputTwo}
                     autoFocus
@@ -54,8 +54,8 @@ export const ExportModal: FC<Props> = ({ onSubmit, onClose, title, unsafeCTA }) 
                     required
                     value={passwordConfirmation}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column items-stretch text-center gap-1">
+            </ModalContent>
+            <ModalFooter className="flex flex-column items-stretch text-center gap-1">
                 <Button className="cta-button" type="submit" color="norm" disabled={!valid}>
                     {c('Action').t`Use this password`}
                 </Button>
@@ -64,7 +64,7 @@ export const ExportModal: FC<Props> = ({ onSubmit, onClose, title, unsafeCTA }) 
                         {unsafeCTA}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

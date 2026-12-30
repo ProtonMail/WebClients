@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcBrandProtonDriveFilled } from '@proton/icons/icons/IcBrandProtonDriveFilled';
 import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
@@ -133,12 +133,12 @@ const SaveArtifactToDriveModal = ({ artifact, format, ...modalProps }: SaveArtif
     ]);
 
     return (
-        <ModalTwo {...modalProps} size="large" className="save-artifact-to-drive-modal">
-            <ModalTwoHeader
+        <Modal {...modalProps} size="large" className="save-artifact-to-drive-modal">
+            <ModalHeader
                 title={c('collider_2025:Title').t`Save to ${DRIVE_SHORT_APP_NAME}`}
                 closeButtonProps={{ size: ButtonLikeSizeEnum.Tiny, disabled: isSaving }}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {!isInitialized ? (
                     <div className="flex items-center justify-center p-8">
                         <IcBrandProtonDriveFilled className="mr-2" />
@@ -183,8 +183,8 @@ const SaveArtifactToDriveModal = ({ artifact, format, ...modalProps }: SaveArtif
                         )}
                     </div>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose} color="weak" disabled={isSaving}>
                     {c('collider_2025:Button').t`Cancel`}
                 </Button>
@@ -198,8 +198,8 @@ const SaveArtifactToDriveModal = ({ artifact, format, ...modalProps }: SaveArtif
                 >
                     <span>{c('collider_2025:Button').t`Save here`}</span>
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

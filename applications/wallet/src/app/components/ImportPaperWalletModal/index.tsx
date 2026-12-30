@@ -9,12 +9,9 @@ import { WasmAccountSweeper, type WasmApiWalletAccount, type WasmBitcoinUnit, ty
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
+import { useModalState, type ModalStateProps, useModalStateWithData } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import useModalState, {
-    type ModalStateProps,
-    useModalStateWithData,
-} from '@proton/components/components/modalTwo/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcQrCode } from '@proton/icons/icons/IcQrCode';

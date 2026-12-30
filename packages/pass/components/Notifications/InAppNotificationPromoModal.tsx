@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
 
 import type { InAppNotification } from '../../types/data/notification';
 import { intoColorHex } from '../../utils/dom/colors';

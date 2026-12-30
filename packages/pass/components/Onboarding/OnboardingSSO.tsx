@@ -3,9 +3,9 @@ import { type FC, useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useLockSetup } from '../../hooks/auth/useLockSetup';
 import { LockMode } from '../../lib/auth/lock/types';
@@ -30,27 +30,23 @@ export const OnboardingSSO: FC<WithSpotlightRenderProps> = ({ close }) => {
         online &&
         lockModeIsNotPreferred && (
             <PassModal open size="medium" className="pass-onboarding-modal">
-                <ModalTwoHeader
-                    title={c('Title').t`Change your lock method`}
-                    className="justify-start"
-                    hasClose={false}
-                />
+                <ModalHeader title={c('Title').t`Change your lock method`} className="justify-start" hasClose={false} />
 
-                <ModalTwoContent>
+                <ModalContent>
                     <div className="flex items-center gap-6 w-full">
                         <div className="pass-onboarding-modal--lock">
                             <p className="text-bold mt-0">{c('Label').t`Unlock with:`}</p>
                             <OnboardingLockSetup />
                         </div>
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter className="mt-0">
+                </ModalContent>
+                <ModalFooter className="mt-0">
                     <div className="flex justify-end w-full">
                         <Button pill shape="solid" onClick={close} disabled={!online}>
                             {c('Action').t`Accept`}
                         </Button>
                     </div>
-                </ModalTwoFooter>
+                </ModalFooter>
             </PassModal>
         )
     );

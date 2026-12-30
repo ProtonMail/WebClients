@@ -1,4 +1,4 @@
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { Gateway } from '../../../types/Gateway';
 import { useGatewaysChartViewContext } from './GatewaysChartViewContext';

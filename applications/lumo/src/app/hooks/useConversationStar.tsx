@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import { useIsGuest } from '../providers/IsGuestProvider';
 import { useLumoDispatch } from '../redux/hooks';

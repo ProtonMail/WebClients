@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 
 import { Button, Input, Modal } from '../../atoms';
 

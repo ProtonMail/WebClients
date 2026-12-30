@@ -7,11 +7,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { omit } from '@proton/shared/lib/helpers/object';
 
 import { UpsellRef } from '../../constants';
@@ -81,14 +81,14 @@ export const ImportVaultsPickerModal: FC<ImportVaultsPickerProps> = ({
     const hasSelectedVault = form.values.vaults.some((vault) => vault.selected);
 
     return (
-        <ModalTwo open onClose={onClose} onReset={onReset} size={'medium'} className="mt-10">
-            <ModalTwoHeader
+        <Modal open onClose={onClose} onReset={onReset} size={'medium'} className="mt-10">
+            <ModalHeader
                 title={
                     // translator: this is generic title of the modal where user can select 1 or more vaults to do the import (the number is not determined and title is not changeable)
                     c('Title').t`Import to vault(s)`
                 }
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID}>
                         <Card rounded className="mb-4 text-sm border-weak">
@@ -155,15 +155,15 @@ export const ImportVaultsPickerModal: FC<ImportVaultsPickerProps> = ({
                         })}
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" shape="outline" onClick={onClose} color="danger" pill>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" color="norm" form={FORM_ID} pill disabled={disabled || !hasSelectedVault}>
                     {c('Action').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

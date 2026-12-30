@@ -4,11 +4,11 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { sendSecurityCenterReport } from '@proton/components/components/drawer/views/SecurityCenter/securityCenterTelemetry';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import { TelemetrySecurityCenterEvents } from '@proton/shared/lib/api/telemetry';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { PASS_WEB_APP_URL } from '@proton/shared/lib/pass/constants';
@@ -38,21 +38,21 @@ const TryProtonPass = ({ modalProps }: Props) => {
     };
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoContent>
+        <Modal {...modalProps}>
+            <ModalContent>
                 <div className="text-center pb-2 pt-4">
                     <img src={aliasSampleSvg} alt="" className="w-full mb-4" />
                     <h1 className="h2 text-bold">{c('Security Center').t`Try ${PASS_APP_NAME}`}</h1>
                     <p className="m-0 mt-2 color-weak">{c('Security Center')
                         .t`Generate aliases on the fly, and easily manage your aliases and passwords.`}</p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="weak" onClick={onDismiss}>{c('Action').t`Not now`}</Button>
                 <ButtonLike as={Href} color="norm" href={PASS_WEB_APP_URL} onClick={onVisit}>{c('Security Center')
                     .t`Open ${PASS_APP_NAME}`}</ButtonLike>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

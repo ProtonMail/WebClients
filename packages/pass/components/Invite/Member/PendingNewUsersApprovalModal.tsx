@@ -4,10 +4,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
 import { AccessTarget } from '../../../lib/access/types';
@@ -63,7 +63,7 @@ export const PendingNewUsersApprovalModal: FC = () => {
         online &&
         open && (
             <PassModal size="medium" onClose={onClose} enableCloseWhenClickOutside open>
-                <ModalTwoHeader
+                <ModalHeader
                     className="text-break-all mb-2"
                     closeButtonProps={{
                         pill: true,
@@ -77,7 +77,7 @@ export const PendingNewUsersApprovalModal: FC = () => {
                         vaultsWithInvitesReady.length
                     )}
                 />
-                <ModalTwoContent className="flex flex-column items-center">
+                <ModalContent className="flex flex-column items-center">
                     {vaultsWithInvitesReady.flatMap((vault, index) => (
                         <Fragment key={vault.shareId}>
                             {index > 0 && <hr className="my-3" />}
@@ -88,9 +88,9 @@ export const PendingNewUsersApprovalModal: FC = () => {
                             />
                         </Fragment>
                     ))}
-                </ModalTwoContent>
+                </ModalContent>
 
-                <ModalTwoFooter className="flex flex-column items-stretch text-center">
+                <ModalFooter className="flex flex-column items-stretch text-center">
                     {showConfirmAllButton && (
                         <Button
                             pill
@@ -104,7 +104,7 @@ export const PendingNewUsersApprovalModal: FC = () => {
                             {c('Action').t`Confirm all`}
                         </Button>
                     )}
-                </ModalTwoFooter>
+                </ModalFooter>
             </PassModal>
         )
     );

@@ -6,7 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { Gateway, GatewayDto } from '../../../../types/Gateway';
 import { GatewayCountrySelection } from '../../GatewayCountrySelection';

@@ -5,12 +5,12 @@ import { c, msgid } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { IcExclamationTriangleFilled } from '@proton/icons/icons/IcExclamationTriangleFilled';
 import { type CountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
 import type { Either } from '@proton/shared/lib/interfaces/either';
@@ -79,9 +79,9 @@ export const RemoveGatewayConfirmationModal = ({ onSubmit, gateway, countryOptio
     const groupedServers = groupServers(gateway);
 
     return (
-        <ModalTwo as={Form} size="small" onSubmit={handleSubmit} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Delete ${name}?`} />
-            <ModalTwoContent>
+        <Modal as={Form} size="small" onSubmit={handleSubmit} {...rest}>
+            <ModalHeader title={c('Title').t`Delete ${name}?`} />
+            <ModalContent>
                 <div className="flex flex-column flex-nowrap gap-6">
                     <div className="flex flex-column flex-nowrap gap-3">
                         {[...groupedServers].map(([exitCountry, number]) => (
@@ -109,15 +109,15 @@ export const RemoveGatewayConfirmationModal = ({ onSubmit, gateway, countryOptio
                         </span>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="weak" onClick={rest.onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="danger" type="submit" loading={isSubmitting}>
                     {c('Action').t`Delete gateway`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

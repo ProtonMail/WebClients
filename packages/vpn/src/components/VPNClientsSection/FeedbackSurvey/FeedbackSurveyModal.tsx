@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { type MaybeFreeSubscription, getPlan } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { telemetry } from '@proton/shared/lib/telemetry';
@@ -89,9 +89,9 @@ export const FeedbackSurveyModal = ({ subscription, ...props }: Props) => {
     };
 
     return (
-        <ModalTwo {...props} onClose={handleCloseModalWithNoSubmit} size="large">
-            <ModalTwoHeader title={c('Title').t`How did you find out about us?`} />
-            <ModalTwoContent>
+        <Modal {...props} onClose={handleCloseModalWithNoSubmit} size="large">
+            <ModalHeader title={c('Title').t`How did you find out about us?`} />
+            <ModalContent>
                 <div className="flex flex-column gap-3">
                     <RadioElements
                         onChangeRadio={setUserChoice}
@@ -112,13 +112,13 @@ export const FeedbackSurveyModal = ({ subscription, ...props }: Props) => {
                         value={supplementaryInputs.Other || ''}
                     />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleCloseModalWithNoSubmit}>{c('Info').t`Cancel`}</Button>
                 <Button disabled={isSubmitDisabled()} size="medium" color="norm" shape="solid" onClick={submitFeedback}>
                     {c('Info').t`Submit`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

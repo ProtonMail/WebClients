@@ -5,12 +5,12 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
 import InAppPurchaseModal from '@proton/components/containers/payments/subscription/InAppPurchaseModal';
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
@@ -187,7 +187,7 @@ const SubscriptionModal = ({
                 const isPlanSelection = step === SUBSCRIPTION_STEPS.PLAN_SELECTION;
 
                 const modal = (
-                    <ModalTwo
+                    <Modal
                         blurBackdrop
                         className={clsx([
                             subscriptionModalClassName,
@@ -203,10 +203,10 @@ const SubscriptionModal = ({
                         size={isUpgradeOrThanks ? 'xsmall' : 'large'}
                         onSubmit={onSubmit}
                     >
-                        {isUpgradeOrThanks ? null : <ModalTwoHeader title={title} hasClose={hasClose} />}
-                        {isUpgradeOrThanks ? content : <ModalTwoContent>{content}</ModalTwoContent>}
-                        {footer && <ModalTwoFooter>{footer}</ModalTwoFooter>}
-                    </ModalTwo>
+                        {isUpgradeOrThanks ? null : <ModalHeader title={title} hasClose={hasClose} />}
+                        {isUpgradeOrThanks ? content : <ModalContent>{content}</ModalContent>}
+                        {footer && <ModalFooter>{footer}</ModalFooter>}
+                    </Modal>
                 );
 
                 if (isOverridablableStep(step)) {

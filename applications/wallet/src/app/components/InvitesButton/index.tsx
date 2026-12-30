@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import type { WasmApiWalletAccount } from '@proton/andromeda';
-import useModalState, { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalState, useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { useWalletDispatch } from '@proton/wallet/store/hooks/app';
 import { useRemainingInvites } from '@proton/wallet/store/hooks/useRemainingInvites';
 import { decrementAvailableInvites } from '@proton/wallet/store/slices';

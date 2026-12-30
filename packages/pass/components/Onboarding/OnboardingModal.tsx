@@ -3,12 +3,12 @@ import { type FC, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Step } from '@proton/atoms/Stepper/Step';
 import { Stepper } from '@proton/atoms/Stepper/Stepper';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
@@ -73,7 +73,7 @@ export const OnboardingModal: FC<ModalProps> = ({ size = 'xlarge', ...props }) =
                 currentStep.withHeader && 'pass-onboarding-modal-header-background'
             )}
         >
-            <ModalTwoHeader
+            <ModalHeader
                 actions={backButton}
                 closeButtonProps={{ pill: true, icon: true }}
                 className="flex-column"
@@ -97,7 +97,7 @@ export const OnboardingModal: FC<ModalProps> = ({ size = 'xlarge', ...props }) =
                 </Stepper>
             )}
 
-            <ModalTwoContent>
+            <ModalContent>
                 <div className="pass-onboarding-modal--content flex flex-nowrap items-start md:items-center text-left w-full flex-column md:flex-row gap-2 md:gap-6">
                     <div className="md:flex-1 w-full md:w-auto">
                         {currentStep.group && (
@@ -115,8 +115,8 @@ export const OnboardingModal: FC<ModalProps> = ({ size = 'xlarge', ...props }) =
                         <Component />
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="mt-0">
+            </ModalContent>
+            <ModalFooter className="mt-0">
                 <div className="flex justify-end w-full pt-2">
                     {steps.length > 1 && (
                         <Button
@@ -140,7 +140,7 @@ export const OnboardingModal: FC<ModalProps> = ({ size = 'xlarge', ...props }) =
                         {currentStep.actionText ?? c('Action').t`Continue`}
                     </Button>
                 </div>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

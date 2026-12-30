@@ -14,12 +14,12 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Modal, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import { TwoFactorAuth } from '@proton/components/containers/password/TwoFactorAuth';
 import { getReAuthTwoFactorTypes } from '@proton/components/containers/password/getReAuthTwoFactorTypes';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
@@ -90,7 +90,7 @@ export const PasswordVerification = (props: Props) => {
     const { validator, onFormSubmit } = useFormErrors();
     const [submitting, withSubmitting] = useLoading();
 
-    const [twoFactorPromptModal, showTwoFactorPromptModal] = useModalTwoPromise<State, TwoFactorCredentials>();
+    const [twoFactorPromptModal, showTwoFactorPromptModal] = useModalPromise<State, TwoFactorCredentials>();
 
     const { APP_NAME } = useConfig();
 

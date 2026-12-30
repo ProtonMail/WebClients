@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import AuthenticatedBugModal from '@proton/components/containers/support/AuthenticatedBugModal';
 import { APPS } from '@proton/shared/lib/constants';
 

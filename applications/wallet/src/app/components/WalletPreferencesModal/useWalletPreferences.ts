@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import type { WasmBitcoinUnit } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import { useWalletApiClients } from '@proton/wallet/contexts/ExtendedApiContext';
 import { useWalletDispatch } from '@proton/wallet/store/hooks/app';

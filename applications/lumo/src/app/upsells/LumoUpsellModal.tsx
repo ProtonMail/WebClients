@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Price from '@proton/components/components/price/Price';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import type { Currency } from '@proton/payments/core/interface';
@@ -124,12 +124,12 @@ const LumoUpsellModal = ({ modalProps, plusPlan, businessPlan, onUpgrade, loadin
                 document.body
             )}
 
-            <ModalTwo
+            <Modal
                 className={clsx('modal-two--upsell-lumoplus', isSmallScreen && 'modal-two--upsell-lumoplus--small')}
                 enableCloseWhenClickOutside
                 {...modalProps}
             >
-                <ModalTwoContent unstyled>
+                <ModalContent unstyled>
                     <div
                         className={clsx(
                             'lumo-upsell-modal gap-6 p-6 pb-8',
@@ -249,8 +249,8 @@ const LumoUpsellModal = ({ modalProps, plusPlan, businessPlan, onUpgrade, loadin
 
                         {isSmallScreen && <div className="lumo-upsell-cta pt-1">{ctaContent}</div>}
                     </div>
-                </ModalTwoContent>
-            </ModalTwo>
+                </ModalContent>
+            </Modal>
         </>
     );
 };

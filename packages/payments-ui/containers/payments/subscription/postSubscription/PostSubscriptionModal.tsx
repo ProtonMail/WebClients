@@ -1,6 +1,6 @@
 import { featureTourActions } from '@proton/account/featuresTour';
 import { remindMeLaterAboutFeatureTourAction } from '@proton/account/featuresTour/actions';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { PostSubscriptionFlowName } from '@proton/components/containers/payments/subscription/postSubscription/interface';
 import { usePostSubscriptionTourTelemetry } from '@proton/components/hooks/mail/usePostSubscriptionTourTelemetry';
 import type { SubscriptionOverridableStep } from '@proton/payments-hooks/subscription/subscriptionModalTypes';

@@ -8,14 +8,14 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 
@@ -152,8 +152,8 @@ export const ScheduledTaskEditorModal = ({
 
     return (
         <>
-            <ModalTwo className="scheduled-task-editor-modal" size="large" {...modalProps} onClose={handleRequestClose}>
-                <ModalTwoHeader
+            <Modal className="scheduled-task-editor-modal" size="large" {...modalProps} onClose={handleRequestClose}>
+                <ModalHeader
                     title={
                         mode === 'create'
                             ? // translator: Title for the modal to create a new scheduled task.
@@ -163,7 +163,7 @@ export const ScheduledTaskEditorModal = ({
                     }
                     titleClassName="scheduled-task-editor-modal__title"
                 />
-                <ModalTwoContent className="m-6 mb-7">
+                <ModalContent className="m-6 mb-7">
                     <div className="flex flex-column flex-nowrap gap-6">
                         {/* Name input field */}
                         <InputField
@@ -305,8 +305,8 @@ export const ScheduledTaskEditorModal = ({
                         </Checkbox>
                         {values.notifyOnComplete && <NativeNotificationPermissionBanner />}
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter
+                </ModalContent>
+                <ModalFooter
                     className={clsx(
                         'scheduled-task-editor-modal__footer flex flex-nowrap gap-3 m-0 px-6 py-4 border-top',
                         mode === 'edit' ? 'justify-space-between' : 'justify-end'
@@ -340,8 +340,8 @@ export const ScheduledTaskEditorModal = ({
                                   c('collider_2025:Button').t`Create task`}
                         </Button>
                     </div>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
 
             {discardEditsPrompt.render && (
                 <DiscardScheduledTaskEditsPrompt {...discardEditsPrompt.modalProps} onConfirm={closeModal} />

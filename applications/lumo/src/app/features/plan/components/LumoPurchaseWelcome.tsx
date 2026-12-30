@@ -3,10 +3,10 @@ import { useContext } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Modal, { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalContent from '@proton/components/components/modalTwo/ModalContent';
-import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeaderCloseButton } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { getLumoPlanDetails } from '@proton/lumo-plans/components/utils';
 import { getLumoTierAllFeatures } from '@proton/payments-hooks/features/lumo';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';

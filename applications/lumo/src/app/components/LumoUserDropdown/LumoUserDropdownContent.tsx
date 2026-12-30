@@ -6,7 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import AccountSessionsSwitcher from '@proton/components/containers/heading/AccountSessionsSwitcher';
 import { UserDropdownContext } from '@proton/components/containers/heading/UserDropdownContext';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';

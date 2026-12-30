@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { isModalOpen } from '@proton/shared/lib/busy/busy';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { wait } from '@proton/shared/lib/helpers/promise';
@@ -70,7 +70,7 @@ export const NativeAutofillDiscoveryModal: FC = () => {
 
     return (
         <PassModal className="overflow-auto" size="small" open onClose={() => dismiss('closed')}>
-            <ModalTwoHeader
+            <ModalHeader
                 title={c('Title').t`Autofill your apps with ${PASS_APP_NAME}`}
                 titleClassName="text-center"
                 subline={
@@ -88,14 +88,14 @@ export const NativeAutofillDiscoveryModal: FC = () => {
                 }
             />
 
-            <ModalTwoFooter className="flex flex-column items-stretch text-center gap-1">
+            <ModalFooter className="flex flex-column items-stretch text-center gap-1">
                 <Button color="norm" shape="solid" size="large" fullWidth onClick={onEnable} pill>
                     {c('Action').t`Enable native macOS autofill`}
                 </Button>
                 <Button color="weak" shape="solid" size="large" onClick={() => dismiss('not_now')} pill>
                     {c('Action').t`Not now`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

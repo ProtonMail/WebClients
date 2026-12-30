@@ -3,11 +3,11 @@ import { Fragment, useMemo } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { Memory } from '../../../redux/slices/lumoUserSettings';
 import type { DiffSegment, MemoryChange } from '../../../util/memoryDiff';
@@ -128,9 +128,9 @@ export const MemoryOptimizePreviewModal = ({
     }, [current, optimized]);
 
     return (
-        <ModalTwo {...modalProps} onClose={onDiscard} size="large">
-            <ModalTwoHeader title={c('collider_2025: Title').t`Review optimized memories`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} onClose={onDiscard} size="large">
+            <ModalHeader title={c('collider_2025: Title').t`Review optimized memories`} />
+            <ModalContent>
                 <p className="mt-0 mb-2 lumo-body-small lumo-color-glyph-mid">
                     {c('collider_2025: Description')
                         .t`Nothing has changed yet. Review the proposed changes below, then apply them or keep your current memories. Memories you wrote yourself are never changed.`}
@@ -158,13 +158,13 @@ export const MemoryOptimizePreviewModal = ({
                         )}
                     </p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onDiscard}>{c('collider_2025: Action').t`Keep current memories`}</Button>
                 <Button color="norm" onClick={onApply}>
                     {c('collider_2025: Action').t`Apply changes`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

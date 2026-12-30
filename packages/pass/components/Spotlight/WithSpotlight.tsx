@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { useEffect, useMemo } from 'react';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import noop from '@proton/utils/noop';
 
 import type { SpotlightMessage } from '../../types/worker/spotlight';

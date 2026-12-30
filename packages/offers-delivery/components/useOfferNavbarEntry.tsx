@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcBoltFilled } from '@proton/icons/icons/IcBoltFilled';
 import { UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 

@@ -4,11 +4,11 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { ExcelSheetInfo } from '../../services/files/excelSheets';
 import { useNativeComposerVisibilityApi } from './hooks/useNativeComposerVisibilityApi';
@@ -58,9 +58,9 @@ const ExcelSheetSelectionModal = ({
     };
 
     return (
-        <ModalTwo size="medium" {...modalProps} onClose={onCancel}>
-            <ModalTwoHeader title={c('collider_2025: Header').t`Choose sheets to add`} />
-            <ModalTwoContent>
+        <Modal size="medium" {...modalProps} onClose={onCancel}>
+            <ModalHeader title={c('collider_2025: Header').t`Choose sheets to add`} />
+            <ModalContent>
                 <p className="m-0 mb-3 lumo-color-glyph-mid">
                     {c('collider_2025: Info')
                         .t`"${fileName}" has multiple sheets. Select the sheets to include in the conversation context.`}
@@ -95,8 +95,8 @@ const ExcelSheetSelectionModal = ({
                         );
                     })}
                 </ul>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onCancel} className="mr-2">
                     {c('collider_2025: Action').t`Cancel`}
                 </Button>
@@ -111,8 +111,8 @@ const ExcelSheetSelectionModal = ({
                         selectedCount
                     )}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 

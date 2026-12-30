@@ -18,8 +18,8 @@ vi.mock('@proton/account/userPermissions/hooks', () => ({ useUserPermissions: ()
 vi.mock('@proton/account/userSettings/hooks', () => ({ useUserSettings: () => [{ Locale: 'en_US' }, false] }));
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification: vi.fn() }) }));
-vi.mock('@proton/components/components/modalTwo/useModalTwo', () => ({
-    useModalTwoStatic: () => [null, mocks.showCreateModal],
+vi.mock('@proton/atoms/Modal/useModal', () => ({
+    useModalStatic: () => [null, mocks.showCreateModal],
 }));
 vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModalRaw: () => vi.fn(),

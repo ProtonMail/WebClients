@@ -3,10 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useProfileGeneration } from '../../../../hooks/useAlwaysOnProfileGeneration';
 import type { AlwaysOnPolicy } from '../../../../types/AlwaysOn';
@@ -61,9 +61,9 @@ export const ConfigureProfileModal = ({ onConfigured, ...props }: Props) => {
     const isAnimating = height !== undefined;
 
     return (
-        <ModalTwo {...props} size="large" onExit={handleExit}>
-            <ModalTwoHeader title={c('Title').t`Configure Always-on VPN device profile`} />
-            <ModalTwoContent>
+        <Modal {...props} size="large" onExit={handleExit}>
+            <ModalHeader title={c('Title').t`Configure Always-on VPN device profile`} />
+            <ModalContent>
                 <div
                     style={{ height, transition: HEIGHT_TRANSITION, overflow: isAnimating ? 'hidden' : undefined }}
                     onTransitionEnd={(event) => {
@@ -88,8 +88,8 @@ export const ConfigureProfileModal = ({ onConfigured, ...props }: Props) => {
                         )}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {isInstructions ? (
                     <Button color="norm" shape="solid" className="ml-auto" onClick={props.onClose}>
                         {c('Action').t`Done`}
@@ -104,7 +104,7 @@ export const ConfigureProfileModal = ({ onConfigured, ...props }: Props) => {
                         </Button>
                     </>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

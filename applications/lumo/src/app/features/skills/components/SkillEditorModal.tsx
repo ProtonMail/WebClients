@@ -7,13 +7,13 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
@@ -597,10 +597,10 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
 
     const describeStep = (
         <>
-            <ModalTwoContent>
+            <ModalContent>
                 <SkillLumoBrief value={brief} onValue={setBrief} onSubmit={() => handleGenerate(true)} />
-            </ModalTwoContent>
-            <ModalTwoFooter className="items-center">
+            </ModalContent>
+            <ModalFooter className="items-center">
                 <Button shape="ghost" onClick={() => setStep('edit')}>
                     {c('collider_2025:Action').t`Skip and write it myself`}
                 </Button>
@@ -610,13 +610,13 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
                         {c('collider_2025:Action').t`Draft with ${LUMO_SHORT_APP_NAME}`}
                     </span>
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 
     const editStep = (
         <>
-            <ModalTwoContent className="flex flex-column flex-nowrap gap-3">
+            <ModalContent className="flex flex-column flex-nowrap gap-3">
                 <InputField
                     dir="auto"
                     label={
@@ -737,8 +737,8 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
                         )}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="items-center">
+            </ModalContent>
+            <ModalFooter className="items-center">
                 <div className="flex flex-nowrap items-center gap-2 min-w-0">
                     {!existing && (
                         <span className="shrink-0 px-2 py-0.5 border radius-8 lumo-label-small lumo-color-glyph-mid">
@@ -761,16 +761,16 @@ export const SkillEditorModal = ({ skillId, onSaved, ...modalProps }: SkillEdito
                         {existing ? c('collider_2025:Action').t`Save` : c('collider_2025:Action').t`Create`}
                     </Button>
                 </div>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 
     return (
         <>
-            <ModalTwo {...modalProps} size="xlarge">
-                <ModalTwoHeader title={modalTitle} />
+            <Modal {...modalProps} size="xlarge">
+                <ModalHeader title={modalTitle} />
                 {step === 'describe' ? describeStep : editStep}
-            </ModalTwo>
+            </Modal>
             {deletePrompt.render && pendingRemoval && (
                 <DeleteSkillFilePrompt
                     {...deletePrompt.modalProps}

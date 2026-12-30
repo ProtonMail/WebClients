@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcFilingCabinet } from '@proton/icons/icons/IcFilingCabinet';
 
