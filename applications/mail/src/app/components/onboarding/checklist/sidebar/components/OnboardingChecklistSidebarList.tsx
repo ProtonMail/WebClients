@@ -1,11 +1,5 @@
 import React from 'react';
 
-import {
-    CheckListClaimProtonAddress,
-    CheckListMobileStores,
-    CheckListProtectInbox,
-    CheckListReviewImports,
-} from '@proton/components/components/checklist/CheckList';
 import { ChecklistKey } from '@proton/shared/lib/interfaces/Checklist';
 import clsx from '@proton/utils/clsx';
 
@@ -13,6 +7,12 @@ import { useGetStartedChecklist } from '../../../../../containers/onboardingChec
 import { CHECKLIST_ACTIONS, CHECKLIST_STEPS } from '../../../../../telemetry/checklistEvents';
 import { useChecklistTracking } from '../../../../../telemetry/useChecklistTracking';
 import { useOnboardingChecklistModalsContext } from '../../OnboardingChecklistModalsProvider';
+import {
+    CheckListClaimProtonAddress,
+    CheckListMobileStores,
+    CheckListProtectInbox,
+    CheckListReviewImports,
+} from './CheckList';
 
 const OnboardingChecklistSidebarList = () => {
     const { displayModal } = useOnboardingChecklistModalsContext();

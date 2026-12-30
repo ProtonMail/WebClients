@@ -17,7 +17,7 @@ interface Props {
     'data-testid'?: string;
 }
 
-const CheckListItem = ({ icon, text, onClick, style, done, disabled, 'data-testid': dataTestId }: Props) => {
+export const CheckListItem = ({ icon, text, onClick, style, done, disabled, 'data-testid': dataTestId }: Props) => {
     const [loading, withLoading] = useLoading();
 
     return (
@@ -67,5 +67,3 @@ const CheckListItem = ({ icon, text, onClick, style, done, disabled, 'data-testi
         </button>
     );
 };
-
-export default CheckListItem;

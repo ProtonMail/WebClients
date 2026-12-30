@@ -3,15 +3,15 @@ import type { CSSProperties } from 'react';
 import { c } from 'ttag';
 
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
-import appStoreSmall from '@proton/styles/assets/img/illustrations/checklist-app-store-small.svg';
-import byoeImg from '@proton/styles/assets/img/illustrations/checklist-byoe.svg';
-import gmailForwardSmall from '@proton/styles/assets/img/illustrations/checklist-gmail-forward-small.svg';
-import protectInboxSmall from '@proton/styles/assets/img/illustrations/checklist-protect-inbox-small.svg';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import useSettingsLink from '../link/useSettingsLink';
-import CheckListItem from './CheckListItem';
+import { CheckListItem } from './CheckListItem';
+import appStoreSmall from './illustrations/checklist-app-store-small.svg';
+import byoeImg from './illustrations/checklist-byoe.svg';
+import gmailForwardSmall from './illustrations/checklist-gmail-forward-small.svg';
+import protectInboxSmall from './illustrations/checklist-protect-inbox-small.svg';
 
 interface CheckListItemProps {
     done?: boolean;
