@@ -2,6 +2,7 @@ import { Redirect, Route, Switch, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import PasswordReminderRecoverySettings from '@proton/account-recovery/passwordReminder/PasswordReminderRecoverySettings';
 import { OverviewSection } from '@proton/account-recovery/recovery/OverviewSection';
 import RecoveryPageTelemetry from '@proton/account-recovery/recovery/RecoveryPageTelemetry';
 import EmergencyContacts, {
@@ -24,7 +25,6 @@ import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import type { getAccountAppRoutes } from '../routes';
-import PasswordReminderRecoverySettings from './PasswordReminderRecoverySettings';
 import DeviceBasedRecoverySubpage from './recoverySubpages/DeviceBasedRecoverySubpage';
 import { EmergencyContactSubpage, IncomingEmergencyContactSubpage } from './recoverySubpages/EmergencyContactSubpage';
 import { RecoveryContactSubpage } from './recoverySubpages/RecoveryContactSubpage';
