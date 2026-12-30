@@ -80,7 +80,8 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
 
     const { sendMessage } = useChatMessage();
 
-    const { navigationProps: messageListNavigationProps } = useChatMessageListNavigation<HTMLUListElement>();
+    const { containerRef: messageListRef, navigationProps: messageListNavigationProps } =
+        useChatMessageListNavigation<HTMLUListElement>();
 
     const scrollRef = useRef<HTMLDivElement>(null);
     const wasAtBottomRef = useRef(true);
@@ -129,7 +130,6 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
         }
     };
 
-    // Handle scroll to bottom when chat opens or receiving new updates
     useEffect(() => {
         // Your own messages are never new to you, so they stay out of the pill counts.
         const mainChatMessages = meetingRoomUpdates.filter((item): item is MeetChatMessage => {
@@ -241,6 +241,29 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
             });
     }, [filteredMeetingRoomUpdates]);
 
+    const isFlatList = isSearchOn || !isChatThreadsEnabled;
+    const bottomRowUpdate = isFlatList ? filteredMeetingRoomUpdates.at(-1) : threadView.at(-1)?.root;
+    const bottomRowKey = bottomRowUpdate && getUpdateKey(bottomRowUpdate);
+
+    // A reaction or an opened reply field grows the bottom row without adding an update.
+    useEffect(() => {
+        const scrollContainer = scrollRef.current;
+        const bottomRow = messageListRef.current?.lastElementChild;
+        if (!scrollContainer || !bottomRow) {
+            return;
+        }
+        // A ResizeObserver only reports during its own window's rendering steps, and the chat can render in a
+        // Picture-in-Picture window.
+        const { ResizeObserver } = bottomRow.ownerDocument.defaultView ?? window;
+        const observer = new ResizeObserver(() => {
+            if (wasAtBottomRef.current) {
+                scrollContainer.scrollTop = scrollContainer.scrollHeight;
+            }
+        });
+        observer.observe(bottomRow);
+        return () => observer.disconnect();
+    }, [isChatOpen, bottomRowKey, messageListRef]);
+
     useLayoutEffect(() => {
         if (focusedMessageId) {
             setIsSearchOn(false);
@@ -343,7 +366,7 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
                     className="unstyled m-0 p-0"
                     aria-label={c('Aria').t`Chat messages`}
                 >
-                    {isSearchOn || !isChatThreadsEnabled
+                    {isFlatList
                         ? filteredMeetingRoomUpdates.map((item) => (
                               <li key={getUpdateKey(item)}>{renderUpdate(item)}</li>
                           ))
