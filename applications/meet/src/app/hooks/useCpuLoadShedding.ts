@@ -12,15 +12,17 @@ import {
     selectIsCpuLoadDropActive,
     setCpuLoadDropCount,
 } from '@proton/meet/store/slices/cpuLoadSlice';
+import { selectIsNetworkUplinkDropActive } from '@proton/meet/store/slices/networkLoadSlice';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMediaManagementContext } from '../contexts/MediaManagementProvider/MediaManagementContext';
 import { syncCameraPerformanceMode } from '../utils/cpuLoad/cameraPerformanceMode';
-import type { CpuLoadStepperState } from '../utils/cpuLoad/cpuLoadStepper';
-import { createCpuLoadStepperState, pauseCpuLoad, stepCpuLoad } from '../utils/cpuLoad/cpuLoadStepper';
+import { CPU_LOAD_TIMINGS } from '../utils/cpuLoad/cpuLoadTimings';
 import { createCpuPressureSignal } from '../utils/cpuLoad/cpuPressureSignal';
 import { createLiveKitCpuConstraintSignal } from '../utils/cpuLoad/liveKitCpuConstraintSignal';
+import type { LoadStepperState } from '../utils/loadShedding/loadStepper';
+import { createLoadStepperState, pauseLoadStepper, stepLoad } from '../utils/loadShedding/loadStepper';
 
 export const CPU_LOAD_TICK_MS = 5000;
 
@@ -44,22 +46,25 @@ export const useCpuLoadShedding = () => {
             });
         };
 
+        // Both ask for the same single camera layer, so only one of them may leave it
+        const isUplinkConstrained = () => selectIsNetworkUplinkDropActive(store.getState(), 'publishedHighLayer');
+
         if (!isEnabled) {
             dispatch(resetCpuLoad());
-            syncCamera(false);
+            syncCamera(isUplinkConstrained());
             // A muted, reconnecting or busy camera cannot be republished yet
-            const retryInterval = setInterval(() => syncCamera(false), CPU_LOAD_TICK_MS);
+            const retryInterval = setInterval(() => syncCamera(isUplinkConstrained()), CPU_LOAD_TICK_MS);
             return () => clearInterval(retryInterval);
         }
 
         const { localParticipant } = room;
         const cpuPressure = createCpuPressureSignal();
         const liveKitCpuConstraint = createLiveKitCpuConstraintSignal(localParticipant);
-        let stepper: CpuLoadStepperState | null = null;
+        let stepper: LoadStepperState | null = null;
 
         const tick = () => {
             if (room.state === ConnectionState.Reconnecting || room.state === ConnectionState.SignalReconnecting) {
-                stepper = stepper && pauseCpuLoad(stepper, Date.now());
+                stepper = stepper && pauseLoadStepper(stepper, Date.now());
                 return;
             }
             if (room.state !== ConnectionState.Connected) {
@@ -69,11 +74,12 @@ export const useCpuLoadShedding = () => {
             void liveKitCpuConstraint.refresh();
 
             const now = Date.now();
-            const previous = stepper ?? createCpuLoadStepperState(now, selectCpuLoadDropCount(store.getState()));
-            stepper = stepCpuLoad(previous, {
+            const previous = stepper ?? createLoadStepperState(now, selectCpuLoadDropCount(store.getState()));
+            stepper = stepLoad(previous, {
                 level: liveKitCpuConstraint.isCritical() ? 'critical' : cpuPressure.level(),
                 now,
                 maxDrops: CPU_LOAD_DROPS_IN_APPLY_ORDER.length,
+                timings: CPU_LOAD_TIMINGS,
             });
 
             if (stepper.dropCount !== previous.dropCount) {
@@ -85,7 +91,7 @@ export const useCpuLoadShedding = () => {
                 dispatch(setCpuLoadDropCount(stepper.dropCount));
             }
             // Every tick, so a camera published, unmuted or busy toggling since the last change catches up
-            syncCamera(selectIsCpuLoadDropActive(store.getState(), 'publishedHighLayer'));
+            syncCamera(selectIsCpuLoadDropActive(store.getState(), 'publishedHighLayer') || isUplinkConstrained());
         };
         const interval = setInterval(tick, CPU_LOAD_TICK_MS);
 

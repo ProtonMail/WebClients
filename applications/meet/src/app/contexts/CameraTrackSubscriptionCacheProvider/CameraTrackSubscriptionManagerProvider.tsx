@@ -3,11 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { useRoomContext } from '@livekit/components-react';
 import type { Participant, TrackPublication } from 'livekit-client';
-import { RoomEvent } from 'livekit-client';
+import { RoomEvent, VideoQuality } from 'livekit-client';
 
 import { PAGE_SIZE, SMALL_SCREEN_PAGE_SIZE } from '@proton/meet/constants';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetSelector } from '@proton/meet/store/hooks';
+import {
+    selectIsNetworkDownlinkDropActive,
+    selectIsNetworkDownlinkLossy,
+} from '@proton/meet/store/slices/networkLoadSlice';
 import {
     selectActiveSpeakerSpotlightIdentity,
     selectStageSpeakerIdentities,
@@ -38,6 +42,12 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
     const { disableVideos } = useMeetSelector(selectMeetSettings);
     const participantsWithDisabledVideos = useMeetSelector(selectParticipantsWithDisabledVideos);
     const participantQuality = useParticipantQuality();
+    const spotlightQuality = useMeetSelector((state) =>
+        selectIsNetworkDownlinkDropActive(state, 'spotlightQuality') ? VideoQuality.MEDIUM : VideoQuality.HIGH
+    );
+    // Resubscribing a track that froze on a lossy downlink only adds a keyframe request to the congestion. Only while
+    // the loss lasts: a drop held at milder loss would otherwise leave tiles frozen for other reasons unrecovered.
+    const pauseFrozenTrackResets = useMeetSelector(selectIsNetworkDownlinkLossy);
 
     const isNarrowSpeakerLayout = useIsNarrowSpeakerLayout();
     const activeSpeakerSpotlightIdentity = useMeetSelector(selectActiveSpeakerSpotlightIdentity);
@@ -57,8 +67,21 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
     );
 
     useEffect(() => {
-        manager.setPolicy({ disableVideos, participantsWithDisabledVideos, participantQuality });
-    }, [manager, disableVideos, participantsWithDisabledVideos, participantQuality]);
+        manager.setPolicy({
+            disableVideos,
+            participantsWithDisabledVideos,
+            participantQuality,
+            spotlightQuality,
+            pauseFrozenTrackResets,
+        });
+    }, [
+        manager,
+        disableVideos,
+        participantsWithDisabledVideos,
+        participantQuality,
+        spotlightQuality,
+        pauseFrozenTrackResets,
+    ]);
 
     useEffect(() => {
         manager.setSpotlightParticipantIdentities(spotlightParticipantIdentities);
@@ -69,7 +92,13 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
         manager.destroy();
 
         const newManager = new CameraTrackSubscriptionManager(DEFAULT_CAPACITY, room, reportMeetError);
-        newManager.setPolicy({ disableVideos, participantsWithDisabledVideos, participantQuality });
+        newManager.setPolicy({
+            disableVideos,
+            participantsWithDisabledVideos,
+            participantQuality,
+            spotlightQuality,
+            pauseFrozenTrackResets,
+        });
         newManager.setSpotlightParticipantIdentities(spotlightParticipantIdentities);
         newManager.setupReconcileLoop();
         setManager(newManager);

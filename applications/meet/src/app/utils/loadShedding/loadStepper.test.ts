@@ -1,22 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import type { CpuLoadLevel, CpuLoadStepperState } from './cpuLoadStepper';
-import {
-    DROP_AFTER_MS,
-    FIRST_DROP_AFTER_MS,
-    REVERT_AFTER_MS,
-    createCpuLoadStepperState,
-    pauseCpuLoad,
-    stepCpuLoad,
-} from './cpuLoadStepper';
+import type { LoadLevel, LoadStepperState } from './loadStepper';
+import { createLoadStepperState, pauseLoadStepper, stepLoad } from './loadStepper';
+
+const FIRST_DROP_AFTER_MS = 30_000;
+const DROP_AFTER_MS = 20_000;
+const REVERT_AFTER_MS = 15_000;
+const TIMINGS = { firstDropAfterMs: FIRST_DROP_AFTER_MS, dropAfterMs: DROP_AFTER_MS, revertAfterMs: REVERT_AFTER_MS };
 
 const MAX_DROPS = 3;
 const TICK_MS = 1000;
 
-const tick = (state: CpuLoadStepperState, level: CpuLoadLevel, now: number) =>
-    stepCpuLoad(state, { level, now, maxDrops: MAX_DROPS });
+const tick = (state: LoadStepperState, level: LoadLevel, now: number) =>
+    stepLoad(state, { level, now, maxDrops: MAX_DROPS, timings: TIMINGS });
 
-const run = (state: CpuLoadStepperState, level: CpuLoadLevel, from: number, durationMs: number) => {
+const run = (state: LoadStepperState, level: LoadLevel, from: number, durationMs: number) => {
     let current = state;
     for (let now = from; now <= from + durationMs; now += TICK_MS) {
         current = tick(current, level, now);
@@ -24,21 +22,21 @@ const run = (state: CpuLoadStepperState, level: CpuLoadLevel, from: number, dura
     return current;
 };
 
-describe('stepCpuLoad', () => {
+describe('stepLoad', () => {
     it('should not drop before the critical load lasted long enough', () => {
-        const state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - TICK_MS);
+        const state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - TICK_MS);
 
         expect(state.dropCount).toBe(0);
     });
 
     it('should drop once the critical load is sustained', () => {
-        const state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
+        const state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
 
         expect(state.dropCount).toBe(1);
     });
 
     it('should wait the delay between drops before each further drop', () => {
-        let state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
+        let state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
         state = run(state, 'critical', FIRST_DROP_AFTER_MS + TICK_MS, DROP_AFTER_MS - 2 * TICK_MS);
         expect(state.dropCount).toBe(1);
 
@@ -47,7 +45,7 @@ describe('stepCpuLoad', () => {
     });
 
     it('should wait the first drop delay again once every drop was reverted', () => {
-        let state = run(createCpuLoadStepperState(0, 1), 'relieved', 0, REVERT_AFTER_MS);
+        let state = run(createLoadStepperState(0, 1), 'relieved', 0, REVERT_AFTER_MS);
         expect(state.dropCount).toBe(0);
 
         state = run(state, 'critical', REVERT_AFTER_MS + TICK_MS, FIRST_DROP_AFTER_MS - TICK_MS);
@@ -58,20 +56,20 @@ describe('stepCpuLoad', () => {
     });
 
     it('should stop at the maximum number of drops', () => {
-        const state = run(createCpuLoadStepperState(0), 'critical', 0, 10 * DROP_AFTER_MS);
+        const state = run(createLoadStepperState(0), 'critical', 0, 10 * DROP_AFTER_MS);
 
         expect(state.dropCount).toBe(MAX_DROPS);
     });
 
     it('should never change by more than one drop per step', () => {
-        const state = tick(createCpuLoadStepperState(0), 'critical', 10 * DROP_AFTER_MS);
+        const state = tick(createLoadStepperState(0), 'critical', 10 * DROP_AFTER_MS);
 
         expect(state.dropCount).toBe(0);
         expect(tick(state, 'critical', 100 * DROP_AFTER_MS).dropCount).toBe(1);
     });
 
     it('should not revert during a short dip in the load', () => {
-        let state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
+        let state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS);
         state = run(state, 'relieved', FIRST_DROP_AFTER_MS + TICK_MS, REVERT_AFTER_MS - 2 * TICK_MS);
         state = tick(state, 'critical', FIRST_DROP_AFTER_MS + REVERT_AFTER_MS);
 
@@ -80,7 +78,7 @@ describe('stepCpuLoad', () => {
 
     it('should revert the drops one at a time once the load is relieved', () => {
         const allDroppedAt = FIRST_DROP_AFTER_MS + 2 * DROP_AFTER_MS;
-        let state = run(createCpuLoadStepperState(0), 'critical', 0, allDroppedAt);
+        let state = run(createLoadStepperState(0), 'critical', 0, allDroppedAt);
         expect(state.dropCount).toBe(3);
 
         const relievedFrom = allDroppedAt + TICK_MS;
@@ -95,7 +93,7 @@ describe('stepCpuLoad', () => {
     });
 
     it('should restart the wait when the critical load is interrupted', () => {
-        let state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - 2 * TICK_MS);
+        let state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - 2 * TICK_MS);
         state = tick(state, 'relieved', FIRST_DROP_AFTER_MS - TICK_MS);
         state = run(state, 'critical', FIRST_DROP_AFTER_MS, FIRST_DROP_AFTER_MS - TICK_MS);
         expect(state.dropCount).toBe(0);
@@ -105,7 +103,7 @@ describe('stepCpuLoad', () => {
     });
 
     it('should settle when one drop brings the load from critical to serious', () => {
-        let state = createCpuLoadStepperState(0);
+        let state = createLoadStepperState(0);
         let changes = 0;
         for (let now = TICK_MS; now <= 120_000; now += TICK_MS) {
             const next = tick(state, state.dropCount === 0 ? 'critical' : 'serious', now);
@@ -118,13 +116,13 @@ describe('stepCpuLoad', () => {
     });
 
     it.each([0, 1, MAX_DROPS])('should hold %i drops under a sustained serious load', (dropCount) => {
-        const state = run(createCpuLoadStepperState(0, dropCount), 'serious', 0, 10 * REVERT_AFTER_MS);
+        const state = run(createLoadStepperState(0, dropCount), 'serious', 0, 10 * REVERT_AFTER_MS);
 
         expect(state.dropCount).toBe(dropCount);
     });
 
     it('should restart the drop wait when a serious load interrupts the critical load', () => {
-        let state = run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - 2 * TICK_MS);
+        let state = run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS - 2 * TICK_MS);
         state = tick(state, 'serious', FIRST_DROP_AFTER_MS - TICK_MS);
         state = run(state, 'critical', FIRST_DROP_AFTER_MS, FIRST_DROP_AFTER_MS - TICK_MS);
         expect(state.dropCount).toBe(0);
@@ -134,7 +132,7 @@ describe('stepCpuLoad', () => {
     });
 
     it('should wait the full revert delay of relief after a serious load', () => {
-        let state = run(createCpuLoadStepperState(0, 1), 'relieved', 0, REVERT_AFTER_MS - 2 * TICK_MS);
+        let state = run(createLoadStepperState(0, 1), 'relieved', 0, REVERT_AFTER_MS - 2 * TICK_MS);
         state = tick(state, 'serious', REVERT_AFTER_MS - TICK_MS);
         state = run(state, 'relieved', REVERT_AFTER_MS, REVERT_AFTER_MS - TICK_MS);
         expect(state.dropCount).toBe(1);
@@ -144,7 +142,7 @@ describe('stepCpuLoad', () => {
     });
 
     it('should not revert below zero', () => {
-        const state = run(createCpuLoadStepperState(0), 'relieved', 0, 3 * REVERT_AFTER_MS);
+        const state = run(createLoadStepperState(0), 'relieved', 0, 3 * REVERT_AFTER_MS);
 
         expect(state.dropCount).toBe(0);
     });
@@ -153,22 +151,22 @@ describe('stepCpuLoad', () => {
 const SHORT_RECONNECT_TICKS = 2;
 const LONG_RECONNECT_TICKS = 120;
 
-const reconnect = (state: CpuLoadStepperState, from: number, ticks: number) => {
+const reconnect = (state: LoadStepperState, from: number, ticks: number) => {
     let current = state;
     for (let index = 0; index < ticks; index++) {
-        current = pauseCpuLoad(current, from + index * TICK_MS);
+        current = pauseLoadStepper(current, from + index * TICK_MS);
     }
     return current;
 };
 
-const fullStreakTicks = (level: CpuLoadLevel, dropCount: number) => {
+const fullStreakTicks = (level: LoadLevel, dropCount: number) => {
     if (level !== 'critical') {
         return REVERT_AFTER_MS / TICK_MS + 1;
     }
     return (dropCount === 0 ? FIRST_DROP_AFTER_MS : DROP_AFTER_MS) / TICK_MS + 1;
 };
 
-const ticksUntilNextChange = (state: CpuLoadStepperState, level: CpuLoadLevel, from: number) => {
+const ticksUntilNextChange = (state: LoadStepperState, level: LoadLevel, from: number) => {
     let current = state;
     for (let ticks = 1; ticks <= 60; ticks++) {
         const next = tick(current, level, from + ticks * TICK_MS);
@@ -187,32 +185,29 @@ type StartingState =
     | 'relief streak in progress'
     | 'at max drops';
 
-const startingStates: Record<
-    StartingState,
-    { state: CpuLoadStepperState; endsAt: number; pendingLevel: CpuLoadLevel }
-> = {
+const startingStates: Record<StartingState, { state: LoadStepperState; endsAt: number; pendingLevel: LoadLevel }> = {
     'no drop pending': {
-        state: tick(createCpuLoadStepperState(0), 'serious', 0),
+        state: tick(createLoadStepperState(0), 'serious', 0),
         endsAt: 0,
         pendingLevel: 'critical',
     },
     'critical streak in progress': {
-        state: run(createCpuLoadStepperState(0), 'critical', 0, 6 * TICK_MS),
+        state: run(createLoadStepperState(0), 'critical', 0, 6 * TICK_MS),
         endsAt: 6 * TICK_MS,
         pendingLevel: 'critical',
     },
     'drop just applied': {
-        state: run(createCpuLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS),
+        state: run(createLoadStepperState(0), 'critical', 0, FIRST_DROP_AFTER_MS),
         endsAt: FIRST_DROP_AFTER_MS,
         pendingLevel: 'critical',
     },
     'relief streak in progress': {
-        state: run(createCpuLoadStepperState(0, 1), 'relieved', 0, 6 * TICK_MS),
+        state: run(createLoadStepperState(0, 1), 'relieved', 0, 6 * TICK_MS),
         endsAt: 6 * TICK_MS,
         pendingLevel: 'relieved',
     },
     'at max drops': {
-        state: run(createCpuLoadStepperState(0, MAX_DROPS), 'critical', 0, 6 * TICK_MS),
+        state: run(createLoadStepperState(0, MAX_DROPS), 'critical', 0, 6 * TICK_MS),
         endsAt: 6 * TICK_MS,
         pendingLevel: 'critical',
     },
@@ -229,7 +224,7 @@ type StepperEvent =
 const applyEvent = (
     event: StepperEvent,
     { state, endsAt, pendingLevel }: (typeof startingStates)[StartingState]
-): { state: CpuLoadStepperState; endsAt: number } => {
+): { state: LoadStepperState; endsAt: number } => {
     const from = endsAt + TICK_MS;
     switch (event) {
         case 'critical tick':
@@ -258,7 +253,7 @@ const applyEvent = (
     }
 };
 
-describe('stepCpuLoad transitions', () => {
+describe('stepLoad transitions', () => {
     it.each<[StartingState, StepperEvent, number, 'kept' | 'lost' | '-', number | null]>([
         ['no drop pending', 'critical tick', 0, '-', 30],
         ['no drop pending', 'serious tick', 0, '-', 31],
@@ -310,7 +305,7 @@ describe('stepCpuLoad transitions', () => {
     );
 
     it('should not drop on the first critical tick after a long reconnect', () => {
-        let state = run(createCpuLoadStepperState(0), 'critical', TICK_MS, 2 * TICK_MS);
+        let state = run(createLoadStepperState(0), 'critical', TICK_MS, 2 * TICK_MS);
         state = reconnect(state, 4 * TICK_MS, LONG_RECONNECT_TICKS);
         state = tick(state, 'critical', (4 + LONG_RECONNECT_TICKS) * TICK_MS);
 
@@ -318,10 +313,25 @@ describe('stepCpuLoad transitions', () => {
     });
 
     it('should not revert on the first relieved tick after a long reconnect', () => {
-        let state = run(createCpuLoadStepperState(0, 1), 'relieved', TICK_MS, 2 * TICK_MS);
+        let state = run(createLoadStepperState(0, 1), 'relieved', TICK_MS, 2 * TICK_MS);
         state = reconnect(state, 4 * TICK_MS, LONG_RECONNECT_TICKS);
         state = tick(state, 'relieved', (4 + LONG_RECONNECT_TICKS) * TICK_MS);
 
         expect(state.dropCount).toBe(1);
+    });
+
+    it('should follow the timings it is given', () => {
+        const timings = { firstDropAfterMs: 2000, dropAfterMs: 2000, revertAfterMs: 4000 };
+        const dropped = [0, 1000, 2000].reduce(
+            (state, now) => stepLoad(state, { level: 'critical', now, maxDrops: MAX_DROPS, timings }),
+            createLoadStepperState(0)
+        );
+        expect(dropped.dropCount).toBe(1);
+
+        const reverted = [3000, 5000, 7000].reduce(
+            (state, now) => stepLoad(state, { level: 'relieved', now, maxDrops: MAX_DROPS, timings }),
+            dropped
+        );
+        expect(reverted.dropCount).toBe(0);
     });
 });

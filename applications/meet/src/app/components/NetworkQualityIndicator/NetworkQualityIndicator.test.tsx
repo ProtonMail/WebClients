@@ -8,14 +8,14 @@ vi.mock('@livekit/components-react', () => ({
     useRoomContext: vi.fn(),
 }));
 
-const renderIndicator = (connectionQuality: ConnectionQuality) => {
+const renderIndicator = (connectionQuality: ConnectionQuality, isVideoStalled = false) => {
     vi.mocked(useRoomContext).mockReturnValue({ on: vi.fn(), off: vi.fn() } as unknown as ReturnType<
         typeof useRoomContext
     >);
 
     const participant = { identity: 'participant-1', isLocal: false, connectionQuality } as Participant;
 
-    return render(<NetworkQualityIndicator size={32} participant={participant} />);
+    return render(<NetworkQualityIndicator size={32} participant={participant} isVideoStalled={isVideoStalled} />);
 };
 
 describe('NetworkQualityIndicator', () => {
@@ -45,6 +45,17 @@ describe('NetworkQualityIndicator', () => {
             const { container } = renderIndicator(connectionQuality);
 
             expect(container).toBeEmptyDOMElement();
+        }
+    );
+
+    it.each([ConnectionQuality.Good, ConnectionQuality.Excellent])(
+        'shows one signal bar and the poor connection label when the video stalled with the connection %s',
+        (connectionQuality) => {
+            renderIndicator(connectionQuality, true);
+
+            const indicator = screen.getByText('Poor connection').parentElement;
+
+            expect(indicator).toHaveClass('hide-connection-path-2', 'hide-connection-path-3');
         }
     );
 });

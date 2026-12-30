@@ -6,17 +6,23 @@ import { act, renderHook } from '@testing-library/react';
 import { ConnectionState, Track } from 'livekit-client';
 
 import { cpuLoadReducer } from '@proton/meet/store/slices/cpuLoadSlice';
+import { networkLoadReducer, setNetworkUplinkDropCount } from '@proton/meet/store/slices/networkLoadSlice';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
-import type { CpuLoadLevel } from '../utils/cpuLoad/cpuLoadStepper';
-import { DROP_AFTER_MS, FIRST_DROP_AFTER_MS, REVERT_AFTER_MS } from '../utils/cpuLoad/cpuLoadStepper';
+import { CPU_LOAD_TIMINGS } from '../utils/cpuLoad/cpuLoadTimings';
+import type { LoadLevel } from '../utils/loadShedding/loadStepper';
 import { CPU_LOAD_TICK_MS as TICK_MS, useCpuLoadShedding } from './useCpuLoadShedding';
 
+const {
+    firstDropAfterMs: FIRST_DROP_AFTER_MS,
+    dropAfterMs: DROP_AFTER_MS,
+    revertAfterMs: REVERT_AFTER_MS,
+} = CPU_LOAD_TIMINGS;
 const ALL_DROPS_AFTER_MS = FIRST_DROP_AFTER_MS + 2 * DROP_AFTER_MS;
 
 const mocks = vi.hoisted(() => ({
     isEnabled: true,
-    pressureLevel: 'critical' as CpuLoadLevel,
+    pressureLevel: 'critical' as LoadLevel,
     republishCamera: vi.fn(),
     room: {
         state: 'connected' as ConnectionState,
@@ -54,11 +60,11 @@ vi.mock('../utils/cpuLoad/cpuPressureSignal', () => ({
 }));
 
 const renderCpuLoadShedding = () => {
-    const store = configureStore({ reducer: { ...cpuLoadReducer } });
+    const store = configureStore({ reducer: { ...cpuLoadReducer, ...networkLoadReducer } });
     const wrapper = ({ children }: { children: ReactNode }) =>
         createElement(Provider, { context: ProtonStoreContext, store, children });
     const { rerender } = renderHook(() => useCpuLoadShedding(), { wrapper });
-    return { dropCount: () => store.getState().cpuLoad.dropCount, rerender };
+    return { dropCount: () => store.getState().cpuLoad.dropCount, dispatch: store.dispatch, rerender };
 };
 
 const advance = (durationMs: number) => act(() => vi.advanceTimersByTimeAsync(durationMs));
@@ -232,5 +238,33 @@ describe('useCpuLoadShedding', () => {
         await advance(ALL_DROPS_AFTER_MS);
 
         expect(dropCount()).toBe(0);
+    });
+
+    it('should prioritize the camera performance on a constrained uplink with MeetCpuLoadShedding off', async () => {
+        mocks.isEnabled = false;
+        const camera = publishCamera();
+        const { dispatch } = renderCpuLoadShedding();
+
+        dispatch(setNetworkUplinkDropCount(1));
+        await advance(TICK_MS);
+        expect(camera.prioritizePerformance).toHaveBeenCalledTimes(1);
+
+        dispatch(setNetworkUplinkDropCount(0));
+        await advance(TICK_MS);
+        expect(mocks.republishCamera).toHaveBeenCalledTimes(1);
+    });
+
+    it('should keep the camera prioritized while the uplink stays constrained after the CPU recovers', async () => {
+        const camera = publishCamera();
+        const { dispatch, dropCount } = renderCpuLoadShedding();
+        await advance(ALL_DROPS_AFTER_MS + TICK_MS);
+        dispatch(setNetworkUplinkDropCount(1));
+
+        mocks.pressureLevel = 'relieved';
+        await advance(REVERT_AFTER_MS + TICK_MS);
+
+        expect(dropCount()).toBe(2);
+        expect(camera.prioritizePerformance).toHaveBeenCalledTimes(1);
+        expect(mocks.republishCamera).not.toHaveBeenCalled();
     });
 });

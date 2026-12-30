@@ -11,6 +11,7 @@ import {
     currentMeetingReducer,
     initialState as initialCurrentMeetingState,
 } from '@proton/meet/store/slices/currentMeeting';
+import { networkLoadReducer } from '@proton/meet/store/slices/networkLoadSlice';
 import {
     initialState as initialScreenShareStatusState,
     screenShareStatusReducer,
@@ -26,17 +27,24 @@ vi.mock('@livekit/components-react', () => ({
 interface MockStoreOptions {
     isScreenShare?: boolean;
     cpuLoadDropCount?: number;
+    networkDownlinkDropCount?: number;
 }
 
-const createMockStore = ({ isScreenShare = false, cpuLoadDropCount = 0 }: MockStoreOptions) => {
+const createMockStore = ({
+    isScreenShare = false,
+    cpuLoadDropCount = 0,
+    networkDownlinkDropCount = 0,
+}: MockStoreOptions) => {
     return configureStore({
         reducer: {
             ...cpuLoadReducer,
+            ...networkLoadReducer,
             ...currentMeetingReducer,
             ...screenShareStatusReducer,
         },
         preloadedState: {
             cpuLoad: { dropCount: cpuLoadDropCount },
+            networkLoad: { downlinkDropCount: networkDownlinkDropCount, uplinkDropCount: 0, isDownlinkLossy: false },
             currentMeeting: { ...initialCurrentMeetingState },
             screenShareStatus: {
                 ...initialScreenShareStatusState,
@@ -128,4 +136,38 @@ describe('useParticipantQuality', () => {
             expect(result.current).toBe(VideoQuality[expected]);
         }
     );
+
+    it.each`
+        participants | dropCount | expected
+        ${3}         | ${1}      | ${'MEDIUM'}
+        ${4}         | ${1}      | ${'LOW'}
+        ${3}         | ${2}      | ${'LOW'}
+    `(
+        'should return $expected quality for $participants participants with $dropCount downlink drops',
+        ({
+            participants,
+            dropCount,
+            expected,
+        }: {
+            participants: number;
+            dropCount: number;
+            expected: 'MEDIUM' | 'LOW';
+        }) => {
+            (useParticipants as Mock).mockReturnValue(Array(participants).fill({}));
+            const { result } = renderHook(() => useParticipantQuality(), {
+                wrapper: createWrapper({ networkDownlinkDropCount: dropCount }),
+            });
+
+            expect(result.current).toBe(VideoQuality[expected]);
+        }
+    );
+
+    it('should not stack the CPU and network reductions', () => {
+        (useParticipants as Mock).mockReturnValue(Array(3).fill({}));
+        const { result } = renderHook(() => useParticipantQuality(), {
+            wrapper: createWrapper({ cpuLoadDropCount: 1, networkDownlinkDropCount: 1 }),
+        });
+
+        expect(result.current).toBe(VideoQuality.MEDIUM);
+    });
 });

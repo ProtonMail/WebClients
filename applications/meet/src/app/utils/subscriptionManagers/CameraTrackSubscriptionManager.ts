@@ -58,6 +58,8 @@ export class CameraTrackSubscriptionManager {
     private disableVideos = false;
     private participantsWithDisabledVideos: string[] = [];
     private participantQuality: VideoQuality | undefined;
+    private spotlightQuality: VideoQuality = VideoQuality.HIGH;
+    private pauseFrozenTrackResets = false;
     private spotlightParticipantIdentities = new Set<string>();
     private videosPaused = false;
     private trackSidsFailingToUpdate = new Set<string>();
@@ -88,14 +90,20 @@ export class CameraTrackSubscriptionManager {
         disableVideos,
         participantsWithDisabledVideos,
         participantQuality,
+        spotlightQuality,
+        pauseFrozenTrackResets,
     }: {
         disableVideos: boolean;
         participantsWithDisabledVideos: string[];
         participantQuality: VideoQuality | undefined;
+        spotlightQuality: VideoQuality;
+        pauseFrozenTrackResets: boolean;
     }) {
         this.disableVideos = disableVideos;
         this.participantsWithDisabledVideos = participantsWithDisabledVideos;
         this.participantQuality = participantQuality;
+        this.spotlightQuality = spotlightQuality;
+        this.pauseFrozenTrackResets = pauseFrozenTrackResets;
 
         void this.reconcileHeldEntries();
     }
@@ -353,7 +361,7 @@ export class CameraTrackSubscriptionManager {
                 }
 
                 const desiredQuality = this.isSpotlightIdentity(participantIdentity)
-                    ? VideoQuality.HIGH
+                    ? this.spotlightQuality
                     : this.participantQuality;
 
                 if (!shouldBeDisabled && desiredQuality !== undefined && publication.videoQuality !== desiredQuality) {
@@ -459,7 +467,7 @@ export class CameraTrackSubscriptionManager {
             return;
         }
 
-        if (this.videosPaused || this.disableVideos || !isDocumentVisible()) {
+        if (this.videosPaused || this.disableVideos || this.pauseFrozenTrackResets || !isDocumentVisible()) {
             this.lastFramesDecodedByTrackSid.clear();
             this.checksWithoutFramesDecodedByTrackSid.clear();
             return;

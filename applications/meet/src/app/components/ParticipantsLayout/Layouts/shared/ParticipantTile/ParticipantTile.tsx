@@ -51,12 +51,25 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
         isMicrophoneOn,
         placeholderStatusLabel,
         shouldShowVideo,
+        isVideoStalled,
+        isPlaceholderShown,
         participantColors: { borderColor, backgroundColor, profileColor },
         ariaLabel,
-    } = useParticipantTileState(participant);
+    } = useParticipantTileState(participant, { isRefreshing });
 
     const speakingIndicatorClassName =
-        (shouldShowVideo ? 'tile-border-1' : borderColor) + (viewSize === 'large' ? '' : '-small');
+        (isPlaceholderShown ? borderColor : 'tile-border-1') + (viewSize === 'large' ? '' : '-small');
+    // The placeholder over a stalled video shares the speaker border's z-index, so the border moves after it
+    const isPlaceholderOverVideo = shouldShowVideo && isPlaceholderShown;
+    const speakerBorder = isSpeaking && (
+        <div
+            className={clsx(
+                'speaker-border absolute top-0 left-0 w-full h-full',
+                speakingIndicatorClassName,
+                viewSize === 'large' ? 'radius-normal' : 'radius-small'
+            )}
+        />
+    );
 
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isVideoVertical, setIsVideoVertical] = useState(false);
@@ -197,6 +210,7 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                 <NetworkQualityIndicator
                     size={INDICATOR_SIZE_BY_SIZE[viewSize]}
                     participant={participant}
+                    isVideoStalled={isVideoStalled}
                     indicatorSize={(2 / 3) * INDICATOR_SIZE_BY_SIZE[viewSize]}
                 />
                 <MicrophoneStatus
@@ -231,17 +245,9 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                 </button>
             )}
 
-            {isSpeaking && (
-                <div
-                    className={clsx(
-                        'speaker-border absolute top-0 left-0 w-full h-full',
-                        speakingIndicatorClassName,
-                        viewSize === 'large' ? 'radius-normal' : 'radius-small'
-                    )}
-                />
-            )}
+            {!isPlaceholderOverVideo && speakerBorder}
 
-            {shouldShowVideo ? (
+            {shouldShowVideo && (
                 <>
                     <div className="gradient-overlay absolute top-0 left-0 w-full h-full z-1" />
                     <VideoTrack
@@ -268,15 +274,20 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                     />
                     {isLocalParticipant && <BackgroundEffectInitializingOverlay viewSize={viewSize} />}
                 </>
-            ) : (
-                <ParticipantPlaceholder
-                    participantName={participantName}
-                    viewSize={viewSize}
-                    backgroundColor={backgroundColor}
-                    profileColor={profileColor}
-                    statusLabel={placeholderStatusLabel}
-                />
             )}
+            {isPlaceholderShown && (
+                // Over the video rather than replacing it: adaptiveStream pauses a track left without an element
+                <div className={shouldShowVideo ? 'absolute inset-0 z-1' : 'w-full h-full'}>
+                    <ParticipantPlaceholder
+                        participantName={participantName}
+                        viewSize={viewSize}
+                        backgroundColor={backgroundColor}
+                        profileColor={profileColor}
+                        statusLabel={placeholderStatusLabel}
+                    />
+                </div>
+            )}
+            {isPlaceholderOverVideo && speakerBorder}
             <ParticipantTileReaction participantIdentity={participant.identity} position={POSITION_BY_SIZE[viewSize]} />
             <div
                 aria-hidden="true"

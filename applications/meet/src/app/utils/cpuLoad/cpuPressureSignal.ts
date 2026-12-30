@@ -1,6 +1,6 @@
 import { isChromiumBased, isMobile } from '@proton/shared/lib/helpers/browser';
 
-import type { CpuLoadLevel } from './cpuLoadStepper';
+import type { LoadLevel } from '../loadShedding/loadStepper';
 
 // The Compute Pressure API is not in TypeScript's DOM lib yet.
 type PressureState = 'nominal' | 'fair' | 'serious' | 'critical';
@@ -18,7 +18,7 @@ type PressureObserverConstructor = new (callback: (records: PressureRecord[]) =>
 
 const SAMPLE_INTERVAL_MS = 1000;
 
-const LOAD_LEVEL_BY_PRESSURE_STATE: Record<PressureState, CpuLoadLevel> = {
+const LOAD_LEVEL_BY_PRESSURE_STATE: Record<PressureState, LoadLevel> = {
     nominal: 'relieved',
     fair: 'relieved',
     serious: 'serious',
@@ -28,10 +28,10 @@ const LOAD_LEVEL_BY_PRESSURE_STATE: Record<PressureState, CpuLoadLevel> = {
 export const createCpuPressureSignal = () => {
     const { PressureObserver } = window as Window & { PressureObserver?: PressureObserverConstructor };
     if (!PressureObserver || !isChromiumBased() || isMobile()) {
-        return { level: (): CpuLoadLevel => 'relieved', stop: () => {} };
+        return { level: (): LoadLevel => 'relieved', stop: () => {} };
     }
 
-    let level: CpuLoadLevel = 'relieved';
+    let level: LoadLevel = 'relieved';
     const observer = new PressureObserver((records) => {
         const latest = records[records.length - 1];
         level = latest ? LOAD_LEVEL_BY_PRESSURE_STATE[latest.state] : 'relieved';

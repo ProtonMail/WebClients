@@ -18,12 +18,13 @@ import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 
-import { screenShareQuality } from '../../qualityConstants';
+import { screenShareLowLayer, screenShareQuality } from '../../qualityConstants';
 import { findScreenShare } from '../../utils/findScreenShare';
 import { getLocalScreenShareSurface } from '../../utils/getLocalScreenShareSurface';
 import { isWindows10 } from '../../utils/isWindows10';
 import { supportsRestrictOwnAudio } from '../../utils/supportsRestrictOwnAudio';
 import { useStableCallback } from '../useStableCallback';
+import { useScreenShareDownlinkQuality } from './useScreenShareDownlinkQuality';
 import { useScreenShareRoomEvents } from './useScreenShareRoomEvents';
 import { useScreenShareTrack } from './useScreenShareTrack';
 
@@ -57,6 +58,10 @@ export function useCurrentScreenShare({
     const isMeetEnableScreenShareAudio = useFlag('MeetEnableScreenShareAudio');
     const supportsRestrictOwnAudio = useSupportsRestrictOwnAudio();
     const shareScreenShareAudio = isMeetEnableScreenShareAudio && supportsRestrictOwnAudio;
+    const isScreenShareLowLayerFlag = useFlag('MeetScreenShareLowLayer');
+    const isMeetSimulcast = useFlag('MeetSimulcast');
+    // MeetSimulcast stays the switch for every simulcast publish, screen share included
+    const isScreenShareLowLayer = isScreenShareLowLayerFlag && isMeetSimulcast;
 
     const dispatch = useMeetDispatch();
     const { reportMeetError } = useMeetErrorReporting();
@@ -66,6 +71,8 @@ export function useCurrentScreenShare({
     const room = useRoomContext();
 
     const screenShareTrack = useScreenShareTrack();
+
+    useScreenShareDownlinkQuality();
 
     const [screenShareError, setScreenShareError] = useState<ScreenShareError | null>(null);
 
@@ -145,7 +152,14 @@ export function useCurrentScreenShare({
                         frameRate: screenShareQuality.encoding.maxFramerate,
                     },
                 },
-                { simulcast: false, degradationPreference: 'maintain-resolution' }
+                // LiveKit still publishes a single layer from Firefox, where simulcast screen share loses frames
+                isScreenShareLowLayer
+                    ? {
+                          simulcast: true,
+                          screenShareSimulcastLayers: [screenShareLowLayer],
+                          degradationPreference: 'maintain-resolution',
+                      }
+                    : { simulcast: false, degradationPreference: 'maintain-resolution' }
             );
 
             sendScreenShareToggled('on', 'success');

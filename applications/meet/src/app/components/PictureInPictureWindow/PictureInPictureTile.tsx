@@ -39,9 +39,10 @@ export const PictureInPictureTile = ({ participant, size }: Props) => {
         isMicrophoneOn,
         placeholderStatusLabel,
         shouldShowVideo,
+        isPlaceholderShown,
         participantColors: { borderColor, backgroundColor, profileColor },
         ariaLabel,
-    } = useParticipantTileState(participant);
+    } = useParticipantTileState(participant, { isInPictureInPicture: true });
 
     useEffect(() => {
         if (!cameraPublication) {
@@ -70,7 +71,7 @@ export const PictureInPictureTile = ({ participant, size }: Props) => {
             aria-label={tileLabel}
             className={`picture-in-picture-tile--${size} relative overflow-hidden`}
         >
-            {shouldShowVideo ? (
+            {shouldShowVideo && (
                 <>
                     <div className="gradient-overlay absolute inset-0 z-up" />
                     <VideoTrack
@@ -86,21 +87,26 @@ export const PictureInPictureTile = ({ participant, size }: Props) => {
                         playsInline
                     />
                 </>
-            ) : (
-                <ParticipantPlaceholder
-                    participantName={participantName}
-                    viewSize="pictureInPicture"
-                    backgroundColor={backgroundColor}
-                    profileColor={profileColor}
-                    statusLabel={placeholderStatusLabel}
-                />
+            )}
+            {isPlaceholderShown && (
+                // Over the video rather than replacing it: adaptiveStream pauses a track left without an element
+                <div className={shouldShowVideo ? 'absolute inset-0 z-up' : 'w-full h-full'}>
+                    <ParticipantPlaceholder
+                        participantName={participantName}
+                        viewSize="pictureInPicture"
+                        backgroundColor={backgroundColor}
+                        profileColor={profileColor}
+                        statusLabel={placeholderStatusLabel}
+                    />
+                </div>
             )}
 
             {isSpeaking && (
                 <div
                     className={clsx(
-                        'picture-in-picture-tile-border absolute inset-0 pointer-events-none',
-                        `${shouldShowVideo ? 'tile-border-1' : borderColor}-small`
+                        // Above the placeholder that covers a stalled video
+                        'picture-in-picture-tile-border absolute inset-0 pointer-events-none z-up',
+                        `${isPlaceholderShown ? borderColor : 'tile-border-1'}-small`
                     )}
                 />
             )}
