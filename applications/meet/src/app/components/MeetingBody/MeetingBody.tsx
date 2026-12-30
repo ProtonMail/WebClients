@@ -10,7 +10,11 @@ import { IcMeetRotateCamera } from '@proton/icons/icons/IcMeetRotateCamera';
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectIsBreakoutSwitching } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectMeetingLink } from '@proton/meet/store/slices/currentMeeting';
-import { selectParticipantSideBarOpen } from '@proton/meet/store/slices/layoutSlice';
+import {
+    ParticipantsLayouts,
+    selectParticipantSideBarOpen,
+    selectParticipantsLayout,
+} from '@proton/meet/store/slices/layoutSlice';
 import { selectIsSideBarOpen, selectShowsPromptInPictureInPictureWindow } from '@proton/meet/store/slices/uiStateSlice';
 import { selectIsGuest } from '@proton/meet/store/slices/userSlice';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
@@ -83,6 +87,9 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
     const isLargeDesktop = viewportWidth['>=xlarge'];
 
     const participantSideBarOpen = useMeetSelector(selectParticipantSideBarOpen);
+    const participantsLayout = useMeetSelector(selectParticipantsLayout);
+    const showsParticipantSidebar =
+        participantSideBarOpen && !viewportWidth['<=small'] && participantsLayout !== ParticipantsLayouts.Gallery;
 
     const meetingLink = useMeetSelector(selectMeetingLink);
 
@@ -179,14 +186,14 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
                     <div
                         className={clsx(
                             'flex flex-nowrap w-full flex-1 overflow-hidden',
-                            (participantSideBarOpen || isSideBarOpen) && isLargerThanMd ? 'gap-4' : 'gap-0'
+                            showsParticipantSidebar ? 'gap-2' : isSideBarOpen && isLargerThanMd && 'gap-4'
                         )}
                     >
                         <ParticipantsLayout />
 
                         {isSideBarOpen && (
                             <div
-                                className="h-full shrink-0 min-w-custom"
+                                className={clsx('h-full shrink-0 min-w-custom', showsParticipantSidebar && 'ml-2')}
                                 style={{ flexGrow: 3, flexBasis: 0, '--min-w-custom': 'min(20rem, 100%)' }}
                             >
                                 <ParticipantList />
