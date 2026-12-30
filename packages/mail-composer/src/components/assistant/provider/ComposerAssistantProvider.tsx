@@ -3,13 +3,13 @@ import { createContext, useContext, useMemo } from 'react';
 
 import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
-import AssistantIncompatibleBrowserModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleBrowserModal';
-import AssistantIncompatibleHardwareModal from '@proton/components/containers/payments/subscription/assistant/AssistantIncompatibleHardwareModal';
 import useAssistantTelemetry from '@proton/components/hooks/assistant/useAssistantTelemetry';
 import { INCOMPATIBILITY_TYPE } from '@proton/shared/lib/assistant/types';
 
 import type { ComposerKeyedManager } from '../../../helpers/composer/composerKeyedManager';
 import { createComposerKeyedManager } from '../../../helpers/composer/composerKeyedManager';
+import { AssistantIncompatibleBrowserModal } from './AssistantIncompatibleBrowserModal';
+import { AssistantIncompatibleHardwareModal } from './AssistantIncompatibleHardwareModal';
 
 interface ComposerAssistantContextType {
     /**
