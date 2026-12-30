@@ -10,8 +10,8 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';

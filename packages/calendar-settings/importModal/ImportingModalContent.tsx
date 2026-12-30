@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { DynamicProgress } from '@proton/atoms/DynamicProgress/DynamicProgress';
 import type { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
 import { ImportFatalError } from '@proton/calendar/import/ImportFatalError';
 import { processWithJails } from '@proton/calendar/import/encryptAndSubmit';
@@ -17,7 +18,6 @@ import {
 import type { EncryptedEvent, ImportCalendarModel, ImportedEvent } from '@proton/calendar/interfaces/Import';
 import { IMPORT_STEPS } from '@proton/calendar/interfaces/Import';
 import { getVeventWithDefaultCalendarAlarms } from '@proton/calendar/mailIntegration/invite';
-import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import { getApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';

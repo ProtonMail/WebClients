@@ -1,7 +1,8 @@
 import { forwardRef } from 'react';
 
-import { TextArea, type TextAreaProps } from '@proton/atoms/TextArea/TextArea';
 import clsx from '@proton/utils/clsx';
+
+import { TextArea, type TextAreaProps } from '../TextArea/TextArea';
 
 type CounterPosition = 'bottom-right' | 'bottom-left';
 
@@ -61,7 +62,7 @@ interface TextAreaWithCounterProps extends TextAreaProps {
  *
  * The remaining props are same as the TextArea component.
  */
-const TextAreaWithCounter = forwardRef<HTMLTextAreaElement, TextAreaWithCounterProps>((props, ref) => {
+export const TextAreaWithCounter = forwardRef<HTMLTextAreaElement, TextAreaWithCounterProps>((props, ref) => {
     const {
         maxCharacterCount,
         showCharacterCount = false,
@@ -111,5 +112,3 @@ const TextAreaWithCounter = forwardRef<HTMLTextAreaElement, TextAreaWithCounterP
 });
 
 TextAreaWithCounter.displayName = 'TextAreaWithCounter';
-
-export default TextAreaWithCounter;

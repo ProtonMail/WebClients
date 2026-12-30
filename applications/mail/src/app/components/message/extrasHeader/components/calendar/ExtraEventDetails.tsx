@@ -2,11 +2,11 @@ import { useMemo, useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { useVideoConferencingWidget } from '@proton/calendar-video-conferencing/videoConferencing/widget';
 import { getFrequencyString } from '@proton/calendar/recurrence/getFrequencyString';
 import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/calendar/sanitize';
 import urlify from '@proton/calendar/urlify';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';

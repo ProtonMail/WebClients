@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import type { ModalStateReturnObj } from '@proton/atoms/Modal/useModalState';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle';
 import { IcVideoCamera } from '@proton/icons/icons/IcVideoCamera';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';

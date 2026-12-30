@@ -11,6 +11,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { useVideoConferencingWidget } from '@proton/calendar-video-conferencing/videoConferencing/widget';
 import { getPaginatedEventsByUID } from '@proton/calendar/api';
 import {
@@ -28,7 +29,6 @@ import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/calen
 import urlify from '@proton/calendar/urlify';
 import { getIsEventCancelled } from '@proton/calendar/veventHelper';
 import CalendarEventDateHeader from '@proton/components/components/calendarEventDateHeader/CalendarEventDateHeader';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import AppLink from '@proton/components/components/link/AppLink';
 import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';
 import useIsMounted from '@proton/hooks/useIsMounted';

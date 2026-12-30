@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { memo, useCallback } from 'react';
 
-import FloatingButton from '@proton/components/components/button/FloatingButton';
+import { FloatingButton } from '@proton/atoms/FloatingButton/FloatingButton';
 import Hamburger from '@proton/components/components/sidebar/Hamburger';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
 import PrivateHeader from '@proton/components/containers/heading/PrivateHeader';

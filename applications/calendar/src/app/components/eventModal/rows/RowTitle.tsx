@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { Input } from '@proton/atoms/Input/Input';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { IcTextTitle } from '@proton/icons/icons/IcTextTitle';
 import { MAX_CHARS_API, TITLE_INPUT_ID } from '@proton/shared/lib/calendar/constants';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';

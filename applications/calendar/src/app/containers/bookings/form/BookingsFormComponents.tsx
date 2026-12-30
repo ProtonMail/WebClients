@@ -1,7 +1,7 @@
 import type { PropsWithChildren, ReactElement, ReactNode } from 'react';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { BookingLocation } from '@proton/calendar/bookings/types';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import MeetLogo from '@proton/components/components/logo/MeetLogo';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcMapPin } from '@proton/icons/icons/IcMapPin';

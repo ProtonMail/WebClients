@@ -2,8 +2,8 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 import { getIsProtonUID } from '@proton/calendar/helper';
-import IconRow from '@proton/components/components/iconRow/IconRow';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import type { VIEWS } from '@proton/shared/lib/calendar/constants';
 import { PARTICIPANTS_INPUT_ID } from '@proton/shared/lib/calendar/constants';

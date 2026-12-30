@@ -1,4 +1,4 @@
-import IconRow from '@proton/components/components/iconRow/IconRow';
+import { IconRow } from '@proton/atoms/IconRow/IconRow';
 
 export const EmailReminderWidgetSkeleton = () => (
     <div data-testid="calendar-widget-widget-skeleton" className="mb-3">
