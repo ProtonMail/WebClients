@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { ContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
+import { ContextMenuButton } from '@proton/atoms/ContextMenu/ContextMenuButton';
+import { ContextSeparator } from '@proton/atoms/ContextMenu/ContextSeparator';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import ContextMenu from '@proton/components/components/contextMenu/ContextMenu';
-import ContextMenuButton from '@proton/components/components/contextMenu/ContextMenuButton';
-import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
 import { IcArchiveBox } from '@proton/icons/icons/IcArchiveBox';
 import { IcCircleSlash } from '@proton/icons/icons/IcCircleSlash';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';

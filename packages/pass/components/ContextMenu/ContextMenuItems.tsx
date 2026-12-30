@@ -1,7 +1,7 @@
 import type { FC, ReactElement } from 'react';
 
-import ContextMenuButton from '@proton/components/components/contextMenu/ContextMenuButton';
-import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
+import { ContextMenuButton } from '@proton/atoms/ContextMenu/ContextMenuButton';
+import { ContextSeparator } from '@proton/atoms/ContextMenu/ContextSeparator';
 import { IcPassLock } from '@proton/icons/icons/IcPassLock';
 
 import type { Maybe, MaybeNull, MaybePromise } from '../../types/utils';
