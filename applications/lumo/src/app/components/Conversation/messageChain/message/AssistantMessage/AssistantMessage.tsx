@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { isTauriApp } from '@proton/shared/lib/helpers/desktop';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -41,6 +42,7 @@ import { ArtifactChipLoading } from '../../../artifact/ArtifactChipLoading';
 import { useArtifactContext } from '../../../artifact/ArtifactContext';
 import { getToolCallNameFromBlock, isArtifactGenerationLoading } from '../../../artifact/artifactGenerationState';
 import {
+    CREATE_ARTIFACT_NAME_PATTERN,
     CREATE_ARTIFACT_TOOL_NAME,
     extractCompleteArtifactsFromBlocks,
     getCompleteArtifactBlocksKey,
@@ -351,16 +353,22 @@ const AssistantMessage = ({
 
     // Hide tool calls and results rendered by dedicated UI outside the generic timeline:
     // - create_schedule: schedule draft.
-    // - create_artifact: artifact chip.
+    // - create_artifact: artifact chip, failure notice or stopped response.
     // - ask_user_questions with invalid arguments: an internal retry, so only the corrected call shows its step.
-    const hiddenToolBlocks = useMemo(() => {
+    const { hiddenToolBlocks, showArtifactFailure } = useMemo(() => {
         const hiddenBlocks = new Set<ContentBlock>();
+        let hasArtifactCall = false;
         for (const block of blocks) {
             if (block.type !== 'tool_call') continue;
 
             const name = getToolCallNameFromBlock(block);
             const result = findToolResultForCall(blocks, block);
-            const isArtifactTool = isArtifactsViewFlagEnabled && hasArtifacts && name === CREATE_ARTIFACT_TOOL_NAME;
+            const isArtifactTool =
+                isArtifactsViewFlagEnabled &&
+                (hasArtifacts || isFinishedGenerating) &&
+                (name === CREATE_ARTIFACT_TOOL_NAME ||
+                    (!name && !block.toolCall && CREATE_ARTIFACT_NAME_PATTERN.test(block.content)));
+            if (isArtifactTool) hasArtifactCall = true;
             const isInvalidAskUserQuestions =
                 name === ASK_USER_QUESTIONS_TOOL_NAME &&
                 result !== undefined &&
@@ -372,8 +380,11 @@ const AssistantMessage = ({
             hiddenBlocks.add(block);
             if (result) hiddenBlocks.add(result);
         }
-        return hiddenBlocks;
-    }, [blocks, hasArtifacts, isArtifactsViewFlagEnabled]);
+        return {
+            hiddenToolBlocks: hiddenBlocks,
+            showArtifactFailure: hasArtifactCall && !hasArtifacts && !message.stoppedByUser,
+        };
+    }, [blocks, hasArtifacts, isArtifactsViewFlagEnabled, isFinishedGenerating, message.stoppedByUser]);
 
     // Extract search results for legacy sources button
     const searchResults = useMemo(() => extractSearchResults(blocks), [blocks]);
@@ -522,6 +533,12 @@ const AssistantMessage = ({
                                                     blocks={blocks}
                                                     isGenerating={isGenerating}
                                                 />
+                                            )}
+                                            {showArtifactFailure && (
+                                                <output className="lumo-no-copy block px-1 py-2 lumo-body-medium">
+                                                    {c('collider_2025:Error')
+                                                        .t`${LUMO_SHORT_APP_NAME} couldn’t update the canvas. Regenerate this response to try again.`}
+                                                </output>
                                             )}
                                             {isArtifactsViewFlagEnabled && (
                                                 <AssistantMessageArtifactSection
