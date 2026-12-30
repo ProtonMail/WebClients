@@ -4,12 +4,12 @@ import React from 'react';
 import { renderHook } from '@testing-library/react';
 import type { Mock, MockInstance } from 'vitest';
 
+import { DrawerContext } from '@proton/components/hooks/drawer/useDrawer';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import * as drawerHelpers from '@proton/shared/lib/drawer/helpers';
 
-import { DrawerContext } from './useDrawer';
-import useDrawerParent from './useDrawerParent';
+import { useDrawerParent } from './useDrawerParent';
 
 vi.mock('@proton/shared/lib/apps/slugHelper', () => ({
     getAppFromPathnameSafe: vi.fn(),

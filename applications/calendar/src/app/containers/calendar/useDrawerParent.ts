@@ -1,12 +1,11 @@
 import { useContext, useEffect } from 'react';
 
+import { DrawerContext } from '@proton/components/hooks/drawer/useDrawer';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { addParentAppToUrl, getIsAuthorizedApp } from '@proton/shared/lib/drawer/helpers';
 
-import { DrawerContext } from './useDrawer';
-
-export default function useDrawerParent(parentApp?: APP_NAMES) {
+export function useDrawerParent(parentApp?: APP_NAMES) {
     const drawerContext = useContext(DrawerContext);
 
     if (!drawerContext) {
@@ -30,5 +29,7 @@ export default function useDrawerParent(parentApp?: APP_NAMES) {
                 window.history.replaceState(null, '', updatedURL);
             }
         }
+        // Restore the parent from the bootstrap URL once, not on later drawer renders.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 }

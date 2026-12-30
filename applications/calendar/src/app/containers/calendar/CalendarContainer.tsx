@@ -18,7 +18,6 @@ import {
     getInviteLocale,
     getSecondaryTimezone,
 } from '@proton/calendar/getSettings';
-import useObserveDrawerIframeAppLocation from '@proton/components/hooks/drawer/useObserveDrawerIframeAppLocation';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useAppTitle from '@proton/components/hooks/useAppTitle';
 import { getInvitation } from '@proton/shared/lib/api/calendars';
@@ -71,6 +70,7 @@ import getTitleDateString from './getTitleDateString';
 import { fromUrlParams, toUrlParams } from './getUrlHelper';
 import type { EventTargetAction, InteractiveRef, TimeGridRef } from './interface';
 import { useCalendarSearch } from './search/CalendarSearchProvider';
+import { useObserveDrawerIframeAppLocation } from './useObserveDrawerIframeAppLocation';
 
 const getRange = (view: VIEWS, range: number) => {
     if (!range) {
