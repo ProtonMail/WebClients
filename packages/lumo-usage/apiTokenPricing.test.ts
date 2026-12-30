@@ -7,6 +7,12 @@ describe('formatCredits', () => {
         expect(formatCredits(0)).toBe('0 credits');
     });
 
+    it('falls back to zero for non-finite amounts', () => {
+        expect(formatCredits(NaN)).toBe('0 credits');
+        expect(formatCredits(Infinity)).toBe('0 credits');
+        expect(formatCredits(-Infinity)).toBe('0 credits');
+    });
+
     it('keeps up to two decimals', () => {
         expect(formatCredits(4.9999659)).toBe('5 credits');
         expect(formatCredits(4.99)).toBe('4.99 credits');
@@ -24,8 +30,14 @@ describe('formatCredits', () => {
         expect(formatCredits(0.004)).toBe('less than 0.01 credits');
     });
 
-    it('shows a small negative amount as zero', () => {
-        expect(formatCredits(-0.004)).toBe('0 credits');
+    it('keeps small overdrafts visible', () => {
+        expect(formatCredits(-0.004)).toBe('overdrawn by less than 0.01 credits');
+        expect(formatCredits(-0.005)).toBe('-0.01 credits');
+    });
+
+    it('rounds overdrafts like positive amounts and uses the magnitude for plurals', () => {
+        expect(formatCredits(-0.999)).toBe('-1 credit');
+        expect(formatCredits(-123.278297)).toBe('-123.28 credits');
     });
 
     it('groups thousands', () => {

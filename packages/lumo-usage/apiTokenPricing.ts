@@ -36,14 +36,17 @@ export const getApiModelPricing = (modelId: string): ApiTokenCreditsPerMillion |
         : undefined;
 
 /** Credits have no currency: their price depends on the currency they were bought in. */
-export const formatCredits = (credits: number) => {
+export const formatCredits = (amount: number) => {
+    const credits = Number.isFinite(amount) ? amount : 0;
     const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
-    const roundedCredits = Math.round(credits * 100) / 100 || 0;
-    if (credits > 0 && roundedCredits === 0) {
+    const roundedCredits = Math.round(Math.abs(credits) * 100) / 100;
+    if (credits !== 0 && roundedCredits === 0) {
         const formattedMinimum = numberFormat.format(0.01);
-        return c('collider_2025: Info').t`less than ${formattedMinimum} credits`;
+        return credits < 0
+            ? c('collider_2025: Info').t`overdrawn by less than ${formattedMinimum} credits`
+            : c('collider_2025: Info').t`less than ${formattedMinimum} credits`;
     }
-    const formattedCredits = numberFormat.format(roundedCredits);
+    const formattedCredits = numberFormat.format(credits < 0 ? -roundedCredits : roundedCredits);
     return c('collider_2025: Info').ngettext(
         msgid`${formattedCredits} credit`,
         `${formattedCredits} credits`,
