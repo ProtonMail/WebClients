@@ -16,6 +16,7 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
 import useIsMounted from '@proton/hooks/useIsMounted';
@@ -25,7 +26,6 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 
 import usePagination from '../../components/pagination/usePagination';
-import TableHeaderCell from '../../components/table/TableHeaderCell';
 import useAuthentication from '../../hooks/useAuthentication';
 import { getSettingsCardTableProps } from '../account/getSettingsCardTableProps';
 import SessionAction from './SessionAction';

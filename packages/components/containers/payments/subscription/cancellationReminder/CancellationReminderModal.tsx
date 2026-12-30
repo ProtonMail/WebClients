@@ -7,6 +7,8 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { dateLocale } from '@proton/shared/lib/i18n';
@@ -15,8 +17,6 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import StripedItem from '../../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../../components/stripedList/StripedList';
 import { getReminderPageConfig } from '../cancellationFlow/reminderPageConfig';
 
 const CancellationReminderModal = (props: ModalProps) => {

@@ -12,6 +12,8 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { Time } from '@proton/atoms/Time/Time';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
@@ -23,9 +25,6 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/interface';
-
-import StripedItem from '../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../components/stripedList/StripedList';
 
 interface FeatureListProps {
     subscription: Subscription;

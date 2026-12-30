@@ -8,9 +8,9 @@ import { Badge } from '@proton/atoms/Badge/Badge';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Meter } from '@proton/atoms/Meter/Meter';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { Time } from '@proton/atoms/Time/Time';
-import StripedItem from '@proton/components/components/stripedList/StripedItem';
-import { StripedList } from '@proton/components/components/stripedList/StripedList';
 import PassSwitchToBasicPrompt from '@proton/components/containers/pass/dashboard/PassSwitchToBasicPrompt';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import {

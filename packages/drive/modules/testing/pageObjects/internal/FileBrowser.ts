@@ -45,7 +45,7 @@ export class FileBrowser {
         this.driver.root.getByRole('row', { name: itemName }).getByTestId('column-location');
 
     private readonly getSortHeader: (itemName: string) => PageLocator = (itemName: string) =>
-        this.driver.actions.css(this.driver.root.getByRole('columnheader', { name: itemName }), 'div');
+        this.driver.root.getByRole('columnheader', { name: itemName });
 
     private readonly getItemManageShareButton: (itemName: string) => Promise<PageLocator> = async (itemName: string) =>
         (await this.getItem(itemName)).getByRole('button', { name: 'Manage share' });
@@ -449,20 +449,14 @@ export class FileBrowser {
     }
 
     async getSortDirection(name: string) {
-        const header = this.getSortHeader(name);
-
-        const arrowElement = this.driver.actions.css(header, 'svg');
-
-        if ((await this.driver.actions.count(arrowElement)) === 0) {
-            return null;
+        const direction = await this.driver.actions.getAttribute(this.getSortHeader(name), 'aria-sort');
+        if (direction === 'ascending') {
+            return SORT_DIRECTION.ASC;
         }
-
-        const className = await this.driver.actions.getAttribute(arrowElement, 'class');
-        if (!className) {
-            return null;
+        if (direction === 'descending') {
+            return SORT_DIRECTION.DESC;
         }
-
-        return className.includes('rotateX-180') ? SORT_DIRECTION.DESC : SORT_DIRECTION.ASC;
+        return null;
     }
 
     async sortBy(name: string, direction: SORT_DIRECTION = SORT_DIRECTION.ASC) {
@@ -473,11 +467,10 @@ export class FileBrowser {
             return;
         }
 
-        const header = this.getSortHeader(name);
-
-        await header.click();
+        const sortButton = this.getSortHeader(name).getByRole('button');
+        await sortButton.click();
         if ((await this.getSortDirection(name)) !== direction) {
-            await header.click();
+            await sortButton.click();
         }
     }
 

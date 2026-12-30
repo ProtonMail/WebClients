@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Pill } from '@proton/atoms/Pill/Pill';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import type { Currency } from '@proton/payments/core/interface';
 
 import Price from '../../../../../components/price/Price';
-import StripedItem from '../../../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../../../components/stripedList/StripedList';
 import type { OfferFeature } from '../config/offerConfig';
 
 interface OfferPlanCardProps {
