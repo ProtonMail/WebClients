@@ -8,6 +8,7 @@ import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuLink } from '@proton/atoms/Dropdown/DropdownMenuLink';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
@@ -18,7 +19,6 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import clsx from '@proton/utils/clsx';
 
-import DropdownMenuLink from '../../../../../components/dropdown/DropdownMenuLink';
 import { getTelemetryUserTier } from '../../../../../helpers/getTelemetryUserTier';
 import { mapTelemetryOsVersionWithStore } from '../../../../../helpers/mapTelemetryOsVersionWithStore';
 

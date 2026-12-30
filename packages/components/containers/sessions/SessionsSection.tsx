@@ -11,6 +11,7 @@ import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/Dashboa
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
+import { usePagination } from '@proton/atoms/Pagination/usePagination';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
@@ -25,7 +26,6 @@ import { querySessions, revokeOtherSessions, revokeSession } from '@proton/share
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 
-import usePagination from '../../components/pagination/usePagination';
 import useAuthentication from '../../hooks/useAuthentication';
 import { getSettingsCardTableProps } from '../account/getSettingsCardTableProps';
 import SessionAction from './SessionAction';

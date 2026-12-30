@@ -74,11 +74,18 @@ const preview = {
                 <Router>
                     <ThemeProvider initial={initialTheme} appName={APPS.PROTONMAIL}>
                         <NotificationsProvider>
-                            <ModalsProvider>
-                                <NotificationsChildren />
-                                <ModalsChildren />
-                                <Story />
-                            </ModalsProvider>
+                            {context.parameters.standaloneModalStack ? (
+                                <>
+                                    <NotificationsChildren />
+                                    <Story />
+                                </>
+                            ) : (
+                                <ModalsProvider>
+                                    <NotificationsChildren />
+                                    <ModalsChildren />
+                                    <Story />
+                                </ModalsProvider>
+                            )}
                         </NotificationsProvider>
                     </ThemeProvider>
                 </Router>

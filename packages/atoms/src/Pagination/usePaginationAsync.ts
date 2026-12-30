@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-const usePaginationAsync = (initialPage = 1) => {
+/** Tracks the current page while the caller loads the data. */
+export const usePaginationAsync = (initialPage = 1) => {
     const [page, setPage] = useState(initialPage);
     const onNext = () => setPage(page + 1);
     const onPrevious = () => setPage(page - 1);
@@ -15,5 +16,3 @@ const usePaginationAsync = (initialPage = 1) => {
         reset,
     };
 };
-
-export default usePaginationAsync;

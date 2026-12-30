@@ -10,10 +10,10 @@ import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
+import { DropdownMenuLink } from '@proton/atoms/Dropdown/DropdownMenuLink';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
 import { mapTelemetryOsVersionWithStore } from '@proton/components/helpers/mapTelemetryOsVersionWithStore';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';

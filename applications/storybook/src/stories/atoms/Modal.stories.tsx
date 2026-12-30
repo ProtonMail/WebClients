@@ -12,6 +12,7 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { ModalStackProvider } from '@proton/atoms/Modal/ModalStackProvider';
 import { useModalState, useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
@@ -36,7 +37,7 @@ const meta: Meta<typeof Modal> = {
         docs: {
             description: {
                 component:
-                    'Use Modal with ModalHeader, ModalContent, and ModalFooter. Supports multiple sizes, fullscreen on mobile, form integration, and the Prompt and BasicModal variants.',
+                    'Use Modal with ModalHeader, ModalContent, and ModalFooter. Use ModalStackProvider to share a backdrop and stack dialogs without the Components modal host.',
             },
         },
     },
@@ -67,6 +68,34 @@ export const Default: Story = {
                     </Modal>
                 )}
             </div>
+        );
+    },
+};
+
+export const StandaloneStack: Story = {
+    parameters: { standaloneModalStack: true },
+    render: () => {
+        const first = useModalStateObject();
+        const second = useModalStateObject();
+
+        return (
+            <ModalStackProvider>
+                <Button onClick={() => first.openModal(true)}>Open first dialog</Button>
+                {first.render && (
+                    <Modal {...first.modalProps}>
+                        <ModalHeader title="First dialog" />
+                        <ModalContent>
+                            <Button onClick={() => second.openModal(true)}>Open second dialog</Button>
+                        </ModalContent>
+                    </Modal>
+                )}
+                {second.render && (
+                    <Modal {...second.modalProps} enableCloseWhenClickOutside>
+                        <ModalHeader title="Second dialog" />
+                        <ModalContent>Press Escape or click outside to return to the first dialog.</ModalContent>
+                    </Modal>
+                )}
+            </ModalStackProvider>
         );
     },
 };

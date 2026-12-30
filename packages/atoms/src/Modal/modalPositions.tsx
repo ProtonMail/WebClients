@@ -3,7 +3,10 @@ import { createContext, useCallback, useContext, useLayoutEffect, useState } fro
 
 import noop from '@proton/utils/noop';
 
-const ModalPositionsContext = createContext<[any[], (id: any) => () => void]>([[], () => noop]);
+type ModalPositions = [any[], (id: any) => () => void];
+
+const emptyModalPositions: ModalPositions = [[], () => noop];
+const ModalPositionsContext = createContext<ModalPositions | null>(null);
 
 export const ModalPositionsProvider = ({ children }: { children: ReactNode }) => {
     const [modals, setModals] = useState<any[]>([]);
@@ -22,8 +25,12 @@ export const ModalPositionsProvider = ({ children }: { children: ReactNode }) =>
     return <ModalPositionsContext.Provider value={[modals, addModal]}>{children}</ModalPositionsContext.Provider>;
 };
 
+export const useHasModalPositionsProvider = () => {
+    return useContext(ModalPositionsContext) !== null;
+};
+
 export const useModalPositions = () => {
-    return useContext(ModalPositionsContext);
+    return useContext(ModalPositionsContext) ?? emptyModalPositions;
 };
 
 export const useModalPosition = (open: boolean): boolean => {

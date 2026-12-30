@@ -15,8 +15,8 @@ import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/Dashboar
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
+import { usePaginationAsync } from '@proton/atoms/Pagination/usePaginationAsync';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
-import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
 import { SettingsIllustrationCard } from '@proton/components/containers/account/SettingsIllustrationCard';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';

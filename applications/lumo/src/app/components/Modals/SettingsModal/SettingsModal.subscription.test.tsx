@@ -10,7 +10,7 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { getOrgPermissions } from '@proton/account/userPermissions';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
-import { ModalPositionsProvider } from '@proton/components/components/modalTwo/modalPositions';
+import { ModalPositionsProvider } from '@proton/atoms/Modal/modalPositions';
 import { ADDON_NAMES, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { type EntitlementCatalog, EntitlementType } from '@proton/payments/core/entitlements/interface';

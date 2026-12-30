@@ -13183,6 +13183,9 @@ importers:
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
+      '@proton/atoms':
+        specifier: workspace:^
+        version: link:../atoms
       '@proton/components':
         specifier: workspace:^
         version: link:../components

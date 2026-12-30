@@ -12,6 +12,7 @@ import { Dropdown, DropdownBorderRadius } from '@proton/atoms/Dropdown/Dropdown'
 import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownMenuLink } from '@proton/atoms/Dropdown/DropdownMenuLink';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
@@ -227,6 +228,19 @@ export const Simple: Story = {
             <DropdownMenu>
                 <DropdownMenuButton className="text-left">Rename</DropdownMenuButton>
                 <DropdownMenuButton className="text-left">Archive</DropdownMenuButton>
+            </DropdownMenu>
+        </SimpleDropdown>
+    ),
+};
+
+export const MenuLinks: Story = {
+    render: () => (
+        <SimpleDropdown content="Resources" hasCaret>
+            <DropdownMenu>
+                <DropdownMenuLink href="https://proton.me/support">Proton support</DropdownMenuLink>
+                <DropdownMenuLink as="a" href="#storybook-root" className="text-bold">
+                    Back to the story
+                </DropdownMenuLink>
             </DropdownMenu>
         </SimpleDropdown>
     ),

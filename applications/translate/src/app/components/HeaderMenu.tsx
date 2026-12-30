@@ -4,8 +4,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownMenuLink } from '@proton/atoms/Dropdown/DropdownMenuLink';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 
 import type { NavItem } from '../lib/navigation';

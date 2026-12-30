@@ -91,9 +91,8 @@ global.window.getComputedStyle = vi.fn(() => ({
 })) as unknown as typeof window.getComputedStyle;
 
 // Mock backdrop container because it's always rendered, and it's rendered in a portal which causes issues with the hook renderer
-vi.mock('@proton/components/components/modalTwo/BackdropContainer', () => ({
-    __esModule: true,
-    default: () => null,
+vi.mock('@proton/atoms/Modal/ModalBackdrop', () => ({
+    ModalBackdrop: () => null,
 }));
 
 // Silence JDOM warnings triggered by emoji-mart

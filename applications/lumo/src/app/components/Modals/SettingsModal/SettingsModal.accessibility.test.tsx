@@ -2,7 +2,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 import { render, screen } from '@testing-library/react';
 
-import { ModalPositionsProvider } from '@proton/components/components/modalTwo/modalPositions';
+import { ModalPositionsProvider } from '@proton/atoms/Modal/modalPositions';
 
 import SettingsModal from './SettingsModal';
 
