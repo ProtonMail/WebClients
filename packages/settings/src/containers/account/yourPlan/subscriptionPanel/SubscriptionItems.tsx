@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { Info } from '@proton/atoms/Info/Info';
-import StripedItem from '@proton/components/components/stripedList/StripedItem';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { getProtonPassFeatureLifetime } from '@proton/payments-hooks/features/pass';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';

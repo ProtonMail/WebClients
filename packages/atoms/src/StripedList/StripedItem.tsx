@@ -1,7 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-import { Info } from '@proton/atoms/Info/Info';
 import clsx from '@proton/utils/clsx';
+
+import { Info } from '../Info/Info';
 
 interface StripedItemProps extends ComponentPropsWithoutRef<'li'> {
     left: ReactNode;
@@ -9,7 +10,7 @@ interface StripedItemProps extends ComponentPropsWithoutRef<'li'> {
     rightAlignedTooltip?: boolean;
 }
 
-const StripedItem = ({
+export const StripedItem = ({
     left,
     tooltip,
     children,
@@ -32,5 +33,3 @@ const StripedItem = ({
         </li>
     );
 };
-
-export default StripedItem;

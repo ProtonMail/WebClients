@@ -8,8 +8,8 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
+import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 
 type TableProps = ComponentProps<typeof Table>;
 

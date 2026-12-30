@@ -6,6 +6,8 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcDevices } from '@proton/icons/icons/IcDevices';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
@@ -15,9 +17,6 @@ import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/sub
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
-
-import StripedItem from '../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../components/stripedList/StripedList';
 
 const DowngradedFeature = ({ before, after }: { before: string; after: string }) => (
     <>

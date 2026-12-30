@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { getStaticURL } from '@proton/shared/lib/helpers/url';
 
-import StripedItem from '../../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../../components/stripedList/StripedList';
 import SettingsParagraph from '../../../account/SettingsParagraph';
 import SettingsSection from '../../../account/SettingsSection';
 import SettingsSectionTitle from '../../../account/SettingsSectionTitle';

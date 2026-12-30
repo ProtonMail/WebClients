@@ -7,13 +7,13 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import StripedItem from '../../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../../components/stripedList/StripedList';
 import type { ConfirmationModal } from './interface';
 
 interface Props extends ModalProps, ConfirmationModal {

@@ -15,6 +15,8 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
+import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
@@ -52,8 +54,6 @@ import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 
 import SettingsLink from '../../../components/link/SettingsLink';
 import Logo from '../../../components/logo/Logo';
-import StripedItem from '../../../components/stripedList/StripedItem';
-import { StripedList } from '../../../components/stripedList/StripedList';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import { ReferralTrialInfoModal } from '../../referral/components/ReferralTrialInfo/ReferralTrialInfo';
 import TopBanner from '../TopBanner';
