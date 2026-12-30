@@ -119,7 +119,7 @@ describe('cleanProxyImagesFromClipboardContent', () => {
         expect(mockSetData.mock.calls[1][1]).toEqual(expectedPlainSelection);
     });
 
-    it('should replace images proxy url with original url from single image copy [drag event]', () => {
+    it('should restore the original URL for a single drag without loading it in the message document', () => {
         const imgAlt = 'image alt text';
         const img = document.createElement('img');
         img.src = `https://mail.proton.me/api/${PROXY_IMG_URL}?Url=https://image.com/image.png&DryRun=1`;
@@ -131,7 +131,22 @@ describe('cleanProxyImagesFromClipboardContent', () => {
             },
         } as any;
         const selection = { rangeCount: 0 } as Selection;
-        cleanProblematicImagesFromClipboardContent('drag', mockDragEvent, selection, true);
+        const setAttribute = vi.spyOn(HTMLImageElement.prototype, 'setAttribute');
+        const setSrc = vi.spyOn(HTMLImageElement.prototype, 'src', 'set');
+        try {
+            cleanProblematicImagesFromClipboardContent('drag', mockDragEvent, selection, true);
+            const sourceWrites = [
+                ...setSrc.mock.contexts,
+                ...setAttribute.mock.contexts.filter((_, index) => setAttribute.mock.calls[index][0] === 'src'),
+            ];
+            const wroteToMessageImage = sourceWrites.some(
+                (target) => target instanceof HTMLImageElement && target.ownerDocument === img.ownerDocument
+            );
+            expect(wroteToMessageImage).toBe(false);
+        } finally {
+            setSrc.mockRestore();
+            setAttribute.mockRestore();
+        }
 
         const expectedHTMLSelection = `<img src="https://image.com/image.png" alt="${imgAlt}">`;
 
