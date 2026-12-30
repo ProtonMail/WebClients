@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalSize } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import Alert from '@proton/components/components/alert/Alert';
 
 import { PassModal } from '../Layout/Modal/PassModal';
 
@@ -48,9 +48,9 @@ export const ConfirmationModal = ({
             <ModalHeader title={title} />
             <ModalContent>
                 {alertText && (
-                    <Alert className="mb-4" type="error">
+                    <Banner className="mb-4" variant="danger">
                         {alertText}
-                    </Alert>
+                    </Banner>
                 )}
 
                 {children}

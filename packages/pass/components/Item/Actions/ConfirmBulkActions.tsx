@@ -2,7 +2,7 @@ import { type FC, useEffect, useMemo } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import Alert from '@proton/components/components/alert/Alert';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import noop from '@proton/utils/noop';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
@@ -36,9 +36,9 @@ export const ConfirmTrashManyItems: FC<ConfirmationPromptHandles & { selected: B
             message={
                 <div className="flex gap-y-4">
                     {aliasCount > 0 && (
-                        <Alert className="mb-4" type="error">
+                        <Banner className="mb-4" variant="danger">
                             {c('Warning').t`Aliases in trash will continue forwarding emails.`}
-                        </Alert>
+                        </Banner>
                     )}
 
                     {c('Warning').ngettext(
@@ -94,10 +94,10 @@ export const ConfirmMoveManyItems: FC<
                             message={
                                 <div className="flex gap-y-4">
                                     {hasSharedItems && (
-                                        <Alert type="error">
+                                        <Banner variant="danger">
                                             {c('Warning')
                                                 .t`Some items are currently shared. Moving them to another vault will remove access for all other users.`}
-                                        </Alert>
+                                        </Banner>
                                     )}
 
                                     {hasSecureLinks &&
@@ -138,14 +138,14 @@ export const ConfirmDeleteManyItems: FC<ConfirmationPromptHandles & { selected: 
             message={
                 <div className="flex gap-y-4">
                     {hasSharedItems && (
-                        <Alert type="error">
+                        <Banner variant="danger">
                             {c('Warning')
                                 .t`Some items are currently shared. Deleting them will remove access for all other users.`}
-                        </Alert>
+                        </Banner>
                     )}
 
                     {aliasCount > 0 && (
-                        <Alert type="error">
+                        <Banner variant="danger">
                             {c('Title').ngettext(
                                 msgid`You’re about to permanently delete ${aliasCount} alias.`,
                                 `You’re about to permanently delete ${aliasCount} aliases.`,
@@ -156,7 +156,7 @@ export const ConfirmDeleteManyItems: FC<ConfirmationPromptHandles & { selected: 
                                 `Please note that once once deleted, the aliases can't be restored.`,
                                 aliasCount
                             )}
-                        </Alert>
+                        </Banner>
                     )}
 
                     {c('Warning').ngettext(

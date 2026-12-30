@@ -4,12 +4,12 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import Alert from '@proton/components/components/alert/Alert';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
 import { isAliasItem, isDisabledAlias } from '../../../lib/items/item.predicates';
@@ -62,9 +62,9 @@ const ConfirmAliasAction: FC<Props> = ({
             <ModalHeader title={title} closeButtonProps={{ pill: true }} />
             <ModalContent>
                 {warning && (
-                    <Alert className="mb-4" type="error">
+                    <Banner className="mb-4" variant="danger">
                         {warning}
-                    </Alert>
+                    </Banner>
                 )}
 
                 {message && <div>{message}</div>}

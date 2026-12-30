@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Table } from '@proton/atoms/Table/Table';
@@ -10,7 +11,6 @@ import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getZoneManagerDetails } from '@proton/shared/lib/domains/zoneManagerDetails';
@@ -30,10 +30,10 @@ const CloudflareProxyAlert = () => {
     const { name: cloudflareName } = getZoneManagerDetails(ZoneManager.CLOUDFLARE);
 
     return (
-        <Alert className="mt-4 mb-0" type="warning">
+        <Banner className="mt-4 mb-0" variant="warning">
             {c('Warning')
                 .t`Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${cloudflareName}.`}
-        </Alert>
+        </Banner>
     );
 };
 
@@ -44,7 +44,7 @@ const DKIMSection = ({ domain, records, dnsSettingsLink, zoneManager }: Props) =
 
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {c('Info')
                     .t`Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not set up properly.`}
                 <br />
@@ -52,18 +52,18 @@ const DKIMSection = ({ domain, records, dnsSettingsLink, zoneManager }: Props) =
                     .t`DKIM allows ${BRAND_NAME} to cryptographically sign your emails and prevent attackers from tampering your email. Make sure you add the following three CNAME records in your DNS console (located on the platform where you purchased the custom domain).`}
                 <br />
                 <Href href={getBlogURL('/what-is-dkim')}>{c('Link').t`Learn more`}</Href>
-            </Alert>
+            </Banner>
             {State === DKIM_STATE.DKIM_STATE_ERROR && (
-                <Alert className="mb-4" type="error">
+                <Banner className="mb-4" variant="danger">
                     {c('Error')
                         .t`We stopped DKIM signing due to problems with your DNS configuration. Please follow the instructions below to resume signing.`}
-                </Alert>
+                </Banner>
             )}
             {State === DKIM_STATE.DKIM_STATE_WARNING && (
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     {c('Warning')
                         .t`We detected a problem with your DNS configuration. Please make sure your records match the instructions below. If the problem persists, we will have to switch DKIM signing off.`}
-                </Alert>
+                </Banner>
             )}
             <p className="mb-4">
                 {c('Label')
@@ -119,10 +119,10 @@ const DKIMSection = ({ domain, records, dnsSettingsLink, zoneManager }: Props) =
                     ))}
                 </TableBody>
             </Table>
-            <Alert className="mb-4" type="warning">
+            <Banner className="mb-4" variant="warning">
                 {c('Info')
                     .t`IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.`}
-            </Alert>
+            </Banner>
         </>
     );
 };

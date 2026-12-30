@@ -5,11 +5,11 @@ import { c, msgid } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { getPrimaryCalendarKey } from '@proton/calendar/crypto/keys/helpers';
 import { generateEncryptedPurpose, transformLinksFromAPI } from '@proton/calendar/sharing/shareUrl/shareUrl';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import { useModalsMap } from '@proton/components/hooks/useModalsMap';
 import useIsMounted from '@proton/hooks/useIsMounted';
@@ -267,13 +267,13 @@ const CalendarShareUrlSection = ({ calendar, noTitle }: Props) => {
                 )}
             </div>
             {maxLinksReached && (
-                <Alert className="mb-3" type="info">
+                <Banner className="mb-3" variant="info">
                     {c('Maximum calendar links reached warning').ngettext(
                         msgid`You can create up to ${MAX_LINKS_PER_CALENDAR} link per calendar. To create a new link to this calendar, delete one from the list below.`,
                         `You can create up to ${MAX_LINKS_PER_CALENDAR} links per calendar. To create a new link to this calendar, delete one from the list below.`,
                         MAX_LINKS_PER_CALENDAR
                     )}
-                </Alert>
+                </Banner>
             )}
             {isLoadingLinks ? (
                 <div className="text-center">

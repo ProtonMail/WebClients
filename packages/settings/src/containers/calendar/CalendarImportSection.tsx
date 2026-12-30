@@ -3,12 +3,12 @@ import { c } from 'ttag';
 import EasySwitchOauthImportButton from '@proton/activation/src/components/OAuthImportButton/EasySwitchOAuthImportButton';
 import { EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '@proton/activation/src/interface';
 import EasySwitchProvider from '@proton/activation/src/logic/StoreProvider';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import ImportModal from '@proton/calendar-settings/importModal/ImportModal';
 import { getProbablyActiveCalendars, getWritableCalendars } from '@proton/calendar/calendar';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { IMPORT_CALENDAR_FAQ_URL } from '@proton/shared/lib/calendar/constants';
@@ -46,9 +46,9 @@ const CalendarImportSection = ({ calendars, initialCalendar }: Props) => {
             )}
 
             {!hasActiveCalendars ? (
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     {c('Info').t`You need to have an active personal calendar to import your events from ICS.`}
-                </Alert>
+                </Banner>
             ) : null}
 
             <SettingsParagraph>

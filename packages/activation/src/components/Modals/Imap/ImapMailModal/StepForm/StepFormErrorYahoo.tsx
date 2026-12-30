@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
-import Alert from '@proton/components/components/alert/Alert';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
@@ -22,7 +22,7 @@ const StepFormErrorYahoo = ({ isReconnect, errorCode }: Props) => {
     const learnMoreUrl =
         errorCode !== RATE_LIMIT_EXCEEDED ? getKnowledgeBaseUrl('/troubleshooting-easy-switch/') : undefined;
     return (
-        <Alert className="mb-4" type="error">
+        <Banner className="mb-4" variant="danger">
             {isReconnect === true && (
                 <>
                     <div className="mb-4">
@@ -59,7 +59,7 @@ const StepFormErrorYahoo = ({ isReconnect, errorCode }: Props) => {
                     <Href href={learnMoreUrl}>{c('Link').t`Learn more`}</Href>
                 </div>
             )}
-        </Alert>
+        </Banner>
     );
 };
 

@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { rotateOrganizationKeys } from '@proton/account/organizationKey/actions';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
@@ -14,7 +15,6 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import Alert from '@proton/components/components/alert/Alert';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -70,16 +70,16 @@ const ChangeOrganizationKeysModal = ({ onClose, mode, hasOtherAdmins, organizati
             <ModalContent>
                 <>
                     {hasOtherAdmins && (
-                        <Alert className="mb-4">{c('Info')
-                            .t`Other administrators exist in your organization, you are responsible for communicating the new password to them.`}</Alert>
+                        <Banner variant="info" className="mb-4">{c('Info')
+                            .t`Other administrators exist in your organization, you are responsible for communicating the new password to them.`}</Banner>
                     )}
-                    <Alert className="mb-4" type="warning">
+                    <Banner className="mb-4" variant="warning">
                         {c('Info')
                             .t`Do NOT forget this password. If you forget it, you will not be able to manage your organization.`}
                         <br />
                         {c('Info')
                             .t`Save your password somewhere safe. Click on icon to confirm that you have typed your password correctly.`}
-                    </Alert>
+                    </Banner>
 
                     <InputField
                         id="organizationPassword"

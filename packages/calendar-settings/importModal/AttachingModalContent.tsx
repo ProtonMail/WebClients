@@ -2,13 +2,13 @@ import type { ChangeEvent } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
 import { Row } from '@proton/atoms/Row/Row';
 import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
-import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import {
@@ -41,9 +41,9 @@ const AttachingModalContent = ({ model, calendars, onSelectCalendar, onAttach, o
     };
 
     const alert = model.failure ? (
-        <Alert className="mb-4" type="error">
+        <Banner className="mb-4" variant="danger">
             {model.failure?.message}
-        </Alert>
+        </Banner>
     ) : (
         <div className="mb-4">
             {c('Description')

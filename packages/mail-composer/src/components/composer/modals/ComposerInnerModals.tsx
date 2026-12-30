@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
-import Alert from '@proton/components/components/alert/Alert';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
@@ -88,8 +88,8 @@ const ComposerInnerModals = ({
                     onSubmit={handleDelete}
                     submitActions={<Button color="danger" type="submit">{c('Action').t`Delete`}</Button>}
                 >
-                    <Alert className="mb-4" type="error">{c('Info')
-                        .t`Are you sure you want to permanently delete this draft?`}</Alert>
+                    <Banner className="mb-4" variant="danger">{c('Info')
+                        .t`Are you sure you want to permanently delete this draft?`}</Banner>
                 </ComposerInnerModal>
             )}
             {innerModal === ComposerInnerModalStates.NoRecipients && (
@@ -123,13 +123,13 @@ const ComposerInnerModals = ({
                     onSubmit={handleSendAnyway}
                     submit={c('Action').t`Send anyway`}
                 >
-                    <Alert>
+                    <Banner variant="info">
                         {c('Info')
                             .t`You wrote “${attachmentsFoundKeyword}”, but no attachment has been added. Do you want to send your message anyway?`}
                         <div>
                             <Href href={getKnowledgeBaseUrl('/attachment-reminders')}>{c('Link').t`Learn more`}</Href>
                         </div>
-                    </Alert>
+                    </Banner>
                 </ComposerInnerModal>
             )}
             {innerModal === ComposerInnerModalStates.NoReplyEmail && (
@@ -142,13 +142,13 @@ const ComposerInnerModals = ({
                     onSubmit={handleSendAnyway}
                     submit={c('Action').t`Send anyway`}
                 >
-                    <Alert className="mb-4">
+                    <Banner variant="info" className="mb-4">
                         {
                             // translator: Full sentence is "The email address "boldNoReplyEmail" does not seem to accept replies. Are you sure you want to send your message?"
                             c('Info')
                                 .jt`The email address ${boldNoReplyEmail} does not seem to accept replies. Are you sure you want to send your message?`
                         }
-                    </Alert>
+                    </Banner>
                     <label className="flex flex-align-center">
                         <Checkbox
                             checked={dontShowAgain}

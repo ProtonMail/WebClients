@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
@@ -11,7 +12,6 @@ import {
     getSharedCalendarSubHeaderText,
 } from '@proton/calendar/sharing/shareProton/shareProton';
 import { getCalendarHasSubscriptionParameters } from '@proton/calendar/subscribe/helpers';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { IcPen } from '@proton/icons/icons/IcPen';
@@ -120,7 +120,7 @@ const CalendarSubpageHeaderSection = ({ calendar, defaultCalendar, holidaysCalen
                             ))}
                     </div>
                     {isNotSyncedInfo && (
-                        <Alert className="my-4" type="warning">
+                        <Banner className="my-4" variant="warning">
                             {isNotSyncedInfo.longText}
                             {isNotSyncedInfo.isSyncing ? null : (
                                 <div>
@@ -129,7 +129,7 @@ const CalendarSubpageHeaderSection = ({ calendar, defaultCalendar, holidaysCalen
                                     </Href>
                                 </div>
                             )}
-                        </Alert>
+                        </Banner>
                     )}
                 </div>
                 <span className="ml-4 pt-2 shrink-0">

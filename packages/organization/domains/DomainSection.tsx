@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import type { SupportedProvider } from '@proton/activation/src/oles/providers';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
-import Alert from '@proton/components/components/alert/Alert';
 import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getZoneManagerOptions } from '@proton/shared/lib/domains/zoneManagerDetails';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -45,7 +45,7 @@ const DomainSection = ({
 
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {isProtonSubdomain ? (
                     c('Label for a Proton subdomain')
                         .t`This subdomain is provided by ${BRAND_NAME}, and its DNS records are managed for you.`
@@ -58,7 +58,7 @@ const DomainSection = ({
                         </div>
                     </>
                 )}
-            </Alert>
+            </Banner>
             {domain?.ID ? (
                 <InputField label={c('Label').t`Domain name`} as="div">
                     {domainName}
@@ -77,8 +77,8 @@ const DomainSection = ({
                 />
             )}
             {!domain?.ID && domainName.toLowerCase().startsWith('www.') ? (
-                <Alert className="mb-4" type="warning">{c('Domain modal')
-                    .t`'www' subdomains are typically not used for email. Are you sure you want to use this domain value?`}</Alert>
+                <Banner className="mb-4" variant="warning">{c('Domain modal')
+                    .t`'www' subdomains are typically not used for email. Are you sure you want to use this domain value?`}</Banner>
             ) : null}
             {isLookupEnabled && domain?.ID && !isProtonSubdomain ? (
                 <div className="max-w-custom" style={{ '--max-w-custom': '32em' }}>

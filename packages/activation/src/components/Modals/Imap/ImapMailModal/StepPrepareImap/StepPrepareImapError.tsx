@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Alert from '@proton/components/components/alert/Alert';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { EasyTrans } from '../../../../../helpers/easyTrans';
@@ -21,37 +21,37 @@ const StepPrepareError = ({ isLabelMapping, errors, showSizeWarning }: Props) =>
     return (
         <>
             {showSizeWarning && (
-                <Alert className="my-4" type="warning">
+                <Banner className="my-4" variant="warning">
                     <div className="mb-4">
                         {c('Warning')
                             .t`This import may exceed the storage capacity currently available in your ${BRAND_NAME} account. Please consider customizing your import.`}
                     </div>
-                </Alert>
+                </Banner>
             )}
 
             {errors.includes(MAX_FOLDERS_LIMIT_REACHED) && (
-                <Alert className="my-4" type="error">
+                <Banner className="my-4" variant="danger">
                     {c('Error')
                         .t`There are too many folders in your external account. Please customize the import to delete some folders.`}
-                </Alert>
+                </Banner>
             )}
 
             {(errors.includes(FOLDER_NAMES_TOO_LONG) || errors.includes(LABEL_NAMES_TOO_LONG)) && (
-                <Alert className="my-4" type="error">
+                <Banner className="my-4" variant="danger">
                     {trans.errorItemsLimit()}
-                </Alert>
+                </Banner>
             )}
 
             {errors.includes(UNAVAILABLE_NAMES) && (
-                <Alert className="my-4" type="error">
+                <Banner className="my-4" variant="danger">
                     {trans.errorUnavailableName()}
-                </Alert>
+                </Banner>
             )}
 
             {errors.includes(RESERVED_NAMES) && (
-                <Alert className="my-4" type="error">
+                <Banner className="my-4" variant="danger">
                     {trans.errorReservedName()}
-                </Alert>
+                </Banner>
             )}
         </>
     );

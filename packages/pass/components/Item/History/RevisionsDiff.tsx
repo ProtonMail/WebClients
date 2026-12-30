@@ -4,8 +4,8 @@ import { Redirect, useParams } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
 import { IcClockRotateLeft } from '@proton/icons/icons/IcClockRotateLeft';
 
@@ -168,9 +168,9 @@ export const RevisionDiff: FC = () => {
                 submitText={c('Action').t`Restore`}
                 title={c('Title').t`Restore this version?`}
             >
-                <Alert className="mb-4" type="info">
+                <Banner className="mb-4" variant="info">
                     {c('Info').t`This version will be added to the history as the newest version.`}
-                </Alert>
+                </Banner>
             </ConfirmationModal>
         </ItemHistoryPanel>
     );

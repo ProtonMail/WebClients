@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
@@ -15,7 +16,6 @@ import {
     getOwnedPersonalCalendars,
     getProbablyActiveCalendars,
 } from '@proton/calendar/calendar';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -169,7 +169,11 @@ const CalendarDeleteSection = ({ calendars, calendar, defaultCalendar, isShared 
             <SettingsSection className="container-section-sticky-section">
                 <div className="h2 mb-1 text-bold">{c('Remove calendar section title').t`Remove calendar`}</div>
                 <SettingsParagraph large>{description}</SettingsParagraph>
-                {deleteDefaultAlertText && <Alert className="mb-4">{deleteDefaultAlertText}</Alert>}
+                {deleteDefaultAlertText && (
+                    <Banner variant="info" className="mb-4">
+                        {deleteDefaultAlertText}
+                    </Banner>
+                )}
                 <Button color="danger" onClick={() => setIsDeleteModalOpen(true)}>
                     {deleteText}
                 </Button>

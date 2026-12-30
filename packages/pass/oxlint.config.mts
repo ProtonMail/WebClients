@@ -7,6 +7,7 @@ import { allGlobs } from '@proton/oxlint-config/globs';
 import { refObjectNullOverride } from '@proton/oxlint-config/react19';
 
 export default createOxlintConfig({
+    restrictedImports: { rollout: ['deprecated-alert'] },
     ignorePatterns: ['asm/**', 'docs/starlight/**'],
     overrides: [
         refObjectNullOverride,

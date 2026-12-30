@@ -2,8 +2,8 @@ import type { FC, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
-import Alert from '@proton/components/components/alert/Alert';
 
 import proxyScreenshot from '../../../../assets/alias/proxy-screenshot.png';
 import { ClickToCopy } from '../../../Form/Field/Control/ClickToCopy';
@@ -192,16 +192,16 @@ export const getDNSSections = (domain: CustomDomain): CustomDomainDNSSection[] =
                         <CopyValue label={c('Label').t`Domain:`} value={copyDkim03Domain} />
                         <CopyValue label={c('Label').t`Value:`} value={copyDkim03Value} />
                     </Card>
-                    <Alert className="mb-3" type="success">
+                    <Banner className="mb-3" variant="success">
                         <div>{getDomainValueMessage(domainKey)}</div>
                         {c('Description')
                             .jt`If you are using a subdomain, e.g. subdomain.domain.com, you need to use ${domainKeyExampleSubdomain} as the domain instead. That means, if your domain is mail.domain.com you should enter ${domainKeyExampleMail} as the Domain.`}
-                    </Alert>
-                    <Alert className="mb-3" type="success">
+                    </Banner>
+                    <Banner className="mb-3" variant="success">
                         <div className="mb-3">{c('Description')
                             .t`If you are using Cloudflare, please make sure to not select the Proxy option.`}</div>
                         <img src={proxyScreenshot} alt="Image of Cloudflare Proxy option" />
-                    </Alert>
+                    </Banner>
                 </>
             ),
             isVerified: domain.DkimVerified,
@@ -220,13 +220,13 @@ export const getDNSSections = (domain: CustomDomain): CustomDomainDNSSection[] =
                         <CopyValue label={c('Label').t`Domain:`} value={copyDmarcDomain} />
                         <CopyValue label={c('Label').t`Value:`} value={copyDmarcValue} />
                     </Card>
-                    <Alert className="mb-3" type="success">
+                    <Banner className="mb-3" variant="success">
                         <div>{getDomainValueMessage(dmarc)}</div>
                         <div>
                             {c('Description')
                                 .jt`If you are using a subdomain, e.g. ${subdomainExample}, you need to use ${dmarcExampleSubdomain} as the domain instead.`}
                         </div>
-                    </Alert>
+                    </Banner>
                 </>
             ),
             isVerified: domain.DmarcVerified,

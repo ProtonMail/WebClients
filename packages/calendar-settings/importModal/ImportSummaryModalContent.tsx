@@ -1,9 +1,9 @@
 import { c, msgid } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { DynamicProgress } from '@proton/atoms/DynamicProgress/DynamicProgress';
 import { extractTotals } from '@proton/calendar/import/import';
 import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
-import Alert from '@proton/components/components/alert/Alert';
 
 import ErrorDetails from './ErrorDetails';
 
@@ -65,9 +65,9 @@ const ImportSummaryModalContent = ({ model }: Props) => {
         }
 
         return (
-            <Alert className="mb-4" type={isPartialSuccess ? 'warning' : 'error'}>
+            <Banner className="mb-4" variant={isPartialSuccess ? 'warning' : 'danger'}>
                 {alertMessage}
-            </Alert>
+            </Banner>
         );
     };
 

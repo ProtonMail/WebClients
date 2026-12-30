@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
@@ -10,7 +11,6 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
@@ -38,7 +38,7 @@ const MXSection = ({ records, dnsSettingsLink }: Props) => {
     const handleCopy = () => createNotification({ text: c('Success').t`Value copied to clipboard` });
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {/*
                  * translator: Variables are the following
                  * ${MAIL_APP_NAME}: Proton Mail string
@@ -47,7 +47,7 @@ const MXSection = ({ records, dnsSettingsLink }: Props) => {
                  */}
                 {c('Info')
                     .jt`Before you can receive emails for your custom domain addresses at ${MAIL_APP_NAME}, you need to add the following two MX records in your DNS console (located on the platform where you purchased the custom domain). You can find an example and some helpful tips ${kbLink}.`}
-            </Alert>
+            </Banner>
             <Label>{c('Label')
                 .t`Please add the following two MX records. Note: DNS records can take several hours to update.`}</Label>
             {dnsSettingsLink}
@@ -78,7 +78,7 @@ const MXSection = ({ records, dnsSettingsLink }: Props) => {
                     ))}
                 </TableBody>
             </Table>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {c('Info')
                     .t`Delete any other MX records or make sure ${MAIL_APP_NAME}'s Priority is the lowest number.`}
                 <br />
@@ -90,7 +90,7 @@ const MXSection = ({ records, dnsSettingsLink }: Props) => {
                  */}
                 {c('Info')
                     .jt`For users who are switching to ${MAIL_APP_NAME} from another email service, select the ${boldAddresses} tab and add all active email addresses before changing the MX record to ensure a smooth transition.`}
-            </Alert>
+            </Banner>
         </>
     );
 };

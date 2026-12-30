@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
@@ -12,7 +13,6 @@ import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { getCalendarsLimitReachedText } from '@proton/calendar/calendarLimits';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -165,9 +165,9 @@ const OtherCalendarsSection = ({
             </div>
         </Card>
     ) : (
-        <Alert className="mb-4" type="info">
+        <Banner className="mb-4" variant="info">
             {calendarsLimitReachedText}
-        </Alert>
+        </Banner>
     );
 
     return (

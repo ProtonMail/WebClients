@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 
-import Alert from '../../components/alert/Alert';
 import BugModal from '../support/BugModal';
 
 const ChallengeError = () => {
@@ -29,10 +29,10 @@ const ChallengeError = () => {
     return (
         <>
             {render && <BugModal {...bugReportModal} />}
-            <Alert className="mb-4" type="error">
+            <Banner className="mb-4" variant="danger">
                 {c('Error')
                     .jt`Something went wrong, please ${refresh} in order to proceed. If you still see this error message please contact our ${supportTeam}.`}
-            </Alert>
+            </Banner>
         </>
     );
 };

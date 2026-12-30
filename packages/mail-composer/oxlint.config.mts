@@ -3,6 +3,7 @@ import { refObjectNullOverride } from '@proton/oxlint-config/react19';
 
 export default createOxlintConfig({
     restrictedImports: {
+        rollout: ['deprecated-alert'],
         patterns: [
             {
                 group: ['@proton/mail', '@proton/mail/*'],

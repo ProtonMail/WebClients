@@ -2,8 +2,8 @@ import { type FC, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import Alert from '@proton/components/components/alert/Alert';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { IcLink } from '@proton/icons/icons/IcLink';
 import clsx from '@proton/utils/clsx';
@@ -100,7 +100,7 @@ export const SecureLinkCard: FC<Props> = ({
                 submitText={c('Action').t`Remove link`}
                 title={c('Title').t`Remove secure link?`}
             >
-                <Alert type="error">{c('Info').t`Are you sure you want to remove the link?`}</Alert>
+                <Banner variant="danger">{c('Info').t`Are you sure you want to remove the link?`}</Banner>
             </ConfirmationModal>
         </>
     );

@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { APPS } from '@proton/shared/lib/constants';
 
@@ -29,15 +29,15 @@ const AddressesSection = ({ onClose }: Props) => {
     if (organization?.MaxMembers > 1) {
         return (
             <>
-                <Alert className="mb-4">{c('Info for domain modal')
-                    .t`Add a new user to your organization and create an address for it.`}</Alert>
+                <Banner variant="info" className="mb-4">{c('Info for domain modal')
+                    .t`Add a new user to your organization and create an address for it.`}</Banner>
                 <div className="mb-4">
                     <ButtonLike as={SettingsLink} color="norm" onClick={() => onClose?.()} path="/users-addresses">{c(
                         'Action'
                     ).t`Add user`}</ButtonLike>
                 </div>
-                <Alert className="mb-4">{c('Info for domain modal')
-                    .t`Add a new address for the existing users of your organization.`}</Alert>
+                <Banner variant="info" className="mb-4">{c('Info for domain modal')
+                    .t`Add a new address for the existing users of your organization.`}</Banner>
                 <div className="mb-4">
                     <ButtonLike as={SettingsLink} color="norm" onClick={() => onClose?.()} path="/users-addresses">{c(
                         'Action'

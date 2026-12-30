@@ -8,6 +8,7 @@ import { useGetOrganization } from '@proton/account/organization/hooks';
 import { useGetOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
@@ -19,7 +20,6 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import Alert from '@proton/components/components/alert/Alert';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useLoading from '@proton/hooks/useLoading';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -129,9 +129,9 @@ const ReactivateOrganizationKeysModal = ({ onResetKeys, mode, onClose, ...rest }
             <ModalHeader title={title} />
             <ModalContent>
                 <div className="mb-4">{message}</div>
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     {warning}
-                </Alert>
+                </Banner>
                 <InputField
                     id="organizationPassword"
                     as={PasswordInputTwo}

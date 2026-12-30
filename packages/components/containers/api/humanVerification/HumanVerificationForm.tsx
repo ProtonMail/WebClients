@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -15,7 +16,6 @@ import type {
 } from '@proton/shared/lib/interfaces/HumanVerification';
 import { HumanVerificationSteps } from '@proton/shared/lib/interfaces/HumanVerification';
 
-import Alert from '../../../components/alert/Alert';
 import Captcha from './Captcha';
 import CodeMethod from './CodeMethod';
 import OwnershipMethod from './OwnershipMethod';
@@ -199,8 +199,8 @@ const HumanVerificationForm = ({
 
     if (tabs.length === 0) {
         return (
-            <Alert className="mb-4" type="error">{c('Human verification method')
-                .t`No verification method available`}</Alert>
+            <Banner className="mb-4" variant="danger">{c('Human verification method')
+                .t`No verification method available`}</Banner>
         );
     }
 

@@ -2,7 +2,7 @@ import { type FC, useEffect } from 'react';
 
 import { c } from 'ttag';
 
-import Alert from '@proton/components/components/alert/Alert';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import noop from '@proton/utils/noop';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
@@ -30,10 +30,10 @@ export const ConfirmDeleteItem: FC<ConfirmationPromptHandles & { item: ItemRevis
             message={
                 <div className="flex gap-y-4">
                     {shared && (
-                        <Alert type="error">
+                        <Banner variant="danger">
                             {c('Warning')
                                 .t`This item is currently shared. Deleting it will remove access for all other users.`}
-                        </Alert>
+                        </Banner>
                     )}
                     {c('Warning').t`Are you sure you want to permanently delete this item?`}
                 </div>
@@ -78,10 +78,10 @@ export const ConfirmMoveItem: FC<ConfirmationPromptHandles & ItemMoveIntent> = (
                             message={
                                 <div className="flex gap-y-4">
                                     {shared && (
-                                        <Alert type="error">
+                                        <Banner variant="danger">
                                             {c('Warning')
                                                 .t`This item is currently shared. Moving it to another vault will remove access for all other users.`}
-                                        </Alert>
+                                        </Banner>
                                     )}
 
                                     {hasLinks &&

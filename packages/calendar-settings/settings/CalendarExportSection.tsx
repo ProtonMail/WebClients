@@ -2,11 +2,11 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { SelectChangeEvent } from '@proton/atoms/SelectTwo/select';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
@@ -44,9 +44,9 @@ const CalendarExportSection = ({ personalCalendars, fallbackCalendar }: Props) =
             )}
 
             {!selectedCalendar && (
-                <Alert className="mb-4" type="warning">
+                <Banner className="mb-4" variant="warning">
                     {c('Info').t`You have no calendars to export.`}
-                </Alert>
+                </Banner>
             )}
 
             <SettingsParagraph>

@@ -2,12 +2,12 @@ import { c, msgid } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { updateInvitation, updateMemberPermission } from '@proton/shared/lib/api/calendars';
 import { MAX_CALENDAR_MEMBERS } from '@proton/shared/lib/calendar/constants';
@@ -57,13 +57,13 @@ const CalendarMemberAndInvitationList = ({
     return (
         <>
             {members.length + invitations.length >= MAX_CALENDAR_MEMBERS && (
-                <Alert type="info" className="mb-3">
+                <Banner variant="info" className="mb-3">
                     {c('Maximum shared calendar members reached alert').ngettext(
                         msgid`You have reached the maximum of ${MAX_CALENDAR_MEMBERS} member.`,
                         `You have reached the maximum of ${MAX_CALENDAR_MEMBERS} members.`,
                         MAX_CALENDAR_MEMBERS
                     )}
-                </Alert>
+                </Banner>
             )}
 
             <Table hasActions responsive="cards">
