@@ -17,7 +17,7 @@ vi.mock('../../../../hooks/useChatLimitGate', () => ({ useChatLimitGate: () => (
 vi.mock('../../../../hooks/useCopyNotification', () => ({
     useCopyNotification: () => ({ showCopyNotification: vi.fn() }),
 }));
-vi.mock('../../../../hooks/useLumoFlags', () => ({ useLumoFlags: () => ({}) }));
+vi.mock('../../../../hooks/useLumoFlags', () => ({ useLumoFlags: () => ({ artifactsView: true }) }));
 vi.mock('../../../../providers', () => ({ useLumoTheme: () => ({ isDarkLumoTheme: false }) }));
 vi.mock('../../../../providers/IsGuestProvider', () => ({ useIsGuest: () => true }));
 vi.mock('../../../../providers/WebSearchProvider', () => ({
@@ -37,7 +37,10 @@ vi.mock('../../../LumoIcon/LumoIcon', () => ({
 vi.mock('../../../Modals/AssistantFeedbackModal', () => ({ default: () => null }));
 vi.mock('../../../Modals/LinkWarningModal', () => ({ default: () => null }));
 vi.mock('../../../SiblingSelector', () => ({ default: () => null }));
-vi.mock('../../artifact/ArtifactChip', () => ({ ArtifactChip: () => null }));
+vi.mock('../../artifact/ArtifactContext', () => ({ useArtifactContext: () => ({ resetPanelUserClosed: vi.fn() }) }));
+vi.mock('../../artifact/ArtifactChip', () => ({
+    ArtifactChip: ({ artifact }: { artifact: { title: string } }) => <div>{artifact.title}</div>,
+}));
 vi.mock('../../artifact/ArtifactChipLoading', () => ({ ArtifactChipLoading: () => null }));
 vi.mock('../../artifact/ArtifactActionUserMessage', () => ({ ArtifactActionUserMessage: () => null }));
 vi.mock('./actionToolbar/LumoCopyButton', () => ({ default: () => null }));
@@ -45,7 +48,9 @@ vi.mock('./askUserQuestions/AskUserQuestionsToolMessage', () => ({ AskUserQuesti
 vi.mock('./createSchedule/CreateScheduleToolMessage', () => ({ CreateScheduleToolMessage: () => null }));
 vi.mock('./toolCall/SourcesBlock', () => ({ SourcesButton: () => null }));
 vi.mock('./AssistantMessage/SuggestedQuestions', () => ({ SuggestedQuestions: () => null }));
-vi.mock('./AssistantMessage/toolCallTimeline/RenderBlocks', () => ({ RenderBlocks: () => null }));
+vi.mock('../../../LumoMarkdown/LazyMarkdownComponents', () => ({
+    LazyProgressiveMarkdownRenderer: ({ content }: { content: string }) => <p>{content}</p>,
+}));
 vi.mock('./UserMessage/useNativeMessageEdit', () => ({ default: () => ({ startNativeEdit: vi.fn() }) }));
 vi.mock('./useCollapsibleMessageContent', () => ({
     default: () => ({
@@ -130,6 +135,68 @@ it('keeps Edit and Regenerate disabled until Stop cleanup releases the conversat
     expect(screen.getByRole('textbox')).toHaveValue('Edited after Stop');
     act(() => edit.mock.calls[0][3]());
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+});
+
+const canvasMessage = (toolCalls: unknown[], overrides: Partial<Message> = {}, onRetryPanelToggle = vi.fn()) => {
+    const message: Message = {
+        id: 'answer',
+        conversationId: 'chat',
+        createdAt: '2026-01-01T00:00:00Z',
+        role: Role.Assistant,
+        status: 'succeeded',
+        reasoning: 'Planning the update.',
+        blocks: toolCalls.map((toolCall) => ({ type: 'tool_call', content: JSON.stringify(toolCall), toolCall })),
+        ...overrides,
+    };
+    return (
+        <AssistantMessage
+            message={message}
+            messageChain={[message]}
+            handleRegenerateMessage={vi.fn()}
+            siblingInfo={{ idx: 0, count: 1, onPrev: vi.fn(), onNext: vi.fn() }}
+            isLastMessage
+            isRunning={false}
+            onToggleMessageSource={vi.fn()}
+            onToggleFilesManagement={vi.fn()}
+            isGenerating={message.status === undefined}
+            onRetryPanelToggle={onRetryPanelToggle}
+            messageChainRef={createRef<HTMLDivElement>()}
+            sourcesContainerRef={createRef<HTMLDivElement>()}
+            handleOpenSources={vi.fn()}
+            handleOpenFiles={vi.fn()}
+        />
+    );
+};
+
+it('shows a retry hint instead of a success summary when a canvas call never completes', () => {
+    const announcement = { name: 'create_artifact' };
+    const { rerender } = render(canvasMessage([announcement], { status: undefined }));
+    expect(screen.queryByText(/couldn’t update the canvas/i)).toBeNull();
+
+    const retry = vi.fn();
+    rerender(canvasMessage([{ ...announcement, arguments: '{"title":"Demo","content":"' }], {}, retry));
+    expect(screen.queryByText(/worked in your canvas/i)).toBeNull();
+    expect(screen.getByText(/couldn’t update the canvas/i)).toBeInTheDocument();
+    const regenerate = screen.getByRole('button', { name: 'Regenerate' });
+    fireEvent.click(regenerate);
+    expect(retry).toHaveBeenCalledWith('answer', true, regenerate);
+});
+
+it('reports a saved canvas call whose JSON ended before the arguments were complete', () => {
+    render(canvasMessage([], { blocks: [{ type: 'tool_call', content: '{"name":"create_artifact","arguments":{' }] }));
+    expect(screen.getByText(/couldn’t update the canvas/i)).toBeInTheDocument();
+});
+
+it('does not report a failed update after a correction in the same reply or a user stop', () => {
+    const announcement = { name: 'create_artifact' };
+    const corrected = { ...announcement, arguments: { id: 'demo', title: 'Demo', content: 'Updated' } };
+    const { rerender } = render(canvasMessage([announcement, corrected]));
+    expect(screen.getByText('Demo')).toBeInTheDocument();
+    expect(screen.queryByText(/couldn’t update the canvas/i)).toBeNull();
+
+    rerender(canvasMessage([announcement], { stoppedByUser: true }));
+    expect(screen.queryByText(/couldn’t update the canvas/i)).toBeNull();
+    expect(screen.getByText(/you stopped/i)).toBeInTheDocument();
 });
 
 it('replaces the loading card with the restored upload and opens its preview', () => {

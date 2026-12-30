@@ -14,7 +14,11 @@ import {
 } from '../../../util/telemetry';
 import type { ArtifactToolMode } from '../helper';
 import type { ArtifactRegistry } from './artifactRegistry';
-import { CREATE_ARTIFACT_TOOL_NAME, parseCompleteArtifactToolCall } from './createArtifactTool';
+import {
+    CREATE_ARTIFACT_NAME_PATTERN,
+    CREATE_ARTIFACT_TOOL_NAME,
+    parseCompleteArtifactToolCall,
+} from './createArtifactTool';
 
 /**
  * Messages that can produce an artifact version *in this tab*: assistant messages this client
@@ -112,9 +116,6 @@ export type ArtifactVersionTelemetryEvent =
     | { kind: 'created'; payload: ArtifactCreatedEventPayload }
     | { kind: 'revised'; payload: ArtifactRevisedEventPayload }
     | { kind: 'invalid'; payload: ArtifactToolCallInvalidEventPayload };
-
-// When the call's JSON didn't parse, its name can only be found in the raw string.
-const CREATE_ARTIFACT_NAME_PATTERN = new RegExp(`"name"\\s*:\\s*"${CREATE_ARTIFACT_TOOL_NAME}"`);
 
 /** Why each create_artifact call in the message produced no creation, and whether any call did. */
 function inspectArtifactToolCalls(message: Message): {

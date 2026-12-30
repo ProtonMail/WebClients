@@ -7,6 +7,9 @@ import { type ArtifactType, type ParsedArtifact, hashArtifactIdentity, isArtifac
 
 export const CREATE_ARTIFACT_TOOL_NAME = 'create_artifact';
 
+// A saved call may end mid-JSON. Recognize its name for error reporting only, never to recover partial content.
+export const CREATE_ARTIFACT_NAME_PATTERN = new RegExp(`"name"\\s*:\\s*"${CREATE_ARTIFACT_TOOL_NAME}"`);
+
 // "Artifact" is the internal and model-facing term; users see "creation", and the panel is the
 // "canvas". Without this, the model echoes the tool's own vocabulary ("I've created an artifact
 // in the side panel") back to the user. The third example only names slide decks when the model
