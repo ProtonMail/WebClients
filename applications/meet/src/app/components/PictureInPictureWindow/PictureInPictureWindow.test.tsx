@@ -21,7 +21,7 @@ import {
     setLocalParticipantIdentity,
 } from '@proton/meet/store/slices/participants/participantsSlice';
 import { sortedParticipantsReducer } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
-import { screenShareStatusReducer } from '@proton/meet/store/slices/screenShareStatusSlice';
+import { screenShareStatusReducer, setParticipantScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
 import { settingsReducer } from '@proton/meet/store/slices/settings';
 import {
     MeetingSideBars,
@@ -67,12 +67,22 @@ vi.mock('../../contexts/MeetCoreClientContext', () => ({
     useMeetCoreClient: () => ({}),
 }));
 
+const mockParticipants = vi.hoisted(() => ({ current: [] as { identity: string; isLocal: boolean }[] }));
+
 vi.mock('../../contexts/ParticipantsProvider/SortedParticipantsProvider', () => ({
-    useSortedParticipants: () => [],
+    useSortedParticipants: () => mockParticipants.current,
+}));
+
+vi.mock('./PictureInPictureTile', () => ({
+    PictureInPictureTile: () => null,
 }));
 
 vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: () => false,
+}));
+
+vi.mock('../../hooks/screenShare/useScreenShareVideo', () => ({
+    useScreenShareVideo: () => ({ current: null }),
 }));
 
 vi.mock('../Chat/Chat', () => ({
@@ -185,6 +195,7 @@ const openChatFromMoreOptions = async () => {
 describe('PictureInPictureWindow', () => {
     afterEach(() => {
         vi.useRealTimers();
+        mockParticipants.current = [];
     });
 
     it('opens the chat in place of the people, and returns focus to More options when it closes', async () => {
@@ -384,6 +395,46 @@ describe('PictureInPictureWindow', () => {
         });
 
         expect(within(windowDocument.body).getByRole('dialog', { name: 'Use your camera?' })).toBeInTheDocument();
+    });
+
+    it('shows someone else’s share', () => {
+        const { store } = renderWindow();
+
+        act(() => {
+            store.dispatch(setParticipantScreenShare(REMOTE_IDENTITY));
+        });
+
+        expect(screen.getByRole('group', { name: 'Lin Park is presenting' })).toBeInTheDocument();
+    });
+
+    it('does not show your own share', () => {
+        const { store } = renderWindow();
+
+        act(() => {
+            store.dispatch(setParticipantScreenShare(LOCAL_IDENTITY));
+        });
+
+        expect(screen.queryByRole('group', { name: /is presenting/ })).not.toBeInTheDocument();
+    });
+
+    it('shows as many people while you share as with no share, and fewer while someone else shares', () => {
+        mockParticipants.current = [
+            { identity: LOCAL_IDENTITY, isLocal: true },
+            ...['b', 'c', 'd', 'e'].map((identity) => ({ identity, isLocal: false })),
+        ];
+        const { store } = renderWindow();
+
+        expect(screen.getByText('2 more participants')).toBeInTheDocument();
+
+        act(() => {
+            store.dispatch(setParticipantScreenShare(LOCAL_IDENTITY));
+        });
+        expect(screen.getByText('2 more participants')).toBeInTheDocument();
+
+        act(() => {
+            store.dispatch(setParticipantScreenShare(REMOTE_IDENTITY));
+        });
+        expect(screen.getByText('3 more participants')).toBeInTheDocument();
     });
 
     it('is in use from a key press in its document until a pointer down in the call tab', () => {

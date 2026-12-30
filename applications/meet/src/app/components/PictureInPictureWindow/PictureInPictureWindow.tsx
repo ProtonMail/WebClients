@@ -6,7 +6,7 @@ import { c, msgid } from 'ttag';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectActiveSpeakerIdentity } from '@proton/meet/store/slices/participants/participantsSlice';
-import { selectIsScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
+import { selectIsLocalScreenShare, selectIsScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
 import { selectSelfView } from '@proton/meet/store/slices/settings';
 import {
     pictureInPictureWindowClosed,
@@ -40,7 +40,9 @@ export const PictureInPictureWindow = () => {
     const participants = useSortedParticipants();
     const selfView = useMeetSelector(selectSelfView);
     const speakerIdentity = useMeetSelector(selectActiveSpeakerIdentity);
-    const isScreenShare = useMeetSelector(selectIsScreenShare);
+    const isRemoteScreenShare = useMeetSelector(
+        (state) => selectIsScreenShare(state) && !selectIsLocalScreenShare(state)
+    );
     const waitingRoomParticipantsCount = useMeetSelector(selectWaitingParticipantsCount);
 
     const isChatOpen = useMeetSelector(selectPictureInPictureChatOpen);
@@ -103,7 +105,7 @@ export const PictureInPictureWindow = () => {
         participants,
         speakerIdentity,
         selfView,
-        isScreenShare,
+        isScreenShare: isRemoteScreenShare,
     });
 
     return (
@@ -121,7 +123,7 @@ export const PictureInPictureWindow = () => {
                     <Chat isPictureInPicture onClose={closeChat} />
                 ) : (
                     <>
-                        {isScreenShare && (
+                        {isRemoteScreenShare && (
                             <div className="picture-in-picture-screen-share flex-none ratio-16/9 overflow-hidden">
                                 <ScreenShareTile />
                             </div>

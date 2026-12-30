@@ -26,6 +26,11 @@ $small-radius: 1rem;
 .picture-in-picture-screen-share {
 	max-block-size: 50%;
 	border-radius: $large-radius;
+
+	// A share that isn't 16:9 sits on the tile's fill instead of the call's black bars.
+	.screen-share-video {
+		background: transparent;
+	}
 }
 
 .picture-in-picture-people {
