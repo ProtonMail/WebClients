@@ -1,7 +1,4 @@
-/**
- * Currently this is basically a copy of sendEncrypt from the mail repo. TO BE IMPROVED
- */
-import type { PrivateKeyReference, PublicKeyReference, SessionKey } from '@protontech/crypto';
+import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 
 import { MIME_TYPES } from '@proton/shared/lib/constants';
@@ -15,39 +12,9 @@ import { getSessionKey } from '@proton/shared/lib/mail/send/attachments';
 import isTruthy from '@proton/utils/isTruthy';
 import mergeUint8Arrays from '@proton/utils/mergeUint8Arrays';
 
-interface AttachmentKeys {
-    Attachment: Attachment;
-    SessionKey: SessionKey;
-}
+import { type AttachmentKeys, encryptKeyPacket, generateAES256SessionKey, packToBase64 } from '../sessionKeys';
 
 const { SEND_CLEAR, SEND_CLEAR_MIME } = PACKAGE_TYPE;
-
-const packToBase64 = ({ data, algorithm: Algorithm = 'aes256' }: SessionKey) => {
-    return { Key: data.toBase64(), Algorithm };
-};
-
-const encryptKeyPacket = async ({
-    sessionKeys = [],
-    publicKeys = [],
-    passwords = [],
-}: {
-    sessionKeys?: SessionKey[];
-    publicKeys?: PublicKeyReference[];
-    passwords?: string[];
-}) =>
-    Promise.all(
-        sessionKeys.map(async (sessionKey) => {
-            const encryptedSessionKey = await CryptoProxy.encryptSessionKey({
-                data: sessionKey.data,
-                algorithm: sessionKey.algorithm,
-                encryptionKeys: publicKeys,
-                passwords,
-                format: 'binary',
-            });
-
-            return encryptedSessionKey.toBase64();
-        })
-    );
 
 /**
  * Encrypt the attachment session keys and add them to the package
@@ -87,14 +54,6 @@ const encryptAttachmentKeys = async ({
 
     return Promise.all(promises);
 };
-
-/**
- * Generate random session key in the format openpgp creates them
- */
-const generateSessionKeyHelper = async (): Promise<SessionKey> => ({
-    algorithm: 'aes256',
-    data: await CryptoProxy.generateSessionKeyForAlgorithm('aes256'),
-});
 
 /**
  * Encrypts the draft body. This is done separately from the other bodies so we can make sure that the send body
@@ -159,7 +118,7 @@ const encryptBodyPackage = async ({
 
     const sessionKey = cleanPublicKeys.length
         ? await CryptoProxy.generateSessionKey({ recipientKeys: cleanPublicKeys })
-        : await generateSessionKeyHelper();
+        : await generateAES256SessionKey();
     // we encrypt using `sessionKey` directly instead of `encryptionKeys` so that returned message only includes
     // symmetrically encrypted data
     const { message: encryptedData } = await CryptoProxy.encryptMessage({

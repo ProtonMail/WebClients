@@ -8,10 +8,8 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { SAVE_DRAFT_ERROR_CODES } from '@proton/mail-message/constants';
 import { pickMessageInfosForSentry } from '@proton/mail-message/helpers/errors';
-import { encryptPackages } from '@proton/mail-message/helpers/send/draft/sendEncrypt';
+import { generateDraftPackages } from '@proton/mail-message/helpers/send/draft/generateDraftPackages';
 import { sendFormatter } from '@proton/mail-message/helpers/send/draft/sendFormatter';
-import { attachSubPackages } from '@proton/mail-message/helpers/send/draft/sendSubPackages';
-import { generateTopPackages } from '@proton/mail-message/helpers/send/draft/sendTopPackages';
 import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import { useGetAttachment } from '@proton/mail-message/hooks/attachments/useAttachment';
 import { useGetMessage } from '@proton/mail-message/hooks/message/useGetMessage';
@@ -161,16 +159,15 @@ export const useSendMessage = () => {
                     throw new Error(errorMessage);
                 }
 
-                let packages = await generateTopPackages(
+                const packages = await generateDraftPackages({
                     message,
                     messageKeys,
+                    emails,
                     mapSendPrefs,
                     getAttachment,
                     onUpdateAttachment,
-                    api
-                );
-                packages = await attachSubPackages(packages, message.data, emails, mapSendPrefs, api);
-                packages = await encryptPackages(message, messageKeys, packages);
+                    api,
+                });
 
                 // expiresIn is not saved on the API and then empty in `message`, we need to refer to `inputMessage`
                 const { expiresIn, autoSaveContacts, scheduledAt } = inputMessage.draftFlags || {};
