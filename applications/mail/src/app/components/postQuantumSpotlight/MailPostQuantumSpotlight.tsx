@@ -21,6 +21,8 @@ import clsx from '@proton/utils/clsx';
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { layoutActions } from '../../store/layout/layoutSlice';
 
+import '@proton/atoms/Spotlight/Spotlight.scss';
+
 import './MailPostQuantumSpotlight.scss';
 
 // Same as CategoriesImproveSpotlight: lets the mailbox settle before it appears

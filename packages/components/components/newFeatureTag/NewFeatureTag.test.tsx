@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 
+import type { SpotlightProps } from '@proton/atoms/Spotlight/Spotlight';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/storage';
 
-import type { SpotlightProps } from '../spotlight/Spotlight';
 import type { IsActiveInEnvironmentContainer } from './NewFeatureTag';
 import NewFeatureTag from './NewFeatureTag';
 
@@ -13,9 +13,9 @@ const mockedRemoveItem = vi.mocked(removeItem);
 
 const SPOTLIGHT_ID = 'this-is-a-mocked-spotlight';
 const NEW_FEATURE_TAG_ID = 'this-is-a-test-instance-of-new-feature-tag';
-vi.mock('../spotlight/Spotlight', () => ({
+vi.mock('@proton/atoms/Spotlight/Spotlight', () => ({
     __esModule: true,
-    default: () => <div data-testid={SPOTLIGHT_ID}></div>,
+    Spotlight: () => <div data-testid={SPOTLIGHT_ID}></div>,
 }));
 
 describe('NewFeatureTag component', () => {

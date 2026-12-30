@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { allPopperPlacements } from '@proton/atoms/Popper/utils';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
+import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 
 type BorderRadius = 'xl' | 'lg' | 'md' | 'sm';
 
@@ -28,13 +29,29 @@ const placementOptions = allPopperPlacements.map((placement) => ({
 }));
 
 const meta: Meta<typeof Spotlight> = {
-    title: 'Components/Spotlight',
+    title: 'Atoms/Spotlight',
     component: Spotlight,
+    args: {
+        content: 'Content of the spotlight',
+        show: true,
+        children: <button type="button">Spotlight target</button>,
+    },
+    decorators: [
+        (Story) => (
+            <div className="py-8 flex justify-center">
+                <Story />
+            </div>
+        ),
+    ],
+    argTypes: {
+        onDisplayed: { action: 'displayed' },
+        onClose: { action: 'closed' },
+    },
     parameters: {
         docs: {
             description: {
                 component:
-                    'A spotlight overlay anchored to an element for onboarding or feature highlights. Supports configurable placement, border radius, and close button.',
+                    'Spotlight displays a callout next to its child or an explicit anchor. The caller decides when to show it.',
             },
         },
     },
@@ -46,7 +63,7 @@ export default meta;
 type Story = StoryObj<typeof Spotlight>;
 
 export const Default: Story = {
-    render: () => {
+    render: (args) => {
         const [targetSize, setTargetSize] = useState(sizeOptions[1].value);
         const [placement, setPlacement] = useState<PopperPlacement>(allPopperPlacements[0]);
         const [borderRadius, setBorderRadius] = useState<BorderRadius>('md');
@@ -111,8 +128,8 @@ export const Default: Story = {
                 </div>
                 <div className="flex flex-1 items-center justify-center border">
                     <Spotlight
-                        content="Content of the spotlight"
-                        show={show}
+                        {...args}
+                        show={args.show && show}
                         originalPlacement={placement}
                         borderRadius={borderRadius}
                         key={placement}
@@ -122,6 +139,51 @@ export const Default: Story = {
                         </div>
                     </Spotlight>
                 </div>
+            </div>
+        );
+    },
+};
+
+export const Discover: Story = {
+    args: {
+        type: 'discover',
+        originalPlacement: 'bottom',
+    },
+};
+
+export const New: Story = {
+    args: {
+        type: 'new',
+        originalPlacement: 'bottom',
+        size: 'large',
+        footer: 'Learn more in Settings.',
+        closeIcon: <IcCheckmark />,
+    },
+};
+
+export const WithoutCloseButton: Story = {
+    args: {
+        hasClose: false,
+        originalPlacement: 'bottom',
+    },
+};
+
+export const SeparateAnchor: Story = {
+    args: {
+        originalPlacement: 'bottom',
+        availablePlacements: ['bottom', 'right', 'top'],
+        isAboveModal: true,
+        style: { minInlineSize: '12em' },
+        className: 'border-none',
+        innerClassName: 'p-6',
+    },
+    render: (args) => {
+        const anchorRef = useRef<HTMLSpanElement>(null);
+
+        return (
+            <div className="flex gap-8 items-center">
+                <Spotlight {...args} anchorRef={anchorRef} />
+                <span ref={anchorRef}>Separate anchor</span>
             </div>
         );
     },

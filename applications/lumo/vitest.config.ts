@@ -20,7 +20,8 @@ export default mergeConfig(sharedVitestConfig, {
             })),
             {
                 find: /^.*\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm)$/,
-                replacement: '@proton/components/__mocks__/fileMock.js',
+                // Resolve independently of the asset importer, which may not depend on Components.
+                replacement: path.resolve(__dirname, '../../packages/components/__mocks__/fileMock.js'),
             },
             // nosemgrep: path-join-resolve-traversal -- constant path to the md mock, not user input
             { find: /\.md$/, replacement: path.resolve(__dirname, './src/__mocks__/mdMock.ts') },

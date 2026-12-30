@@ -3,11 +3,11 @@ import { useMemo, useRef } from 'react';
 import { fromUnixTime, isAfter } from 'date-fns';
 import { c } from 'ttag';
 
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 
 import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
-import Spotlight from '../spotlight/Spotlight';
 import useSpotlightShow from '../spotlight/useSpotlightShow';
 
 interface Props {

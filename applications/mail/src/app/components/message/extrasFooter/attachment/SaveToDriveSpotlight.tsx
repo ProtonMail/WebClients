@@ -1,7 +1,7 @@
 import type { ReactNode, RefObject } from 'react';
 import { useEffect, useState } from 'react';
 
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { useVisibilityTracker } from '@proton/hooks/useVisibilityTracker';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 

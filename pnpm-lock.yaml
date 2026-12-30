@@ -6577,6 +6577,9 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/styles':
+        specifier: workspace:^
+        version: link:../styles
       '@proton/theme':
         specifier: workspace:^
         version: link:../theme
@@ -6605,9 +6608,6 @@ importers:
       '@proton/oxlint-config':
         specifier: workspace:^
         version: link:../oxlint-config
-      '@proton/styles':
-        specifier: workspace:^
-        version: link:../styles
       '@proton/vitest-config':
         specifier: workspace:^
         version: link:../vitest-config

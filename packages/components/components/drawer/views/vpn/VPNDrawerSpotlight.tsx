@@ -7,6 +7,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { FeatureCode } from '@proton/features/interface';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlan } from '@proton/payments/core/subscription/helpers';
@@ -23,7 +24,6 @@ import ErrorBoundary from '../../../../containers/app/ErrorBoundary';
 import useDrawer from '../../../../hooks/drawer/useDrawer';
 import useSpotlightOnFeature from '../../../../hooks/useSpotlightOnFeature';
 import Logo from '../../../logo/Logo';
-import Spotlight from '../../../spotlight/Spotlight';
 import useSpotlightShow from '../../../spotlight/useSpotlightShow';
 import useVPNDrawerTelemetry from './useVPNDrawerTelemetry';
 

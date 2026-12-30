@@ -2,11 +2,11 @@ import type { ComponentProps, MutableRefObject, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import clsx from '@proton/utils/clsx';
 
 import PasswordStrengthIndicator from '../passwordStrengthIndicator/PasswordStrengthIndicator';
-import Spotlight from '../spotlight/Spotlight';
 import type { PasswordPolicyValidationResult } from './interface';
 import type { PasswordPolicyValidationHookResult } from './usePasswordPolicyValidation';
 

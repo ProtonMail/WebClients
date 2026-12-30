@@ -7,11 +7,11 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { APPS } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
-import Spotlight from '../../../../components/spotlight/Spotlight';
 import { useReferralTelemetry } from '../../hooks/useReferralTelemetry';
 import {
     getReferralMaxRewardCopy,

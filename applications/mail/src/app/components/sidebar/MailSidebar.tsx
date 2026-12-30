@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import SidebarDrawerItems from '@proton/components/components/drawer/SidebarDrawerItems';
 import Sidebar from '@proton/components/components/sidebar/Sidebar';
 import SidebarLogo from '@proton/components/components/sidebar/SidebarLogo';
 import SidebarNav from '@proton/components/components/sidebar/SidebarNav';
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import AppVersion from '@proton/components/components/version/AppVersion';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import SidebarStorageUpsell from '@proton/components/containers/payments/subscription/SidebarStorageUpsell';

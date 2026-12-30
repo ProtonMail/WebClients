@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 
 import { c } from 'ttag';
 
-import Spotlight from '@proton/components/components/spotlight/Spotlight';
+import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
 
 interface Props {
     show: boolean;
