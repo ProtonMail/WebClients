@@ -16,9 +16,6 @@ import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import Price from '@proton/components/components/price/Price';
-import AmountRow from '@proton/components/containers/payments/AmountRow';
-import PaymentInfo from '@proton/components/containers/payments/PaymentInfo';
-import CheckoutRow from '@proton/components/containers/payments/subscription/modal-components/helpers/CheckoutRow';
 import useDebounceInput from '@proton/hooks/useDebounceInput';
 import useLoading from '@proton/hooks/useLoading';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
@@ -50,8 +47,11 @@ import { ApplePayButton } from '../components/ApplePayButton';
 import { ChargebeeIdealButton } from '../components/ChargebeeIdealButton';
 import { WALLET_BUTTON_WIDTH } from '../components/ChargebeeIframe';
 import { ChargebeePaypalButton } from '../components/ChargebeePaypalButton';
+import { CheckoutRow } from '../components/CheckoutRow';
 import { GooglePayButton } from '../components/GooglePayButton';
 import { formatTax } from '../headless-checkout/tax-helpers';
+import { AmountRow } from './topUp/AmountRow';
+import { PaymentInfo } from './topUp/PaymentInfo';
 
 export type TopUpModalProps = {
     app: APP_NAMES;

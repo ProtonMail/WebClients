@@ -3,6 +3,7 @@ import type { MockedFunction } from 'vitest';
 
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useDomainsAddresses } from '@proton/account/domainsAddresses/hooks';
+import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { FeatureCode } from '@proton/features/interface';
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
@@ -12,8 +13,7 @@ import { flushPromises } from '@proton/test-api/flush-promises';
 import { addApiMock, apiMock, clearApiMocks } from '@proton/test-api/vitest/api';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { renderWithProviders } from '../../testing/renderWithProviders';
-import DomainMxTopBanner from './DomainMxTopBanner';
+import { DomainMxTopBanner } from './DomainMxTopBanner';
 
 vi.mock('@proton/unleash/useFlag');
 vi.mock('@proton/account/domains/hooks');

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
+import useEventManager from '@proton/components/hooks/useEventManager';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { parseTimeoutIntervals } from '@proton/shared/lib/eventManager/parseTimeoutIntervals';
 import { EventNotifier } from '@proton/shared/lib/eventNotifier/EventNotifier';
@@ -16,8 +17,6 @@ import { SentryCommonInitiatives, captureInitiativeMessage, getSentryError } fro
 import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 import noop from '@proton/utils/noop';
-
-import useEventManager from '../../hooks/useEventManager';
 
 /**
  * "Ping-o-matic": keeps a connection open to the event notifier and calls the event loop as soon as
@@ -96,7 +95,7 @@ export const useEventNotifier = ({
         return () => {
             eventNotifier.stop();
         };
-    }, [isPingOMaticEnabled, isDedicatedDomainEnabled, transport, api, API_URL, call, types, user.ID]);
+    }, [isPingOMaticEnabled, isDedicatedDomainEnabled, transport, api, API_URL, call, debug, types, user.ID]);
 
     useEffect(() => {
         if (!isPingChannelActive || extendedForeground === undefined || extendedBackground === undefined) {

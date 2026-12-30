@@ -43,7 +43,7 @@ vi.mock('@proton/unleash/useFlag', async (importOriginal) => {
     };
 });
 
-vi.mock('@proton/components/containers/payments/Checkout', () => {
+vi.mock('./Checkout', () => {
     const MockCheckout = ({
         children,
         renewNotice,
@@ -63,8 +63,7 @@ vi.mock('@proton/components/containers/payments/Checkout', () => {
         </>
     );
     return {
-        __esModule: true,
-        default: MockCheckout,
+        Checkout: MockCheckout,
     };
 });
 

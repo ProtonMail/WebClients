@@ -7,7 +7,7 @@ import { MOCK_PAYMENT_STATUS } from '@proton/payments/testing/api-endpoints';
 import { buildMultiSubscriptionContext } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { getUserMock } from '@proton/payments/testing/data-user';
 
-import PaymentSelector from './PaymentSelector';
+import { PaymentSelector } from './PaymentSelector';
 
 vi.mock('@proton/account/user/hooks', () => ({ useUser: vi.fn() }));
 vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContext', () => ({

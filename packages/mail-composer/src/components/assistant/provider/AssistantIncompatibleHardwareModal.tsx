@@ -1,5 +1,3 @@
-import type { JSX } from 'react';
-
 import { c } from 'ttag';
 
 import { userSettingsActions } from '@proton/account/userSettings';
@@ -22,24 +20,12 @@ interface Props {
     onReject?: () => void;
 }
 
-/**
- * TODO: Revert this later
- * We currently have an issue on the desktop app where it's not possible to run the assistant locally,
- * because "shader-f16" is missing.
- * We need to remove desktop app mentions from this modal for the release, and put them back once we have a fix
- */
-const AssistantIncompatibleBrowserModal = ({ modalProps, onReject, onResolve }: Props) => {
+export const AssistantIncompatibleHardwareModal = ({ modalProps, onReject, onResolve }: Props) => {
     const { createNotification } = useNotifications();
     const { onClose } = modalProps;
-    // const goToSettings = useSettingsLink();
     const [loading, withLoading] = useLoading();
     const dispatch = useDispatch();
     const api = useApi();
-
-    const handleRejectThenClose = () => {
-        onReject?.();
-        onClose?.();
-    };
 
     const handleUpdateSetting = async () => {
         const { UserSettings } = await api<{ UserSettings: UserSettings }>(
@@ -51,25 +37,27 @@ const AssistantIncompatibleBrowserModal = ({ modalProps, onReject, onResolve }: 
         onClose?.();
     };
 
-    /* translator:
-     * Full string for reference: Your browser doesn’t support the writing assistant. Try running it on Proton servers.
-     */
-    const modalText = c('Info').t`Your browser doesn't support the writing assistant. Try running it on servers.`;
+    const handleClose = () => {
+        onReject?.();
+        onClose?.();
+    };
 
-    const buttons: [JSX.Element, JSX.Element] | [JSX.Element, JSX.Element, JSX.Element] = (() => {
-        return [
-            <Button color="norm" onClick={() => withLoading(handleUpdateSetting())} loading={loading}>{c('Action')
-                .t`Run on ${BRAND_NAME} servers`}</Button>,
-            <Button onClick={handleRejectThenClose}>{c('Action').t`Cancel`}</Button>,
-        ];
-    })();
+    /* translator:
+     * Full string for reference: Sorry, your system doesn't support the writing assistant. We're working to extend compatibility to more systems.
+     */
+    const modalText = c('Info')
+        .t`Your hardware doesn't support running the writing assistant locally. Try running it on servers.`;
 
     return (
         <Prompt
-            title={c('Info').t`Browser not supported`}
-            buttons={buttons}
+            title={c('Header').t`Hardware not compatible`}
+            buttons={[
+                <Button color="norm" onClick={() => withLoading(handleUpdateSetting())} loading={loading}>{c('Action')
+                    .t`Run on ${BRAND_NAME} servers`}</Button>,
+                <Button onClick={handleClose}>{c('Action').t`Cancel`}</Button>,
+            ]}
             {...modalProps}
-            onClose={handleRejectThenClose}
+            onClose={handleClose}
         >
             <span className="mr-1">{modalText}</span>
             <Href
@@ -81,5 +69,3 @@ const AssistantIncompatibleBrowserModal = ({ modalProps, onReject, onResolve }: 
         </Prompt>
     );
 };
-
-export default AssistantIncompatibleBrowserModal;

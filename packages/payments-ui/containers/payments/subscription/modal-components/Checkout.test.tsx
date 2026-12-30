@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import Checkout, { type Props } from './Checkout';
+import { Checkout, type Props } from './Checkout';
 
 let props: Props;
 beforeEach(() => {

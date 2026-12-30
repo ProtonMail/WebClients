@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { postMessageFromIframe } from '@proton/shared/lib/drawer/helpers';
 import type { DrawerApp } from '@proton/shared/lib/drawer/interfaces';
 import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
 
-import useDrawer from './useDrawer';
-
-const useObserveDrawerIframeAppLocation = () => {
+export const useObserveDrawerIframeAppLocation = () => {
     const { APP_NAME } = useConfig();
     const { parentApp } = useDrawer();
 
@@ -24,7 +23,7 @@ const useObserveDrawerIframeAppLocation = () => {
                 parentApp
             );
         }
+        // Only report URL changes observed during a render, not changes to drawer context.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [window.location.href]);
 };
-
-export default useObserveDrawerIframeAppLocation;

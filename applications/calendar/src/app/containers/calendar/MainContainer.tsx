@@ -7,7 +7,6 @@ import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { getVisualCalendars, groupCalendarsByTaxonomy, sortCalendars } from '@proton/calendar/calendar';
 import { selectCalendarsBootstrap } from '@proton/calendar/calendarBootstrap';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
-import useDrawerParent from '@proton/components/hooks/drawer/useDrawerParent';
 import { QuickSettingsRemindersProvider } from '@proton/components/hooks/drawer/useQuickSettingsReminders';
 import { useInboxDesktopEventLoopRefresh } from '@proton/components/hooks/useInboxDesktopEventLoopRefresh';
 import { usePreventWasmLoading } from '@proton/components/hooks/usePreventWasmLoading';
@@ -31,6 +30,7 @@ import { getCalendarsToAct } from '../setup/helper';
 import MainContainerSetup from './MainContainerSetup';
 import { fromUrlParams } from './getUrlHelper';
 import NotificationManagerInjector from './notifications/NotificationManagerInjector';
+import { useDrawerParent } from './useDrawerParent';
 
 const MainContainer = () => {
     useCalendarFavicon();

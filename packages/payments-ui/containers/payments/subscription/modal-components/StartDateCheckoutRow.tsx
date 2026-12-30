@@ -7,7 +7,7 @@ interface Props {
     nextSubscriptionStart: number;
 }
 
-const StartDateCheckoutRow = ({ nextSubscriptionStart }: Props) => {
+export const StartDateCheckoutRow = ({ nextSubscriptionStart }: Props) => {
     // Plain text, as the info button's label is built from the tooltip
     const formattedTime = getReadableTime({ value: nextSubscriptionStart });
 
@@ -21,5 +21,3 @@ const StartDateCheckoutRow = ({ nextSubscriptionStart }: Props) => {
         </div>
     );
 };
-
-export default StartDateCheckoutRow;

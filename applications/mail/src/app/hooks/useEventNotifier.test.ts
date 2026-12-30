@@ -17,7 +17,7 @@ vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => mockConfig }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (name: string) => name === 'PingOMatic' }));
 vi.mock('@proton/unleash/useVariant', () => ({ useVariant: () => ({ payload: undefined }) }));
-vi.mock('../../hooks/useEventManager', () => ({ __esModule: true, default: () => mockEventManager }));
+vi.mock('@proton/components/hooks/useEventManager', () => ({ default: () => mockEventManager }));
 vi.mock('@proton/shared/lib/eventNotifier/EventNotifier', () => ({
     EventNotifier: vi.fn().mockImplementation(function () {
         return { start: vi.fn(), stop: vi.fn() };

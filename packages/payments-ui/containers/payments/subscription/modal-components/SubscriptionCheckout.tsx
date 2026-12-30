@@ -9,11 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Badge } from '@proton/atoms/Badge/Badge';
 import { EllipsisLoader } from '@proton/atoms/EllipsisLoader/EllipsisLoader';
 import { Info } from '@proton/atoms/Info/Info';
-import Checkout from '@proton/components/containers/payments/Checkout';
-import StartDateCheckoutRow from '@proton/components/containers/payments/StartDateCheckoutRow';
 import { AddonTooltip } from '@proton/components/containers/payments/subscription/modal-components/helpers/AddonTooltip';
-import CheckoutRow from '@proton/components/containers/payments/subscription/modal-components/helpers/CheckoutRow';
-import { getDisableCurrencySelector } from '@proton/components/containers/payments/subscription/modal-components/helpers/getDisableCurrencySelector';
 import { getWhatsIncluded } from '@proton/components/containers/payments/subscription/modal-components/helpers/included';
 import { show30DaysMoneyBackGuarantee } from '@proton/components/containers/payments/subscription/modal-components/helpers/show30DaysMoneyBackGuarantee';
 import { GuardBanner } from '@proton/payments-hooks/ui/components/GuardBanner';
@@ -45,8 +41,12 @@ import {
     isIdealAuthorizationNoteShown,
 } from '../../../../payment-methods/ideal/IdealAuthorizationText';
 import type { TaxCountryHook } from '../../../../ui/billing-address/hooks/useTaxCountry';
+import { CheckoutRow } from '../../../../ui/components/CheckoutRow';
 import { createCheckoutView } from '../../../../ui/headless-checkout/checkout-view';
+import { Checkout } from './Checkout';
+import { StartDateCheckoutRow } from './StartDateCheckoutRow';
 import { PlanDescription } from './helpers/PlanDescription';
+import { getDisableCurrencySelector } from './helpers/getDisableCurrencySelector';
 
 export const useAvailableCurrenciesForPlan = (
     plan: Plan | undefined,

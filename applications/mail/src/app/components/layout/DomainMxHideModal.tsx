@@ -26,7 +26,7 @@ const getUnreachableDomainsWarning = (domains: Domain[]) => {
     );
 };
 
-const DomainMxHideModal = ({ domains, onHide, ...rest }: Props) => {
+export const DomainMxHideModal = ({ domains, onHide, ...rest }: Props) => {
     return (
         <Prompt
             title={c('Title').t`Hide this reminder?`}
@@ -40,5 +40,3 @@ const DomainMxHideModal = ({ domains, onHide, ...rest }: Props) => {
         </Prompt>
     );
 };
-
-export default DomainMxHideModal;
