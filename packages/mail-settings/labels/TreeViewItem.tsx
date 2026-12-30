@@ -1,4 +1,4 @@
-import type { DragEvent, MouseEvent, ReactNode } from 'react';
+import type { DragEvent, ReactNode } from 'react';
 
 interface Props {
     disabled?: boolean;
@@ -7,7 +7,6 @@ interface Props {
     focussed?: boolean;
     children?: ReactNode;
     onDragEnd?: () => void;
-    onToggle?: () => void;
     onFocus?: () => void;
     onDragStart?: () => void;
     onDragOver?: (event: DragEvent) => void;
@@ -17,7 +16,7 @@ interface Props {
     title?: string;
 }
 
-const TreeViewItem = ({
+export const TreeViewItem = ({
     draggable = false,
     onDragEnd,
     onDragStart,
@@ -29,26 +28,14 @@ const TreeViewItem = ({
     toggled = false,
     focussed = false,
     children,
-    onToggle,
     onFocus,
     title,
 }: Props) => {
-    const handleClick = (event: MouseEvent) => {
-        event.stopPropagation();
-
-        if (disabled) {
-            return;
-        }
-
-        onToggle?.();
-    };
-
     return (
         <li
             title={title}
             role={children ? 'treeitem' : 'none'}
             tabIndex={focussed ? 0 : -1}
-            onClick={handleClick}
             onFocus={onFocus}
             aria-expanded={toggled}
             className="treeview-item"
@@ -68,5 +55,3 @@ const TreeViewItem = ({
         </li>
     );
 };
-
-export default TreeViewItem;

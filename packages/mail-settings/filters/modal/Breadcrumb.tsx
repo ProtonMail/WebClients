@@ -4,6 +4,8 @@ import { Fragment } from 'react';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import clsx from '@proton/utils/clsx';
 
+import './Breadcrumb.scss';
+
 interface Props {
     onClick: (index: number) => void;
     current: number;
@@ -12,7 +14,7 @@ interface Props {
     className?: string;
 }
 
-const Breadcrumb = ({ list, current = 0, onClick, className, getIsDisabled }: Props) => {
+export const Breadcrumb = ({ list, current = 0, onClick, className, getIsDisabled }: Props) => {
     const handleClick = (index: number) => () => {
         if (onClick) {
             onClick(index);
@@ -50,5 +52,3 @@ const Breadcrumb = ({ list, current = 0, onClick, className, getIsDisabled }: Pr
         </ul>
     );
 };
-
-export default Breadcrumb;

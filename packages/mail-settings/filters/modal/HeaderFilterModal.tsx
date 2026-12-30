@@ -1,9 +1,8 @@
 import { c } from 'ttag';
 
-import Breadcrumb from '@proton/components/components/breadcrumb/Breadcrumb';
-
 import type { Errors, SimpleFilterModalModel } from '../interfaces';
 import { Step } from '../interfaces';
+import { Breadcrumb } from './Breadcrumb';
 
 interface Props {
     model: SimpleFilterModalModel;
