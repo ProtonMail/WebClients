@@ -9,7 +9,6 @@ import DrawerApp from '@proton/components/components/drawer/DrawerApp';
 import FeatureTour from '@proton/components/components/featureTour/FeatureTour';
 import SmartBanner from '@proton/components/components/smartBanner/SmartBanner';
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer';
-import DomainMxTopBanner from '@proton/components/containers/topBanners/DomainMxTopBanner';
 import TopBanners from '@proton/components/containers/topBanners/TopBanners';
 import DrawerContactModals from '@proton/contacts/drawer/DrawerContactModals';
 import DrawerContactView from '@proton/contacts/drawer/DrawerContactView';
@@ -33,6 +32,7 @@ import { selectAliasesOpenedFromSpotlight, selectLayoutIsExpanded } from '../../
 import { trackAliasCreated } from '../../telemetry/byoeInboxCleanupEvents';
 import MailQuickSettings from '../drawer/MailQuickSettings';
 import MailSidebar from '../sidebar/MailSidebar';
+import { DomainMxTopBanner } from './DomainMxTopBanner';
 
 const LazyInboxDesktopMailTop = lazy(() => import('@proton/components/containers/desktop/InboxDesktopMailTop'));
 const DrawerLumoView = lazy(() => import('@proton/llm/lib/lumoAgent/ui/DrawerLumoView'));

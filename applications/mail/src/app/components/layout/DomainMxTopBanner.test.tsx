@@ -2,7 +2,6 @@ import { screen } from '@testing-library/react';
 
 import type { DomainsState } from '@proton/account/domains';
 import { getModelState } from '@proton/account/testing/getModelState';
-import DomainMxTopBanner from '@proton/components/containers/topBanners/DomainMxTopBanner';
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
@@ -11,6 +10,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { addApiMock, api, clearApiMocks } from '../../helpers/tests/api';
 import { mailTestRender } from '../../helpers/tests/render';
+import { DomainMxTopBanner } from './DomainMxTopBanner';
 
 vi.mock('@proton/unleash/useFlag');
 const mockUseFlag = vi.mocked(useFlag);

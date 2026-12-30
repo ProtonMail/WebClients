@@ -5,6 +5,8 @@ import { c, msgid } from 'ttag';
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useDomainsAddresses } from '@proton/account/domainsAddresses/hooks';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
+import SettingsLink from '@proton/components/components/link/SettingsLink';
+import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -12,9 +14,7 @@ import { getHasAddressMissingProtonMX, getIsDomainMxScanNeeded } from '@proton/s
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
-import SettingsLink from '../../components/link/SettingsLink';
-import DomainMxHideModal from './DomainMxHideModal';
-import TopBanner from './TopBanner';
+import { DomainMxHideModal } from './DomainMxHideModal';
 
 const noSkippedDomainIDs: string[] = [];
 
@@ -27,6 +27,8 @@ const useSkippedDomainIDs = () => {
         void get()
             .catch(noop)
             .finally(() => setIsRead(true));
+        // Read once on mount, even if useFeature returns a new getter after a cache update.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const skipDomainIDs = (domainIDs: string[]) => {
@@ -104,7 +106,7 @@ const DomainMxBanner = () => {
     );
 };
 
-const DomainMxTopBanner = () => {
+export const DomainMxTopBanner = () => {
     const isEnabled = useFlag('MailDomainMxTopBanner');
 
     if (!isEnabled) {
@@ -113,5 +115,3 @@ const DomainMxTopBanner = () => {
 
     return <DomainMxBanner />;
 };
-
-export default DomainMxTopBanner;
