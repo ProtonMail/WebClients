@@ -1,15 +1,14 @@
 import { MIME_TYPES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { Package, PackageStatus, Packages } from '@proton/shared/lib/interfaces/mail/crypto';
+import type { Package, Packages } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
 import { addReceived } from '@proton/shared/lib/mail/messages';
-import isTruthy from '@proton/utils/isTruthy';
 
 import type { DecryptedAttachment } from '../../../store/attachments/attachmentsTypes';
 import type { MessageKeys, MessageState } from '../../../store/messages/messagesTypes';
 import { getPlainText } from '../../message/messageContent';
 import { prepareExport } from '../../message/messageExport';
+import { getRequiredMimeTypes } from '../getRequiredMimeTypes';
 import type { SendPreferences } from '../interface';
 import { constructMime } from '../sendMimeBuilder';
 
@@ -61,31 +60,10 @@ export const generateTopPackages = async (
     onUpdateAttachment: (ID: string, attachment: DecryptedAttachment) => void,
     api: Api
 ): Promise<Packages> => {
-    const packagesStatus: PackageStatus = Object.values(mapSendPrefs)
-        .filter(isTruthy)
-        .reduce(
-            (packages, { encrypt, sign, pgpScheme, mimeType }) => ({
-                [MIME_TYPES.PLAINTEXT]: packages[MIME_TYPES.PLAINTEXT] || mimeType === MIME_TYPES.PLAINTEXT,
-                [MIME_TYPES.DEFAULT]:
-                    packages[MIME_TYPES.DEFAULT] ||
-                    mimeType === MIME_TYPES.DEFAULT ||
-                    (pgpScheme === PACKAGE_TYPE.SEND_PGP_MIME && !encrypt && !sign),
-                [MIME_TYPES.MIME]:
-                    packages[MIME_TYPES.MIME] || (pgpScheme === PACKAGE_TYPE.SEND_PGP_MIME && (encrypt || sign)),
-            }),
-            {
-                [MIME_TYPES.PLAINTEXT]: false,
-                [MIME_TYPES.DEFAULT]: false,
-                [MIME_TYPES.MIME]: false,
-            } as PackageStatus
-        );
-
-    const demandedPackages = Object.values(MIME_TYPES).filter((k) => packagesStatus[k]);
-
     const packages: Packages = {};
 
     await Promise.all(
-        demandedPackages.map(async (type) => {
+        getRequiredMimeTypes(mapSendPrefs).map(async (type) => {
             switch (type) {
                 case MIME_TYPES.MIME:
                     packages[MIME_TYPES.MIME] = await generateMimePackage(
