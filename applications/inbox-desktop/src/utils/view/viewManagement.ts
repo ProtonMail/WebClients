@@ -494,7 +494,18 @@ async function loadURL(viewID: ViewID, url: string, { force } = { force: false }
             cleanup();
         };
 
-        const handleLoadError = (_event: Event, errorCode: number, errorDescription: string) => {
+        const handleLoadError = (
+            _event: Event,
+            errorCode: number,
+            errorDescription: string,
+            _validatedURL: string,
+            isMainFrame: boolean,
+        ) => {
+            // An iframe failed, but the page itself is still loading.
+            if (!isMainFrame) {
+                return;
+            }
+
             if (!IGNORED_NET_ERROR_CODES.includes(errorCode)) {
                 if (!isUserNetworkErrorCode(errorCode)) {
                     const failCount = (loadFailCounts.get(viewID) ?? 0) + 1;
