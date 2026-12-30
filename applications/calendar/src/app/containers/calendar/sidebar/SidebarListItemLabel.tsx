@@ -7,12 +7,10 @@ interface Props extends HTMLAttributes<HTMLLabelElement> {
     htmlFor: string;
 }
 
-const SidebarListItemLabel = ({ children, className = '', htmlFor, ...rest }: Props) => {
+export const SidebarListItemLabel = ({ children, className = '', htmlFor, ...rest }: Props) => {
     return (
         <label htmlFor={htmlFor} className={clsx(['navigation-link', className])} {...rest}>
             {children}
         </label>
     );
 };
-
-export default SidebarListItemLabel;
