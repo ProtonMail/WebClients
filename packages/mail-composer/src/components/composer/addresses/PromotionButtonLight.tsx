@@ -10,12 +10,10 @@ interface Props extends ButtonLikeProps<'button'> {
     children?: ReactNode;
 }
 
-const PromotionButtonLight = ({ children, ...rest }: Props) => {
+export const PromotionButtonLight = ({ children, ...rest }: Props) => {
     return (
         <ButtonLike {...rest} className={clsx(['promotion-button-light', rest.className])}>
             {children}
         </ButtonLike>
     );
 };
-
-export default PromotionButtonLight;
