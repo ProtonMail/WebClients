@@ -37,12 +37,15 @@
 	}
 
 	&__list {
+		--item-block-size: calc((100cqh - (var(--items-per-page) - 1) * 0.5rem) / var(--items-per-page));
+
 		writing-mode: horizontal-tb;
 		block-size: 100cqh;
 		display: flex;
 		align-items: center;
 		flex-flow: column nowrap;
-		inline-size: calc(100cqh / var(--items-per-page) * 16 / 9);
+		gap: 0.5rem;
+		inline-size: calc(var(--item-block-size) * 16 / 9);
 		overflow-y: auto;
 		transition: inline-size 0.2s ease-in-out;
 
@@ -52,11 +55,10 @@
 
 		&__item {
 			inline-size: auto;
-			block-size: calc(100cqh / var(--items-per-page));
+			block-size: var(--item-block-size);
 			aspect-ratio: 16 / 9;
 			box-sizing: border-box;
 			break-inside: avoid;
-			padding: 0.125rem;
 		}
 	}
 

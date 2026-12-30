@@ -164,7 +164,7 @@ describe('SpeakerLayout on large screens', () => {
 
 describe('Floating self view', () => {
     const PRIMARY_POINTER = { pointerId: 1, isPrimary: true };
-    const BOTTOM_RIGHT_TRANSLATE = 'translate(243px, 495px)';
+    const BOTTOM_RIGHT_TRANSLATE = 'translate(245px, 496px)';
 
     const drag = async (
         target: Element,
@@ -184,7 +184,7 @@ describe('Floating self view', () => {
     it('is a 3:4 portrait as tall as one gallery tile', () => {
         renderSpeakerLayout({ breakpoint: 'small' });
 
-        expect(getSelfViewSize()).toEqual({ width: '146px', height: '194px' });
+        expect(getSelfViewSize()).toEqual({ width: '147px', height: '196px' });
     });
 
     it('starts in the bottom right corner', () => {
@@ -249,7 +249,7 @@ describe('Floating self view', () => {
         expect(selfView.style.transform).toBe(BOTTOM_RIGHT_TRANSLATE);
 
         await drag(selfView, { from: { x: 300, y: 600 }, to: { x: 100, y: 200 } });
-        expect(selfView.style.transform).toBe('translate(43px, 95px)');
+        expect(selfView.style.transform).toBe('translate(45px, 96px)');
 
         fireEvent.pointerUp(selfView, { ...PRIMARY_POINTER, clientX: 100, clientY: 200 });
         expect(selfView).toHaveAttribute('data-corner', 'top-left');
@@ -260,7 +260,7 @@ describe('Floating self view', () => {
         const selfView = getSelfView();
 
         await drag(selfView, { from: { x: 300, y: 600 }, to: { x: 260, y: 560 } });
-        expect(selfView.style.transform).toBe('translate(203px, 455px)');
+        expect(selfView.style.transform).toBe('translate(205px, 456px)');
 
         fireEvent.pointerUp(selfView, { ...PRIMARY_POINTER, clientX: 260, clientY: 560 });
         expect(selfView).toHaveAttribute('data-corner', 'bottom-right');
@@ -318,7 +318,7 @@ describe('Floating self view', () => {
         const selfView = getSelfView();
 
         await drag(selfView, { from: { x: 300, y: 600 }, to: { x: 260, y: 560 } });
-        expect(selfView.style.transform).toBe('translate(203px, 455px)');
+        expect(selfView.style.transform).toBe('translate(205px, 456px)');
 
         fireEvent.pointerMove(selfView, { ...PRIMARY_POINTER, clientX: 100, clientY: 200 });
         fireEvent.pointerUp(selfView, { ...PRIMARY_POINTER, clientX: 100, clientY: 200 });
