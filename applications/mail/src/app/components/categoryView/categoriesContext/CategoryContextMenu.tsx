@@ -1,7 +1,6 @@
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import { ContextMenuSubButton } from '@proton/components/components/contextMenu/ContextMenuSubButton';
 import { IcCheckmarkStrong } from '@proton/icons/icons/IcCheckmarkStrong';
 import { IcDrawerDividers } from '@proton/icons/icons/IcDrawerDividers';
 import { CategoryIcon } from '@proton/mail/features/categoriesView/CategoryIcon';
@@ -13,6 +12,7 @@ import { useSelectAll } from '../../../hooks/useSelectAll';
 import { selectCategoryIDs, selectLabelID } from '../../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../../store/hooks';
 import { useCategoriesView } from '../useCategoriesView';
+import { ContextMenuSubButton } from './ContextMenuSubButton';
 
 interface Props {
     onCategoryMove: (categoryId: string) => void;

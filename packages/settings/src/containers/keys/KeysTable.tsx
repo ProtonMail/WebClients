@@ -8,7 +8,6 @@ import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import PersonalKeyWarningIcon from '@proton/components/components/icon/PersonalKeyWarningIcon';
 import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import KeyVersionBadge from '@proton/components/containers/keys/KeyVersionBadge';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
@@ -16,6 +15,7 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 
 import KeysActions from './KeysActions';
 import KeysStatus, { getKeyFunction } from './KeysStatus';
+import { PersonalKeyWarningIcon } from './PersonalKeyWarningIcon';
 import type { KeyActions, KeyDisplay } from './shared/interface';
 
 interface Props extends Partial<KeyActions> {

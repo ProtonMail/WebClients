@@ -14,7 +14,6 @@ import SidebarListItemButton from '@proton/components/components/sidebar/Sidebar
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
 import SidebarListItemContentIcon from '@proton/components/components/sidebar/SidebarListItemContentIcon';
 import SidebarListItemLink from '@proton/components/components/sidebar/SidebarListItemLink';
-import SidebarListItemSettingsLink from '@proton/components/components/sidebar/SidebarListItemSettingsLink';
 import AuthenticatedBugModal from '@proton/components/containers/support/AuthenticatedBugModal';
 import useToggle from '@proton/hooks/useToggle';
 import type { IconComponent } from '@proton/icons/component';
@@ -44,7 +43,7 @@ interface Props {
 
 const SidebarItemContent = ({ label, to, icon: Icon, ...props }: Props) => {
     return (
-        <SidebarListItemSettingsLink path={to} target="_blank">
+        <SettingsLink path={to} target="_blank" className="navigation-link">
             <SidebarListItemContent
                 data-testid={props['data-testid']}
                 left={<SidebarListItemContentIcon icon={Icon} size={5} className="color-weak" />}
@@ -54,7 +53,7 @@ const SidebarItemContent = ({ label, to, icon: Icon, ...props }: Props) => {
                     {label}
                 </div>
             </SidebarListItemContent>
-        </SidebarListItemSettingsLink>
+        </SettingsLink>
     );
 };
 
@@ -119,7 +118,7 @@ export const OtherSidebarListItems = () => {
                 </SidebarListItemLink>
             </SidebarListItem>
             <SidebarListItem className="my-2">
-                <SidebarListItemSettingsLink path={'/'} target="_blank">
+                <SettingsLink path="/" target="_blank" className="navigation-link">
                     <SidebarListItemContent
                         data-testid="wallet-sidebar:settings"
                         left={<SidebarListItemContentIcon icon={IcUser} size={5} className="color-weak" />}
@@ -140,7 +139,7 @@ export const OtherSidebarListItems = () => {
                             {settingsLabel}
                         </div>
                     </SidebarListItemContent>
-                </SidebarListItemSettingsLink>
+                </SettingsLink>
 
                 {showSettings && (
                     <ul className="unstyled m-0">

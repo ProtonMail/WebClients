@@ -17,7 +17,6 @@ import type { InternalBookingPage } from '@proton/calendar/bookings/store/interf
 import { getIsCalendarDisabled } from '@proton/calendar/calendar';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
-import SidebarListItemLabel from '@proton/components/components/sidebar/SidebarListItemLabel';
 import { IcCalendarListFilled } from '@proton/icons/icons/IcCalendarListFilled';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcSquares } from '@proton/icons/icons/IcSquares';
@@ -33,6 +32,7 @@ import {
 } from '../../bookings/spotlight/BookingPageLocationSpotlight';
 import { BookingErrorMessages } from '../../bookings/utils/bookingCopy';
 import { DeleteBookingModal } from './DeleteBookingModal';
+import { SidebarListItemLabel } from './SidebarListItemLabel';
 
 interface Props {
     canShowSpotlight: boolean;

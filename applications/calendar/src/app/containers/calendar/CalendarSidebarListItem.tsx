@@ -20,7 +20,6 @@ import { getCalendarHasSubscriptionParameters, getCalendarIsNotSyncedInfo } from
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
-import SidebarListItemLabel from '@proton/components/components/sidebar/SidebarListItemLabel';
 import { IcThreeDotsHorizontal } from '@proton/icons/icons/IcThreeDotsHorizontal';
 import { COLORS } from '@proton/shared/lib/calendar/constants';
 import { getCalendarSubpagePath } from '@proton/shared/lib/calendar/settingsRoutes';
@@ -29,6 +28,8 @@ import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Cale
 import type { SubscribedCalendar } from '@proton/shared/lib/interfaces/calendar/Subscription';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
+
+import { SidebarListItemLabel } from './sidebar/SidebarListItemLabel';
 
 interface Props {
     calendar: VisualCalendar | SubscribedCalendar;

@@ -31,12 +31,12 @@ import PrivateMainAreaLoading from '@proton/components/containers/layout/Private
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getSectionPath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
-import MobileAppSettingsSection from '@proton/components/containers/mobile/MobileAppSettingsSection';
 import useIsInboxElectronApp from '@proton/components/hooks/useIsInboxElectronApp';
 import { locales } from '@proton/shared/lib/i18n/locales';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import noop from '@proton/utils/noop';
 
+import { MobileAppSettingsSection } from '../MobileAppSettingsSection';
 import CalendarImportSection from './CalendarImportSection';
 import type { getCalendarAppRoutes } from './routes';
 

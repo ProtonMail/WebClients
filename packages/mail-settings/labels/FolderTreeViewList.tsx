@@ -5,8 +5,6 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { Info } from '@proton/atoms/Info/Info';
-import TreeViewContainer from '@proton/components/components/treeview/TreeViewContainer';
-import TreeViewItem from '@proton/components/components/treeview/TreeViewItem';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useEventManager from '@proton/components/hooks/useEventManager';
@@ -22,6 +20,10 @@ import clsx from '@proton/utils/clsx';
 import ActionsLabel from './ActionsLabel';
 import FolderIcon from './FolderIcon';
 import ToggleNotify from './ToggleNotify';
+import { TreeViewContainer } from './TreeViewContainer';
+import { TreeViewItem } from './TreeViewItem';
+
+import './TreeView.scss';
 
 const INSIDE = 'inside';
 const AFTER = 'after';

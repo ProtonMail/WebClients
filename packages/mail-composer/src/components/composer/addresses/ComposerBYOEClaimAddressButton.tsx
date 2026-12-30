@@ -4,10 +4,11 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import BYOEClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProtonAddressModal';
 import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
-import PromotionButtonLight from '@proton/components/components/button/PromotionButton/PromotionButtonLight';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
+
+import { PromotionButtonLight } from './PromotionButtonLight';
 
 const ComposerBYOEClaimAddressButton = () => {
     const [addresses] = useAddresses();
