@@ -38,6 +38,7 @@ import {
 } from '@proton/payments/core/subscription/helpers';
 import { getWebSubscriptions } from '@proton/payments/core/subscription/helpers/external-management';
 import type { FullPlansMap, Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import { isLumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import {
     type MultiSubscriptionContext,
     createMultiSubscriptionContext,
@@ -402,7 +403,9 @@ const getUpsell = ({
             }
 
             if (getIsB2BAudienceFromPlan(currentPlan.Name) && !getIsBundleB2BPlan(planParameters.plan.Name)) {
-                return getUpsellData({ [PLANS.BUNDLE_PRO_2024]: 1 });
+                const alreadyHasLumo =
+                    toApp === APPS.PROTONLUMO && isLumoTierPlan(planParameters.plan.Name) && user && hasPaidLumo(user);
+                return alreadyHasLumo ? noUpsell : getUpsellData({ [PLANS.BUNDLE_PRO_2024]: 1 });
             }
         }
     }

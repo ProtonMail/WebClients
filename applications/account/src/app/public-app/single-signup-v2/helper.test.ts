@@ -18,7 +18,7 @@ import {
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getLongTestPlans, getTestPlans, getTestPlansMap } from '@proton/payments/testing/data-plans';
 import type { ActiveSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { APPS, USER_ROLES } from '@proton/shared/lib/constants';
+import { APPS, PRODUCT_BIT, USER_ROLES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { User } from '@proton/shared/lib/interfaces/User';
@@ -666,7 +666,8 @@ describe('getUserInfo with the Lumo purchase rules', () => {
     const runGetUserInfo = async (
         subscription: Subscription,
         lumoMultiSubscriptions: boolean,
-        selectedPlanName: PLANS = PLANS.LUMO
+        selectedPlanName: PLANS = PLANS.LUMO,
+        signupUser = user
     ) => {
         const selectedPlanIDs = { [selectedPlanName]: 1 };
         const checkSubscription = vi.fn(async (data: CheckSubscriptionData): Promise<SubscriptionEstimation> => ({
@@ -683,11 +684,11 @@ describe('getUserInfo with the Lumo purchase rules', () => {
             requestData: data,
         }));
 
-        const { subscriptionData, upsell } = await getUserInfo({
+        const { subscriptionData, upsell, state } = await getUserInfo({
             api: getApi(subscription),
             audience: Audience.B2C,
             paymentsApi: { checkSubscription } as unknown as PaymentsApi,
-            user,
+            user: signupUser,
             options: {
                 plansMap,
                 planIDs: selectedPlanIDs,
@@ -707,13 +708,40 @@ describe('getUserInfo with the Lumo purchase rules', () => {
             paymentStatus: undefined,
         });
 
-        return { subscriptionData, upsell, checkSubscription };
+        return { subscriptionData, upsell, checkSubscription, state };
     };
 
     const getSelectedPlanIDs = async (subscription: Subscription, lumoMultiSubscriptions: boolean) => {
         const { subscriptionData } = await runGetUserInfo(subscription, lumoMultiSubscriptions);
         return subscriptionData.planIDs;
     };
+
+    describe.each([false, true])('with Lumo multi-subscriptions %s', (enabled) => {
+        it('offers the Lumo add-on to Mail Essentials without Lumo', async () => {
+            const { state, checkSubscription } = await runGetUserInfo(buildSubscription(PLANS.MAIL_PRO), enabled);
+
+            expect(state.access).toBe(false);
+            expect(checkSubscription.mock.calls[0][0].Plans).toEqual({
+                [PLANS.MAIL_PRO]: 1,
+                [ADDON_NAMES.LUMO_MAIL_PRO]: 1,
+            });
+        });
+
+        it.each([
+            ['Workspace Premium', buildSubscription(PLANS.BUNDLE_BIZ_2025)],
+            ['Mail Essentials with Lumo', buildSubscription({ [PLANS.MAIL_PRO]: 1, [ADDON_NAMES.LUMO_MAIL_PRO]: 1 })],
+        ] as const)('keeps the existing Lumo access for %s on the Lumo Plus link', async (_, subscription) => {
+            const { state, upsell, checkSubscription } = await runGetUserInfo(subscription, enabled, PLANS.LUMO, {
+                ...user,
+                Subscribed: PRODUCT_BIT.MAIL | PRODUCT_BIT.LUMO,
+            });
+
+            expect(state.access).toBe(true);
+            expect(state.unavailable).toBe(false);
+            expect(upsell.plan).toBeUndefined();
+            expect(checkSubscription).not.toHaveBeenCalled();
+        });
+    });
 
     it('gives a Mail Plus subscriber Lumo Plus only with the flag on', async () => {
         const subscription = buildSubscription(PLANS.MAIL);
