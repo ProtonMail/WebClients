@@ -13,7 +13,6 @@ import type {
     SubrouteGroup,
     SubSectionConfig,
 } from '@proton/components/containers/layout/interface';
-import { getShowPassOrgSetupChecklist } from '@proton/components/containers/pass/dashboard/interface';
 import { getBillingPageAvailability } from '@proton/console/billing/getBillingPageAvailability';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowDownToSquare } from '@proton/icons/icons/IcArrowDownToSquare';
@@ -59,6 +58,7 @@ import { getIsConsumerPassPlan } from '@proton/shared/lib/payments/plan/helpers'
 import { getHasStorageSplit } from '@proton/shared/lib/user/storage';
 
 import type { AccountRecoveryRouterFlags, AccountRouterParams } from '../../router-params';
+import { getShowPassOrgSetupChecklist } from '../pass/dashboard/interface';
 import { recoveryIds } from './recoveryIds';
 
 function getV2DashboardSections(

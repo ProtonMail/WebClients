@@ -6174,9 +6174,15 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
+      '@proton/metrics':
+        specifier: workspace:^
+        version: link:../metrics
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store
+      '@proton/redux-shared-store':
+        specifier: workspace:^
+        version: link:../redux-shared-store
       '@proton/redux-shared-store-types':
         specifier: workspace:^
         version: link:../redux-shared-store-types
@@ -6186,6 +6192,9 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/styles':
+        specifier: workspace:^
+        version: link:../styles
       '@proton/unleash':
         specifier: workspace:^
         version: link:../unleash

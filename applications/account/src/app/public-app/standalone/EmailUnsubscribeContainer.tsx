@@ -7,7 +7,6 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { getUpdateNotification } from '@proton/components/containers/account/constants/email-subscriptions';
-import { getEmailSubscriptionCategories } from '@proton/components/containers/account/getEmailSubscriptionCategories';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { authJwt } from '@proton/shared/lib/api/auth';
@@ -31,6 +30,7 @@ import { EmailUnsubscribedContainer } from '../components/EmailUnsubscribed';
 import { PublicAppContext } from '../state-machine/PublicAppContext';
 import { selectSignInPath } from '../state-machine/publicAppStateMachine';
 import ExpiredError from './ExpiredError';
+import { getEmailSubscriptionCategories } from './getEmailSubscriptionCategories';
 
 interface UserSettingsNewsResponse {
     Code: number;

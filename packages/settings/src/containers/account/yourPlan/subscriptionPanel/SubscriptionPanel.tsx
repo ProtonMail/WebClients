@@ -11,7 +11,6 @@ import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { StripedItem } from '@proton/atoms/StripedList/StripedItem';
 import { StripedList } from '@proton/atoms/StripedList/StripedList';
 import { Time } from '@proton/atoms/Time/Time';
-import PassSwitchToBasicPrompt from '@proton/components/containers/pass/dashboard/PassSwitchToBasicPrompt';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import {
     getSubscriptionPanelText,
@@ -109,6 +108,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 import percentage from '@proton/utils/percentage';
 
+import PassSwitchToBasicPrompt from '../../../pass/dashboard/PassSwitchToBasicPrompt';
 import { ActionButtons } from './ActionButtons';
 import { GetMoreButton } from './GetMoreButton';
 import type { Item } from './Item';

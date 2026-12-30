@@ -6,12 +6,13 @@ import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import SettingsDivider from '@proton/components/containers/account/SettingsDivider';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
+
+import SettingsDivider from './SettingsDivider';
 
 export const AccountRecoverySection = ({ divider = true }: { divider?: boolean }) => {
     const defaultCountry = useMyCountry();

@@ -5,6 +5,11 @@
     "sideEffects": false,
     "exports": {
         "./pass/PassScopeApiModal": "./pass/PassScopeApiModal.tsx",
+        "./password/ChangePasswordModal": "./password/ChangePasswordModal.tsx",
+        "./password/PasswordsSection": "./password/PasswordsSection.tsx",
+        "./password/ReauthUsingRecoveryModal": "./password/ReauthUsingRecoveryModal.tsx",
+        "./passwordReminders/PasswordRemindersSettings": "./passwordReminders/PasswordRemindersSettings.tsx",
+        "./sessionRecovery/InitiateSessionRecoveryModal": "./sessionRecovery/InitiateSessionRecoveryModal.tsx",
         "./sessionVerification/SessionApprovalIllustration": "./sessionVerification/SessionApprovalIllustration.tsx",
         "./sessionVerification/SessionNotificationMethod": "./sessionVerification/SessionNotificationMethod.tsx",
         "./sessionVerification/SessionVerificationDetails": "./sessionVerification/SessionVerificationDetails.tsx",
@@ -23,7 +28,8 @@
         "./sso/AuthDevicesTopBanner": "./sso/AuthDevicesTopBanner.tsx",
         "./sso/eventLoopV6": "./sso/eventLoopV6.ts",
         "./sso/memberAuthDevices": "./sso/memberAuthDevices.ts",
-        "./sso/MembersAuthDevicesTopBanner": "./sso/MembersAuthDevicesTopBanner.tsx"
+        "./sso/MembersAuthDevicesTopBanner": "./sso/MembersAuthDevicesTopBanner.tsx",
+        "./twoFactor/TwoFactorSection": "./twoFactor/TwoFactorSection.tsx"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
@@ -40,10 +46,13 @@
         "@proton/components": "workspace:^",
         "@proton/hooks": "workspace:^",
         "@proton/icons": "workspace:^",
+        "@proton/metrics": "workspace:^",
         "@proton/react-redux-store": "workspace:^",
+        "@proton/redux-shared-store": "workspace:^",
         "@proton/redux-shared-store-types": "workspace:^",
         "@proton/redux-utilities": "workspace:^",
         "@proton/shared": "workspace:^",
+        "@proton/styles": "workspace:^",
         "@proton/unleash": "workspace:^",
         "@proton/utils": "workspace:^",
         "@protontech/crypto": "catalog:",
