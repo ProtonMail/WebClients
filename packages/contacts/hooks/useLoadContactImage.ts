@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useLoading from '@proton/hooks/useLoading';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { CONTACT_IMG_SIZE } from '@proton/shared/lib/contacts/constants';
@@ -9,8 +10,6 @@ import { resizeImage, toImage } from '@proton/shared/lib/helpers/image';
 import { isBase64Image } from '@proton/shared/lib/helpers/validators';
 import { hasShowEmbedded, hasShowRemote } from '@proton/shared/lib/mail/images';
 import noop from '@proton/utils/noop';
-
-import useAuthentication from './useAuthentication';
 
 type ImageModel = {
     src: string;
@@ -25,7 +24,7 @@ interface Props {
     onToggleLoadDirectBanner?: (show: boolean) => void;
 }
 
-const useLoadContactImage = ({ photo, onToggleLoadDirectBanner, needsResize = false }: Props) => {
+export const useLoadContactImage = ({ photo, onToggleLoadDirectBanner, needsResize = false }: Props) => {
     const authentication = useAuthentication();
     const { API_URL } = useConfig();
     const [mailSettings, loadingMailSettings] = useMailSettings();
@@ -194,5 +193,3 @@ const useLoadContactImage = ({ photo, onToggleLoadDirectBanner, needsResize = fa
         display,
     };
 };
-
-export default useLoadContactImage;

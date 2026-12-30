@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import RemoteImage from '@proton/components/components/image/RemoteImage';
 import type { VCardProperty } from '@proton/shared/lib/interfaces/contacts/VCard';
 
+import { RemoteImage } from '../../image/RemoteImage';
 import type { ContactImageProps } from '../../modals/ContactImageModal';
 
 interface Props {

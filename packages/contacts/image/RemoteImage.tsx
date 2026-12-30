@@ -6,10 +6,10 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import LoadRemoteImageBanner from '@proton/components/containers/banner/LoadRemoteImageBanner';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 
-import LoadRemoteImageBanner from '../../containers/banner/LoadRemoteImageBanner';
-import useLoadContactImage from '../../hooks/useLoadContactImage';
+import { useLoadContactImage } from '../hooks/useLoadContactImage';
 
 interface Props extends DetailedHTMLProps<ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement> {
     src: string;
@@ -19,7 +19,7 @@ interface Props extends DetailedHTMLProps<ImgHTMLAttributes<HTMLImageElement>, H
      */
     autoLoad?: boolean;
 }
-const RemoteImage = ({ src, text = c('Action').t`Load image`, autoLoad = false, ...rest }: Props) => {
+export const RemoteImage = ({ src, text = c('Action').t`Load image`, autoLoad = false, ...rest }: Props) => {
     const { handleLoadImageDirect, image, setShowAnyway, display } = useLoadContactImage({
         photo: src,
     });
@@ -59,5 +59,3 @@ const RemoteImage = ({ src, text = c('Action').t`Load image`, autoLoad = false, 
         </>
     );
 };
-
-export default RemoteImage;
