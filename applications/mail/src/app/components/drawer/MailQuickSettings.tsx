@@ -17,7 +17,6 @@ import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import DefaultQuickSettings from '@proton/components/components/drawer/views/quickSettings/DefaultQuickSettings';
 import DrawerAllSettingsView from '@proton/components/components/drawer/views/quickSettings/DrawerAllSettingsView';
 import DrawerDownloadApps from '@proton/components/components/drawer/views/quickSettings/DrawerDownloadApps';
-import { DrawerReplayOnboarding } from '@proton/components/components/drawer/views/quickSettings/DrawerReplayOnboarding';
 import QuickSettingsButton from '@proton/components/components/drawer/views/quickSettings/QuickSettingsButton';
 import QuickSettingsButtonSection from '@proton/components/components/drawer/views/quickSettings/QuickSettingsButtonSection';
 import { QuickSettingsRequestNotifications } from '@proton/components/components/drawer/views/quickSettings/QuickSettingsRequestNotifications';
@@ -70,6 +69,7 @@ import KeyTransparencyDetailsModal from '../keyTransparency/KeyTransparencyDetai
 import useKeyTransparencyNotification from '../keyTransparency/useKeyTransparencyNotification';
 import OneTimeCodeQuickSettings from '../onetimecode/OneTimeCodeQuickSettings';
 import ContentSearchQuickSettings from './ContentSearchQuickSettings';
+import { DrawerReplayOnboarding } from './DrawerReplayOnboarding';
 import LumoInMailToggle from './LumoInMailToggle';
 import LumoModelSetting from './LumoModelSetting';
 

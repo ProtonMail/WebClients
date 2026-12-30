@@ -4,17 +4,16 @@ import { fromUnixTime, isAfter } from 'date-fns';
 import { c } from 'ttag';
 
 import { Spotlight } from '@proton/atoms/Spotlight/Spotlight';
+import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
+import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-
-import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
-import useSpotlightShow from '../spotlight/useSpotlightShow';
 
 interface Props {
     children: React.ReactNode;
 }
 
-const FeatureTourDrawerSpotlight = ({ children }: Props) => {
+export const FeatureTourDrawerSpotlight = ({ children }: Props) => {
     const anchorRef = useRef<HTMLDivElement>(null);
     const spotlightDisplayDateFlag = useFeature<number>(FeatureCode.FeatureTourDrawerSpotlightDisplayDate);
     const featureTourExpirationDateFlag = useFeature<number>(FeatureCode.FeatureTourExpirationDate);
@@ -29,6 +28,7 @@ const FeatureTourDrawerSpotlight = ({ children }: Props) => {
         }
         const spotlightValue = spotlightDisplayDateFlag.feature?.Value;
         return !!spotlightValue && isAfter(new Date(), fromUnixTime(spotlightValue));
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- preserve the eligibility check when the flag finishes loading
     }, [spotlightDisplayDateFlag.loading]);
 
     const { show, onDisplayed, onClose } = useSpotlightOnFeature(
@@ -62,5 +62,3 @@ const FeatureTourDrawerSpotlight = ({ children }: Props) => {
         </Spotlight>
     );
 };
-
-export default FeatureTourDrawerSpotlight;
