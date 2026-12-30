@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { c, msgid } from 'ttag';
 
-import Alert from '@proton/components/components/alert/Alert';
+import { Banner } from '@proton/atoms/Banner/Banner';
 
 import { selectTrashedAliasCount } from '../../../store/selectors/alias';
 import { selectHasTrashedSharedItems } from '../../../store/selectors/shared';
@@ -23,14 +23,14 @@ export const ConfirmTrashEmpty: FC<ConfirmationPromptHandles> = ({ onCancel, onC
             message={
                 <div className="flex gap-y-4">
                     {hasSharedItems && (
-                        <Alert type="error">
+                        <Banner variant="danger">
                             {c('Warning')
                                 .t`Some items are currently shared. Deleting them will remove access for all other users.`}
-                        </Alert>
+                        </Banner>
                     )}
 
                     {aliasCount > 0 && (
-                        <Alert type="error">
+                        <Banner variant="danger">
                             {c('Title').ngettext(
                                 msgid`You’re about to permanently delete ${aliasCount} alias.`,
                                 `You’re about to permanently delete ${aliasCount} aliases.`,
@@ -41,7 +41,7 @@ export const ConfirmTrashEmpty: FC<ConfirmationPromptHandles> = ({ onCancel, onC
                                 `Please note that once once deleted, the aliases can't be restored.`,
                                 aliasCount
                             )}
-                        </Alert>
+                        </Banner>
                     )}
 
                     <span>

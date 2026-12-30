@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
@@ -12,7 +13,6 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
@@ -30,7 +30,7 @@ const DMARCSection = ({ record, dnsSettingsLink }: Props) => {
     const [value, setValue] = useState(record.value);
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {c('Info')
                     .t`Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not set up properly.`}
                 <br />
@@ -38,7 +38,7 @@ const DMARCSection = ({ record, dnsSettingsLink }: Props) => {
                     .t`DMARC checks if the sender's SPF and DKIM records originate from your domain. This can prevent attackers from using another domain's SPF and DKIM to impersonate your domain. The "p=" (policy) in this record indicates how you want the recipient platforms to handle unauthorized emails. We recommend using the "p=quarantine" policy for most domains. Make sure you add the following TXT record in your DNS console (located on the platform where you purchased the custom domain).`}
                 <br />
                 <Href href={getBlogURL('/what-is-dmarc')}>{c('Link').t`Learn more`}</Href>
-            </Alert>
+            </Banner>
             <Label>{c('Label')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
             {dnsSettingsLink}
@@ -72,7 +72,7 @@ const DMARCSection = ({ record, dnsSettingsLink }: Props) => {
                     />
                 </TableBody>
             </Table>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {/*
                  * translator:
                  * ${quarantine}: quarantine in bold
@@ -95,7 +95,7 @@ const DMARCSection = ({ record, dnsSettingsLink }: Props) => {
                  */}
                 {c('Info')
                     .jt`${none}: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.`}
-            </Alert>
+            </Banner>
         </>
     );
 };

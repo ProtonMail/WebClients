@@ -3,13 +3,13 @@ import type { MutableRefObject } from 'react';
 import { c } from 'ttag';
 
 import { useOrganizationKey, useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
@@ -46,7 +46,8 @@ const OrganizationPasswordSection = ({ organization, onceRef }: Props) => {
                 // Organization is not setup.
                 if (!organization?.HasKeys) {
                     return (
-                        <Alert className="mb-4" type="warning">{c('Info').t`Multi-user support not enabled.`}</Alert>
+                        <Banner className="mb-4" variant="warning">{c('Info')
+                            .t`Multi-user support not enabled.`}</Banner>
                     );
                 }
 

@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
@@ -12,7 +13,6 @@ import { Modal } from '@proton/atoms/Modal/Modal';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
-import Alert from '@proton/components/components/alert/Alert';
 import useLoading from '@proton/hooks/useLoading';
 import { NAME_PLACEHOLDER } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -60,8 +60,8 @@ const SubUserDeleteModal = ({ member: initialMember, onDelete, ...rest }: Props)
                 <Card rounded className="text-pre-wrap break user-select mb-4">
                     {member.Name}
                 </Card>
-                <Alert className="mb-4" type="error">{c('Info')
-                    .t`To confirm, please enter the name of the user you wish to delete.`}</Alert>
+                <Banner className="mb-4" variant="danger">{c('Info')
+                    .t`To confirm, please enter the name of the user you wish to delete.`}</Banner>
                 <InputField
                     autoComplete="false"
                     value={username}

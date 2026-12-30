@@ -1,9 +1,9 @@
 import { c, msgid } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
 import { extractTotals } from '@proton/calendar/import/import';
 import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
-import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { IMPORT_CALENDAR_UNSUPPORTED_FAQ_URL } from '@proton/shared/lib/calendar/constants';
@@ -43,7 +43,7 @@ const PartialImportModalContent = ({ model }: Props) => {
         <>
             <div>{c('Import calendar; import invitation').t`This file contains some data that we cannot import:`}</div>
             {fileAttached && <AttachedFile file={fileAttached} icon={<IcCalendarGrid />} className="my-4" />}
-            <Alert className="mb-4" type="warning">
+            <Banner className="mb-4" variant="warning">
                 {c('Import calendar warning')
                     .t`${CALENDAR_APP_NAME} currently does not support certain event types, details and formats.`}
                 {learnMore && (
@@ -51,7 +51,7 @@ const PartialImportModalContent = ({ model }: Props) => {
                         <Href href={learnMore}>{c('Link').t`Learn more`}</Href>
                     </div>
                 )}
-            </Alert>
+            </Banner>
             <ErrorDetails summary={summary} errors={visibleErrors} />
         </>
     );

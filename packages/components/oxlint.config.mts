@@ -3,6 +3,7 @@ import { refObjectNullOverride } from '@proton/oxlint-config/react19';
 
 export default createOxlintConfig({
     restrictedImports: {
+        rollout: ['deprecated-alert'],
         // Replaces `import/no-internal-modules` (forbid `./index`), which oxlint's import plugin does not have.
         patterns: [
             { group: ['./index'], message: 'Import from the module directly instead of `./index`.' },

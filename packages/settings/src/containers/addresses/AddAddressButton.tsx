@@ -4,8 +4,8 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { getCanGenerateMemberKeys } from '@proton/account/keys/memberKeys';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getCanAddAddressToMember } from '@proton/shared/lib/helpers/address';
@@ -40,12 +40,12 @@ const AddAddressButton = ({ member, isCard }: Props) => {
             <SettingsLink path="/organization-keys" key="activate">{c('Action').t`activate`}</SettingsLink>
         );
         return (
-            <Alert className="mb-4" type="warning">
+            <Banner className="mb-4" variant="warning">
                 {organizationKeyInfo.state === OrganizationKeyState.Activate
                     ? c('Warning')
                           .jt`You must ${activateLink} the organization key before adding an email address to a non-private member.`
                     : organizationKeyError}
-            </Alert>
+            </Banner>
         );
     }
 

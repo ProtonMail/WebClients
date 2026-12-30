@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { getBackupKeyData } from '@proton/account/keys/organizationKeys';
 import { organizationKeyThunk } from '@proton/account/organizationKey';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
@@ -17,7 +18,6 @@ import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import Alert from '@proton/components/components/alert/Alert';
 import AuthModal from '@proton/components/containers/password/AuthModal';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -92,12 +92,12 @@ const ChangeOrganizationPasswordModal = ({ hasOtherAdmins, organizationKey, onCl
                                 .t`Other administrators exist in your organization, you are responsible for communicating the new password to them.`}
                         </div>
                     )}
-                    <Alert className="mb-4" type="warning">
+                    <Banner className="mb-4" variant="warning">
                         {c('Info')
                             .t`Do NOT forget this password. If you forget it, you will not be able to manage your organization.`}
                         <br />
                         {c('Info').t`Save your password somewhere safe.`}
-                    </Alert>
+                    </Banner>
 
                     <InputField
                         id="organizationPassword"

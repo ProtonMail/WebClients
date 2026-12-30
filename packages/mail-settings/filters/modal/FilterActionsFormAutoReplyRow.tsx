@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Alert from '@proton/components/components/alert/Alert';
 import type { SimpleEditorActions } from '@proton/components/containers/editor/SimpleEditorContext';
 import { useSimpleEditor } from '@proton/components/containers/editor/SimpleEditorContext';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
@@ -77,9 +77,9 @@ const FilterActionsFormAutoReplyRow = ({ isEdit, actions, handleUpdateActions }:
             {editorVisible && user.hasPaidMail && (
                 <>
                     {actions && actions.autoReply && actions.autoReply.length > AUTO_REPLY_CHARACTER_COUNT_LIMIT && (
-                        <Alert className="my-4" type="error">
+                        <Banner className="my-4" variant="danger">
                             {c('Error').t`You've reached the maximum character number. Please shorten your message.`}
-                        </Alert>
+                        </Banner>
                     )}
                     <div className="w-full mt-4">
                         <SimpleEditor

@@ -2,11 +2,11 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import Alert from '@proton/components/components/alert/Alert';
 
 import { useRequest } from '../../../../hooks/useRequest';
 import { mailboxVerificationRequired } from '../../../../lib/alias/alias.utils';
@@ -82,10 +82,10 @@ export const AliasMailboxDeleteModal: FC<Props> = ({ mailboxID }) => {
                                     <div>
                                         {c('Action').t`Transfer aliases`}
                                         {!transferAliases && (
-                                            <Alert className="mt-2 text-sm" type="error">
+                                            <Banner className="mt-2 text-sm" variant="danger">
                                                 {c('Warning')
                                                     .t`Please note that once deleted, aliases can't be restored`}
-                                            </Alert>
+                                            </Banner>
                                         )}
                                     </div>
                                 }

@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Info } from '@proton/atoms/Info/Info';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
@@ -8,7 +9,6 @@ import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { Time } from '@proton/atoms/Time/Time';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
-import Alert from '@proton/components/components/alert/Alert';
 import type { B2BAuthLog } from '@proton/shared/lib/authlog/AuthLog';
 
 import { NoEventsInfo } from '../b2bDashboard/NoEventsInfo';
@@ -35,9 +35,9 @@ type HeaderCell = {
 const B2BAuthLogsTable = ({ logs, loading, error, onEmailOrIPClick, onTimeClick, isSentinel }: Props) => {
     if (!loading && error) {
         return (
-            <Alert className="mb-4" type="error">
+            <Banner className="mb-4" variant="danger">
                 {error}
-            </Alert>
+            </Banner>
         );
     }
 

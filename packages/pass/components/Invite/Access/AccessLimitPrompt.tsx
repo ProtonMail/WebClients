@@ -3,9 +3,9 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
-import Alert from '@proton/components/components/alert/Alert';
 
 import { selectPassPlan } from '../../../store/selectors/user';
 import { UserPassPlan } from '../../../types/api/plan';
@@ -33,7 +33,7 @@ export const AccessLimitPrompt: FC<Props> = ({ open, promptText, onClose }) => {
             title={c('Title').t`Member limit`}
             enableCloseWhenClickOutside
         >
-            <Alert className="mb-4 text-sm" type="error">
+            <Banner className="mb-4 text-sm" variant="danger">
                 {b2b ? (
                     <>
                         {c('Error').t`Cannot send invitations at the moment`}{' '}
@@ -42,7 +42,7 @@ export const AccessLimitPrompt: FC<Props> = ({ open, promptText, onClose }) => {
                 ) : (
                     promptText
                 )}
-            </Alert>
+            </Banner>
         </Prompt>
     );
 };

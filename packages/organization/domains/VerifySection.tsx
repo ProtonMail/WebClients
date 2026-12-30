@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
@@ -10,7 +11,6 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
@@ -28,7 +28,7 @@ const VerifySection = ({ domain, record, dnsSettingsLink }: Props) => {
     const kbLink = <Href href={getKnowledgeBaseUrl('/custom-domain')} key="kb">{c('Link').t`here`}</Href>;
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {/*
                  * translator: Variables are the following
                  * ${domainName}: Domain "name" in bold
@@ -38,11 +38,11 @@ const VerifySection = ({ domain, record, dnsSettingsLink }: Props) => {
                  */}
                 {c('Info for domain modal')
                     .jt`For security reasons, we need to verify that you are the owner of ${domainName}. Please add the following TXT record in your DNS console (located on the platform where you purchased the custom domain). You can find an example and some helpful tips ${kbLink}.`}
-            </Alert>
-            <Alert className="mb-4" type="warning">
+            </Banner>
+            <Banner className="mb-4" variant="warning">
                 {c('Warning for domain modal')
                     .t`After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.`}
-            </Alert>
+            </Banner>
             <Label>{c('Label for domain modal')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
             {dnsSettingsLink}

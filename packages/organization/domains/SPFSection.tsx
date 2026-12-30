@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Copy } from '@proton/atoms/Copy/Copy';
 import { Href } from '@proton/atoms/Href/Href';
 import { Label } from '@proton/atoms/Label/Label';
@@ -10,7 +11,6 @@ import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import Alert from '@proton/components/components/alert/Alert';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
@@ -33,7 +33,7 @@ const SPFSection = ({ record, dnsSettingsLink }: Props) => {
 
     return (
         <>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {c('Info')
                     .t`Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.`}
                 <br />
@@ -41,7 +41,7 @@ const SPFSection = ({ record, dnsSettingsLink }: Props) => {
                     .t`SPF clarifies who is allowed to send email for your domain. Make sure you add the following TXT record in your DNS console (located on the platform where you purchased the custom domain).`}
                 <br />
                 <Href href={getBlogURL('/what-is-sender-policy-framework-spf')}>{c('Link').t`Learn more`}</Href>
-            </Alert>
+            </Banner>
             <Label>{c('Label')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
             {dnsSettingsLink}
@@ -73,7 +73,7 @@ const SPFSection = ({ record, dnsSettingsLink }: Props) => {
                     />
                 </TableBody>
             </Table>
-            <Alert className="mb-4">
+            <Banner variant="info" className="mb-4">
                 {/*
                  * translator: Variables are the following
                  * ${spf}: Proton mail spf in bold
@@ -89,7 +89,7 @@ const SPFSection = ({ record, dnsSettingsLink }: Props) => {
                  * full sentence for reference: "Example: v=spf1 include:_spf.protonmail.ch include:spf.example.com ~all"
                  */}
                 {c('Info').jt`Example: ${spfExample}`}
-            </Alert>
+            </Banner>
         </>
     );
 };

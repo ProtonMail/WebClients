@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
 
+import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Alert from '@proton/components/components/alert/Alert';
 import { IcEye } from '@proton/icons/icons/IcEye';
 import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
@@ -91,10 +91,10 @@ export const BreachActions: FC<Props> = ({ resolved, disabled, ...address }) => 
                     title={c('Title').t`Mark as resolved?`}
                     submitText={c('Action').t`Confirm`}
                 >
-                    <Alert className="mb-4" type="info">
+                    <Banner className="mb-4" variant="info">
                         {c('Info')
                             .t`All current breaches will be marked as resolved. In case of future data breaches, you'll be notified.`}
-                    </Alert>
+                    </Banner>
                 </ConfirmationModal>
             )}
 
@@ -106,11 +106,11 @@ export const BreachActions: FC<Props> = ({ resolved, disabled, ...address }) => 
                     title={monitored ? c('Title').t`Pause monitoring?` : c('Title').t`Resume monitoring?`}
                     submitText={c('Action').t`Confirm`}
                 >
-                    <Alert className="mb-4" type="info">
+                    <Banner className="mb-4" variant="info">
                         {monitored
                             ? c('Info').t`You will no longer be notified of data breaches for this email address.`
                             : c('Info').t`You will be notified of data breaches for this email address.`}
-                    </Alert>
+                    </Banner>
                 </ConfirmationModal>
             )}
 
