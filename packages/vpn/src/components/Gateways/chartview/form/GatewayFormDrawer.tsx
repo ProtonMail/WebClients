@@ -7,13 +7,13 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { InputFieldStacked } from '@proton/atoms/InputFieldStacked/InputFieldStacked';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { SideDrawer } from '@proton/components/components/sideDrawer/SideDrawer';
 
 import type { Gateway, GatewayDto } from '../../../../types/Gateway';
 import { GatewayCountrySelection } from '../../GatewayCountrySelection';
 import { useGatewaysChartViewContext } from '../GatewaysChartViewContext';
 import { GatewayFormSection } from './GatewayFormSection';
 import { ReviewGatewayModal } from './ReviewGatewayModal';
+import { SideDrawer } from './SideDrawer';
 import { GatewayAccessSelection } from './access/GatewayAccessSelection';
 import { summariseAccess, summariseServers } from './gatewayFormSummary';
 import { GatewayNameChecklist } from './name/GatewayNameChecklist';

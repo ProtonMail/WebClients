@@ -10,11 +10,11 @@ import clsx from '@proton/utils/clsx';
 
 import './SideDrawer.scss';
 
-export type SideDrawerSlideFrom = 'up' | 'right' | 'down' | 'left';
+type SideDrawerSlideFrom = 'up' | 'right' | 'down' | 'left';
 
-export type SideDrawerRadius = 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'full';
+type SideDrawerRadius = 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'full';
 
-export type SideDrawerProps<E extends ElementType = 'div'> = Omit<
+type SideDrawerProps<E extends ElementType = 'div'> = Omit<
     ModalProps<E>,
     'rootClassName' | 'className' | 'fullscreen' | 'fullscreenOnMobile' | 'size' | 'enableCloseWhenClickOutside'
 > & {
