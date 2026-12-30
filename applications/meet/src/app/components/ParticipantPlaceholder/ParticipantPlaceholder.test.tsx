@@ -51,6 +51,22 @@ describe('ParticipantPlaceholder', () => {
         expect(initialsContainer?.style.getPropertyValue('--h-custom')).toBe('2.5rem');
     });
 
+    it('applies correct styling for extra small view', () => {
+        render(
+            <ParticipantPlaceholder
+                participantName={participantName}
+                backgroundColor={backgroundColor}
+                profileColor={profileColor}
+                viewSize="xsmall"
+            />
+        );
+
+        const initialsContainer = screen.getByText('JD').closest('div');
+        expect(initialsContainer).toHaveClass('text-rg');
+        expect(initialsContainer?.style.getPropertyValue('--w-custom')).toBe('2.5rem');
+        expect(initialsContainer?.style.getPropertyValue('--h-custom')).toBe('2.5rem');
+    });
+
     it('renders with correct placeholder container classes', () => {
         render(
             <ParticipantPlaceholder
