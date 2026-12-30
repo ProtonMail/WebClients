@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { Time } from '@proton/atoms/Time/Time';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBrandBrave } from '@proton/icons/icons/IcBrandBrave';
@@ -10,7 +11,6 @@ import { IcDesktop } from '@proton/icons/icons/IcDesktop';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcMobile } from '@proton/icons/icons/IcMobile';
 import { IcTv } from '@proton/icons/icons/IcTv';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 import clsx from '@proton/utils/clsx';
 
 /** Matched against the lowercased device name, first match wins. */

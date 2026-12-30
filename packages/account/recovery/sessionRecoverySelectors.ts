@@ -1,10 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit';
 
 import { MNEMONIC_STATUS, SessionRecoveryState } from '@proton/shared/lib/interfaces/User';
-import { getHasMigratedAddressKeys } from '@proton/shared/lib/keys/keyMigration';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { selectAddresses } from '../addresses';
+import { getHasMigratedAddressKeys } from '../keys/keyMigration';
 import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';
 import { getLastModifiedDate } from './lastModifiedTime';

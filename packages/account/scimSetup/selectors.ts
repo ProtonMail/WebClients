@@ -5,13 +5,13 @@ import { getTotalEntitlementQuantity } from '@proton/payments/core/entitlements/
 import { GROUP_MEMBER_STATE } from '@proton/shared/lib/interfaces/GroupMember';
 import type { GroupMember } from '@proton/shared/lib/interfaces/GroupMember';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 
 import { selectEntitlements } from '../entitlements';
 import { selectGroupMembers } from '../groupMembers';
 import { selectGroups } from '../groups';
 import { getIsScimGroup, getIsScimGroupPendingKeys } from '../groups/groupFlags';
 import { selectMembers } from '../members';
+import { getIsMemberSetup } from '../members/memberHelper';
 import { selectJoinedUnprivatizationState } from '../members/unprivatizeMembers';
 import { selectOrganization } from '../organization';
 import hasKeylessSsoEntitlement from './hasKeylessSsoEntitlement';

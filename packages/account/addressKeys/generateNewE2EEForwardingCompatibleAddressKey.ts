@@ -4,7 +4,8 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import { addAddressKeysProcess } from '@proton/shared/lib/keys/add/addKeysProcess';
+
+import { addAddressKeysProcess } from './addAddressKeysProcess';
 
 export const generateNewE2EEForwardingCompatibleAddressKey = async ({
     api,

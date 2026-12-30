@@ -17,7 +17,7 @@ import useLoading from '@proton/hooks/useLoading';
 import { IcInfoCircleFilled } from '@proton/icons/icons/IcInfoCircleFilled';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 
 import MemberRoleChangePrompt from '../MemberRoleChangePrompt';
 import MemberToggleContainer from '../MemberToggleContainer';

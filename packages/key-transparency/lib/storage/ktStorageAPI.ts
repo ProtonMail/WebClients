@@ -1,8 +1,8 @@
 import { instance } from '@proton/cross-storage/account/guest';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
-import type { KTLocalStorageAPI } from '@proton/shared/lib/interfaces/KeyTransparency';
 
+import type { KTLocalStorageAPI } from '../interfaces';
 import { getDefaultKTLS } from '../shared/defaults';
 
 /**

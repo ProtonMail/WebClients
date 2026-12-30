@@ -404,8 +404,6 @@ const MinimalLoginContainer = ({ onLogin, onStartAuth }: Props) => {
                                 authResponse: loginResult.authResult.result,
                                 authVersion: loginResult.authResult.authVersion,
                                 appName: APP_NAME,
-                                productParam: APP_NAME,
-                                username,
                                 password,
                                 api: silentApi,
                                 persistent: false,

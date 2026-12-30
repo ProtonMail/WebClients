@@ -1,19 +1,19 @@
 import type { ListenerEffectAPI } from '@reduxjs/toolkit';
 
 import { KT_ERROR_TYPE, ktSentryReportError } from '@proton/key-transparency/helpers/utils';
+import { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { getSelfAuditDelay } from '@proton/key-transparency/shared/runSelfAudit';
 import type {
     ProtonDispatch,
     ProtonThunkArguments,
     SharedStartListening,
 } from '@proton/redux-shared-store-types/interface';
-import { KEY_TRANSPARENCY_REMINDER_UPDATE } from '@proton/shared/lib/drawer/interfaces';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import noop from '@proton/utils/noop';
 
 import type { ApiStatusReducerState } from '../apiStatus';
 import { bootstrapEvent } from '../bootstrap/action';
 import { ktSlice, selectKTActivation, selectKTSelfAuditResult } from './index';
+import { KEY_TRANSPARENCY_REMINDER_UPDATE } from './reminderEvent';
 import {
     type SelfAuditRequiredState,
     loadSelfAuditResultThunk,

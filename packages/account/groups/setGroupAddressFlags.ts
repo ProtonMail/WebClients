@@ -6,10 +6,10 @@ import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getIsExpectSignatureDisabled } from '@proton/shared/lib/helpers/address';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
-import { setAddressFlagsHelper } from '@proton/shared/lib/keys/addressFlagsHelper';
 
 import type { AddressesState } from '../addresses';
 import { setNoEncryptFlag } from '../groups/index';
+import { setAddressFlagsHelper } from '../keys/addressFlagsHelper';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import type { OrganizationKeyState } from '../organizationKey';

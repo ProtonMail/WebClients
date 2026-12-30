@@ -1094,8 +1094,6 @@ export const EXTENSIONS = {
     [APPS.PROTONVPNBROWSEREXTENSION]: { IDs: ['jplgfhpmjnbigmhklmmbgecoobifkmpa'] },
 } as const;
 
-export const AES256 = 'aes256';
-
 export const FIBONACCI_LIST = [1, 1, 2, 3, 5, 8, 13];
 
 /* Here is a list of product not to be translated */

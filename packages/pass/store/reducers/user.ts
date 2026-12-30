@@ -1,13 +1,13 @@
 import isDeepEqual from 'lodash/isEqual';
 import type { Reducer } from 'redux';
 
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { SETTINGS_PROTON_SENTINEL_STATE } from '@proton/shared/lib/constants';
 import updateCollection from '@proton/shared/lib/helpers/updateCollection';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { DateFormatOptions } from '@proton/shared/lib/interfaces/Locale';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import type { SETTINGS_PASSWORD_MODE, SETTINGS_STATUS } from '@proton/shared/lib/interfaces/UserSettings';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 
 import { EventActions } from '../../types/api/events';
 import type { FeatureFlagVariant, PassFeature } from '../../types/api/features';

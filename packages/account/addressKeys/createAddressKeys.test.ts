@@ -1,6 +1,7 @@
 import { combineReducers } from '@reduxjs/toolkit';
 import type { MockedFunction } from 'vitest';
 
+import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { MEMBER_PRIVATE, USER_ROLES } from '@proton/shared/lib/constants';
@@ -9,13 +10,12 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
-import { getDecryptedPrimaryMemberKey, setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
-import { missingKeysMemberProcess } from '@proton/shared/lib/keys/missingKeysMemberProcess';
-import { missingKeysSelfProcess } from '@proton/shared/lib/keys/missingKeysSelfProcess';
 import { validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 
 import { addressesReducer } from '../addresses';
 import { inactiveKeysReducer } from '../inactiveKeys';
+import { getDecryptedPrimaryMemberKey, setupMemberKeys } from '../keys/memberKeys';
+import { missingKeysMemberProcess } from '../keys/missingKeysMemberProcess';
 import { ktSlice } from '../kt';
 import { memberReducer } from '../member';
 import { membersReducer } from '../members';
@@ -28,13 +28,14 @@ import { userPermissionsReducer } from '../userPermissions';
 import { userSettingsReducer } from '../userSettings';
 import { createAddressKeysThunk, getCreateAddressKeysPayload } from './createAddressKeys';
 import { addressKeysReducer } from './index';
+import { missingKeysSelfProcess } from './missingKeysSelfProcess';
 
 // The heavy crypto/network processes are the leaves we assert against - the thunk's job is to pick
 // the right one based on the user/member/organization-key state, not to actually generate keys.
-vi.mock('@proton/shared/lib/keys/memberKeys', async () => {
+vi.mock('../keys/memberKeys', async () => {
     const { MEMBER_PRIVATE: MOCK_MEMBER_PRIVATE } = await import('@proton/shared/lib/constants');
 
-    // Mirrors packages/shared/lib/keys/memberKeys.ts so the real branching logic is exercised
+    // Mirrors keys/memberKeys.ts so the real branching logic is exercised
     // without pulling in the crypto import chain.
     const getCanGenerateMemberKeys = (member: any) => {
         const isReadable = member?.Private === MOCK_MEMBER_PRIVATE.READABLE;
@@ -51,10 +52,10 @@ vi.mock('@proton/shared/lib/keys/memberKeys', async () => {
         setupMemberKeys: vi.fn(async () => ({})),
     };
 });
-vi.mock('@proton/shared/lib/keys/missingKeysSelfProcess', () => ({
+vi.mock('./missingKeysSelfProcess', () => ({
     missingKeysSelfProcess: vi.fn(async () => []),
 }));
-vi.mock('@proton/shared/lib/keys/missingKeysMemberProcess', () => ({
+vi.mock('../keys/missingKeysMemberProcess', () => ({
     missingKeysMemberProcess: vi.fn(async () => []),
 }));
 
@@ -198,13 +199,14 @@ const setup = ({
 
 const dispatchCreate = async (
     store: ReturnType<typeof setup>['store'],
-    options?: { member?: Member; password?: string }
+    options?: { member?: Member; password?: string },
+    addresses = addressesToGenerate
 ) => {
     const addressKeyCreationPayload = await store.dispatch(getCreateAddressKeysPayload(options));
     await store.dispatch(
         createAddressKeysThunk({
             addressKeyCreationPayload,
-            addressesToGenerate,
+            addressesToGenerate: addresses,
         })
     );
     return addressKeyCreationPayload;
@@ -369,6 +371,33 @@ describe('createAddressKeysThunk', () => {
             );
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
             expect(mockedMissingKeysSelfProcess).not.toHaveBeenCalled();
+        });
+
+        it('saves the signed key list of the address that succeeded when another address of the member fails', async () => {
+            const { store } = setup({
+                user: getUser({ Private: MEMBER_PRIVATE.UNREADABLE, isAdmin: true }),
+                organizationKey: organizationKeyWithAccess,
+            });
+            const [successfulAddress, failedAddress] = [{ ID: 'address-1' }, { ID: 'address-2' }] as Address[];
+            const signedKeyList = { Data: 'data', Signature: 'signature' };
+            mockedMissingKeysMemberProcess.mockImplementationOnce(
+                async ({ keyTransparencyVerify }: Parameters<typeof missingKeysMemberProcess>[0]) => {
+                    await keyTransparencyVerify(successfulAddress, signedKeyList, []);
+                    return [{ type: 'ok' }, { type: 'error', e: new Error('Failed address') }];
+                }
+            );
+
+            await expect(
+                dispatchCreate(store, { member: targetMemberWithKeys }, [successfulAddress, failedAddress])
+            ).rejects.toThrow('Failed address');
+
+            expect(mockedMissingKeysMemberProcess).toHaveBeenCalledWith(
+                expect.objectContaining({ memberAddressesToGenerate: [successfulAddress, failedAddress] })
+            );
+            const { keyTransparencyVerify, keyTransparencyCommit } = vi.mocked(createKTVerifier).mock.results[0].value;
+            expect(keyTransparencyVerify).toHaveBeenCalledExactlyOnceWith(successfulAddress, signedKeyList, []);
+            expect(keyTransparencyCommit).toHaveBeenCalledTimes(1);
+            expect(keyTransparencyCommit).toHaveBeenCalledAfter(keyTransparencyVerify);
         });
 
         it("a member whose key the organization key can't decrypt is rejected before its address is created", async () => {

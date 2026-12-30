@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { getCanGenerateMemberAddressKeys } from '@proton/account/keys/memberKeys';
 import {
     ADDRESS_FLAGS,
     ADDRESS_PERMISSIONS,
@@ -19,7 +20,6 @@ import { AddressConfirmationState } from '@proton/shared/lib/interfaces/Address'
 import type { Member, PartialMemberAddress } from '@proton/shared/lib/interfaces/Member';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import { getCanGenerateMemberAddressKeys } from '@proton/shared/lib/keys/memberKeys';
 import { getIsNonDefault } from '@proton/shared/lib/mail/addresses';
 
 const { TYPE_ORIGINAL, TYPE_CUSTOM_DOMAIN, TYPE_PREMIUM } = ADDRESS_TYPE;

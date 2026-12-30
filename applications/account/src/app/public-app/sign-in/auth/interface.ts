@@ -1,6 +1,7 @@
 import type { ParsedUnprivatizationData } from '@proton/account/members/unprivatization';
+import type { DeviceData } from '@proton/account/sso/authDevice';
+import type { AuthDeviceOutput, DeviceSecretData } from '@proton/account/sso/device';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import type { AuthDeviceOutput, DeviceData, DeviceSecretData } from '@proton/shared/lib/keys/device';
 
 import type { UnprivatizationContextData } from './unprivatization';
 

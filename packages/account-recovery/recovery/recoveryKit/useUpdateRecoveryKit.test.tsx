@@ -4,10 +4,10 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { selectMnemonicData } from '@proton/account/recovery/mnemonic';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
 import type { PromptProps } from '@proton/atoms/Prompt/Prompt';
 
 import type { RecoveryKitContentProps } from './RecoveryKitContent';
+import type { DeferredMnemonicData } from './generateDeferredMnemonicData';
 import { useUpdateRecoveryKit } from './useUpdateRecoveryKit';
 
 type TestRecoveryKit = Pick<DeferredMnemonicData, 'hasSentPayload'> & {
@@ -38,7 +38,7 @@ let mnemonicData: typeof createMnemonicData;
 vi.mock('@proton/account/recovery/mnemonic', () => ({
     selectMnemonicData: () => mnemonicData,
 }));
-vi.mock('@proton/account/recovery/recoveryKit/recoveryPhraseActions', () => ({
+vi.mock('./recoveryPhraseActions', () => ({
     generateRecoveryKitData: () => mockGenerateRecoveryKit,
     setRecoveryPhrase: () => mockSaveRecoveryPhrase,
 }));

@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { getMemberEmailOrName } from '@proton/account/members/memberHelper';
 import { getInitials } from '@proton/shared/lib/helpers/string';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getMemberEmailOrName } from '@proton/shared/lib/keys/memberHelper';
 import clamp from '@proton/utils/clamp';
 
 export const getMemberInitials = (member: Member) => getInitials(member.Name || getMemberEmailOrName(member));

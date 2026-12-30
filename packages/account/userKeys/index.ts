@@ -7,10 +7,10 @@ import { getInitialModelState } from '@proton/redux-utilities/initialModelState'
 import type { ModelState } from '@proton/redux-utilities/initialModelState/interface';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { getInactiveKeys } from '@proton/shared/lib/keys/getInactiveKeys';
 
 import { signoutAction } from '../authenticationService/authenticationListener';
 import { inactiveKeysActions } from '../inactiveKeys';
+import { getInactiveKeys } from '../keys/getInactiveKeys';
 import { type UserState, userThunk } from '../user';
 
 const name = 'userKeys' as const;

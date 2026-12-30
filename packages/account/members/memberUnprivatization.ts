@@ -10,8 +10,9 @@ import type {
     MemberUnprivatizationManualApproveState,
 } from '@proton/shared/lib/interfaces/Member';
 import { MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 import { getHasPausedRoleAssignment } from '@proton/shared/lib/organization/helper';
+
+import { getIsMemberSetup } from './memberHelper';
 
 export const parseInvitationData = (data: string): MemberInvitationData => {
     return JSON.parse(data);

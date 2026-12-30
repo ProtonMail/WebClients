@@ -8,6 +8,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useModals from '@proton/components/hooks/useModals';
 import { getAddressFromEmail } from '@proton/mail-message/helpers/addresses';
+import type { EncryptionPreferencesError } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
 import { removeMessageRecipients, uniqueMessageRecipients } from '@proton/mail-message/helpers/message/cleanMessage';
 import {
     locateBlockquote,
@@ -15,6 +16,8 @@ import {
     removeSignatureFromHTMLMessage,
     removeSignatureFromPlainTextMessage,
 } from '@proton/mail-message/helpers/message/messageBlockquote';
+import getSendPreferences from '@proton/mail-message/helpers/send/getSendPreferences';
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import { useContactsMap } from '@proton/mail-message/hooks/contact/useContacts';
 import { useGetMessage } from '@proton/mail-message/hooks/message/useGetMessage';
 import type { MapSendInfo } from '@proton/mail-message/models/crypto';
@@ -25,11 +28,8 @@ import { isNoReplyEmail, validateEmailAddress } from '@proton/shared/lib/helpers
 import { mentionAttachment } from '@proton/shared/lib/helpers/emailAttachment';
 import { getItem } from '@proton/shared/lib/helpers/storage';
 import { normalize } from '@proton/shared/lib/helpers/string';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import type { EncryptionPreferencesError } from '@proton/shared/lib/mail/encryptionPreferences';
 import { getRecipients, getRecipientsAddresses, isPlainText } from '@proton/shared/lib/mail/messages';
-import getSendPreferences from '@proton/shared/lib/mail/send/getSendPreferences';
 import unique from '@proton/utils/unique';
 
 import SendWithChangedPreferencesModal, {

@@ -5,11 +5,11 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { setAddressFlagsHelper } from '@proton/shared/lib/keys/addressFlagsHelper';
 
 import type { KtState } from '..//kt';
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys/index';
 import { addressThunk, addressesThunk } from '../addresses';
+import { setAddressFlagsHelper } from '../keys/addressFlagsHelper';
 import { getKTActivation } from '../kt/actions';
 
 export const setAddressFlags = ({

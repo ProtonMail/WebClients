@@ -11,13 +11,13 @@ import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
 import { splitKeys } from '@proton/shared/lib/keys/keys';
-import { toSessionKey } from '@proton/shared/lib/keys/sessionKey';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
 import { getIsAutoAddedInvite } from '../../apiModels';
 import { readSessionKeys } from '../../deserialize';
 import type { GetCalendarKeys } from '../../interfaces/GetCalendarKeys';
+import { toSessionKey } from '../sessionKey';
 
 export const getPrimaryCalendarKey = (calendarKeys: DecryptedCalendarKey[]) => {
     const primaryKey = calendarKeys.find(({ Key: { Flags } }) => hasBit(Flags, CalendarKeyFlags.PRIMARY));

@@ -1,6 +1,12 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
 import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
+import type { KeyTransparencyVerify } from '@proton/key-transparency/interfaces';
+import {
+    getActiveAddressKeys,
+    getNormalizedActiveAddressKeys,
+} from '@proton/key-transparency/signedKeyList/getActiveKeys';
+import { getSignedKeyListWithDeferredPublish } from '@proton/key-transparency/signedKeyList/signedKeyList';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { addressType } from '@proton/shared/lib/api/addresses';
@@ -13,18 +19,15 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import { VERIFY_STATE } from '@proton/shared/lib/interfaces/Domain';
 import type { ActiveKeyWithVersion, DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
-import type { KeyTransparencyCommit, KeyTransparencyVerify } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { EnhancedMember, PartialMemberAddress } from '@proton/shared/lib/interfaces/Member';
-import { getActiveAddressKeys, getNormalizedActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
 import { clearKeyFlagsToEnableEmailE2EE } from '@proton/shared/lib/keys/keyFlags';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
-import { getSignedKeyListWithDeferredPublish } from '@proton/shared/lib/keys/signedKeyList';
 import { getIsDomainActive } from '@proton/shared/lib/organization/domain';
 import noop from '@proton/utils/noop';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
 import { type AddressesState, addressesThunk } from '../addresses';
 import type { DomainsState } from '../domains';
+import { getMemberKeys } from '../keys/memberKeys';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { type MembersState, getMemberAddresses, membersThunk } from '../members';
@@ -379,20 +382,21 @@ export const convertOwnAddresses = once('own', convertOwnAddressesNow);
 
 export const convertExternalAddress = ({
     externalAddress,
-    keyTransparencyVerify,
-    keyTransparencyCommit,
 }: {
     externalAddress: Address;
-    keyTransparencyVerify: KeyTransparencyVerify;
-    keyTransparencyCommit: KeyTransparencyCommit;
 }): ThunkAction<
     Promise<void>,
-    AddressesState & AddressKeysState & UserKeysState,
+    KtState & AddressesState & AddressKeysState & UserKeysState,
     ProtonThunkArguments,
     UnknownAction
 > => {
     return async (dispatch, _, extra) => {
         const silentApi = getSilentApi(extra.api);
+        const { keyTransparencyVerify, keyTransparencyCommit } = createKTVerifier({
+            ktActivation: dispatch(getKTActivation()),
+            api: silentApi,
+            config: extra.config,
+        });
         await convertAddressType({
             address: externalAddress,
             keys: await dispatch(addressKeysThunk({ addressID: externalAddress.ID })),

@@ -1,0 +1,111 @@
+import { type FormEvent, useState } from 'react';
+
+import type { PrivateKeyReference } from '@protontech/crypto';
+import { CryptoProxy, KeyCompatibilityLevel } from '@protontech/crypto';
+import { c } from 'ttag';
+
+import { Button } from '@proton/atoms/Button/Button';
+import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
+import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
+import useLoading from '@proton/hooks/useLoading';
+import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
+import generateUID from '@proton/utils/generateUID';
+import noop from '@proton/utils/noop';
+
+import { useUserSettings } from '../userSettings/hooks';
+import type { ArmoredKeyWithInfo } from './parseKeys';
+
+interface Props extends ModalProps {
+    privateKeyInfo: ArmoredKeyWithInfo;
+    onSuccess: (privateKey: PrivateKeyReference) => void;
+}
+
+const DecryptFileKeyModal = ({ privateKeyInfo, onSuccess, onClose, ...rest }: Props) => {
+    const id = generateUID('decryptKey');
+    const { fingerprint, armoredKey } = privateKeyInfo;
+    const fingerprintCode = <code key="0">{fingerprint}</code>;
+
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+
+    const [loading, withLoading] = useLoading();
+    const { validator, onFormSubmit } = useFormErrors();
+    const [
+        {
+            Flags: { SupportPgpV6Keys },
+        },
+    ] = useUserSettings();
+
+    const handleSubmit = async () => {
+        try {
+            const decryptedPrivateKey = await CryptoProxy.importPrivateKey({
+                armoredKey,
+                passphrase: password,
+                // the BE will enforce this as well, but the returned error messages might be less user friendly
+                checkCompatibility: SupportPgpV6Keys
+                    ? KeyCompatibilityLevel.V6_COMPATIBLE
+                    : KeyCompatibilityLevel.BACKWARDS_COMPATIBLE,
+            });
+            onSuccess(decryptedPrivateKey);
+            onClose?.();
+        } catch (e: any) {
+            setError(e.message);
+        }
+    };
+
+    const handleClose = loading ? noop : onClose;
+
+    return (
+        <Modal
+            as="form"
+            onSubmit={(event: FormEvent<HTMLFormElement>) => {
+                event.stopPropagation();
+                event.preventDefault();
+                if (!onFormSubmit()) {
+                    return;
+                }
+                void withLoading(handleSubmit());
+            }}
+            onClose={handleClose}
+            {...rest}
+        >
+            <ModalHeader title={c('Title').t`Decrypt key`} />
+            <ModalContent>
+                <div className="mb-4 text-break">
+                    {c('Label').jt`Enter the password for key with fingerprint: ${fingerprintCode}`}
+                </div>
+
+                <InputField
+                    id={id}
+                    as={PasswordInputTwo}
+                    label={c('Label').t`Enter password`}
+                    placeholder={c('Placeholder').t`Password`}
+                    value={password}
+                    onValue={(value: string) => {
+                        setError('');
+                        setPassword(value);
+                    }}
+                    error={validator([requiredValidator(password), error])}
+                    autoFocus
+                />
+            </ModalContent>
+            <ModalFooter>
+                <Button onClick={handleClose} disabled={loading}>
+                    {c('Action').t`Close`}
+                </Button>
+
+                <Button loading={loading} type="submit" color="norm">
+                    {c('Action').t`Decrypt`}
+                </Button>
+            </ModalFooter>
+        </Modal>
+    );
+};
+
+export default DecryptFileKeyModal;

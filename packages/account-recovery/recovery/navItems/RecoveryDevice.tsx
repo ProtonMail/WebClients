@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
+import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFileActions';
 import SettingsNavItem from '@proton/components/containers/layout/SettingsNavItem';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { IcDeviceDataBackup } from '@proton/icons/icons/IcDeviceDataBackup';

@@ -6,7 +6,7 @@ import type { EnhancedMember, Member } from '../interfaces/Member';
 import { MEMBER_ORG_KEY_STATE } from '../interfaces/Member';
 import type { Organization } from '../interfaces/Organization';
 import type { CachedOrganizationKey } from '../interfaces/OrganizationKey';
-import { getIsPasswordless } from '../keys/organizationKeys';
+import { getIsPasswordless } from '../keys/getDecryptedOrganizationKey';
 import { PLANS } from '../payments/constants';
 import { getIsB2BAudienceFromPlan } from '../payments/plan/helpers';
 

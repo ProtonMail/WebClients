@@ -1,4 +1,4 @@
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
+import type { DeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
 import type { DecryptedAddressKey, DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 
 export type PqcOptInStage = 'optIn' | 'accountKey' | 'addressKeys' | 'recoveryPhrase';

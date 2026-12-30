@@ -1,12 +1,13 @@
 import type { KTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { resignSKLWithPrimaryKey } from '@proton/key-transparency/shared/resignSKLWithPrimaryKey';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import { unsetV6PrimaryAddressKey } from '@proton/shared/lib/keys/addressKeyActions';
 import { getPrimaryAddressKeysForSigning } from '@proton/shared/lib/keys/getPrimaryKey';
+
+import { unsetV6PrimaryAddressKey } from './addressKeyUpdates';
 
 export const unsetV6PrimaryKey = async ({
     ID,

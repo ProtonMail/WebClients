@@ -1,5 +1,5 @@
+import { deviceRecovery } from '@proton/account/recoveryFile/deviceRecoveryHelper';
 import { persistSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHelper';
 import { addApiMock, apiMock, clearApiMocks } from '@proton/test-api/vitest/api';
 
 import { SignupType } from '../../../signup/interfaces';
@@ -14,8 +14,8 @@ vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', () => ({
 vi.mock('@proton/key-transparency/shared/createPreAuthKTVerifier', () => ({
     createPreAuthKTVerifier: () => ({ preAuthKTVerify: vi.fn(), preAuthKTCommit: vi.fn(async () => {}) }),
 }));
-vi.mock('@proton/shared/lib/keys/setupKeys', () => ({ handleSetupKeys: vi.fn(async () => 'key-password') }));
-vi.mock('@proton/shared/lib/recoveryFile/deviceRecoveryHelper', () => ({ deviceRecovery: vi.fn() }));
+vi.mock('@proton/account/keys/setupKeys', () => ({ handleSetupKeys: vi.fn(async () => 'key-password') }));
+vi.mock('@proton/account/recoveryFile/deviceRecoveryHelper', () => ({ deviceRecovery: vi.fn() }));
 
 const accountData = {
     username: 'user',

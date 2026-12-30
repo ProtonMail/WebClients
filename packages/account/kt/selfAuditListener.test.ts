@@ -2,15 +2,14 @@
 import { combineReducers, configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
 
 import { ktSentryReportError } from '@proton/key-transparency/helpers/utils';
-import type { SelfAuditResult } from '@proton/key-transparency/interfaces';
+import { KeyTransparencyActivation, type SelfAuditResult } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { DAY, HOUR, SECOND } from '@proton/shared/lib/constants';
-import { KEY_TRANSPARENCY_REMINDER_UPDATE } from '@proton/shared/lib/drawer/interfaces';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 
 import { apiStatusActions, apiStatusReducer, defaultApiStatus } from '../apiStatus';
 import { bootstrapEvent } from '../bootstrap/action';
 import { ktSlice, selectKTSelfAuditResult } from './index';
+import { KEY_TRANSPARENCY_REMINDER_UPDATE } from './reminderEvent';
 import { loadSelfAuditResultThunk, runSelfAuditThunk, storeSelfAuditResultThunk } from './selfAuditActions';
 import { ktSelfAuditListener } from './selfAuditListener';
 

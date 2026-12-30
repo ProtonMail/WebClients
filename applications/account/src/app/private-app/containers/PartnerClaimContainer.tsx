@@ -6,7 +6,6 @@ import { syncDomain } from '@proton/account/domains/actions';
 import { convertExternalAddress } from '@proton/account/organizationKey/convertAddresses';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage';
-import useKTVerifier from '@proton/components/containers/keyTransparency/useKTVerifier';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -23,7 +22,6 @@ const PartnerClaimContainer = () => {
     const silentApi = useSilentApi();
     const dispatch = useDispatch();
     const errorHandler = useErrorHandler();
-    const createKtVerifier = useKTVerifier();
     const [error, setError] = useState<{ message?: string } | null>(null);
     const authentication = useAuthentication();
 
@@ -55,15 +53,8 @@ const PartnerClaimContainer = () => {
 
             reverifyDomain().catch(noop);
 
-            const { keyTransparencyVerify, keyTransparencyCommit } = await createKtVerifier();
             if (address.Type === ADDRESS_TYPE.TYPE_EXTERNAL) {
-                await dispatch(
-                    convertExternalAddress({
-                        externalAddress: address,
-                        keyTransparencyVerify,
-                        keyTransparencyCommit,
-                    })
-                );
+                await dispatch(convertExternalAddress({ externalAddress: address }));
             } else {
                 // already converted probably?
             }

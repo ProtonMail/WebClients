@@ -1,4 +1,7 @@
-import { generateDeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
+import { generateDeferredMnemonicData } from '@proton/account-recovery/recovery/recoveryKit/generateDeferredMnemonicData';
+import { handleSetupKeys } from '@proton/account/keys/setupKeys';
+import { deviceRecovery } from '@proton/account/recoveryFile/deviceRecoveryHelper';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { createPaymentSubscription } from '@proton/payments/core/api/createPaymentSubscription';
 import type { BillingAddress } from '@proton/payments/core/billing-address/billing-address';
@@ -22,12 +25,9 @@ import { persistSession } from '@proton/shared/lib/authentication/persistedSessi
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { localeCode } from '@proton/shared/lib/i18n';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import type { ReferralData } from '@proton/shared/lib/interfaces/referral';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
-import { handleSetupKeys } from '@proton/shared/lib/keys/setupKeys';
-import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHelper';
 import { srpAuth } from '@proton/shared/lib/srp';
 import { isPaid } from '@proton/shared/lib/user/helpers';
 import noop from '@proton/utils/noop';

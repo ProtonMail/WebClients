@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { getMemberAddresses } from '@proton/account/members';
 import { confirmMemberRoleChange, editMember } from '@proton/account/members/editMember';
+import { getIsMemberSetup } from '@proton/account/members/memberHelper';
 import { MemberUnprivatizationMode, getMemberUnprivatizationMode } from '@proton/account/members/memberUnprivatization';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { getStorageRange, getTotalStorage } from '@proton/account/organization/storage';
@@ -54,8 +55,7 @@ import { hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organiz
 import { sizeUnits } from '@proton/shared/lib/helpers/size';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import noop from '@proton/utils/noop';
 import setsContainSameElements from '@proton/utils/setsContainSameElements';
 

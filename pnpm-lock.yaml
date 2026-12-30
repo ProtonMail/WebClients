@@ -1897,9 +1897,15 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../../packages/icons
+      '@proton/key-transparency':
+        specifier: workspace:^
+        version: link:../../packages/key-transparency
       '@proton/mail':
         specifier: workspace:^
         version: link:../../packages/mail
+      '@proton/mail-message':
+        specifier: workspace:^
+        version: link:../../packages/mail-message
       '@proton/meet':
         specifier: workspace:^
         version: link:../../packages/meet
@@ -3663,6 +3669,9 @@ importers:
       '@proton/charts':
         specifier: workspace:^
         version: link:../../packages/charts
+      '@proton/colors':
+        specifier: workspace:^
+        version: link:../../packages/colors
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -3696,6 +3705,9 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../../packages/icons
+      '@proton/key-transparency':
+        specifier: workspace:^
+        version: link:../../packages/key-transparency
       '@proton/llm':
         specifier: workspace:^
         version: link:../../packages/llm
@@ -5884,9 +5896,6 @@ importers:
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store
-      '@proton/recovery-kit':
-        specifier: workspace:^
-        version: link:../recovery-kit
       '@proton/redux-shared-store-types':
         specifier: workspace:^
         version: link:../redux-shared-store-types
@@ -5896,9 +5905,6 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
-      '@proton/styles':
-        specifier: workspace:^
-        version: link:../styles
       '@proton/unleash':
         specifier: workspace:^
         version: link:../unleash
@@ -5917,6 +5923,9 @@ importers:
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@18.3.33)(react-redux@9.3.1(@types/react@18.3.33)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
+      '@scure/base':
+        specifier: ^2.5.1
+        version: 2.5.1
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
@@ -6041,6 +6050,9 @@ importers:
       '@proton/metrics':
         specifier: workspace:^
         version: link:../metrics
+      '@proton/recovery-kit':
+        specifier: workspace:^
+        version: link:../recovery-kit
       '@proton/redux-shared-store':
         specifier: workspace:^
         version: link:../redux-shared-store
@@ -6777,6 +6789,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../account
+      '@proton/key-transparency':
+        specifier: workspace:^
+        version: link:../key-transparency
       '@proton/metrics':
         specifier: workspace:^
         version: link:../metrics
@@ -6925,9 +6940,15 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
+      '@proton/key-transparency':
+        specifier: workspace:^
+        version: link:../key-transparency
       '@proton/mail':
         specifier: workspace:^
         version: link:../mail
+      '@proton/mail-message':
+        specifier: workspace:^
+        version: link:../mail-message
       '@proton/metrics':
         specifier: workspace:^
         version: link:../metrics
@@ -7477,9 +7498,6 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
-      '@proton/key-transparency':
-        specifier: workspace:^
-        version: link:../key-transparency
       '@proton/mail':
         specifier: workspace:^
         version: link:../mail
@@ -7758,6 +7776,9 @@ importers:
       '@proton/mail':
         specifier: workspace:^
         version: link:../mail
+      '@proton/mail-message':
+        specifier: workspace:^
+        version: link:../mail-message
       '@proton/redux-shared-store':
         specifier: workspace:^
         version: link:../redux-shared-store
@@ -9560,6 +9581,9 @@ importers:
       '@proton/key-transparency':
         specifier: workspace:^
         version: link:../key-transparency
+      '@proton/mail-message':
+        specifier: workspace:^
+        version: link:../mail-message
       '@proton/metrics':
         specifier: workspace:^
         version: link:../metrics
@@ -12338,6 +12362,9 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
+      '@proton/key-transparency':
+        specifier: workspace:^
+        version: link:../key-transparency
       '@proton/lumo-plans':
         specifier: workspace:^
         version: link:../lumo-plans
@@ -12531,9 +12558,6 @@ importers:
       '@protontech/timezone-support':
         specifier: 'catalog:'
         version: 2.2.0
-      '@scure/base':
-        specifier: ^2.5.1
-        version: 2.5.1
       '@sentry/browser':
         specifier: 'catalog:'
         version: 7.120.4

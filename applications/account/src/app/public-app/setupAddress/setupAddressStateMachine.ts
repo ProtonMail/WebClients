@@ -5,9 +5,9 @@
  */
 import { type SnapshotFrom, assertEvent, assign, emit, setup } from 'xstate';
 
+import { getRequiresProtonAddressFromAdmin } from '@proton/account/addresses/setupAddress';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
-import { getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AuthSession } from '../authSession';
 import { reportActorError, unprovidedActors } from '../sign-in/state-machine/machineHelpers';

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
-import { ConfirmAuthDeviceError } from '@proton/shared/lib/keys/deviceConfirm';
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
+import { ConfirmAuthDeviceError } from '@proton/account/sso/deviceConfirm';
 
 import { prop } from '../../../utils/fp/lens';
 import { requestActionsFactory } from '../../request/flow';

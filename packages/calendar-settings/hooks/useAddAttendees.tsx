@@ -23,6 +23,8 @@ import { withDtstamp } from '@proton/calendar/veventHelper';
 import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
+import getSendPreferences from '@proton/mail-message/helpers/send/getSendPreferences';
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import { useGetMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { syncMultipleEvents as syncMultipleEventsRoute } from '@proton/shared/lib/api/calendars';
 import { DEFAULT_ATTENDEE_PERMISSIONS, ICAL_METHOD, MAX_ATTENDEES } from '@proton/shared/lib/calendar/constants';
@@ -32,9 +34,7 @@ import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/cale
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalAttendeeProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import getSendPreferences from '@proton/shared/lib/mail/send/getSendPreferences';
 
 import { useGetCalendarInfo } from './useGetCalendarInfo';
 import { useGetVtimezonesMap } from './useGetVtimezonesMap';

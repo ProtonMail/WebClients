@@ -2,13 +2,14 @@ import { CryptoProxy, type PrivateKeyReference } from '@protontech/crypto';
 import { c } from 'ttag';
 
 import { generateDelegatedAccessToken, getEncryptedDelegatedAccessToken } from '@proton/account/delegatedAccess/crypto';
+import { createMemberAddressKeysV2, setupMemberKeys } from '@proton/account/keys/memberKeys';
 import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
+import type { KTUserContext } from '@proton/key-transparency/interfaces';
 import { getAndVerifyApiKeys } from '@proton/key-transparency/keys/getAndVerifyApiKeys';
 import { getAllMemberAddresses, getMember } from '@proton/shared/lib/api/members';
 import { DEFAULT_KEYGEN_TYPE, KEYGEN_CONFIGS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, DecryptedKey, KeyPair } from '@proton/shared/lib/interfaces/Key';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { ServiceAccount, ServiceAccountAccessInput } from '@proton/shared/lib/interfaces/ServiceAccount';
@@ -16,7 +17,6 @@ import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { getDecryptedAddressKeys } from '@proton/shared/lib/keys/getDecryptedAddressKeys';
 import { getDecryptedUserKeys } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-import { createMemberAddressKeysV2, setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import noop from '@proton/utils/noop';
 
 interface Context {

@@ -1,10 +1,10 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import type { ICAL_ATTENDEE_STATUS, RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { AttendeeComment, CalendarEvent, PartstatData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalAttendeeProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 
 export enum INVITE_ACTION_TYPES {

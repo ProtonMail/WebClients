@@ -1,6 +1,5 @@
 import { c } from 'ttag';
 
-import { toggleSignedInReset } from '@proton/account/recovery/userSettingsActions';
 import { Button } from '@proton/atoms/Button/Button';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
@@ -8,6 +7,8 @@ import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import noop from '@proton/utils/noop';
+
+import { toggleSignedInReset } from './userSettingsActions';
 
 interface Props {
     onClose: () => void;

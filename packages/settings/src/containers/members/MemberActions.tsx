@@ -1,5 +1,7 @@
 import { c } from 'ttag';
 
+import { getCanGenerateMemberKeys, getShouldSetupMemberKeys } from '@proton/account/keys/memberKeys';
+import { getIsMemberDisabled, getIsMemberEnabled, getIsMemberSetup } from '@proton/account/members/memberHelper';
 import type { getSSODomainsSet } from '@proton/account/samlSSO/helper';
 import { DropdownActionsIcon } from '@proton/atoms/Dropdown/DropdownActionsIcon';
 import useLoading from '@proton/hooks/useLoading';
@@ -14,8 +16,6 @@ import { MEMBER_STATE, MemberUnprivatizationState } from '@proton/shared/lib/int
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
-import { getIsMemberDisabled, getIsMemberEnabled, getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import { getCanGenerateMemberKeys, getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { type OrganizationKeyInfo, OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';

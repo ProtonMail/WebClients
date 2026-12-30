@@ -1,8 +1,7 @@
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 
-import type { SelfAuditResult } from '@proton/key-transparency/interfaces';
+import { KeyTransparencyActivation, type SelfAuditResult } from '@proton/key-transparency/interfaces';
 import { getSelfAuditStatus } from '@proton/key-transparency/shared/selfAuditStatus';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 
 interface State {
     value: KeyTransparencyActivation;

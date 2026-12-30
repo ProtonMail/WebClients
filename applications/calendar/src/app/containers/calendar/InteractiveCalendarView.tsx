@@ -57,6 +57,8 @@ import useGetVerificationPreferences from '@proton/components/hooks/useGetVerifi
 import { useModalsMap } from '@proton/components/hooks/useModalsMap';
 import usePreventCloseTab from '@proton/components/hooks/usePreventCloseTab';
 import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
+import getSendPreferences from '@proton/mail-message/helpers/send/getSendPreferences';
+import type { SendPreferences } from '@proton/mail-message/helpers/send/interface';
 import { useGetMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import {
     attendeeDeleteSingleEdit,
@@ -111,9 +113,7 @@ import type {
     EventModel,
 } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import getSendPreferences from '@proton/shared/lib/mail/send/getSendPreferences';
 import eventImport from '@proton/styles/assets/img/illustrations/event-import.svg';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';

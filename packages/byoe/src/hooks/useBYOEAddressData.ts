@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
+import { type ClaimableAddress, getClaimableAddress } from '@proton/account/addresses/setupAddress';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { ADDRESS_TYPE } from '@proton/shared/lib/constants';
-import { type ClaimableAddress, getClaimableAddress } from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
 type AddressData = {

@@ -11,6 +11,7 @@ import { getIsSuccessSyncApiResponse } from '@proton/calendar/helper';
 import { AddAttendeeError } from '@proton/calendar/mailIntegration/AddAttendeeError';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useLoading from '@proton/hooks/useLoading';
+import { EncryptionPreferencesError } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
 import { useContactsMap } from '@proton/mail-message/hooks/contact/useContacts';
 import { ICAL_ATTENDEE_STATUS } from '@proton/shared/lib/calendar/constants';
 import { APPS } from '@proton/shared/lib/constants';
@@ -19,7 +20,6 @@ import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { SyncMultipleApiSuccessResponses } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
-import { EncryptionPreferencesError } from '@proton/shared/lib/mail/encryptionPreferences';
 import noop from '@proton/utils/noop';
 
 import type { InvitationModel } from '../../../../../helpers/calendar/invite';

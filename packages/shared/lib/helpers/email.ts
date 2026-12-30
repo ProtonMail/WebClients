@@ -112,6 +112,11 @@ export const removePlusAliasLocalPart = (localPart = '') => {
     return cleanLocalPart;
 };
 
+export const getLocalPart = (email: string) => {
+    const [localPart] = getEmailParts(email);
+    return removePlusAliasLocalPart(localPart);
+};
+
 /**
  * Add plus alias part for an email
  */

@@ -1,6 +1,7 @@
 import { CryptoProxy, type SessionKey } from '@protontech/crypto';
 import { binaryStringToUint8Array } from '@protontech/crypto/utils';
 
+import type { VerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
 import {
     ATTENDEE_COMMENT_ENCRYPTION_TYPE,
     ATTENDEE_STATUS_API,
@@ -19,7 +20,6 @@ import {
 import { omit } from '@proton/shared/lib/helpers/object';
 import { SentryCalendarInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import { normalize, truncatePossiblyQuotedString } from '@proton/shared/lib/helpers/string';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
 import type { Attendee, AttendeeModel } from '@proton/shared/lib/interfaces/calendar/Event';
 import type {
     VcalAttendeeProperty,

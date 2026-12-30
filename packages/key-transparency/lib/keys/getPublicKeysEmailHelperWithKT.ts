@@ -1,12 +1,9 @@
-import { RECIPIENT_TYPES } from '@proton/shared/lib/constants';
+import { API_KEY_SOURCE, KEY_FLAG, RECIPIENT_TYPES } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { ApiKeysConfig } from '@proton/shared/lib/interfaces/EncryptionPreferences';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { KT_VERIFICATION_STATUS } from '@proton/shared/lib/interfaces/KeyTransparency';
-import { getMailCapableKeys, supportsMail } from '@proton/shared/lib/keys/keyFlags';
-import { getExternalKeys, getInternalKeys } from '@proton/shared/lib/keys/keySource';
 
+import { type ApiKeysConfig, type KTUserContext, KT_VERIFICATION_STATUS, type ProcessedApiKey } from '../interfaces';
 import { getAndVerifyApiKeys } from './getAndVerifyApiKeys';
 
 const { KEY_GET_ADDRESS_MISSING, KEY_GET_DOMAIN_EXTERNAL, KEY_GET_INPUT_INVALID, KEY_GET_INVALID_KT } =
@@ -15,6 +12,17 @@ const EMAIL_ERRORS = [KEY_GET_ADDRESS_MISSING, KEY_GET_DOMAIN_EXTERNAL, KEY_GET_
 
 const getFailedOrUnVerified = (failed: boolean) =>
     failed ? KT_VERIFICATION_STATUS.VERIFICATION_FAILED : KT_VERIFICATION_STATUS.UNVERIFIED_KEYS;
+
+const supportsMail = (flags: number): Boolean => {
+    return !hasBit(flags, KEY_FLAG.FLAG_EMAIL_NO_ENCRYPT);
+};
+
+const getMailCapableKeys = (keys: ProcessedApiKey[]) => {
+    return keys.filter(({ flags }) => supportsMail(flags));
+};
+
+const getInternalKeys = (keys: ProcessedApiKey[]) => keys.filter(({ source }) => source === API_KEY_SOURCE.PROTON);
+const getExternalKeys = (keys: ProcessedApiKey[]) => keys.filter(({ source }) => source !== API_KEY_SOURCE.PROTON);
 
 /**
  * This is an Inbox-specific helper, as it discards address keys from external addresses, which are not used by Inbox at the moment.

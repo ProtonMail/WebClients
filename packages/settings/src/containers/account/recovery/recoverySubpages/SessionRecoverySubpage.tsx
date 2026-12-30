@@ -3,12 +3,12 @@ import { c } from 'ttag';
 import ConfirmDisableSessionRecoveryModal from '@proton/account-recovery/recovery/ConfirmDisableSessionRecoveryModal';
 import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
+import { toggleSignedInReset } from '@proton/account-recovery/recovery/userSettingsActions';
 import {
     selectAvailableRecoveryMethods,
     selectSessionRecoveryData,
 } from '@proton/account/recovery/sessionRecoverySelectors';
-import { toggleSignedInReset } from '@proton/account/recovery/userSettingsActions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';

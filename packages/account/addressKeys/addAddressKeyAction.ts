@@ -7,7 +7,6 @@ import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { KeyGenConfig, KeyGenConfigV6 } from '@proton/shared/lib/interfaces/KeyGenConfig';
-import { addAddressKeysProcess } from '@proton/shared/lib/keys/add/addKeysProcess';
 import { getPrimaryAddressKeysForSigning } from '@proton/shared/lib/keys/getPrimaryKey';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
@@ -16,6 +15,7 @@ import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
+import { addAddressKeysProcess } from './addAddressKeysProcess';
 
 export const addAddressKeyAction = ({
     keyGenConfig,

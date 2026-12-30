@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { ClaimableAddressType } from '@proton/account/addresses/setupAddress';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
-import { ClaimableAddressType } from '@proton/shared/lib/keys/setupAddress';
 
 import Text from '../../../../../layout/Text';
 import ClaimInternalAddressForm from '../../../../../setupAddress/ClaimInternalAddressForm';

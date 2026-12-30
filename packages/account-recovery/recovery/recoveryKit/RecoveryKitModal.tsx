@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { selectMnemonicData } from '@proton/account/recovery/mnemonic';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { generateRecoveryKitData } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
@@ -16,6 +14,8 @@ import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 
 import { RecoveryKitContent } from './RecoveryKitContent';
+import type { DeferredMnemonicData } from './generateDeferredMnemonicData';
+import { generateRecoveryKitData } from './recoveryPhraseActions';
 import { useSaveRecoveryKit } from './useSaveRecoveryKit';
 
 interface Props extends Omit<ModalProps<'div'>, 'children' | 'buttons'> {

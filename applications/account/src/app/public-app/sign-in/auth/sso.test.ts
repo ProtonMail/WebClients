@@ -1,22 +1,20 @@
-import { BackupPasswordError, ConversionPasswordError } from '@proton/shared/lib/authentication/error';
-import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
-import { handleUnlockKey } from '@proton/shared/lib/authentication/unlockKey';
-import { ADDRESS_STATUS } from '@proton/shared/lib/constants';
-import type { Address } from '@proton/shared/lib/interfaces/Address';
-import type { User } from '@proton/shared/lib/interfaces/User';
 import {
     AuthDeviceInactiveError,
-    AuthDeviceInvalidError,
     AuthDeviceNonExistingError,
-    type AuthDeviceOutput,
-    AuthDeviceState,
     type DeviceData,
     type DeviceDataSerialized,
     createAuthDeviceToActivate,
     deleteAuthDevice,
     getAuthDeviceDataByUser,
     setPersistedAuthDeviceDataByUser,
-} from '@proton/shared/lib/keys/device';
+} from '@proton/account/sso/authDevice';
+import { AuthDeviceInvalidError, type AuthDeviceOutput, AuthDeviceState } from '@proton/account/sso/device';
+import { BackupPasswordError, ConversionPasswordError } from '@proton/shared/lib/authentication/error';
+import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
+import { handleUnlockKey } from '@proton/shared/lib/authentication/unlockKey';
+import { ADDRESS_STATUS } from '@proton/shared/lib/constants';
+import type { Address } from '@proton/shared/lib/interfaces/Address';
+import type { User } from '@proton/shared/lib/interfaces/User';
 
 import type { AuthSession } from '../../authSession';
 import { finalizeSignIn } from './finalizeSignIn';
@@ -35,9 +33,12 @@ vi.mock('@proton/shared/lib/authentication/unlockKey', async () => ({
     ...(await vi.importActual<any>('@proton/shared/lib/authentication/unlockKey')),
     handleUnlockKey: vi.fn(() => Promise.resolve({ keyPassword: 'key password' })),
 }));
-vi.mock('@proton/shared/lib/keys/device', async () => ({
-    ...(await vi.importActual<any>('@proton/shared/lib/keys/device')),
+vi.mock('@proton/account/sso/device', async () => ({
+    ...(await vi.importActual<any>('@proton/account/sso/device')),
     encryptAuthDeviceSecret: () => Promise.resolve('encrypted secret'),
+}));
+vi.mock('@proton/account/sso/authDevice', async () => ({
+    ...(await vi.importActual<any>('@proton/account/sso/authDevice')),
     getAuthDeviceDataByUser: vi.fn(),
     deleteAuthDevice: vi.fn(),
     createAuthDeviceToActivate: vi.fn(),

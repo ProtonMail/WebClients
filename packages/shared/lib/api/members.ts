@@ -3,9 +3,9 @@ import type { Address } from '../interfaces/Address';
 import type { Api } from '../interfaces/Api';
 import type { Member } from '../interfaces/Member';
 import type { UserOrganization } from '../interfaces/Organization';
+import type { OrganizationKeyActivation, OrganizationKeyInvitation } from '../interfaces/OrganizationKey';
 import type { SignedKeyList } from '../interfaces/SignedKeyList';
-import type { OrganizationKeyActivation, OrganizationKeyInvitation } from '../keys/organizationKeyDto';
-import type { UnprivatizeMemberPayload } from '../keys/unprivatizationDto';
+import type { UnprivatizeMemberPayload } from '../interfaces/UnprivatizeMember';
 import queryPages from './helpers/queryPages';
 import type { PaginationParams } from './interface';
 

@@ -5,10 +5,10 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import { MNEMONIC_STATUS, type User } from '@proton/shared/lib/interfaces/User';
 import { getIsSSOAccount } from '@proton/shared/lib/keys/accountType';
-import { getHasMigratedAddressKeys } from '@proton/shared/lib/keys/keyMigration';
 import { isPrivate, isSelf } from '@proton/shared/lib/user/helpers';
 
 import { selectAddresses } from '../addresses';
+import { getHasMigratedAddressKeys } from '../keys/keyMigration';
 import { selectOrganization } from '../organization';
 import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';

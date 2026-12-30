@@ -1,10 +1,22 @@
 import { CryptoProxy } from '@protontech/crypto';
 
 import type { DecryptedKey, KeyPair } from '../interfaces/Key';
-import type { CachedOrganizationKey, OrganizationKey } from '../interfaces/OrganizationKey';
+import type {
+    CachedOrganizationKey,
+    OrganizationKey,
+    PasswordlessOrganizationKey,
+} from '../interfaces/OrganizationKey';
 import { decryptAddressKeyToken } from './addressKeys';
 import { splitKeys } from './keys';
-import { ORGANIZATION_SIGNATURE_CONTEXT, getIsPasswordless } from './organizationKeys';
+
+export const ORGANIZATION_SIGNATURE_CONTEXT = {
+    SHARE_ORGANIZATION_KEY_TOKEN: 'account.key-token.organization',
+    ORG_KEY_FINGERPRINT_SIGNATURE_CONTEXT: 'account.organization-fingerprint',
+};
+
+export const getIsPasswordless = (orgKey?: OrganizationKey): orgKey is PasswordlessOrganizationKey => {
+    return !!orgKey && (orgKey.Passwordless || (!!orgKey.Signature && !!orgKey.Token && !!orgKey.PrivateKey));
+};
 
 export const getDecryptedOrganizationKey = async (armoredKey: string, passphrase: string) => {
     const privateKey = await CryptoProxy.importPrivateKey({

@@ -17,12 +17,9 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-import {
-    generatePublicMemberActivation,
-    getDecryptedOrganizationKeyTokenData,
-} from '@proton/shared/lib/keys/organizationKeys';
 
 import { addressesThunk } from '../addresses';
+import { generatePublicMemberActivation, getDecryptedOrganizationKeyTokenData } from '../keys/organizationKeyToken';
 import type { KtState } from '../kt';
 import { getKTUserContext } from '../kt/actions';
 import { type MemberState, memberThunk } from '../member';

@@ -9,16 +9,15 @@ import { DEFAULT_KEYGEN_TYPE, KEYGEN_CONFIGS, MEMBER_PRIVATE } from '@proton/sha
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
+
+import { type AddressesState, addressesThunk } from '../addresses';
 import {
     getCanGenerateMemberKeys,
     getDecryptedPrimaryMemberKey,
     getShouldSetupMemberKeys,
     setupMemberKeys,
-} from '@proton/shared/lib/keys/memberKeys';
-import { missingKeysMemberProcess } from '@proton/shared/lib/keys/missingKeysMemberProcess';
-import { missingKeysSelfProcess } from '@proton/shared/lib/keys/missingKeysSelfProcess';
-
-import { type AddressesState, addressesThunk } from '../addresses';
+} from '../keys/memberKeys';
+import { missingKeysMemberProcess } from '../keys/missingKeysMemberProcess';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { type MemberState, memberThunk } from '../member';
@@ -30,6 +29,7 @@ import { getUsableOrganizationKeyThunk } from '../organizationKey/actions';
 import { type UserState, userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import { type UserSettingsState, userSettingsThunk } from '../userSettings';
+import { missingKeysSelfProcess } from './missingKeysSelfProcess';
 
 export type AddressKeyCreationRequiredState = KtState &
     UserState &
@@ -233,6 +233,7 @@ export const createAddressKeysThunk = ({
                     keyTransparencyVerify,
                 });
 
+                await keyTransparencyCommit(user, userKeys);
                 const updatedAddresses = await dispatch(
                     getMemberAddresses({ member, cache: CacheType.None, retry: true })
                 );

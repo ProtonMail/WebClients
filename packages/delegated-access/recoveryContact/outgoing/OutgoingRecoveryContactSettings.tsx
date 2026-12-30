@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c, msgid } from 'ttag';
 
 import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import { getFormattedAccessibleAtDate } from '@proton/account/delegatedAccess/emergencyContact/date';
 import { ContactCell } from '@proton/account/delegatedAccess/shared/ContactCell';
 import {
@@ -11,7 +12,6 @@ import {
 } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import { getMetaOutgoingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/helper';
 import type { MetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/interface';
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';

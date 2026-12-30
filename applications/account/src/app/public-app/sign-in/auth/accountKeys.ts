@@ -1,5 +1,8 @@
 import { serverTime, wasServerTimeEverUpdated } from '@protontech/crypto';
 
+import { migrateUser } from '@proton/account/keys/keyMigration';
+import { handleSetupAddressKeys } from '@proton/account/keys/setupAddressKeys';
+import { getHasV2KeysToUpgrade, upgradeV2KeysHelper } from '@proton/account/keys/upgradeKeysV2';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { SecondPasswordError } from '@proton/shared/lib/authentication/error';
@@ -10,9 +13,6 @@ import { captureMessage, getSentryError } from '@proton/shared/lib/helpers/sentr
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { KeySalt as tsKeySalt } from '@proton/shared/lib/interfaces/KeySalt';
 import type { User as tsUser } from '@proton/shared/lib/interfaces/User';
-import { migrateUser } from '@proton/shared/lib/keys/keyMigration';
-import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
-import { getHasV2KeysToUpgrade, upgradeV2KeysHelper } from '@proton/shared/lib/keys/upgradeKeysV2';
 
 import type { AuthSession } from '../../authSession';
 import { finalizeSignIn } from './finalizeSignIn';

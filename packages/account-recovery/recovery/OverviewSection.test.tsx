@@ -43,7 +43,7 @@ vi.mock('@proton/account/userSettings', async (importOriginal) => ({
     userSettingsThunk: () => () => mockUserSettings(),
 }));
 vi.mock('@proton/account/inactiveKeys/hooks', () => ({ useInactiveKeys: () => mockInactiveKeys }));
-vi.mock('@proton/account/recovery/sentinelHooks', () => ({
+vi.mock('./sentinelHooks', () => ({
     useHasSentinelRecoveryRules: () => [{ hasSentinelRecoveryRules: mockHasSentinelRecoveryRules }, false],
 }));
 vi.mock('@proton/features/useFeature', () => ({

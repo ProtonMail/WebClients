@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { reactivateKeysThunk } from '@proton/account/addressKeys/reactivateKeysActions';
-import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
+import type { ProcessedKey } from '@proton/account/keyFiles/useProcessKey';
+import type { KeyReactivationRequestStateData } from '@proton/account/keys/reactivation/interface';
+import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFileActions';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
-import type { ProcessedKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
-import type { KeyReactivationRequestStateData } from '@proton/shared/lib/keys/reactivation/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useRecoveryEventTelemetry } from '../recoverySettingsTelemetry';

@@ -1,4 +1,5 @@
 import { type DomainsState, domainsReducer } from '@proton/account/domains';
+import type { AuthDeviceOutput, MemberAuthDeviceOutput } from '@proton/account/sso/device';
 import { getModelState } from '@proton/account/testing/getModelState';
 import { userReducer } from '@proton/account/user';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -8,7 +9,6 @@ import { ActionEventV6, type CoreEventV6Response } from '@proton/shared/lib/api/
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import type { AuthDeviceOutput, MemberAuthDeviceOutput } from '@proton/shared/lib/keys/device';
 
 import { authDevicesReducer } from './authDevices';
 import { type AuthDevicesLoopState, authDevicesLoop } from './eventLoopV6';

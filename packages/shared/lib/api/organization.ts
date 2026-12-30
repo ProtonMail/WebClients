@@ -1,5 +1,5 @@
 import type { OrganizationSettings } from '../interfaces/Organization';
-import type { OrganizationKeyActivation, OrganizationKeyInvitation } from '../keys/organizationKeyDto';
+import type { OrganizationKeyActivation, OrganizationKeyInvitation } from '../interfaces/OrganizationKey';
 
 export const getOrganization = () => ({
     url: 'core/v4/organizations',

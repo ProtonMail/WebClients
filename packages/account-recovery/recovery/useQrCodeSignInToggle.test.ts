@@ -2,10 +2,10 @@ import type { ChangeEvent } from 'react';
 
 import { act, renderHook, waitFor } from '@testing-library/react';
 
-import { toggleQrCodeSignIn } from '@proton/account/recovery/userSettingsActions';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 
 import { useQrCodeSignInToggle } from './useQrCodeSignInToggle';
+import { toggleQrCodeSignIn } from './userSettingsActions';
 
 const mockDispatch = vi.fn();
 const mockCreateNotification = vi.fn();
@@ -13,7 +13,7 @@ const mockSendRecoverySettingEnabled = vi.fn();
 
 vi.mock('@proton/redux-shared-store/sharedProvider', () => ({ useDispatch: () => mockDispatch }));
 vi.mock('@proton/account/userSettings/hooks', () => ({ useUserSettings: vi.fn() }));
-vi.mock('@proton/account/recovery/userSettingsActions', () => ({
+vi.mock('./userSettingsActions', () => ({
     toggleQrCodeSignIn: vi.fn((payload) => payload),
 }));
 vi.mock('@proton/app-context/useNotifications', () => ({

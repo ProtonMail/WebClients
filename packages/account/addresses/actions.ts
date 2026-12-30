@@ -19,11 +19,10 @@ import mutatePassword from '@proton/shared/lib/authentication/mutate';
 import { ADDRESS_STATUS, ADDRESS_TYPE, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { type AddressGenerationPayload, handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
-import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
 import noop from '@proton/utils/noop';
 
 import { createAddressKeysThunk, getCreateAddressKeysPayload } from '../addressKeys/createAddressKeys';
+import { handleSetupAddressKeys } from '../keys/setupAddressKeys';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import type { MemberState } from '../member';
@@ -39,6 +38,7 @@ import { type UserInvitationsState, userInvitationsThunk } from '../userInvitati
 import type { UserKeysState } from '../userKeys';
 import type { UserSettingsState } from '../userSettings';
 import { type AddressesState, addressesThunk } from './index';
+import { type AddressGenerationPayload, handleAddressGeneration } from './setupAddress';
 
 type RequiredState = KtState &
     UserState &

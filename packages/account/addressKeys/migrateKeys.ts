@@ -5,9 +5,9 @@ import { createKeyMigrationKTVerifier } from '@proton/key-transparency/shared/cr
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
-import { getHasMigratedAddressKeys, migrateMemberAddressKeys, migrateUser } from '@proton/shared/lib/keys/keyMigration';
 
 import { type AddressesState, addressesThunk } from '../addresses';
+import { getHasMigratedAddressKeys, migrateMemberAddressKeys, migrateUser } from '../keys/keyMigration';
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import { type OrganizationState, organizationThunk } from '../organization';

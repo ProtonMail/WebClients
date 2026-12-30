@@ -18,8 +18,12 @@
         "./shared/resignSKLWithPrimaryKey": "./lib/shared/resignSKLWithPrimaryKey.ts",
         "./shared/runSelfAudit": "./lib/shared/runSelfAudit.ts",
         "./shared/selfAuditStatus": "./lib/shared/selfAuditStatus.ts",
+        "./signedKeyList/getActiveKeys": "./lib/signedKeyList/getActiveKeys.ts",
+        "./signedKeyList/parsedSignedKeyList": "./lib/signedKeyList/parsedSignedKeyList.ts",
+        "./signedKeyList/signedKeyList": "./lib/signedKeyList/signedKeyList.ts",
         "./storage/selfAuditResult": "./lib/storage/selfAuditResult.ts",
-        "./verification/verifyKeys": "./lib/verification/verifyKeys.ts"
+        "./verification/verifyKeys": "./lib/verification/verifyKeys.ts",
+        "./keys/verificationPreferences": "./lib/keys/verificationPreferences.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",

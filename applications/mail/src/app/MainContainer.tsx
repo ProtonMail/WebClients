@@ -23,6 +23,7 @@ import { MailContentRefProvider } from '@proton/mail-composer/hooks/useClickMail
 import SubscriptionModalProvider from '@proton/payments-ui/containers/payments/subscription/SubscriptionModalProvider';
 import { EventNotifierLoopType } from '@proton/shared/lib/eventNotifier/interface';
 
+import KeyTransparencyRemindersProvider from './components/keyTransparency/KeyTransparencyRemindersProvider';
 import { ROUTE_MAIN } from './constants';
 import { CheckAllRefProvider } from './containers/CheckAllRefProvider';
 import EncryptedSearchProvider from './containers/EncryptedSearchProvider';
@@ -89,36 +90,40 @@ const MainContainer: FunctionComponent = () => {
         <GlobalModalProvider>
             <AssistantProvider>
                 <QuickSettingsRemindersProvider>
-                    <DrawerThemeInjector />
-                    <ChecklistsProvider>
-                        <EncryptedSearchProvider>
-                            <MailContentRefProvider mailContentRef={mailContentRef}>
-                                <SubscriptionModalProvider app={APP_NAME}>
-                                    <EasySwitchStoreProvider>
-                                        <EasySwitchStoreInitializer>
-                                            <MailComposerHost>
-                                                <MailDriveProvider>
-                                                    <ComposerContainer>
-                                                        <CheckAllRefProvider>
-                                                            <ModalsChildren />
-                                                            <ApiModalsHVUpsell api={extraThunkArguments.api} />
+                    <KeyTransparencyRemindersProvider>
+                        <DrawerThemeInjector />
+                        <ChecklistsProvider>
+                            <EncryptedSearchProvider>
+                                <MailContentRefProvider mailContentRef={mailContentRef}>
+                                    <SubscriptionModalProvider app={APP_NAME}>
+                                        <EasySwitchStoreProvider>
+                                            <EasySwitchStoreInitializer>
+                                                <MailComposerHost>
+                                                    <MailDriveProvider>
+                                                        <ComposerContainer>
+                                                            <CheckAllRefProvider>
+                                                                <ModalsChildren />
+                                                                <ApiModalsHVUpsell api={extraThunkArguments.api} />
 
-                                                            <Switch>
-                                                                <Route
-                                                                    path={ROUTE_MAIN}
-                                                                    render={() => <MailAppShell ref={mailContentRef} />}
-                                                                />
-                                                            </Switch>
-                                                        </CheckAllRefProvider>
-                                                    </ComposerContainer>
-                                                </MailDriveProvider>
-                                            </MailComposerHost>
-                                        </EasySwitchStoreInitializer>
-                                    </EasySwitchStoreProvider>
-                                </SubscriptionModalProvider>
-                            </MailContentRefProvider>
-                        </EncryptedSearchProvider>
-                    </ChecklistsProvider>
+                                                                <Switch>
+                                                                    <Route
+                                                                        path={ROUTE_MAIN}
+                                                                        render={() => (
+                                                                            <MailAppShell ref={mailContentRef} />
+                                                                        )}
+                                                                    />
+                                                                </Switch>
+                                                            </CheckAllRefProvider>
+                                                        </ComposerContainer>
+                                                    </MailDriveProvider>
+                                                </MailComposerHost>
+                                            </EasySwitchStoreInitializer>
+                                        </EasySwitchStoreProvider>
+                                    </SubscriptionModalProvider>
+                                </MailContentRefProvider>
+                            </EncryptedSearchProvider>
+                        </ChecklistsProvider>
+                    </KeyTransparencyRemindersProvider>
                 </QuickSettingsRemindersProvider>
             </AssistantProvider>
         </GlobalModalProvider>

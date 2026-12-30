@@ -1,11 +1,13 @@
 import { type EventObject, fromCallback, fromPromise } from 'xstate';
 
+import { getResetAddressesKeysV2 } from '@proton/account/keys/resetKeys';
 import type { ParsedUnprivatizationData } from '@proton/account/members/unprivatization';
 import {
     parseUnprivatizationData,
     setupKeysWithUnprivatization,
     validateUnprivatizationData,
 } from '@proton/account/members/unprivatization';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { authJwt, getInfo } from '@proton/shared/lib/api/auth';
 import { getAuthAPI, getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
@@ -18,10 +20,8 @@ import { persistSession } from '@proton/shared/lib/authentication/persistedSessi
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { getResetAddressesKeysV2 } from '@proton/shared/lib/keys/resetKeys';
 import type { UnauthenticatedApi } from '@proton/shared/lib/unauthApi/unAuthenticatedApi';
 
 import type { AuthSession } from '../authSession';

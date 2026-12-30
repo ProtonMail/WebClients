@@ -6,9 +6,7 @@ import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedAddressKey, KeyPair } from '@proton/shared/lib/interfaces/Key';
-import type { KTUserContext } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { ActiveSignedKeyList, FetchedSignedKeyList } from '@proton/shared/lib/interfaces/SignedKeyList';
-import { getSignedKeyListSignature } from '@proton/shared/lib/keys/signedKeyList';
 import isTruthy from '@proton/utils/isTruthy';
 
 import {
@@ -19,8 +17,9 @@ import {
     uploadVerifiedEpoch,
 } from '../../helpers/apiHelpers';
 import { KT_ERROR_TYPE, KeyTransparencyError, throwKTError } from '../../helpers/utils';
-import type { AddressAuditResult, Epoch, VerifiedEpoch } from '../../interfaces';
+import type { AddressAuditResult, Epoch, KTUserContext, VerifiedEpoch } from '../../interfaces';
 import { AddressAuditStatus, AddressAuditWarningReason } from '../../interfaces';
+import { getSignedKeyListSignature } from '../../signedKeyList/signedKeyList';
 import { saveSKLToLS } from '../../storage/saveSKLToLS';
 import { checkKeysInSKL, verifySKLSignature } from '../verifyKeys';
 import {

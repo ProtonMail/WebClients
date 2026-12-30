@@ -17,11 +17,11 @@ import {
     MemberDeviceRejectedError,
     MemberResetNotAvailableError,
 } from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import { getDisplayedAuthDeviceConfirmationCode } from '@proton/account/sso/authDevice';
 import type { DelegatedAccessSummary, RecoveryMethod, ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { DelegatedAccessTypeEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
-import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
-import { getDisplayedAuthDeviceConfirmationCode } from '@proton/shared/lib/keys/device';
 
 import { errorOf, isErrorOf, reportActorError, unprovidedActors } from '../../sign-in/state-machine/machineHelpers';
 import { DeviceRecoveryLevel } from '../actions';

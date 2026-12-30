@@ -9,6 +9,13 @@ import {
 import type { AddressKeysState } from '@proton/account/addressKeys';
 import { selectAddresses } from '@proton/account/addresses';
 import { serverEvent } from '@proton/account/eventLoop';
+import { getAuthDevice } from '@proton/account/sso/authDevice';
+import {
+    type AuthDeviceOutput,
+    AuthDeviceState,
+    getAllAuthDevices,
+    getValidActivation,
+} from '@proton/account/sso/device';
 import { userThunk } from '@proton/account/user';
 import type { UserKeysState } from '@proton/account/userKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -21,13 +28,6 @@ import { updateCollectionAsyncV6 } from '@proton/shared/lib/eventManager/updateC
 import { type UpdateCollectionV6, updateCollectionV6 } from '@proton/shared/lib/eventManager/updateCollectionV6';
 import updateCollection from '@proton/shared/lib/helpers/updateCollection';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import {
-    type AuthDeviceOutput,
-    AuthDeviceState,
-    getAllAuthDevices,
-    getAuthDevice,
-    getValidActivation,
-} from '@proton/shared/lib/keys/device';
 
 const name = 'authDevices' as const;
 

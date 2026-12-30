@@ -8,14 +8,14 @@ import { SessionSource } from '@proton/shared/lib/authentication/SessionInterfac
 import mutatePassword from '@proton/shared/lib/authentication/mutate';
 import { getPersistedSession } from '@proton/shared/lib/authentication/persistedSessionStorage';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import { getUpdateKeysPayload } from '@proton/shared/lib/keys/changePassword';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
 import { srpVerify } from '@proton/shared/lib/srp';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';
 import { addressesThunk } from '../addresses';
 import { signoutAction } from '../authenticationService/authenticationListener';
+import { getUpdateKeysPayload } from '../keys/changePassword';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import { type UserState, userThunk } from '../user';
 import { userKeysThunk } from '../userKeys';

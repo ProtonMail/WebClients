@@ -7,6 +7,7 @@ import { c } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
 import VerifyPasswordButton from '@proton/account-recovery/passwordReminder/VerifyPasswordButton';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account-recovery/recovery/memberRecovery';
 import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
 import { useAddresses } from '@proton/account/addresses/hooks';
@@ -15,7 +16,6 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useGroups } from '@proton/account/groups/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useIsDataRecoveryAvailable } from '@proton/account/recovery/dataRecovery';
-import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSessionRecoveryAvailable } from '@proton/account/recovery/sessionRecoveryHooks';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';

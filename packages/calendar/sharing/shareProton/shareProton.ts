@@ -1,6 +1,8 @@
 import { CryptoProxy, VERIFICATION_STATUS, serverTime } from '@protontech/crypto';
 import { c } from 'ttag';
 
+import type { GetVerificationPreferences } from '@proton/key-transparency/keys/verificationPreferences';
+import { shouldCheckSignatureVerificationStatus } from '@proton/key-transparency/keys/verificationPreferences';
 import { acceptInvitation, rejectInvitation } from '@proton/shared/lib/api/calendars';
 import type { CALENDAR_PERMISSIONS } from '@proton/shared/lib/calendar/constants';
 import { CALENDAR_TYPE } from '@proton/shared/lib/calendar/constants';
@@ -19,10 +21,8 @@ import type { CalendarMemberInvitation } from '@proton/shared/lib/interfaces/cal
 import { MEMBER_INVITATION_STATUS } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-import { shouldCheckSignatureVerificationStatus } from '@proton/shared/lib/keys/verificationPreferencesHelpers';
 
 import { getIsSharedCalendar } from '../../calendar';
 import { getCanWrite } from '../../permissions';

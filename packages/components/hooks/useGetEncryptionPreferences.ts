@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 
+import type { GetEncryptionPreferences } from '@proton/mail/store/messages/encryptionPreferences';
 import { getEncryptionPreferencesThunk } from '@proton/mail/store/messages/encryptionPreferences';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
-import type { GetEncryptionPreferences } from '@proton/shared/lib/interfaces/hooks/GetEncryptionPreferences';
 
 /**
  * Given an email address and the user mail settings, return the encryption preferences for sending to that email.

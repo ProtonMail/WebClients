@@ -21,8 +21,7 @@ import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Membe
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { RoleAssignment } from '@proton/shared/lib/interfaces/OrganizationRole';
 import { ROLE_SOURCE } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { getHasIncompleteOrgKeyGrant } from '@proton/shared/lib/organization/helper';
 import noop from '@proton/utils/noop';
 
@@ -52,6 +51,7 @@ import {
     updateMemberRoles,
     upsertMember,
 } from './index';
+import { getIsMemberSetup } from './memberHelper';
 import { getMemberUnprivatizationMode } from './memberUnprivatization';
 import { deleteRequestUnprivatization, requestUnprivatization, unprivatizeSelf } from './unprivatizeActions';
 import { updateOwnerRole } from './updateOwnerRole';

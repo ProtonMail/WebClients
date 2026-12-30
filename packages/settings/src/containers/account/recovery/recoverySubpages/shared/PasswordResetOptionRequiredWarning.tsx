@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account-recovery/recovery/sentinelHooks';
 import { selectAvailableRecoveryMethods } from '@proton/account/recovery/sessionRecoverySelectors';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';

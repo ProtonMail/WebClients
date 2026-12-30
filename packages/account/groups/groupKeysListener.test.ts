@@ -4,18 +4,18 @@ import { combineReducers, createAction } from '@reduxjs/toolkit';
 import { waitFor } from '@testing-library/react';
 import type { MockedFunction } from 'vitest';
 
+import { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { type EnhancedGroup, GroupFlags } from '@proton/shared/lib/interfaces/Group';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
-import { createGroupAddressKey } from '@proton/shared/lib/keys/groupKeys';
 
 import { type GroupsState, groupsReducer, selectGroups } from '../groups';
 import { ktSlice } from '../kt';
 import { organizationKeyReducer } from '../organizationKey';
 import { getModelState } from '../testing/getModelState';
+import { createGroupAddressKey } from './groupKeys';
 import { groupKeysListener } from './groupKeysListener';
 
 // Lets the redux listener middleware schedule and run any pending effect.
@@ -24,7 +24,7 @@ const flushAsyncWork = async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 };
 
-vi.mock('@proton/shared/lib/keys/groupKeys', () => ({
+vi.mock('./groupKeys', () => ({
     createGroupAddressKey: vi.fn(),
 }));
 

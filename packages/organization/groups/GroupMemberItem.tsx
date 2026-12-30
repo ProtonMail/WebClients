@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { getIsMemberSetup } from '@proton/account/members/memberHelper';
 import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/selectors';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
@@ -11,7 +12,6 @@ import {
     GROUP_MEMBER_TYPE,
 } from '@proton/shared/lib/interfaces/GroupMember';
 import type { EnhancedMember } from '@proton/shared/lib/interfaces/Member';
-import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { MemberStateInfo } from '../MemberStateInfo';

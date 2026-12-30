@@ -3,12 +3,6 @@ import { type ChangeEvent, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { selectAccountRecovery } from '@proton/account/recovery/accountRecovery';
-import {
-    toggleRecoveryEmailReset,
-    toggleRecoveryPhoneReset,
-    updateRecoveryEmailValue,
-    updateRecoveryPhoneValue,
-} from '@proton/account/recovery/accountRecoveryActions';
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalPromise } from '@proton/atoms/Modal/useModal';
@@ -20,6 +14,12 @@ import { SETTINGS_STATUS, type UserSettings } from '@proton/shared/lib/interface
 import noop from '@proton/utils/noop';
 
 import { RecoveryMethodWarningModal } from './RecoveryMethodWarningModal';
+import {
+    toggleRecoveryEmailReset,
+    toggleRecoveryPhoneReset,
+    updateRecoveryEmailValue,
+    updateRecoveryPhoneValue,
+} from './accountRecoveryActions';
 import ConfirmRemoveEmailModal from './email/ConfirmRemoveEmailModal';
 import VerifyRecoveryEmailModal from './email/VerifyRecoveryEmailModal';
 import ConfirmRemovePhoneModal from './phone/ConfirmRemovePhoneModal';

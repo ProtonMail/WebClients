@@ -2,12 +2,12 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { reactivateKeysThunk } from '@proton/account/addressKeys/reactivateKeysActions';
-import type { ProcessedKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
+import type { ProcessedKey } from '@proton/account/keyFiles/useProcessKey';
 import type {
     KeyReactivationRequestState,
     KeyReactivationRequestStateData,
     ReactivateKeysResult,
-} from '@proton/shared/lib/keys/reactivation/interface';
+} from '@proton/account/keys/reactivation/interface';
 
 import { FileForm, FileFormId } from './FileForm';
 import type { ReactivateKeysEntryPoint } from './interface';
@@ -41,7 +41,7 @@ let uploadedKeys: ProcessedKey[];
 vi.mock('@proton/account/addressKeys/reactivateKeysActions', () => ({
     reactivateKeysThunk: (options: Parameters<typeof mockReactivateKeys>[0]) => () => mockReactivateKeys(options),
 }));
-vi.mock('@proton/account/recovery/recoveryFile', () => ({
+vi.mock('@proton/account/recovery/recoveryFileActions', () => ({
     selectRecoveryFileData: () => ({ recoverySecrets: [], canRevokeRecoveryFiles: false }),
 }));
 vi.mock('@proton/app-context/useNotifications', () => ({

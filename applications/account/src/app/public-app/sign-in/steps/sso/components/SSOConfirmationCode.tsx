@@ -1,5 +1,5 @@
 import { AuthDeviceConfirmationCode } from '@proton/account-security/sso/AuthDeviceConfirmationCode';
-import { getDisplayedAuthDeviceConfirmationCode } from '@proton/shared/lib/keys/device';
+import { getDisplayedAuthDeviceConfirmationCode } from '@proton/account/sso/authDevice';
 
 import type { SSODataTypes } from '../../../auth/interface';
 

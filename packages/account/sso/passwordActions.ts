@@ -4,13 +4,13 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import innerMutatePassword from '@proton/shared/lib/authentication/mutate';
-import { getDeviceSecretDataByUser } from '@proton/shared/lib/keys/device';
-import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
 
 import { removePersistedStateEvent } from '../persist/event';
 import { userThunk } from '../user';
 import type { UserKeysState } from '../userKeys';
 import { userKeysThunk } from '../userKeys';
+import { getDeviceSecretDataByUser } from './authDevice';
+import { changeSSOUserKeysPasswordHelper } from './changeSSOUserKeysPassword';
 
 export const changeSSOUserBackupPassword = ({
     newBackupPassword,

@@ -1,5 +1,5 @@
+import { getRequiresProtonAddressFromAdmin } from '@proton/account/addresses/setupAddress';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { AuthInterruption, AuthSession } from '../authSession';

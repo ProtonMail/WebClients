@@ -1,12 +1,12 @@
 // @vitest-environment jsdom -- happy-dom rejects the quote-detection selector (:not(:empty) group)
 import loudRejection from 'loud-rejection';
 
+import type { EncryptionPreferences } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
+import getSendPreferences from '@proton/mail-message/helpers/send/getSendPreferences';
 import type { SendInfo } from '@proton/mail-message/models/crypto';
 import { ADDRESS_FLAGS, MIME_TYPES, MIME_TYPES_MORE, PGP_SCHEMES } from '@proton/shared/lib/constants';
 import type { Address, Recipient } from '@proton/shared/lib/interfaces/Address';
-import type { EncryptionPreferences } from '@proton/shared/lib/mail/encryptionPreferences';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
-import getSendPreferences from '@proton/shared/lib/mail/send/getSendPreferences';
 
 import { clearAll } from '../../test-helpers/helpers';
 import { composerTestRenderHook } from '../../test-helpers/render';

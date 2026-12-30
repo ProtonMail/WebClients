@@ -18,8 +18,8 @@ import {
     spawnChild,
 } from 'xstate';
 
+import type { DeviceSecretUser } from '@proton/account/sso/authDevice';
 import { PasswordError } from '@proton/shared/lib/authentication/error';
-import type { DeviceSecretUser } from '@proton/shared/lib/keys/device';
 
 import type { AuthSession } from '../../../../authSession';
 import { type SSODataTypes, SSOLoginCapabilites } from '../../../auth/interface';

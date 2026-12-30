@@ -1,3 +1,4 @@
+import { getRequiresAddressSetup } from '@proton/account/addresses/setupAddress';
 import { getAppHref, getProduct } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
@@ -5,7 +6,6 @@ import { getToApp } from '@proton/shared/lib/authentication/apps';
 import { getReturnUrl } from '@proton/shared/lib/authentication/returnUrl';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { joinPaths } from '@proton/shared/lib/helpers/url';
-import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AppIntent, AuthInterruption, AuthSession } from '../authSession';
 import { getOAuthSettingsUrl } from '../fork/oauth2SettingsUrl';

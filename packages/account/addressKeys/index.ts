@@ -15,10 +15,10 @@ import type { CacheType } from '@proton/redux-utilities/interface';
 import { cacheHelper, createPromiseMapStore } from '@proton/redux-utilities/promiseStore';
 import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
 import { getDecryptedAddressKeysHelper } from '@proton/shared/lib/keys/getDecryptedAddressKeys';
-import { getInactiveKeys } from '@proton/shared/lib/keys/getInactiveKeys';
 
 import { type AddressesState, addressesThunk } from '../addresses';
 import { inactiveKeysActions } from '../inactiveKeys';
+import { getInactiveKeys } from '../keys/getInactiveKeys';
 import { type UserState, userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 

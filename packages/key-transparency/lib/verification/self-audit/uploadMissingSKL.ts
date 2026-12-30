@@ -1,9 +1,8 @@
-import { getActiveAddressKeys, getNormalizedActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
-import { getSignedKeyList } from '@proton/shared/lib/keys/signedKeyList';
-
 import { fetchProof, updateSignedKeyList } from '../../helpers/apiHelpers';
 import { KT_ERROR_TYPE, throwKTError } from '../../helpers/utils';
 import type { UploadMissingSKL } from '../../interfaces';
+import { getActiveAddressKeys, getNormalizedActiveAddressKeys } from '../../signedKeyList/getActiveKeys';
+import { getSignedKeyList } from '../../signedKeyList/signedKeyList';
 import { saveSKLToLS } from '../../storage/saveSKLToLS';
 import { verifyProofOfAbsenceForAllRevision } from '../verifyProofs';
 

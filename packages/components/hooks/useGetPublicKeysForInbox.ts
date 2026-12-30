@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 
 import { getPublicKeysForInboxThunk } from '@proton/account/publicKeys/publicKeysForInbox';
+import type { GetPublicKeysForInbox } from '@proton/account/publicKeys/publicKeysForInbox';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
-import type { GetPublicKeysForInbox } from '@proton/shared/lib/interfaces/hooks/GetPublicKeysForInbox';
 
 /**
  * Get public keys valid in the context of Inbox apps.

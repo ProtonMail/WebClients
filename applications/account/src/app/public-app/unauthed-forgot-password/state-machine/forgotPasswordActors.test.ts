@@ -9,13 +9,13 @@ import {
     toPromise,
 } from 'xstate';
 
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import type { ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { requestLoginResetToken, validateResetToken } from '@proton/shared/lib/api/reset';
 import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import {
     DeviceRecoveryLevel,

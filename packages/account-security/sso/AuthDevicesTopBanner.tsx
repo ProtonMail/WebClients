@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import type { Action, ThunkDispatch } from '@reduxjs/toolkit';
 import { c } from 'ttag';
 
+import type { AuthDeviceOutput } from '@proton/account/sso/device';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import { baseUseDispatch, baseUseSelector } from '@proton/react-redux-store/ProtonStoreContext';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
-import type { AuthDeviceOutput } from '@proton/shared/lib/keys/device';
 import noop from '@proton/utils/noop';
 
 import { AuthDevicesModal } from './AuthDevicesModal';

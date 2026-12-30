@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { updateDeviceRecoverySettingsThunk } from '@proton/account/recovery/deviceRecovery';
+import { updateDeviceRecoverySettingsThunk } from '@proton/account-recovery/recovery/deviceRecovery';
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';

@@ -1,8 +1,4 @@
-import {
-    KeyTransparencyActivation,
-    type VerifyOutboundPublicKeys,
-} from '@proton/shared/lib/interfaces/KeyTransparency';
-
+import { KeyTransparencyActivation, type VerifyOutboundPublicKeys } from '../interfaces';
 import { verifyPublicKeysAddressAndCatchall } from '../verification/verifyKeys';
 import { getLatestEpoch } from './getLatestEpoch';
 import { KT_ERROR_TYPE, ktSentryReportError } from './utils';

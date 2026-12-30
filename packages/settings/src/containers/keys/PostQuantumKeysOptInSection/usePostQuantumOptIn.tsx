@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
-import { generatePqcAddressKeys, generatePqcUserKey, optInToPqc } from '@proton/account/addressKeys/pqcActions';
-import { selectMnemonicData } from '@proton/account/recovery/mnemonic';
-import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
 import {
     generateRecoveryKitData,
     keepRecoveryPhrase,
-} from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
+} from '@proton/account-recovery/recovery/recoveryKit/recoveryPhraseActions';
+import { generatePqcAddressKeys, generatePqcUserKey, optInToPqc } from '@proton/account/addressKeys/pqcActions';
+import { selectMnemonicData } from '@proton/account/recovery/mnemonic';
+import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFileActions';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useEffectOnce from '@proton/hooks/useEffectOnce';

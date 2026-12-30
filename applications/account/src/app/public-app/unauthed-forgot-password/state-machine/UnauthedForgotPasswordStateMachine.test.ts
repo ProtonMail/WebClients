@@ -10,6 +10,8 @@ import {
     MemberDeviceRejectedError,
     MemberResetNotAvailableError,
 } from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
+import type { RecoveryAuthDeviceData } from '@proton/account/sso/authDevice';
+import { ConfirmationCodeVersion } from '@proton/account/sso/device';
 import type {
     DelegatedAccessSummary,
     ExistingSession,
@@ -21,7 +23,6 @@ import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { DelegatedAccessTypeEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
-import { ConfirmationCodeVersion, type RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import { DeviceRecoveryLevel } from '../actions';
 import {

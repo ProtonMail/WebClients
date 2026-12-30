@@ -7,11 +7,11 @@ import { replaceAddressTokens } from '@proton/shared/lib/api/keys';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getReplacedAddressKeyTokens } from '@proton/shared/lib/keys/addressKeys';
-import { getHasMigratedAddressKeys } from '@proton/shared/lib/keys/keyMigration';
 import { splitKeys } from '@proton/shared/lib/keys/keys';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 
+import { getReplacedAddressKeyTokens } from '../keys/addressKeyTokens';
+import { getHasMigratedAddressKeys } from '../keys/keyMigration';
+import { getMemberKeys } from '../keys/memberKeys';
 import { getMemberAddresses } from '../members';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
 import { type UserKeysState, userKeysThunk } from '../userKeys';

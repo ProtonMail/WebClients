@@ -1,5 +1,6 @@
 import { createActor, fromCallback, fromPromise, setup, waitFor } from 'xstate';
 
+import { ClaimableAddressType } from '@proton/account/addresses/setupAddress';
 import { PasswordError, TOTPError } from '@proton/shared/lib/authentication/error';
 import type { InfoResponse, SSOInfoResponse } from '@proton/shared/lib/authentication/interface';
 import { ExternalSSOError } from '@proton/shared/lib/authentication/ssoExternalLogin';
@@ -8,7 +9,6 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { KeySalt } from '@proton/shared/lib/interfaces/KeySalt';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { getRequiresPasswordSetup } from '@proton/shared/lib/keys/accountType';
-import { ClaimableAddressType } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AuthSession } from '../../authSession';
 import { type ClaimedAddressSetup, UnavailableUsernameError } from '../auth/claimedAddress';

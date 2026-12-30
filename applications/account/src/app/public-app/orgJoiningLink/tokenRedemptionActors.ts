@@ -2,6 +2,7 @@ import type { PrivateKeyReference } from '@protontech/crypto';
 import { computeKeyPassword } from '@protontech/crypto/srp';
 import { fromCallback, fromPromise } from 'xstate';
 
+import { getUpdateKeysPayload } from '@proton/account/keys/changePassword';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { getAuthAPI } from '@proton/shared/lib/api/helpers/customConfig';
 import { getKeySalts, updatePrivateKeyRoute } from '@proton/shared/lib/api/keys';
@@ -16,7 +17,6 @@ import type { DecryptedAddressKey, DecryptedKey } from '@proton/shared/lib/inter
 import type { KeySalt } from '@proton/shared/lib/interfaces/KeySalt';
 import type { PasswordPolicies } from '@proton/shared/lib/interfaces/PasswordPolicy';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { getUpdateKeysPayload } from '@proton/shared/lib/keys/changePassword';
 import { getDecryptedAddressKeysHelper } from '@proton/shared/lib/keys/getDecryptedAddressKeys';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';

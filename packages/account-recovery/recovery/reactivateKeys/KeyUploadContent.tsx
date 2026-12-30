@@ -3,6 +3,8 @@ import type { ComponentType, Dispatch, ReactNode, SetStateAction } from 'react';
 import { CryptoProxy } from '@protontech/crypto';
 import { c } from 'ttag';
 
+import type { ArmoredKeyWithInfo } from '@proton/account/keyFiles/parseKeys';
+import { type ProcessedKey, useProcessKey } from '@proton/account/keyFiles/useProcessKey';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
@@ -10,9 +12,7 @@ import { InputField } from '@proton/atoms/InputField/InputField';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableRow } from '@proton/atoms/Table/TableRow';
-import { type ProcessedKey, useProcessKey } from '@proton/components/containers/keys/importKeys/useProcessKey';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
-import type { ArmoredKeyWithInfo } from '@proton/shared/lib/keys/keyImport';
 import removeItem from '@proton/utils/removeIndex';
 import uniqueBy from '@proton/utils/uniqueBy';
 

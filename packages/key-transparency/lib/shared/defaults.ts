@@ -1,5 +1,6 @@
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/storage';
-import type { KTLocalStorageAPI } from '@proton/shared/lib/interfaces/KeyTransparency';
+
+import type { KTLocalStorageAPI } from '../interfaces';
 
 /**
  * Return the default set of functions to use local storage,

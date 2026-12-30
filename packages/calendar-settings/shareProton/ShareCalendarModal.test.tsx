@@ -11,9 +11,9 @@ import { getHandlers } from '@proton/calendar/testing/handlers';
 import { CacheProvider } from '@proton/components/containers/cache/Provider';
 import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
 import { mockNotifications } from '@proton/components/testing/mockNotifications';
+import type { EncryptionPreferences } from '@proton/mail-message/helpers/encryptionPreferences/encryptionPreferences';
 import { MIME_TYPES, PGP_SCHEMES } from '@proton/shared/lib/constants';
 import createCache from '@proton/shared/lib/helpers/cache';
-import type { EncryptionPreferences } from '@proton/shared/lib/mail/encryptionPreferences';
 import { mockApiWithServer } from '@proton/test-api/vitest/mockApiWithServer';
 
 import ShareCalendarModal from './ShareCalendarModal';

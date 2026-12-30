@@ -1,5 +1,10 @@
 import { c } from 'ttag';
 
+import {
+    type ClaimableAddress,
+    getClaimableAddress,
+    handleAddressGeneration,
+} from '@proton/account/addresses/setupAddress';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -11,11 +16,6 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { type User, UserType } from '@proton/shared/lib/interfaces/User';
-import {
-    type ClaimableAddress,
-    getClaimableAddress,
-    handleAddressGeneration,
-} from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
 import type { AuthSession } from '../../authSession';

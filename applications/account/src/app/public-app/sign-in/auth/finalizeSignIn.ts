@@ -1,5 +1,6 @@
 import { AUTH_VERSION } from '@protontech/crypto/srp';
 
+import { deviceRecovery } from '@proton/account/recoveryFile/deviceRecoveryHelper';
 import { revoke } from '@proton/shared/lib/api/auth';
 import { upgradePassword } from '@proton/shared/lib/api/settings';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
@@ -11,7 +12,6 @@ import {
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHelper';
 import { srpVerify } from '@proton/shared/lib/srp';
 import noop from '@proton/utils/noop';
 

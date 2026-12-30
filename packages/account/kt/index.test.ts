@@ -1,5 +1,8 @@
-import { AddressAuditStatus, type SelfAuditResult } from '@proton/key-transparency/interfaces';
-import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
+import {
+    AddressAuditStatus,
+    KeyTransparencyActivation,
+    type SelfAuditResult,
+} from '@proton/key-transparency/interfaces';
 
 import { type KtState, selectKTSelfAuditStatus } from './index';
 

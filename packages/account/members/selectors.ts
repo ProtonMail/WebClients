@@ -2,7 +2,6 @@ import { createSelector } from '@reduxjs/toolkit';
 
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { getHasVpnB2BPlan, hasVPNPassProfessional, hasVisionary } from '@proton/payments/core/subscription/helpers';
-import { getIsMemberDisabled } from '@proton/shared/lib/keys/memberHelper';
 import { getIsDomainActive, getOrganizationDenomination } from '@proton/shared/lib/organization/helper';
 import { getPlanName } from '@proton/shared/lib/payments/subscription/helpers/plan-info';
 
@@ -11,6 +10,7 @@ import { selectDomains } from '../domains';
 import { selectEntitlementChecksForOrgAndUser } from '../entitlementCatalog/selectors';
 import { selectOrganization } from '../organization';
 import { selectMembers } from './index';
+import { getIsMemberDisabled } from './memberHelper';
 import { getHasPausedMemberRoleAssignment } from './memberUnprivatization';
 
 export const selectDisabledMembers = createSelector(selectMembers, (membersState) => {

@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
-import { RecoveryKitAction, type RecoveryKitActionProps } from '@proton/account/recovery/recoveryKit/RecoveryKitAction';
-import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
+
+import { RecoveryKitAction, type RecoveryKitActionProps } from './RecoveryKitAction';
+import type { DeferredMnemonicData } from './generateDeferredMnemonicData';
 
 export interface RecoveryKitContentProps {
     recoveryKitData: DeferredMnemonicData;

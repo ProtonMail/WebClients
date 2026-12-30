@@ -4,7 +4,7 @@ import { CryptoProxy, toPublicKeyReference } from '@protontech/crypto';
 import { KEYGEN_CONFIGS, KEYGEN_TYPES } from '../../lib/constants';
 import type { Key } from '../../lib/interfaces/Key';
 import type { KeyGenConfig, KeyGenConfigV6 } from '../../lib/interfaces/KeyGenConfig';
-import { generateAddressKey, generateAddressKeyTokens } from '../../lib/keys/addressKeys';
+import { encryptAddressKeyToken, generateAddressKey } from '../../lib/keys/addressKeys';
 import { generateUserKey } from '../../lib/keys/userKeys';
 
 const defaultKeyGenConfig = KEYGEN_CONFIGS[KEYGEN_TYPES.CURVE25519];
@@ -40,7 +40,8 @@ export const getAddressKeyHelper = async <V extends PrivateKeyReference>(
     primary: boolean = false,
     version = 3
 ) => {
-    const result = await generateAddressKeyTokens(userKey);
+    const token = crypto.getRandomValues(new Uint8Array(32)).toHex();
+    const result = await encryptAddressKeyToken({ token, userKey });
     const privateKeyArmored = await CryptoProxy.exportPrivateKey({
         privateKey,
         passphrase: result.token,

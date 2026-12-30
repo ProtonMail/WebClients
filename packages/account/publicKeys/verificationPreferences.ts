@@ -1,17 +1,19 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
+import { KT_VERIFICATION_STATUS } from '@proton/key-transparency/interfaces';
+import {
+    type GetVerificationPreferences,
+    type VerificationPreferences,
+    getVerifyingKeys,
+} from '@proton/key-transparency/keys/verificationPreferences';
+import { getActiveAddressKeys } from '@proton/key-transparency/signedKeyList/getActiveKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
-import getPublicKeysVcardHelper from '@proton/shared/lib/api/helpers/getPublicKeysVcardHelper';
 import { ADDRESS_STATUS, KEY_FLAG, MINUTE, RECIPIENT_TYPES } from '@proton/shared/lib/constants';
+import getPublicKeysVcardHelper from '@proton/shared/lib/contacts/getPublicKeysVcardHelper';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { canonicalizeEmail, canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
-import { KT_VERIFICATION_STATUS } from '@proton/shared/lib/interfaces/KeyTransparency';
-import type { VerificationPreferences } from '@proton/shared/lib/interfaces/VerificationPreferences';
-import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
-import { getActiveAddressKeys } from '@proton/shared/lib/keys/getActiveKeys';
 import { splitKeys } from '@proton/shared/lib/keys/keys';
-import { getVerifyingKeys } from '@proton/shared/lib/keys/publicKeys';
 import { type Record, getPromiseValue } from '@proton/shared/lib/models/cache';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys';

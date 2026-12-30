@@ -1,8 +1,27 @@
+import { getResetAddressesKeysV2 } from '@proton/account/keys/resetKeys';
 import {
     parseUnprivatizationData,
     setupKeysWithUnprivatization,
     validateUnprivatizationData,
 } from '@proton/account/members/unprivatization';
+import type { DeviceDataSerialized, DeviceSecretUser } from '@proton/account/sso/authDevice';
+import {
+    AuthDeviceInactiveError,
+    AuthDeviceNonExistingError,
+    createAuthDevice,
+    createAuthDeviceToActivate,
+    deleteAuthDevice,
+    getAuthDeviceDataByUser,
+    setPersistedAuthDeviceDataByUser,
+} from '@proton/account/sso/authDevice';
+import { changeSSOUserKeysPasswordHelper } from '@proton/account/sso/changeSSOUserKeysPassword';
+import type { AuthDeviceOutput, DeviceSecretData } from '@proton/account/sso/device';
+import {
+    AuthDeviceInvalidError,
+    AuthDeviceState,
+    encryptAuthDeviceSecret,
+    getAllAuthDevices,
+} from '@proton/account/sso/device';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { activateAuthDeviceConfig } from '@proton/shared/lib/api/authDevice';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -18,29 +37,8 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { KeySalt } from '@proton/shared/lib/interfaces/KeySalt';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import type {
-    AuthDeviceOutput,
-    DeviceDataSerialized,
-    DeviceSecretData,
-    DeviceSecretUser,
-} from '@proton/shared/lib/keys/device';
-import {
-    AuthDeviceInactiveError,
-    AuthDeviceInvalidError,
-    AuthDeviceNonExistingError,
-    AuthDeviceState,
-    createAuthDevice,
-    createAuthDeviceToActivate,
-    deleteAuthDevice,
-    encryptAuthDeviceSecret,
-    getAllAuthDevices,
-    getAuthDeviceDataByUser,
-    setPersistedAuthDeviceDataByUser,
-} from '@proton/shared/lib/keys/device';
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
-import { getResetAddressesKeysV2 } from '@proton/shared/lib/keys/resetKeys';
 import getRandomString from '@proton/utils/getRandomString';
 import noop from '@proton/utils/noop';
 

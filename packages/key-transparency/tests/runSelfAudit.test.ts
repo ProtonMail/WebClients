@@ -5,12 +5,16 @@ import { APPS, HOUR, MINUTE, SECOND } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import { type KTUserContext, KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
 
 import type * as Utils from '../lib/helpers/utils';
 import { KT_ERROR_TYPE, StaleEpochError, ktSentryReportError } from '../lib/helpers/utils';
-import type { SelfAuditResult, SelfAuditState } from '../lib/interfaces';
+import {
+    type KTUserContext,
+    KeyTransparencyActivation,
+    type SelfAuditResult,
+    type SelfAuditState,
+} from '../lib/interfaces';
 import { reportSelfAuditErrors } from '../lib/shared/reportSelfAuditErrors';
 import { getSelfAuditDelay, runSelfAudit } from '../lib/shared/runSelfAudit';
 import { selfAudit } from '../lib/verification/self-audit/selfAudit';

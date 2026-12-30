@@ -20,11 +20,11 @@ import {
     stopChild,
 } from 'xstate';
 
+import { ClaimableAddressType } from '@proton/account/addresses/setupAddress';
 import type { TwoFactorCredentials } from '@proton/shared/lib/api/auth';
 import { PasswordError, TOTPError } from '@proton/shared/lib/authentication/error';
 import type { AuthTypes } from '@proton/shared/lib/authentication/twoFactor';
 import { getRequiresPasswordSetup } from '@proton/shared/lib/keys/accountType';
-import { ClaimableAddressType } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AuthSession } from '../../../../authSession';
 import { type ClaimedAddressSetup, UnavailableUsernameError, type UnlockedKeys } from '../../../auth/claimedAddress';

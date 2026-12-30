@@ -148,6 +148,7 @@
     },
     "dependencies": {
         "@proton/account": "workspace:^",
+        "@proton/key-transparency": "workspace:^",
         "@proton/metrics": "workspace:^",
         "@proton/payments": "workspace:^",
         "@proton/react-redux-store": "workspace:^",

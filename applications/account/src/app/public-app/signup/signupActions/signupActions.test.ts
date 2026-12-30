@@ -21,7 +21,7 @@ vi.mock('@proton/key-transparency/shared/createPreAuthKTVerifier', () => ({
 vi.mock('@proton/shared/lib/keys/getDecryptedUserKeys', () => ({
     getDecryptedUserKeysHelper: vi.fn(async () => [{ privateKey: {} }]),
 }));
-vi.mock('@proton/shared/lib/keys/organizationKeys', () => ({
+vi.mock('@proton/account/keys/organizationKeys', () => ({
     generatePasswordlessOrganizationKey: vi.fn(async () => ({
         encryptedToken: 'token',
         signature: 'signature',

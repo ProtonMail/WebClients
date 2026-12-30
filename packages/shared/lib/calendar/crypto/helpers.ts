@@ -1,8 +1,7 @@
-import { CryptoProxy, type PrivateKeyReference, type SessionKey } from '@protontech/crypto';
+import { CryptoProxy, type PrivateKeyReference, type PublicKeyReference, type SessionKey } from '@protontech/crypto';
 
 import mergeUint8Arrays from '@proton/utils/mergeUint8Arrays';
 
-import type { VerificationPreferences } from '../../interfaces/VerificationPreferences';
 import { ATTENDEE_COMMENT_ENCRYPTION_TYPE } from '../constants';
 
 type SignatureContext = 'calendar.sharing.invite' | 'calendar.rsvp.comment';
@@ -33,7 +32,7 @@ export const getDecryptedRSVPComment = async ({
     encryptedMessage: string;
     eventUID: string;
     sharedSessionKey: SessionKey;
-    attendeeVerificationPreferences: VerificationPreferences;
+    attendeeVerificationPreferences: { verifyingKeys: PublicKeyReference[] };
 }) => {
     const binaryMessage = Uint8Array.fromBase64(encryptedMessage);
     const decryptedMessageResult = await CryptoProxy.decryptMessage({

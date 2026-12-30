@@ -1,5 +1,7 @@
 import type { MockedFunction } from 'vitest';
 
+import { handleAddressGeneration } from '@proton/account/addresses/setupAddress';
+import type { KeyTransparencyActivation } from '@proton/key-transparency/interfaces';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { getUser } from '@proton/shared/lib/authentication/getUser';
@@ -7,9 +9,7 @@ import { sendPasswordChangeMessageToTabs } from '@proton/shared/lib/authenticati
 import { persistSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AuthSession } from '../authSession';
 import { createAddress } from './createAddress';
@@ -20,7 +20,7 @@ vi.mock('@proton/shared/lib/authentication/passwordChangeMessage', () => ({
     sendPasswordChangeMessageToTabs: vi.fn(),
 }));
 vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', () => ({ persistSession: vi.fn() }));
-vi.mock('@proton/shared/lib/keys/setupAddress', () => ({
+vi.mock('@proton/account/addresses/setupAddress', () => ({
     handleAddressGeneration: vi.fn(async ({ setup }) =>
         setup.mode === 'create' ? setup.keyPassword : 'new-key-password'
     ),

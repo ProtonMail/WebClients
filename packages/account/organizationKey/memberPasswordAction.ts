@@ -6,12 +6,12 @@ import { disable2FA } from '@proton/shared/lib/api/settings';
 import { withUIDHeaders } from '@proton/shared/lib/fetch/headers';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import { getUpdateKeysPayload } from '@proton/shared/lib/keys/changePassword';
+import { getIsPasswordless } from '@proton/shared/lib/keys/getDecryptedOrganizationKey';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
-import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
-import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
 import { srpVerify } from '@proton/shared/lib/srp';
 
+import { getUpdateKeysPayload } from '../keys/changePassword';
+import { getMemberKeys } from '../keys/memberKeys';
 import { type MembersState, getMemberAddresses, upsertMember } from '../members';
 import { getMember } from '../members/getMember';
 import { getIsMemberInManualApproveState } from '../members/memberUnprivatization';

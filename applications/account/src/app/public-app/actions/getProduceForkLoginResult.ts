@@ -1,3 +1,4 @@
+import { getRequiresAddressSetup, getRequiresProtonAddressFromAdmin } from '@proton/account/addresses/setupAddress';
 import { signInWithAnotherDevicePush } from '@proton/account/signInWithAnotherDevice/signInWithAnotherDevicePush';
 import { getForkCodeLocation, pushForkSession } from '@proton/shared/lib/api/auth';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -11,7 +12,6 @@ import { type APP_NAMES, APPS, HTTP_STATUS_CODE } from '@proton/shared/lib/const
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import { getRequiresAddressSetup, getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 import { canPay } from '@proton/shared/lib/user/helpers';
 import noop from '@proton/utils/noop';
 

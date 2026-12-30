@@ -1,16 +1,31 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
+import type { ApiKeysConfig } from '@proton/key-transparency/interfaces';
 import getPublicKeysEmailHelper from '@proton/key-transparency/keys/getPublicKeysEmailHelper';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { MINUTE } from '@proton/shared/lib/constants';
-import type { ApiKeysConfig } from '@proton/shared/lib/interfaces/EncryptionPreferences';
-import type { GetPublicKeysForInbox } from '@proton/shared/lib/interfaces/hooks/GetPublicKeysForInbox';
 import { type Record, getPromiseValue } from '@proton/shared/lib/models/cache';
 
 import type { KtState } from '../kt';
 import { getKTUserContext } from '../kt/actions';
 import type { UserState } from '../user';
 import type { UserKeysState } from '../userKeys';
+
+export type GetPublicKeysForInbox = ({
+    email,
+    lifetime,
+    internalKeysOnly,
+    includeInternalKeysWithE2EEDisabledForMail,
+}: {
+    email: string;
+    lifetime?: number;
+    internalKeysOnly?: boolean;
+    /**
+     * Whether to return internal keys which cannot be used for email encryption, as the owner has disabled E2EE.
+     * These keys may still be used for e.g. calendar sharing or message verification.
+     **/
+    includeInternalKeysWithE2EEDisabledForMail?: boolean;
+}) => Promise<ApiKeysConfig>;
 
 const DEFAULT_LIFETIME = 30 * MINUTE;
 

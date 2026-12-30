@@ -1,17 +1,17 @@
 import { select } from 'redux-saga/effects';
 
-import { rejectAuthDeviceConfig } from '@proton/shared/lib/api/authDevice';
-import type { Address } from '@proton/shared/lib/interfaces/Address';
-import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
-import type { User } from '@proton/shared/lib/interfaces/User';
-import type { AuthDeviceOutput, DeviceSecretData } from '@proton/shared/lib/keys/device';
-import { getAllAuthDevices } from '@proton/shared/lib/keys/device';
+import type { AuthDeviceOutput, DeviceSecretData } from '@proton/account/sso/device';
+import { getAllAuthDevices } from '@proton/account/sso/device';
 import {
     activateAuthDevice,
     decryptAuthDeviceActivation,
     getAuthDeviceActivation,
     validateAuthDevice,
-} from '@proton/shared/lib/keys/deviceConfirm';
+} from '@proton/account/sso/deviceConfirm';
+import { rejectAuthDeviceConfig } from '@proton/shared/lib/api/authDevice';
+import type { Address } from '@proton/shared/lib/interfaces/Address';
+import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key';
+import type { User } from '@proton/shared/lib/interfaces/User';
 import noop from '@proton/utils/noop';
 
 import { api } from '../../../lib/api/api';
