@@ -6,7 +6,7 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import { ChatHistoryLoadingSkeleton } from '../../../components/ChatHistoryLoadingSkeleton';
 import FavoritesUpsellPrompt from '../../../components/Guest/FavoritesUpsellPrompt';

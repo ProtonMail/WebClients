@@ -4,7 +4,7 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
 
 import { useRequest } from '../../../../hooks/useRequest';

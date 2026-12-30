@@ -25,7 +25,7 @@ interface Props extends Omit<ModalProps, 'children' | 'size' | 'title'> {
     onChangePassword: () => void;
 }
 
-// ModalTwo rather than Prompt, which binds Enter to a button and could approve a stranger's sign-in
+// Modal rather than Prompt, which binds Enter to a button and could approve a stranger's sign-in
 const SessionVerificationModal = ({
     request,
     isPending,

@@ -4,10 +4,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useOnline } from '../Core/ConnectivityProvider';
 import { Card } from '../Layout/Card/Card';
@@ -20,7 +20,7 @@ export const ReauthModal: FC<PasswordModalProps> = ({ loading, open, reauth, onC
     const { fork, ...payload } = reauth;
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onClose={onClose}
             onReset={onClose}
@@ -28,20 +28,20 @@ export const ReauthModal: FC<PasswordModalProps> = ({ loading, open, reauth, onC
             open={open}
             size="small"
         >
-            <ModalTwoHeader title={c('Title').t`Confirm identity`} closeButtonProps={{ pill: true }} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Confirm identity`} closeButtonProps={{ pill: true }} />
+            <ModalContent>
                 <Card className="mb-4 text-sm" type="primary">
                     {c('Info').t`For security reasons, this action requires identity verification.`}
                 </Card>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="danger" shape="outline" onClick={onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" color="norm" loading={loading} disabled={!online}>
                     {c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

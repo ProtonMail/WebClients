@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import LinkConfirmationModal from '@proton/components/components/notifications/LinkConfirmationModal/LinkConfirmationModal';
 import { punycodeUrl } from '@proton/components/helpers/url';
 

@@ -1,4 +1,4 @@
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import OnboardingModal from '../../Onboarding/OnboardingModal';
 import OnboardingPill from '../../Onboarding/OnboardingPill';

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 
 import { useLumoPlan } from '../../hooks/useLumoPlan';

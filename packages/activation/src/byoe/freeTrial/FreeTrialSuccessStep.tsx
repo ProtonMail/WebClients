@@ -21,7 +21,7 @@ interface Props {
     noCard?: boolean;
 }
 
-/** Rendered inside `ModalTwo` to reuse the ids its dialog points `aria-labelledby` and `aria-describedby` at. */
+/** Rendered inside `Modal` to reuse the ids its dialog points `aria-labelledby` and `aria-describedby` at. */
 const SuccessHeading = ({ mailPlusName }: { mailPlusName: string }) => {
     const { id } = useContext(ModalContext);
 

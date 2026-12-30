@@ -2,8 +2,8 @@ import { type FC, useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useItem } from '../../hooks/useItem';
 import type { SecureLink } from '../../types/data/items.dto';
@@ -37,7 +37,7 @@ export const SecureLinkModal: FC<SecureLinkModalProps> = ({ itemId, shareId, ite
 
     return (
         <PassModal size="small" open enableCloseWhenClickOutside {...props} key={key}>
-            <ModalTwoHeader
+            <ModalHeader
                 key={`${key}-header`}
                 title={c('Action').t`Share secure link`}
                 subline={

@@ -1,13 +1,13 @@
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 
 import '../../ConfirmationModal/ConfirmationModal.scss';
 
 export const RecordingProcessingModal = () => {
     return (
-        <ModalTwo
+        <Modal
             open={true}
             rootClassName="confirmation-modal"
             size="small"
@@ -17,6 +17,6 @@ export const RecordingProcessingModal = () => {
                 <CircleLoader size="large" className="color-primary" />
                 <div className="text-3xl text-semibold">{c('Title').t`Preparing your recording…`}</div>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };

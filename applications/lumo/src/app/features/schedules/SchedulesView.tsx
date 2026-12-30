@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 
 import { useNativeComposerVisibilityApi } from '../../components/Composer/hooks/useNativeComposerVisibilityApi';
 import { LumoLayoutWithDrawer } from '../../layouts/LumoLayout';

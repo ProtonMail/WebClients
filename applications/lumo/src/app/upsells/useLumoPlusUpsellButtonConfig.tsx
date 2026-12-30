@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';

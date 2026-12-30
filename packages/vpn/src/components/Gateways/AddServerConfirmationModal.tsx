@@ -3,12 +3,12 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Label } from '@proton/atoms/Label/Label';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { IcExclamationTriangleFilled } from '@proton/icons/icons/IcExclamationTriangleFilled';
 import type { CountryOptions } from '@proton/payments/core/countries';
 
@@ -37,15 +37,15 @@ export const AddServerConfirmationModal = ({ totalQuantities, countryOptions, on
     });
 
     return (
-        <ModalTwo as={Form} size="small" onSubmit={handleSubmit} {...rest}>
-            <ModalTwoHeader
+        <Modal as={Form} size="small" onSubmit={handleSubmit} {...rest}>
+            <ModalHeader
                 title={c('Title').ngettext(
                     msgid`Add ${totalServerCount} server?`,
                     `Add ${totalServerCount} servers?`,
                     totalServerCount
                 )}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 <>
                     {locations.map((location) => {
                         const number = location[1];
@@ -70,15 +70,15 @@ export const AddServerConfirmationModal = ({ totalQuantities, countryOptions, on
                             .t`It takes 10 days to change a server's country, so make sure your selection is correct.`}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="weak" onClick={rest.onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" type="submit">
                     {c('Feature').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

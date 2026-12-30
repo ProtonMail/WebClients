@@ -5,12 +5,12 @@ import { c } from 'ttag';
 import type { WasmAccount, WasmAddressDetails, WasmApiWalletAccount } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Copy } from '@proton/atoms/Copy/Copy';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import QRCode from '@proton/components/components/image/QRCode';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { IcBrandBitcoin } from '@proton/icons/icons/IcBrandBitcoin';
 import { IcLockPenFilled } from '@proton/icons/icons/IcLockPenFilled';
 import { IcQrCode } from '@proton/icons/icons/IcQrCode';
@@ -104,9 +104,9 @@ export const AddressDataListItem = ({
                             </Tooltip>
                         )}
                         {renderWalletQrCodeModal && address && (
-                            <ModalTwo size={'small'} {...walletQrCodeModal}>
-                                <ModalTwoHeader />
-                                <ModalTwoContent>
+                            <Modal size={'small'} {...walletQrCodeModal}>
+                                <ModalHeader />
+                                <ModalContent>
                                     <div className="flex flex-row justify-center">
                                         <span className="block">
                                             <QRCode
@@ -115,8 +115,8 @@ export const AddressDataListItem = ({
                                             />
                                         </span>
                                     </div>
-                                </ModalTwoContent>
-                            </ModalTwo>
+                                </ModalContent>
+                            </Modal>
                         )}
                         {renderSignMessageModal && account && address && (
                             <SignMessageModal account={account} address={address.address} {...signMessageModal} />

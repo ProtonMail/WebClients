@@ -11,7 +11,7 @@ import React, {
 } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';

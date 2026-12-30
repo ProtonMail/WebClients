@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/Modal';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import clsx from '@proton/utils/clsx';
 
@@ -30,11 +30,11 @@ interface ConfirmationModalProps {
     buttonsLayout?: 'column' | 'row';
     /** Rendered below the action buttons. */
     footer?: React.ReactNode;
-    /** Forwarded to ModalTwo. See its `enableFocusTrap`. */
+    /** Forwarded to Modal. See its `enableFocusTrap`. */
     enableFocusTrap?: boolean;
 }
 
-// Rendered inside <ModalTwo> to read its generated `id` from context, wiring the title/message to
+// Rendered inside <Modal> to read its generated `id` from context, wiring the title/message to
 // the dialog's aria-labelledby/aria-describedby for a proper accessible name and description.
 const ConfirmationModalContent = ({
     icon,
@@ -138,7 +138,7 @@ export const ConfirmationModal = ({ onClose, enableFocusTrap, ...rest }: Confirm
     const pictureInPictureDocument = usePictureInPictureDocument();
 
     return (
-        <ModalTwo
+        <Modal
             open={true}
             ownerDocument={pictureInPictureDocument}
             onClose={onClose}
@@ -148,6 +148,6 @@ export const ConfirmationModal = ({ onClose, enableFocusTrap, ...rest }: Confirm
             className="large-meet-radius border border-norm overflow-y-auto"
         >
             <ConfirmationModalContent onClose={onClose} {...rest} />
-        </ModalTwo>
+        </Modal>
     );
 };

@@ -2,10 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal, type ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcUsersMerge } from '@proton/icons/icons/IcUsersMerge';
 import { IcWindowTerminal } from '@proton/icons/icons/IcWindowTerminal';
 import { VPN_APP_NAME } from '@proton/shared/lib/constants';
@@ -57,9 +57,9 @@ export const RemoveProfileModal = ({ windowsUninstall, ...props }: Props) => {
         },
     ];
     return (
-        <ModalTwo {...props} size="large">
-            <ModalTwoHeader title={c('Title').t`Remove Always-on VPN device profile`} />
-            <ModalTwoContent>
+        <Modal {...props} size="large">
+            <ModalHeader title={c('Title').t`Remove Always-on VPN device profile`} />
+            <ModalContent>
                 <div className="flex flex-column gap-6">
                     <span>
                         {c('Info')
@@ -79,12 +79,12 @@ export const RemoveProfileModal = ({ windowsUninstall, ...props }: Props) => {
                         ))}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter className="justify-end">
+            </ModalContent>
+            <ModalFooter className="justify-end">
                 <Button color="norm" shape="solid" onClick={props.onClose}>
                     {c('Action').t`Got it`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

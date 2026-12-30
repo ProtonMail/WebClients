@@ -9,13 +9,13 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import useLoading from '@proton/hooks/useLoading';
 import type { AssistantFeedback } from '@proton/shared/lib/api/feedback';
 import { sendAssistantFeedback } from '@proton/shared/lib/api/feedback';
@@ -169,14 +169,14 @@ export const TranslationFeedback = ({ subject }: Props) => {
                 </p>
             </Prompt>
 
-            <ModalTwo
+            <Modal
                 as="form"
                 open={isFormOpen}
                 onClose={closeForm}
                 onSubmit={(event: FormEvent<HTMLFormElement>) => withSendingNegative(handleSubmit(event))}
             >
-                <ModalTwoHeader title={c('Title').t`What was wrong?`} />
-                <ModalTwoContent>
+                <ModalHeader title={c('Title').t`What was wrong?`} />
+                <ModalContent>
                     <ul className="unstyled m-0 mb-2 flex flex-wrap gap-2">
                         {FEEDBACK_CATEGORIES.map((value) => {
                             const isSelected = category === value;
@@ -222,16 +222,16 @@ export const TranslationFeedback = ({ subject }: Props) => {
                               c('Info')
                                   .t`Your answers and the style settings will be sent to ${BRAND_NAME} for analysis and improvement. Your text and its translation won't be.`}
                     </p>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button type="button" disabled={isSendingNegative} onClick={closeForm}>
                         {c('Action').t`Cancel`}
                     </Button>
                     <Button type="submit" color="norm" disabled={!category} loading={isSendingNegative}>
                         {c('Action').t`Submit`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

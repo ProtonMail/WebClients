@@ -1,6 +1,6 @@
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import type { Currency } from '@proton/payments/core/interface';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
@@ -28,7 +28,7 @@ const OfferModal = ({ offer, offerConfig, modalProps, currency, onChangeCurrency
     const handleOnSelectDeal = useOnSelectDeal(handleCloseModal);
 
     return (
-        <ModalTwo
+        <Modal
             className={clsx(
                 'offer-modal',
                 `offer-${offerConfig.ID}`,
@@ -38,7 +38,7 @@ const OfferModal = ({ offer, offerConfig, modalProps, currency, onChangeCurrency
             {...modalProps}
             size="large"
         >
-            <ModalTwoContent>
+            <ModalContent>
                 {handleCloseModal && (
                     <OfferCloseButton
                         onClose={() => {
@@ -55,8 +55,8 @@ const OfferModal = ({ offer, offerConfig, modalProps, currency, onChangeCurrency
                     onSelectDeal={onSelectDeal || handleOnSelectDeal}
                     onCloseModal={handleCloseModal || noop}
                 />
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

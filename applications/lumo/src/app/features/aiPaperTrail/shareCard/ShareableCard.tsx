@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { IcBrandFacebook } from '@proton/icons/icons/IcBrandFacebook';
 import { IcBrandLinkedin } from '@proton/icons/icons/IcBrandLinkedin';
 import { IcBrandReddit } from '@proton/icons/icons/IcBrandReddit';
@@ -122,9 +122,9 @@ export const ShareableCard = ({ data, ...modalProps }: Props) => {
     ];
 
     return (
-        <ModalTwo {...modalProps} size="large">
-            <ModalTwoHeader title={c('collider_2025:Title').t`Your shareable card`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="large">
+            <ModalHeader title={c('collider_2025:Title').t`Your shareable card`} />
+            <ModalContent>
                 <p className="mt-0 lumo-color-glyph-mid">
                     {c('collider_2025:Info')
                         .t`No personal details are on this card — just your exposure score by area. Lower means you gave away less.`}
@@ -197,8 +197,8 @@ export const ShareableCard = ({ data, ...modalProps }: Props) => {
                             .t`We'll save your card so you can attach it to the post — social sites can't add the image for you.`}
                     </p>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={handleDownload}>
                     <LumoIcon name="ArrowDownToLine" className="mr-2" />
                     {c('collider_2025:Action').t`Download`}
@@ -209,7 +209,7 @@ export const ShareableCard = ({ data, ...modalProps }: Props) => {
                         {c('collider_2025:Action').t`Share`}
                     </Button>
                 )}
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

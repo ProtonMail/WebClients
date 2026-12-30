@@ -1,4 +1,4 @@
-import type { ModalStateReturnObj } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateReturnObj } from '@proton/atoms/Modal/useModalState';
 
 import type { PassBridgeAliasItem } from '../../../lib/bridge/types';
 import type { AliasOptions } from '../../../types/data/alias';

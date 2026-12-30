@@ -7,12 +7,12 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import { getCountryOptions } from '@proton/payments/core/countries';
 import { MINUTE } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
@@ -42,7 +42,7 @@ const SharedServersModal = ({ policy, isEditing = false, soloStep, onSuccess, ..
     const [userSettings] = useUserSettings();
     const [organization] = useOrganization();
     const countryOptions = getCountryOptions(userSettings);
-    const [discardModal, showDiscardModal] = useModalTwoStatic(DiscardModal);
+    const [discardModal, showDiscardModal] = useModalStatic(DiscardModal);
 
     const [step, setStep] = useState<POLICY_STEP>(soloStep ?? POLICY_STEP.NAME);
     const [policyName, setPolicyName] = useState('');
@@ -192,9 +192,9 @@ const SharedServersModal = ({ policy, isEditing = false, soloStep, onSuccess, ..
     };
 
     return (
-        <ModalTwo size="large" as={Form} {...rest}>
-            <ModalTwoHeader title={modalTitle()} />
-            <ModalTwoContent>
+        <Modal size="large" as={Form} {...rest}>
+            <ModalHeader title={modalTitle()} />
+            <ModalContent>
                 {step === POLICY_STEP.NAME && <NameStep policyName={policyName} onChangePolicyName={setPolicyName} />}
 
                 {step === POLICY_STEP.MEMBERS && (
@@ -282,9 +282,9 @@ const SharedServersModal = ({ policy, isEditing = false, soloStep, onSuccess, ..
                         }}
                     />
                 )}
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter
+            <ModalFooter
                 className={`flex ${soloStep !== undefined || step !== POLICY_STEP.NAME ? 'justify-between' : 'justify-end'}`}
             >
                 {soloStep !== undefined && (
@@ -298,9 +298,9 @@ const SharedServersModal = ({ policy, isEditing = false, soloStep, onSuccess, ..
                         ? c('Action').t`Save`
                         : c('Action').t`Continue`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
             {discardModal}
-        </ModalTwo>
+        </Modal>
     );
 };
 

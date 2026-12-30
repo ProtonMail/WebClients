@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import apertusWordmark from '@proton/styles/assets/img/lumo/apertus-wordmark.png';
 
@@ -46,9 +46,9 @@ export default function ApertusOnboardingModal({ onConfirm, open, ...modalProps 
     useNativeComposerVisibilityApi({ hideComposer: Boolean(open) });
 
     return (
-        <ModalTwo size="large" open={open} {...modalProps}>
-            <ModalTwoHeader hasClose title={c('collider_2025: Title').t`Meet Apertus 1.5`} />
-            <ModalTwoContent>
+        <Modal size="large" open={open} {...modalProps}>
+            <ModalHeader hasClose title={c('collider_2025: Title').t`Meet Apertus 1.5`} />
+            <ModalContent>
                 <div
                     className="flex items-center justify-center mb-6 px-8 py-10 radius-12"
                     style={{ backgroundColor: '#f5f7fa' }}
@@ -82,12 +82,12 @@ export default function ApertusOnboardingModal({ onConfirm, open, ...modalProps 
                             .jt`You can learn more on the ${protonBlogLink}.`}</p>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={modalProps.onClose}>{c('collider_2025: Action').t`Not now`}</Button>
                 <Button type="button" color="norm" onClick={onConfirm}>{c('collider_2025: Action')
                     .t`Use Apertus`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 }

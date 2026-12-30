@@ -7,7 +7,7 @@ import { c, msgid } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import chatgptLogo from '@proton/styles/assets/img/lumo/trail/chatgpt.svg';
 import claudeLogo from '@proton/styles/assets/img/lumo/trail/claude.svg';

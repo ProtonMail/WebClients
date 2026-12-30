@@ -3,8 +3,8 @@ import { type FC, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 
 import { useRequest } from '../../hooks/useRequest';
 import { secureLinkCreate } from '../../store/actions/creators/item';
@@ -33,7 +33,7 @@ export const SecureLinkGenerate: FC<Props> = ({ shareId, itemId, onLinkGenerated
 
     return (
         <>
-            <ModalTwoContent>
+            <ModalContent>
                 <ExpirationTimeSelect
                     onChange={(expirationTime) => setOptions((options) => ({ ...options, expirationTime }))}
                     disabled={loading}
@@ -46,9 +46,9 @@ export const SecureLinkGenerate: FC<Props> = ({ shareId, itemId, onLinkGenerated
                     onChange={(maxReadCount) => setOptions((options) => ({ ...options, maxReadCount }))}
                     onPressEnter={generateSecureLink}
                 />
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter className="flex flex-column items-stretch text-center">
+            <ModalFooter className="flex flex-column items-stretch text-center">
                 <Button
                     className="max-w-full"
                     color="norm"
@@ -63,7 +63,7 @@ export const SecureLinkGenerate: FC<Props> = ({ shareId, itemId, onLinkGenerated
                         {loading ? c('Action').t`Generating secure link...` : c('Action').t`Generate secure link`}
                     </span>
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </>
     );
 };

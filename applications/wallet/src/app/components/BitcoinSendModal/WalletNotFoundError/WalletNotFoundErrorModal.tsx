@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import type { WasmInviteNotificationType } from '@proton/andromeda';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import walletUserDark from '@proton/styles/assets/img/wallet/wallet-user-dark.jpg';
 import walletUser from '@proton/styles/assets/img/wallet/wallet-user.jpg';
 import { WalletThemeOption } from '@proton/wallet/utils/theme';

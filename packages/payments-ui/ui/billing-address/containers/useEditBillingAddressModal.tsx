@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
@@ -11,7 +11,7 @@ import type { VatNumberHook } from '../hooks/useVatNumber';
 import { EditBillingAddressModal, type EditBillingAdressModalInputs } from './EditBillingAddress';
 
 export const useEditBillingAddressModal = () => {
-    const [editBillingAddressModal, showEditBillingAddressModal] = useModalTwoPromise<
+    const [editBillingAddressModal, showEditBillingAddressModal] = useModalPromise<
         EditBillingAdressModalInputs,
         FullBillingAddress
     >(() => ({

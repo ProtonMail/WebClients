@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { usePlans } from '@proton/account/plans/hooks';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import type { BillingCycle } from '@proton/lumo-plans/lumoPricing';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';

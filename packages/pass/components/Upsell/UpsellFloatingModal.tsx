@@ -3,8 +3,8 @@ import { type FC, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import PassLogo from '@proton/components/components/logo/PassLogo';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
@@ -35,7 +35,7 @@ export const UpsellFloatingModal: FC<UpsellFloatingModalProps> = ({ className, t
         >
             <div className="w-custom" style={{ '--w-custom': '20rem' }}>
                 <header className="pass-upsell-floating-modal--header p-10">
-                    <ModalTwoHeader
+                    <ModalHeader
                         closeButtonProps={{ pill: true, icon: true }}
                         className="absolute top-custom right-custom"
                         style={{ '--top-custom': '1rem', '--right-custom': '1rem' }}

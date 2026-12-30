@@ -4,12 +4,12 @@ import { c, msgid } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { useIsGuest } from '../../../providers/IsGuestProvider';
 import type { BulkConversationExportProgress } from '../../../redux/bulkConversationExport';
@@ -305,9 +305,9 @@ export const ConversationExportModal = ({
     const preparingLabel = c('collider_2025:Action').t`Preparing export…`;
 
     return (
-        <ModalTwo enableCloseWhenClickOutside onClose={close} size="large" {...rest}>
-            <ModalTwoHeader title={copy.title} />
-            <ModalTwoContent>
+        <Modal enableCloseWhenClickOutside onClose={close} size="large" {...rest}>
+            <ModalHeader title={copy.title} />
+            <ModalContent>
                 <div className="mb-4">{copy.prompt}</div>
                 <ExportFormatPicker value={selectedFormat} onChange={setSelectedFormat} disabled={isPreparing} />
                 <div className="lumo-body-small lumo-color-glyph-mid">
@@ -327,8 +327,8 @@ export const ConversationExportModal = ({
                         }
                     </p>
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter className="items-end justify-end">
+            </ModalContent>
+            <ModalFooter className="items-end justify-end">
                 {isPreparing && exportProgress && (
                     <ExportProgress progress={exportProgress} preparingLabel={preparingLabel} />
                 )}
@@ -349,7 +349,7 @@ export const ConversationExportModal = ({
                 >
                     {isPreparing ? preparingLabel : exportLabel}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

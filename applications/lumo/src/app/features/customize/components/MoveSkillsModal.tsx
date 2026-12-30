@@ -3,12 +3,12 @@ import { type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { isLinux, isMac } from '@proton/shared/lib/helpers/browser';
 import chatgptLogo from '@proton/styles/assets/img/lumo/trail/chatgpt.svg';
@@ -172,9 +172,9 @@ export const MoveSkillsModal = ({ onChooseFiles, onChooseFolder, ...modalProps }
     };
 
     return (
-        <ModalTwo {...modalProps} size="medium">
-            <ModalTwoHeader title={c('collider_2025:Title').t`Move your skills to ${LUMO_SHORT_APP_NAME}`} />
-            <ModalTwoContent className="flex flex-column flex-nowrap gap-4">
+        <Modal {...modalProps} size="medium">
+            <ModalHeader title={c('collider_2025:Title').t`Move your skills to ${LUMO_SHORT_APP_NAME}`} />
+            <ModalContent className="flex flex-column flex-nowrap gap-4">
                 <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
                     {c('collider_2025:Info')
                         .t`Claude and ChatGPT use the same skill format as ${LUMO_SHORT_APP_NAME}: a folder with a SKILL.md file. Download your skills there, then add them here.`}
@@ -204,8 +204,8 @@ export const MoveSkillsModal = ({ onChooseFiles, onChooseFolder, ...modalProps }
                 ) : (
                     <ChatGptInstructions onChooseFolder={chooseFolder} />
                 )}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('collider_2025:Action').t`Close`}</Button>
                 <Button
                     color="norm"
@@ -216,7 +216,7 @@ export const MoveSkillsModal = ({ onChooseFiles, onChooseFolder, ...modalProps }
                 >
                     {c('collider_2025:Action').t`Choose files`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import type { DropdownProps } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import { MenuDropdown } from '../../../components/Composer/components/MenuDropdown';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';

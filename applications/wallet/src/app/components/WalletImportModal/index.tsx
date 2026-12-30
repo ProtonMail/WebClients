@@ -10,11 +10,11 @@ import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcWallet } from '@proton/icons/icons/IcWallet';
 import { useWalletSettings } from '@proton/wallet/store/hooks/useWalletSettings';
@@ -198,11 +198,11 @@ export const WalletImportModal = ({
                         {loadingWalletSubmit && <CircleLoader className="ml-2" />}
                     </Button>
                 </div>
-                <ModalTwoFooter className="prompt-footer">
+                <ModalFooter className="prompt-footer">
                     {walletSettings?.AcceptTermsAndConditions ? undefined : (
                         <p className="color-weak text-break text-center text-sm">{getTermAndConditionsSentence()}</p>
                     )}
-                </ModalTwoFooter>
+                </ModalFooter>
             </Modal>
 
             {modal.data && <WalletInformationalModal kind={modal.data.kind} {...modal} />}

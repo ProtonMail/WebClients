@@ -57,7 +57,7 @@ vi.mock('../../../logic/importers/importers.actions', async (importOriginal) => 
 
 const isResumeRequest = (request: { url: string }) => request.url === 'importer/v1/importers/resume';
 const marginWarning = 'Your mailbox may stop receiving email';
-// A closed ModalTwo stays mounted with modal-two--out until its exit animation ends, which happy-dom doesn't run
+// A closed Modal stays mounted with modal-two--out until its exit animation ends, which happy-dom doesn't run
 const isCancelModalClosing = () =>
     screen.getByTestId('DriveCancelImportModal').closest('.modal-two')?.classList.contains('modal-two--out');
 

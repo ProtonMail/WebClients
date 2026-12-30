@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Prompt from '@proton/components/components/prompt/Prompt';
 import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { BRAND_NAME, LUMO_APP_NAME } from '@proton/shared/lib/constants';
 

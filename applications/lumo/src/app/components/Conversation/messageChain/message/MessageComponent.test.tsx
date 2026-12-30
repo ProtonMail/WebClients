@@ -32,7 +32,7 @@ vi.mock('../../../../hooks/useCopyNotification', () => ({
 }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
 vi.mock('@proton/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
-vi.mock('@proton/components/components/modalTwo/useModalState', () => ({
+vi.mock('@proton/atoms/Modal/useModalState', () => ({
     useModalStateWithData: () => [{ data: undefined }, vi.fn(), false],
 }));
 vi.mock('../../../Files', () => ({ ReferenceFilesButton: () => null }));

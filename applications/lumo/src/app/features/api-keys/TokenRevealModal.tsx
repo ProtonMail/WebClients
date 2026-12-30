@@ -28,7 +28,7 @@ export const TokenRevealModal = ({ token, onClose }: { token: string; onClose: (
             <div className="api-keys-token-reveal-overlay absolute inset-0" />
             <div
                 className="api-keys-token-reveal-dialog relative overflow-hidden border radius-16 lumo-bg-panel-elevated"
-                // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a native <dialog> needs showModal(); the ModalTwo switch is a follow-up
+                // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a native <dialog> needs showModal(); the Modal switch is a follow-up
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="api-keys-token-reveal-title"

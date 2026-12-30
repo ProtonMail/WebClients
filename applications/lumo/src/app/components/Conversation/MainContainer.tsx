@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 
 import PaperTrailPanel from '../../features/aiPaperTrail/PaperTrailPanel';
 import { useIsDesktopOnboardingBlocking } from '../../features/desktopOnboarding/DesktopOnboardingProvider';

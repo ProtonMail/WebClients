@@ -28,7 +28,7 @@ const openState = () => screen.getByTestId('open').textContent;
 const activeIndex = () => screen.getByTestId('active').textContent;
 
 describe('useEmailSuggestions keydown wiring', () => {
-    /** Stands in for the `ModalTwo` dialog, which handles `Escape` with a
+    /** Stands in for the `Modal` dialog, which handles `Escape` with a
      * bubble listener on an ancestor of the field. */
     let dialog: Mock;
 

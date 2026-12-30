@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { BRAND_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
 
 import { IconGavel, IconListX, IconShieldCheck, IconSparkleSlash, IconX } from './icons';
@@ -50,7 +50,7 @@ export const PrivacyModal = ({ open, onClose }: Props) => {
     const titleId = useId();
 
     return (
-        <ModalTwo
+        <Modal
             open={open}
             onClose={onClose}
             className="translate-onboarding"
@@ -98,6 +98,6 @@ export const PrivacyModal = ({ open, onClose }: Props) => {
                     {c('Action').t`Got it`}
                 </Button>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };

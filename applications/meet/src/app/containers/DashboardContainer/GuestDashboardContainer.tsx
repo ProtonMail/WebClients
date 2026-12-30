@@ -1,7 +1,7 @@
 import { useHistory } from 'react-router-dom';
 
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useAppLink from '@proton/components/components/link/useAppLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { openLinkInBrowser } from '@proton/components/containers/desktop/openExternalLink';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {

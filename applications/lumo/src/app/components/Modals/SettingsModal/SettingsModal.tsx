@@ -12,14 +12,14 @@ import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import { getCurrentLumoSubscription } from '@proton/lumo-plans/lumoSubscription';
 import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
@@ -828,9 +828,9 @@ const SettingsModal = ({ initialPanel = 'account', ...modalProps }: SettingsModa
     useNativeComposerVisibilityApi({ hideComposer: true });
 
     return (
-        <ModalTwo size="xlarge" enableCloseWhenClickOutside className="lumo-settings-modal" {...modalProps}>
+        <Modal size="xlarge" enableCloseWhenClickOutside className="lumo-settings-modal" {...modalProps}>
             {/* Keep the interactive settings body out of the dialog's accessible description. */}
-            <ModalTwoContent id={undefined}>
+            <ModalContent id={undefined}>
                 {/* Close button in top-right corner */}
                 <Button
                     icon
@@ -934,8 +934,8 @@ const SettingsModal = ({ initialPanel = 'account', ...modalProps }: SettingsModa
                         </div>
                     </div>
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };
 

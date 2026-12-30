@@ -183,7 +183,7 @@ beforeEach(() => {
 });
 
 describe('PreJoinDetails after a failed join', () => {
-    // ModalTwo shows its <dialog> through the app's CSS, which happy-dom does not load
+    // Modal shows its <dialog> through the app's CSS, which happy-dom does not load
     beforeAll(() => {
         const style = document.createElement('style');
         style.textContent = 'dialog { display: block; }';

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 
 import { JoinWithLinkModal } from './JoinWithLinkModal';
 
-// ModalTwo renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
+// Modal renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
 // so happy-dom's default `display: none` for a <dialog> without `open` would hide it from role queries.
 beforeAll(() => {
     const style = document.createElement('style');

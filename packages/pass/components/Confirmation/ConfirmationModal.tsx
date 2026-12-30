@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalSize } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import Alert from '@proton/components/components/alert/Alert';
-import type { ModalSize } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { PassModal } from '../Layout/Modal/PassModal';
 
@@ -45,8 +45,8 @@ export const ConfirmationModal = ({
 
     return (
         <PassModal onClose={onClose} onReset={onClose} open={open} size={size ?? 'small'}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+            <ModalHeader title={title} />
+            <ModalContent>
                 {alertText && (
                     <Alert className="mb-4" type="error">
                         {alertText}
@@ -54,15 +54,15 @@ export const ConfirmationModal = ({
                 )}
 
                 {children}
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="reset" onClick={onClose} pill>
                     {cancelText}
                 </Button>
                 <Button color="danger" type="button" disabled={disabled} onClick={handleSubmit} pill>
                     {submitText}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

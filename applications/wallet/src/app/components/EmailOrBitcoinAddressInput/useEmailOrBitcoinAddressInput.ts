@@ -7,12 +7,12 @@ import { c } from 'ttag';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { type WasmNetwork, WasmPaymentLink } from '@proton/andromeda';
 import { useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { AddressesAutocompleteItem } from '@proton/components/components/addressesAutocomplete/helper';
 import {
     getContactsAutocompleteItems,
     getRecipientFromAutocompleteItem,
 } from '@proton/components/components/addressesAutocomplete/helper';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { canonicalizeEmail, canonicalizeEmailByGuess, validateEmailAddress } from '@proton/shared/lib/helpers/email';
 import type { Address, Recipient } from '@proton/shared/lib/interfaces/Address';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';

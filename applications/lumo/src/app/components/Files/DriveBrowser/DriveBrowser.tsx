@@ -8,10 +8,10 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { NodeType } from '@proton/drive/sdk';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
@@ -822,9 +822,9 @@ export const DriveBrowser = forwardRef<DriveBrowserHandle, DriveBrowserProps>(
                 )}
 
                 {/* Create Folder Modal */}
-                <ModalTwo open={createFolderModalOpen} onClose={() => setCreateFolderModalOpen(false)} size="small">
-                    <ModalTwoHeader title={c('collider_2025:Title').t`Create folder`} />
-                    <ModalTwoContent>
+                <Modal open={createFolderModalOpen} onClose={() => setCreateFolderModalOpen(false)} size="small">
+                    <ModalHeader title={c('collider_2025:Title').t`Create folder`} />
+                    <ModalContent>
                         <InputField
                             label={c('collider_2025:Label').t`Folder name`}
                             placeholder={c('collider_2025:Placeholder').t`Enter folder name`}
@@ -837,8 +837,8 @@ export const DriveBrowser = forwardRef<DriveBrowserHandle, DriveBrowserProps>(
                                 }
                             }}
                         />
-                    </ModalTwoContent>
-                    <ModalTwoFooter>
+                    </ModalContent>
+                    <ModalFooter>
                         <Button onClick={() => setCreateFolderModalOpen(false)} color="weak">
                             {c('collider_2025:Action').t`Cancel`}
                         </Button>
@@ -850,8 +850,8 @@ export const DriveBrowser = forwardRef<DriveBrowserHandle, DriveBrowserProps>(
                         >
                             {c('collider_2025:Action').t`Create`}
                         </Button>
-                    </ModalTwoFooter>
-                </ModalTwo>
+                    </ModalFooter>
+                </Modal>
             </div>
         );
     }

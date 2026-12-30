@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
@@ -158,7 +158,7 @@ export const CodeOnboardingModal = ({
     };
 
     return (
-        <ModalTwo {...modalProps} className="code-onboarding" aria-labelledby={titleId}>
+        <Modal {...modalProps} className="code-onboarding" aria-labelledby={titleId}>
             {/* flex-auto, not flex-1: on narrow windows the dialog has no set height, and a 0 basis collapses it. */}
             {/* Two columns need the full 840px dialog, so they start at lg; narrower windows get the text column only. */}
             <div className="flex flex-column lg:flex-row flex-nowrap flex-auto overflow-auto">
@@ -192,6 +192,6 @@ export const CodeOnboardingModal = ({
             >
                 <LumoIcon name="X" size={20} strokeWidth={1.4} aria-hidden />
             </Button>
-        </ModalTwo>
+        </Modal>
     );
 };

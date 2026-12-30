@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PasswordInputTwo } from '@proton/atoms/PasswordInput/PasswordInput';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { AsyncModalState } from '@proton/pass/hooks/useAsyncModalHandles';
 
 export type PasswordModalState = {
@@ -40,7 +40,7 @@ export const PasswordModal: FC<Props> = ({
     const [password, setPassword] = useState<string>('');
 
     return (
-        <ModalTwo
+        <Modal
             as={Form}
             onClose={onClose}
             onReset={onClose}
@@ -48,8 +48,8 @@ export const PasswordModal: FC<Props> = ({
             open={open}
             size="small"
         >
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent className="mb-6">
+            <ModalHeader title={title} />
+            <ModalContent className="mb-6">
                 <div className="mb-4">{message}</div>
                 <InputField
                     as={PasswordInputTwo}
@@ -62,15 +62,15 @@ export const PasswordModal: FC<Props> = ({
                     required
                     value={password}
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button pill shape="outline" onClick={onClose} disabled={loading}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button className="cta-button" type="submit" color="norm" loading={loading} disabled={loading}>
                     {submitLabel ?? c('Action').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

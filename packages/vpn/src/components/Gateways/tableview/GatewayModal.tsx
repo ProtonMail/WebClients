@@ -7,12 +7,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import useApiResult from '@proton/components/hooks/useApiResult';
 import type { CountryOptions } from '@proton/payments/core/countries';
 import { SERVER_FEATURES } from '@proton/shared/lib/constants';
@@ -74,7 +74,7 @@ export const GatewayModal = ({
 
     const deletedDedicatedIPs = result?.DedicatedIps;
 
-    const [addServerConfirmationModal, showAddServerConfirmationModal] = useModalTwoStatic(AddServerConfirmationModal);
+    const [addServerConfirmationModal, showAddServerConfirmationModal] = useModalStatic(AddServerConfirmationModal);
 
     const { validator, onFormSubmit } = useFormErrors();
     const [step, setStep] = useState(STEP.NAME);
@@ -205,8 +205,8 @@ export const GatewayModal = ({
 
     return (
         <>
-            <ModalTwo size="large" as={Form} onSubmit={handleSubmit} {...rest}>
-                <ModalTwoHeader
+            <Modal size="large" as={Form} onSubmit={handleSubmit} {...rest}>
+                <ModalHeader
                     title={(() => {
                         if (step === STEP.NAME) {
                             return isEditing ? c('Action').t`Edit Gateway` : c('Title').t`Create Gateway`;
@@ -219,7 +219,7 @@ export const GatewayModal = ({
                         return c('Title').t`Add users`;
                     })()}
                 />
-                <ModalTwoContent>
+                <ModalContent>
                     {deletedDedicatedIPsLoading ? (
                         <Loader />
                     ) : (
@@ -251,8 +251,8 @@ export const GatewayModal = ({
                             )}
                         </>
                     )}
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     {showCancelButton || step !== STEP.NAME ? (
                         <Button color="weak" onClick={stepBack}>
                             {step === STEP.NAME
@@ -269,8 +269,8 @@ export const GatewayModal = ({
                               ).t`Done`
                             : /* button to continue to the next step of gateway creation */ c('Action').t`Continue`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
             {addServerConfirmationModal}
         </>
     );

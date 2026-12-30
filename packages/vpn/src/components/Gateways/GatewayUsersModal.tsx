@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { SERVER_FEATURES } from '@proton/shared/lib/constants';
 
 import type { GatewayDto, GatewayGroup, GatewayModel, GatewayUser } from '../../types/Gateway';
@@ -67,12 +67,12 @@ export const GatewayUsersModal = ({
     };
 
     return (
-        <ModalTwo size="xlarge" {...rest} as={Form} onSubmit={handleSubmit}>
-            <ModalTwoHeader title={c('Title').t`Edit users`} />
-            <ModalTwoContent>
+        <Modal size="xlarge" {...rest} as={Form} onSubmit={handleSubmit}>
+            <ModalHeader title={c('Title').t`Edit users`} />
+            <ModalContent>
                 <GatewayUserSelection users={users} groups={groups} model={model} changeModel={changeModel} />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 {showCancelButton ? (
                     <Button color="weak" onClick={rest.onClose}>
                         {c('Action').t`Cancel`}
@@ -83,7 +83,7 @@ export const GatewayUsersModal = ({
                 <Button color="norm" type="submit" loading={loading}>
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

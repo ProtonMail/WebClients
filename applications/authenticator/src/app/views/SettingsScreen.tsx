@@ -7,12 +7,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { SimpleDropdown } from '@proton/atoms/Dropdown/SimpleDropdown';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { IcWindowTerminal } from '@proton/icons/icons/IcWindowTerminal';
 import { InlineFieldBox } from '@proton/pass/components/Form/Field/Layout/InlineFieldBox';
 import { prop } from '@proton/pass/utils/fp/lens';
@@ -79,9 +79,9 @@ export const Settings: FC<{ onClose: () => void }> = ({ onClose }) => {
 
     return (
         <PasswordUnlockProvider>
-            <ModalTwo open onClose={onClose}>
-                <ModalTwoHeader title={c('authenticator-2025:Title').t`Settings`}></ModalTwoHeader>
-                <ModalTwoContent>
+            <Modal open onClose={onClose}>
+                <ModalHeader title={c('authenticator-2025:Title').t`Settings`}></ModalHeader>
+                <ModalContent>
                     <section className="mb-5">
                         <label className="block text-bold mb-2">{c('authenticator-2025:Label').t`Security`}</label>
 
@@ -310,8 +310,8 @@ export const Settings: FC<{ onClose: () => void }> = ({ onClose }) => {
                             <span>{c('authenticator-2025:Label').t`View logs`}</span>
                         </Button>
                     </div>
-                </ModalTwoContent>
-            </ModalTwo>
+                </ModalContent>
+            </Modal>
             {showSyncModal && <ProtonSyncModal onClose={() => setShowSyncModal(false)} />}
             {showExportModal && (
                 <ExportModal

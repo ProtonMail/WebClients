@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import type { WasmApiExchangeRate, WasmNetwork } from '@proton/andromeda';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 import type { IconComponent } from '@proton/icons/component';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcChevronUp } from '@proton/icons/icons/IcChevronUp';

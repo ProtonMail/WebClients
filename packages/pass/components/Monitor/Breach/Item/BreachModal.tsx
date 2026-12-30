@@ -1,6 +1,6 @@
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import BreachInfo from '@proton/components/containers/credentialLeak/BreachInfo';
 import BreachInfoNote from '@proton/components/containers/credentialLeak/BreachInfoNote';
 import BreachRecommendations from '@proton/components/containers/credentialLeak/BreachRecommendations';
@@ -17,8 +17,8 @@ export const BreachModal = ({ breach, onClose }: Props) => {
     const isResolved = false;
 
     return (
-        <ModalTwo fullscreenOnMobile open onClose={onClose} size="medium">
-            <ModalTwoHeader
+        <Modal fullscreenOnMobile open onClose={onClose} size="medium">
+            <ModalHeader
                 title={
                     <BreachTitle
                         name={name}
@@ -31,7 +31,7 @@ export const BreachModal = ({ breach, onClose }: Props) => {
                     />
                 }
             />
-            <ModalTwoContent className="pb-4">
+            <ModalContent className="pb-4">
                 <div className="flex flex-column flex-nowrap gap-2">
                     <BreachInfo exposedData={exposedData} inModal />
                     <UserBreachInfo exposedData={exposedData} inModal />
@@ -39,7 +39,7 @@ export const BreachModal = ({ breach, onClose }: Props) => {
 
                     <BreachInfoNote />
                 </div>
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

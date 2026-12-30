@@ -24,7 +24,7 @@ const PostQuantumOptInModal = ({ resumeStages, ...rest }: Props) => {
     const optIn = usePostQuantumOptIn({ resumeStages });
     const { state, handle } = optIn;
 
-    // One modal stays mounted across the steps: a new ModalTwo per step would replay its enter animation on every change.
+    // One modal stays mounted across the steps: a new Modal per step would replay its enter animation on every change.
     // The progress step can't be closed, since the key generation and the phrase update would keep running unseen.
     // Neither can the recovery kit: its new phrase is only saved when downloaded or copied, and the old one no longer works.
     return (

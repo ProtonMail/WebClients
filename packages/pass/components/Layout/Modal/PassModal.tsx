@@ -1,8 +1,6 @@
 import type { FC } from 'react';
 
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 
-export const PassModal: FC<ModalProps> = ({ children, ...modalProps }) => (
-    <ModalTwo {...modalProps}>{children}</ModalTwo>
-);
+export const PassModal: FC<ModalProps> = ({ children, ...modalProps }) => <Modal {...modalProps}>{children}</Modal>;

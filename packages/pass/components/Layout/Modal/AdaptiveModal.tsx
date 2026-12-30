@@ -3,10 +3,10 @@ import type { FC, PropsWithChildren, ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import clsx from '@proton/utils/clsx';
 
@@ -42,9 +42,9 @@ export const AdaptiveModal: FC<PropsWithChildren<AdapativeModalProps>> = ({
 
     return type === 'overlay' || endpoint === 'web' || endpoint === 'desktop' ? (
         <PassModal {...props} size={size} className="text-center">
-            {closable && <ModalTwoHeader closeButtonProps={{ pill: true, icon: true }} />}
-            <ModalTwoContent className={clsx(!closable && 'pt-4')}>{children}</ModalTwoContent>
-            <ModalTwoFooter className="pass-modal--actions flex flex-column justify-center">{actions}</ModalTwoFooter>
+            {closable && <ModalHeader closeButtonProps={{ pill: true, icon: true }} />}
+            <ModalContent className={clsx(!closable && 'pt-4')}>{children}</ModalContent>
+            <ModalFooter className="pass-modal--actions flex flex-column justify-center">{actions}</ModalFooter>
         </PassModal>
     ) : (
         <SidebarModal {...props} className="text-center">

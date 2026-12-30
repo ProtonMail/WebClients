@@ -3,10 +3,10 @@ import type { FC, ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Progress } from '@proton/atoms/Progress/Progress';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { PassModal } from '../Layout/Modal/PassModal';
 
@@ -19,19 +19,19 @@ type Props = {
 
 export const ProgressModal: FC<Props> = ({ message, progress, title, onCancel }) => (
     <PassModal open size="small">
-        <ModalTwoHeader className="text-sm" title={title} hasClose={false} />
-        <ModalTwoContent className="flex flex-column gap-6">
+        <ModalHeader className="text-sm" title={title} hasClose={false} />
+        <ModalContent className="flex flex-column gap-6">
             <span>{message}</span>
             <div className="flex flex-nowrap items-center gap-3">
                 <Progress className="progress-bar--norm is-thin" value={progress} />
                 <div className="text-xs">{progress}%</div>
             </div>
-        </ModalTwoContent>
+        </ModalContent>
 
-        <ModalTwoFooter>
+        <ModalFooter>
             <Button shape="outline" color="danger" pill onClick={onCancel}>
                 {c('Action').t`Cancel`}
             </Button>
-        </ModalTwoFooter>
+        </ModalFooter>
     </PassModal>
 );

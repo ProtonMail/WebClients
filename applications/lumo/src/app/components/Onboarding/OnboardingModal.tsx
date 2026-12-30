@@ -1,13 +1,13 @@
 import { c } from 'ttag';
 
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import MailLogo from '@proton/components/components/logo/MailLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME, MAIL_APP_NAME, VPN_APP_NAME } from '@proton/shared/lib/constants';
 
 import './OnboardingModal.scss';
@@ -148,15 +148,15 @@ const OnboardingModal = ({ onClick, ...modalProps }: Props & ModalProps) => {
     ];
 
     return (
-        <ModalTwo
+        <Modal
             size="xlarge"
             className="onboarding-lumo-modal"
             disableCloseOnEscape
             enableCloseWhenClickOutside
             {...modalProps}
         >
-            <ModalTwoHeader hasClose />
-            <ModalTwoContent>
+            <ModalHeader hasClose />
+            <ModalContent>
                 <div className="onboarding-modal flex flex-column flex-nowrap gap-2 px-4">
                     <div>
                         <h1 className="lumo-title-large mb-4 main-text">{c('collider_2025:Title')
@@ -199,9 +199,9 @@ const OnboardingModal = ({ onClick, ...modalProps }: Props & ModalProps) => {
                         </div>
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter />
-        </ModalTwo>
+            </ModalContent>
+            <ModalFooter />
+        </Modal>
     );
 };
 

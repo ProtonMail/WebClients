@@ -6,9 +6,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 import { useRequest } from '../../../hooks/useRequest';
@@ -71,8 +71,8 @@ export const ViewActionsModal: FC<Props> = ({ token, onClose }) => {
 
     return (
         <PassModal open onClose={onClose} onReset={onClose} size="xlarge" enableCloseWhenClickOutside>
-            <ModalTwoHeader title={c('Title').t`Activity for "${token.Name}"`} />
-            <ModalTwoContent className="min-h-custom flex flex-column" style={{ '--min-h-custom': '10rem' }}>
+            <ModalHeader title={c('Title').t`Activity for "${token.Name}"`} />
+            <ModalContent className="min-h-custom flex flex-column" style={{ '--min-h-custom': '10rem' }}>
                 <p className="color-weak mt-0 mb-3">
                     {c('Info').t`Every action this agent token has performed, newest first.`}
                 </p>
@@ -168,8 +168,8 @@ export const ViewActionsModal: FC<Props> = ({ token, onClose }) => {
                         </div>
                     );
                 })()}
-            </ModalTwoContent>
-            <ModalTwoFooter />
+            </ModalContent>
+            <ModalFooter />
         </PassModal>
     );
 };

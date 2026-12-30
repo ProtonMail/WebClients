@@ -5,9 +5,9 @@ import { Form, FormikProvider, useFormik } from 'formik';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { useRequest } from '../../hooks/useRequest';
 import { redeemCoupon } from '../../store/actions/creators/settings';
@@ -39,8 +39,8 @@ export const CouponModal: FC<Props> = ({ onClose }) => {
 
     return (
         <PassModal open onClose={onClose} enableCloseWhenClickOutside>
-            <ModalTwoHeader title={c('Title').t`Enter coupon code`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Enter coupon code`} />
+            <ModalContent>
                 <FormikProvider value={form}>
                     <Form id={FORM_ID} className="mb-4">
                         <FieldsetCluster>
@@ -53,9 +53,9 @@ export const CouponModal: FC<Props> = ({ onClose }) => {
                         </FieldsetCluster>
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>
                 <Button
                     size="large"
@@ -68,7 +68,7 @@ export const CouponModal: FC<Props> = ({ onClose }) => {
                 >
                     {c('Action').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

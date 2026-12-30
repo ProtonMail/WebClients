@@ -4,12 +4,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useNativeComposerVisibilityApi } from '../../../components/Composer/hooks/useNativeComposerVisibilityApi';
@@ -80,14 +80,14 @@ export const NewProjectModal = ({
 
     return (
         <>
-            <ModalTwo {...modalProps} onClose={handleCancel} size="large" enableCloseWhenClickOutside>
-                <ModalTwoHeader
+            <Modal {...modalProps} onClose={handleCancel} size="large" enableCloseWhenClickOutside>
+                <ModalHeader
                     title={c('collider_2025:Title').t`Create new project`}
                     subline={c('collider_2025:Subline')
                         .t`Projects help you keep related chats, files, and instructions in one place. They make it easy to stay organized and reuse context across chats.`}
                 />
 
-                <ModalTwoContent>
+                <ModalContent>
                     <div className="flex flex-column gap-4">
                         {/* Project name with icon picker */}
                         <InputField
@@ -118,16 +118,16 @@ export const NewProjectModal = ({
                             />
                         </div>
                     </div>
-                </ModalTwoContent>
-                <ModalTwoFooter>
+                </ModalContent>
+                <ModalFooter>
                     <Button onClick={handleCancel} color="weak">
                         {c('collider_2025:Button').t`Cancel`}
                     </Button>
                     <Button onClick={handleCreateProject} color="norm" disabled={isCreateDisabled}>
                         {c('collider_2025:Button').t`Create project`}
                     </Button>
-                </ModalTwoFooter>
-            </ModalTwo>
+                </ModalFooter>
+            </Modal>
         </>
     );
 };

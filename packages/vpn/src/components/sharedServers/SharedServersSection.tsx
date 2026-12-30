@@ -10,12 +10,12 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
@@ -86,10 +86,10 @@ const SharedServersSection = ({ maxAge = 10 * MINUTE }: SharedServersSectionProp
     const [defaultShowPublishBanner, setDefaultShowPublishBanner] = useLocalState(true, DEFAULT_SHOW_PUBLISH_BANNER);
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
     const [didPublishChanges, setDidPublishChanges] = useState(false);
-    const [createModal, showCreateModal] = useModalTwoStatic(Modal);
-    const [deleteModal, showDeleteModal] = useModalTwoStatic(DeleteModal);
-    const [policyPreviewModal, showPolicyPreviewModal] = useModalTwoStatic(PolicyPreviewModal);
-    const [unpublishedChangesModal, showUnpublishedChangesModal] = useModalTwoStatic(UnpublishedChangesModal);
+    const [createModal, showCreateModal] = useModalStatic(Modal);
+    const [deleteModal, showDeleteModal] = useModalStatic(DeleteModal);
+    const [policyPreviewModal, showPolicyPreviewModal] = useModalStatic(PolicyPreviewModal);
+    const [unpublishedChangesModal, showUnpublishedChangesModal] = useModalStatic(UnpublishedChangesModal);
 
     const [userSettings] = useUserSettings();
     const countryOptions = getCountryOptions(userSettings);

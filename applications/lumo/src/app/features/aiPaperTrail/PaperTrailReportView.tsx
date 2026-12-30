@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Info } from '@proton/atoms/Info/Info';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import {
     BRAND_NAME,
     DRIVE_APP_NAME,
@@ -432,9 +432,9 @@ export const PaperTrailReportView = ({ report, onStartOver, onTryLumo }: Props) 
             {shareModal.render && <ShareableCard data={cardData} {...shareModal.modalProps} />}
 
             {redFlagsModal.render && (
-                <ModalTwo {...redFlagsModal.modalProps} size="medium">
-                    <ModalTwoHeader title={c('collider_2025:Title').t`What this profile exposes`} />
-                    <ModalTwoContent className="pt-flag-modal">
+                <Modal {...redFlagsModal.modalProps} size="medium">
+                    <ModalHeader title={c('collider_2025:Title').t`What this profile exposes`} />
+                    <ModalContent className="pt-flag-modal">
                         <div className="pt-flag-modal__hero mb-6">
                             <div className="pt-flag-modal__badge mx-auto" aria-hidden="true">
                                 <LumoIcon name="ShieldExclamationPoint" size={28} />
@@ -463,8 +463,8 @@ export const PaperTrailReportView = ({ report, onStartOver, onTryLumo }: Props) 
                             {c('collider_2025:Info')
                                 .t`This is why it matters: once inferred, these details can power targeting, profiling, and decisions about you — often without transparency or consent.`}
                         </p>
-                    </ModalTwoContent>
-                </ModalTwo>
+                    </ModalContent>
+                </Modal>
             )}
         </div>
     );

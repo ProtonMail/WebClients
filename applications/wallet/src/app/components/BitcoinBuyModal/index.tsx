@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import type { WasmApiCountry, WasmApiWallet, WasmApiWalletAccount } from '@proton/andromeda';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
 import { useWalletDispatch } from '@proton/wallet/store/hooks/app';
 import { resetQuotesByProvider } from '@proton/wallet/store/slices';
 import type { ApiWalletWithPassphraseInput, IWasmApiWalletData } from '@proton/wallet/types/wasm';

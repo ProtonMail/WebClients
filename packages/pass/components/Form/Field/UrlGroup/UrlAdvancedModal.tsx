@@ -8,8 +8,8 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { Radio } from '@proton/atoms/Radio/Radio';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import { IcCross } from '@proton/icons/icons/IcCross';
 
 import { useFeatureFlag } from '../../../../hooks/useFeatureFlag';

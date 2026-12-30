@@ -3,8 +3,8 @@ import React, { useMemo } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
 import { isTauriApp } from '@proton/shared/lib/helpers/desktop';
 
 import { getMessageBlocks } from '../../../../../messageHelpers';

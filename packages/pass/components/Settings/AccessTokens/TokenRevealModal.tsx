@@ -6,9 +6,9 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Href } from '@proton/atoms/Href/Href';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { AGENT_INSTRUCTIONS_URL } from '../../../constants.runtime';
 import { useRequest } from '../../../hooks/useRequest';
@@ -106,11 +106,11 @@ export const TokenRevealModal: FC<Props> = ({ envVar, agent, onClose }) => {
     if (agent) {
         return (
             <PassModal open onClose={onClose} onReset={onClose} size="xlarge">
-                <ModalTwoHeader title={c('Title').t`Agent setup instructions`} />
-                <ModalTwoContent>
+                <ModalHeader title={c('Title').t`Agent setup instructions`} />
+                <ModalContent>
                     <AgentInstructions envVar={envVar} copy={copy} />
-                </ModalTwoContent>
-                <ModalTwoFooter />
+                </ModalContent>
+                <ModalFooter />
             </PassModal>
         );
     }
@@ -124,8 +124,8 @@ export const TokenRevealModal: FC<Props> = ({ envVar, agent, onClose }) => {
 
     return (
         <PassModal open onClose={onClose} onReset={onClose} size="large">
-            <ModalTwoHeader title={c('Title').t`Your new access token`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Your new access token`} />
+            <ModalContent>
                 <p className="color-weak mt-0">
                     {c('Info').t`Copy this token now. For security reasons, it won't be shown again.`}
                 </p>
@@ -142,12 +142,12 @@ export const TokenRevealModal: FC<Props> = ({ envVar, agent, onClose }) => {
                         <CodeBlock value={loginCmd} onCopy={copy} />
                     </li>
                 </ol>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button color="norm" onClick={() => copy(envVar)}>
                     {c('Action').t`Copy token`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

@@ -6,9 +6,9 @@ import { c } from 'ttag';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import type { ConfirmationModalProps } from '../../Confirmation/ConfirmationModal';
@@ -43,8 +43,8 @@ const ConfirmAutotypeCore: FC<ConfirmAutotypePropsCore> = ({
 
     return (
         <PassModal onClose={onClose} open size="medium">
-            <ModalTwoHeader title={c('Title').t`Perform autotype?`} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Perform autotype?`} />
+            <ModalContent>
                 {BUILD_TARGET === 'linux' && (
                     <Banner variant="info" className="mb-4">
                         {c('Info')
@@ -82,15 +82,15 @@ const ConfirmAutotypeCore: FC<ConfirmAutotypePropsCore> = ({
                         </Checkbox>
                     </Form>
                 </FormikProvider>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={onClose} color="norm" shape="outline" pill>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button type="submit" color="norm" form={FORM_ID} pill>
                     {c('Action').t`Confirm`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

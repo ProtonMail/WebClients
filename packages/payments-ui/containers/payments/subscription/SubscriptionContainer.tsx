@@ -11,11 +11,11 @@ import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
 import { getShouldCalendarPreventSubscripitionChange } from '@proton/calendar/plans';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { changeDefaultPaymentMethodBeforePayment } from '@proton/components/containers/payments/DefaultPaymentMethodMessage';
 import {
@@ -382,7 +382,7 @@ const SubscriptionContainerInner = ({
     const [user] = useUser();
     const [loading, withLoading] = useLoading();
     const eventManager = useEventManager();
-    const [calendarDowngradeModal, showCalendarDowngradeModal] = useModalTwoPromise();
+    const [calendarDowngradeModal, showCalendarDowngradeModal] = useModalPromise();
     const { createNotification } = useNotifications();
     const { cancelSubscriptionModals, cancelSubscription } = useCancelSubscriptionFlow({ app });
     const getCalendars = useGetCalendars();

@@ -6,7 +6,7 @@ import type { Mock } from 'vitest';
 
 import { useGetPaymentsInit } from '@proton/account/paymentsInit/hooks';
 import { getModelState } from '@proton/account/testing/getModelState';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { InvoiceState, PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { Invoice, PaymentStatus } from '@proton/payments/core/interface';

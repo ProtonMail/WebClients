@@ -1,4 +1,4 @@
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import type { StartupModal } from '@proton/components/components/startupModals/types';
 import { UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 

@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import useAppLink from '@proton/components/components/link/useAppLink';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
     selectPreviousMeetingLink,

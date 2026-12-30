@@ -15,8 +15,8 @@ import type {
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
 import { InputFieldStackedGroup } from '@proton/atoms/InputFieldStacked/InputFieldStackedGroup';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import CountrySelect from '@proton/components/components/country/CountrySelect';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useLoading from '@proton/hooks/useLoading';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBoltFilled } from '@proton/icons/icons/IcBoltFilled';

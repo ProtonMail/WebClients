@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -60,9 +60,9 @@ export const LumoPlusLimitModal = ({ title, description, limitFeature, ...modalP
     ];
 
     return (
-        <ModalTwo {...modalProps}>
-            <ModalTwoHeader title={title} />
-            <ModalTwoContent>
+        <Modal {...modalProps}>
+            <ModalHeader title={title} />
+            <ModalContent>
                 <div className="lumo-plus-limit-modal__content text-center">
                     <div className="modal-two-illustration-container mb-2 relative text-center">
                         <img
@@ -90,8 +90,8 @@ export const LumoPlusLimitModal = ({ title, description, limitFeature, ...modalP
                         ))}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose} shape="outline">
                     {c('collider_2025:Action').t`Cancel`}
                 </Button>
@@ -106,7 +106,7 @@ export const LumoPlusLimitModal = ({ title, description, limitFeature, ...modalP
                         c('collider_2025:Action').t`Upgrade to Plus`
                     }
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

@@ -6,10 +6,10 @@ import type { FormikHelpers } from 'formik/dist/types';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 
 import type { UpsellRef } from '../../../constants';
@@ -62,10 +62,10 @@ export const CustomNewSection: FC<Props> = ({ onAdd, upsellRef }) => {
                 </div>
             </Button>
             <PassModal size="small" open={open} enableCloseWhenClickOutside onClose={() => closeModal(form.resetForm)}>
-                <ModalTwoHeader title={c('Action').t`Custom section`} />
+                <ModalHeader title={c('Action').t`Custom section`} />
                 <FormikProvider value={form}>
                     <Form id={FORM_ID}>
-                        <ModalTwoContent>
+                        <ModalContent>
                             <FieldsetCluster>
                                 <Field
                                     component={TextField}
@@ -77,10 +77,10 @@ export const CustomNewSection: FC<Props> = ({ onAdd, upsellRef }) => {
                                     unstyled
                                 />
                             </FieldsetCluster>
-                        </ModalTwoContent>
+                        </ModalContent>
                     </Form>
                 </FormikProvider>
-                <ModalTwoFooter>
+                <ModalFooter>
                     <Button
                         className="rounded-full w-full"
                         form={FORM_ID}
@@ -92,7 +92,7 @@ export const CustomNewSection: FC<Props> = ({ onAdd, upsellRef }) => {
                     >
                         <span className="text-ellipsis">{c('Action').t`Add section`}</span>
                     </Button>
-                </ModalTwoFooter>
+                </ModalFooter>
             </PassModal>
         </>
     );

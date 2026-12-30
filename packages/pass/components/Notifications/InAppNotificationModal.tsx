@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import { InAppNotificationState } from '../../types/api/pass';
 import { PassModal } from '../Layout/Modal/PassModal';
@@ -13,7 +13,7 @@ export const InAppNotificationModal = WithInAppNotification(({ setNotificationSt
 
     return (
         <PassModal className="overflow-auto" size="small" open data-testid="modal:auto-open">
-            <ModalTwoHeader
+            <ModalHeader
                 className="w-full"
                 hasClose={false}
                 title={content.title}
@@ -32,7 +32,7 @@ export const InAppNotificationModal = WithInAppNotification(({ setNotificationSt
                 }
             />
 
-            <ModalTwoFooter className="flex flex-column items-stretch text-center gap-1">
+            <ModalFooter className="flex flex-column items-stretch text-center gap-1">
                 {content.cta && (
                     <Button
                         className="text-ellipsis"
@@ -57,7 +57,7 @@ export const InAppNotificationModal = WithInAppNotification(({ setNotificationSt
                 >
                     {c('Action').t`Not now`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 });

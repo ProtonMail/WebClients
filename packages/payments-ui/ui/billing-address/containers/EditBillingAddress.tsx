@@ -8,12 +8,12 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { useFormErrors } from '@proton/atoms/Form/useFormErrors';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalTwoPromiseHandlers } from '@proton/components/components/modalTwo/useModalTwo';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalPromiseHandlers } from '@proton/atoms/Modal/useModal';
 import { InfoBanner } from '@proton/components/containers/payments/subscription/confirm-button/InfoBanner';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
@@ -40,7 +40,7 @@ export interface EditBillingAdressModalInputs {
     source: BillingAddressEditSource;
 }
 
-type Props = ModalProps & ModalTwoPromiseHandlers<FullBillingAddress> & EditBillingAdressModalInputs;
+type Props = ModalProps & ModalPromiseHandlers<FullBillingAddress> & EditBillingAdressModalInputs;
 
 function renewalPriceDependentOnVatNumber(countryCode: string): string {
     const texts: Record<CountriesWithCustomVatName, string> = {
@@ -148,9 +148,9 @@ export const EditBillingAddressModal = (props: Props) => {
     const vatNumberName = getVatNumberName(fullBillingAddress.BillingAddress.CountryCode);
 
     return (
-        <ModalTwo as={Form} onSubmit={handleSubmit} onClose={onReject} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Edit billing address`} />
-            <ModalTwoContent>
+        <Modal as={Form} onSubmit={handleSubmit} onClose={onReject} {...rest}>
+            <ModalHeader title={c('Title').t`Edit billing address`} />
+            <ModalContent>
                 <p className="mb-4">
                     {c('Edit billing address form note')
                         .t`Text fields are optional. The information you provide in this form will only appear on invoices issued in the future and will not affect existing invoices.`}
@@ -324,12 +324,12 @@ export const EditBillingAddressModal = (props: Props) => {
                         {c('Payments.InfoBanner').t`Changing your billing address may affect taxes on future invoices.`}
                     </InfoBanner>
                 </div>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button onClick={onReject}>{c('Action').t`Cancel`}</Button>
                 <Button color="norm" type="submit" loading={loading}>{c('Action').t`Save`}</Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

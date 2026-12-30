@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { CYCLE } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
@@ -34,6 +34,14 @@ const LumoPlanOptionsModal = ({ modalProps, feature, onFirstPurchase }: Props) =
     const { current, currency } = purchase;
     const purchaseOptions = { feature, onSubscribed: modalProps.onClose, onFirstPurchase };
 
+    const getAction = (tier?: LumoTierPlan, onSale?: LumoTierPlan) => {
+        if (onSale) {
+            return getTierPurchaseAction(purchase, onSale, cycle, purchaseOptions);
+        }
+        // A monthly subscriber can switch their own plan to yearly from the yearly prices.
+        return tier && cycle === CYCLE.YEARLY ? getYearlySwitchAction(purchase, purchaseOptions) : undefined;
+    };
+
     const cards = planTable.map((planCard) => {
         const tier = planCard === 'free' ? undefined : planCard;
         const plan = tier && purchase.getPlan(tier);
@@ -47,12 +55,7 @@ const LumoPlanOptionsModal = ({ modalProps, feature, onFirstPurchase }: Props) =
             yearlySavings: onSale
                 ? getYearlySavings(plan?.Pricing[CYCLE.MONTHLY], plan?.Pricing[CYCLE.YEARLY])
                 : undefined,
-            action: onSale
-                ? getTierPurchaseAction(purchase, onSale, cycle, purchaseOptions)
-                : // A monthly subscriber can switch their own plan to yearly from the yearly prices.
-                  tier && cycle === CYCLE.YEARLY
-                  ? getYearlySwitchAction(purchase, purchaseOptions)
-                  : undefined,
+            action: getAction(tier, onSale),
         };
     });
 

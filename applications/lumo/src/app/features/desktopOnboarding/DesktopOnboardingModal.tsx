@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { LUMO_SHORT_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
@@ -92,7 +92,7 @@ export const DesktopOnboardingModal = ({
 
     if (isSheet) {
         return (
-            <ModalTwo
+            <Modal
                 {...modalProps}
                 size="medium"
                 className="desktop-onboarding-modal desktop-onboarding-modal--sheet"
@@ -111,12 +111,12 @@ export const DesktopOnboardingModal = ({
                         {c('collider_2025: Action').t`Got it`}
                     </Button>
                 </div>
-            </ModalTwo>
+            </Modal>
         );
     }
 
     return (
-        <ModalTwo {...modalProps} className="desktop-onboarding-modal" aria-labelledby={titleId}>
+        <Modal {...modalProps} className="desktop-onboarding-modal" aria-labelledby={titleId}>
             {/* flex-auto, not flex-1: on narrow windows the dialog has no set height, and a 0 basis collapsed it to nothing. */}
             {/* Two columns need the full 840px dialog, so they start at lg; narrower windows get the text column only. */}
             <div className="flex flex-column lg:flex-row flex-nowrap flex-auto overflow-auto">
@@ -146,6 +146,6 @@ export const DesktopOnboardingModal = ({
                     <DesktopAppIllustration />
                 </div>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };

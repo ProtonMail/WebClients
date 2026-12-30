@@ -1,11 +1,11 @@
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 
 import type { Project } from '../types';
 
@@ -26,9 +26,9 @@ export const DeleteProjectModal = ({ project, onConfirmDelete, ...modalProps }: 
     const fileCount = project.fileCount ?? 0;
 
     return (
-        <ModalTwo {...modalProps} size="small">
-            <ModalTwoHeader title={c('collider_2025:Title').t`Delete project?`} />
-            <ModalTwoContent>
+        <Modal {...modalProps} size="small">
+            <ModalHeader title={c('collider_2025:Title').t`Delete project?`} />
+            <ModalContent>
                 <div className="delete-project-modal-content">
                     <p className="mb-4">
                         {
@@ -62,13 +62,13 @@ export const DeleteProjectModal = ({ project, onConfirmDelete, ...modalProps }: 
                         </div>
                     )}
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={modalProps.onClose}>{c('collider_2025:Action').t`Cancel`}</Button>
                 <Button color="danger" onClick={handleDelete}>
                     {c('collider_2025:Action').t`Delete project`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

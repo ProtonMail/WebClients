@@ -5,10 +5,10 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import useLoading from '@proton/hooks/useLoading';
 import noop from '@proton/utils/noop';
 
@@ -60,7 +60,7 @@ export const CreateFolderModal = ({ open, folderId, driveBrowserRef, onClose }: 
     };
 
     return (
-        <ModalTwo
+        <Modal
             as="form"
             disableCloseOnEscape={loading}
             onClose={handleClose}
@@ -68,8 +68,8 @@ export const CreateFolderModal = ({ open, folderId, driveBrowserRef, onClose }: 
             size="large"
             open={open}
         >
-            <ModalTwoHeader closeButtonProps={{ disabled: loading }} title={c('Title').t`Create a new folder`} />
-            <ModalTwoContent>
+            <ModalHeader closeButtonProps={{ disabled: loading }} title={c('Title').t`Create a new folder`} />
+            <ModalContent>
                 <InputField
                     dir="auto"
                     {...folderName.bind}
@@ -79,15 +79,15 @@ export const CreateFolderModal = ({ open, folderId, driveBrowserRef, onClose }: 
                     placeholder={c('Placeholder').t`Enter a new folder name`}
                     required
                 />
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button type="button" onClick={handleClose} disabled={loading}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" type="submit" loading={loading} disabled={!folderName.value.trim()}>
                     {c('Action').t`Create`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

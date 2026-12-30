@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import LumoDrawerLogo from '@proton/components/components/drawer/drawerIcons/LumoDrawerLogo';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';

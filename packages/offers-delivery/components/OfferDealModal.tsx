@@ -3,10 +3,10 @@ import { type MouseEvent, type ReactNode, useContext } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Modal, ModalContext } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import clsx from '@proton/utils/clsx';
@@ -53,7 +53,7 @@ const OfferDealCloseButton = ({ onClose }: { onClose?: () => void }) => (
     </Tooltip>
 );
 
-/** Carries the id `ModalTwo` points the dialog's `aria-labelledby` at, as `ModalHeader` does. */
+/** Carries the id `Modal` points the dialog's `aria-labelledby` at, as `ModalHeader` does. */
 const OfferDealTitle = ({ className, children }: { className: string; children: ReactNode }) => {
     const { id } = useContext(ModalContext);
 
@@ -203,14 +203,14 @@ export const OfferDealModal = ({ offer, open = true, onClose, onExit }: OfferDea
     const isImageOnly = !title && features.length === 0 && imageUrl !== null;
 
     return (
-        <ModalTwo
+        <Modal
             className={clsx('offer-deal-modal', isImageOnly && 'offer-deal-modal--image-only')}
             size="large"
             open={open}
             onClose={onClose}
             onExit={onExit}
         >
-            <ModalTwoContent>
+            <ModalContent>
                 <OfferDealCloseButton onClose={onClose} />
                 {!title && <OfferDealScreenReaderTitle />}
                 {isImageOnly ? (
@@ -218,7 +218,7 @@ export const OfferDealModal = ({ offer, open = true, onClose, onExit }: OfferDea
                 ) : (
                     <OfferDealDetails title={title} imageUrl={imageUrl} features={features} {...layoutProps} />
                 )}
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 };

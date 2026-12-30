@@ -5,12 +5,12 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import useApiResult from '@proton/components/hooks/useApiResult';
 import type { CountryOptions } from '@proton/payments/core/countries';
 
@@ -55,7 +55,7 @@ export const GatewayAddServersModal = ({
 
     const deletedDedicatedIPs = result?.DedicatedIps;
 
-    const [addServerConfirmationModal, showAddServerConfirmationModal] = useModalTwoStatic(AddServerConfirmationModal);
+    const [addServerConfirmationModal, showAddServerConfirmationModal] = useModalStatic(AddServerConfirmationModal);
     const [model, setModel] = useState(getInitialModel(locations));
     const remainingCount = useMemo(() => ownedCount - usedCount, [ownedCount, usedCount]);
     const addedCount = useAddedQuantities(model);
@@ -105,13 +105,13 @@ export const GatewayAddServersModal = ({
 
     return (
         <>
-            <ModalTwo size="large" as={Form} onSubmit={handleSubmit} {...rest}>
+            <Modal size="large" as={Form} onSubmit={handleSubmit} {...rest}>
                 {deletedDedicatedIPsLoading ? (
                     <Loader />
                 ) : (
                     <>
-                        <ModalTwoHeader title={c('Title').t`Add dedicated servers`} />
-                        <ModalTwoContent>
+                        <ModalHeader title={c('Title').t`Add dedicated servers`} />
+                        <ModalContent>
                             <GatewayCountrySelection
                                 locations={locations}
                                 ownedCount={ownedCount}
@@ -124,8 +124,8 @@ export const GatewayAddServersModal = ({
                                 onUpdateCheckedLocations={handleUpdateCheckedLocations}
                                 changeModel={changeModel}
                             />
-                        </ModalTwoContent>
-                        <ModalTwoFooter>
+                        </ModalContent>
+                        <ModalFooter>
                             {showCancelButton ? (
                                 <Button color="weak" onClick={rest.onClose}>
                                     {c('Action').t`Cancel`}
@@ -146,10 +146,10 @@ export const GatewayAddServersModal = ({
                                     {c('Feature').t`Add`}
                                 </Button>
                             )}
-                        </ModalTwoFooter>
+                        </ModalFooter>
                     </>
                 )}
-            </ModalTwo>
+            </Modal>
             {addServerConfirmationModal}
         </>
     );

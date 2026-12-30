@@ -7,12 +7,12 @@ import { DropdownButton } from '@proton/atoms/Dropdown/DropdownButton';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { Href } from '@proton/atoms/Href/Href';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import { clients } from '../../../clients';
@@ -68,12 +68,12 @@ function DownloadAppsModal({ ...modalProps }: ModalStateProps) {
     };
 
     return (
-        <ModalTwo {...modalProps} size="large">
-            <ModalTwoHeader
+        <Modal {...modalProps} size="large">
+            <ModalHeader
                 title={DESKTOP_BUILD ? c('Title').t`Get mobile apps` : c('Title').t`Get mobile and desktop apps`}
             />
 
-            <ModalTwoContent className="pass-download-apps-modal-content flex my-8">
+            <ModalContent className="pass-download-apps-modal-content flex my-8">
                 <div className="flex flex-column gap-8 items-center flex-1">
                     <Href href={PASS_APP_QR_URL}>
                         <span className="pass-download-apps-qr-frame">
@@ -144,11 +144,11 @@ function DownloadAppsModal({ ...modalProps }: ModalStateProps) {
                         </div>
                     </>
                 )}
-            </ModalTwoContent>
-        </ModalTwo>
+            </ModalContent>
+        </Modal>
     );
 }
 
 export function useDownloadAppsModal() {
-    return useModalTwoStatic(DownloadAppsModal);
+    return useModalStatic(DownloadAppsModal);
 }

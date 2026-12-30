@@ -5,11 +5,11 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { IcBrandProtonDriveFilled } from '@proton/icons/icons/IcBrandProtonDriveFilled';
 import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -164,8 +164,8 @@ export const LinkDriveFolderModal = ({ projectId, ...modalProps }: LinkDriveFold
     }, [space, dispatch, projectId, createNotification, modalProps, removeIndexedFoldersBySpace, spaceAttachments]);
 
     return (
-        <ModalTwo {...modalProps} size="large" className="link-drive-folder-modal">
-            <ModalTwoHeader
+        <Modal {...modalProps} size="large" className="link-drive-folder-modal">
+            <ModalHeader
                 title={
                     isLinkedToDrive
                         ? c('collider_2025:Title').t`Linked Drive Folder`
@@ -174,7 +174,7 @@ export const LinkDriveFolderModal = ({ projectId, ...modalProps }: LinkDriveFold
                 titleClassName="link-drive-folder-modal-title"
                 closeButtonProps={{ size: ButtonLikeSizeEnum.Tiny }}
             />
-            <ModalTwoContent>
+            <ModalContent>
                 {}
                 {!isInitialized ? (
                     <div className="flex items-center justify-center p-8">
@@ -243,17 +243,17 @@ export const LinkDriveFolderModal = ({ projectId, ...modalProps }: LinkDriveFold
                         )}
                     </div>
                 )}
-            </ModalTwoContent>
+            </ModalContent>
             {!isLinkedToDrive && !hasExistingFiles && (
-                <ModalTwoFooter>
+                <ModalFooter>
                     <Button onClick={modalProps.onClose} color="weak">
                         {c('collider_2025:Button').t`Cancel`}
                     </Button>
                     <Button onClick={handleLinkFolder} color="norm" disabled={isAtRoot}>
                         <span>{c('collider_2025:Button').t`Link this folder`}</span>
                     </Button>
-                </ModalTwoFooter>
+                </ModalFooter>
             )}
-        </ModalTwo>
+        </Modal>
     );
 };

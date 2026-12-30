@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import type { WasmInviteNotificationType } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useModalStateWithData } from '@proton/atoms/Modal/useModalState';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { WALLET_APP_NAME } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';

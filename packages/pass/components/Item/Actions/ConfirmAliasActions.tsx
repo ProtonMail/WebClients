@@ -6,10 +6,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import Alert from '@proton/components/components/alert/Alert';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
 import { isAliasItem, isDisabledAlias } from '../../../lib/items/item.predicates';
@@ -59,8 +59,8 @@ const ConfirmAliasAction: FC<Props> = ({
 
     return (
         <PassModal onClose={onClose} onReset={onClose} enableCloseWhenClickOutside open size="small">
-            <ModalTwoHeader title={title} closeButtonProps={{ pill: true }} />
-            <ModalTwoContent>
+            <ModalHeader title={title} closeButtonProps={{ pill: true }} />
+            <ModalContent>
                 {warning && (
                     <Alert className="mb-4" type="error">
                         {warning}
@@ -68,8 +68,8 @@ const ConfirmAliasAction: FC<Props> = ({
                 )}
 
                 {message && <div>{message}</div>}
-            </ModalTwoContent>
-            <ModalTwoFooter className="flex flex-column items-stretch text-center">
+            </ModalContent>
+            <ModalFooter className="flex flex-column items-stretch text-center">
                 {onRemember && (
                     <Checkbox
                         className="pass-checkbox--unset gap-0 mb-4"
@@ -99,7 +99,7 @@ const ConfirmAliasAction: FC<Props> = ({
                 <Button onClick={onClose} size="large" shape="outline" color="norm" pill>
                     {c('Action').t`Cancel`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

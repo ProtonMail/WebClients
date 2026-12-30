@@ -8,8 +8,8 @@ import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalStatic } from '@proton/atoms/Modal/useModal';
+import { useModalState } from '@proton/atoms/Modal/useModalState';
 import Price from '@proton/components/components/price/Price';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
@@ -30,7 +30,7 @@ const CreditsSection = ({ app }: { app: APP_NAMES }) => {
     const [subscriptions] = useAllSubscriptions();
     const multiSubscriptionContext = useMultiSubscriptionContext();
     const [creditModalProps, setCreditModalOpen, renderCreditModal] = useModalState();
-    const [externalSubscriptionModal, showExternalSubscriptionModal] = useModalTwoStatic(InAppPurchaseModal);
+    const [externalSubscriptionModal, showExternalSubscriptionModal] = useModalStatic(InAppPurchaseModal);
     const [paymentStatus, paymentStatusLoading] = usePaymentStatus();
 
     const [{ Credit, Currency }] = useUser();

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import type { ModalOwnProps } from '@proton/atoms/Modal/Modal';
 import { Pill } from '@proton/atoms/Pill/Pill';
-import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 import type { OpenSubscriptionModalCallback } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';

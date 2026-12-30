@@ -4,8 +4,8 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { useFocusTrap } from '@proton/atoms/FocusTrap/useFocusTrap';
+import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
 import lumoCatIcon from '@proton/styles/assets/img/lumo/lumo-cat-icon.svg';

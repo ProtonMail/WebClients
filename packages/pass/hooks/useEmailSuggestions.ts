@@ -123,7 +123,7 @@ export const useEmailSuggestions = (
     );
 
     /** Listened for on the field container rather than through React's
-     * `onKeyDown`: the field lives inside a `ModalTwo` dialog whose own
+     * `onKeyDown`: the field lives inside a `Modal` dialog whose own
      * `Escape` hotkey calls `stopPropagation`, and React 18 dispatches from
      * the root container, which sits above that dialog. The container is below
      * it, so the event gets here first and `Escape` stays in the field. */

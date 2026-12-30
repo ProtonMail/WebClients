@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
+import { useModalPromise } from '@proton/atoms/Modal/useModal';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
@@ -10,7 +10,7 @@ import type { Invoice } from '@proton/payments/core/interface';
 import { EditInvoiceModal, type EditInvoiceModalInputs } from './EditInvoiceModal';
 
 export const useEditInvoiceModal = () => {
-    const [editInvoiceModal, showEditBillingAddressModal] = useModalTwoPromise<EditInvoiceModalInputs>(() => ({
+    const [editInvoiceModal, showEditBillingAddressModal] = useModalPromise<EditInvoiceModalInputs>(() => ({
         // Technically type casting isn't safe here, but practically speaking openBillingAddressModal ensures that these
         // properties are set correctly before the modal is shown.
         initialInvoiceBillingAddress: {} as FullBillingAddress,

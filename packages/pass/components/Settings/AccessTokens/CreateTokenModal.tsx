@@ -6,12 +6,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { InputField } from '@proton/atoms/InputField/InputField';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { Option } from '@proton/atoms/Option/Option';
 import { SelectTwo } from '@proton/atoms/SelectTwo/SelectTwo';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import { useRequest } from '../../../hooks/useRequest';
 import type { PatUiGrantRole, PatVaultGrant } from '../../../lib/access-token/access-token.grants';
@@ -142,8 +142,8 @@ export const CreateTokenModal: FC<Props> = ({ onClose, onCreated }) => {
 
     return (
         <PassModal open onClose={onClose} onReset={onClose} size="large">
-            <ModalTwoHeader title={c('Title').t`Create new access token`} />
-            <ModalTwoContent className="pt-2">
+            <ModalHeader title={c('Title').t`Create new access token`} />
+            <ModalContent className="pt-2">
                 <InputField
                     id="pat-name"
                     label={c('Label').t`Token name`}
@@ -239,15 +239,15 @@ export const CreateTokenModal: FC<Props> = ({ onClose, onCreated }) => {
                         maxHeight="20rem"
                     />
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose} disabled={create.loading}>
                     {c('Action').t`Cancel`}
                 </Button>
                 <Button color="norm" onClick={handleCreate} loading={create.loading} disabled={create.loading}>
                     {c('Action').t`Create token`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

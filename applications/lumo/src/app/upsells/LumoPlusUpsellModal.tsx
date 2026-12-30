@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';

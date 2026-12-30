@@ -6,9 +6,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import clsx from '@proton/utils/clsx';
 
@@ -112,8 +112,8 @@ export const OrganizeVaultsModal: FC<Props> = ({ onClose, onConfirm }) => {
 
     return (
         <PassModal open onClose={onClose} enableCloseWhenClickOutside>
-            <ModalTwoHeader title={c('Title').t`Organize vaults`} closeButtonProps={{ pill: true }} />
-            <ModalTwoContent>
+            <ModalHeader title={c('Title').t`Organize vaults`} closeButtonProps={{ pill: true }} />
+            <ModalContent>
                 <form id={FORM_ID} onSubmit={handleSubmit} className="py-4">
                     {visibleVaults.length > 0 && (
                         <>
@@ -148,9 +148,9 @@ export const OrganizeVaultsModal: FC<Props> = ({ onClose, onConfirm }) => {
                         </>
                     )}
                 </form>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter>
+            <ModalFooter>
                 <Button
                     size="large"
                     shape="solid"
@@ -166,7 +166,7 @@ export const OrganizeVaultsModal: FC<Props> = ({ onClose, onConfirm }) => {
                 >
                     {c('Action').t`Save`}
                 </Button>
-            </ModalTwoFooter>
+            </ModalFooter>
         </PassModal>
     );
 };

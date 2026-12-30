@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
 import { getWelcomeToText } from '@proton/shared/lib/apps/text';
 import { APPS, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
 import { getStaticURL, getTermsURL } from '@proton/shared/lib/helpers/url';
@@ -56,7 +56,7 @@ export const OnboardingModal = ({ open, onClose }: Props) => {
     const titleId = useId();
 
     return (
-        <ModalTwo
+        <Modal
             open={open}
             onClose={onClose}
             className="translate-onboarding"
@@ -118,6 +118,6 @@ export const OnboardingModal = ({ open, onClose }: Props) => {
                     </ul>
                 </div>
             </div>
-        </ModalTwo>
+        </Modal>
     );
 };

@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
-import Prompt from '@proton/components/components/prompt/Prompt';
+import { Prompt } from '@proton/atoms/Prompt/Prompt';
 import useEffectOnce from '@proton/hooks/useEffectOnce';
 import useInstance from '@proton/hooks/useInstance';
 import { useAsyncModalHandles } from '@proton/pass/hooks/useAsyncModalHandles';

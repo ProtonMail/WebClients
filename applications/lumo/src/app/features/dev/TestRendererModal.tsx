@@ -27,10 +27,10 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import {
     DOCUMENT_WITH_CHAT_VIZ_BLOCKS,
@@ -683,9 +683,9 @@ export const TestRendererModal = ({ open, onClose }: TestRendererModalProps) => 
     };
 
     return (
-        <ModalTwo open={open} onClose={onClose} size="large">
-            <ModalTwoHeader title={c('lumo: Test Renderer').t`Test Renderer`} />
-            <ModalTwoContent>
+        <Modal open={open} onClose={onClose} size="large">
+            <ModalHeader title={c('lumo: Test Renderer').t`Test Renderer`} />
+            <ModalContent>
                 <div className="p-4">
                     <p className="mb-4">
                         {currentConversationId
@@ -732,13 +732,13 @@ export const TestRendererModal = ({ open, onClose }: TestRendererModalProps) => 
                         {Object.keys(TEST_CONTENT_SAMPLES).length}
                     </div>
                 </div>
-            </ModalTwoContent>
-            <ModalTwoFooter>
+            </ModalContent>
+            <ModalFooter>
                 <Button onClick={onClose}>{c('lumo: Test Renderer').t`Cancel`}</Button>
                 <Button color="norm" onClick={handleInjectContent} disabled={selectedTests.size === 0}>
                     {c('lumo: Test Renderer').t`Inject Test Content`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };

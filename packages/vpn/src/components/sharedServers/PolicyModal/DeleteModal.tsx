@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Form } from '@proton/atoms/Form/Form';
-import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/atoms/Modal/Modal';
+import { Modal } from '@proton/atoms/Modal/Modal';
+import { ModalContent } from '@proton/atoms/Modal/ModalContent';
+import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
+import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 
 import type { VpnLocationFilterPolicy } from '../useSharedServers';
 
@@ -26,22 +26,22 @@ const DeleteModal = ({ policy, onSuccess, ...rest }: DeleteModalProps) => {
     }, [policy, onSuccess, rest]);
 
     return (
-        <ModalTwo size="small" as={Form} {...rest}>
-            <ModalTwoHeader title={c('Title').t`Delete ${name}?`} />
+        <Modal size="small" as={Form} {...rest}>
+            <ModalHeader title={c('Title').t`Delete ${name}?`} />
 
-            <ModalTwoContent>
+            <ModalContent>
                 <span>{c('Info').t`This cannot be undone.`}</span>
-            </ModalTwoContent>
+            </ModalContent>
 
-            <ModalTwoFooter className="flex flex-column">
+            <ModalFooter className="flex flex-column">
                 <Button color="danger" type="button" onClick={handleDeletion}>
                     {c('Action').t`Delete policy`}
                 </Button>
                 <Button color="weak" type="button" onClick={rest.onClose}>
                     {c('Action').t`Cancel`}
                 </Button>
-            </ModalTwoFooter>
-        </ModalTwo>
+            </ModalFooter>
+        </Modal>
     );
 };
 
