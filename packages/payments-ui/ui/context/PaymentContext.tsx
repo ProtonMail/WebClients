@@ -45,13 +45,10 @@ import {
     isSubscriptionSelectionEqual,
     shouldPassIsTrial,
 } from '@proton/payments/core/subscription/helpers';
-import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import type { PlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
-import {
-    getChangedSubscription,
-    isSubscriptionCheckForbiddenWithReason,
-} from '@proton/payments/core/subscription/purchase-eligibility';
+import { getCheckoutOptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
@@ -155,7 +152,7 @@ export const PaymentsContextProvider = ({
         toMultiSubscriptionContext(lumoMultiSubscriptions, stateRef.current);
 
     const getSubscriptionChangedBy = (planIDs: PlanIDs) =>
-        getChangedSubscription(getMultiSubscriptionContext(), planIDs);
+        getCheckoutOptions(getMultiSubscriptionContext(), planIDs).subscription;
 
     const setState = (newState: Partial<PaymentsContextProviderState>) => {
         stateRef.current = { ...stateRef.current, ...newState };
@@ -225,18 +222,20 @@ export const PaymentsContextProvider = ({
         });
     };
 
-    const getOptimisticCheckResult: PaymentsContextType['getOptimisticCheckResult'] = (planToCheck) => {
+    const getOptimisticCheckResultForSubscription = (
+        planToCheck: PlanToCheck,
+        subscription: Subscription | undefined
+    ) => {
         const plansMap = getLocalizedPlansMap({ paramCurrency: planToCheck.currency });
-        return computeOptimisticCheckResult(
-            { plansMap, ...planToCheck },
-            getSubscriptionChangedBy(planToCheck.planIDs),
-            {
-                isTrial:
-                    getIsNewTrial(planToCheck, stateRef.current.entitlementCatalog) ||
-                    getShouldPassTrial(planToCheck.planIDs, planToCheck.cycle, true),
-            }
-        );
+        return computeOptimisticCheckResult({ plansMap, ...planToCheck }, subscription, {
+            isTrial:
+                getIsNewTrial(planToCheck, stateRef.current.entitlementCatalog) ||
+                getShouldPassTrial(planToCheck.planIDs, planToCheck.cycle, true),
+        });
     };
+
+    const getOptimisticCheckResult: PaymentsContextType['getOptimisticCheckResult'] = (planToCheck) =>
+        getOptimisticCheckResultForSubscription(planToCheck, getSubscriptionChangedBy(planToCheck.planIDs));
 
     /**
      * @throws {AbortError} if the operation is aborted
@@ -263,15 +262,16 @@ export const PaymentsContextProvider = ({
             vatNumber: diff.vatNumber ?? requestedRef.current.vatNumber,
         };
 
-        const paymentForbiddenReason = isSubscriptionCheckForbiddenWithReason(getMultiSubscriptionContext(), {
-            planIDs: newPlanToCheck.planIDs,
-            cycle: newPlanToCheck.cycle,
-        });
+        const checkoutOptions = getCheckoutOptions(getMultiSubscriptionContext(), newPlanToCheck.planIDs);
+        const paymentForbiddenReason = checkoutOptions.checkCycle(newPlanToCheck.cycle);
 
         if (paymentForbiddenReason.forbidden) {
             abortControllerRef.current?.abort();
             guardedSelectionRef.current = undefined;
-            const newCheckResult = getOptimisticCheckResult(newPlanToCheck);
+            const newCheckResult = getOptimisticCheckResultForSubscription(
+                newPlanToCheck,
+                checkoutOptions.subscription
+            );
 
             setState({
                 planToCheck: newPlanToCheck,
@@ -297,7 +297,7 @@ export const PaymentsContextProvider = ({
             const shouldValidateGuards =
                 withGuards &&
                 isModifyingPaidSubscriptionSelection(
-                    getSubscriptionChangedBy(selection.planIDs),
+                    checkoutOptions.subscription,
                     selection.planIDs,
                     selection.cycle
                 ) &&

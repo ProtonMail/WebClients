@@ -48,10 +48,7 @@ import {
     getPlanToCheck,
     getSubscriptionDataFromPlanToCheck,
 } from '@proton/payments/core/subscription/plan-to-check';
-import {
-    getChangedSubscription,
-    isSubscriptionCheckForbidden,
-} from '@proton/payments/core/subscription/purchase-eligibility';
+import { getCheckoutOptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import type { EstimationChangeAction } from '@proton/payments/telemetry/shared-checkout-telemetry';
@@ -122,36 +119,27 @@ export const checkMultiplePlans = async ({
         return [];
     }
 
-    const checkSubscriptionData = plansToCheck
-        .map((planToCheck) =>
+    const previews = plansToCheck.map((planToCheck) => {
+        const { planIDs, cycle } = planToCheck;
+        const { subscription, checkCycle } = getCheckoutOptions(multiSubscriptionContext, planIDs);
+        const isTrial = getIsNewTrial(planToCheck, multiSubscriptionContext.entitlementCatalog);
+        return { planToCheck, subscription, isTrial, forbidden: checkCycle(cycle).forbidden };
+    });
+
+    const checkSubscriptionData = previews
+        .filter(({ forbidden }) => !forbidden)
+        .map(({ planToCheck, isTrial }) =>
             getSubscriptionDataFromPlanToCheck({
                 ...planToCheck,
-                trial: getIsNewTrial(planToCheck, multiSubscriptionContext.entitlementCatalog),
+                trial: isTrial,
                 BillingAddress: billingAddress,
                 VatId: undefined,
             })
-        )
-        .map((datum) =>
-            isSubscriptionCheckForbidden(multiSubscriptionContext, {
-                planIDs: datum.Plans,
-                cycle: datum.Cycle,
-            })
-                ? null
-                : datum
         );
-
-    const indexesToExcludeFromCheck: number[] = [];
-    const truthySubscriptionData = checkSubscriptionData.filter((data, index) => {
-        if (data === null) {
-            indexesToExcludeFromCheck.push(index);
-        }
-
-        return data !== null;
-    });
 
     const currency = plansToCheck.at(0)?.currency;
     const plansMap = getLocalizedPlansMap({ paramCurrency: currency });
-    const resultsPromise = paymentsApi.multiCheck(truthySubscriptionData, { silence: true, plansMap });
+    const resultsPromise = paymentsApi.multiCheck(checkSubscriptionData, { silence: true, plansMap });
 
     plansToCheck
         .map((planToCheck) => planToCheck.groupId)
@@ -159,26 +147,14 @@ export const checkMultiplePlans = async ({
         .forEach((groupId) => multiCheckGroups.addPromiseToGroup(groupId, resultsPromise));
 
     const results = await resultsPromise;
-    const normalizedResults: SubscriptionEstimation[] = [];
 
     let checkedIndex = 0;
-    for (let index = 0; index < plansToCheck.length; index++) {
-        if (indexesToExcludeFromCheck.includes(index)) {
-            const planToCheck = plansToCheck[index];
-            normalizedResults.push(
-                computeOptimisticCheckResult(
-                    { plansMap, ...planToCheck },
-                    getChangedSubscription(multiSubscriptionContext, planToCheck.planIDs),
-                    { isTrial: getIsNewTrial(planToCheck, multiSubscriptionContext.entitlementCatalog) }
-                )
-            );
-        } else {
-            normalizedResults.push(results[checkedIndex]);
-            checkedIndex++;
+    return previews.map(({ planToCheck, subscription, isTrial, forbidden }) => {
+        if (forbidden) {
+            return computeOptimisticCheckResult({ plansMap, ...planToCheck }, subscription, { isTrial });
         }
-    }
-
-    return normalizedResults;
+        return results[checkedIndex++];
+    });
 };
 
 export interface PaymentsContextProviderState {
@@ -276,7 +252,7 @@ export const getInitialState = ({
     const planToCheck = { cycle, currency, planIDs, coupon: undefined, trial };
     const checkResult = computeOptimisticCheckResult(
         { cycle, planIDs, plansMap, currency },
-        getChangedSubscription(multiSubscriptionContext, planIDs),
+        getCheckoutOptions(multiSubscriptionContext, planIDs).subscription,
         { isTrial: trial }
     );
 
