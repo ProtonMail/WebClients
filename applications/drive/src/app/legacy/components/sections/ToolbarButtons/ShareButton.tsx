@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
 import { IcUserPlus } from '@proton/icons/icons/IcUserPlus';
 

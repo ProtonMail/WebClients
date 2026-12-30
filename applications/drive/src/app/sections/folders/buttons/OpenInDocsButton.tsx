@@ -1,4 +1,4 @@
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { MimeProtonDoc } from '@proton/file-icons/icons/MimeProtonDoc';
 import { MimeProtonSheet } from '@proton/file-icons/icons/MimeProtonSheet';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';

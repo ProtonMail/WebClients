@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
+import { ContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import ContextMenu from '@proton/components/components/contextMenu/ContextMenu';
 
 import type { ContextMenuProps } from '../../FileBrowser/interface';
 

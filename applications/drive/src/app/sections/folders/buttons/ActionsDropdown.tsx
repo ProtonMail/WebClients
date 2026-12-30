@@ -2,11 +2,11 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { ContextSeparator } from '@proton/atoms/ContextMenu/ContextSeparator';
 import { Dropdown } from '@proton/atoms/Dropdown/Dropdown';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { isNativeProtonDocsAppFile } from '@proton/shared/lib/helpers/mimetype';
 import clsx from '@proton/utils/clsx';

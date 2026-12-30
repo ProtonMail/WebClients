@@ -4,10 +4,10 @@ import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { Toolbar } from '@proton/atoms/Toolbar/Toolbar';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import MainLogo from '@proton/components/components/logo/MainLogo';
-import Toolbar from '@proton/components/components/toolbar/Toolbar';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
 import { IcPlus } from '@proton/icons/icons/IcPlus';

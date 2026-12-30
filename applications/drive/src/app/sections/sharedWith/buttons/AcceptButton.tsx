@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import type { NodeType } from '@proton/drive/sdk';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 

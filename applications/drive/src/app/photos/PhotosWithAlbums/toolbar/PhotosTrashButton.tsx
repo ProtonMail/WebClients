@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { getNodeName, getNodeNameFallback, isMissingNode } from '@proton/drive/modules/nodes';
 import { getDriveForPhotos } from '@proton/drive/sdk';
 import useLoading from '@proton/hooks/useLoading';

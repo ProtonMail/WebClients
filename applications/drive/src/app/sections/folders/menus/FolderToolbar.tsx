@@ -1,7 +1,7 @@
 import { useShallow } from 'zustand/react/shallow';
 
+import { Toolbar } from '@proton/atoms/Toolbar/Toolbar';
 import { Vr } from '@proton/atoms/Vr/Vr';
-import Toolbar from '@proton/components/components/toolbar/Toolbar';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { getDevice } from '@proton/shared/lib/helpers/browser';
 

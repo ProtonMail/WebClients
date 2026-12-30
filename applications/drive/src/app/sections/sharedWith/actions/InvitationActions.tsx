@@ -1,7 +1,7 @@
 import { useUser } from '@proton/account/user/hooks';
+import { ContextSeparator } from '@proton/atoms/ContextMenu/ContextSeparator';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import type { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
-import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
 import { getDrivePerNodeType } from '@proton/drive/sdk';
 
 import type { useReportAbuseModal } from '../../../modals/ReportAbuseModal';

@@ -1,5 +1,5 @@
+import { Toolbar } from '@proton/atoms/Toolbar/Toolbar';
 import { Vr } from '@proton/atoms/Vr/Vr';
-import Toolbar from '@proton/components/components/toolbar/Toolbar';
 import { NodeType, getDrivePerNodeType } from '@proton/drive/sdk';
 
 import type { Drive } from '../../../modals/preview/interface';
