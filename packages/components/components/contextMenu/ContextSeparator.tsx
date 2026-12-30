@@ -1,11 +1,3 @@
-import clsx from '@proton/utils/clsx';
-
-interface Props {
-    className?: string;
-}
-
-const ContextSeparator = ({ className = '', ...rest }: Props) => {
-    return <hr className={clsx(['m-0', className])} {...rest} />;
-};
-
-export default ContextSeparator;
+// TODO(INWEB-1945): remove once Drive no longer needs this path.
+/** @deprecated Import from `@proton/atoms/ContextMenu/ContextSeparator` instead. */
+export { ContextSeparator as default } from '@proton/atoms/ContextMenu/ContextSeparator';

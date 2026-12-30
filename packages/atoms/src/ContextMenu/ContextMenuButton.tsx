@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 
-import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
+import { DropdownMenuButton } from '../Dropdown/DropdownMenuButton';
 
 type Props = {
     id?: string;
@@ -11,7 +11,7 @@ type Props = {
     disabled?: boolean;
 };
 
-const ContextMenuButton = ({ id, name, icon, testId, action, disabled }: Props) => {
+export const ContextMenuButton = ({ id, name, icon, testId, action, disabled }: Props) => {
     if (typeof name !== 'string' && !id) {
         throw Error('Either a name as string or id must be provided');
     }
@@ -32,5 +32,3 @@ const ContextMenuButton = ({ id, name, icon, testId, action, disabled }: Props) 
         </DropdownMenuButton>
     );
 };
-
-export default ContextMenuButton;

@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { ContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
 import { DropdownMenu } from '@proton/atoms/Dropdown/DropdownMenu';
 import { DropdownMenuButton } from '@proton/atoms/Dropdown/DropdownMenuButton';
 import { useModalState } from '@proton/atoms/Modal/useModalState';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import ContextMenu from '@proton/components/components/contextMenu/ContextMenu';
 import useDragOver from '@proton/components/hooks/useDragOver';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';

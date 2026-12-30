@@ -38,7 +38,7 @@ const TrialAccountSwitcher = () => {
         const account = email || name;
         return (
             <ButtonLike as="a" href={path} shape="ghost" color="norm" fullWidth className="mt-2">
-                <span className="text-ellipsis">{c('Action').t`Switch to ${account}`}</span>
+                <span className="text-ellipsis">{c('Action to switch accounts').t`Switch to ${account}`}</span>
             </ButtonLike>
         );
     }

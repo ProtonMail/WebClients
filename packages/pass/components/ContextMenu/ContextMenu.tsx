@@ -1,8 +1,8 @@
 import { type FC, type ReactNode, useEffect } from 'react';
 
+import type { ContextMenuProps } from '@proton/atoms/ContextMenu/ContextMenu';
+import { ContextMenu as DsContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
 import { DropdownSizeUnit } from '@proton/atoms/Dropdown/utils';
-import type { ContextMenuProps } from '@proton/components/components/contextMenu/ContextMenu';
-import DsContextMenu from '@proton/components/components/contextMenu/ContextMenu';
 
 import { ContextMenuContent, type ContextMenuElement } from './ContextMenuItems';
 import { useContextMenu } from './ContextMenuProvider';
