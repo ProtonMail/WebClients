@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import useInboxDesktopVersion from '@proton/components/containers/desktop/useInboxDesktopVersion';
 import * as browser from '@proton/shared/lib/helpers/browser';
 
 import { InboxDesktopSettingsSection } from './InboxDesktopSettingsSection';
-import useInboxDesktopVersion from './useInboxDesktopVersion';
 
-vi.mock('./useInboxDesktopVersion', () => ({ default: vi.fn() }));
+vi.mock('@proton/components/containers/desktop/useInboxDesktopVersion', () => ({ default: vi.fn() }));
 
 const debUrl = 'https://example.com/mail.deb';
 const rpmUrl = 'https://example.com/mail.rpm';

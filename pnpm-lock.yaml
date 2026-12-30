@@ -12356,6 +12356,9 @@ importers:
       '@proton/delegated-access':
         specifier: workspace:^
         version: link:../delegated-access
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/features':
         specifier: workspace:^
         version: link:../features
