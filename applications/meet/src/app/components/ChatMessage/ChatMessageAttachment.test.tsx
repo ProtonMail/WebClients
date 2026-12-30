@@ -91,11 +91,13 @@ const renderComposer = ({
     draft = '',
     onMessageSend = vi.fn<OnMessageSend>(async () => true),
     withLiveAnnouncer = false,
+    pictureInPictureDocument,
 }: {
     isGuest?: boolean;
     draft?: string;
     onMessageSend?: OnMessageSend;
     withLiveAnnouncer?: boolean;
+    pictureInPictureDocument?: Document;
 } = {}) => {
     const store = configureStore({
         reducer: {
@@ -111,7 +113,9 @@ const renderComposer = ({
     render(
         <Provider context={ProtonStoreContext} store={store}>
             <NotificationsContext.Provider value={notificationsManager}>
-                <ChatMessage onMessageSend={onMessageSend} autoFocus={false} />
+                <PictureInPictureDocumentContext.Provider value={pictureInPictureDocument}>
+                    <ChatMessage onMessageSend={onMessageSend} autoFocus={false} />
+                </PictureInPictureDocumentContext.Provider>
             </NotificationsContext.Provider>
         </Provider>,
         { wrapper: withLiveAnnouncer ? LiveAnnouncerProvider : undefined }
@@ -224,6 +228,32 @@ describe('ChatMessage attachments', () => {
             expect(screen.queryByTestId('chat-attachment-input')).not.toBeInTheDocument();
         });
 
+        it.each([
+            { who: 'a signed-in person', isGuest: false },
+            { who: 'a guest', isGuest: true },
+        ])(
+            'offers $who the attach button in the call but not in the picture-in-picture window, which ignores a pasted file',
+            ({ isGuest }) => {
+                renderComposer({ isGuest });
+
+                expect(queryAttachButton()).toBeInTheDocument();
+
+                cleanup();
+                renderComposer({
+                    isGuest,
+                    pictureInPictureDocument: document.implementation.createHTMLDocument('Picture-in-picture'),
+                });
+
+                expect(queryAttachButton()).not.toBeInTheDocument();
+                expect(screen.queryByTestId('chat-attachment-input')).not.toBeInTheDocument();
+
+                fireEvent.paste(getComposer(), { clipboardData: { files: [textFile()], types: ['Files'] } });
+
+                expect(uploadMocks.uploadChatAttachment).not.toHaveBeenCalled();
+                expect(announce).not.toHaveBeenCalled();
+            }
+        );
+
         it('offers no attach button and ignores a pasted file while chat file sharing is off', () => {
             flags.isChatFileSharing = false;
             renderComposer();
@@ -252,6 +282,26 @@ describe('ChatMessage attachments', () => {
         await userEvent.click(getSendButton());
 
         await waitFor(() => expect(onMessageSend).toHaveBeenCalledWith('Hi', undefined));
+    });
+
+    it('shows a file attached in the call in the picture-in-picture window, without an attach button, and sends it from there', async () => {
+        uploadMocks.uploadChatAttachment.mockResolvedValue(UPLOADED);
+        renderComposer();
+        await attachFile(textFile());
+        await findRemoveButton();
+
+        cleanup();
+        const { onMessageSend } = renderComposer({
+            draft: 'Hi',
+            pictureInPictureDocument: document.implementation.createHTMLDocument('Picture-in-picture'),
+        });
+
+        expect(screen.getByText('notes.txt')).toBeInTheDocument();
+        expect(queryAttachButton()).not.toBeInTheDocument();
+
+        await userEvent.click(getSendButton());
+
+        await waitFor(() => expect(onMessageSend).toHaveBeenCalledWith('Hi', ATTACHMENT));
     });
 
     it('uploads a picked file right away, asks for a caption, and enables Send once it is uploaded', async () => {

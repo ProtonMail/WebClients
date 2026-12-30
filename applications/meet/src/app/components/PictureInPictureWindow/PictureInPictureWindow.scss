@@ -7,6 +7,19 @@ $large-radius: 1.25rem;
 	isolation: isolate;
 }
 
+// One class more than the single-class rules that draw SideBar's card (`.meet-side-bar`, `.border`, `.large-meet-radius`).
+.picture-in-picture-stage .meet-side-bar {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: transparent;
+}
+
+.picture-in-picture-stage .side-bar-header-wrapper.side-bar-transparent-header {
+	border-radius: 0;
+	background: linear-gradient(0deg, transparent 0%, var(--background-norm) 100%);
+}
+
 .picture-in-picture-screen-share {
 	max-block-size: 50%;
 	border-radius: $large-radius;

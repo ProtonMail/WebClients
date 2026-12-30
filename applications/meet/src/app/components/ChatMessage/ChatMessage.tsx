@@ -158,8 +158,10 @@ export const ChatMessage = ({
     const isGuest = useMeetSelector(selectIsGuest);
     const isNewChatHandling = useFlag('MeetNewChatHandling');
     const isChatFileSharingEnabled = useFlag('MeetChatFileSharing');
+    const isPictureInPicture = !!pictureInPictureDocument;
     const isFileSharingOffered = isNewChatHandling && isChatFileSharingEnabled;
     const canAttach = isFileSharingOffered && !isGuest && !!getDrive();
+    const canAttachNewFile = canAttach && !isPictureInPicture;
     const attachmentUpload = useChatAttachmentUpload(isThread ? `thread:${rootMessageId}` : 'main');
     const attachmentState = attachmentUpload.state;
     const announce = useAnnounce();
@@ -353,14 +355,14 @@ export const ChatMessage = ({
     const attachDataTransferFile = (event: SyntheticEvent, files: FileList) => {
         const file = files[0];
 
-        if (canAttach && file) {
+        if (canAttachNewFile && file) {
             event.preventDefault();
             attachFile(file);
         }
     };
 
     const handleComposerDragOver = (event: DragEvent<HTMLDivElement>) => {
-        if (canAttach && event.dataTransfer.types.includes('Files')) {
+        if (canAttachNewFile && event.dataTransfer.types.includes('Files')) {
             event.preventDefault();
         }
     };
@@ -464,7 +466,7 @@ export const ChatMessage = ({
     const guestAttachHint = c('Info').t`Sign in and rejoin the call to share files`;
 
     const getAttachButton = () => {
-        if (canAttach) {
+        if (canAttachNewFile) {
             return (
                 <>
                     <Button
@@ -491,7 +493,7 @@ export const ChatMessage = ({
             );
         }
 
-        if (isFileSharingOffered && isGuest) {
+        if (isFileSharingOffered && isGuest && !isPictureInPicture) {
             // aria-disabled instead of disabled keeps the button focusable, so the tooltip shows on focus too.
             return (
                 <>
@@ -500,7 +502,6 @@ export const ChatMessage = ({
                         tooltipClassName="meet-tooltip"
                         originalPlacement="top"
                         describeChild={false}
-                        ownerDocument={pictureInPictureDocument}
                     >
                         <Button
                             className={clsx(attachButtonClassName, 'opacity-50')}
@@ -628,7 +629,7 @@ export const ChatMessage = ({
         <div className="chat-message-field w-full relative pl-4 pr-2">
             <div
                 className="w-custom border-top border-top-strong absolute top-0 left-custom"
-                style={{ '--left-custom': '0', '--w-custom': 'calc(100% + 2rem)' }}
+                style={{ '--left-custom': '0', '--w-custom': isPictureInPicture ? '100%' : 'calc(100% + 2rem)' }}
             />
             <div className="flex flex-column gap-1 w-full px-1 pt-4">
                 {isAttachmentTooBig && <ComposerAttachmentError error="tooBig" className="mb-1" />}
