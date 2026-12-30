@@ -1,12 +1,13 @@
 import type { ComponentProps } from 'react';
-import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
+import { usePagination } from '@proton/atoms/Pagination/usePagination';
+import { usePaginationAsync } from '@proton/atoms/Pagination/usePaginationAsync';
 
 const PaginationExample = (args: ComponentProps<typeof Pagination>) => {
-    const [page, setPage] = useState(args.page ?? 1);
+    const { page, onSelect, onNext, onPrevious } = usePaginationAsync(args.page);
 
     return (
         <Pagination
@@ -14,15 +15,15 @@ const PaginationExample = (args: ComponentProps<typeof Pagination>) => {
             page={page}
             onSelect={(nextPage) => {
                 args.onSelect?.(nextPage);
-                setPage(nextPage);
+                onSelect(nextPage);
             }}
             onNext={() => {
                 args.onNext?.();
-                setPage(page + 1);
+                onNext();
             }}
             onPrevious={() => {
                 args.onPrevious?.();
-                setPage(page - 1);
+                onPrevious();
             }}
         />
     );
@@ -45,7 +46,8 @@ const meta: Meta<typeof Pagination> = {
     parameters: {
         docs: {
             description: {
-                component: 'Navigate a finite list by choosing a page or using the previous and next buttons.',
+                component:
+                    'Use usePagination to page through an in-memory list, or usePaginationAsync to track the page when data is loaded by the caller.',
             },
         },
     },
@@ -64,3 +66,25 @@ export const WithoutNextButton: Story = { args: { hasNext: false } };
 export const PagePickerOnly: Story = { args: { hasPrevious: false, hasNext: false } };
 export const Disabled: Story = { args: { disabled: true } };
 export const SinglePage: Story = { args: { total: 10 } };
+
+const items = Array.from({ length: 12 }, (_, index) => `Item ${index + 1}`);
+
+const InMemoryListExample = ({ limit, page: initialPage }: ComponentProps<typeof Pagination>) => {
+    const { list, page, onSelect, onNext, onPrevious } = usePagination(items, initialPage, limit);
+
+    return (
+        <>
+            <ul>
+                {list.map((item) => (
+                    <li key={item}>{item}</li>
+                ))}
+            </ul>
+            <Pagination total={items.length} limit={limit} {...{ page, onSelect, onNext, onPrevious }} />
+        </>
+    );
+};
+
+export const InMemoryList: Story = {
+    args: { total: items.length, limit: 4, page: 1 },
+    render: (args) => <InMemoryListExample key={`${args.page}:${args.limit}`} {...args} />,
+};

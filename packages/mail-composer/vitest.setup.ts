@@ -26,7 +26,6 @@ vi.mock('@proton/components/hooks/useEventManager', () => {
     return { __esModule: true, default: Object.assign(result, eventManagerMocks) };
 });
 
-vi.mock('@proton/components/components/modalTwo/BackdropContainer', () => ({
-    __esModule: true,
-    default: () => null,
+vi.mock('@proton/atoms/Modal/ModalBackdrop', () => ({
+    ModalBackdrop: () => null,
 }));

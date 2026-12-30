@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom';
 
+import { ModalPositionsProvider } from '@proton/atoms/Modal/modalPositions';
 import { LiveAnnouncerProvider } from '@proton/components/components/liveAnnouncer/LiveAnnouncerProvider';
-import { ModalPositionsProvider } from '@proton/components/components/modalTwo/modalPositions';
 
 import { PictureInPictureDocumentContext } from '../../contexts/PictureInPictureDocumentContext';
 import { PictureInPictureWindow } from './PictureInPictureWindow';

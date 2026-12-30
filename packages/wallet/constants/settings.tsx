@@ -1,4 +1,4 @@
-import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
+import { DropdownMenuLink } from '@proton/atoms/Dropdown/DropdownMenuLink';
 import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 

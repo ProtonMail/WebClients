@@ -8,7 +8,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Href } from '@proton/atoms/Href/Href';
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
-import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
+import { usePaginationAsync } from '@proton/atoms/Pagination/usePaginationAsync';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { toCamelCase } from '@proton/components/containers/credentialLeak/helpers';
 import GenericError from '@proton/components/containers/error/GenericError';

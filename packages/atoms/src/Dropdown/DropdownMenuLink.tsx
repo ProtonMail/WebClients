@@ -1,8 +1,9 @@
 import type { ElementType } from 'react';
 
-import { Href } from '@proton/atoms/Href/Href';
 import type { PolymorphicPropsWithoutRef } from '@proton/react-polymorphic-types';
 import clsx from '@proton/utils/clsx';
+
+import { Href } from '../Href/Href';
 
 interface DropdownMenuLinkOwnProps {}
 
@@ -10,7 +11,7 @@ type DropdownMenuLinkProps<E extends ElementType> = PolymorphicPropsWithoutRef<D
 
 const defaultElement = Href;
 
-const DropdownMenuLink = <E extends ElementType = typeof defaultElement>({
+export const DropdownMenuLink = <E extends ElementType = typeof defaultElement>({
     className = '',
     children,
     as,
@@ -26,5 +27,3 @@ const DropdownMenuLink = <E extends ElementType = typeof defaultElement>({
         </Element>
     );
 };
-
-export default DropdownMenuLink;

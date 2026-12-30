@@ -1,6 +1,7 @@
 import { cloneElement } from 'react';
 
-import BackdropContainer from '../../components/modalTwo/BackdropContainer';
+import { ModalBackdrop } from '@proton/atoms/Modal/ModalBackdrop';
+
 import type { Modal } from './interface';
 
 interface ModalPropsInjection {
@@ -19,7 +20,7 @@ interface Props {
 
 const ModalsContainer = ({ modals, removeModal, hideModal }: Props) => (
     <>
-        <BackdropContainer />
+        <ModalBackdrop />
         {modals.map(({ id, content, isClosing }) => {
             if (!content) {
                 return null;

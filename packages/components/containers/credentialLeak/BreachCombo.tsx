@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { Pagination } from '@proton/atoms/Pagination/Pagination';
+import { usePagination } from '@proton/atoms/Pagination/usePagination';
 import { Table } from '@proton/atoms/Table/Table';
 import { TableBody } from '@proton/atoms/Table/TableBody';
 import { TableCell } from '@proton/atoms/Table/TableCell';
@@ -8,7 +9,6 @@ import { TableHeader } from '@proton/atoms/Table/TableHeader';
 import { TableHeaderCell } from '@proton/atoms/Table/TableHeaderCell';
 import { TableRow } from '@proton/atoms/Table/TableRow';
 
-import usePagination from '../../components/pagination/usePagination';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import type { FetchedBreaches } from './models';
 
