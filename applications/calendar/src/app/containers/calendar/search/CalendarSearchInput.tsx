@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useSearchTelemetry } from '@proton/encrypted-search/useSearchTelemetry';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';

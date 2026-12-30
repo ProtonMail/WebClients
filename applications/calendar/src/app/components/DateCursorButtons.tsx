@@ -4,8 +4,8 @@ import { format } from 'date-fns';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { Vr } from '@proton/atoms/Vr/Vr';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import { IcCalendarToday } from '@proton/icons/icons/IcCalendarToday';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';

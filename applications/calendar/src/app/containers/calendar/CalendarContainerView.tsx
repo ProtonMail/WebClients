@@ -13,6 +13,7 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { FloatingButton } from '@proton/atoms/FloatingButton/FloatingButton';
 import { LocalizedMiniCalendar } from '@proton/atoms/MiniCalendar/LocalizedMiniCalendar';
+import { ToolbarButton } from '@proton/atoms/ToolbarButton/ToolbarButton';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
 import CalendarSelectIcon from '@proton/calendar-settings/calendarSelect/CalendarSelectIcon';
@@ -26,7 +27,6 @@ import QuickSettingsAppButton from '@proton/components/components/drawer/drawerA
 import ReferralAppButton from '@proton/components/components/drawer/drawerAppButtons/ReferralAppButton';
 import AppLink from '@proton/components/components/link/AppLink';
 import SmartBanner from '@proton/components/components/smartBanner/SmartBanner';
-import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer';
