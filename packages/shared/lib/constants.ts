@@ -365,7 +365,7 @@ export const APPS_CONFIGURATION: { [key in APP_NAMES]: AppConfiguration } = {
     [APPS.PROTONBRIDGE]: {
         publicPath: '',
         subdomain: '',
-        name: `${MAIL_APP_NAME} Bridge`,
+        name: `Proton Bridge`,
         bareName: 'Bridge',
         clientID: 'bridge',
         icon: 'brand-proton-mail',
