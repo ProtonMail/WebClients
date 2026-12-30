@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
+import { Autocomplete } from '@proton/atoms/Autocomplete/Autocomplete';
 
 const options = ['aaa', 'bbb', 'ccc'];
 
 const meta: Meta<typeof Autocomplete> = {
-    title: 'Components/Autocomplete',
+    title: 'Atoms/Autocomplete',
     args: {
         id: 'autocomplete',
         value: '',

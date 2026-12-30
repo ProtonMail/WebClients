@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 
 import { c } from 'ttag';
 
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { toMap } from '@proton/shared/lib/helpers/object';
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';

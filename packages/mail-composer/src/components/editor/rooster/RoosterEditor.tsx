@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 
 import { c } from 'ttag';
 
-import type { DropzoneContentProps } from '@proton/components/components/dropzone/DropzoneContent';
-import DropzoneContent from '@proton/components/components/dropzone/DropzoneContent';
+import type { DropzoneContentProps } from '@proton/atoms/Dropzone/DropzoneContent';
+import { DropzoneContent } from '@proton/atoms/Dropzone/DropzoneContent';
 import { getIframeSandboxAttributes } from '@proton/mail-message/helpers/composer';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 import clsx from '@proton/utils/clsx';

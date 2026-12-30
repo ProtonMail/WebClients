@@ -6,7 +6,7 @@ import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
 import clsx from '@proton/utils/clsx';
 

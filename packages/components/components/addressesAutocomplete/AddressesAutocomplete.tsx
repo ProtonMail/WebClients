@@ -1,6 +1,8 @@
 import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
+import { AutocompleteList } from '@proton/atoms/Autocomplete/AutocompleteList';
+import { useAutocomplete, useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
@@ -12,8 +14,6 @@ import type { ContactEmail, ContactGroup } from '@proton/shared/lib/interfaces/c
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { handleRecipientInputChange, inputToRecipient } from '@proton/shared/lib/mail/recipient';
 
-import AutocompleteList from '../autocomplete/AutocompleteList';
-import { useAutocomplete, useAutocompleteFilter } from '../autocomplete/useAutocomplete';
 import AddressesAutocompleteOption from './AddressesAutocompleteOption';
 import type { AddressesAutocompleteItem, GroupsWithContactsMap } from './helper';
 import {

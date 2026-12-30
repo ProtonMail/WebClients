@@ -1,9 +1,9 @@
 import type { ComponentPropsWithoutRef, DragEvent as ReactDragEvent, JSX, ReactNode } from 'react';
 import { cloneElement } from 'react';
 
-import useDragOver from '../../hooks/useDragOver';
-import DropzoneContent from './DropzoneContent';
+import { DropzoneContent } from './DropzoneContent';
 import { isDragFile } from './helpers';
+import { useDragOver } from './useDragOver';
 
 import './Dropzone.scss';
 
@@ -63,7 +63,7 @@ export interface DropzoneProps extends Omit<ComponentPropsWithoutRef<'div'>, 'on
     contentSubText?: string;
 }
 
-const Dropzone = ({
+export const Dropzone = ({
     className,
     children,
     customContent,
@@ -140,5 +140,3 @@ const Dropzone = ({
         ),
     });
 };
-
-export default Dropzone;

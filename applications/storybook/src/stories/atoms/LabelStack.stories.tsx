@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 
 const labelList = [
     { color: '#8080FF', title: 'electron' },
@@ -30,7 +30,7 @@ const labelListWithHandlers = labelList.map((label) => ({
 }));
 
 const meta: Meta<typeof LabelStack> = {
-    title: 'Components/Label Stack',
+    title: 'Atoms/LabelStack',
     args: {
         labels: labelList,
     },

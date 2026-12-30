@@ -1,10 +1,10 @@
 import { useCallback, useRef } from 'react';
 
+import { AutocompleteList } from '@proton/atoms/Autocomplete/AutocompleteList';
+import { useAutocomplete, useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import { Input, type InputProps } from '@proton/atoms/Input/Input';
 import { Marks } from '@proton/atoms/Marks/Marks';
 import { Option } from '@proton/atoms/Option/Option';
-import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
-import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 
 interface AutoCompleteItem {
     label: string;

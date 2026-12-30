@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import type { ButtonLikeOwnProps } from '@proton/atoms/Button/ButtonLike';
+import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
-import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import { IcFileLines } from '@proton/icons/icons/IcFileLines';
 import { isIos } from '@proton/shared/lib/helpers/browser';
 import clsx from '@proton/utils/clsx';

@@ -1,12 +1,12 @@
 import type { ReactNode, RefObject } from 'react';
 import { useRef } from 'react';
 
-import { Input, type InputProps } from '@proton/atoms/Input/Input';
-import { Marks } from '@proton/atoms/Marks/Marks';
-import { Option } from '@proton/atoms/Option/Option';
 import type { MatchChunk } from '@proton/shared/lib/helpers/regex';
 
-import AutocompleteList from './AutocompleteList';
+import { Input, type InputProps } from '../Input/Input';
+import { Marks } from '../Marks/Marks';
+import { Option } from '../Option/Option';
+import { AutocompleteList } from './AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from './useAutocomplete';
 
 export interface Props<T> extends Omit<InputProps, 'value' | 'onChange' | 'onSelect'> {
@@ -55,7 +55,7 @@ export interface Props<T> extends Omit<InputProps, 'value' | 'onChange' | 'onSel
     dropdownClassName?: string;
 }
 
-const Autocomplete = <T,>({
+export const Autocomplete = <T,>({
     id,
     value,
     onChange,
@@ -140,5 +140,3 @@ const Autocomplete = <T,>({
         </>
     );
 };
-
-export default Autocomplete;

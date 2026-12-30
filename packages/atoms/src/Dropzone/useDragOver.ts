@@ -23,7 +23,7 @@ type DragOverReturn = [
  * Takes an optional filter function to accept only specific drag content
  * Returns the flag and the handlers to pass to the element you want to drag on
  */
-const useDragOver = (
+export const useDragOver = (
     dragFilter: (event: DragEvent) => boolean = () => true,
     dropEffect: 'none' | 'copy' | 'link' | 'move' = 'move',
     { onDragOver, onDragEnter, onDragLeave, onDrop }: Options = {}
@@ -69,5 +69,3 @@ const useDragOver = (
         { onDragEnter: handleDragEnter, onDragLeave: handleDragLeave, onDragOver: handleDragOver, onDrop: handleDrop },
     ];
 };
-
-export default useDragOver;

@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { FileNameDisplay } from '@proton/atoms/FileNameDisplay/FileNameDisplay';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ProgressRing } from '@proton/charts/ProgressRing';
-import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';

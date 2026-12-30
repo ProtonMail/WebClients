@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Href } from '@proton/atoms/Href/Href';
 import { ModalContent } from '@proton/atoms/Modal/ModalContent';
 import { ModalFooter } from '@proton/atoms/Modal/ModalFooter';
 import { ModalHeader } from '@proton/atoms/Modal/ModalHeader';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
-import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';

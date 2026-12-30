@@ -7,9 +7,9 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
 import { FileInput } from '@proton/atoms/FileInput/FileInput';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import { IcArrowWithinSquare } from '@proton/icons/icons/IcArrowWithinSquare';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { isIos } from '@proton/shared/lib/helpers/browser';

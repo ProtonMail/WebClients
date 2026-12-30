@@ -4,10 +4,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+import { Dropzone } from '@proton/atoms/Dropzone/Dropzone';
+import type { DropzoneShape, DropzoneSize } from '@proton/atoms/Dropzone/Dropzone';
 import { InputField } from '@proton/atoms/InputField/InputField';
 import { RadioGroup } from '@proton/atoms/RadioGroup/RadioGroup';
-import Dropzone from '@proton/components/components/dropzone/Dropzone';
-import type { DropzoneShape, DropzoneSize } from '@proton/components/components/dropzone/Dropzone';
 
 const sizes: DropzoneSize[] = ['small', 'medium', 'large'];
 const shapes: DropzoneShape[] = ['norm', 'transparent', 'flashy', 'invisible'];
@@ -36,7 +36,7 @@ const DropzoneChildren = ({ uploadedFiles }: { uploadedFiles: string[] }) => (
 );
 
 const meta: Meta<typeof Dropzone> = {
-    title: 'Components/Dropzone',
+    title: 'Atoms/Dropzone',
     component: Dropzone,
     parameters: {
         docs: {

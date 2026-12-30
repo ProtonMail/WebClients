@@ -1,4 +1,4 @@
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 
 import type { MailImportPayloadError } from '../../../../interface';

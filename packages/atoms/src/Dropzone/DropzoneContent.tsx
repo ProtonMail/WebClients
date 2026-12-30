@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
-import dragAndDrop from '@proton/styles/assets/img/illustrations/drag-and-drop-img.svg';
 import clsx from '@proton/utils/clsx';
 
 import type { DropzoneProps } from './Dropzone';
+import dragAndDrop from './drag-and-drop-img.svg';
 
 export interface DropzoneContentProps extends Pick<
     DropzoneProps,
@@ -13,7 +13,7 @@ export interface DropzoneContentProps extends Pick<
     embedded?: boolean;
 }
 
-const DropzoneContent = ({
+export const DropzoneContent = ({
     border,
     className,
     customContent,
@@ -91,5 +91,3 @@ const DropzoneContent = ({
         </div>
     );
 };
-
-export default DropzoneContent;

@@ -1,6 +1,6 @@
 import { c, msgid } from 'ttag';
 
-import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
+import { FileNameDisplay } from '@proton/atoms/FileNameDisplay/FileNameDisplay';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { getAttachmentCounts } from '@proton/mail-message/helpers/message/messages';

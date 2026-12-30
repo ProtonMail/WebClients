@@ -54,6 +54,9 @@ import { normalize } from './normalize';
 import type { Peer } from './peer';
 import useCertificates from './useCertificates';
 
+// The revoke button reuses the label delete button styles
+import '@proton/atoms/LabelStack/LabelStack.scss';
+
 // From https://github.com/paulmillr/noble-ed25519/blob/d87d6e953304c9d4dbfb275e8e67a0c975d3262b/index.js
 const bytesToNumberLE = (uint8a: Uint8Array<ArrayBuffer>) => {
     let value = BigInt(0);

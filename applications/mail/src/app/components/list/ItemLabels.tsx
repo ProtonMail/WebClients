@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useHistory } from 'react-router-dom';
 
-import LabelStack from '@proton/components/components/labelStack/LabelStack';
+import { LabelStack } from '@proton/atoms/LabelStack/LabelStack';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 import clsx from '@proton/utils/clsx';
 

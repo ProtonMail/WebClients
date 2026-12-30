@@ -6,12 +6,12 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { type WasmNetwork, WasmPaymentLink } from '@proton/andromeda';
+import { useAutocompleteFilter } from '@proton/atoms/Autocomplete/useAutocomplete';
 import type { AddressesAutocompleteItem } from '@proton/components/components/addressesAutocomplete/helper';
 import {
     getContactsAutocompleteItems,
     getRecipientFromAutocompleteItem,
 } from '@proton/components/components/addressesAutocomplete/helper';
-import { useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { canonicalizeEmail, canonicalizeEmailByGuess, validateEmailAddress } from '@proton/shared/lib/helpers/email';
 import type { Address, Recipient } from '@proton/shared/lib/interfaces/Address';
