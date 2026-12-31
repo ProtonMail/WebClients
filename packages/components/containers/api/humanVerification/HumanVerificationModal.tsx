@@ -86,7 +86,8 @@ const HumanVerificationModal = <T extends { humanVerificationResult?: HumanVerif
                 return;
             }
 
-            if (code === API_CUSTOM_ERROR_CODES.TOKEN_INVALID) {
+            // Code methods report a wrong or expired code themselves; a CAPTCHA closes the modal, so it needs the notification
+            if (tokenType === 'captcha' && code === API_CUSTOM_ERROR_CODES.TOKEN_INVALID) {
                 createNotification({ text: c('Error').t`Invalid verification code`, type: 'error' });
             }
 

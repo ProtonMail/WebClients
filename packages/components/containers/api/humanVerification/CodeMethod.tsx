@@ -108,6 +108,18 @@ const CodeMethod = ({
                 >
                     {c('Action').t`Request new code`}
                 </Button>
+                {/* A wrong code doesn't invalidate the sent one, so a typo needs no new code */}
+                <Button
+                    fullWidth
+                    className="mt-2"
+                    size="large"
+                    color="weak"
+                    type="button"
+                    disabled={loadingResend}
+                    onClick={() => onChangeStep(HumanVerificationSteps.VERIFY_CODE)}
+                >
+                    {c('Action').t`Try again`}
+                </Button>
                 <Button
                     fullWidth
                     className="mt-2"

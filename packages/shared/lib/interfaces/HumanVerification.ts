@@ -48,6 +48,8 @@ export interface VerificationTokenResult {
 interface OwnershipMethodCache {
     promise: Promise<VerificationDataResult>;
     result: OwnershipVerificationModel;
+    // Wrong guesses since the last code was sent
+    wrongCodes: number;
 }
 
 export interface OwnershipCache {
