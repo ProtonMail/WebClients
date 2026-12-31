@@ -13,6 +13,7 @@ import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { useIsTouchDevice } from '../../hooks/useIsTouchDevice';
 import { useConversationAttention } from '../../providers/ConversationAttentionProvider';
 import type { Conversation, ConversationId } from '../../types';
+import { getConversationDisplayTitle } from '../../util/conversationTitle';
 import { ConversationExpirationIndicator } from './ConversationExpirationIndicator';
 import { ConversationSidebarActions } from './ConversationSidebarActions';
 
@@ -25,7 +26,7 @@ export interface ConversationListItemProps {
 
 export const ConversationListItem = memo(
     ({ conversation, isSelected, showDropdown, onItemClick }: ConversationListItemProps) => {
-        const label = conversation.title.trim() || c('collider_2025:Button').t`Untitled chat`;
+        const label = getConversationDisplayTitle(conversation.title);
         const { isSmallScreen } = useIsLumoSmallScreen();
         const isTouchDevice = useIsTouchDevice();
         const isGenerating = useIsConversationGenerating(conversation.id);

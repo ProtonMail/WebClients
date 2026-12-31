@@ -49,6 +49,13 @@ beforeEach(() => {
 });
 
 describe('ConversationExportModal', () => {
+    it('shows the chat label when exporting an untitled conversation', () => {
+        render(
+            <ConversationExportModal open conversation={{ ...testBaseConversation, title: '' }} onClose={vi.fn()} />
+        );
+        expect(screen.getByText('Choose a format to export "New chat":')).toBeInTheDocument();
+    });
+
     it('exports the prepared conversation in the selected format and closes on success', async () => {
         const onClose = vi.fn();
         vi.mocked(prepareConversationExport).mockReturnValue(async () => snapshot);

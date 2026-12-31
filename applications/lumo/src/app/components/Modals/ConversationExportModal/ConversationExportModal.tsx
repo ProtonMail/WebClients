@@ -21,6 +21,7 @@ import {
 import { useLumoDispatch } from '../../../redux/hooks';
 import { LocalExportAvailableError, prepareConversationExport } from '../../../redux/sagas/conversationSnapshot';
 import type { Conversation, SpaceId } from '../../../types';
+import { getConversationDisplayTitle } from '../../../util/conversationTitle';
 import { triggerFileDownload } from '../../../util/triggerFileDownload';
 import type { Format } from './exportConversation';
 import { exportConversation, sanitizeTitle } from './exportConversation';
@@ -47,8 +48,10 @@ type ConversationExportModalProps = ModalProps &
           }
     );
 
-function getExportScopeCopy(conversation?: Conversation, project?: ConversationExportModalProps['project']) {
-    if (conversation) {
+function getExportScopeCopy(conversationTitle?: string, project?: ConversationExportModalProps['project']) {
+    if (conversationTitle !== undefined) {
+        // Keep the existing translation key, including its conversation.title interpolation.
+        const conversation = { title: getConversationDisplayTitle(conversationTitle) };
         return {
             // translator: Title for a modal that lets the user export a conversation in different formats.
             title: c('collider_2025:Title').t`Export conversation`,
@@ -190,7 +193,7 @@ export const ConversationExportModal = ({
     const dispatch = useLumoDispatch();
     const isGuest = useIsGuest();
     const { createNotification } = useNotifications();
-    const copy = getExportScopeCopy(conversation, project);
+    const copy = getExportScopeCopy(conversation?.title, project);
 
     // Unmounting can bypass close(), for example when the chat row disappears during a fetch.
     useEffect(() => {

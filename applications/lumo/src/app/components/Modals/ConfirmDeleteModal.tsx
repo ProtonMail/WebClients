@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import type { ModalStateProps } from '@proton/atoms/Modal/useModalState';
 import { Prompt } from '@proton/atoms/Prompt/Prompt';
 
+import { getConversationDisplayTitle } from '../../util/conversationTitle';
 import { LumoIcon } from '../LumoIcon/LumoIcon';
 
 interface Props extends ModalStateProps {
@@ -52,7 +53,7 @@ const ConfirmDeleteModal = ({
     } else if (conversationTitle !== undefined) {
         const conversationName = (
             <strong key="conversation-name" className="text-break">
-                <bdi>{conversationTitle.trim() || c('collider_2025:Button').t`Untitled chat`}</bdi>
+                <bdi>{getConversationDisplayTitle(conversationTitle)}</bdi>
             </strong>
         );
         // translator: ${conversationName} is the title of the chat being deleted.

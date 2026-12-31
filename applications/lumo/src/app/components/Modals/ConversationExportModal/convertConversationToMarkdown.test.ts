@@ -4,6 +4,12 @@ import { convertConversationToMarkdown } from './convertConversationToMarkdown';
 import { makeMessage, testBaseConversation, toMessageMap } from './exportConversation.fixtures';
 
 describe('convertConversationToMarkdown', () => {
+    it('uses a display heading in Markdown and preserves the empty title in JSON', () => {
+        const conversation = { ...testBaseConversation, title: '' };
+        expect(convertConversationToMarkdown(conversation, {})).toBe('New chat\n========');
+        expect(JSON.parse(convertConversationToJson(conversation, {})).title).toBe('');
+    });
+
     it('renders a sample conversation as markdown', () => {
         const messages = toMessageMap([
             makeMessage({ id: 'msg-1', createdAt: '2026-01-01T00:00:10.000Z', role: Role.User, content: 'Hi there' }),

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
-import { c } from 'ttag';
-
 import { getScrollParent } from '@proton/shared/lib/helpers/dom';
 
 import { useLumoDispatch } from '../redux/hooks';
@@ -43,7 +41,7 @@ export const useConversationRename = (conversation: Conversation) => {
     }, [conversation.title]);
 
     const commitRename = useCallback(() => {
-        const nextTitle = draftTitle.trim() || c('collider_2025:Button').t`Untitled chat`;
+        const nextTitle = draftTitle.trim() || conversation.title;
 
         if (nextTitle !== conversation.title) {
             dispatch(

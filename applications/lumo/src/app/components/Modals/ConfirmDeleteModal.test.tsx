@@ -13,7 +13,7 @@ it('shows the full title and permanent deletion warning for one chat', () => {
 
 it('uses the sidebar label for an untitled chat', () => {
     render(<ConfirmDeleteModal {...props} conversationTitle="   " />);
-    expect(screen.getByText('Untitled chat')).toBeTruthy();
+    expect(screen.getByText('New chat')).toBeTruthy();
 });
 
 it('uses the selection count for multiple chats', () => {

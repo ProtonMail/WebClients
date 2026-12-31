@@ -93,7 +93,6 @@ import type {
 import { ConversationStatus, Role, SpaceType, getAttachmentPriv, getAttachmentPub } from '../../types';
 import type { GenerationResponseMessage } from '../../types-api';
 import { findReusableSpaceAttachments } from '../../util/attachmentHelpers';
-import { getDefaultNewConversationTitle } from '../../util/conversationTitle';
 import { parseFileReferences } from '../../util/fileReferences';
 import {
     referencedFileNamesWithContent,
@@ -1682,7 +1681,7 @@ export function initializeNewSpaceAndConversation(createdAt: string, isGhostMode
             addConversation({
                 id: conversationId,
                 spaceId,
-                title: getDefaultNewConversationTitle(),
+                title: '',
                 createdAt,
                 updatedAt: createdAt,
                 status: ConversationStatus.GENERATING,

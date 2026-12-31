@@ -13,6 +13,7 @@ import { useConversationRename } from '../../../hooks/useConversationRename';
 import { ConversationExpirationIndicator } from '../../../layouts/sidepanel/ConversationExpirationIndicator';
 import { ConversationSidebarActions } from '../../../layouts/sidepanel/ConversationSidebarActions';
 import type { Conversation, ConversationId } from '../../../types';
+import { getConversationDisplayTitle } from '../../../util/conversationTitle';
 import { formatChatRelativeDate } from '../formatChatRelativeDate';
 import type { AllChatsRowData } from '../selectAllChatsRowData';
 
@@ -86,7 +87,7 @@ export const ConversationRow = memo(
             handleRenameKeyDown,
         } = useConversationRename(conversation);
 
-        const label = conversation.title.trim() || c('collider_2025:Button').t`Untitled chat`;
+        const label = getConversationDisplayTitle(conversation.title);
         const timestamp = formatChatRelativeDate(conversation.updatedAt);
         const { isProject, projectIcon, projectName } = rowData;
         const projectTag =

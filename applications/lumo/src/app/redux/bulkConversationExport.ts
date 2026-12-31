@@ -10,6 +10,7 @@ import {
 } from '../components/Modals/ConversationExportModal/exportConversation';
 import type { ConversationId, SpaceId } from '../types';
 import { SpaceType } from '../types';
+import { getConversationDisplayTitle } from '../util/conversationTitle';
 import { getIsMobileDevice } from '../util/device';
 import { isNativeMobileApp } from '../util/userAgent';
 import { prepareConversationExport } from './sagas/conversationSnapshot';
@@ -112,7 +113,7 @@ export const prepareBulkConversationExport =
         async function* entries(): AsyncGenerator<ZipEntry> {
             const total = conversations.length;
             onProgress?.({ completed: 0, total });
-            for (const [index, { id, title, spaceId: parentId }] of conversations.entries()) {
+            for (const [index, { id, title: conversationTitle, spaceId: parentId }] of conversations.entries()) {
                 signal.throwIfAborted();
                 let snapshot: Awaited<ReturnType<typeof load>> | undefined;
                 let incomplete = false;
@@ -151,6 +152,7 @@ export const prepareBulkConversationExport =
                         );
                     }
                 } else if (incomplete) {
+                    const title = getConversationDisplayTitle(conversationTitle);
                     // translator: Line in the export log file. ${title} is the title of a chat that is missing from the archive.
                     issues.push(c('collider_2025:Info').t`"${title}": this chat could not be exported.`);
                 }

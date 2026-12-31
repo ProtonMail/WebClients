@@ -4,8 +4,12 @@ import { type Conversation, ConversationStatus } from '../types';
 
 const ENGLISH_NEW_CHAT = 'New chat';
 
-export function getDefaultNewConversationTitle(): string {
+function getDefaultNewConversationTitle(): string {
     return c('collider_2025: Placeholder').t`New chat`;
+}
+
+export function getConversationDisplayTitle(title: string): string {
+    return title.trim() || getDefaultNewConversationTitle();
 }
 
 export function isPlaceholderConversationTitle(title: string): boolean {
