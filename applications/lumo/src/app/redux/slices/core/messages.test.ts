@@ -4,6 +4,7 @@ import type { LumoStreamUsage } from '../../../types-api';
 import type { LumoState } from '../../store';
 import messagesReducer, {
     type MessageMap,
+    addMessages,
     appendChunk,
     appendReasoning,
     recordMessageUsage,
@@ -20,6 +21,19 @@ const assistantMessage = (overrides: Partial<Message> = {}): Message => ({
     status: 'succeeded',
     content: 'answer',
     ...overrides,
+});
+
+describe('addMessages reducer', () => {
+    it('adds every message in one update and replaces ones already in the map', () => {
+        const state = messagesReducer(
+            { m1: assistantMessage({ content: 'old' }) },
+            addMessages([assistantMessage({ content: 'new' }), assistantMessage({ id: 'm2', content: 'second' })])
+        );
+
+        expect(Object.keys(state)).toEqual(['m1', 'm2']);
+        expect(state.m1.content).toBe('new');
+        expect(state.m2.content).toBe('second');
+    });
 });
 
 describe('streaming text and reasoning', () => {

@@ -66,7 +66,7 @@ import {
 import { addMasterKey } from '../slices/core/credentials';
 import { addIdMapEntry, deleteAllIdMaps } from '../slices/core/idmap';
 import {
-    addMessage,
+    addMessages,
     deleteAllMessages,
     deleteMessage,
     locallyRefreshMessageFromRemoteRequest,
@@ -321,10 +321,15 @@ function* loadReduxFromIdb(): SagaIterator {
         }
     }
 
+    // One store update for all messages: adding them one by one re-rendered every subscriber per message
+    // and copied the whole message map each time, so startup slowed down faster than the history grew.
+    const loadedMessages: Message[] = [];
     for (const serializedMessage of messages) {
         try {
             const { id, conversationId, deleted } = serializedMessage;
-            if (deleted) continue;
+            if (deleted) {
+                continue;
+            }
             const spaceDek = spaceDekMapByConversation[conversationId];
             if (!spaceDek) {
                 throw new Error(
@@ -332,10 +337,13 @@ function* loadReduxFromIdb(): SagaIterator {
                 );
             }
             const message: Message = yield call(deserializeMessageSaga, serializedMessage, spaceDek);
-            yield put(addMessage(message));
+            loadedMessages.push(message);
         } catch (e) {
             console.warn('Error while loading Redux state from IndexedDB:', e);
         }
+    }
+    if (loadedMessages.length > 0) {
+        yield put(addMessages(loadedMessages));
     }
 
     // Attachments hold file bytes, so they are read one at a time to keep a single payload in memory.
