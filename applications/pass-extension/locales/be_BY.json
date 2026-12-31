@@ -2036,7 +2036,7 @@
         "${ PASS_APP_NAME } хоча разблакіраваць пашырэнне для браўзера"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
-        "${ PASS_APP_NAME } заўсёды будзе даступны."
+        "${ PASS_APP_NAME } заўсёды будзе даступны"
       ],
       "${ PASS_APP_NAME } will display the item favicon via ${ BRAND_NAME } anonymized image proxy.": [
         "${ PASS_APP_NAME } будзе паказваць піктаграму вэб-сайта элемента праз проксі ананімных відарысаў ${ BRAND_NAME }."
@@ -2045,7 +2045,7 @@
         "${ PASS_APP_NAME } будзе адпавядаць сістэмнай тэме."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
-        "${ PASS_APP_NAME } згенеруе адрас перасылкі (таксама вядомы пад назвай зваротны псеўданім), які вы зможаце скапіяваць у буфер абмену."
+        "${ PASS_APP_NAME } згенерыруе адрас перасылкі (таксама вядомы пад назвай зваротны псеўданім), які вы зможаце скапіяваць у буфер абмену."
       ],
       "${ PASS_APP_NAME } will only import logins, notes, credit cards and identities.": [
         "${ PASS_APP_NAME } імпартуе толькі запісы ўваходу, нататкі, крэдытныя карткі і ідэнтычнасці."
@@ -2077,8 +2077,8 @@
       "${ payload.count } invite successfully sent": [
         "${ payload.count } запрашэнне паспяхова адпраўлена.",
         "${ payload.count } запрашэнні паспяхова адпраўлены.",
-        "${ payload.count } запрашэнняў паспяхова адпраўлена.",
-        "${ payload.count } запрашэння паспяхова адпраўлена."
+        "${ payload.count } запрашэнняў паспяхова адпраўлены.",
+        "${ payload.count } запрашэнняў паспяхова адпраўлены."
       ],
       "${ PROTON_SENTINEL_NAME } successfully disabled": [
         "${ PROTON_SENTINEL_NAME } паспяхова адключаны"
@@ -4560,10 +4560,10 @@
         "Прыярытэт:"
       ],
       "Private key": [
-        "Прыватны ключ"
+        "Закрыты ключ"
       ],
       "Private Key": [
-        "Прыватны ключ"
+        "Закрыты ключ"
       ],
       "Product": [
         "Прадукт"
@@ -4584,7 +4584,7 @@
         "публічны дамен"
       ],
       "Public key": [
-        "Публічны ключ"
+        "Адкрыты ключ"
       ],
       "Rate us": [
         "Ацаніць нас"
@@ -5203,10 +5203,10 @@
         "Дадаць пароль"
       ],
       "Add private key": [
-        "Дадаць прыватны ключ"
+        "Дадаць закрыты ключ"
       ],
       "Add public key": [
-        "Дадаць публічны ключ"
+        "Дадаць адкрыты ключ"
       ],
       "Add SSID": [
         "Дадаць SSID"
@@ -5381,29 +5381,6 @@
       ],
       "Yes, it was me": [
         "Так, гэта я"
-      ]
-    },
-    "sso: auth device state": {
-      "Active": [
-        "Актыўна"
-      ],
-      "Inactive": [
-        "Неактыўна"
-      ],
-      "Pending activation": [
-        "Чаканне актывацыі"
-      ],
-      "Pending admin activation": [
-        "Чаканне актывацыі адміністратарам"
-      ],
-      "Rejected": [
-        "Адхілена"
-      ],
-      "Signed out": [
-        "Сеанс завершаны"
-      ],
-      "Unknown": [
-        "Невядома"
       ]
     },
     "Status": {
