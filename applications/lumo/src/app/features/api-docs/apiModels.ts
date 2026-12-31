@@ -73,16 +73,3 @@ export const parseApiModelsResponse = (value: unknown): ApiModel[] => {
             capabilities,
         }));
 };
-
-export const fetchApiModels = async (apiBaseUrl: string, signal?: AbortSignal): Promise<ApiModel[]> => {
-    const response = await fetch(`${apiBaseUrl}/models`, {
-        headers: { Accept: 'application/json' },
-        signal,
-    });
-
-    if (!response.ok) {
-        throw new Error(`Models request failed with status ${response.status}`);
-    }
-
-    return parseApiModelsResponse(await response.json());
-};

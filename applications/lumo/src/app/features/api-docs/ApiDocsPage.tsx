@@ -6,6 +6,7 @@ import { c } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useMember } from '@proton/account/member/hook';
+import { useApi } from '@proton/app-context/useApi';
 import { Tabs } from '@proton/atoms/Tabs/Tabs';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -15,7 +16,6 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import { useNativeComposerVisibilityApi } from '../../components/Composer/hooks/useNativeComposerVisibilityApi';
 import { SignInButton } from '../../components/Guest/SignInLink';
-import config from '../../config';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
@@ -36,7 +36,7 @@ import { ApiDocsLumoCodeSection } from './ApiDocsLumoCodeSection';
 import { ApiDocsOverview } from './ApiDocsOverview';
 import { ApiModelsCatalogSection } from './ApiModelsCatalogSection';
 import { markApiDocsVisited } from './apiDocsVisit';
-import { type ApiModel, fetchApiModels } from './apiModels';
+import { type ApiModel, parseApiModelsResponse } from './apiModels';
 import {
     type ApiDocEndpointGroup,
     type ChatExampleVariant,
@@ -148,9 +148,6 @@ type ApiModelsState =
     | { status: 'success'; models: ApiModel[] }
     | { status: 'error'; models: ApiModel[] };
 
-// Same origin until CSP allows the public API host.
-const API_DOCS_MODELS_BASE_URL = `${config.API_URL}/ai/v1`;
-
 const ApiAccessDeniedNotice = () => (
     <div className="flex flex-column flex-nowrap items-start gap-2 p-6 border radius-12 lumo-bg-control-fill">
         <strong>{c('collider_2025: Title').t`API access is not enabled`}</strong>
@@ -241,6 +238,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
     const [chatExample, setChatExample] = useState<ChatExampleVariant>('basic');
     const [codeLang, setCodeLang] = useState<CodeLang>('curl');
     const bodyRef = useRef<HTMLDivElement>(null);
+    const api = useApi();
     const [apiModelsState, setApiModelsState] = useState<ApiModelsState>({ status: 'loading', models: [] });
     const [apiModelsReload, setApiModelsReload] = useState(0);
 
@@ -248,7 +246,14 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
         const abortController = new AbortController();
         setApiModelsState((current) => ({ status: 'loading', models: current.models }));
 
-        void fetchApiModels(API_DOCS_MODELS_BASE_URL, abortController.signal)
+        void api<unknown>({
+            url: 'lumo/v1/docs/models',
+            method: 'get',
+            params: { tier: 'paid' },
+            signal: abortController.signal,
+            silence: true,
+        })
+            .then(parseApiModelsResponse)
             .then((models) => setApiModelsState({ status: 'success', models }))
             .catch((error: unknown) => {
                 if (error instanceof DOMException && error.name === 'AbortError') {
@@ -258,7 +263,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
             });
 
         return () => abortController.abort();
-    }, [apiModelsReload]);
+    }, [api, apiModelsReload]);
 
     const flatEndpoints = useMemo(() => spec.endpointGroups.flatMap((g) => g.endpoints), [spec.endpointGroups]);
 
