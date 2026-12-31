@@ -47,10 +47,12 @@ function harness({
     source = true,
     executor = true,
     runs = [pendingRun],
+    supportsSkip = true,
 }: {
     source?: boolean;
     executor?: boolean;
     runs?: ScheduleRun[];
+    supportsSkip?: boolean;
 } = {}) {
     const records = new Map(runs.map((run) => [run.runId, { ...run }]));
     const listeners = new Set<(event: ScheduleWorkAvailable) => void>();
@@ -58,6 +60,7 @@ function harness({
     let current = true;
     let connections = 0;
     const bridge: Mocked<DesktopSchedulesApi> = {
+        supportsSkip,
         connect: mockMethod<DesktopSchedulesApi['connect']>(async () => ({
             connectionId: `connection-${++connections}`,
             protocolVersion: 1 as const,
@@ -153,6 +156,34 @@ it('syncs before acknowledging work and awaits durable acceptance and running st
     ]);
     expect(h.runExecutor.execute).toHaveBeenCalledTimes(1);
     expect(h.service.getSnapshot()).toMatchObject({ status: 'ready', pendingRuns: [], unsettledRuns: [] });
+});
+
+it('sends skip to current desktops without cancelling work queued under a previous policy', async () => {
+    const h = harness({ runs: [{ ...pendingRun, late: true }] });
+    const skip = { ...definition, missedRunPolicy: 'skip' as const };
+    h.taskSource.list.mockResolvedValue([skip]);
+    await h.service.start();
+    expect(h.bridge.replaceSchedules.mock.calls[0][0].schedules).toEqual([skip]);
+    expect(h.runExecutor.execute).toHaveBeenCalledTimes(1);
+});
+
+it('older desktops coalesce missed runs and the client skips only late automatic work before claiming it', async () => {
+    const h = harness({
+        supportsSkip: false,
+        runs: [
+            { ...pendingRun, runId: 'late', late: true },
+            { ...pendingRun, runId: 'legacy-late', updatedAt: '2026-10-15T09:01:00.001Z' },
+            { ...pendingRun, runId: 'on-time', updatedAt: '2026-10-15T09:01:00Z' },
+            { ...pendingRun, runId: 'manual', manual: true },
+            { ...pendingRun, runId: 'queued', late: false, updatedAt: '2026-10-15T10:00:00Z' },
+        ],
+    });
+    h.taskSource.list.mockResolvedValue([{ ...definition, missedRunPolicy: 'skip' }]);
+    await h.service.start();
+    expect(h.bridge.replaceSchedules.mock.calls[0][0].schedules).toEqual([definition]);
+    expect(h.runExecutor.claim.mock.calls.map(([run]) => run.runId)).toEqual(['on-time', 'manual', 'queued']);
+    expect(h.records.get('late')?.status).toBe('skipped');
+    expect(h.records.get('legacy-late')?.status).toBe('skipped');
 });
 
 it('never replaces schedules with an empty list after a failed source fetch', async () => {

@@ -14,6 +14,7 @@ import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
 
 import type { CreateScheduleToolArguments } from '../../../../../features/client-tools/createScheduleTool/createScheduleTool';
 import { ConnectorList } from '../../../../../features/schedules/components/ConnectorList';
+import { MissedRunPolicyField } from '../../../../../features/schedules/components/MissedRunPolicyField';
 import { getScheduleCadenceLabel } from '../../../../../features/schedules/components/utils/cadence-label';
 import { isScheduleConnectorUsable } from '../../../../../features/schedules/components/utils/connectors';
 import { getScheduleDetailsValidationErrors } from '../../../../../features/schedules/components/utils/schedules';
@@ -155,6 +156,11 @@ export const CreateScheduleToolMessageReadyView = ({ draft }: { draft: CreateSch
                         {schedule.recurrenceRule.timezone !== ALWAYS_LOCAL_TIMEZONE_ID &&
                             ` (${schedule.recurrenceRule.timezone})`}
                     </div>
+
+                    <MissedRunPolicyField
+                        value={schedule.missedRunPolicy}
+                        onChange={(missedRunPolicy) => setSchedule((prev) => ({ ...prev, missedRunPolicy }))}
+                    />
 
                     <div className="flex flex-nowrap items-center gap-4 px-4 py-3 border radius-16">
                         <div className="flex flex-column flex-1 gap-0.5 min-w-0">

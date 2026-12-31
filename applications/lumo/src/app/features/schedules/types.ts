@@ -1,3 +1,5 @@
+import type { MissedRunPolicy } from '@proton/lumo-api-client/core/desktop-schedules';
+
 import type { IconName } from '../../components/LumoIcon/LumoIcon';
 import type { RecurrenceRule } from '../../components/RecurrenceRuleFieldset/types';
 
@@ -21,6 +23,8 @@ export interface ScheduleDetails {
     instructions: string;
     /** Schedule timing: once or repeating, wall-clock hour/minute, timezone, plus weekday or month-day picks. */
     recurrenceRule: RecurrenceRule;
+    /** Editor choice stored on the schedule definition. Omit to preserve it on unrelated edits. */
+    missedRunPolicy?: MissedRunPolicy;
     /** Allowlisted connectors that can be used during a run. */
     connectors: ScheduleConnector[];
     /** Skill IDs, or bundle-ID/sub-skill-path references. Display data and instructions come from the skills store. */

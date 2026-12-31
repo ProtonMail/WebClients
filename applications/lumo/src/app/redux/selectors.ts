@@ -3,6 +3,7 @@ import type { Selector } from 'react-redux';
 import { createSelector } from '@reduxjs/toolkit';
 import { differenceInCalendarDays, startOfDay } from 'date-fns';
 
+import { getScheduleDetails } from '../features/schedules/missedRunPolicy';
 import type { ScheduleDetails } from '../features/schedules/types';
 import type { ConversationDateGroupKey } from '../layouts/sidepanel/helpers';
 import { getConversationDateGroupKey } from '../layouts/sidepanel/helpers';
@@ -300,7 +301,7 @@ export const selectSchedules = createSelector([selectSpaceMap], (spaces): Schedu
         Object.values(spaces)
             .filter((space) => space.spaceType === SpaceType.Schedule)
             .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-            .map((space) => [space.id, space.schedule])
+            .map((space) => [space.id, getScheduleDetails(space)])
     )
 );
 

@@ -1,16 +1,18 @@
-/** Mirrors lumo-desktop/webview/schedule-types.ts, protocol v1. */
+/** Mirrors lumo-desktop/webview/types/schedules.ts, protocol v1. */
 export type ScheduleTiming =
     | { kind: 'once'; at: string }
     | { kind: 'daily'; time: string; timezone: string }
     | { kind: 'weekly'; days: number[]; time: string; timezone: string }
     | { kind: 'monthly'; days: number[]; time: string; timezone: string };
 
+export type MissedRunPolicy = 'skip' | 'run_once';
+
 export type ScheduleDefinition = {
     id: string;
     timingRevision: number;
     enabled: boolean;
     timing: ScheduleTiming;
-    missedRunPolicy: 'catch_up' | 'run_once';
+    missedRunPolicy: MissedRunPolicy;
 };
 
 export type ScheduleRunStatus = 'pending' | 'accepted' | 'running' | 'succeeded' | 'failed' | 'interrupted' | 'skipped';
@@ -32,6 +34,8 @@ export type ScheduleConnection = { connectionId: string; protocolVersion: 1 };
 export type ScheduleWorkAvailable = { connectionId: string };
 
 export interface DesktopSchedulesApi {
+    /** Older v1 desktops reject an entire snapshot containing the 'skip' policy. */
+    readonly supportsSkip?: boolean;
     connect(input: { accountId: string; protocolVersion: 1 }): Promise<ScheduleConnection>;
     /** Complete snapshot for this device. A fetch failure must never become an empty snapshot. */
     replaceSchedules(input: { connectionId: string; schedules: ScheduleDefinition[] }): Promise<void>;

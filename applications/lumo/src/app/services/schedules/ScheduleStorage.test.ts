@@ -156,7 +156,7 @@ test('definitions use encrypted spaces and survive reopening without losing sche
     expect(cleanSpace(restored!)).toMatchObject({
         spaceType: SpaceType.Schedule,
         schedule: (({ id, ...values }) => values)(details),
-        scheduleDefinition: { id: details.id, timingRevision: 1 },
+        scheduleDefinition: { id: details.id, timingRevision: 1, missedRunPolicy: 'skip' },
     });
     h.store.dispatch(addSpace(cleanSpace(restored!)));
     const reopened = new SpaceScheduleSource(h.accountId, h.storage);
@@ -167,6 +167,43 @@ test('definitions use encrypted spaces and survive reopening without losing sche
     });
     h.source.dispose();
     reopened.dispose();
+});
+
+test('the editor and desktop share the saved policy without changing the timing revision or pending work', async () => {
+    const h = setup();
+    await h.save(details);
+    const [original] = await h.source.list(h.context);
+    expect(original.missedRunPolicy).toBe('skip');
+    await h.save({ ...details, missedRunPolicy: 'run_once' });
+    const restored = await h.storage.getSpace(details.id);
+    expect(restored).toMatchObject({ scheduleDefinition: { ...original, missedRunPolicy: 'run_once' } });
+    expect(restored).not.toHaveProperty('schedule.missedRunPolicy');
+    h.store.dispatch(addSpace(cleanSpace(restored!)));
+    expect(await h.source.list(h.context)).toEqual([{ ...original, missedRunPolicy: 'run_once' }]);
+    expect(h.source.getSnapshot().schedules[0].missedRunPolicy).toBe('run_once');
+    await h.save({ ...details, name: 'New name' });
+    expect((await h.source.list(h.context))[0].missedRunPolicy).toBe('run_once');
+    await h.save({ ...details, missedRunPolicy: 'skip' });
+    expect(await h.source.list(h.context)).toEqual([original]);
+    expect(await h.source.getTask(run, h.context)).toBeDefined();
+    h.source.dispose();
+});
+
+test('legacy catch-up definitions appear as run once and are normalized on save', async () => {
+    const h = setup();
+    await h.save(details);
+    const space = h.store.getState().spaces[details.id];
+    if (space.spaceType !== SpaceType.Schedule || !space.scheduleDefinition) throw new Error('Missing definition');
+    const legacy = JSON.parse(JSON.stringify(space));
+    legacy.scheduleDefinition.missedRunPolicy = 'catch_up';
+    h.store.dispatch(addSpace(legacy));
+    expect((await h.source.list(h.context))[0].missedRunPolicy).toBe('run_once');
+    expect(h.source.getSnapshot().schedules[0].missedRunPolicy).toBe('run_once');
+    await h.save(details);
+    expect(await h.storage.getSpace(details.id)).toMatchObject({
+        scheduleDefinition: { timingRevision: 1, missedRunPolicy: 'run_once' },
+    });
+    h.source.dispose();
 });
 
 test('read-only access survives encrypted persistence and is passed to run permissions', async () => {
@@ -219,7 +256,7 @@ test.each<ScheduleDetails['recurrenceRule']>([
     h.store.dispatch(addSpace(incomplete));
     expect(await h.source.list(h.context)).toEqual([]);
     expect(await h.source.getTask(run, h.context)).toBeUndefined();
-    expect(h.source.getSnapshot().schedules).toEqual([task]);
+    expect(h.source.getSnapshot().schedules).toEqual([{ ...task, missedRunPolicy: 'skip' }]);
     expect(h.store.getState().spaces[details.id]).toEqual(incomplete);
     // Only an explicit editor save creates execution metadata; reading never invents it.
     await h.save(task);
@@ -233,7 +270,7 @@ test('synced schedules supply timings and task content on either device', async 
     await h.save(details);
     const other = new SpaceScheduleSource(h.accountId, h.storage);
     expect(await other.list(h.context)).toHaveLength(1);
-    expect(other.getSnapshot().schedules).toEqual([details]);
+    expect(other.getSnapshot().schedules).toEqual([{ ...details, missedRunPolicy: 'skip' }]);
     expect(await other.getTask(run, h.context)).toMatchObject({ prompt: details.instructions });
     await h.save({ ...details, instructions: 'An edited prompt' });
     expect((await h.source.list(h.context))[0].timingRevision).toBe(1);

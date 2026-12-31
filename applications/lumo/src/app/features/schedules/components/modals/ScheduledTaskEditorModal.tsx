@@ -27,6 +27,7 @@ import { useDeviceSettings } from '../../../../providers/DeviceSettingsProvider'
 import type { SpaceId } from '../../../../types';
 import type { ScheduleDetails } from '../../types';
 import { ConnectorList } from '../ConnectorList';
+import { MissedRunPolicyField } from '../MissedRunPolicyField';
 import { SkillList } from '../SkillList';
 import type { ScheduleDetailsValidationField } from '../utils/schedules';
 import { getScheduleDetailsValidationErrors } from '../utils/schedules';
@@ -237,6 +238,11 @@ export const ScheduledTaskEditorModal = ({
                                 </span>
                             </p>
                         </section>
+
+                        <MissedRunPolicyField
+                            value={values.missedRunPolicy}
+                            onChange={(missedRunPolicy) => updateValues((prev) => ({ ...prev, missedRunPolicy }))}
+                        />
 
                         <SkillList
                             value={values.skillIdsOrSubSkillRefs ?? []}
