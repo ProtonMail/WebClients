@@ -1,5 +1,3 @@
-import { c } from 'ttag';
-
 import { formatRequestedModel, resolveChatModel } from '@proton/lumo-api-client/core/chat-completions';
 import { LumoApiClient } from '@proton/lumo-api-client/core/client';
 import {
@@ -120,7 +118,16 @@ export function sendMessageWithRedux(
 
         let accumulatedContent = recoveryRecord?.message.content ?? '';
         let accumulatedTitle = '';
-        let persistedTitle: string | undefined = undefined;
+        let persistedTitle: string | undefined;
+        const updateGeneratedTitle = ({ persist }: { persist: boolean }) => {
+            // A partial stream can contain only whitespace or an opening quote.
+            const title = postProcessTitle(accumulatedTitle.trim(), '');
+            if (title && conversationId && spaceId) {
+                dispatch(changeConversationTitle({ id: conversationId, spaceId, title, persist }));
+            }
+            return title;
+        };
+
         let sawToolActivity =
             recoveryRecord?.checkpoint.phase === 'completed' &&
             Boolean(recoveryRecord.message.toolCall || recoveryRecord.message.toolResult);
@@ -298,23 +305,12 @@ export function sendMessageWithRedux(
                             break;
 
                         case 'ingesting':
-                            // When we start ingesting the message and we have a title, persist it
-                            if (message.target !== 'message' && accumulatedTitle && conversationId && spaceId) {
-                                // translator: Default chat title when no usable title is available.
-                                const processedTitle = postProcessTitle(
-                                    accumulatedTitle,
-                                    c('collider_2025:Title').t`Untitled conversation`
-                                );
-                                dispatch(
-                                    changeConversationTitle({
-                                        id: conversationId,
-                                        spaceId,
-                                        title: processedTitle,
-                                        persist: true,
-                                    })
-                                );
-                                dispatch(pushConversationRequest({ id: conversationId }));
-                                persistedTitle = processedTitle;
+                            if (message.target !== 'message' && conversationId && spaceId) {
+                                const title = updateGeneratedTitle({ persist: true });
+                                if (title) {
+                                    dispatch(pushConversationRequest({ id: conversationId }));
+                                    persistedTitle = title;
+                                }
                             }
                             break;
 
@@ -339,20 +335,7 @@ export function sendMessageWithRedux(
                             switch (message.target) {
                                 case 'title':
                                     accumulatedTitle += message.content;
-                                    if (conversationId && spaceId) {
-                                        dispatch(
-                                            changeConversationTitle({
-                                                id: conversationId,
-                                                spaceId,
-                                                // translator: Default chat title when no usable title is available.
-                                                title: postProcessTitle(
-                                                    accumulatedTitle,
-                                                    c('collider_2025:Title').t`Untitled conversation`
-                                                ),
-                                                persist: false,
-                                            })
-                                        );
-                                    }
+                                    updateGeneratedTitle({ persist: false });
                                     break;
 
                                 case 'message':
@@ -586,22 +569,7 @@ export function sendMessageWithRedux(
                             assistantPushQueued = true;
                         }
 
-                        // Handle final title processing
-                        // translator: Default chat title when no usable title is available.
-                        const finalTitle = postProcessTitle(
-                            accumulatedTitle,
-                            c('collider_2025:Title').t`Untitled conversation`
-                        );
-                        if (accumulatedTitle) {
-                            dispatch(
-                                changeConversationTitle({
-                                    id: conversationId,
-                                    spaceId,
-                                    title: finalTitle,
-                                    persist: true,
-                                })
-                            );
-                        }
+                        const finalTitle = updateGeneratedTitle({ persist: true });
 
                         // Update conversation status to completed
                         dispatch(

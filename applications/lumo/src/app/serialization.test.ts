@@ -272,6 +272,38 @@ describe('serialization', () => {
         expect(deserialized).toEqual(mockConversation);
     });
 
+    describe('encrypted conversation titles', () => {
+        const conversation = {
+            id: 'ConversationId',
+            spaceId: mockSpace.id,
+            createdAt: 'conversationCreationDate',
+            updatedAt: 'conversationCreationDate',
+        };
+        const ad = '{"app":"lumo","id":"ConversationId","spaceId":"SpaceId","type":"conversation"}';
+
+        it('reads a native null title as untitled and keeps Web writes compatible', async () => {
+            const spaceDek = await getSpaceDek(mockSpace);
+            const encrypted = await encryptString('{"title":null,"agentId":"agent-1"}', spaceDek, ad);
+            const restored = await deserializeConversation({ ...conversation, encrypted }, spaceDek);
+            expect(restored).toEqual({ ...conversation, title: '', agentId: 'agent-1' });
+
+            const saved = await serializeConversation(restored!, spaceDek);
+            expect(JSON.parse(await decryptString(saved.encrypted, spaceDek, ad))).toEqual({
+                title: '',
+                agentId: 'agent-1',
+            });
+        });
+
+        it.each(['{}', '{"title":false}', '{"title":42}', '{"title":{}}', '{"title":[]}'])(
+            'rejects missing or malformed titles in %s',
+            async (metadata) => {
+                const spaceDek = await getSpaceDek(mockSpace);
+                const encrypted = await encryptString(metadata, spaceDek, ad);
+                expect(await deserializeConversation({ ...conversation, encrypted }, spaceDek)).toBeNull();
+            }
+        );
+    });
+
     it.each(['lumo-lite', 'lumo-max'] as const)(
         'preserves the conversation model choice %s through encryption',
         async (modelTier) => {

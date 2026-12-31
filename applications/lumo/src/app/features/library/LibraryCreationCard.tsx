@@ -14,6 +14,7 @@ import { useLumoNavigate } from '../../hooks/useLumoNavigate';
 import { useLumoSelector } from '../../redux/hooks';
 import { selectAttachmentByIdOptional } from '../../redux/selectors';
 import { attachmentDataCache } from '../../services/attachmentDataCache';
+import { getConversationDisplayTitle } from '../../util/conversationTitle';
 import { looksLikeDeckJson } from '../../util/slides/deckContent';
 import { LibraryCreationMenu } from './LibraryCreationMenu';
 import { LibraryCreationThumbnail } from './LibraryCreationThumbnail';
@@ -66,7 +67,10 @@ export const LibraryCreationCard = memo(function LibraryCreationCard({ entry }: 
     const isExporting = fileActions.exportingKind !== null;
 
     const date = entry.item.createdAt.toLocaleDateString(dateLocale.code, { month: 'short', day: 'numeric' });
-    const chatLabel = [entry.conversationTitle, date].filter(Boolean).join(' · ');
+    const chatLabel =
+        entry.conversationTitle === undefined
+            ? date
+            : `${getConversationDisplayTitle(entry.conversationTitle)} · ${date}`;
     const canOpen = Boolean(meta?.conversationId && meta.artifactId);
 
     const openInChat = () => {

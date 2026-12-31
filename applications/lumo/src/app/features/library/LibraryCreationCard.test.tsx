@@ -31,9 +31,6 @@ vi.mock('../../redux/hooks', () => {
         }),
     };
 });
-vi.mock('./LibraryCreationThumbnail', () => {
-    return { LibraryCreationThumbnail: () => null };
-});
 // The real exporters pull in ESM-only libraries; the menu wiring is what's tested.
 vi.mock('../../components/Conversation/artifact/artifactSourceDownload', () => {
     return { getArtifactSourceDownloadMimeType: () => 'text/plain;charset=utf-8' };
@@ -63,6 +60,18 @@ describe('LibraryCreationCard', () => {
     beforeEach(() => {
         navigate.mockClear();
         downloadSource.mockClear();
+    });
+
+    it('labels an untitled document chat but leaves unavailable chat metadata out', () => {
+        const document = { ...entry, artifactType: 'document' as const };
+        const { rerender } = render(<LibraryCreationCard entry={{ ...document, conversationTitle: '' }} />);
+        expect(screen.getByText(/^New chat · /)).toBeInTheDocument();
+
+        rerender(<LibraryCreationCard entry={{ ...document, conversationTitle: 'Winter trip' }} />);
+        expect(screen.getByText(/^Winter trip · /)).toBeInTheDocument();
+
+        rerender(<LibraryCreationCard entry={document} />);
+        expect(screen.queryByText(/ · /)).not.toBeInTheDocument();
     });
 
     it('opens the menu from ⋯ without opening the chat', () => {

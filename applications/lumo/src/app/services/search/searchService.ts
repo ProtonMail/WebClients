@@ -11,6 +11,7 @@ import type { SpaceMap } from '../../redux/slices/core/spaces';
 import { getStoreRef } from '../../redux/storeRef';
 import { type Conversation, ConversationStatus, type Message, Role, SpaceType } from '../../types';
 import type { DriveDocument } from '../../types/documents';
+import { getConversationDisplayTitle } from '../../util/conversationTitle';
 import { buildMasterKeyContext } from '../../util/masterKeys';
 import { safeLogger } from '../../util/safeLogger';
 import type { IndexableConversation } from '../../workers/search/SearchEngine';
@@ -691,8 +692,7 @@ export class SearchService {
             return {
                 type: 'conversation',
                 conversationId: conversation.id,
-                // translator: Fallback title for a conversation without a name.
-                conversationTitle: conversation.title || c('collider_2025:Title').t`Untitled`,
+                conversationTitle: getConversationDisplayTitle(conversation.title),
                 timestamp,
                 ...projectInfo,
             };
@@ -804,8 +804,7 @@ export class SearchService {
                 results.push({
                     type: 'conversation',
                     conversationId: conversation.id,
-                    // translator: Fallback title for a conversation without a name.
-                    conversationTitle: conversation.title || c('collider_2025:Title').t`Untitled`,
+                    conversationTitle: getConversationDisplayTitle(conversation.title),
                     timestamp,
                     ...projectInfo,
                 });
@@ -825,8 +824,7 @@ export class SearchService {
                 results.push({
                     type: 'conversation',
                     conversationId: conversation.id,
-                    // translator: Fallback title for a conversation without a name.
-                    conversationTitle: conversation.title || c('collider_2025:Title').t`Untitled`,
+                    conversationTitle: getConversationDisplayTitle(conversation.title),
                     timestamp,
                     ...projectInfo,
                 });
@@ -877,8 +875,7 @@ export class SearchService {
                     type: 'message',
                     conversationId: message.conversationId,
                     messageId: message.id,
-                    // translator: Fallback title for a conversation without a name.
-                    conversationTitle: conversation.title || c('collider_2025:Title').t`Untitled`,
+                    conversationTitle: getConversationDisplayTitle(conversation.title),
                     messagePreview: preview,
                     timestamp,
                     ...projectInfo,

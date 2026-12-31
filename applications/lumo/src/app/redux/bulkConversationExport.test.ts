@@ -199,6 +199,16 @@ describe('prepareBulkConversationExport', () => {
         expect(log).not.toContain('ok.json');
     });
 
+    it('identifies a missing untitled chat in the export log', async () => {
+        const prepare = setup([createConversation('ok', 'space'), createConversation('lost', 'space', { title: '' })], {
+            lost: 'missing',
+        });
+        const { file } = await prepare();
+        const archive = await openZip(file);
+        const log = await archive.file(EXPORT_LOG_FILENAME)!.async('string');
+        expect(log).toContain('"New chat": this chat could not be exported.');
+    });
+
     it('skips empty chats without logging them', async () => {
         const empty = createConversation('empty', 'space');
         const prepare = setup([empty, createConversation('full', 'space')], {

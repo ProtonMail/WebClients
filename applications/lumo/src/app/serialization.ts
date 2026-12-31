@@ -285,6 +285,10 @@ export async function deserializeConversation(
         const ad = getConversationAd(serializedConversation);
         const conversationPrivJson = await decryptString(serializedConversation.encrypted, spaceDek, ad);
         const conversationPriv = JSON.parse(conversationPrivJson);
+        // Native clients can store an untitled conversation as null. Web uses an empty string.
+        if (conversationPriv?.title === null) {
+            conversationPriv.title = '';
+        }
         if (!isConversationPriv(conversationPriv)) {
             throw new Error('Deserialized object is not a ConversationPriv');
         }

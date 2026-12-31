@@ -1,5 +1,8 @@
 import { type SetupServer, setupServer } from 'msw/node';
 
+import type { ChatCompletionsRequest } from '@proton/lumo-api-client/types-api';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
+
 import { initializeNewSpaceAndConversation } from '../../components/Conversation/helper';
 import { base64ToMasterKey, generateMasterKeyBase64, generateSpaceKeyBase64 } from '../../crypto';
 import type { AesGcmCryptoKey } from '../../crypto/types';
@@ -27,6 +30,8 @@ import {
 } from '../../redux/slices/core/attachments';
 import {
     addConversation,
+    changeConversationTitle,
+    pushConversationSuccess,
     newConversationId,
     pullConversationRequest,
     pushConversationRequest,
@@ -202,6 +207,83 @@ describe('Lumo Persistence Integration Tests', () => {
                 await waitForCondition(async () => !store.getState().spaces[id]);
                 expect((await dbApi.getSpaceById(id))?.wrappedSpaceKey).toBeUndefined();
                 expect(selectSchedules(store.getState())).toEqual({});
+            } finally {
+                dispatch(stopRootSaga());
+            }
+        });
+
+        it.each([
+            { tokens: ['   '], initialTitle: '', expectedTitle: '' },
+            { tokens: ['  "  '], initialTitle: 'My trip', expectedTitle: 'My trip' },
+            { tokens: ['"'], initialTitle: 'My trip', expectedTitle: 'My trip' },
+            { tokens: ['"', 'Winter trip', '"'], initialTitle: '', expectedTitle: 'Winter trip' },
+        ])('syncs only usable generated titles for $tokens', async ({ tokens, initialTitle, expectedTitle }) => {
+            const { store, dispatch, dbApi, lumoApi, actionHistory } = await setupTestEnvironment();
+            try {
+                const { spaceId, conversationId } = dispatch(
+                    initializeNewSpaceAndConversation(new Date().toISOString())
+                );
+                await waitForConversationSyncWithServer(dbApi, conversationId);
+                const spaceKey = await getSpaceDek(store.getState().spaces[spaceId]);
+                const remoteId = await waitForValue(() => dbApi.getRemoteIdFromLocalId('conversation', conversationId));
+                const expectSyncedTitle = async (title: string) => {
+                    const saved = await waitForValue(() => dbApi.getConversationById(conversationId));
+                    expect((await deserializeConversation(saved, spaceKey))?.title).toBe(title);
+                    const remote = await lumoApi.getConversation(remoteId, spaceId);
+                    if (!remote || remote.conversation.deleted) {
+                        throw new Error('Expected the new conversation on the server');
+                    }
+                    expect((await deserializeConversation(remote.conversation, spaceKey))?.title).toBe(title);
+                };
+                await expectSyncedTitle('');
+
+                if (initialTitle) {
+                    dispatch(
+                        changeConversationTitle({ id: conversationId, spaceId, title: initialTitle, persist: true })
+                    );
+                }
+                const messageId = newMessageId();
+                dispatch(
+                    addMessage({
+                        id: messageId,
+                        conversationId,
+                        role: Role.Assistant,
+                        createdAt: new Date().toISOString(),
+                        placeholder: true,
+                    })
+                );
+                actionHistory.clear();
+                const api = async ({ data }: { data: ChatCompletionsRequest }) => {
+                    const chunks = data.lumo?.target === 'title' ? tokens : ['Hello'];
+                    const events = chunks.map((content) =>
+                        JSON.stringify({ choices: [{ index: 0, delta: { content } }] })
+                    );
+                    return new ReadableStream({
+                        start(controller) {
+                            for (const event of [...events, '[DONE]']) {
+                                controller.enqueue(new TextEncoder().encode(`data: ${event}\n\n`));
+                            }
+                            controller.close();
+                        },
+                    });
+                };
+                await dispatch(
+                    sendMessageWithRedux(api as Api, [{ role: Role.User, content: 'Plan a trip' }], {
+                        messageId,
+                        conversationId,
+                        spaceId,
+                        generateTitle: true,
+                        config: { enableU2LEncryption: false, enableSmoothing: false },
+                    })
+                );
+
+                await waitForCondition(async () => actionHistory.actions.some(pushConversationSuccess.match));
+                expect(store.getState().conversations[conversationId].status).toBe(ConversationStatus.COMPLETED);
+                await expectSyncedTitle(expectedTitle);
+                const streamedTitles = actionHistory.actions
+                    .filter(changeConversationTitle.match)
+                    .map(({ payload }) => payload.title);
+                expect(streamedTitles).not.toContain('Untitled conversation');
             } finally {
                 dispatch(stopRootSaga());
             }

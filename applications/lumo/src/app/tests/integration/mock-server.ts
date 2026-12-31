@@ -870,7 +870,6 @@ export function createHandlers(mockDb: MockDatabase, errorHandler?: MockErrorHan
             if (body.Encrypted !== undefined) {
                 conversation.Encrypted = body.Encrypted;
             }
-            mockDb.addConversation(conversation);
             mockDb.recordLumoConversationEvent(conversationId, ActionEventV6.Update);
 
             const messages = mockDb.getMessagesByConversationId(conversationId);

@@ -16,6 +16,7 @@ import { selectAttachments, selectAttachmentsBySpaceId, selectSpaceById } from '
 import { changeConversationTitle, pushConversationRequest } from '../../../redux/slices/core/conversations';
 import type { Conversation, Message } from '../../../types';
 import { SpaceType, getProjectInfo } from '../../../types';
+import { getConversationDisplayTitle } from '../../../util/conversationTitle';
 import { sendConversationEditTitleEvent } from '../../../util/telemetry';
 import type { DropdownOptions } from '../../DropdownMenu';
 import FavoritesUpsellPrompt from '../../Guest/FavoritesUpsellPrompt';
@@ -116,7 +117,8 @@ const ConversationHeaderComponent = ({ conversation, messageChain }: Props) => {
     }, []);
 
     const saveTitleChange = useCallback(() => {
-        const currentValue = inputRef.current?.value || title;
+        const draft = inputRef.current?.value;
+        const currentValue = draft?.trim() ? draft : title;
 
         if (title !== currentValue) {
             dispatch(
@@ -309,7 +311,7 @@ const ConversationHeaderComponent = ({ conversation, messageChain }: Props) => {
                         onClick={startEditing}
                         className="py-1 px-2 text-ellipsis w-full hide-on-small-screens"
                     >
-                        {conversationTitle}
+                        {getConversationDisplayTitle(conversationTitle)}
                     </Button>
                 </span>
             </div>
