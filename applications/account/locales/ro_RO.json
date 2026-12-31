@@ -4437,6 +4437,9 @@
       "Open source": [
         "Cod sursă public"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "depășire cu mai puțin de ${ formattedMinimum } credite"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Alimentările automate se suspendă până luna viitoare după ce se atinge această sumă."
       ],
@@ -4486,6 +4489,9 @@
       ],
       "Cached input": [
         "Date de intrare stocate în buffer"
+      ],
+      "Characters translated": [
+        "Caractere traduse"
       ],
       "Chat": [
         "Conversație"
@@ -8624,9 +8630,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Adăugați o metodă de plată înainte de a vă reactiva abonamentul."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verificați dacă numărul ABN vă este înregistrat pentru TVA transfrontalier."
-      ],
       "Please complete the billing details": [
         "Completați detaliile de facturare."
       ],
@@ -8942,6 +8945,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Aceste fișiere de recuperare nu corespund datelor actuale de recuperare ale contului. Este posibil să fie învechite sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Acest ABN nu este înregistrat în scopuri de GST. Lăsați acest câmp necompletat pentru a continua."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Acest cod sau link nu mai este valid. Reîncercați."
@@ -12291,6 +12297,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Activând această opțiune, vă veți putea autentifica doar folosind numele de utilizator, **${ username }** sau **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Apelurile organizației către API-ul ${ appName }."
+      ],
       "Can you access your active session?": [
         "Vă puteți accesa sesiunea activă?"
       ],
@@ -12514,6 +12523,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Credit pentru porțiunea neutilizată din abonamentul planului anterior"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Creditele utilizate de către fiecare membru în ultimele 30 de zile și cine poate utiliza API-ul."
       ],
       "Current plan": [
         "Plan actual"
@@ -14001,6 +14013,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Premiul pentru alegerea editorilor PC Magazine cu o evaluare de 5 din 5 stele"
+      ],
+      "per 1 million characters": [
+        "per 1 milion de caractere"
       ],
       "per month": [
         "pe lună"
@@ -15796,6 +15811,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Trebuie să aveți un calendar personal activ pentru a vă importa evenimentele din fișierul ICS."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Plătiți doar pentru textul pe care îl trimiteți la tradus. Creditele sunt scăzute din soldul API – același sold pe care îl utilizează API-ul ${ LUMO_SHORT_APP_NAME }."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Ați economisit ${ discountAmount } cu o ofertă"
       ],
@@ -15950,6 +15968,9 @@
       "Your browser blocked the new tab.": [
         "Browserul a blocat noua filă."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Apelurile către API-ul ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Datele vă sunt pregătite pentru importare din ${ importedEmailAddressStrong } în contul ${ BRAND_NAME }."
       ],
@@ -16030,6 +16051,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Organizația vă gestionează contul. Comunicați acest cod de confirmare unui administrator din cadrul organizației, pentru ca acesta să poată aproba resetarea parolei."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Organizația vă gestionează e-mailul de recuperare. Contactați administratorul pentru a-l modifica."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Organizația vă gestionează e-mailul de recuperare. Contactați administratorul pentru a-l modifica."
@@ -17176,6 +17200,9 @@
       ],
       "Category": [
         "Categorie"
+      ],
+      "Characters translated": [
+        "Caractere traduse"
       ],
       "Choose a name for the generated certificate file": [
         "Alegeți un nume pentru fișierul certificatului generat"
@@ -30142,6 +30169,9 @@
       ],
       "Previous": [
         "Anterior"
+      ],
+      "Pricing": [
+        "Prețuri"
       ],
       "Priority support:": [
         "Asistență prioritară:"

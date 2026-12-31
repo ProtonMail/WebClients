@@ -2515,9 +2515,6 @@
       "Payment process not supported": [
         "Platební proces není podporován."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Zkontrolujte, zda je vaše ABN registrováno pro přeshraniční DPH."
-      ],
       "Please complete the billing details": [
         "Doplňte fakturační údaje"
       ],
@@ -2577,6 +2574,9 @@
       ],
       "The passphrases do not match": [
         "Heslové fráze se neshodují."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Toto číslo ABN není registrováno pro účely daně z přidané hodnoty (GST). Chcete-li pokračovat, nechte toto pole prázdné."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Toto pole přesahuje maximální délku ${ maximumLength } znaků."

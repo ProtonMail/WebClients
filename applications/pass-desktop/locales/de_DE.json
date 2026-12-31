@@ -810,10 +810,10 @@
       ],
       "Sync alias": [
         "Alias synchronisieren",
-        "Aliasse synchronisieren"
+        "Aliase synchronisieren"
       ],
       "Sync aliases": [
-        "Aliasse synchronisieren"
+        "Aliase synchronisieren"
       ],
       "To mailbox": [
         "Zum Postfach"
@@ -822,7 +822,7 @@
         "Abschnitt ein-/ausblenden"
       ],
       "Transfer aliases": [
-        "Aliasse übertragen"
+        "Aliase übertragen"
       ],
       "Transfer and delete mailbox": [
         "Postfach übertragen und löschen"
@@ -1041,7 +1041,7 @@
         "SPF ${ WIKIPEDIA_LINK_SPF } ist eine E-Mail-Authentifizierungsmethode, die dazu dient, gefälschte Absenderadressen während der Zustellung der E-Mail zu erkennen. Die Einrichtung von SPF wird dringend empfohlen, um die Wahrscheinlichkeit zu verringern, dass deine E-Mails im Spam-Ordner des Empfängers landen."
       ],
       "Start monitoring for data breaches related to accounts created with your email address and your hide-my-email aliases.": [
-        "Beginne mit der Überwachung von Datenlecks im Zusammenhang mit Konten, die mit deiner E-Mail-Adresse und deinen hide-my-email-Aliassen erstellt wurden."
+        "Beginne mit der Überwachung von Datenlecks im Zusammenhang mit Konten, die mit deiner E-Mail-Adresse und deinen hide-my-email-Aliasen erstellt wurden."
       ],
       "The dark web is a hidden part of the internet where stolen personal information, like identities, can be bought and sold.": [
         "Das Dark Web ist ein verborgener Teil des Internets, in dem gestohlene persönliche Informationen, wie z. B. Identitäten, gekauft und verkauft werden können."
@@ -1363,7 +1363,7 @@
         "SSH-Agent konnte nicht gestoppt werden: ${ errorMessage }"
       ],
       "Failed to sync aliases": [
-        "Fehler beim Synchronisieren der Aliasse."
+        "Fehler beim Synchronisieren der Aliase."
       ],
       "Failed to transfer this vault's ownership.": [
         "Fehler beim Übertragen der Tresor-Inhaberschaft."
@@ -1673,7 +1673,7 @@
         "Integrierter 2FA-Authentifikator"
       ],
       "Unlimited hide-my-email aliases": [
-        "Unbegrenzte hide-my-email-Aliasse"
+        "Unbegrenzte hide-my-email-Aliase"
       ],
       "Vault sharing (up to ${ MAX_VAULT_MEMBERS } people)": [
         "Tresor teilen (bis zu ${ MAX_VAULT_MEMBERS } Personen)"
@@ -1803,7 +1803,7 @@
         "${ n } Einträge"
       ],
       "${ PASS_APP_NAME } wants to unlock the browser extension": [
-        "${ PASS_APP_NAME } möchte die Browser-Erweiterung entsperren"
+        "${ PASS_APP_NAME } möchte die Browsererweiterung entsperren"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } wird immer zugänglich sein"
@@ -1924,13 +1924,13 @@
         "Die Alias-Synchronisierung zwischen deinen ${ BRAND_NAME }- und SimpleLogin-Konten ist aktiv."
       ],
       "Aliases in trash will continue forwarding emails. If you want to stop receiving emails on this address, disable it instead.": [
-        "Aliasse im Papierkorb werden weiterhin E-Mails weiterleiten. Wenn du keine E-Mails mehr an diese Adresse erhalten willst, deaktiviere ihn stattdessen."
+        "Aliase im Papierkorb werden weiterhin E-Mails weiterleiten. Wenn du keine E-Mails mehr an diese Adresse erhalten willst, deaktiviere ihn stattdessen."
       ],
       "Aliases out of sync (${ aliasCount })": [
-        "Aliasse nicht synchronisiert (${ aliasCount })"
+        "Aliase nicht synchronisiert (${ aliasCount })"
       ],
       "Aliases with custom domains are not monitored, please add them as a custom email for monitoring.": [
-        "Aliasse mit eigenen Domains werden nicht überwacht. Bitte füge diese als eigene E-Mail-Adresse hinzu, um sie zu überwachen."
+        "Aliase mit eigenen Domains werden nicht überwacht. Bitte füge diese als eigene E-Mail-Adresse hinzu, um sie zu überwachen."
       ],
       "All aliases using the mailbox ${ emailJSX } will be also deleted.": [
         "Alle Aliase, die die Mailbox ${ emailJSX } verwenden, werden ebenfalls gelöscht."
@@ -2271,7 +2271,7 @@
         "Hol das Beste aus ${ PASS_APP_NAME } heraus, indem du einen Tresor für jedes Team oder Projekt erstellst."
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
-        "Erhalte unbegrenzte Aliasse, genieße exklusive Funktionen und unterstütze uns, indem du Pass Plus abonnierst."
+        "Erhalte unbegrenzte Aliase, genieße exklusive Funktionen und unterstütze uns, indem du Pass Plus abonnierst."
       ],
       "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
         "Sichere dir unbegrenzte Aliase, nutze exklusive Funktionen und schalte alle Premium-Dienste von ${ BRAND_NAME } frei, indem du auf ${ unlimited } upgradest."
@@ -3027,7 +3027,7 @@
         "Nicht konfiguriert"
       ],
       "Unlimited aliases, 2FA, dark web monitor": [
-        "Unbegrenzte Aliasse, 2FA, Dark-Web-Überwachung"
+        "Unbegrenzte Aliase, 2FA, Dark-Web-Überwachung"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Unbegrenzte hide-my-email-Aliase und erweiterte Alias-Verwaltung"
@@ -3048,7 +3048,7 @@
         "Entsperre ${ PASS_SHORT_APP_NAME } mit deinem zweiten Passwort"
       ],
       "unlock the browser extension": [
-        "Browser-Erweiterung entsperren"
+        "Browsererweiterung entsperren"
       ],
       "Unpinning item...": [
         "Anheftung des Eintrags wird aufgehoben..."
@@ -3120,7 +3120,7 @@
       ],
       "We detected that you have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to import it?": [
         "Wir haben festgestellt, dass du ${ aliasCount } Alias hast, der in SimpleLogin vorhanden ist, aber in ${ PASS_APP_NAME } fehlt. Möchtest du ihn importieren?",
-        "Wir haben festgestellt, dass du ${ aliasCount } Aliasse hast, die in SimpleLogin vorhanden sind, aber in ${ PASS_APP_NAME } fehlen. Möchtest du sie importieren?"
+        "Wir haben festgestellt, dass du ${ aliasCount } Aliase hast, die in SimpleLogin vorhanden sind, aber in ${ PASS_APP_NAME } fehlen. Möchtest du sie importieren?"
       ],
       "Week": [
         "Woche"
@@ -3169,7 +3169,7 @@
       ],
       "You have ${ aliasCount } alias that is present in SimpleLogin but missing in ${ PASS_APP_NAME }. Would you like to sync it?": [
         "Du hast ${ aliasCount } Alias, der in SimpleLogin vorhanden ist, aber in ${ PASS_APP_NAME } fehlt. Möchtest du ihn synchronisieren?",
-        "Du hast ${ aliasCount } Aliasse, die in SimpleLogin vorhanden sind, aber in ${ PASS_APP_NAME } fehlen. Möchtest du sie synchronisieren?"
+        "Du hast ${ aliasCount } Aliase, die in SimpleLogin vorhanden sind, aber in ${ PASS_APP_NAME } fehlen. Möchtest du sie synchronisieren?"
       ],
       "You have ${ daysRemaining } day left to try these and other premium features.": [
         "Du hast noch ${ daysRemaining } Tag, um diese und andere Premium-Funktionen auszuprobieren.",
@@ -3182,7 +3182,7 @@
         "Du hast die Anzahl der in deinem Abonnement enthaltenen Tresore überschritten. Neue Einträge können nur in deinen ersten zwei Tresoren erstellt werden. Um neue Einträge in allen Tresoren zu erstellen, upgrade dein Abonnement."
       ],
       "You have reached the limit of aliases you can create. Create an unlimited number of aliases when you upgrade your subscription.": [
-        "Du hast das Limit an Aliassen erreicht, die du erstellen kannst. Wenn du dein Abonnement upgradest, kannst du unbegrenzt viele Aliasse erstellen."
+        "Du hast das Limit an Aliasen erreicht, die du erstellen kannst. Wenn du dein Abonnement upgradest, kannst du unbegrenzt viele Aliase erstellen."
       ],
       "You have reached the limit of credit cards you can create. Create an unlimited number of credit cards when you upgrade your subscription.": [
         "Du hast das Limit an Kreditkarten erreicht, die du erfassen kannst. Ein Upgrade deines Abonnements ermöglicht dir das Erfassen von unbegrenzten Kreditkarten."
@@ -3286,7 +3286,7 @@
     "Label": {
       "${ aliasCount } alias": [
         "${ aliasCount } Alias",
-        "${ aliasCount } Aliasse"
+        "${ aliasCount } Aliase"
       ],
       "${ blockedCount } block": [
         "${ blockedCount } Blockierung",
@@ -3464,7 +3464,7 @@
         "Alias-Adresse (deaktiviert)"
       ],
       "Aliases": [
-        "Aliasse"
+        "Aliase"
       ],
       "All": [
         "Alle"
@@ -3827,7 +3827,7 @@
         "Passwort ausblenden"
       ],
       "Hide-my-email aliases": [
-        "Hide-my-email-Aliasse"
+        "Hide-my-email-Aliase"
       ],
       "Highest": [
         "Höchste"
@@ -4328,7 +4328,7 @@
         "Bevorzugte Sprache auswählen"
       ],
       "Select the vault where SimpleLogin aliases will be imported into": [
-        "Wähle den Tresor, in den SimpleLogin-Aliasse importiert werden sollen"
+        "Wähle den Tresor, in den SimpleLogin-Aliase importiert werden sollen"
       ],
       "Select theme": [
         "Farbschema auswählen"
@@ -4424,7 +4424,7 @@
         "SWIFT/BIC"
       ],
       "Sync aliases with SimpleLogin": [
-        "Aliasse mit SimpleLogin synchronisieren"
+        "Aliase mit SimpleLogin synchronisieren"
       ],
       "Target:": [
         "Ziel:"
@@ -5078,29 +5078,6 @@
         "Ja, das war ich"
       ]
     },
-    "sso: auth device state": {
-      "Active": [
-        "Aktiv"
-      ],
-      "Inactive": [
-        "Inaktiv"
-      ],
-      "Pending activation": [
-        "Ausstehende Aktivierung"
-      ],
-      "Pending admin activation": [
-        "Ausstehende Administrator-Aktivierung"
-      ],
-      "Rejected": [
-        "Abgelehnt"
-      ],
-      "Signed out": [
-        "Abgemeldet"
-      ],
-      "Unknown": [
-        "Unbekannt"
-      ]
-    },
     "Status": {
       "Active": [
         "Aktiv"
@@ -5117,7 +5094,7 @@
     },
     "Success": {
       "Aliases sync enabled successfully. SimpleLogin aliases may take some time to sync": [
-        "Die Synchronisierung der Aliasse wurde erfolgreich aktiviert. Die Synchronisierung der SimpleLogin-Aliasse kann einige Zeit in Anspruch nehmen."
+        "Die Synchronisierung der Aliase wurde erfolgreich aktiviert. Die Synchronisierung der SimpleLogin-Aliase kann einige Zeit in Anspruch nehmen."
       ],
       "Catch-all setting successfully disabled": [
         "Catch-all-Einstellung erfolgreich deaktiviert."
@@ -5635,7 +5612,7 @@
       ],
       "Please note that once deleted, the alias can't be restored.": [
         "Bitte beachte, dass ein einmal gelöschter Alias nicht wiederhergestellt werden kann.",
-        "Bitte beachte, dass einmal gelöschte Aliasse nicht wiederhergestellt werden können."
+        "Bitte beachte, dass einmal gelöschte Aliase nicht wiederhergestellt werden können."
       ],
       "Previous": [
         "Zurück"
@@ -5759,7 +5736,7 @@
         "Alias synchronisieren"
       ],
       "Sync your aliases from SimpleLogin": [
-        "Synchronisiere deine Aliasse von SimpleLogin"
+        "Synchronisiere deine Aliase von SimpleLogin"
       ],
       "Test a URL against this rule": [
         "Teste eine URL mit dieser Regel"
@@ -5853,7 +5830,7 @@
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du bist dabei, ${ aliasCount } Alias dauerhaft zu löschen.",
-        "Du bist dabei, ${ aliasCount } Aliasse dauerhaft zu löschen."
+        "Du bist dabei, ${ aliasCount } Aliase dauerhaft zu löschen."
       ]
     },
     "Title_cloned_item": {
@@ -5958,7 +5935,7 @@
         "Die Adressen wurden bereits eingeladen."
       ],
       "Aliases in trash will continue forwarding emails.": [
-        "Aliasse im Papierkorb werden E-Mails weiterhin weiterleiten."
+        "Aliase im Papierkorb werden E-Mails weiterhin weiterleiten."
       ],
       "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
         "Alle Einträge in diesem Ordner, einschließlich seiner Unterordner, werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
@@ -6114,7 +6091,7 @@
         "Offline"
       ],
       "Once synced, deleting aliases in ${ PASS_SHORT_APP_NAME } will also delete them in SimpleLogin.": [
-        "Nach der Synchronisierung werden Aliasse, die in ${ PASS_SHORT_APP_NAME } gelöscht werden, auch in SimpleLogin gelöscht."
+        "Nach der Synchronisierung werden Aliase, die in ${ PASS_SHORT_APP_NAME } gelöscht werden, auch in SimpleLogin gelöscht."
       ],
       "Only alphanumeric lowercase characters, dots, hyphens and underscores are allowed": [
         "Nur alphanumerische Zeichen in Kleinbuchstaben, Punkte, Bindestriche und Unterstriche sind erlaubt"
@@ -6138,7 +6115,7 @@
         "Bitte aktualisiere die Erweiterung auf die neueste Version."
       ],
       "Please verify your email address in order to use email aliases": [
-        "Bitte bestätige deine E-Mail-Adresse, um E-Mail-Aliasse verwenden zu können."
+        "Bitte bestätige deine E-Mail-Adresse, um E-Mail-Aliase verwenden zu können."
       ],
       "Removing your extra password will log you out from all devices and end all active sessions.": [
         "Durch das Entfernen deines zusätzlichen Passworts wirst du von allen Geräten abgemeldet und alle aktiven Sitzungen werden beendet."

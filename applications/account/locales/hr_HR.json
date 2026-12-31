@@ -4437,6 +4437,9 @@
       "Open source": [
         "Otvoreni kôd"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "prekoračenje manje od ${ formattedMinimum } kredita"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Kad automatske nadoplate dosegnu taj iznos, pauziraju se do sljedećeg mjeseca."
       ],
@@ -4486,6 +4489,9 @@
       ],
       "Cached input": [
         "Unos iz predmemorije"
+      ],
+      "Characters translated": [
+        "Broj prevedenih znakova"
       ],
       "Chat": [
         "Razgovor"
@@ -8624,9 +8630,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Prije ponovne aktivacije pretplate dodajte način plaćanja."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Provjerite je li Vaš ABN registriran za prekogranični PDV."
-      ],
       "Please complete the billing details": [
         "Unesite podatke za naplatu."
       ],
@@ -8942,6 +8945,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Te datoteke za oporavak ne odgovaraju trenutačnim podacima za oporavak Vašeg korisničkog računa. Možda su zastarjele ili pripadaju drugom korisničkom računu. Pokušajte s drugim načinom oporavka."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Ovaj ABN nije registriran za GST. Da biste nastavili, ostavite ovo polje prazno."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Ovaj kôd ili poveznica više nisu valjani. Pokušajte ponovno."
@@ -12291,6 +12297,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Kad omogućite ovu postavku, moći ćete se prijaviti samo korisničkim imenom **${ username }** ili adresom e-pošte **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Pozivi Vaše organizacije API-ju usluge ${ appName }."
+      ],
       "Can you access your active session?": [
         "Možete li pristupiti svojoj aktivnoj sesiji?"
       ],
@@ -12514,6 +12523,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Kredit za neiskorišteni dio pretplate na prethodni plan"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Koliko je kredita svaki član potrošio u posljednjih 30 dana i tko može upotrebljavati API."
       ],
       "Current plan": [
         "Trenutačni plan"
@@ -14001,6 +14013,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Nagrada za izbor urednika časopisa PC Magazine s ocjenom 5 od 5 zvjezdica"
+      ],
+      "per 1 million characters": [
+        "za 1 milijun znakova"
       ],
       "per month": [
         "mjesečno"
@@ -15801,6 +15816,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Morate imati aktivan osobni kalendar kako biste uvezli svoje događaje iz ICS-a."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Plaćate samo tekst koji pošaljete na prijevod. Krediti se troše s istog računa za API kao i pri upotrebi API-ja usluge ${ LUMO_SHORT_APP_NAME }."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Uštedjeli ste ${ discountAmount } s ponudom"
       ],
@@ -15955,6 +15973,9 @@
       "Your browser blocked the new tab.": [
         "Vaš je preglednik blokirao novu karticu."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Vaši pozivi API-ju usluge ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaši su podaci spremni za uvoz s adrese ${ importedEmailAddressStrong } na Vaš korisnički račun za ${ BRAND_NAME }."
       ],
@@ -16035,6 +16056,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Vaša organizacija upravlja Vašim korisničkim računom. Podijelite ovaj potvrdni kôd s administratorom svoje organizacije kako bi mogao odobriti ponovno postavljanje Vaše lozinke."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Vaša organizacija upravlja Vašom adresom e-pošte. Za promjenu adrese obratite se administratoru."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Vaša organizacija upravlja adresom e-pošte za oporavak. Za izmjenu se obratite administratoru."
@@ -17181,6 +17205,9 @@
       ],
       "Category": [
         "Kategorija"
+      ],
+      "Characters translated": [
+        "Broj prevedenih znakova"
       ],
       "Choose a name for the generated certificate file": [
         "Odaberite naziv za generiranu datoteku certifikata"
@@ -30147,6 +30174,9 @@
       ],
       "Previous": [
         "Prethodno"
+      ],
+      "Pricing": [
+        "Cijene"
       ],
       "Priority support:": [
         "Prioritetna podrška:"

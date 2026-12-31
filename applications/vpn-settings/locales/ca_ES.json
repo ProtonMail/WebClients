@@ -5482,9 +5482,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Afegiu un mètode de pagament abans de reactivar la subscripció"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
-      ],
       "Please complete the billing details": [
         "Completeu les dades de facturació"
       ],
@@ -5704,6 +5701,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Aquests fitxers de recuperació no coincideixen amb les dades de recuperació actuals del vostre compte. Potser estan desactualitzats o pertanyen a un altre compte. Proveu un altre mètode de recuperació."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Aquest ABN no està registrat per a l'impost sobre béns i serveis. Deixeu aquest camp buit per continuar."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Aquest codi o enllaç ja no és vàlid. Torneu-ho a provar."
@@ -10607,6 +10607,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "La vostra organització us gestiona el compte. Compartiu aquest codi de confirmació amb un administrador de l'organització perquè pugui aprovar el restabliment de la contrasenya."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "La vostra adreça electrònica la gestiona l'administració. Poseu-vos-hi en contacte per canviar-la."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "La vostra organització us gestiona el correu electrònic de recuperació. Poseu-vos en contacte amb l'administrador per a canviar-lo."

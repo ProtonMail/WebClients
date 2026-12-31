@@ -48,6 +48,9 @@
       "Participants": [
         "Deltagare"
       ],
+      "poor connection": [
+        "dålig anslutning"
+      ],
       "speaking": [
         "talar"
       ],
@@ -2943,7 +2946,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
+        "Denna webbläsare stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -3706,6 +3709,9 @@
       ],
       "No camera detected": [
         "Ingen kamera upptäckt"
+      ],
+      "No frames": [
+        "Inga ramar"
       ],
       "No microphone detected": [
         "Ingen mikrofon upptäckt"
@@ -4573,6 +4579,9 @@
       "Last used": [
         "Senast använt"
       ],
+      "Layer ${ stream.rid }": [
+        "Lager ${ stream.rid }"
+      ],
       "Leave meeting options": [
         "Alternativ för att lämna mötet"
       ],
@@ -4665,6 +4674,9 @@
       ],
       "Reactions": [
         "Reaktioner"
+      ],
+      "Received": [
+        "Mottaget"
       ],
       "Remember my name on this device": [
         "Kom ihåg mitt namn på denna enhet"

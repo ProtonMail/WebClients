@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Importa des d'Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Hi ha disponible una actualització important. Per a continuar utilitzant l'aplicació, actualitzeu a la versió més recent. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Hi ha una actualització important disponible. Per continuar fent servir l'aplicació, actualitzeu-la a la darrera versió (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Al matí"
@@ -1643,6 +1643,9 @@
       "Subscribe now": [
         "Subscriu-te ara"
       ],
+      "Switch account": [
+        "Canvia de compte"
+      ],
       "Switch or add account": [
         "Canvia o afegeix un compte"
       ],
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Confia en la clau",
         "Confia en aquestes claus"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Canvia a ${ account }"
       ]
     },
     "Action: attachment": {
@@ -3301,7 +3309,7 @@
         "Foto"
       ],
       "Role": [
-        "Càrrec"
+        "Rol"
       ],
       "Time zone": [
         "Fus horari"
@@ -5516,9 +5524,6 @@
       "Please activate your search again": [
         "Activeu de nou la vostra cerca."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
-      ],
       "Please complete the billing details": [
         "Completeu les dades de facturació"
       ],
@@ -5776,6 +5781,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "S'ha produït un error en exportar les vCards dels contactes"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Aquest ABN no està registrat per a l'impost sobre béns i serveis. Deixeu aquest camp buit per continuar."
       ],
       "This action cannot be performed": [
         "No es pot dur a terme aquesta acció"
@@ -13239,7 +13247,7 @@
         "Gestió dels permisos i l'accés dels usuaris"
       ],
       "Multiple admin roles": [
-        "Varis càrrecs d'administrador"
+        "Varis rols d'administrador"
       ],
       "No streaming support": [
         "Sense suport d'estríming"
@@ -18850,16 +18858,16 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per a utilitzar càrrecs d'administrador."
+        "Milloreu a un pla compatible per a utilitzar rols d'administrador."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "No podeu canviar el càrrec d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
+        "No podeu canviar el rol d'administrador de l'organització si heu iniciat sessió com un altre usuari. Inicieu sessió al vostre compte per canviar-lo."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "No podeu canviar els vostres propis càrrecs. Demaneu a un altre administrador que ho faci."
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Podreu assignar càrrecs un cop l'usuari hagi acceptat la invitació."
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ]
     },
     "Validation": {

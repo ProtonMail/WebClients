@@ -46,7 +46,10 @@
         "Mikrofon an"
       ],
       "Participants": [
-        "Teilnehmende"
+        "Teilnehmer"
+      ],
+      "poor connection": [
+        "Schlechte Verbindung"
       ],
       "speaking": [
         "spricht"
@@ -2198,7 +2201,7 @@
         "Versuche es mit einem anderen Namen."
       ],
       "You'll see people here when they join the meeting.": [
-        "Du siehst die Teilnehmenden hier, sobald sie der Besprechung beitreten."
+        "Du siehst die Teilnehmer hier, sobald sie der Besprechung beitreten."
       ]
     },
     "Display name": {
@@ -2342,7 +2345,7 @@
         "Die Teilnehmer konnten nicht zugelassen werden. Versuche es erneut."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Dem Teilnehmenden konnte der Zutritt nicht verweigert werden. Versuche es erneut."
+        "Dem Teilnehmer konnte der Zutritt nicht verweigert werden. Versuche es erneut."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Die Aufnahme konnte über diesen Lautsprecher nicht abgespielt werden."
@@ -3369,7 +3372,7 @@
         "Konto erstellen"
       ],
       "Create an account to host meetings with up to 50 participants.": [
-        "Erstelle ein Konto, um Meetings mit bis zu 50 Teilnehmenden abzuhalten."
+        "Erstelle ein Konto, um Meetings mit bis zu 50 Teilnehmern abzuhalten."
       ],
       "Created on ${ formattedDate }": [
         "Erstellt am ${ formattedDate }"
@@ -3636,7 +3639,7 @@
         "Meeting-Link"
       ],
       "Meeting locked. No new participants can join.": [
-        "Meeting gesperrt. Es können keine neuen Teilnehmenden beitreten."
+        "Meeting gesperrt. Es können keine neuen Teilnehmer beitreten."
       ],
       "Meeting recordings aren’t supported in Firefox.": [
         "Meetingaufzeichnungen werden in Firefox nicht unterstützt."
@@ -3706,6 +3709,9 @@
       ],
       "No camera detected": [
         "Keine Kamera erkannt"
+      ],
+      "No frames": [
+        "Keine Frames"
       ],
       "No microphone detected": [
         "Kein Mikrofon erkannt"
@@ -3780,13 +3786,13 @@
         "Teilnehmerzahlen stimmen nicht überein"
       ],
       "Participants are spread evenly across the rooms.": [
-        "Die Teilnehmenden sind gleichmäßig auf die Räume verteilt."
+        "Die Teilnehmer sind gleichmäßig auf die Räume verteilt."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Teilnehmer können Live-Untertitel einschalten. Schalte deine eigenen unter „Anzeige“ ein."
       ],
       "Participants can’t use live captions": [
-        "Teilnehmende können Live-Untertitel nicht nutzen."
+        "Teilnehmer können Live-Untertitel nicht nutzen."
       ],
       "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
         "Unter „Teilnehmer“ wird angezeigt, wer derzeit verbunden ist. Unter „MLS-Mitglieder“ wird angezeigt, wer zur Sicherheitsgruppe des Meetings gehört. Diese Zahlen können kurzzeitig voneinander abweichen, doch diese Abweichung dauert länger als erwartet an."
@@ -4035,7 +4041,7 @@
         "Der Host hat das Whiteboard für dieses Meeting deaktiviert."
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
-        "Das Meeting wird für alle Teilnehmenden beendet und das Whiteboard gelöscht."
+        "Das Meeting wird für alle Teilnehmer beendet und das Whiteboard gelöscht."
       ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Das Whiteboard ist voll. Lösche einige Formen, um neue hinzuzufügen."
@@ -4137,7 +4143,7 @@
         "Schalte VPN oder Proxy aus"
       ],
       "Turn off browser extensions, like ad blockers": [
-        "Schalte Browser-Erweiterungen aus, zum Beispiel Werbeblocker."
+        "Schalte Browsererweiterungen aus, zum Beispiel Werbeblocker."
       ],
       "Turn off camera": [
         "Kamera ausschalten"
@@ -4406,7 +4412,7 @@
         "Agent"
       ],
       "Allow participants to return to the main room": [
-        "Teilnehmenden die Rückkehr in den Hauptraum erlauben"
+        "Teilnehmern die Rückkehr in den Hauptraum erlauben"
       ],
       "Anyone with the link can join": [
         "Jeder mit dem Link kann beitreten."
@@ -4573,6 +4579,9 @@
       "Last used": [
         "Zuletzt genutzt"
       ],
+      "Layer ${ stream.rid }": [
+        "Ebene ${ stream.rid }"
+      ],
       "Leave meeting options": [
         "Optionen zum Verlassen des Meetings"
       ],
@@ -4665,6 +4674,9 @@
       ],
       "Reactions": [
         "Reaktionen"
+      ],
+      "Received": [
+        "Erhalten"
       ],
       "Remember my name on this device": [
         "Meinen Namen auf diesem Gerät merken"
@@ -5335,7 +5347,7 @@
         "Aktivitäten"
       ],
       "All participants": [
-        "Alle Teilnehmenden"
+        "Alle Teilnehmer"
       ],
       "Allow camera ": [
         "Kamera zulassen "

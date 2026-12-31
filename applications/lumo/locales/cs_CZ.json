@@ -2855,6 +2855,9 @@
       "Over capacity": [
         "Kapacita překročena"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "překročení limitu o méně než ${ formattedMinimum } kreditů"
+      ],
       "Part of your family's plan": [
         "Součást plánu vaší rodiny"
       ],
@@ -3315,6 +3318,9 @@
       ],
       "Cached input": [
         "Vstup z mezipaměti"
+      ],
+      "Characters translated": [
+        "Přeložené znaky"
       ],
       "Chat": [
         "Chat"
@@ -5547,6 +5553,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
         "Dovednost se v aplikaci ${ LUMO_SHORT_APP_NAME } nepodařilo napsat. Zkuste to znovu."
+      ],
+      "${ LUMO_SHORT_APP_NAME } couldn’t update the canvas. Regenerate this response to try again.": [
+        "${ LUMO_SHORT_APP_NAME } se nepodařilo aktualizovat plátno. Znovu vygenerujte tuto odpověď a zkuste to znovu."
       ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "Aplikace ${ LUMO_SHORT_APP_NAME } potřebuje ke svému spuštění místní databázové úložiště (IndexedDB), které však v tomto prohlížeči není k dispozici. K tomu může dojít, pokud jsou blokovány soubory cookie nebo data webů, při soukromém procházení nebo při aktivovaném režimu uzamčení. Povolte data webů pro tento web a stránku znovu načtěte."
@@ -11574,9 +11583,6 @@
       "Photo not found": [
         "Fotka nebyla nalezena."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Zkontrolujte, zda je vaše ABN registrováno pro přeshraniční DPH."
-      ],
       "Please complete the billing details": [
         "Doplňte fakturační údaje"
       ],
@@ -11675,6 +11681,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Nahraný soubor neodpovídá originálu. Zkuste to znovu."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Toto číslo ABN není registrováno pro účely daně z přidané hodnoty (GST). Chcete-li pokračovat, nechte toto pole prázdné."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Toto pole přesahuje maximální délku ${ maximumLength } znaků."

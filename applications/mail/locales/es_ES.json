@@ -829,9 +829,6 @@
       "Import from Outlook": [
         "Importar desde Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Actualización importante disponible. Para continuar usando la aplicación, actualiza a la última versión. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "Por la mañana"
       ],
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Suscribirse ahora"
+      ],
+      "Switch account": [
+        "Cambiar de cuenta"
       ],
       "Switch or add account": [
         "Cambiar o añadir cuenta"
@@ -2528,25 +2528,25 @@
     },
     "Calendar invite info": {
       "${ participantName } accepted an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha aceptado una invitación y ha propuesto una nueva hora para una incidencia de este evento."
+        "${ participantName } ha aceptado una invitación y ha propuesto una nueva hora para una ocurrencia de este evento."
       ],
       "${ participantName } accepted an invitation and proposed a new time for this event.": [
         "${ participantName } ha aceptado una invitación y ha propuesto una nueva hora para este evento."
       ],
       "${ participantName } accepted an invitation to one occurrence of the event.": [
-        "${ participantName } ha aceptado una invitación para una incidencia del evento."
+        "${ participantName } ha aceptado una invitación para una ocurrencia del evento."
       ],
       "${ participantName } accepted an invitation to this event.": [
         "${ participantName } ha aceptado una invitación a este evento."
       ],
       "${ participantName } accepted your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha aceptado tu invitación y ha propuesto una hora nueva para una incidencia de este evento."
+        "${ participantName } ha aceptado tu invitación y ha propuesto una hora nueva para una ocurrencia de este evento."
       ],
       "${ participantName } accepted your invitation and proposed a new time for this event.": [
         "${ participantName } ha aceptado tu invitación y ha propuesto una hora nueva para este evento."
       ],
       "${ participantName } accepted your invitation to one occurrence of the event.": [
-        "${ participantName } ha aceptado tu invitación a una incidencia del evento."
+        "${ participantName } ha aceptado tu invitación a una ocurrencia del evento."
       ],
       "${ participantName } accepted your invitation.": [
         "${ participantName } ha aceptado tu invitación."
@@ -2564,61 +2564,61 @@
         "${ participantName } ha solicitado las últimas actualizaciones de un evento que no coincide con los detalles de tu invitación. Verifica los detalles de la invitación en tu calendario."
       ],
       "${ participantName } declined an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha rechazado una invitación y ha propuesto una nueva hora para una incidencia de este evento."
+        "${ participantName } ha rechazado una invitación y ha propuesto una nueva hora para una ocurrencia de este evento."
       ],
       "${ participantName } declined an invitation and proposed a new time for this event.": [
         "${ participantName } ha rechazado una invitación y ha propuesto una nueva hora para este evento."
       ],
       "${ participantName } declined an invitation to one occurrence of the event.": [
-        "${ participantName } ha rechazado la invitación a una de las incidencias del evento."
+        "${ participantName } ha rechazado una invitación a una de las ocurrencias del evento."
       ],
       "${ participantName } declined an invitation to this event.": [
         "${ participantName } ha rechazado una invitación a este evento."
       ],
       "${ participantName } declined your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha rechazado tu invitación y ha propuesto una hora nueva para una incidencia de este evento."
+        "${ participantName } ha rechazado tu invitación y ha propuesto una hora nueva para una ocurrencia de este evento."
       ],
       "${ participantName } declined your invitation and proposed a new time for this event.": [
         "${ participantName } ha rechazado tu invitación y ha propuesto una hora nueva para este evento."
       ],
       "${ participantName } declined your invitation to one occurrence of the event.": [
-        "${ participantName } ha rechazado tu invitación a una incidencia del evento."
+        "${ participantName } ha rechazado tu invitación a una ocurrencia del evento."
       ],
       "${ participantName } declined your invitation.": [
         "${ participantName } ha rechazado tu invitación."
       ],
       "${ participantName } had accepted an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había aceptado una invitación y había propuesto una nueva hora para una incidencia de este evento. La respuesta y la propuesta están desactualizadas."
+        "${ participantName } había aceptado una invitación y había propuesto una nueva hora para una ocurrencia de este evento. La respuesta y la propuesta están desactualizadas."
       ],
       "${ participantName } had accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había aceptado una invitación y había propuesto una nueva hora para este evento. La respuesta y propuesta están desactualizadas."
       ],
       "${ participantName } had accepted an invitation to one occurrence of the event.": [
-        "${ participantName } había aceptado una invitación para una de las incidencias del evento."
+        "${ participantName } había aceptado una invitación para una de las ocurrencias del evento."
       ],
       "${ participantName } had accepted an invitation to this event.": [
         "${ participantName } había aceptado una invitación a este evento."
       ],
       "${ participantName } had accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había aceptado tu invitación y había propuesto una hora nueva para una incidencia de este evento. La respuesta y la propuesta están desactualizadas."
+        "${ participantName } había aceptado tu invitación y había propuesto una hora nueva para una ocurrencia de este evento. La respuesta y la propuesta están desactualizadas."
       ],
       "${ participantName } had accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había aceptado tu invitación y había propuesto una hora nueva para este evento. La respuesta y la propuesta están desactualizadas."
       ],
       "${ participantName } had declined an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había rechazado una invitación y había propuesto una nueva hora para una incidencia de este evento. La respuesta y la propuesta están desactualizadas."
+        "${ participantName } había rechazado una invitación y había propuesto una nueva hora para una ocurrencia de este evento. La respuesta y la propuesta están desactualizadas."
       ],
       "${ participantName } had declined an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había rechazado una invitación y había propuesto una nueva hora para este evento. La respuesta y la propuesta no están actualizadas."
       ],
       "${ participantName } had declined an invitation to one occurrence of the event.": [
-        "${ participantName } ha rechazado la invitación a una incidencia del evento."
+        "${ participantName } había rechazado una invitación a una ocurrencia del evento."
       ],
       "${ participantName } had declined an invitation to this event.": [
         "${ participantName } había rechazado una invitación a este evento."
       ],
       "${ participantName } had declined your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había rechazado tu invitación y había propuesto una nueva hora para una incidencia de este evento. La respuesta y la propuesta no están actualizadas."
+        "${ participantName } había rechazado tu invitación y había propuesto una nueva hora para una ocurrencia de este evento. La respuesta y la propuesta no están actualizadas."
       ],
       "${ participantName } had declined your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había rechazado tu invitación y había propuesto una nueva hora para este evento. La respuesta y la propuesta no están actualizadas."
@@ -2630,25 +2630,25 @@
         "${ participantName } había aceptado previamente tu invitación."
       ],
       "${ participantName } had previously declined your invitation to one occurrence of the event.": [
-        "${ participantName } había rechazado previamente tu invitación a una incidencia del evento."
+        "${ participantName } había rechazado previamente tu invitación a una ocurrencia del evento."
       ],
       "${ participantName } had previously declined your invitation.": [
         "${ participantName } había rechazado previamente tu invitación."
       ],
       "${ participantName } had previously tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } ya había aceptado provisionalmente tu invitación a una incidencia del evento."
+        "${ participantName } ya había aceptado provisionalmente tu invitación a una ocurrencia del evento."
       ],
       "${ participantName } had previously tentatively accepted your invitation.": [
         "${ participantName } ya había aceptado provisionalmente tu invitación."
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date.": [
-        "${ participantName } había propuesto una nueva hora para una incidencia de este evento. Esta propuesta no está actualizada."
+        "${ participantName } había propuesto una nueva hora para una ocurrencia de este evento. Esta propuesta no está actualizada."
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date. The event does not exist in your calendar anymore.": [
-        "${ participantName } había propuesto una nueva hora para una incidencia de este evento. Esta propuesta no está actualizada. El evento ya no existe en tu calendario."
+        "${ participantName } había propuesto una nueva hora para una ocurrencia de este evento. Esta propuesta no está actualizada. El evento ya no existe en tu calendario."
       ],
       "${ participantName } had proposed a new time for one occurrence of this event. This proposal is out of date. You have no calendars.": [
-        "${ participantName } había propuesto una nueva hora para una incidencia de este evento. Esta propuesta no está actualizada. No tienes ningún calendario."
+        "${ participantName } había propuesto una nueva hora para una ocurrencia de este evento. Esta propuesta no está actualizada. No tienes ningún calendario."
       ],
       "${ participantName } had proposed a new time for this event. This proposal is out of date.": [
         "${ participantName } había propuesto una nueva hora para este evento. Esta propuesta no está actualizada."
@@ -2660,19 +2660,19 @@
         "${ participantName } había propuesto una nueva hora para este evento. Esta propuesta no está actualizada. No tienes ningún calendario."
       ],
       "${ participantName } had tentatively accepted an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había aceptado provisionalmente una invitación y había propuesto una nueva hora para una incidencia de este evento. La respuesta y la propuesta no están actualizadas."
+        "${ participantName } había aceptado provisionalmente una invitación y había propuesto una nueva hora para una ocurrencia de este evento. La respuesta y la propuesta no están actualizadas."
       ],
       "${ participantName } had tentatively accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había aceptado provisionalmente una invitación y había propuesto una nueva hora para este evento. La respuesta y la propuesta no están actualizadas."
       ],
       "${ participantName } had tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } había aceptado provisionalmente una invitación a una incidencia del evento."
+        "${ participantName } había aceptado provisionalmente una invitación a una ocurrencia del evento."
       ],
       "${ participantName } had tentatively accepted an invitation to this event.": [
         "${ participantName } había aceptado provisionalmente una invitación a este evento."
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } había aceptado provisionalmente tu invitación y había propuesto una nueva hora para una incidencia de este evento. La respuesta y la propuesta no están actualizadas."
+        "${ participantName } había aceptado provisionalmente tu invitación y había propuesto una nueva hora para una ocurrencia de este evento. La respuesta y la propuesta no están actualizadas."
       ],
       "${ participantName } had tentatively accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } había aceptado provisionalmente tu invitación y había propuesto una nueva hora para este evento. La respuesta y la propuesta no están actualizadas."
@@ -2681,31 +2681,31 @@
         "${ participantName } no está en la lista de participantes."
       ],
       "${ participantName } proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha propuesto una nueva hora para una incidencia de este evento."
+        "${ participantName } ha propuesto una nueva hora para una ocurrencia de este evento."
       ],
       "${ participantName } proposed a new time for this event.": [
         "${ participantName } ha propuesto una nueva hora para este evento."
       ],
       "${ participantName } tentatively accepted an invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha aceptado provisionalmente una invitación y ha propuesto una nueva hora para una incidencia de este evento."
+        "${ participantName } ha aceptado provisionalmente una invitación y ha propuesto una nueva hora para una ocurrencia de este evento."
       ],
       "${ participantName } tentatively accepted an invitation and proposed a new time for this event.": [
         "${ participantName } ha aceptado provisionalmente una invitación y ha propuesto una nueva hora para este evento."
       ],
       "${ participantName } tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } ha aceptado provisionalmente una invitación a una incidencia del evento."
+        "${ participantName } ha aceptado provisionalmente una invitación a una ocurrencia del evento."
       ],
       "${ participantName } tentatively accepted an invitation to this event.": [
         "${ participantName } ha aceptado provisionalmente una invitación a este evento."
       ],
       "${ participantName } tentatively accepted your invitation and proposed a new time for one occurrence of this event.": [
-        "${ participantName } ha aceptado provisionalmente tu invitación y ha propuesto una nueva hora para una incidencia de este evento."
+        "${ participantName } ha aceptado provisionalmente tu invitación y ha propuesto una nueva hora para una ocurrencia de este evento."
       ],
       "${ participantName } tentatively accepted your invitation and proposed a new time for this event.": [
         "${ participantName } ha aceptado provisionalmente tu invitación y ha propuesto una nueva hora para este evento."
       ],
       "${ participantName } tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } ha aceptado provisionalmente tu invitación a una incidencia del evento."
+        "${ participantName } ha aceptado provisionalmente tu invitación a una ocurrencia del evento."
       ],
       "${ participantName } tentatively accepted your invitation.": [
         "${ participantName } ha aceptado provisionalmente tu invitación."
@@ -4791,10 +4791,10 @@
         "NOTA:"
       ],
       "This event occurrence was canceled.": [
-        "Se ha cancelado esta incidencia del evento."
+        "Se ha cancelado esta ocurrencia del evento."
       ],
       "This event occurrence was updated.": [
-        "Se ha actualizado esta incidencia del evento."
+        "Se ha actualizado esta ocurrencia del evento."
       ],
       "This event was updated.": [
         "Se ha actualizado este evento."
@@ -5507,9 +5507,6 @@
       ],
       "Please activate your search again": [
         "Activa de nuevo tu búsqueda."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Comprueba si tu ABN está registrado para el IVA transfronterizo."
       ],
       "Please complete the billing details": [
         "Completa los detalles de facturación."
@@ -6621,7 +6618,7 @@
         "Disfruta de acceso ilimitado con cualquier plan de ${ MAIL_APP_NAME }."
       ],
       "No credit card required.": [
-        "No se requiere tarjeta de débito o crédito."
+        "No se requiere tarjeta de crédito."
       ],
       "Start free trial": [
         "Iniciar prueba gratuita"
@@ -6892,7 +6889,7 @@
         "Solo se permite la escala del calendario gregoriano."
       ],
       "Recurring event has no occurrences": [
-        "El evento periódico no tiene incidencias."
+        "El evento periódico no tiene ocurrencias."
       ],
       "Recurring rule not supported": [
         "La regla recurrente no está admitida."
@@ -7396,12 +7393,12 @@
         "${ NumMessages } mensajes en la conversación"
       ],
       "${ numOccurrences } occurrence found": [
-        "${ numOccurrences } incidencia encontrada",
-        "${ numOccurrences } incidencias encontradas"
+        "${ numOccurrences } ocurrencia encontrada",
+        "${ numOccurrences } ocurrencias encontradas"
       ],
       "${ numOccurrences } occurrence found in the mail content": [
-        "${ numOccurrences } incidencia encontrada en el contenido del correo",
-        "${ numOccurrences } incidencias encontradas en el contenido del correo"
+        "${ numOccurrences } ocurrencia encontrada en el contenido del correo",
+        "${ numOccurrences } ocurrencias encontradas en el contenido del correo"
       ],
       "${ PASS_APP_NAME } allows you to store passwords, notes, and other sensitive information with end-to-end encryption. Available on ${ ios }, ${ android } and in your ${ browser }.": [
         "${ PASS_APP_NAME } te permite almacenar contraseñas, notas y otra información sensible con cifrado de extremo a extremo. Disponible en ${ ios }, ${ android } y en tu ${ browser }."
@@ -8579,7 +8576,7 @@
         "Solo tienes que confirmar tu selección y nosotros haremos el resto."
       ],
       "Keep your login and credit card details safe but always on hand by adding them to ${ PASS_APP_NAME }. It's free, and included with your ${ BRAND_NAME } Account.": [
-        "Mantén a salvo los detalles de tu inicio de sesión y de tu tarjeta de débito o crédito, pero tenlos siempre a mano al añadirlos a ${ PASS_APP_NAME }. Es gratis y está incluido en tu cuenta de ${ BRAND_NAME }."
+        "Mantén a salvo los detalles de tu inicio de sesión y de tu tarjeta de crédito, pero tenlos siempre a mano al añadirlos a ${ PASS_APP_NAME }. Es gratis y está incluido en tu cuenta de ${ BRAND_NAME }."
       ],
       "Keep your mailbox tidy by automatically clearing out trash and spam that have been there for more than 30 days.": [
         "Mantén ordenado tu buzón borrando automáticamente de la papelera y del spam los mensajes que hayan estado allí durante más de 30 días."
@@ -9655,7 +9652,7 @@
         "Esta es ahora tu ${ defaultEmailAddress } para enviar mensajes nuevos."
       ],
       "This link leads to a website that might be trying to steal your information, such as passwords and credit card details.": [
-        "Este enlace conduce a un sitio web que podría estar intentando robar tu información, como contraseñas y datos de tarjetas de débito o crédito."
+        "Este enlace conduce a un sitio web que podría estar intentando robar tu información, como contraseñas y detalles de tarjetas de crédito."
       ],
       "This link may be a homograph attack. Please verify this is the link you wish to visit, or don't open it.": [
         "Este enlace puede ser un ataque homógrafo. Verifica que este es el enlace que quieres visitar o no lo abras."
@@ -13369,7 +13366,7 @@
         "Etiquetas ilimitadas"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Inicios de sesión, notas y tarjetas de débito o crédito ilimitados"
+        "Inicios de sesión, notas y tarjetas de crédito ilimitados"
       ],
       "Unlimited messages per day": [
         "Mensajes al día ilimitados"
@@ -13657,7 +13654,7 @@
         "Bloquea los recursos de tu empresa frente a Internet pública y hazlos accesibles solo mediante tus puertas de enlace privadas."
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
-        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de débito o crédito, PayPal, criptomonedas y transferencia."
+        "Administra tu suscripción y personaliza también tu plan. Puedes pagar con tarjeta de crédito, PayPal, criptomonedas y transferencia."
       ],
       "On business days, receive support from the ${ BRAND_NAME } Customer Support team within 24 hours of requests": [
         "En días laborables, recibe soporte del equipo de atención al cliente de ${ BRAND_NAME } en las 24 horas siguientes a la solicitud"
@@ -17225,7 +17222,7 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Crea credenciales seguras de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de débito o crédito, etc."
+        "Crea detalles seguros de inicio de sesión en todos tus dispositivos. Incluye alias ilimitados, 20 cajas fuertes, 2FA integrada, relleno automático de la tarjeta de crédito, etc."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
         "Incluye más de 2950 servidores en más de 65 países. Conecta hasta 10 dispositivos, accede a servicios de streaming de todo el mundo, dispón de protección contra malware y de un bloqueador de anuncios, etc."

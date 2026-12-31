@@ -5456,6 +5456,9 @@
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
         "${ LUMO_SHORT_APP_NAME } kon de skill niet schrijven. Probeer het opnieuw."
       ],
+      "${ LUMO_SHORT_APP_NAME } couldn’t update the canvas. Regenerate this response to try again.": [
+        "${ LUMO_SHORT_APP_NAME } kon het canvas niet bijwerken. Genereer dit antwoord opnieuw om het nog eens te proberen."
+      ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "${ LUMO_SHORT_APP_NAME } heeft lokale databaseopslag (IndexedDB) nodig om te kunnen werken, maar deze is niet beschikbaar in deze browser. Dit kan gebeuren wanneer cookies of websitegegevens worden geblokkeerd, tijdens privé browsen of wanneer de vergrendelingsmodus is ingeschakeld. Sta websitegegevens voor deze site toe en laad opnieuw."
       ],
@@ -11330,9 +11333,6 @@
       "Photo not found": [
         "Foto niet gevonden"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Controleer of uw ABN geregistreerd is voor grensoverschrijdende btw."
-      ],
       "Please complete the billing details": [
         "Voltooi de factuurgegevens"
       ],
@@ -11431,6 +11431,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Het geüploade bestand komt niet overeen met het origineel. Probeer het opnieuw."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Dit ABN-nummer is niet geregistreerd voor GST. Laat dit veld leeg om door te gaan."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dit veld overschrijdt het maximum ${ maximumLength } tekens."

@@ -5521,9 +5521,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Prije ponovne aktivacije pretplate dodajte način plaćanja."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Provjerite je li Vaš ABN registriran za prekogranični PDV."
-      ],
       "Please complete the billing details": [
         "Unesite podatke za naplatu."
       ],
@@ -5747,6 +5744,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Te datoteke za oporavak ne odgovaraju trenutačnim podacima za oporavak Vašeg korisničkog računa. Možda su zastarjele ili pripadaju drugom korisničkom računu. Pokušajte s drugim načinom oporavka."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Ovaj ABN nije registriran za GST. Da biste nastavili, ostavite ovo polje prazno."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Ovaj kôd ili poveznica više nisu valjani. Pokušajte ponovno."
@@ -10755,6 +10755,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Vaša organizacija upravlja Vašim korisničkim računom. Podijelite ovaj potvrdni kôd s administratorom svoje organizacije kako bi mogao odobriti ponovno postavljanje Vaše lozinke."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Vaša organizacija upravlja Vašom adresom e-pošte. Za promjenu adrese obratite se administratoru."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Vaša organizacija upravlja adresom e-pošte za oporavak. Za izmjenu se obratite administratoru."

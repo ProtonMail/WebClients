@@ -578,7 +578,7 @@
         "Stäng denna banner"
       ],
       "Collaborate on documents": [
-        "Samarbeta i dokument"
+        "Samarbeta kring dokument"
       ],
       "Compare all plans": [
         "Jämför alla paket"
@@ -2247,7 +2247,7 @@
     },
     "b2b_trials_Action": {
       "Cancel subscription": [
-        "Avsluta prenumeration"
+        "Avbryt prenumeration"
       ],
       "Keep subscription": [
         "Behåll prenumeration"
@@ -5482,9 +5482,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Lägg till en betalningsmetod innan du återaktiverar din prenumeration"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Kontrollera om ditt ABN är registrerat för gränsöverskridande moms."
-      ],
       "Please complete the billing details": [
         "Fyll i faktureringsdetaljerna."
       ],
@@ -5649,7 +5646,7 @@
         "Administratörens godkännande hade löpt ut innan det nya lösenordet angavs."
       ],
       "The amount due has changed. Please try again.": [
-        "Det förfallna beloppet har ändrats. Försök igen."
+        "Beloppet som ska betalas har ändrats. Försök igen."
       ],
       "The email addresses do not match": [
         "E-postadresserna matchar inte"
@@ -5673,7 +5670,7 @@
         "Policynamnet måste vara mellan 3 och 40 tecken."
       ],
       "The role could not be removed from ${ names }": [
-        "Det gick inte att ta bort rollen från ${ names }."
+        "Rollen kunde inte tas bort från ${ names }"
       ],
       "The role could not be updated for ${ names }": [
         "Det gick inte att uppdatera rollen för ${ names }."
@@ -5704,6 +5701,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Dessa återställningsfiler matchar inte ditt kontos nuvarande återställningsdata. De kan vara föråldrade eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Detta ABN är inte registrerat för GST. Lämna fältet tomt för att fortsätta."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Denna kod eller länk är inte längre giltig. Försök igen."
@@ -6201,7 +6201,7 @@
         "Lagringsutrymme tilldelat dig: ${ assignedStorage }"
       ],
       "The subscription will be billed to the primary admin of this plan.": [
-        "Prenumerationen kommer att faktureras till den primära adminen för detta paket."
+        "Prenumerationen kommer att faktureras till den primära administratören av detta paket."
       ],
       "You are invited to join ${ invite.OrganizationName }": [
         "Du är inbjuden att gå med i ${ invite.OrganizationName }"
@@ -6510,7 +6510,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
+        "Denna webbläsare stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "This security key is already registered to your account.": [
         "Den här säkerhetsnyckeln är redan registrerad på ditt konto."
@@ -7034,7 +7034,7 @@
         "Flytande tider stöds inte"
       ],
       "Malformed all-day event": [
-        "Felaktig heldagshändelse"
+        "Felaktigt utformad heldagshändelse"
       ],
       "Malformed end time": [
         "Felaktig sluttid"
@@ -7043,7 +7043,7 @@
         "Felaktig återkommande händelse"
       ],
       "Malformed start time": [
-        "Felaktig starttid"
+        "Felaktigt formaterad starttid"
       ],
       "Only the Gregorian calendar scale is allowed": [
         "Endast den gregorianska kalenderskalan är tillåten"
@@ -7924,7 +7924,7 @@
         "Vill du verkligen kasta dina ändringar?"
       ],
       "Are you sure you want to discard your import?": [
-        "Vill du verkligen kasta din import?"
+        "Är du säker på att du vill kasta din import?"
       ],
       "Are you sure you want to give administrative privileges to this user?": [
         "Vill du verkligen ge den här användaren administratörsrättigheter?"
@@ -7948,10 +7948,10 @@
         "Be din organisationsadmin att konfigurera gateways."
       ],
       "Assign this role to groups by name or email.": [
-        "Tilldela den här rollen till grupper efter namn eller e-post."
+        "Tilldela denna roll till grupper efter namn eller e-post."
       ],
       "Assign this role to users by name or email.": [
-        "Tilldela rollen till användare via namn eller e-post."
+        "Tilldela denna roll till användare efter namn eller e-post."
       ],
       "Assigned directly": [
         "Tilldelad direkt"
@@ -9778,7 +9778,7 @@
         "Denna roll kan inte redigeras"
       ],
       "This role will have access to sensitive permissions.": [
-        "Den här rollen får åtkomst till känsliga behörigheter."
+        "Denna roll kommer att ha åtkomst till känsliga behörigheter."
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Denna tjänst är inte tillgänglig för användare som loggar in med enkel inloggning."
@@ -10610,6 +10610,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Din organisation hanterar ditt konto. Dela denna bekräftelsekod med en administratör för din organisation så de kan godkänna din lösenordsåterställning."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Din organisation hanterar din e-post för återställning. Kontakta din administratör för att ändra den."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Din organisation hanterar din e-post för återställning. Kontakta din administratör för att ändra den."
@@ -12349,7 +12352,7 @@
         "Ditt konto riskerar att tas bort. För att undvika dataförlust, be din admin att uppgradera. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "Lagringsutrymmet är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
+        "Ditt lagringsutrymme är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Din prenumeration har upphört. ${ cta } och för att undvika dataförlust."
@@ -13381,7 +13384,7 @@
         "Privat säkerhetskopiering av foton"
       ],
       "Proofread and refine your emails": [
-        "Korrekturläs och finjustera din e-post"
+        "Korrekturläs och finjustera dina e-postmeddelanden"
       ],
       "Quickly craft replies": [
         "Skapa svar snabbt"
@@ -13746,7 +13749,7 @@
         "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade dokument."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
+        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias m.m."
@@ -15108,7 +15111,7 @@
         "Paketbyte är inkompatibelt av följande skäl:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Återaktivera först din prenumeration för att minska antalet utökningar."
+        "Återaktivera först din prenumeration för att minska antalet tillägg."
       ],
       "Processing payment": [
         "Bearbetar betalning"
@@ -17594,7 +17597,7 @@
         "Inkluderar stöd för 3 anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias, kalenderdelning m.m."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ]
     },
     "Spotlight": {
@@ -18306,7 +18309,7 @@
         "${ planName } ger ditt team vad de behöver för att bli mer produktiva och organiserade i sitt arbete med åtkomst till alla ${ BRAND_NAME }-appar och deras premiumfunktioner."
       ],
       "${ planName } gives your team what they need to be more productive, organized, and in control of their inbox, schedule, and more.": [
-        "${ planName } ger ditt team vad de behöver för att bli mer produktiva, organiserade och ha kontroll över sin inkorg, sitt schema m.m."
+        "${ planName } ger ditt team vad de behöver för att bli mer produktiva, organiserade och ha kontroll över sin inkorg, sitt schema med mera."
       ],
       "${ planName } goes beyond the basics to help you be more productive, organized, and in control of your inbox, email identity, and more.": [
         "${ planName } går utöver grunderna för att hjälpa dig att bli mer produktiv, organiserad och ha kontroll över din inkorg, e-postidentitet m.m."
@@ -18434,7 +18437,7 @@
         "Om du överskrider gränserna för gratispaketet kommer du inte att kunna:"
       ],
       "If your usage exceeds free plan limits, you may experience restricted access to product features and your data.": [
-        "Om din användning överskrider gränserna för gratispaketet kan du uppleva begränsad åtkomst till produktfunktioner och din data."
+        "Om din användning överskrider gränserna för gratispaketet kan du uppleva begränsad åtkomst till produktfunktioner och dina data."
       ],
       "Invited members will be removed from your organization": [
         "Inbjudna medlemmar kommer att tas bort från din organisation"
@@ -18884,7 +18887,7 @@
         "Verifieringen lyckades."
       ],
       "You have successfully canceled your subscription.": [
-        "Du har avbrutit din prenumeration."
+        "Du har avslutat din prenumeration."
       ],
       "You will receive your username via email within a minute if you entered a valid recovery email address.": [
         "Du kommer få ditt användarnamn via e-post inom en minut om du har angett en giltig e-postadress för återställning."
@@ -18981,13 +18984,13 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Skapa säkra inloggningsuppgifter på alla dina enheter. Innehåller obegränsade alias, 20 valv, integrerad 2FA, automatisk ifyllning av kreditkort m.m."
+        "Skapa säkra inloggningsuppgifter på alla dina enheter. Innehåller obegränsade alias, 20 valv, integrerad 2FA, automatisk ifyllning av kreditkort med mera."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
-        "Inkluderar 2950+ servrar i 65+ länder, anslut upp till 10 enheter, få åtkomst till världsomspännande streamingtjänster, skadlig kod och annonsblockerare m.m."
+        "Inkluderar 2950+ servrar i 65+ länder, anslut upp till 10 enheter, få åtkomst till världsomspännande streamingtjänster, skadlig kod- och annonsblockerare med mera."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar versionshistorik, krypterad fildelning m.m."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar versionshistorik, krypterad fildelning med mera."
       ]
     },
     "Tab": {
@@ -20122,7 +20125,7 @@
         "Organisationsnamn"
       ],
       "Organization setup": [
-        "Konfigurera organisation"
+        "Organisationsinställning"
       ],
       "Origin": [
         "Ursprung"
@@ -20353,7 +20356,7 @@
         "Ange organisationsnamn"
       ],
       "Set recovery methods": [
-        "Konfigurera återställningsmetoder"
+        "Ställ in återställningsmetoder"
       ],
       "Set up authenticator app": [
         "Konfigurera autentiseringsapp"
@@ -20904,7 +20907,7 @@
         "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
-        "Gmail kategoriserar automatiskt vissa e-postmeddelanden som sociala eller kampanjer. Du kan välja var du vill importera dessa e-postmeddelanden till."
+        "Gmail kategoriserar automatiskt vissa e-postmeddelanden som sociala eller kampanjer. Du kan välja vart du vill importera dessa e-postmeddelanden till."
       ],
       "Identity provider’s public key to sign authentication assertions. Get the certificate hash from your identity provider.": [
         "Identitetsleverantörens offentliga nyckel används för att signera autentiseringspåståenden. Hämta certifikathashen från din identitetsleverantör."
@@ -21764,7 +21767,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN m.m."
+        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN med mera."
       ]
     },
     "vpn_signup_three_plans: Info": {
@@ -21819,7 +21822,7 @@
         "Krypterad och säker ${ MAIL_APP_NAME }-e-postadress. Du kan enkelt skicka Bitcoin till vem som helst med bara deras ${ BRAND_NAME }-namn."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "Överför Bitcoin på ett säkert sätt via e-post istället för att använda komplexa Bitcoin-adresser med 26 tecken som är känsliga för fel"
+        "Överför Bitcoin på ett säkert sätt via e-post istället för att använda komplexa Bitcoin-adresser med 26 tecken som är felbenägna"
       ]
     },
     "wallet_signup_2024:app-switcher": {

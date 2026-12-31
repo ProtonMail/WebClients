@@ -530,7 +530,7 @@
         "Concluído"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "regredir para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "mudar para o plano inferior ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Transferir"
@@ -828,9 +828,6 @@
       ],
       "Import from Outlook": [
         "Importar do Outlook"
-      ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Atualização importante disponível. Para continuar a utilizar a aplicação, atualize para a versão mais recente. ${ downloadUpdate }"
       ],
       "In the morning": [
         "Pela manhã"
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Subscrever"
+      ],
+      "Switch account": [
+        "Trocar de conta"
       ],
       "Switch or add account": [
         "Trocar ou adicionar conta"
@@ -2816,7 +2816,7 @@
         "Todas as funcionalidades premium do ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Cancelar e regredir"
+        "Cancelar e mudar para um plano inferior"
       ],
       "Cloud storage and sharing for large files": [
         "Armazenamento na nuvem e partilha de ficheiros grandes"
@@ -5307,7 +5307,7 @@
         "O servidor IMAP é obrigatório."
       ],
       "Incorrect backup password. Please try again.": [
-        "A palavra-passe de segurança não é correta. Tente novamente."
+        "A palavra-passe de backup não é correta. Tente novamente."
       ],
       "Incorrect password. Please try again.": [
         "A palavra-passe está incorreta. Tente novamente."
@@ -5507,9 +5507,6 @@
       ],
       "Please activate your search again": [
         "Ative a pesquisa novamente."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verifique se o seu ABN está registado para IVA transfronteiriço."
       ],
       "Please complete the billing details": [
         "Preencha os detalhes de faturação."
@@ -8131,7 +8128,7 @@
         "Não está a ver nada? Lembre-se de desativar os bloqueadores de pop-ups."
       ],
       "Downgrade": [
-        "Regredir"
+        "Mudar para um plano inferior"
       ],
       "Download application logs for troubleshooting": [
         "Transferir os registos da aplicação para a resolução de problemas"
@@ -10162,7 +10159,7 @@
         "Tem atualmente sessão iniciada como ${ username }."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
-        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para regredir."
+        "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para mudar para um plano inferior."
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas Definições."
@@ -14573,7 +14570,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Confirmar regressão"
+        "Confirmar a mudança para um plano inferior"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Manter ${ passBusinessPlanTitle }"
@@ -14638,7 +14635,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Regredir para o ${ passBasicPlanTitle }"
+        "Mudar para o plano inferior ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16385,7 +16382,7 @@
         "${ storage } ${ percentage }% cheio"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Ao regredir, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
+        "Ao mudar para um plano inferior, perderá os seguintes benefícios. Tem a certeza de que deseja continuar?"
       ],
       "contact your administrator": [
         "contacte o seu administrador"
@@ -16839,7 +16836,7 @@
         "Manter o pagamento automático"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender regredir ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos regredir automaticamente a sua conta, o que implicará a perda de muitas funcionalidades."
+        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender mudar para um plano inferior ou alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, se se esquecer de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos mudar automaticamente a sua conta para um plano inferior, o que implicará a perda de muitas funcionalidades."
       ]
     },
     "Subscription saving": {
@@ -17738,7 +17735,7 @@
         "Não dê oportunidade ao spam"
       ],
       "Downgrade account": [
-        "Regredir a conta"
+        "Mudar a conta para um plano inferior"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
         "Transferir as aplicações do ${ DRIVE_APP_NAME }"

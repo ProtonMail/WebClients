@@ -2966,10 +2966,10 @@
     },
     "Alias promotion": {
       "Get 10 aliases for free!": [
-        "Hol dir 10 Aliasse kostenlos"
+        "Hol dir 10 Aliase kostenlos"
       ],
       "Get unlimited aliases!": [
-        "Erhalte unbegrenzte Aliasse"
+        "Erhalte unbegrenzte Aliase"
       ],
       "Try ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } ausprobieren"
@@ -4407,6 +4407,9 @@
       "Open source": [
         "Open Source"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "um weniger als ${ formattedMinimum } Guthaben überzogen"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Sobald dieser Betrag erreicht ist, wird das automatische Aufladen bis zum nächsten Monat pausiert."
       ],
@@ -4456,6 +4459,9 @@
       ],
       "Cached input": [
         "Zwischengespeicherte Eingabe"
+      ],
+      "Characters translated": [
+        "Zeichen übersetzt"
       ],
       "Chat": [
         "Chat"
@@ -6415,7 +6421,7 @@
         "Du hast bereits Gmail-Adressen, die an ${ MAIL_APP_NAME } weiterleiten. Verbinde unten eine, um E-Mails direkt mit ${ MAIL_APP_NAME } zu senden und zu empfangen."
       ],
       "You can customize the list of domains where certain auto functions in ${ PASS_APP_NAME } browser extension (Autofill, Autosuggest, Autosave) should not be run.": [
-        "Du kannst die Liste der Domains anpassen, in denen bestimmte automatische Funktionen in der ${ PASS_APP_NAME }-Browser-Erweiterung (Automatisches Ausfüllen, Autovervollständigung, Automatisches Speichern) nicht ausgeführt werden sollen."
+        "Du kannst die Liste der Domains anpassen, in denen bestimmte automatische Funktionen in der ${ PASS_APP_NAME }-Browsererweiterung (Automatisches Ausfüllen, Autovervollständigung, Automatisches Speichern) nicht ausgeführt werden sollen."
       ],
       "You can enforce the password rules that organization members will use when they generate a password in ${ PASS_APP_NAME }.": [
         "Du kannst die Passwortregeln erzwingen, die Organisationsmitglieder verwenden, wenn sie ein Passwort in ${ PASS_APP_NAME } erzeugen."
@@ -6846,7 +6852,7 @@
         "**Kollaborativ:** Online-Dokumenteneditor"
       ],
       "**GDPR** and **HIPAA** compliant": [
-        "**GDPR**- und **HIPAA**-konform"
+        "**DSGVO**- und **HIPAA**-konform"
       ],
       "**ISO 27001** certified": [
         "**ISO 27001** zertifiziert"
@@ -8569,9 +8575,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Bitte füge eine Zahlungsmethode hinzu, bevor du dein Abonnement reaktivierst."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Bitte überprüfe, ob deine ABN für die grenzüberschreitende Mehrwertsteuer registriert ist"
-      ],
       "Please complete the billing details": [
         "Bitte vervollständige die Rechnungsdaten."
       ],
@@ -8882,6 +8885,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Diese Wiederherstellungsdateien stimmen nicht mit den aktuellen Wiederherstellungsdaten deines Kontos überein. Möglicherweise sind sie veraltet oder gehören zu einem anderen Konto. Verwende stattdessen eine andere Wiederherstellungsmethode."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Diese ABN ist nicht für die GST registriert. Lass dieses Feld leer, um fortzufahren."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Dieser Code oder Link ist nicht mehr gültig. Bitte versuche es erneut."
@@ -9839,7 +9845,7 @@
         "Unbeschränkte Ordner, Kategorien und Filter"
       ],
       "Unlimited hide-my-email aliases": [
-        "Unbegrenzte hide-my-email-Aliasse"
+        "Unbegrenzte hide-my-email-Aliase"
       ],
       "Use your own email domain": [
         "Nutze deine eigene E-Mail-Domain"
@@ -10812,7 +10818,7 @@
     },
     "Import calendar; import invitation": {
       "Imported invitations appear in ${ CALENDAR_APP_NAME } as simple events without organizer and participant details. To get event updates and see participants, ask organizers to invite you using your ${ BRAND_NAME } email address.": [
-        "Importierte Einladungen werden in ${ CALENDAR_APP_NAME } als einfache Termine ohne Details zu Organisator und Teilnehmenden angezeigt. Um Aktualisierungen von Terminen zu erhalten und die Teilnehmenden zu sehen, bitte die Organisatoren, dich über deine ${ BRAND_NAME }-E-Mail-Adresse einzuladen."
+        "Importierte Einladungen werden in ${ CALENDAR_APP_NAME } als einfache Termine ohne Details zu Organisator und Teilnehmern angezeigt. Um Aktualisierungen von Terminen zu erhalten und die Teilnehmer zu sehen, bitte die Organisatoren, dich über deine ${ BRAND_NAME }-E-Mail-Adresse einzuladen."
       ],
       "This file contains an event invitation:": [
         "Diese Datei enthält eine Termineinladung:",
@@ -11507,7 +11513,7 @@
         "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität\n– unbegrenzte **hide-my-email-Aliase** und **Dark-Web-Warnungen**, falls deine Daten jemals geleakt werden."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email-Aliassen und Darknet-Warnmeldungen, falls deine Daten je nach außen gelangen."
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email-Aliasen und Darknet-Warnmeldungen, falls deine Daten je nach außen gelangen."
       ],
       "${ vpnPlus } required for Country level connection.": [
         "${ vpnPlus } ist für die länderbasierte Verbindung notwendig."
@@ -11638,7 +11644,7 @@
         "Eine Telefonnummer kann nur ein ${ BRAND_NAME }-Konto verifizieren."
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
-        "Ein Servicekonto ist eine maschinelle Identität, die zu deiner Organisation und nicht zu einem einzelnen Benutzer gehört. Nutze es, um ${ BRAND_NAME }-Dienste über die CLI oder API zu automatisieren. Niemand kann sich bei einem Servicekonto anmelden – es handelt nur über Zugangstoken."
+        "Ein Servicekonto ist eine maschinelle Identität, die zu deiner Organisation und nicht zu einem einzelnen Benutzer gehört. Nutze es, um ${ BRAND_NAME }-Dienste über das CLI oder die API zu automatisieren. Niemand kann sich bei einem Servicekonto anmelden – es handelt nur über Zugangstoken."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
         "Es wurde versucht, sich mit deinem Passwort bei deinem ${ BRAND_NAME }-Konto anzumelden. Bestätige, dass du es warst, um fortzufahren."
@@ -12123,7 +12129,7 @@
         "Indem du Personen, denen du vertraust, als Wiederherstellungskontakte hinzufügst, können wir ihnen eine E-Mail senden, um dir zu helfen, falls du Probleme beim Wiederherstellen deiner Daten nach dem Zurücksetzen des Passworts hast. Du kannst auch ein Wiederherstellungskontakt für andere sein."
       ],
       "By creating a ${ PASS_APP_NAME } account with your SimpleLogin email, you can manage your aliases directly from ${ PASS_APP_NAME }.": [
-        "Wenn du ein ${ PASS_APP_NAME }-Konto mit deiner SimpleLogin-E-Mail-Adresse erstellst, kannst du deine Aliasse direkt von ${ PASS_APP_NAME } aus verwalten."
+        "Wenn du ein ${ PASS_APP_NAME }-Konto mit deiner SimpleLogin-E-Mail-Adresse erstellst, kannst du deine Aliase direkt von ${ PASS_APP_NAME } aus verwalten."
       ],
       "By disabling account monitor, you will also clear your entire history. Are you sure you want to disable this?": [
         "Wenn du die Kontoüberwachung deaktivierst, löschst du auch deinen gesamten Verlauf. Möchtest du sie wirklich deaktivieren?"
@@ -12148,6 +12154,9 @@
       ],
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Wenn diese Option aktiviert ist, kannst du dich nur noch mit deinem Benutzernamen **${ username }** oder mit **${ firstEmail }** anmelden."
+      ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Aufrufe der ${ appName }-API durch deine Organisation."
       ],
       "Can you access your active session?": [
         "Kannst du auf deine aktive Sitzung zugreifen?"
@@ -12368,6 +12377,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Gutschrift für den ungenutzten Teil deines vorherigen Abonnements"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Von jedem Mitglied in den letzten 30 Tagen verbrauchte Guthaben und wer die API nutzen kann."
       ],
       "Current plan": [
         "Aktuelles Abonnement"
@@ -12636,7 +12648,7 @@
         "E-Mails, die mit der Kategorie ${ nameDeleted } gekennzeichnet sind, werden nicht gelöscht und sind weiterhin im entsprechenden Ordner zu finden."
       ],
       "Employees can't go online without a VPN connection": [
-        "Mitarbeitende können ohne VPN-Verbindung nicht ins Internet gehen"
+        "Mitarbeiter können ohne VPN-Verbindung nicht ins Internet gehen"
       ],
       "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
         "Aktiviere ${ name }, damit es wieder auf ${ BRAND_NAME }-Dienste zugreifen kann."
@@ -12828,7 +12840,7 @@
         "Gültig bis ${ ExpMonth }/${ ExpYear }"
       ],
       "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
-        "Entdecke unbegrenzte Aliasse, Team-Tresore, SSO und Administratorrichtlinien – ohne Verpflichtung."
+        "Entdecke unbegrenzte Aliase, Team-Tresore, SSO und Administratorrichtlinien – ohne Verpflichtung."
       ],
       "Facebook": [
         "Facebook"
@@ -13023,7 +13035,7 @@
         "Folgendes passiert, wenn du fortfährst:"
       ],
       "Hide-my-email aliases and dark-web alerts": [
-        "Hide-my-email-Aliasse und Darknet-Warnmeldungen"
+        "Hide-my-email-Aliase und Darknet-Warnmeldungen"
       ],
       "Hides identifying information by loading remote content through a proxy. Option to store content as attachments.": [
         "Verbirgt identifizierende Informationen, indem Inhalte aus externen Quellen über einen Proxy geladen werden. Option zum Speichern von Inhalten als Anhänge."
@@ -13849,6 +13861,9 @@
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "PC Magazine Editors Choice Award mit einer Bewertung von 5 von 5 Sternen"
       ],
+      "per 1 million characters": [
+        "pro 1 Million Zeichen"
+      ],
       "per month": [
         "pro Monat"
       ],
@@ -14361,7 +14376,7 @@
         "Schritt ${ step }/${ totalSteps }"
       ],
       "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
-        "Teile keine Passwörter mehr per E-Mail oder Chat. Lade Kolleginnen und Kollegen in einen verschlüsselten Team-Tresor ein und verwalte den Zugriff an einem Ort."
+        "Teile keine Passwörter mehr per E-Mail oder Chat. Lade Kollegen in einen verschlüsselten Team-Tresor ein und verwalte den Zugriff an einem Ort."
       ],
       "Storage allocated to other users in this organisation": [
         "Speicher, der anderen Benutzern in dieser Organisation zugewiesen ist"
@@ -15629,6 +15644,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Du benötigst einen aktiven persönlichen Kalender, um deine Termine aus ICS importieren zu können."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Du zahlst nur für den Text, den du zur Übersetzung einreichst. Die Credits werden von deinem API-Guthaben abgezogen – demselben, das auch die ${ LUMO_SHORT_APP_NAME }-API nutzt."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Du hast mit diesem Angebot ${ discountAmount } gespart"
       ],
@@ -15781,6 +15799,9 @@
       "Your browser blocked the new tab.": [
         "Dein Browser hat den neuen Tab blockiert."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Deine Aufrufe der ${ appName }-API."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Deine Daten sind bereit für den Import von ${ importedEmailAddressStrong } in dein ${ BRAND_NAME }-Konto."
       ],
@@ -15861,6 +15882,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Dein Konto wird von deiner Organisation verwaltet. Teile diesen Bestätigungscode einem Administrator deiner Organisation mit, damit dieser das Zurücksetzen deines Passworts genehmigen kann."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Deine Organisation verwaltet deine E-Mail-Adresse. Wende dich an deinen Administrator, um sie zu ändern."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Deine Organisation verwaltet deine Wiederherstellungs-E-Mail-Adresse. Wende dich an deinen Administrator, um diese Adresse ändern zu lassen."
@@ -16998,6 +17022,9 @@
       ],
       "Category": [
         "Kategorie"
+      ],
+      "Characters translated": [
+        "Zeichen übersetzt"
       ],
       "Choose a name for the generated certificate file": [
         "Wähle einen Namen für die erzeugte Zertifikatsdatei"
@@ -18319,7 +18346,7 @@
         "Unlimited"
       ],
       "Unlimited hide-my-email aliases": [
-        "Unbegrenzte Hide-my-email-Aliasse"
+        "Unbegrenzte Hide-my-email-Aliase"
       ],
       "Unlimited logins and devices": [
         "Unbegrenzte Anmeldungen und Geräte"
@@ -20060,7 +20087,7 @@
       ],
       "${ n } email address": [
         "${ n } E-Mail-Adresse",
-        "${ n } E-Mail-Adressen/Aliasse"
+        "${ n } E-Mail-Adressen/Aliase"
       ],
       "${ n } email address per user": [
         "${ n } E-Mail-Adresse pro Benutzer",
@@ -20080,7 +20107,7 @@
       ],
       "${ n } hide-my-email alias": [
         "${ n } hide-my-email-Alias",
-        "${ n } hide-my-email-Aliasse"
+        "${ n } hide-my-email-Aliase"
       ],
       "${ n } label": [
         "${ n } Kategorie",
@@ -20138,7 +20165,7 @@
         "1 Benutzer"
       ],
       "10 email addresses/aliases": [
-        "10 E-Mail-Adressen/Aliasse"
+        "10 E-Mail-Adressen/Aliase"
       ],
       "10 more premium features": [
         "10 weitere Premium-Funktionen"
@@ -20467,7 +20494,7 @@
         "Unbegrenzte Geräte"
       ],
       "Unlimited devices and aliases": [
-        "Unbegrenzt viele Geräte und Aliasse"
+        "Unbegrenzt viele Geräte und Aliase"
       ],
       "Unlimited filters": [
         "Unbegrenzte Anzahl von Filtern"
@@ -20544,7 +20571,7 @@
         "VPN mit Werbeblocker und Malware-Schutz"
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
-        "Wir scannen das Dark Web, um zu überprüfen, ob deine ${ BRAND_NAME }-Adressen oder Aliasse veröffentlicht wurden, und benachrichtigen dich sofort, wenn wir etwas finden."
+        "Wir scannen das Dark Web, um zu überprüfen, ob deine ${ BRAND_NAME }-Adressen oder Aliase veröffentlicht wurden, und benachrichtigen dich sofort, wenn wir etwas finden."
       ]
     },
     "new_plans: feature highlight": {
@@ -20811,7 +20838,7 @@
         "Erstelle bis zu ${ n } Kalender oder füge Kalender von Freunden, Familie, Kollegen und Organisationen hinzu"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
-        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliasse, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z. B. MaxEinkauf@${ domain } für Einkaufskonten."
+        "Erstelle bis zu ${ n } E-Mail-Adressen/-Aliase, die du Familienmitgliedern zuweisen kannst. Nutze sie für Online-Identitäten, z. B. MaxEinkauf@${ domain } für Einkaufskonten."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
         "Eigene Domains für Aliase, zusätzliche Postfächer, Versenden von E-Mails über Aliase und mehr"
@@ -20898,7 +20925,7 @@
         "Schütze deine Familie vor schädlichen Websites und greife auf unsere Hochgeschwindigkeits-VPN-Server zu, um deine Lieblingsinhalte zu streamen."
       ],
       "Protect your real email address from being disclosed or leaked with aliases (a randomly-generated email address that forwards emails to your main inbox).": [
-        "Schütze deine echte E-Mail-Adresse davor, offengelegt oder geleakt zu werden, indem du E-Mail-Aliasse (eine zufällig generierte E-Mail-Adresse, die E-Mails direkt an deinen Posteingang weiterleitet) verwendest."
+        "Schütze deine echte E-Mail-Adresse davor, offengelegt oder geleakt zu werden, indem du E-Mail-Aliase (eine zufällig generierte E-Mail-Adresse, die E-Mails direkt an deinen Posteingang weiterleitet) verwendest."
       ],
       "Provides the highest level of account security protection and specialist support": [
         "Bietet ein Höchstmaß an Kontosicherheit und Support durch Experten."
@@ -21002,7 +21029,7 @@
         "Erhöhe deinen Speicherplatz auf ${ bundleStorage } pro Benutzer."
       ],
       "Browser extension": [
-        "Browser-Erweiterung"
+        "Browsererweiterung"
       ],
       "Censorship circumvention": [
         "Zensurumgehung"
@@ -22096,7 +22123,7 @@
     },
     "Pass B2B onboarding spotlight": {
       "Go to your vault to manage your passwords, aliases, and more.": [
-        "Gehe zu deinem Tresor, um deine Passwörter, Aliasse und mehr zu verwalten."
+        "Gehe zu deinem Tresor, um deine Passwörter, Aliase und mehr zu verwalten."
       ],
       "Set up your organization": [
         "Organisation einrichten"
@@ -22201,10 +22228,10 @@
         "${ appName }-Vorteile"
       ],
       "${ PASS_APP_NAME } is available as a browser extension on Firefox Add-ons.": [
-        "${ PASS_APP_NAME } ist als Browser-Erweiterung unter Firefox Add-ons verfügbar."
+        "${ PASS_APP_NAME } ist als Browsererweiterung unter Firefox Add-ons verfügbar."
       ],
       "${ PASS_APP_NAME } is available as a browser extension on the Chrome Web Store.": [
-        "${ PASS_APP_NAME } ist als Browser-Erweiterung im Chrome Web Store verfügbar."
+        "${ PASS_APP_NAME } ist als Browsererweiterung im Chrome Web Store verfügbar."
       ],
       "${ PLAN_NAMES[PLANS.PASS_LIFETIME] } at ${ priceString }.": [
         "${ PLAN_NAMES[PLANS.PASS_LIFETIME] } für ${ priceString }."
@@ -22225,7 +22252,7 @@
         "Alarmierung bei kompromittierten E-Mails und anfälligen Passwörtern"
       ],
       "Aliases for email protection from breaches": [
-        "Aliasse zum Schutz vor E-Mail-Datenlecks"
+        "Aliase zum Schutz vor E-Mail-Datenlecks"
       ],
       "But you can get ${ discountPercentString } off by upgrading to **${ upsellPlanTitle }** — it’s just ${ relativePrice } extra per month.": [
         "Aber du kannst ${ discountPercentString } Rabatt erhalten, wenn du auf **${ upsellPlanTitle }** upgradest – es kostet nur zusätzlich ${ relativePrice } pro Monat."
@@ -25509,14 +25536,14 @@
       ],
       "${ FREE_PASS_ALIASES } hide-my-email alias": [
         "${ FREE_PASS_ALIASES } hide-my-email-Alias",
-        "${ FREE_PASS_ALIASES } hide-my-email-Aliasse"
+        "${ FREE_PASS_ALIASES } hide-my-email-Aliase"
       ],
       "${ FREE_PASS_ALIASES } hide-my-email alias to fight spam": [
         "${ FREE_PASS_ALIASES } Hide-my-email-Alias, um Spam zu bekämpfen",
-        "${ FREE_PASS_ALIASES } Hide-my-email-Aliasse, um Spam zu bekämpfen"
+        "${ FREE_PASS_ALIASES } Hide-my-email-Aliase, um Spam zu bekämpfen"
       ],
       "${ FREE_PASS_ALIASES } hide-my-email aliases to fight spam": [
-        "${ FREE_PASS_ALIASES } hide-my-email-Aliasse, um Spam zu bekämpfen"
+        "${ FREE_PASS_ALIASES } hide-my-email-Aliase, um Spam zu bekämpfen"
       ],
       "${ MAIL_SHORT_APP_NAME } Free": [
         "${ MAIL_SHORT_APP_NAME } Free"
@@ -25878,7 +25905,7 @@
         "Ultraschnelles und privates VPN"
       ],
       "Unlimited hide-my-email aliases": [
-        "Unbegrenzte hide-my-email-Aliasse"
+        "Unbegrenzte hide-my-email-Aliase"
       ],
       "Unlimited vaults for your passwords": [
         "Unbegrenzte Anzahl von Tresoren für deine Passwörter"
@@ -26004,7 +26031,7 @@
     },
     "Signup: Info": {
       "10 aliases for email protection from breaches": [
-        "10 Aliasse zum Schutz deiner E-Mail-Adressen vor Datenlecks"
+        "10 Aliase zum Schutz deiner E-Mail-Adressen vor Datenlecks"
       ],
       "Advanced security features": [
         "Erweiterte Sicherheitsfunktionen"
@@ -26107,7 +26134,7 @@
     },
     "signup_2024: Feature": {
       "GDPR and HIPAA compliant": [
-        "GDPR- und HIPAA-konform"
+        "DSGVO- und HIPAA-konform"
       ]
     },
     "specialoffer: Action": {
@@ -26286,7 +26313,7 @@
         "Greife auf blockierte Inhalte zu und surfe privat. Umfasst 1.700 Server in über 60 Ländern, höchste VPN-Geschwindigkeit, 10 VPN-Verbindungen, weltweite Streaming-Dienste, Malware und Werbeblocker und mehr."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
-        "Beinhaltet Unterstützung für 3 eigene E-Mail-Domains, 15 E-Mail-Adressen, unbegrenzte Hide-my-email-Aliasse, Kalenderfreigabe und mehr."
+        "Beinhaltet Unterstützung für 3 eigene E-Mail-Domains, 15 E-Mail-Adressen, unbegrenzte Hide-my-email-Aliase, Kalenderfreigabe und mehr."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Sichere deine Dateien mit verschlüsseltem Cloud-Speicher. Beinhaltet automatische Synchronisierung, verschlüsselte Dateifreigabe und mehr."
@@ -29776,6 +29803,9 @@
       "Previous": [
         "Zurück"
       ],
+      "Pricing": [
+        "Preisgestaltung"
+      ],
       "Priority support:": [
         "Priorisierter Support:"
       ],
@@ -31426,7 +31456,7 @@
     },
     "Upgrade": {
       "Upgrade to ${ passPlusPlanName } to get unlimited hide-my-email aliases": [
-        "Upgrade auf ${ passPlusPlanName } für unbegrenzte hide-my-email-Aliasse"
+        "Upgrade auf ${ passPlusPlanName } für unbegrenzte hide-my-email-Aliase"
       ],
       "Upgrade to ${ planName } to connect up to ${ n } device to the VPN at once": [
         "Auf ${ planName } upgraden, um bis zu ${ n } Gerät gleichzeitig mit dem VPN verbinden zu können",
@@ -31711,7 +31741,7 @@
         "Gruppenabonnements"
       ],
       "Hide-my-email aliases": [
-        "Hide-my-email-Aliasse"
+        "Hide-my-email-Aliase"
       ],
       "Included": [
         "Enthalten"

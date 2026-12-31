@@ -833,8 +833,8 @@
       "Import from Outlook": [
         "Importare din Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Este disponibilă o actualizare importantă. Pentru a continua să utilizați aplicația, actualizați la cea mai recentă versiune. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Este disponibilă o actualizare importantă. Pentru a continua utilizarea aplicației, trebuie să efectuați actualizarea la cea mai recentă versiune (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Dimineața"
@@ -1648,6 +1648,9 @@
       "Subscribe now": [
         "Abonați-vă"
       ],
+      "Switch account": [
+        "Comutare cont"
+      ],
       "Switch or add account": [
         "Schimbare sau adăugare cont"
       ],
@@ -1933,6 +1936,11 @@
         "Acceptare cheie",
         "Acceptare chei",
         "Acceptare chei"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Comutare la ${ account }"
       ]
     },
     "Action: attachment": {
@@ -5569,9 +5577,6 @@
       "Please activate your search again": [
         "Reactivați căutarea."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verificați dacă numărul ABN vă este înregistrat pentru TVA transfrontalier."
-      ],
       "Please complete the billing details": [
         "Completați detaliile de facturare."
       ],
@@ -5832,6 +5837,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "A apărut o eroare la exportarea vCardurilor contactelor."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Acest ABN nu este înregistrat în scopuri de GST. Lăsați acest câmp necompletat pentru a continua."
       ],
       "This action cannot be performed": [
         "Această acțiune nu poate fi efectuată."
@@ -16876,7 +16884,7 @@
         "${ planName } oferă mai mult decât elementele de bază, pentru a vă ajuta să lucrați mai eficient, să vă organizați mai bine și să aveți controlul asupra inboxului, identității de e-mail și multe altele."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } vă ajută să vă asigurați că fiecare membru al familiei — și datele sale — este protejat ori de câte ori este conectat."
+        "${ planName } vă ajută să vă asigurați că fiecare membru al familiei — și datele sale — este protejat ori de câte ori este online."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } oferă spațiu de stocare ${ planMaxSpace } pentru e-mailuri, atașamente, evenimente, parole și fișiere. Puteți beneficia și de bonusuri anuale de stocare."
@@ -18483,7 +18491,7 @@
         "Nu există atașamente"
       ],
       "No breaches detected": [
-        "Nu s-au detectat încălcări"
+        "Nu s-au detectat breșe de date"
       ],
       "No need to empty the trash": [
         "Nu trebuie să goliți gunoiul"
@@ -19500,7 +19508,7 @@
         "Această importare poate depăși spațiul de stocare disponibil în prezent în contul ${ BRAND_NAME }. Luați în considerare personalizarea importării."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Din păcate, nu suntem conectați în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom fi din nou conectați."
+        "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom fi din nou online."
       ],
       "We couldn't verify the mail server. If you trust it, you can skip this verification.": [
         "Nu s-a putut verifica serverul de e-mail. Dacă aveți încredere în el, puteți omite această verificare."

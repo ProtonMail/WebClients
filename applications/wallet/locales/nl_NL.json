@@ -2479,9 +2479,6 @@
       "Payment process not supported": [
         "Betalingsproces niet ondersteund"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Controleer of uw ABN geregistreerd is voor grensoverschrijdende btw."
-      ],
       "Please complete the billing details": [
         "Voltooi de factuurgegevens"
       ],
@@ -2541,6 +2538,9 @@
       ],
       "The passphrases do not match": [
         "De wachtwoordzinnen komen niet overeen"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Dit ABN-nummer is niet geregistreerd voor GST. Laat dit veld leeg om door te gaan."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dit veld overschrijdt het maximum ${ maximumLength } tekens."

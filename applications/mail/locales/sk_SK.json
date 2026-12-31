@@ -837,9 +837,6 @@
       "Import from Outlook": [
         "Importovať z Outlooku"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "K dispozícii je dôležitá aktualizácia. Ak chcete aplikáciu naďalej používať, aktualizujte ju na najnovšiu verziu, prosím. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "Ráno"
       ],
@@ -1652,6 +1649,9 @@
       ],
       "Subscribe now": [
         "Predplaťte si teraz"
+      ],
+      "Switch account": [
+        "Prepnúť účet"
       ],
       "Switch or add account": [
         "Prepnúť alebo pridať účet"
@@ -3216,13 +3216,13 @@
     },
     "Composer email icon": {
       "End-to-end encrypted": [
-        "End-to-end šifrovnané"
+        "End-to-end šifrované"
       ],
       "End-to-end encrypted to verified recipient": [
         "End-to-end šifrované overenému príjemcovi"
       ],
       "End-to-end encrypted. ${ warningsText }": [
-        "End-to-end šifrovnané. ${ warningsText }"
+        "End-to-end šifrované. ${ warningsText }"
       ],
       "PGP-encrypted": [
         "Zašifrované pomocou PGP"
@@ -5613,9 +5613,6 @@
       ],
       "Please activate your search again": [
         "Aktivujte znova vyhľadávanie, prosím."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Skontrolujte, či je vaše ABN zaregistrované na účely cezhraničnej DPH, prosím."
       ],
       "Please complete the billing details": [
         "Doplňte fakturačné údaje, prosím"
@@ -13127,7 +13124,7 @@
         "${ seats } licencií v cene"
       ],
       "End-to-end encrypted video calls": [
-        "End-to-end šifrovnané videohovory"
+        "End-to-end šifrované videohovory"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Môžete mať až ${ TRIAL_MAX_MEET_SEATS } licencií ${ MEET_SHORT_APP_NAME } počas skúšobného obdobia."
@@ -14049,7 +14046,7 @@
         "${ CALENDAR_APP_NAME }: Zabezpečte svoj kalendár pomocou end-to-end šifrovania. Súčasťou je podpora vlastných kalendárov, zdieľanie kalendára a ďalšie funkcie."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané dokumenty a spolupracujte na nich."
+        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované dokumenty a spolupracujte na nich."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Obsahuje automatickú synchronizáciu, šifrované zdieľanie súborov a ďalšie funkcie."
@@ -14058,7 +14055,7 @@
         "${ MAIL_APP_NAME }: Zabezpečte svoje emaily pomocou end-to-end šifrovania. Zahŕňa podporu vlastných emailových domén, 15 emailových adries, neobmedzený počet hide-my-email aliasov a ďalšie."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrovnané hárky a spolupracujte na nich."
+        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované hárky a spolupracujte na nich."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Získajte prístup k blokovanému obsahu a surfujte v súkromí. Obsahuje ${ serversAndCountries }, najvyššie rýchlosti VPN, prístup k celosvetovým streamovacím službám, ochranu pred malvérom a blokovač reklám, rýchle sťahovanie cez BitTorrent a ďalšie."
@@ -16317,16 +16314,16 @@
         "Zašifrované pomocou ${ MAIL_APP_NAME } pre overeného príjemcu"
       ],
       "End-to-end encrypted": [
-        "End-to-end šifrovnané"
+        "End-to-end šifrované"
       ],
       "End-to-end encrypted to PGP recipient": [
         "End-to-end šifrované pre príjemcu PGP"
       ],
       "End-to-end encrypted to verified PGP recipient": [
-        "End-to-end šifrovnané pre overeného príjemcu PGP"
+        "End-to-end šifrované pre overeného príjemcu PGP"
       ],
       "End-to-end encrypted to verified recipient": [
-        "End-to-end šifrovnané overenému príjemcovi"
+        "End-to-end šifrované overenému príjemcovi"
       ],
       "PGP-signed": [
         "Podpísané pomocou PGP"

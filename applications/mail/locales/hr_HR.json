@@ -534,31 +534,31 @@
         "Gotovo"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "unazadite na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "prijeđite na niži plan ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Download ${ attachmentName }": [
-        "Učitaj ${ attachmentName }"
+        "Preuzmi ${ attachmentName }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download all attachments": [
-        "Učitaj sve privitke"
+        "Preuzmi sve privitke"
       ],
       "Download application logs": [
-        "Učitaj zapisnike apl."
+        "Preuzmi zapisnike aplikacije"
       ],
       "Download logs": [
-        "Učitaj zapisnike"
+        "Preuzmi zapisnike"
       ],
       "Download now": [
-        "Učitaj"
+        "Preuzmi"
       ],
       "Download the desktop app": [
-        "Učitajte aplikaciju za radnu površinu"
+        "Preuzmi aplikaciju za radnu površinu"
       ],
       "Downloading": [
         "Preuzimanje"
@@ -833,8 +833,8 @@
       "Import from Outlook": [
         "Uvezi iz Outlooka"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Dostupno je važno ažuriranje. Da biste nastavili koristiti aplikaciju, ažurirajte je na najnoviju verziju. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Dostupno je važno ažuriranje. Da biste nastavili upotrebljavati aplikaciju, ažurirajte je na najnoviju verziju (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Ujutro"
@@ -1340,10 +1340,10 @@
         "Ponovno pošalji kôd"
       ],
       "Reset": [
-        "Ponovno pokreni"
+        "Ponovno postavi"
       ],
       "Reset search form": [
-        "Ponovno pokreni obrazac pretrage"
+        "Ponovno postavi obrazac pretrage"
       ],
       "Reset to default": [
         "Vrati na zadane postavke"
@@ -1478,7 +1478,7 @@
         "Postavi"
       ],
       "Set ${ MAIL_APP_NAME } as default email application": [
-        "Postavi ${ MAIL_APP_NAME } kao zadanu apl. za e-poštu"
+        "Postavi ${ MAIL_APP_NAME } kao zadanu aplikaciju za e-poštu"
       ],
       "Set as album cover": [
         "Postavi kao naslovnicu albuma"
@@ -1648,6 +1648,9 @@
       "Subscribe now": [
         "Pretplatite se"
       ],
+      "Switch account": [
+        "Promijeni korisnički račun"
+      ],
       "Switch or add account": [
         "Promijeni ili dodaj korisnički račun"
       ],
@@ -1667,7 +1670,7 @@
         "Ovaj vikend"
       ],
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
-        "Za sigurno pretraživanje e-pošte moramo učitati kopiju poruka u preglednik. Početno učitavanje može potrajati."
+        "Za sigurno pretraživanje e-pošte moramo preuzeti kopiju poruka u preglednik. Početno preuzimanje može potrajati."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Prikaži ili sakrij ${ LUMO_SHORT_APP_NAME }"
@@ -1682,7 +1685,7 @@
         "Uključi/Isključi preporuke"
       ],
       "Toggle security center app": [
-        "Prikaži ili sakrij apl. sigurnosnog centra"
+        "Prikaži ili sakrij aplikaciju sigurnosnog centra"
       ],
       "Toggle settings": [
         "Prikaži ili sakrij postavke"
@@ -1933,6 +1936,11 @@
         "Vjeruj ključu",
         "Vjeruj ključevima",
         "Vjeruj ključevima"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Prebaci se na račun ${ account }"
       ]
     },
     "Action: attachment": {
@@ -2204,10 +2212,10 @@
     },
     "Assistant option": {
       "Data remains on device to protect your privacy. Requires a download and compatible hardware.": [
-        "Radi zaštite Vaše privatnosti podaci ostaju na uređaju. Potrebni su učitavanje i kompatibilan hardver."
+        "Radi zaštite Vaše privatnosti podaci ostaju na uređaju. Potrebni su preuzimanje i kompatibilan hardver."
       ],
       "Data stay on your device but requires a one-time download and compatible hardware": [
-        "Podaci ostaju na Vašem uređaju, ali su potrebni jednokratno učitavanje i kompatibilan hardver."
+        "Podaci ostaju na Vašem uređaju, ali su potrebni jednokratno preuzimanje i kompatibilan hardver."
       ],
       "Fast and secure. No logs are kept.": [
         "Brzo i sigurno. Zapisnici se ne čuvaju."
@@ -2399,6 +2407,14 @@
     "Browser": {
       "${ appName } Desktop application": [
         "Aplikacija ${ appName } za računalo"
+      ]
+    },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban iOS ili iPadOS verzije ${ nextMinimum } ili novije. Ažurirajte uređaj ili upotrijebite drugi uređaj. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "Od siječnja 2027. za upotrebu usluge ${ BRAND_NAME } bit će potreban Safari ${ nextMinimum } ili noviji. Ažurirajte Safari ili prijeđite na podržani preglednik. ${ learnMore }"
       ]
     },
     "Bug category": {
@@ -2840,7 +2856,7 @@
         "Sve premium značajke usluga ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Otkaži pretplatu i unazadi"
+        "Otkaži pretplatu i prijeđi na niži plan"
       ],
       "Cloud storage and sharing for large files": [
         "Pohrana u oblaku i dijeljenje velikih datoteka"
@@ -4350,7 +4366,7 @@
         "Stvorite grupe kojima možete slati e-poštu s jednom adresom."
       ],
       "Decrypting contacts… This may take a few minutes. When the process is completed, you will be able to download the file with all your contacts exported.": [
-        "Dešifriranje kontakata… Ovo može potrajati nekoliko minuta. Nakon dovršetka moći ćete učitati datoteku sa svim izvezenim kontaktima."
+        "Dešifriranje kontakata… Ovo može potrajati nekoliko minuta. Nakon dovršetka moći ćete preuzeti datoteku sa svim izvezenim kontaktima."
       ],
       "Deleting contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Brisanje kontakata... To može potrajati nekoliko minuta. Kada se postupak završi, možete zatvoriti ovaj prozor."
@@ -4739,10 +4755,10 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Učitaj aplikaciju za Linux"
+        "Preuzmi aplikaciju za Linux"
       ],
       "Download for macOS": [
-        "Učitaj aplikaciju za macOS"
+        "Preuzmi aplikaciju za macOS"
       ],
       "Download for Windows": [
         "Preuzmi za Windows"
@@ -5054,7 +5070,7 @@
         "Fotografiju možete dodati samo u album s valjanim nazivom."
       ],
       "Cannot download a folder": [
-        "Mapu nije moguće učitati"
+        "Mapu nije moguće preuzeti"
       ],
       "Cannot export this contact": [
         "Nije moguće izvesti ovaj kontakt"
@@ -5329,7 +5345,7 @@
         "Članstvo se nije moglo provjeriti"
       ],
       "File download failed due to empty response": [
-        "Učitavanje datoteke nije uspjelo jer je odgovor prazan."
+        "Preuzimanje datoteke nije uspjelo jer je odgovor prazan."
       ],
       "File has no revision": [
         "Datoteka nema verziju"
@@ -5356,7 +5372,7 @@
         "IMAP poslužitelj je obvezan"
       ],
       "Incorrect backup password. Please try again.": [
-        "Lozinka sigurnosne kopije nije ispravna. Pokušajte ponovno."
+        "Pričuvna lozinka nije ispravna. Pokušajte ponovno."
       ],
       "Incorrect password. Please try again.": [
         "Lozinka nije ispravna. Pokušajte ponovno."
@@ -5560,9 +5576,6 @@
       ],
       "Please activate your search again": [
         "Ponovno aktivirajte pretragu"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Provjerite je li Vaš ABN registriran za prekogranični PDV."
       ],
       "Please complete the billing details": [
         "Unesite podatke za naplatu."
@@ -5825,6 +5838,9 @@
       "There was an error when exporting the contacts vCards": [
         "Došlo je do pogreške prilikom izvoza vCard datoteka kontakata."
       ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Ovaj ABN nije registriran za GST. Da biste nastavili, ostavite ovo polje prazno."
+      ],
       "This action cannot be performed": [
         "Ovu radnju nije moguće izvršiti."
       ],
@@ -5847,7 +5863,7 @@
         "Nedostaju kriptografski podaci za ovu datoteku."
       ],
       "This file has no version available to download": [
-        "Nema dostupne verzije ove datoteke za učitavanje"
+        "Nema dostupne verzije ove datoteke za preuzimanje"
       ],
       "This file version could not be uploaded": [
         "Ovu verziju datoteke nije moguće prenijeti."
@@ -6201,7 +6217,7 @@
         "Došlo je do pogreške s kategorijama."
       ],
       "App currently unavailable": [
-        "Apl. trenutačno nije dostupna"
+        "Aplikacija trenutačno nije dostupna"
       ],
       "Error: ${ errorMessage }": [
         "Pogreška: ${ errorMessage }"
@@ -6739,7 +6755,7 @@
         "Otkrijte značajke privatnosti"
       ],
       "Download apps": [
-        "Učitaj apl."
+        "Preuzmi aplikacije"
       ],
       "Encryption so strong, only you and intended recipients can view your emails.": [
         "Šifriranje je toliko snažno da samo Vi i primatelji kojima su poruke namijenjene možete čitati Vaše poruke."
@@ -8241,9 +8257,9 @@
         "Sjećate li se svoje lozinke?"
       ],
       "Do you want to download this attachment anyway?": [
-        "Želite li svejedno učitati ovaj privitak?",
-        "Želite li svejedno učitati ove privitke?",
-        "Želite li svejedno učitati ove privitke?"
+        "Želite li svejedno preuzeti ovaj privitak?",
+        "Želite li svejedno preuzeti ove privitke?",
+        "Želite li svejedno preuzeti ove privitke?"
       ],
       "Do you want to re-sign the contact details and in the process trust the keys with the following fingerprints?": [
         "Želite li ponovno potpisati podatke o kontaktu i pritom označiti pouzdanima ključeve sa sljedećim otiscima?"
@@ -8276,16 +8292,16 @@
         "Prijelaz na niži plan"
       ],
       "Download application logs for troubleshooting": [
-        "Učitajte zapisnike apl. za otklanjanje problema"
+        "Preuzmite zapisnike aplikacije za otklanjanje problema"
       ],
       "Download current logs": [
-        "Učitaj trenutačne zapisnike"
+        "Preuzmi trenutačne zapisnike"
       ],
       "Download on the App Store": [
-        "Učitajte u App Storeu"
+        "Preuzmite u App Storeu"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Učitajte svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
+        "Preuzmite svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
       ],
       "Downloading assistant… ${ progressDisplay } GB": [
         "Preuzimanje pomoćnika za pisanje… ${ progressDisplay } GB"
@@ -8294,7 +8310,7 @@
         "Preuzimanje je pauzirano"
       ],
       "Downloading paused: ${ progressDisplay } GB": [
-        "Učitavanje je pauzirano: ${ progressDisplay } GB."
+        "Preuzimanje je pauzirano: ${ progressDisplay } GB."
       ],
       "Draft": [
         "Skica"
@@ -8412,7 +8428,7 @@
         "U tijeku su šifriranje i spremanje u ${ DRIVE_SHORT_APP_NAME }. Postupak će se nastaviti i ako zatvorite ovu poruku."
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Uživajte u bržem, usmjerenijem iskustvu e-pošte uz stolnu apl."
+        "Uživajte u bržem, usmjerenijem iskustvu e-pošte uz stolnu aplikaciju."
       ],
       "Ensure fully private and encrypted communication. Claim your free ${ BRAND_NAME } email address now.": [
         "Osigurajte potpuno privatnu i šifriranu komunikaciju. Zatražite svoju besplatnu e-poštu za ${ BRAND_NAME }."
@@ -8507,7 +8523,7 @@
         "Za dodatne informacije i za uklanjanje ograničenja, prijavite se na ${ mailLink }."
       ],
       "For anytime access to email and an optimized mobile experience, download our ${ androidAppLink } or ${ iosAppLink }.": [
-        "Za pristup e-pošti u svako doba i optimizirano iskustvo na mobilnim uređajima učitajte našu aplikaciju za ${ androidAppLink } ili ${ iosAppLink }."
+        "Za pristup e-pošti u svako doba i optimizirano iskustvo na mobilnim uređajima preuzmite našu aplikaciju za ${ androidAppLink } ili ${ iosAppLink }."
       ],
       "For just ${ bundlePlanPriceInline }": [
         "Za samo ${ bundlePlanPriceInline }"
@@ -8627,7 +8643,7 @@
         "Ako ne pronađete e-poštu u pristigloj pošti, provjerite svoju mapu neželjene pošte."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Ako ste izgubili pristup autentifikatoru apl., možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
+        "Ako ste izgubili pristup aplikaciji za autentifikaciju, možete upotrijebiti jedan od 16 kôdova za oporavak sigurnosne kopije koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
       ],
       "If your alias is sold, leaked, or abused, simply disable it to stop receiving spam.": [
         "Ako je Vaš pseudonim prodan, procurio ili zloupotrijebljen, jednostavno ga onemogućite kako biste prestali primati neželjenu poštu."
@@ -8803,7 +8819,7 @@
         "Niski prioritet"
       ],
       "Make ${ MAIL_APP_NAME } your default email application.": [
-        "Postavite ${ MAIL_APP_NAME } kao zadanu apl. za e-poštu."
+        "Postavite ${ MAIL_APP_NAME } kao zadanu aplikaciju za e-poštu."
       ],
       "Manage your folders": [
         "Upravljanje mapama"
@@ -8857,7 +8873,7 @@
         "Radnje s porukama u tijeku. To može potrajati."
       ],
       "Message download status:": [
-        "Status učitavanja poruka:"
+        "Status preuzimanja poruka:"
       ],
       "Message headers": [
         "Zaglavlja poruke"
@@ -9198,7 +9214,7 @@
         "Ažurirajte ${ MAIL_APP_NAME } kako biste nastavili koristiti aplikaciju. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Koristite drugi preglednik ili učitajte datoteku."
+        "Koristite drugi preglednik ili preuzmite datoteku."
       ],
       "Please wait for the action to be completed": [
         "Pričekajte da se radnja završi."
@@ -9362,7 +9378,7 @@
         "Ukloni zvjezdicu s ${ emails }"
       ],
       "Removes all data associated with this app (including downloaded messages, …)": [
-        "Uklanja sve podatke povezane s ovom aplikacijom, uključujući učitane poruke, …"
+        "Uklanja sve podatke povezane s ovom aplikacijom, uključujući preuzete poruke, …"
       ],
       "Rename folder": [
         "Preimenuj mapu"
@@ -9709,7 +9725,7 @@
         "Podaci koje ste unijeli u skicu mogu biti izgubljeni ako napustite stranicu."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "Broj učitavanja uključuje stvarna učitavanja i slučajeve kada se datoteke pregledavaju."
+        "Broj preuzimanja uključuje stvarna preuzimanja i slučajeve kada se datoteke pregledavaju."
       ],
       "The email address ${ boldNoReplyEmail } does not seem to accept replies. Are you sure you want to send your message?": [
         "Čini se da adresa e-pošte ${ boldNoReplyEmail } ne prima odgovore. Želite li ipak poslati poruku?"
@@ -9774,7 +9790,7 @@
         "Ova adresa je onemogućena. Da biste mogli slati na ovu adresu, vlasnik najprije mora omogućiti adresu."
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
-        "Ovaj preglednik ne podržava pregled PDF dokumenata. Učitajte datoteku."
+        "Ovaj preglednik ne podržava pregled PDF dokumenata. Preuzmite datoteku."
       ],
       "This conversation contains a scheduled message. Sending of this message will be canceled.": [
         "Ovaj razgovor sadrži zakazanu poruku. Slanje ove poruke bit će otkazano."
@@ -11149,7 +11165,7 @@
         "Priložite jednu ili više snimaka zaslona"
       ],
       "Authenticator app": [
-        "Autentifikator apl."
+        "Aplikacija za autentifikaciju"
       ],
       "Automated confirmations and alerts": [
         "Automatske potvrde i upozorenja"
@@ -11374,7 +11390,7 @@
         "Ne prikazuj ovaj prijedlog"
       ],
       "Download logs": [
-        "Učitaj zapisnike"
+        "Preuzmi zapisnike"
       ],
       "Drive": [
         "Disk"
@@ -11428,7 +11444,7 @@
         "Omogući filtar"
       ],
       "Encrypt": [
-        "Dešifriranje"
+        "Šifriranje"
       ],
       "Encrypt emails": [
         "Šifriraj e-poštu"
@@ -11572,7 +11588,7 @@
         "Uvezite svoju e-poštu"
       ],
       "Include application logs in bug report": [
-        "U prijavu pogreške uključi zapisnike apl."
+        "U prijavu pogreške uključi zapisnike aplikacije"
       ],
       "IndexedDB store": [
         "Spremište IndexedDB"
@@ -12477,7 +12493,7 @@
         "uvjeti korištenja"
       ],
       "This ICS file contains more than one event. Please download it and import the events in ${ CALENDAR_APP_NAME }": [
-        "Ova ICS datoteka sadržava više događaja. Učitajte je i uvezite događaje u aplikaciji ${ CALENDAR_APP_NAME }."
+        "Ova ICS datoteka sadrži više od jednog događaja. Preuzmite je i uvezite događaje u aplikaciji ${ CALENDAR_APP_NAME }."
       ],
       "Trash": [
         "Otpad"
@@ -14183,7 +14199,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i učitavati vaše kontakte, pregledavati i učitavati sve rasporede kojima pristupate iz Google Calendara."
+        "Odaberite čemu ${ BRAND_NAME } može pristupiti: pregledavati vaše poruke e-pošte i postavke, pregledavati i preuzimati vaše kontakte, pregledavati i preuzimati sve rasporede kojima pristupate iz Google Calendara."
       ]
     },
     "Offer": {
@@ -14427,10 +14443,10 @@
         "Slanje e-pošte bez ometanja"
       ],
       "Download the desktop app": [
-        "Učitaj aplikaciju za računalo"
+        "Preuzmi aplikaciju za računalo"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Uživajte u bržem i usmjerenijem slanju e-pošte uz apl. za radnu površinu."
+        "Uživajte u bržem i usmjerenijem slanju e-pošte uz aplikaciju za radnu površinu."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Za pristup e-pošti u svakom trenutku i optimizirano mobilno iskustvo preuzmite našu aplikaciju za ${ mobileAppAppStoreLink } ili ${ mobileAppGooglePlayLink }."
@@ -14649,6 +14665,9 @@
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Do isteka probne verzije možete se koristiti uslugom ${ planTitle } bez naplate."
       ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "Probno razdoblje za plan ${ planTitle } završava ${ boldEndDate }."
+      ],
       "Your free trial has started": [
         "Započeo je Vaš besplatni probni period"
       ],
@@ -14829,7 +14848,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Potvrdi unazađenje"
+        "Potvrdi prijelaz na niži plan"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Zadrži ${ passBusinessPlanTitle }"
@@ -14898,7 +14917,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Unazadi na ${ passBasicPlanTitle }"
+        "Prijeđi na niži plan ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16806,7 +16825,7 @@
         "Vaš plan je kupljen putem aplikacije za Android. Stoga ćete za izmjene plana ili ažuriranje podataka o plaćanju morati otići u Google Play Store."
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
-        "Vaš plan je kupljen pomoću iOS apl. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
+        "Vaš plan je kupljen pomoću iOS aplikacije. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
         "Vaši su planovi kupljeni putem aplikacija za Android i iOS. Za promjenu planova ili ažuriranje podataka o plaćanju otvorite trgovinu u kojoj ste kupili pojedini plan."
@@ -17148,7 +17167,7 @@
         "Zadrži automatsko plaćanje"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
+        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite prijeći na niži plan ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski prebaciti Vaš korisnički račun na niži plan što će dovesti do gubitka mnogih značajki."
       ]
     },
     "Subscription saving": {
@@ -17724,7 +17743,7 @@
         "Stvori mapu „${ suggestedFolderName }”"
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Učitaj ${ VPN_APP_NAME }"
+        "Preuzmi ${ VPN_APP_NAME }"
       ],
       "Download the desktop app": [
         "Preuzmite aplikaciju za računalo"
@@ -18095,10 +18114,10 @@
         "Ne dajte šansu neželjenoj pošti"
       ],
       "Downgrade account": [
-        "Unazadi korisnički račun"
+        "Prijeđi na niži plan za korisnički račun"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Učitaj aplikacije ${ DRIVE_APP_NAME }"
+        "Preuzmi aplikacije ${ DRIVE_APP_NAME }"
       ],
       "Download the app": [
         "Preuzmite aplikaciju"
@@ -18796,7 +18815,7 @@
         "Za pregled ove proračunske tablice, preuzmite je."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "Da biste pregledali ovu proračunsku tablicu, otvorite je u aplikaciji ${ SHEETS_APP_NAME } ili je učitajte."
+        "Da biste pregledali ovu proračunsku tablicu, otvorite je u aplikaciji ${ SHEETS_APP_NAME } ili je preuzmite."
       ],
       "Today": [
         "Danas"
@@ -19112,7 +19131,7 @@
         "OpenPGP ključ verzije 6"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Vaša je datoteka za oporavak zastarjela. Učitajte novu kako biste i dalje mogli oporaviti podatke."
+        "Vaša je datoteka za oporavak zastarjela. Preuzmite novu kako biste i dalje mogli oporaviti podatke."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Vaša je fraza za oporavak zastarjela. Nabavite novu kako biste i dalje mogli oporaviti podatke."
@@ -19378,7 +19397,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Pristup poslužiteljima Secure Core, brza učitavanja putem P2P-a i BitTorrenta, Tor over VPN itd."
+        "Pristup poslužiteljima Secure Core, brza preuzimanja putem P2P-a i BitTorrenta, Tor over VPN itd."
       ]
     },
     "wallet_signup_2024: Info": {
@@ -19457,9 +19476,9 @@
         "Postoje pogreške kod nekih kontakata koje treba spojiti. Pregledajte ih pojedinačno."
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
-        "Provjera potpisa privitka nije uspjela.\nI dalje možete učitati privitak, ali možda je neovlašteno izmijenjen.",
-        "Provjera potpisa nekih privitaka nije uspjela.\nI dalje možete učitati te privitke, ali možda su neovlašteno izmijenjeni.",
-        "Provjera potpisa nekih privitaka nije uspjela.\nI dalje možete učitati te privitke, ali možda su neovlašteno izmijenjeni."
+        "Provjera potpisa privitka nije uspjela.\nI dalje možete preuzeti privitak, ali možda je neovlašteno izmijenjen.",
+        "Provjera potpisa nekih privitaka nije uspjela.\nI dalje možete preuzeti te privitke, ali možda su neovlašteno izmijenjeni.",
+        "Provjera potpisa nekih privitaka nije uspjela.\nI dalje možete preuzeti te privitke, ali možda su neovlašteno izmijenjeni."
       ],
       "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
         "Potpis privitka nije provjeren. I dalje ga možete spremiti u ${ DRIVE_APP_NAME }, ali postoji mogućnost da je neovlašteno izmijenjen."

@@ -37,7 +37,7 @@
         "12 sözcüklü ifade"
       ],
       "Access tokens": [
-        "Erişim kodları"
+        "Erişim belirteçleri"
       ],
       "Account events": [
         "Hesap etkinlikleri"
@@ -127,7 +127,7 @@
         "Koyu kip"
       ],
       "Data breach alerts": [
-        "Verilerin ele geçirilmesi uyarısı"
+        "Veri sızıntısı uyarısı"
       ],
       "Desktop and mobile apps": [
         "Bilgisayar ve mobil uygulamalar"
@@ -899,7 +899,7 @@
         "Aç"
       ],
       "enable desktop notifications": [
-        "masaüstü bildirimlerini açmak"
+        "masaüstü bildirimlerini etkinleştir"
       ],
       "Enable multi-user support": [
         "Çok kullanıcı desteğini aç"
@@ -1145,7 +1145,7 @@
         "Diğer faydalar"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -1283,7 +1283,7 @@
         "Kaldır"
       ],
       "Remove ${ name }": [
-        "${ name } öğesini kaldır"
+        "${ name } ögesini kaldır"
       ],
       "Remove all other devices": [
         "Diğer tüm aygıtları kaldır"
@@ -1355,7 +1355,7 @@
         "Geri yükle"
       ],
       "Restrict sign-in": [
-        "Oturum açmayı kısıtla"
+        "Oturum açmayı sınırlandır"
       ],
       "Resume membership": [
         "Üyeliği sürdür"
@@ -1673,7 +1673,7 @@
         "Başka bir yöntem dene"
       ],
       "Try for free": [
-        "Ücretsiz dene"
+        "Ücretsiz deneyin"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "Yeniden kaydetmeyi deneyin. Şu sorun nedeniyle kaydedilemedi: ${ saveError }"
@@ -2085,7 +2085,7 @@
         "İzin geri alındı"
       ],
       "Sign-in": [
-        "Oturum açma"
+        "Oturum aç"
       ]
     },
     "Admin": {
@@ -2461,7 +2461,7 @@
         "${ PLAN_NAMES[PLANS.BUNDLE] } ile evinizdeki tüm aygıtları aynı anda koruyun."
       ],
       "Protect your company from data breaches and make remote work safer with an enterprise VPN.": [
-        "Kuruluşunuzu veri ele geçirilmelerinden koruyun ve kurumsal bir VPN ile uzaktan çalışmayı daha güvenli hale getirin."
+        "Kuruluşunuzu veri sızıntılarından koruyun ve kurumsal bir VPN ile uzaktan daha güvenli çalışın."
       ],
       "Protect your whole household with 1 device": [
         "1 aygıtla tüm evinizi koruyun"
@@ -4310,7 +4310,7 @@
         "${ domainName } üzerindeki adresler harici adreslere dönüştürülüyor."
       ],
       "Use domain for SSO only?": [
-        "Etki alanı yalnızca SSO için kullanılsın mı?"
+        "Etki alanı yalnızca tek oturum açma için kullanılsın mı?"
       ],
       "Use for SSO only": [
         "Yalnızca tek oturum açma için kullan"
@@ -5468,7 +5468,7 @@
         "Ödeme işlemi iptal edildi"
       ],
       "Payment process consumed": [
-        "Ödeme işlemi kullanıldı."
+        "Harcanan ödeme işlemi"
       ],
       "Payment process failed": [
         "Ödeme işlemi tamamlanamadı"
@@ -5481,9 +5481,6 @@
       ],
       "Please add a payment method before reactivating your subscription": [
         "Aboneliğinizi yeniden kullanıma almadan önce bir ödeme yöntemi ekleyin"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Lütfen ABN numaranızın sınır ötesi KDV için kayıtlı olup olmadığını kontrol edin."
       ],
       "Please complete the billing details": [
         "Lütfen fatura bilgilerini tamamlayın"
@@ -5705,6 +5702,9 @@
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Bu kurtarma dosyaları hesabınızın güncel kurtarma verileriyle eşleşmiyor. Bu dosyalar güncel olmayabilir veya başka bir hesaba ait olabilir. Bunun yerine başka bir kurtarma yöntemini deneyin."
       ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Bu ABN numarası GST için kayıtlı değil. İlerlemek için bu alanı boş bırakın."
+      ],
       "This code or link is no longer valid. Please try again.": [
         "Bu kod veya bağlantı artık geçerli değil. Lütfen yeniden deneyin."
       ],
@@ -5796,10 +5796,10 @@
         "Sözcükler arasında yalnızca harf, rakam ve tek boşluk karakterleri kullanın"
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "VAT number must start with ${ prefixes }": [
         "KDV numarası ${ prefixes } ile başlamalıdır."
@@ -6717,7 +6717,7 @@
     },
     "Footer": {
       "${ BRAND_NAME }. Privacy by default.": [
-        "${ BRAND_NAME }. Varsayılan olarak gizlilik."
+        "${ BRAND_NAME }. Gizlilik odaklı."
       ]
     },
     "Gateway monitor upsell": {
@@ -7008,7 +7008,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -7701,7 +7701,7 @@
         "30 gün içinde ücreti geri ödeme garantisi"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iade garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "${ BRAND_NAME } tarafından sunulan bir ${ protonSubdomain }, hızlıca bir alt etki alanı kurmanızı sağlar. ${ learnMoreLink }"
@@ -7713,10 +7713,10 @@
         "${ BRAND_NAME } hesabınıza yeni bir oturum açma işlemi için onayınız gerekiyor."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
-        "Hizmet hesabı tek bir kullanıcı yerine kuruluşunuza ait bir makine kimliğidir. CLI veya API ile ${ BRAND_NAME } hizmetlerini otomatikleştirmek için kullanabilirsiniz. Hiç kimse hizmet hesabına oturum açamaz. İşlemler yalnızca erişim kodları ile yapılır."
+        "Hizmet hesabı tek bir kullanıcı yerine kuruluşunuza ait bir makine kimliğidir. CLI veya API ile ${ BRAND_NAME } hizmetlerini otomatikleştirmek için kullanabilirsiniz. Hiç kimse hizmet hesabına oturum açamaz. İşlemler yalnızca erişim belirteçleri ile yapılır."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
         "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. İlerlemek için bunu yaptığınızı onaylayın."
@@ -7737,7 +7737,7 @@
         "Etkin"
       ],
       "Active service accounts have a valid access token. Service accounts without a token or manager are marked accordingly.": [
-        "Etkin hizmet hesaplarının geçerli bir erişim kodu vardır. Kodu veya yöneticisi olmayan hizmet hesapları buna göre işaretlenir."
+        "Etkin hizmet hesaplarının geçerli bir erişim belirteci vardır. Belirteci veya yöneticisi olmayan hizmet hesapları buna göre işaretlenir."
       ],
       "Activity Monitor": [
         "Etkinlik izleyici"
@@ -7861,7 +7861,7 @@
         "Konum ve bağlantı ayrıntılarının kaydedilmesine izin ver"
       ],
       "Allow users to connect to secure shared servers from the **Countries** section of the ${ VPN_APP_NAME } app.": [
-        "Kullanıcıların ${ VPN_APP_NAME } uygulamasının **Ülkeler** bölümünden güvenli paylaşılan sunuculara bağlantı kurmasına izin verin."
+        "Kullanıcıların ${ VPN_APP_NAME } uygulamasının **Ülkeler** bölümünden güvenli paylaşımlı sunuculara bağlanmasına izin verin."
       ],
       "Allow your organization to use the ${ LUMO_APP_NAME } API": [
         "Kuruluşunuzun ${ LUMO_APP_NAME } API'yi kullanmasına izin verin."
@@ -8262,7 +8262,7 @@
         "${ deletedServerCount } ağ geçidi sunucusu siliniyor"
       ],
       "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
-        "${ name } hesabını silmek tüm erişim kodlarını geçersiz kılacak ve yöneticilerini kaldıracak."
+        "${ name } hesabını silmek tüm erişim belirteçlerini geçersiz kılacak ve yöneticilerini kaldıracak."
       ],
       "Depending on your settings, they may receive access immediately, or after a designated **waiting period.**": [
         "Erişim izni, ayarlarınıza bağlı olarak hemen ya da belirlenen **bekleme süresinin** sonunda verilebilir."
@@ -8716,7 +8716,7 @@
         "Fikrinizi değiştirirseniz, istediğiniz zaman yeniden abone olabilirsiniz. Ayrılmanıza üzüldük!"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you have a custom domain with ${ MAIL_APP_NAME }, you can set a catch-all email address to receive messages sent to your domain but to an invalid email address (e.g., because of typos).": [
         "${ MAIL_APP_NAME } üzerinde kullandığınız özel bir etki alanınız varsa, etki alanınızdaki geçersiz bir e-posta adresine (ör. yazım hataları nedeniyle) gönderilen iletileri alacak bir tümünü yakalayan e-posta adresi ayarlayabilirsiniz."
@@ -9430,7 +9430,7 @@
         "SCIM bütünleştirmesi devre dışı bırakıldı"
       ],
       "SCIM token active": [
-        "SCIM kodu etkin"
+        "SCIM belirteci etkin"
       ],
       "Secure and end-to-end encrypted": [
         "Güvenli ve uçtan uca şifrelenmiş"
@@ -9618,7 +9618,7 @@
         "Simgeler (#$&)"
       ],
       "Synced from identity provider": [
-        "Kimlik sağlayıcısından eşitlendi"
+        "Kimlik hizmeti sağlayıcısından eşitlendi"
       ],
       "TechRadar Pro recommended with a rating of 4.2 out of 5 stars": [
         "Tech Radar Pro tarafından 5 üzerinden 4,2 puanla önerildi"
@@ -9651,7 +9651,7 @@
         "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "Açığa çıkan bilgiler bir üçüncü taraf hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The following address is available:": [
         "Şu adres kullanılabilir:"
@@ -10123,7 +10123,7 @@
         "Ayrıntılı bilgi almak ister misiniz?"
       ],
       "Warning: deleting your account is permanent.": [
-        "Uyarı: hesabınızı silmek kalıcıdır."
+        "Uyarı: Hesabınızı sildikten sonra geri alamazsınız."
       ],
       "We advise you to use official ${ VPN_APP_NAME } applications when possible.": [
         "Olabildiğince resmi ${ VPN_APP_NAME } uygulamalarını kullanmanızı öneririz."
@@ -10373,7 +10373,7 @@
         "Artık hesabınıza yeniden erişmek için parolanızı sıfırlayabilirsiniz."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can now sign in to your account again.": [
         "Artık hesabınızda yeniden oturum açabilirsiniz."
@@ -10537,7 +10537,7 @@
         "${ VPN_APP_NAME } ve ${ MAIL_APP_NAME } hesaplarınız birbirine bağlıdır. İkisini de silmek için lütfen ${ loginLink } adresinden oturum açarak hesabınızı silin."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Erişiminiz yakında kısıtlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
+        "Erişme izniniz yakında sınırlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
       ],
       "Your account activity is visible in the ${ accountMonitorLink }.": [
         "Hesabınızdaki etkinlikleri ${ accountMonitorLink } ile görebilirsiniz."
@@ -10603,10 +10603,13 @@
         "Sonraki ödemeniz ${ renewalTime } tarihinde. İstediğiniz zaman iptal edebilirsiniz. Tarifenizi acil olarak değiştirmeniz gerekiyorsa lütfen destek ekibiyle görüşün."
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
-        "Kuruluşunuz kişisel erişim kodu oluşturmayı kullanımdan dışı bırakmış. Hizmet hesapları eklemeden önce bunu kullanıma alın."
+        "Kuruluşunuz kişisel erişim belirteci oluşturmayı kullanımdan kaldırmış. Hizmet hesapları eklemeden önce bunu kullanıma alın."
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Hesabınız kuruluşunuz tarafından yönetiliyor. Parolanızın sıfırlanmasını onaylayabilmesi için bu onay kodunu kuruluşunuzun bir yöneticisi ile paylaşın."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "E-posta adresiniz kuruluşunuz tarafından yönetiliyor. Değiştirmek için yöneticiniz ile görüşün."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Kurtarma e-posta adresiniz kuruluşunuz tarafından yönetiliyor. Değiştirmek için yöneticiniz ile görüşün."
@@ -11000,7 +11003,7 @@
         "İlkeyi şunlara uygula"
       ],
       "Apply to": [
-        "Uygulanacak kişiler"
+        "Şunlara uygula"
       ],
       "Ask members to set up 2FA": [
         "Üyelerden iki adımlı doğrulamayı açmalarını isteyin"
@@ -11093,7 +11096,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Collect anonymous usage diagnostics": [
         "Anonim kullanım tanılama verilerini topla"
@@ -12474,7 +12477,7 @@
         "Genişletilmiş görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -14782,7 +14785,7 @@
         "Tarifeyi düşürmeyi onayla"
       ],
       "Keep ${ passBusinessPlanTitle }": [
-        "${ passBusinessPlanTitle } tarifesini koru"
+        "${ passBusinessPlanTitle } tarifesinde kal"
       ]
     },
     "pass_signup_2024: Info": {
@@ -16844,16 +16847,16 @@
         "SCIM'i yapılandır"
       ],
       "Disable SCIM": [
-        "SCIM'i kapat"
+        "SCIM'i devre dışı bırak"
       ],
       "Disable SCIM integration": [
         "SCIM bütünleştirmesini kapat"
       ],
       "Generate new token": [
-        "Yeni kod (belirteç) oluştur"
+        "Yeni belirteç oluştur"
       ],
       "Generate token": [
-        "Kod (belirteç) oluştur"
+        "Belirteç oluştur"
       ]
     },
     "scim: Info": {
@@ -16879,7 +16882,7 @@
         "Güvenlik nedeniyle, değişikliklerinizi kaydettikten sonra SCIM belirteci gizlenecek ve onu bir daha göremeyeceksiniz."
       ],
       "For security reasons, the token is hidden": [
-        "Güvenlik nedeniyle kod (belirteç) gizlenmiştir."
+        "Güvenlik nedeniyle belirteç gizlenir."
       ],
       "Go to your identity provider, copy and paste the data below and finish configuring SCIM for ${ appName }.": [
         "Aşağıdaki verileri kopyalayın, kimlik hizmeti sağlayıcınıza giderek yapıştırın ve ${ appName } için SCIM yapılandırmasını tamamlayın."
@@ -16888,7 +16891,7 @@
         "Aşağıdaki belirteci kopyalayın, kimlik hizmeti sağlayıcınıza giderek yapıştırın ve ${ appName } için SCIM bütünleştirmesini yeniden kullanıma alın."
       ],
       "If you've lost or forgotten the SCIM token, you can generate a new one, but be aware that your identity provider settings will need to be updated.": [
-        "SCIM kodunu (belirteci) kaybettiyseniz ya da unuttuysanız yeni bir kod oluşturabilirsiniz. Ancak kimlik sağlayıcınızdaki ayarların güncellenmesi gerekeceğini unutmayın."
+        "SCIM belirtecini kaybettiyseniz ya da unuttuysanız yeni bir kod oluşturabilirsiniz. Ancak kimlik hizmeti sağlayıcınızdaki ayarların güncellenmesi gerekeceğini unutmayın."
       ],
       "Make sure you copy the above SCIM token now.": [
         "Yukarıdaki SCIM belirtecini şimdi kopyaladığınızdan emin olun."
@@ -16920,7 +16923,7 @@
         "SCIM temel adresi (ya da kiracı adresi)"
       ],
       "SCIM token": [
-        "SCIM kodu (belirteç)"
+        "SCIM belirteci"
       ]
     },
     "scim: Title": {
@@ -17946,8 +17949,8 @@
         "${ count } etkin oturum"
       ],
       "${ count } data breach": [
-        "${ count } veri ele geçirilme",
-        "${ count } veri ele geçirilme"
+        "${ count } veri sızıntısı",
+        "${ count } veri sızıntısı"
       ],
       "${ count } person": [
         "${ count } kişi",
@@ -18710,7 +18713,7 @@
         "İçe aktarma iptal ediliyor"
       ],
       "Catch-all address updated": [
-        "Tümünü yakalayan adres güncellendi"
+        "Tümünü toplama adresi güncellendi"
       ],
       "Code sent to ${ methodTo }": [
         "Kod ${ methodTo } alıcısına gönderildi"
@@ -18889,7 +18892,7 @@
         "Etki alanı silindi"
       ],
       "Domain is now used for SSO only": [
-        "Etki alanı artık yalnızca SSO için kullanılıyor."
+        "Etki alanı artık yalnızca tek oturum açma için kullanılıyor"
       ],
       "Invitation resent": [
         "Davet yeniden gönderildi"
@@ -19862,8 +19865,8 @@
         "Kuruluşun tüm üyeleri erişebilir"
       ],
       "Failed to create ${ failedUsers.length } user\naccount.": [
-        "${ failedUsers.length } kullanıcı hesabı oluşturulamadı.",
-        "${ failedUsers.length } kullanıcı hesabı oluşturulamadı."
+        "${ failedUsers.length } kullanıcı hesabı oluşturulamadı",
+        "${ failedUsers.length } kullanıcı hesabı oluşturulamadı"
       ],
       "Feature access": [
         "Özellik erişimi"
@@ -19917,7 +19920,7 @@
         "${ MAIL_APP_NAME } Plus ile daha fazla depolama alanı edinin"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Gift": [
         "Hediye"
@@ -20068,7 +20071,7 @@
         "Gece teması"
       ],
       "No account information was found in any data breaches": [
-        "Veri ele geçirilmelerinde herhangi bir hesap bilgisi bulunamadı."
+        "Veri sızıntılarında herhangi bir hesap bilgisi bulunamadı"
       ],
       "No events": [
         "Herhangi bir etkinlik yok"
@@ -20419,7 +20422,7 @@
         "Şifrelenmiş verilerinizin bir kısmı kilitlenmiş"
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Spam, block, and allow lists": [
         "İstenmeyen, engellenenler ve izin verilenler listeleri"
@@ -20552,7 +20555,7 @@
         "Ücretli avantajlarınızı korumak için tarifenizi yükseltin."
       ],
       "Upgrade your network protection with dedicated servers": [
-        "Özel sunucular ile ağ korumanızı yükseltin"
+        "Size ayrılmış sunucular ile ağ korumanızı yükseltin"
       ],
       "Upgrade your privacy": [
         "Gizlilik düzeyinizi yükseltin"
@@ -20916,7 +20919,7 @@
         "İki adımlı doğrulama kullanmayan üyelere, bunu en kısa sürede açmaları için bir e-posta gönderilecek. Bu bildirim e-postası, tek oturum açma kullanıcılarına gönderilmeyecek."
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
+        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Kaynak IP adresi ve İnternet hizmeti sağlayıcısı (İSS)"
@@ -21314,10 +21317,10 @@
         "Güvenli e-posta, ${ VPN_SHORT_APP_NAME }, bulut depolama alanı ve parola yöneticisini bir arada sunan gizlilik paketi. Ayda yalnızca **${ priceString }** fazla ödeyin."
       ],
       "Protect your organization from data breaches with ${ PLAN_NAMES[plan] }.": [
-        "${ PLAN_NAMES[plan] } ile kuruluşunuzun verilerinin ele geçirilmesini engelleyin."
+        "${ PLAN_NAMES[plan] } ile kuruluşunuzun verilerinin sızmasını engelleyin."
       ],
       "Protect your organization from data breaches with ${ VPN_APP_NAME } for Business.": [
-        "${ VPN_APP_NAME } for Business ile kuruluşunuzun verilerinin ele geçirilmesini engelleyin."
+        "${ VPN_APP_NAME } for Business ile kuruluşunuzun verilerinin sızmasını engelleyin."
       ],
       "Unlimited privacy for up to ${ FAMILY_MAX_USERS } people. From only ${ priceString }/month.": [
         "${ FAMILY_MAX_USERS } kişiye kadar sınırsız gizlilik. Ayda yalnızca ${ priceString }."
@@ -21495,8 +21498,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -21531,7 +21534,7 @@
         "10 yıl"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME }'e ait IP adreslerini kullanır. Hızlı bağlan, kullanılabilir olduğu yerlerde bu sunucuları otomatik olarak seçer."
+        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: Her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME } IP adreslerini kullanır. Hızlı bağlan, kullanılabildiği yerlerde bu sunucuları otomatik olarak seçer."
       ],
       "Calendars": [
         "Takvimler"
@@ -21567,7 +21570,7 @@
         "Size özel Ultra sunucuları dahil."
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini mümkün kılan topluluk desteği verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
+        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini geliştiren topluluğa destek verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Ek ücret ödemeden yararlanabileceğiniz yeni ${ BRAND_NAME } hizmetleri"

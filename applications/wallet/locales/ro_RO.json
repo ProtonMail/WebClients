@@ -2497,9 +2497,6 @@
       "Payment process not supported": [
         "Metoda de plată nu este acceptată."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verificați dacă numărul ABN vă este înregistrat pentru TVA transfrontalier."
-      ],
       "Please complete the billing details": [
         "Completați detaliile de facturare."
       ],
@@ -2559,6 +2556,9 @@
       ],
       "The passphrases do not match": [
         "Frazele de acces nu se potrivesc."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Acest ABN nu este înregistrat în scopuri de GST. Lăsați acest câmp necompletat pentru a continua."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Acest câmp depășește maximul de ${ maximumLength } de caractere."

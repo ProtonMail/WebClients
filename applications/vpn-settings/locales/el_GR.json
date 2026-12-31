@@ -5482,9 +5482,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Προσθέστε μια μέθοδο πληρωμής πριν ενεργοποιήσετε ξανά τη συνδρομή σας."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Ελέγξτε εάν ο ABN σας είναι εγγεγραμμένος για διασυνοριακό ΦΠΑ."
-      ],
       "Please complete the billing details": [
         "Συμπληρώστε τα στοιχεία χρέωσης."
       ],
@@ -5704,6 +5701,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Αυτά τα αρχεία ανάκτησης δεν ταιριάζουν με τα τρέχοντα δεδομένα ανάκτησης του λογαριασμού σας. Μπορεί να είναι παλιά ή να ανήκουν σε διαφορετικό λογαριασμό. Δοκιμάστε άλλη μέθοδο ανάκτησης."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Αυτό το ABN δεν είναι εγγεγραμμένο για GST. Αφήστε αυτό το πεδίο κενό για να συνεχίσετε."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Αυτός ο κωδικός ή ο σύνδεσμος δεν ισχύει πλέον. Δοκιμάστε ξανά."
@@ -10607,6 +10607,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Ο οργανισμός σας διαχειρίζεται τον λογαριασμό σας. Κοινοποιήστε αυτόν τον κωδικό επιβεβαίωσης σε έναν διαχειριστή του οργανισμού σας, ώστε να μπορέσει να εγκρίνει την επαναφορά του κωδικού πρόσβασής σας."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Ο οργανισμός σας διαχειρίζεται τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας. Επικοινωνήστε με τον διαχειριστή σας για να την αλλάξετε."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Ο οργανισμός σας διαχειρίζεται το email ανάκτησής σας. Επικοινωνήστε με τον διαχειριστή σας για να το αλλάξετε."

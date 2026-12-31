@@ -2773,6 +2773,9 @@
       "Over capacity": [
         "Au-dessus de la capacité"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "dépassement de moins de ${ formattedMinimum } crédits"
+      ],
       "Part of your family's plan": [
         "Compris dans votre abonnement familial"
       ],
@@ -3233,6 +3236,9 @@
       ],
       "Cached input": [
         "Entrée mise en cache"
+      ],
+      "Characters translated": [
+        "Caractères traduits"
       ],
       "Chat": [
         "Chat"
@@ -5455,6 +5461,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
         "${ LUMO_SHORT_APP_NAME } n'a pas pu rédiger la compétence. Veuillez réessayer."
+      ],
+      "${ LUMO_SHORT_APP_NAME } couldn’t update the canvas. Regenerate this response to try again.": [
+        "${ LUMO_SHORT_APP_NAME } n'a pas pu mettre à jour le canevas. Régénérez cette réponse pour réessayer."
       ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "${ LUMO_SHORT_APP_NAME } a besoin d'une base de données locale (IndexedDB) pour fonctionner, mais celle-ci n'est pas disponible sur ce navigateur. Cela peut se produire lorsque les cookies ou les données du site internet sont bloqués, en navigation privée, ou lorsque le mode Verrouillage est activé. Veuillez autoriser les données du site internet pour ce site et recharger."
@@ -11330,9 +11339,6 @@
       "Photo not found": [
         "La photo est introuvable."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Veuillez vérifier si votre numéro ABN est enregistré pour la TVA transfrontalière."
-      ],
       "Please complete the billing details": [
         "Veuillez compléter les informations de facturation."
       ],
@@ -11431,6 +11437,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Le fichier importé ne correspond pas à l'original. Veuillez réessayer."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Cet ABN n'est pas enregistré au titre de la GST. Veuillez laisser ce champ vide afin de continuer."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."

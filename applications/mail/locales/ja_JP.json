@@ -292,7 +292,7 @@
         "閉じる"
       ],
       "Close composer": [
-        "作成者を閉じる"
+        "メール作成画面を閉じる"
       ],
       "Close navigation": [
         "ナビゲーションを閉じる"
@@ -358,7 +358,7 @@
         "カテゴリなしで続行"
       ],
       "Contract composer": [
-        "作成者を縮小"
+        "メール作成画面を縮小"
       ],
       "Copy '${ code }' to clipboard": [
         "'${ code }'をクリップボードにコピー"
@@ -613,7 +613,7 @@
         "展開"
       ],
       "Expand composer": [
-        "作成者を広げる"
+        "メール作成画面を広げる"
       ],
       "Expand navigation bar to see folders": [
         "ナビゲーションバーを展開してフォルダーを表示"
@@ -825,9 +825,6 @@
       "Import from Outlook": [
         "Outlook からインポート"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "重要な更新があります。アプリの使用を続けるためには最新バージョンに更新してください。${ downloadUpdate }"
-      ],
       "In the morning": [
         "午前中"
       ],
@@ -967,7 +964,7 @@
         "正当なものとしてマーク"
       ],
       "Maximize composer": [
-        "作成者を最大化"
+        "メール作成画面を最大化"
       ],
       "Maybe": [
         "おそらく"
@@ -988,7 +985,7 @@
         "この宛先へのメッセージ"
       ],
       "Minimize composer": [
-        "作成者を最小化"
+        "メール作成画面を最小化"
       ],
       "Modify": [
         "修正"
@@ -1638,6 +1635,9 @@
       "Subscribe now": [
         "今すぐ登録"
       ],
+      "Switch account": [
+        "アカウントを切り替え"
+      ],
       "Switch or add account": [
         "アカウントを切り替え・追加"
       ],
@@ -1917,6 +1917,11 @@
     "Action Modal": {
       "Trust key": [
         "鍵を信頼する"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "${ account }に切り替える"
       ]
     },
     "Action: attachment": {
@@ -4748,10 +4753,10 @@
         "注意："
       ],
       "This event occurrence was canceled.": [
-        "この予定の繰り返し1回分がキャンセルされました。"
+        "この個別の予定がキャンセルされました。"
       ],
       "This event occurrence was updated.": [
-        "この予定の繰り返しは更新されました。"
+        "この個別の予定は更新されました。"
       ],
       "This event was updated.": [
         "この予定は更新されました。"
@@ -5454,9 +5459,6 @@
       ],
       "Please activate your search again": [
         "検索を再度有効にしてください"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "ABNが越境VATの対象として登録されているかご確認ください。"
       ],
       "Please complete the billing details": [
         "請求の詳細をご記入ください"
@@ -7287,10 +7289,10 @@
         "会話内に ${ NumMessages } 件のメッセージ"
       ],
       "${ numOccurrences } occurrence found": [
-        "${ numOccurrences } 件の繰り返しが見つかりました"
+        "${ numOccurrences }件が見つかりました"
       ],
       "${ numOccurrences } occurrence found in the mail content": [
-        "メールコンテンツ内に ${ numOccurrences }件の繰り返しが見つかりました"
+        "メールコンテンツ内に ${ numOccurrences }件が見つかりました"
       ],
       "${ PASS_APP_NAME } allows you to store passwords, notes, and other sensitive information with end-to-end encryption. Available on ${ ios }, ${ android } and in your ${ browser }.": [
         "${ PASS_APP_NAME } はエンドツーエンド暗号化でパスワード、メモ、その他の機密情報を保存できます。${ ios }、${ android }、${ browser }で利用できます。"
@@ -7809,7 +7811,7 @@
         "画面を閉じると終了します。"
       ],
       "Composer:": [
-        "作成者："
+        "メール作成画面："
       ],
       "Confirm phishing report": [
         "フィッシング報告の確認"
@@ -8823,7 +8825,7 @@
         "PGP/Inline はプレーンテキスト形式のみと互換性があります。"
       ],
       "PGP/MIME automatically sends the message using the current composer mode.": [
-        "PGP/MIME は、現在の作成者のモードを使用して自動的にメッセージを送信します。"
+        "PGP/MIME は、現在のメール作成画面のモードを使用して自動的にメッセージを送信します。"
       ],
       "Phone number": [
         "電話番号"
@@ -10434,7 +10436,7 @@
         "下書きを破棄"
       ],
       "Expand / contract composer": [
-        "作成者を拡大 / 縮小"
+        "メール作成画面を拡大 / 縮小"
       ],
       "Filter": [
         "フィルター"
@@ -10491,7 +10493,7 @@
         "未読にする"
       ],
       "Minimize / maximize composer": [
-        "作成者を最小化 / 最大化"
+        "メール作成画面を最小化 / 最大化"
       ],
       "Move down": [
         "下に移動"
@@ -10596,7 +10598,7 @@
         "基本ナビゲーション"
       ],
       "Composer shortcuts": [
-        "作成者のショートカット"
+        "メール作成画面のショートカット"
       ],
       "Desktop app navigation": [
         "デスクトップアプリナビゲーション"
@@ -18281,7 +18283,7 @@
         "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
-        "「自動」はこのユーザーに送信する際に作成者の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
+        "「自動」はこのユーザーに送信する際にメール作成画面の書式が使用されることを示します。「プレーンテキスト」は、送信時にメッセージが常にプレーンテキストに変換されることを示します。"
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "システムの昼夜モードに同期して、昼と夜の好みのテーマを自動的に切り替えます"

@@ -116,7 +116,7 @@
         "Скапіяваць дэскрыптар"
       ],
       "Copy public key (${ prefix })": [
-        "Скапіяваць публічны ключ (${ prefix })"
+        "Скапіяваць адкрыты ключ (${ prefix })"
       ],
       "Copy version number to clipboard": [
         "Скапіяваць нумар версіі ў буфер абмену"
@@ -2515,9 +2515,6 @@
       "Payment process not supported": [
         "Апрацоўка плацяжу не падтрымліваецца."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Праверце, ці зарэгістраваны ваш ABN для трансгранічнага ПДВ."
-      ],
       "Please complete the billing details": [
         "Запоўніце плацежныя звесткі"
       ],
@@ -2577,6 +2574,9 @@
       ],
       "The passphrases do not match": [
         "Парольныя фразы не супадаюць."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Гэты ABN не зарэгістраваны для GST. Пакіньце гэта поле пустым, каб працягнуць."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Гэта поле перавышае максімальную колькасць сімвалаў (дазволена: ${ maximumLength })."
@@ -2663,13 +2663,13 @@
         "Імпартуйце гэты дэскрыптар у іншы праграмны кашалёк, каб сачыць за сваім балансам і генерыраваць адрасы атрымання без раскрыцця вашых закрытых ключоў."
       ],
       "Public key (${ prefix }) copied to clipboard": [
-        "Публічны ключ (${ prefix }) скапіяваны ў буфер абмену"
+        "Адкрыты ключ (${ prefix }) скапіяваны ў буфер абмену"
       ],
       "Verify the first few derived addresses match those in ${ WALLET_APP_NAME } before proceeding.": [
         "Спраўдзіце, што першыя некалькі атрыманых адрасоў супадаюць з тымі, што ў ${ WALLET_APP_NAME }, перад тым як працягнуць."
       ],
       "We strongly recommend using the descriptor above instead, as it contains all necessary information to ensure correct address generation. xpub, ypub, and zpub are not part of standard BIPs and should only be used with caution.": [
-        "Настойліва рэкамендуецца выкарыстоўваць дэскрыптар вышэй замест гэтага, паколькі ён змяшчае ўсю неабходную інфармацыю для забеспячэння правільнай генерацыі адраса. xpub, ypub і zpub не з'яўляюцца часткай стандартных BIP, і іх варта выкарыстоўваць толькі з асцярожнасцю."
+        "Настойліва рэкамендуецца выкарыстоўваць дэскрыптар вышэй замест гэтага, паколькі ён змяшчае ўсю неабходную інфармацыю для забеспячэння правільнай генерацыі адраса. xpub, ypub і zpub не з'яўляюцца часткай стандартных BIP, і іх варта выкарыстоўваць з асцярожнасцю."
       ]
     },
     "Feature": {
@@ -5650,7 +5650,7 @@
         "Тып падпісання"
       ],
       "This signature verifies your ownership of this Bitcoin address without revealing your private key.": [
-        "Гэты подпіс спраўджвае ваша права ўласнасці на гэты адрас Bitcoin без раскрыцця вашага прыватнага ключа."
+        "Гэты подпіс спраўджвае ваша права ўласнасці на гэты адрас Bitcoin без раскрыцця вашага закрытага ключа."
       ],
       "We default to Electrum signing method because it's the easiest and most common method requested by banks. BIP 137 is used for signing transactions offline and is more advanced.": [
         "Прадвызначана выкарыстоўваецца метад подпісу Electrum, бо гэта самы просты і распаўсюджаны метад, які запытваюць банкі. BIP 137 выкарыстоўваецца для падпісання трансакцый па-за сеткай і з'яўляецца больш прасунутым."
@@ -5972,7 +5972,7 @@
         "Імпартаваць папяровы кашалёк"
       ],
       "Invalid private key": [
-        "Несапраўдны прыватны ключ"
+        "Памылковы закрыты ключ"
       ],
       "No funds available": [
         "Даступных сродкаў няма."
@@ -5990,7 +5990,7 @@
         "У вашым папяровым кашальку адсутнічаюць даступныя сродкі."
       ],
       "Your paper wallet is not valid. Please check your private key and try again": [
-        "Ваш папяровы кашалёк несапраўдны. Праверце прыватны ключ і паспрабуйце зноў."
+        "Ваш папяровы кашалёк несапраўдны. Праверце закрыты ключ і паспрабуйце зноў."
       ]
     },
     "Tab subscription modal": {
@@ -6279,7 +6279,7 @@
         "${ LUMO_APP_NAME }: памочнік ШІ, які паважае вашу прыватнасць"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульненне, інтэграцыю з 2ФА і іншыя функцыі."
+        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульванне, інтэграцыю з 2ФА і іншыя функцыі."
       ]
     },
     "Unknown sender": {
@@ -6836,7 +6836,7 @@
         "Не зараз"
       ],
       "Show public key (XPUB)": [
-        "Паказаць публічны ключ (XPUB)"
+        "Паказаць адкрыты ключ (XPUB)"
       ],
       "The Bitcoin blockchain is public, meaning every transaction is publicly visible. However, Bitcoin addresses are pseudonymous, meaning the sender and recipient identities are generally unknown.": [
         "Блокчэйн Bitcoin публічны, і гэта азначае, што кожная трансакцыя публічна бачная. Аднак адрасы Bitcoin псеўданімныя, гэта значыць асобы адпраўніка і атрымальніка звычайна невядомыя."
@@ -7263,7 +7263,7 @@
         "Здаецца, што ў гэтага кашалька ўсё яшчэ ёсць актывы."
       ],
       "Transfer your paper wallet funds to your account. Paste your private key or scan your QR code.": [
-        "Перавядзіце сродкі з папяровага кашалька на свой уліковы запіс. Устаўце прыватны ключ або адсканіруйце QR-код."
+        "Перавядзіце сродкі з папяровага кашалька на свой уліковы запіс. Устаўце закрыты ключ або адсканіруйце QR-код."
       ],
       "View wallet seed phrase": [
         "Паглядзець seed-фразу кашалька"
@@ -7281,7 +7281,7 @@
         "Seed-фраза кашалька змяшчае невядомае слова: ${ word }. Падтрымліваецца толькі англамоўны спіс слоў BIP39."
       ],
       "Wallet seed phrase encode the private key that controls your digital assets.": [
-        "Seed-фраза кашалька кадзіруе прыватны ключ, які кантралюе вашы лічбавыя актывы."
+        "Seed-фраза кашалька кадзіруе закрыты ключ, які кантралюе вашы лічбавыя актывы."
       ],
       "Wallet seed phrase entropy is invalid. It should be between 128 and 256 bits in length.": [
         "Памылковая энтрапія seed-фразы кашалька. Яна павінна быць у межах ад 128 да 256 біт у даўжыню."
@@ -7311,7 +7311,7 @@
         "Вашы ключы, вашы манеты"
       ],
       "Your private key": [
-        "Прыватны ключ"
+        "Ваш закрыты ключ"
       ]
     },
     "Wallet Sidebar": {

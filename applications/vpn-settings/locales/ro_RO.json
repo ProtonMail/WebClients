@@ -5521,9 +5521,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Adăugați o metodă de plată înainte de a vă reactiva abonamentul."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verificați dacă numărul ABN vă este înregistrat pentru TVA transfrontalier."
-      ],
       "Please complete the billing details": [
         "Completați detaliile de facturare."
       ],
@@ -5747,6 +5744,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Aceste fișiere de recuperare nu corespund datelor actuale de recuperare ale contului. Este posibil să fie învechite sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Acest ABN nu este înregistrat în scopuri de GST. Lăsați acest câmp necompletat pentru a continua."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Acest cod sau link nu mai este valid. Reîncercați."
@@ -10750,6 +10750,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Organizația vă gestionează contul. Comunicați acest cod de confirmare unui administrator din cadrul organizației, pentru ca acesta să poată aproba resetarea parolei."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Organizația vă gestionează e-mailul de recuperare. Contactați administratorul pentru a-l modifica."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Organizația vă gestionează e-mailul de recuperare. Contactați administratorul pentru a-l modifica."

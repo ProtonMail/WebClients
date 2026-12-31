@@ -42,7 +42,7 @@
         "Doğrulama kodu al"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -921,10 +921,10 @@
         "Bilinmeyen hata"
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
@@ -1059,7 +1059,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -1073,7 +1073,7 @@
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Yeni bir doğrulama kodu istemeden önce istenmeyen klasörünüzü kontrol edin ve ${ strong } adresinin doğru olduğundan emin olun."
@@ -1085,7 +1085,7 @@
         "Ülke kodu"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Birden fazla ücretsiz hesap oluşturulmasına ${ termsLink } kapsamında izin verilmez."
+        "${ termsLink } birden fazla ücretsiz hesap oluşturulmasına izin vermez."
       ],
       "Each code can only be used once": [
         "Her kod yalnızca bir kez kullanılabilir"
@@ -1112,7 +1112,7 @@
         "Kendi parolanızı yazın (güvenilir kişi olarak)."
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Ayrıntılı bilgi almak ve kısıtlamaları kaldırmak için lütfen ${ mailLink } ile oturum açın."
+        "Ayrıntılı bilgi almak ve sınırlamaları kaldırmak için lütfen ${ mailLink } ile oturum açın."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Hesap açmakta sorun yaşıyorsanız, lütfen bir davet isteyin. Bir iş günü içinde yanıt vereceğiz."
@@ -1121,7 +1121,7 @@
         "Bir yanlışlık olduğunu düşünüyorsanız lütfen ${ contactLink }."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -1151,7 +1151,7 @@
         "Hesabınızın güvenliğini korumaya yardımcı olmak için ilerlemeden önce gerçekten siz olduğunuzu doğrulayın."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "Kısıtlamaları kaldırmak için ücretli bir tarifeye yükseltebilirsiniz."
+        "Sınırlamaları kaldırmak için ücretli bir tarifeye yükseltebilirsiniz."
       ],
       "We have plans designed specifically for users like you who need more than one email address.": [
         "Sizin gibi birden fazla e-posta adresine gerek duyan kullanıcılar için özel olarak tasarlanmış tarifelerimiz var."
@@ -1166,7 +1166,7 @@
         "Yeni bir doğrulama kodu almak ister misiniz?"
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "${ BRAND_NAME } hesabınız şu anda askıya alınmış. 28 gün sonra e-postalarınız artık gelen kutunuza gönderilmeyecek, Drive paylaşım bağlantılarınız engellenecek ve yeni dosya yükleyemeyeceksiniz. Hizmeti normal şekilde kullanmayı sürdürebilmek için lütfen süresi geçmiş faturalarınızı ödeyin."
@@ -1186,7 +1186,7 @@
         "Kimlik doğrulama uygulaması"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Email address": [
         "E-posta adresi"
@@ -1224,7 +1224,7 @@
         "Davet iste"
       ],
       "terms of service": [
-        "hizmet şartları"
+        "hizmet koşulları"
       ]
     },
     "new_plans": {
@@ -1234,7 +1234,7 @@
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "${ planTitle } edin"
+        "${ planTitle } edinin"
       ]
     },
     "new_plans: feature": {
@@ -1631,8 +1631,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",

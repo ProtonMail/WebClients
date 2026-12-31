@@ -548,8 +548,8 @@
       "Import from Outlook": [
         "Importare din Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Este disponibilă o actualizare importantă. Pentru a continua să utilizați aplicația, actualizați la cea mai recentă versiune. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Este disponibilă o actualizare importantă. Pentru a continua utilizarea aplicației, trebuie să efectuați actualizarea la cea mai recentă versiune (v${ version }). ${ downloadUpdate }"
       ],
       "Increase": [
         "Mărire"
@@ -3896,9 +3896,6 @@
       "Please activate your search again": [
         "Reactivați căutarea."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verificați dacă numărul ABN vă este înregistrat pentru TVA transfrontalier."
-      ],
       "Please complete the billing details": [
         "Completați detaliile de facturare."
       ],
@@ -4049,6 +4046,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "A apărut o eroare la exportarea vCardurilor contactelor."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Acest ABN nu este înregistrat în scopuri de GST. Lăsați acest câmp necompletat pentru a continua."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Acest câmp depășește maximul de ${ maximumLength } de caractere."

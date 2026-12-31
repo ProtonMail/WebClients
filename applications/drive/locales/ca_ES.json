@@ -3943,9 +3943,6 @@
       "Photo not found": [
         "No s'ha trobat la foto"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
-      ],
       "Please complete the billing details": [
         "Completeu les dades de facturació"
       ],
@@ -4133,6 +4130,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "S'ha produït un error en exportar les vCards dels contactes"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Aquest ABN no està registrat per a l'impost sobre béns i serveis. Deixeu aquest camp buit per continuar."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Aquest camp excedeix el màxim de ${ maximumLength } caràcters."

@@ -4407,6 +4407,9 @@
       "Open source": [
         "Open source"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "scoperto di meno di ${ formattedMinimum } crediti"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Metti in pausa le ricariche automatiche fino al mese prossimo una volta raggiunto questo importo."
       ],
@@ -4456,6 +4459,9 @@
       ],
       "Cached input": [
         "Input in cache"
+      ],
+      "Characters translated": [
+        "Caratteri tradotti"
       ],
       "Chat": [
         "Chat"
@@ -8569,9 +8575,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Aggiungi un metodo di pagamento prima di riattivare il tuo abbonamento."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Controlla se il tuo ABN è registrato per l'IVA transfrontaliera"
-      ],
       "Please complete the billing details": [
         "Completa i dettagli di fatturazione"
       ],
@@ -8882,6 +8885,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Questi file di recupero non corrispondono ai dati di recupero attuali del tuo account. Potrebbero essere obsoleti o appartenere a un account diverso. Prova un altro metodo di recupero."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Questo ABN non è registrato ai fini del GST. Lascia questo campo vuoto per continuare."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Questo codice o link non è più valido. Riprova."
@@ -12149,6 +12155,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Attivando questa opzione, potrai accedere solo con il tuo nome utente, **${ username }**, oppure con **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Chiamate all'API ${ appName } effettuate della tua organizzazione."
+      ],
       "Can you access your active session?": [
         "Riesci ad accedere alla tua sessione attiva?"
       ],
@@ -12368,6 +12377,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Credito per la parte non usata del tuo precedente abbonamento"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Crediti utilizzati da ciascun membro negli ultimi 30 giorni e chi può utilizzare l'API."
       ],
       "Current plan": [
         "Piano attuale"
@@ -13848,6 +13860,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Premio della rivista PC Magazine Editors Choice con una valutazione di 5 stelle su 5"
+      ],
+      "per 1 million characters": [
+        "per milione di caratteri"
       ],
       "per month": [
         "al mese"
@@ -15629,6 +15644,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Devi avere un calendario personale attivo per poter importare i tuoi eventi da un file ICS."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Paghi solo per il testo che invii da tradurre. I crediti vengono detratti dal tuo saldo API, lo stesso utilizzato dall'API ${ LUMO_SHORT_APP_NAME }."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Hai risparmiato ${ discountAmount } con un'offerta"
       ],
@@ -15781,6 +15799,9 @@
       "Your browser blocked the new tab.": [
         "Il tuo browser ha bloccato la nuova scheda."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Le tue chiamate all'API ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "I tuoi dati sono pronti per essere importati da ${ importedEmailAddressStrong } al tuo account ${ BRAND_NAME }."
       ],
@@ -15861,6 +15882,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Il tuo account è gestito dalla tua organizzazione. Condividi questo codice di conferma con un amministratore della tua organizzazione affinché possa autorizzare la reimpostazione della password."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "La tua organizzazione gestisce il tuo indirizzo email. Contatta il tuo amministratore per modificarlo."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "La tua organizzazione gestisce il tuo indirizzo email di recupero. Contatta il tuo amministratore per modificarlo."
@@ -16998,6 +17022,9 @@
       ],
       "Category": [
         "Categoria"
+      ],
+      "Characters translated": [
+        "Caratteri tradotti"
       ],
       "Choose a name for the generated certificate file": [
         "Scegli un nome per il file di certificato generato"
@@ -29775,6 +29802,9 @@
       ],
       "Previous": [
         "Precedente"
+      ],
+      "Pricing": [
+        "Prezzi"
       ],
       "Priority support:": [
         "Supporto prioritario:"

@@ -4407,6 +4407,9 @@
       "Open source": [
         "De codi obert"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "descobert de menys de ${ formattedMinimum } crèdits"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Posa en pausa les recàrregues automàtiques fins al mes vinent un cop arribin a aquest import."
       ],
@@ -4456,6 +4459,9 @@
       ],
       "Cached input": [
         "Entrada en memòria cau"
+      ],
+      "Characters translated": [
+        "Caràcters traduïts"
       ],
       "Chat": [
         "Xat"
@@ -8569,9 +8575,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Afegiu un mètode de pagament abans de reactivar la subscripció"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
-      ],
       "Please complete the billing details": [
         "Completeu les dades de facturació"
       ],
@@ -8882,6 +8885,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Aquests fitxers de recuperació no coincideixen amb les dades de recuperació actuals del vostre compte. Potser estan desactualitzats o pertanyen a un altre compte. Proveu un altre mètode de recuperació."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Aquest ABN no està registrat per a l'impost sobre béns i serveis. Deixeu aquest camp buit per continuar."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Aquest codi o enllaç ja no és vàlid. Torneu-ho a provar."
@@ -12149,6 +12155,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "En activar aquesta opció, només podreu iniciar la sessió amb el nom d'usuari, **${ username }**, o amb **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Calls a l'API de ${ appName } per part de la vostra organització."
+      ],
       "Can you access your active session?": [
         "Podeu accedir a la vostra sessió activa?"
       ],
@@ -12368,6 +12377,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Crèdit per la part no utilitzada de la vostra subscripció del pla anterior"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Crèdits utilitzats per cada membre en els darrers 30 dies i qui pot utilitzar l'API."
       ],
       "Current plan": [
         "Pla actual"
@@ -13848,6 +13860,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Premi Editors' Choice de PC Magazine amb una puntuació de 5 sobre 5 estrelles"
+      ],
+      "per 1 million characters": [
+        "per un milió de caràcters"
       ],
       "per month": [
         "al mes"
@@ -15629,6 +15644,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Necessiteu tenir un calendari personal actiu per a importar els esdeveniments d'un fitxer ICS."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Només pagueu pel text que envieu per traduir. Els crèdits se us descomptaran del saldo de l'API, el mateix que utilitza l'API de ${ LUMO_SHORT_APP_NAME }."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Heu estalviat ${ discountAmount } amb una oferta"
       ],
@@ -15781,6 +15799,9 @@
       "Your browser blocked the new tab.": [
         "El navegador ha bloquejat la pestanya nova."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Les vostres crides a l'API de ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Les vostres dades estan a punt per ser importades des de ${ importedEmailAddressStrong } al vostre compte de ${ BRAND_NAME }."
       ],
@@ -15861,6 +15882,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "La vostra organització us gestiona el compte. Compartiu aquest codi de confirmació amb un administrador de l'organització perquè pugui aprovar el restabliment de la contrasenya."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "La vostra adreça electrònica la gestiona l'administració. Poseu-vos-hi en contacte per canviar-la."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "La vostra organització us gestiona el correu electrònic de recuperació. Poseu-vos en contacte amb l'administrador per a canviar-lo."
@@ -16998,6 +17022,9 @@
       ],
       "Category": [
         "Categoria"
+      ],
+      "Characters translated": [
+        "Caràcters traduïts"
       ],
       "Choose a name for the generated certificate file": [
         "Trieu un nom per al fitxer de certificat generat"
@@ -29778,6 +29805,9 @@
       ],
       "Previous": [
         "Anterior"
+      ],
+      "Pricing": [
+        "Preus"
       ],
       "Priority support:": [
         "Suport prioritari:"

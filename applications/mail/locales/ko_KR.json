@@ -825,9 +825,6 @@
       "Import from Outlook": [
         "Outlook에서 불러오기"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "중요한 업데이트가 있습니다. 앱을 계속 사용하려면 최신 버전으로 업데이트하세요. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "아침"
       ],
@@ -1108,7 +1105,7 @@
         "새 폴더"
       ],
       "New message": [
-        "새 메세지"
+        "새 메시지"
       ],
       "Next": [
         "다음"
@@ -1637,6 +1634,9 @@
       ],
       "Subscribe now": [
         "지금 구독하기"
+      ],
+      "Switch account": [
+        "계정 전환"
       ],
       "Switch or add account": [
         "계정 전환 및 추가"
@@ -2853,7 +2853,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "콜랩스"
+        "접기"
       ],
       "Expand": [
         "펼치기"
@@ -3127,7 +3127,7 @@
         "휴지통으로 이동"
       ],
       "New message": [
-        "새 메세지"
+        "새 메시지"
       ],
       "Search": [
         "검색"
@@ -5048,10 +5048,10 @@
         "이미지 미리보기를 불러오지 못했습니다: ${ message }"
       ],
       "Could not open created vault": [
-        "생성된 보관함을 열 수 없습니다."
+        "생성된 금고를 열 수 없습니다."
       ],
       "Could not open updated vault": [
-        "업데이트된 보관함을 열 수 없습니다."
+        "업데이트된 금고를 열 수 없습니다."
       ],
       "Could not read part of this file: ${ message }": [
         "이 파일의 일부를 읽지 못했습니다: ${ message }"
@@ -5454,9 +5454,6 @@
       ],
       "Please activate your search again": [
         "검색을 다시 활성화해 주세요."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "사용자의 ABN이 국가 간 부가가치세(VAT) 등록이 되어 있는지 확인해 주세요."
       ],
       "Please complete the billing details": [
         "청구 세부사항을 입력해 주세요."
@@ -7434,7 +7431,7 @@
         "사용자당 1개 기기"
       ],
       "1 vault per user": [
-        "사용자당 보관함 1개"
+        "사용자당 금고 1개"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30일 환불 보장: 구매 후 30일 이내에 취소하고 ${ customerSupportLink }에 연락하여 환불을 받으세요."
@@ -8091,7 +8088,7 @@
         "이메일이 클립보드에 복사되었습니다"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "이메일 호스팅은 이미 소유한 도메인에 대해서만 이용할 수 있습니다. 도메인 등록은 현재 ${ BRAND_NAME }에서 이용할 수 없습니다. 어떤 도메인 등록인에 등록된 도메인이라도 해당 도메인의 이메일을 호스팅할 수 있습니다."
+        "이메일 호스팅은 이미 소유한 도메인에 대해서만 이용할 수 있습니다. 도메인 등록은 현재 ${ BRAND_NAME }에서 이용할 수 없습니다. 어떤 도메인 등록업체에 등록된 도메인이라도 해당 도메인의 이메일을 호스팅할 수 있습니다."
       ],
       "Email is forwarded to your mailbox; your email address stays hidden.": [
         "이메일이 메일함으로 전달됩니다. 이메일 주소는 숨겨집니다."
@@ -8655,7 +8652,7 @@
         "읽을 대화가 없습니다"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "이 로그인에 대한 기기 또는 국가 세부사항이 없습니다. 지금 로그인하고 있는 경우에만 확인하세요."
+        "이 로그인에 대한 기기 또는 위치 세부사항이 없습니다. 지금 로그인하고 있는 경우에만 확인하세요."
       ],
       "No draft open": [
         "열린 초안 없음"
@@ -9582,7 +9579,7 @@
         "로그인 요청이 더 이상 대기 중이지 않습니다."
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
-        "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 국가와 브라우징 기록을 기기에 연결하는 데 사용할 수 있습니다."
+        "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 위치와 브라우징 기록을 기기에 연결하는 데 사용할 수 있습니다."
       ],
       "This was shown to you because your email subject line contains password reset keywords.": [
         "이메일 제목에 비밀번호 재설정 키워드가 포함되어 있기 때문에 표시되었습니다."
@@ -10497,7 +10494,7 @@
         "아래로 이동"
       ],
       "Move left / collapse": [
-        "왼쪽으로 이동 / 콜랩스"
+        "왼쪽으로 이동 / 접기"
       ],
       "Move right / expand": [
         "오른쪽으로 이동 / 확장"
@@ -10521,7 +10518,7 @@
         "위로 이동"
       ],
       "New message": [
-        "새 메세지"
+        "새 메시지"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
         "${ LUMO_SHORT_APP_NAME } 열기 / 입력창 포커스"
@@ -11738,7 +11735,7 @@
         "ISP"
       ],
       "Your location": [
-        "국가"
+        "위치"
       ],
       "Your password (admin)": [
         "비밀번호 (관리자)"
@@ -12785,10 +12782,10 @@
         "하루당 메시지 ${ n }개"
       ],
       "${ n } shared ${ PASS_SHORT_APP_NAME } vault per user": [
-        "사용자당 ${ n }개의 공유된 ${ PASS_SHORT_APP_NAME } 보관함"
+        "사용자당 ${ n }개의 공유된 ${ PASS_SHORT_APP_NAME } 금고"
       ],
       "${ n } vault": [
-        "${ n }개 보관함"
+        "${ n }개 금고"
       ],
       "${ n } VPN connection": [
         "${ n }개 VPN 연결"
@@ -13001,7 +12998,7 @@
         "온라인 문서 편집기"
       ],
       "Organize items with multiple vaults": [
-        "여러 보관함으로 항목 정리"
+        "여러 금고로 항목 정리"
       ],
       "Passkeys supported": [
         "패스키를 지원함"
@@ -13136,13 +13133,13 @@
         "하루에 무제한 메시지"
       ],
       "Unlimited shared ${ PASS_SHORT_APP_NAME } vaults per user": [
-        "사용자당 무제한 ${ PASS_SHORT_APP_NAME } 공유 보관함"
+        "사용자당 무제한 ${ PASS_SHORT_APP_NAME } 공유 금고"
       ],
       "Unlimited vault sharing": [
-        "무제한 보관함 공유"
+        "무제한 금고 공유"
       ],
       "Unlimited vaults": [
-        "무제한 보관함"
+        "무제한 금고"
       ],
       "Unlimited volume/bandwidth": [
         "무제한 볼륨/대역폭"
@@ -13172,10 +13169,10 @@
         "사용자 저장공간 관리"
       ],
       "Vault sharing (up to ${ n } person)": [
-        "보관함 공유 (최대 ${ n }명)"
+        "금고 공유 (최대 ${ n }명)"
       ],
       "Vault sharing with up to ${ n } person": [
-        "최대 ${ n }명과 보관함 공유"
+        "최대 ${ n }명과 금고 공유"
       ],
       "VPN with ad-blocker and malware protection": [
         "광고 차단과 멀웨어 보호 기능이 포함된 VPN"
@@ -13404,7 +13401,7 @@
         "${ PASS_APP_NAME } + SimpleLogin premium 기능에 평생 접근"
       ],
       "Like a folder, a vault is a convenient way to organize your items": [
-        "보관함은 폴더처럼 항목을 정리하는 편리한 방법입니다."
+        "금고는 폴더처럼 항목을 정리하는 편리한 방법입니다."
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
         "공용 인터넷에서 회사 자원을 잠그고 개인 게이트웨이를 통해서만 접근할 수 있도록 하세요."
@@ -14304,10 +14301,10 @@
     },
     "pass_signup_2023: Info": {
       "Secure vault sharing": [
-        "안전한 보관함 공유"
+        "안전한 금고 공유"
       ],
       "Secure vault, item and link sharing": [
-        "안전한 보관함, 항목 및 링크 공유"
+        "안전한 금고, 항목 및 링크 공유"
       ]
     },
     "pass_signup_2023: Title": {
@@ -14334,10 +14331,10 @@
         "시트 ${ PASS_BASIC_MAX_USERS }개 제한"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
-        "사용자당 ${ PASS_BASIC_VAULTS }개 보관함"
+        "사용자당 ${ PASS_BASIC_VAULTS }개 금고"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 계속 활성 상태로 유지됩니다. 비밀번호, 패스키, 메모가 보관함에 안전하게 보관되어 자동완성할 수 있습니다."
+        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 계속 활성 상태로 유지됩니다. 비밀번호, 패스키, 메모가 금고에 안전하게 보관되어 자동완성할 수 있습니다."
       ],
       "Activity log": [
         "활동 로그"
@@ -14370,7 +14367,7 @@
         "무제한 시트"
       ],
       "Unlimited vaults": [
-        "무제한 보관함"
+        "무제한 금고"
       ],
       "You'll lose access to:": [
         "다음에 대한 접근 권한을 잃게 됩니다:"
@@ -15937,7 +15934,7 @@
         "신원을 보호하고 스팸을 줄이기 위해 무제한 별칭을 받아보세요"
       ],
       "Keep your passwords safe and organized in multiple vaults": [
-        "비밀번호를 여러 보관함에 안전하고 체계적으로 보관하세요"
+        "비밀번호를 여러 금고에 안전하고 체계적으로 보관하세요"
       ],
       "Protect your account from threats with Sentinel": [
         "Sentinel로 계정을 위협으로부터 보호하세요"
@@ -16151,7 +16148,7 @@
         "최고 VPN 속도, 기기 10대 보호, 고속 스트리밍 서비스, 광고 차단기 및 멀웨어 보호, 우선 지원에 접근할 수 없게 됩니다."
       ],
       "You’ll lose access to unlimited logins and notes, unlimited hide-my-email aliases, 20 vaults, as well as priority support.": [
-        "우선 지원과 무제한 로그인 및 노트, 무제한 hide-my-email 별칭, 20개 보관함을 잃게 됩니다."
+        "우선 지원과 무제한 로그인 및 노트, 무제한 hide-my-email 별칭, 20개 금고를 잃게 됩니다."
       ]
     },
     "Subscription attribute": {
@@ -16726,7 +16723,7 @@
         "라벨 적용됨"
       ],
       "Last modified aliases stored in your oldest vault": [
-        "가장 오래된 보관함에 저장된 마지막으로 수정된 별칭"
+        "가장 오래된 금고에 저장된 마지막으로 수정된 별칭"
       ],
       "Mail list unsubscribed": [
         "메일링 리스트 구독을 해지했습니다."
@@ -16887,7 +16884,7 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "모든 기기에서 안전한 로그인 세부사항을 생성하세요. 무제한 별칭, 보관함 20개, 통합된 2단계 인증, 신용카드 자동 완성 등이 포함되어 있습니다."
+        "모든 기기에서 안전한 로그인 세부사항을 생성하세요. 무제한 별칭, 금고 20개, 통합된 2단계 인증, 신용카드 자동완성 등이 포함되어 있습니다."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
         "65개 이상 국가의 2950개 이상의 서버, 최대 10개 기기 연결, 전 세계 스트리밍 서비스 접근, 멀웨어 및 광고 차단기 등 포함."
@@ -17720,7 +17717,7 @@
         "네트워크 오류"
       ],
       "New message": [
-        "새 메세지"
+        "새 메시지"
       ],
       "New messages": [
         "새 메시지"
@@ -18547,7 +18544,7 @@
         "추가 비용 없이 신규 ${ BRAND_NAME } 서비스"
       ],
       "Password vaults": [
-        "비밀번호 보관함"
+        "비밀번호 금고"
       ],
       "Premium Mail, Calendar, Drive and Pass": [
         "premium 메일, 캘린더, 드라이브, Pass"

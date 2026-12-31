@@ -4407,6 +4407,9 @@
       "Open source": [
         "Ανοιχτού κώδικα"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "υπερανάληψη κατά λιγότερο από ${ formattedMinimum } πιστώσεις"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Διακόψτε τις αυτόματες ανανεώσεις υπολοίπου μέχρι τον επόμενο μήνα, μόλις φτάσουν σε αυτό το ποσό."
       ],
@@ -4456,6 +4459,9 @@
       ],
       "Cached input": [
         "Προσωρινά αποθηκευμένη εισαγωγή"
+      ],
+      "Characters translated": [
+        "Μεταφρασμένοι χαρακτήρες"
       ],
       "Chat": [
         "Συνομιλία"
@@ -8569,9 +8575,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Προσθέστε μια μέθοδο πληρωμής πριν ενεργοποιήσετε ξανά τη συνδρομή σας."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Ελέγξτε εάν ο ABN σας είναι εγγεγραμμένος για διασυνοριακό ΦΠΑ."
-      ],
       "Please complete the billing details": [
         "Συμπληρώστε τα στοιχεία χρέωσης."
       ],
@@ -8882,6 +8885,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Αυτά τα αρχεία ανάκτησης δεν ταιριάζουν με τα τρέχοντα δεδομένα ανάκτησης του λογαριασμού σας. Μπορεί να είναι παλιά ή να ανήκουν σε διαφορετικό λογαριασμό. Δοκιμάστε άλλη μέθοδο ανάκτησης."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Αυτό το ABN δεν είναι εγγεγραμμένο για GST. Αφήστε αυτό το πεδίο κενό για να συνεχίσετε."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Αυτός ο κωδικός ή ο σύνδεσμος δεν ισχύει πλέον. Δοκιμάστε ξανά."
@@ -12149,6 +12155,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ενεργοποιώντας αυτή τη ρύθμιση, θα μπορείτε να συνδεθείτε μόνο με το όνομα χρήστη σας, **${ username }**, ή με το **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Κλήσεις προς το API του ${ appName } από τον οργανισμό σας."
+      ],
       "Can you access your active session?": [
         "Μπορείτε να έχετε πρόσβαση στην ενεργή σας συνεδρία;"
       ],
@@ -12368,6 +12377,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Πίστωση του μη καταναλωμένου υπολοίπου της συνδρομής σας στο προηγούμενο πρόγραμμα"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Πιστώσεις που χρησιμοποιούνται από κάθε μέλος τις τελευταίες 30 μέρες, καθώς και ποιοι μπορούν να χρησιμοποιήσουν το API."
       ],
       "Current plan": [
         "Τρέχον πρόγραμμα"
@@ -13848,6 +13860,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Βραβείο επιλογής συντακτών PC Magazine με βαθμολογία 5 στα 5 αστέρια"
+      ],
+      "per 1 million characters": [
+        "ανά 1 εκατομμύριο χαρακτήρες"
       ],
       "per month": [
         "ανά μήνα"
@@ -15629,6 +15644,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Πρέπει να έχετε ένα ενεργό προσωπικό ημερολόγιο για να εισαγάγετε τα συμβάντα σας από αρχείο ICS."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Πληρώνετε μόνο για το κείμενο που στέλνετε για μετάφραση. Οι πιστώσεις προέρχονται από το υπόλοιπο του API σας, το ίδιο που χρησιμοποιεί το API του ${ LUMO_SHORT_APP_NAME }."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Εξοικονομήσατε ${ discountAmount } με μια προσφορά"
       ],
@@ -15781,6 +15799,9 @@
       "Your browser blocked the new tab.": [
         "Το πρόγραμμα περιήγησής σας απέκλεισε τη νέα καρτέλα."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Οι κλήσεις σας προς το API του ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Τα δεδομένα σας είναι έτοιμα για εισαγωγή από ${ importedEmailAddressStrong } στον λογαριασμό σας στο ${ BRAND_NAME }."
       ],
@@ -15861,6 +15882,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Ο οργανισμός σας διαχειρίζεται τον λογαριασμό σας. Κοινοποιήστε αυτόν τον κωδικό επιβεβαίωσης σε έναν διαχειριστή του οργανισμού σας, ώστε να μπορέσει να εγκρίνει την επαναφορά του κωδικού πρόσβασής σας."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Ο οργανισμός σας διαχειρίζεται τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας. Επικοινωνήστε με τον διαχειριστή σας για να την αλλάξετε."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Ο οργανισμός σας διαχειρίζεται το email ανάκτησής σας. Επικοινωνήστε με τον διαχειριστή σας για να το αλλάξετε."
@@ -16998,6 +17022,9 @@
       ],
       "Category": [
         "Κατηγορία"
+      ],
+      "Characters translated": [
+        "Μεταφρασμένοι χαρακτήρες"
       ],
       "Choose a name for the generated certificate file": [
         "Επιλέξτε όνομα για το παραγόμενο αρχείο πιστοποιητικού"
@@ -29775,6 +29802,9 @@
       ],
       "Previous": [
         "Προηγούμενο"
+      ],
+      "Pricing": [
+        "Τιμολόγηση"
       ],
       "Priority support:": [
         "Υποστήριξη με προτεραιότητα:"

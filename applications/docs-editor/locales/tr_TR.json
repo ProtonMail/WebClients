@@ -33,7 +33,7 @@
         "Öneri ekle"
       ],
       "Adjust font size": [
-        "Yazı tipi boyutunu ayarla"
+        "Yazı boyutunu ayarla"
       ],
       "Alphabetical": [
         "Alfabetik"
@@ -222,7 +222,7 @@
         "Yanıtla"
       ],
       "Resolve": [
-        "Çöz"
+        "Düzelt"
       ],
       "Right align": [
         "Sağa hizala"
@@ -243,10 +243,10 @@
         "Üzeri çizili"
       ],
       "Subscript": [
-        "Alt simge"
+        "Alt karakter"
       ],
       "Superscript": [
-        "Üst simge"
+        "Üst karakter"
       ],
       "Table options": [
         "Tablo seçenekleri"
@@ -337,7 +337,7 @@
     },
     "Error": {
       "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
-        "Belge yüklenirken bir hata oluştu. Düzenleyici, belgenin bozulmasını önlemek için kilitlendi. Lütfen sayfayı yeniden yükleyip yeniden deneyin. Hata devam ederse, belgenizin bir önceki sürümünü geri yüklemeyi denemek için lütfen menü seçeneklerinden sürüm geçmişine gidin."
+        "Belge yüklenirken bir sorun çıktı. Düzenleyici, belgenin bozulmasını önlemek için kilitlendi. Lütfen sayfayı yeniden yükleyip yeniden deneyin. Sorun sürerse, belgenizin bir önceki sürümünü geri yüklemeyi denemek için menü seçeneklerinden sürüm geçmişine gidin."
       ],
       "Could not load emoji. Close the picker and try again.": [
         "Emoji yüklenemedi. Seçiciyi kapatıp yeniden deneyin."
@@ -349,28 +349,28 @@
         "Dosya biçimi desteklenmediğinden belge içe aktarılamadı."
       ],
       "Failed to import HTML due to unknown error.": [
-        "HTML bilinmeyen bir hata nedeniyle içe aktarılamadı."
+        "HTML bilinmeyen bir sorun nedeniyle içe aktarılamadı."
       ],
       "Failed to import Markdown due to unknown error.": [
-        "Markdown bilinmeyen bir hata nedeniyle içe aktarılamadı."
+        "Markdown bilinmeyen bir sorun nedeniyle içe aktarılamadı."
       ],
       "Failed to import OpenDocument file due to unknown error.": [
-        "OpenDocument dosyası bilinmeyen bir hata nedeniyle içe aktarılamadı."
+        "OpenDocument dosyası bilinmeyen bir sorun nedeniyle içe aktarılamadı."
       ],
       "Failed to import Word document due to unknown error.": [
-        "Word dosyası bilinmeyen bir hata nedeniyle içe aktarılamadı."
+        "Word dosyası bilinmeyen bir sorun nedeniyle içe aktarılamadı."
       ],
       "Failed to initialize editor due to unknown error.": [
-        "Düzenleyici bilinmeyen bir hata nedeniyle başlatılamadı."
+        "Düzenleyici bilinmeyen bir sorun nedeniyle başlatılamadı."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
-        "Belge güncellemeleri işlenirken bir hata oluştu. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
+        "Belge güncellemeleri işlenirken bir sorun çıktı. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
       ],
       "This spreadsheet detected a local syncing inconsistency. Editing has been disabled to prevent data loss. Please file a report and if you are okay with sharing the contents, download and include the debug information from below.": [
-        "Bu hesap tablosunda yerel eşitleme tutarsızlığı bulundu. Veri kaybını önlemek için düzenleme özelliği kapatıldı. Lütfen bir sorun bildirimi oluşturun ve içeriğini paylaşmakta bir sakınca görmüyorsanız, aşağıdaki hata ayıklama bilgilerini indirip bildirime ekleyin."
+        "Bu elektronik tabloda yerel eşitleme tutarsızlığı bulundu. Veri kaybını önlemek için düzenleme kapatıldı. Lütfen bir sorun bildirimi oluşturun ve içeriğini paylaşmakta bir sakınca görmüyorsanız, aşağıdaki hata ayıklama bilgilerini indirip bildirime ekleyin."
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
-        "Bu hesap tablosu geçerli istemci sürümüyle uyumlu değil. Lütfen istemciyi yeniden yüklemeyi deneyin. Hata devam ederse lütfen destek ekibiyle görüşün."
+        "Bu elektronik tablo geçerli istemci sürümüyle uyumlu değil. Lütfen istemciyi yeniden yüklemeyi deneyin. Sorun sürerse lütfen destek ekibi ile görüşün."
       ],
       "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
         "Word dosyası dönüştürülemedi. Parola ile korunmuş olabilir mi? Öyleyse lütfen parolayı kaldırıp yeniden deneyin."
@@ -445,7 +445,7 @@
         "Yazı tipi"
       ],
       "Font size": [
-        "Yazı tipi boyutu"
+        "Yazı boyutu"
       ],
       "Highlight": [
         "Vurgula"
@@ -472,7 +472,7 @@
         "Emoji yükleniyor…"
       ],
       "Loading spreadsheet content...": [
-        "Hesap tablosu içeriği yükleniyor..."
+        "Elektronik tablo içeriği yükleniyor..."
       ],
       "New": [
         "Yeni"
@@ -496,7 +496,7 @@
         "Uzak görsel engellendi"
       ],
       "Something went wrong:": [
-        "Bir sorun oluştu:"
+        "Bir sorun çıktı:"
       ],
       "Suggesting": [
         "Öneriliyor"
@@ -770,7 +770,7 @@
         "Sayfa adları 31 karakterden uzun olamaz"
       ],
       "Sheet names can't contain \\ / ? * [ ] or :": [
-        "Sayfa adları \\ / ? * [ ] veya : karakterlerini içeremez"
+        "Sayfa adlarında \\ / ? * [ ] veya : karakterleri bulunamaz"
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Sayfa adları kesme işareti ile başlayamaz veya bitemez"
@@ -905,7 +905,7 @@
         "Saat biçimleri, tarih ve saat seri numaralarını tarih değerleri olarak görüntüler."
       ],
       "Top": [
-        "Üst"
+        "Üstte"
       ],
       "Wrap": [
         "Kaydır"
@@ -956,7 +956,7 @@
         "Çizgi"
       ],
       "Pie": [
-        "Pasta"
+        "Daire"
       ],
       "Smooth line": [
         "Düz çizgi"
@@ -997,7 +997,7 @@
         "Alt yüzde N"
       ],
       "Checkbox": [
-        "Onay kutusu"
+        "İşaret kutusu"
       ],
       "Custom formula": [
         "Özel formül"
@@ -1015,13 +1015,13 @@
         "Tarihi şuna eşit olan"
       ],
       "Date is not between": [
-        "Tarih şunların arasında değil"
+        "Tarihi şunların arasında olmayan"
       ],
       "Date is not equal to": [
         "Tarih şuna eşit olmayan"
       ],
       "Date is on or after": [
-        "Tarih belirtilen tarihte ya da sonrasında"
+        "Belirtilen tarihte ya da sonrasında olan"
       ],
       "Date is on or before": [
         "Şu tarihte ya da önce olan"
@@ -1156,7 +1156,7 @@
         "Yazıda şunu içermeyen"
       ],
       "Text ends with": [
-        "Metin şununla biter"
+        "Yazısı şununla biten"
       ],
       "Text is email": [
         "Yazı bir e-posta adresi"
@@ -1168,7 +1168,7 @@
         "Yazı şununla aynı olmayan"
       ],
       "Text is URL": [
-        "Metin bir internet adresi"
+        "Yazı bir adres"
       ],
       "Text starts with": [
         "Yazı şununla başlayan"
@@ -1371,7 +1371,7 @@
         "Tablo"
       ],
       "Transposed": [
-        "Transpoze et"
+        "Devrik dönüştür"
       ],
       "Unfreeze columns": [
         "Sütunları çöz"
@@ -1441,7 +1441,7 @@
     },
     "sheets_2025:Spreadsheet custom date and time formats editor": {
       "AM/PM": [
-        "Öğleden önce/öğleden sonra"
+        "ÖÖ/ÖS"
       ],
       "Date": [
         "Tarih"
@@ -1456,7 +1456,7 @@
         "Günün tam adı"
       ],
       "Day with leading zero": [
-        "Başında sıfır olan gün"
+        "Başında sıfır ile gün"
       ],
       "Day without leading zero": [
         "Başında sıfır olmadan gün"
@@ -1471,7 +1471,7 @@
         "Geçen saat"
       ],
       "Elapsed hours with leading zero": [
-        "Başında sıfır olan geçen saat"
+        "Başında sıfır ile geçen saat"
       ],
       "Elapsed hours without leading zero": [
         "Başında sıfır olmadan geçen saat"
@@ -1480,7 +1480,7 @@
         "Geçen dakika"
       ],
       "Elapsed minutes with leading zero": [
-        "Başında sıfır olan geçen dakika"
+        "Başında sıfır ile geçen dakika"
       ],
       "Elapsed minutes without leading zero": [
         "Başında sıfır olmadan geçen dakika"
@@ -1489,7 +1489,7 @@
         "Geçen saniye"
       ],
       "Elapsed seconds with leading zero": [
-        "Başında sıfır olan geçen saniye"
+        "Başında sıfır ile geçen saniye"
       ],
       "Elapsed seconds without leading zero": [
         "Başında sıfır olmadan geçen saniye"
@@ -1507,7 +1507,7 @@
         "Saat"
       ],
       "Hour with leading zero": [
-        "Başında sıfır olan saat"
+        "Başında sıfır ile saat"
       ],
       "Hour without leading zero": [
         "Başında sıfır olmadan saat"
@@ -1519,7 +1519,7 @@
         "Dakika"
       ],
       "Minute with leading zero": [
-        "Başında sıfır olan dakika"
+        "Başında sıfır ile dakika"
       ],
       "Minute without leading zero": [
         "Başında sıfır olmadan dakika"
@@ -1534,7 +1534,7 @@
         "Ayın tam adı"
       ],
       "Month with leading zero": [
-        "Başında sıfır olan ay"
+        "Başında sıfır ile ay"
       ],
       "Month without leading zero": [
         "Başında sıfır olmadan ay"
@@ -1552,16 +1552,16 @@
         "Saniye"
       ],
       "Second with leading zero": [
-        "Başında sıfır olan saniye"
+        "Başında sıfır ile saniye"
       ],
       "Second without leading zero": [
-        "Başında sıfır olmayan saniye"
+        "Başında sıfır olmadan saniye"
       ],
       "Time": [
         "Saat"
       ],
       "Two digit year": [
-        "İki haneli yıl"
+        "İki rakamlı yıl"
       ],
       "Year": [
         "Yıl"
@@ -1600,7 +1600,7 @@
         "Bu özelliği yakında kullanıma sunmak için çalışıyoruz. Sayfalar şu anda yalnızca bilgisayarda düzenlenebilir."
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
-        "Ekranınız bu hesap tablosunu düzenlemek için çok küçük. Yalnızca görüntüleme kipindesiniz. Değişiklik yapmak için bu hesap tablosunu daha büyük bir ekranda açın veya tarayıcı pencerenizi genişletin."
+        "Ekranınız bu elektronik tabloyu düzenlemek için çok küçük. Yalnızca görüntüleme kipindesiniz. Değişiklik yapmak için bu elektronik tabloyu daha büyük bir ekranda açın veya tarayıcı pencerenizi genişletin."
       ]
     },
     "sheets_2025:Spreadsheet editingDisabledButton": {
@@ -1670,7 +1670,7 @@
         "${ columnLetter } sütununa"
       ],
       "Sort range by": [
-        "Aralığı sırala:"
+        "Aralığı sırala"
       ],
       "Sort sheet by": [
         "Sayfayı şuna göre sırala"
@@ -1740,19 +1740,19 @@
         "Klasöre taşı"
       ],
       "Move to trash": [
-        "Çöp kutusuna taşı"
+        "Çöpe at"
       ],
       "New document": [
         "Yeni belge"
       ],
       "New spreadsheet": [
-        "Yeni hesap tablosu"
+        "Yeni elektronik tablo"
       ],
       "Open Proton Drive": [
         "Proton Drive uygulamasını aç"
       ],
       "OpenDocument Spreadsheet (.ods) (Beta)": [
-        "OpenDocument hesap tablosu (.ods) (Beta)"
+        "OpenDocument elektronik tablosu (.ods) (Beta)"
       ],
       "Print": [
         "Yazdır"
@@ -1770,7 +1770,7 @@
         "Hata ayıklama kipini aç/kapat"
       ],
       "View recent spreadsheets": [
-        "Son kullanılan hesap tablolarını görüntüle"
+        "Son kullanılan elektronik tabloları görüntüle"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
@@ -1795,7 +1795,7 @@
         "Hizalama"
       ],
       "Bold": [
-        "Kalın"
+        "Koyu"
       ],
       "Cell styles": [
         "Hücre biçemleri"
@@ -1816,7 +1816,7 @@
         "Tabloya dönüştür"
       ],
       "Font size": [
-        "Yazı tipi boyutu"
+        "Yazı boyutu"
       ],
       "Italic": [
         "Yatık"
@@ -1857,7 +1857,7 @@
         "Sağa"
       ],
       "Top": [
-        "Üst"
+        "Üstte"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (wrapping)": {
@@ -2043,7 +2043,7 @@
         "Yüzde"
       ],
       "Plain text": [
-        "Düz metin"
+        "Düz yazı"
       ],
       "Scientific": [
         "Bilimsel"
@@ -2092,7 +2092,7 @@
         "Kaydet ve yeniden yükle"
       ],
       "Settings for this spreadsheet": [
-        "Bu hesap tablosunun ayarları"
+        "Bu elektronik tablonun ayarları"
       ],
       "This affects formatting details such as functions, dates and currency": [
         "Bu işlem işlevler, tarihler ve para birimleri gibi biçimlendirme ayrıntılarını etkiler"
@@ -2133,7 +2133,7 @@
         "Ondalık basamakları azalt"
       ],
       "Decrease font size": [
-        "Yazı tipi boyutunu küçült"
+        "Yazı boyutunu azalt"
       ],
       "Default (${ defaultFont })": [
         "Varsayılan (${ defaultFont })"
@@ -2148,7 +2148,7 @@
         "Yazı tipi"
       ],
       "Font size": [
-        "Yazı tipi boyutu"
+        "Yazı boyutu"
       ],
       "Format as currency": [
         "Para birimi olarak biçimlendir"
@@ -2163,7 +2163,7 @@
         "Ondalık basamakları artır"
       ],
       "Increase font size": [
-        "Yazı tipi boyutunu artır"
+        "Yazı boyutunu artır"
       ],
       "Insert chart": [
         "Çizelge ekle"
@@ -2363,7 +2363,7 @@
     },
     "sheets_2025:Spreadsheet sheet status bar": {
       "${ label }, ${ value }. Show in the status bar": [
-        "${ label }, ${ value }. Durum çubuğunda görüntüle"
+        "${ label }, ${ value }. Durum çubuğunda görüntülensin"
       ],
       "${ label }, not applicable": [
         "${ label }, uygulanamaz"
@@ -2509,7 +2509,7 @@
         "Ayır"
       ],
       "Use 1000 Separator (,)": [
-        "1000 ayırıcı (,) kullan"
+        "1000 ayırıcı (,) kullanılsın"
       ],
       "Vertical Alignment": [
         "Dikey hizalama"
@@ -2520,7 +2520,7 @@
         "Ekle"
       ],
       "Aggregate": [
-        "Toplulaştır"
+        "Toplam"
       ],
       "Cancel": [
         "İptal"
@@ -2583,7 +2583,7 @@
         "${ seriesNumber }. dizi adı"
       ],
       "Series ${ seriesNumber } Range": [
-        "Seri ${ seriesNumber } aralığı"
+        "${ seriesNumber }. seri aralığı"
       ],
       "Show data in hidden rows and columns": [
         "Gizli satır ve sütunlardaki verileri görüntüle"
@@ -2700,7 +2700,7 @@
         "Uygula"
       ],
       "Apply to create a custom number format": [
-        "Özel sayı biçimi oluşturmak için uygulayın"
+        "Bir özel sayı biçimi oluşturmak için uygulayın"
       ],
       "Cancel": [
         "İptal"
@@ -2724,7 +2724,7 @@
         "Örnek"
       ],
       "Text": [
-        "Metin"
+        "Yazı"
       ],
       "Zero": [
         "Sıfır"
@@ -2902,7 +2902,7 @@
         "${ page } / ${ pages }"
       ],
       "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
-        "Üst bilgiler, süzgeçler ve şeritli satırlar ekleyin. Hücrelere sağ tıklayın › Tabloya dönüştür."
+        "Başlıklar, süzgeçler ve şeritli satırlar ekleyin. Hücrelere sağ tıklayın › Tabloya dönüştür."
       ],
       "Back": [
         "Geri"

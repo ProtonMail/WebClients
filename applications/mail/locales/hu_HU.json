@@ -829,9 +829,6 @@
       "Import from Outlook": [
         "Importálás az Outlookból"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Fontos frissítés érhető el. Az alkalmazás használatának folytatásához frissítsen a legfrissebb verzióra. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "Reggel"
       ],
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Iratkozzon fel most"
+      ],
+      "Switch account": [
+        "Fiókváltás"
       ],
       "Switch or add account": [
         "Fiók váltása vagy hozzáadása"
@@ -5507,9 +5507,6 @@
       ],
       "Please activate your search again": [
         "Aktiválja újra a keresést"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Ellenőrizze, hogy az ABN regisztrálva van-e a határokon átnyúló áfához."
       ],
       "Please complete the billing details": [
         "Adja meg a számlázási adatokat."
@@ -10783,10 +10780,10 @@
     },
     "Keyboard shortcut section name": {
       "${ LUMO_SHORT_APP_NAME } shortcuts": [
-        "${ LUMO_SHORT_APP_NAME } parancsikonjai"
+        "${ LUMO_SHORT_APP_NAME } gyorsbillentyűi"
       ],
       "Action shortcuts": [
-        "Műveletparancsikonok"
+        "Műveletgyorsbillentyűk"
       ],
       "Basic actions": [
         "Alapműveletek"
@@ -10795,19 +10792,19 @@
         "Alapvető navigáció"
       ],
       "Composer shortcuts": [
-        "Szerkesztőparancsikonok"
+        "Szerkesztőgyorsbillentyűk"
       ],
       "Desktop app navigation": [
         "Asztali alkalmazás navigációja"
       ],
       "Folder shortcuts": [
-        "Mappaparancsikonok"
+        "Mappagyorsbillentyűk"
       ],
       "List shortcuts": [
-        "Listaparancsikonok"
+        "Listagyorsbillentyűk"
       ],
       "Message shortcuts": [
-        "Üzenetparancsikonok"
+        "Üzenetgyorsbillentyűk"
       ]
     },
     "Label": {

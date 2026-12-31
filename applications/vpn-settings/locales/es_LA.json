@@ -2493,6 +2493,14 @@
         "Aplicación de escritorio de ${ appName }"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá iOS o iPadOS ${ nextMinimum } o posterior. Actualice su dispositivo o utilice otro. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá Safari ${ nextMinimum } o posterior. Actualice Safari o cambie a un navegador compatible. ${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
@@ -5474,9 +5482,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Agregue un método de pago antes de reactivar su suscripción."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Revise si su ABN está registrado para el IVA transfronterizo."
-      ],
       "Please complete the billing details": [
         "Complete los detalles de facturación."
       ],
@@ -5696,6 +5701,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de su cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Pruebe otro método de recuperación."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN no está registrado para GST. Deje este campo vacío para continuar."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Este código o enlace ya no es válido. Vuelva a intentarlo."
@@ -10603,6 +10611,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Su organización gestiona su cuenta. Comparta este código de confirmación con un administrador de la organización para que pueda aprobar el restablecimiento de su contraseña."
       ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Su organización gestiona su correo electrónico. Contacte a su administración para cambiarlo."
+      ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Su organización gestiona su correo electrónico de recuperación. Contacte al administrador para cambiarlo."
       ],
@@ -14387,6 +14398,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Podrá usar ${ planTitle } hasta que termine la prueba y no se le hará ningún cargo."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "La prueba gratuita de ${ planTitle } termina el ${ boldEndDate }."
       ],
       "Your free trial has started": [
         "Su prueba gratuita ha comenzado"
