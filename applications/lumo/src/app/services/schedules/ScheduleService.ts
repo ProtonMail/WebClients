@@ -36,6 +36,12 @@ type Options = {
     pollIntervalMs?: number;
 };
 
+// Older v1 bridges reject 'skip'. Let them coalesce missed runs, then discard only
+// automatic runs that were already late when enqueued. Time spent pending doesn't count.
+function wasQueuedLate(run: ScheduleRun): boolean {
+    return !run.manual && (run.late ?? Date.parse(run.updatedAt) - Date.parse(run.scheduledFor) > 60_000);
+}
+
 /** Route-independent delivery lifecycle. No React, timers for recurrence, or agent implementation. */
 export class ScheduleService {
     private session?: Session;
@@ -189,7 +195,10 @@ export class ScheduleService {
         if (source && sync) {
             const definitions = await source.list(this.context(session));
             this.guard(session);
-            await bridge.replaceSchedules({ connectionId, schedules: definitions });
+            const schedules = bridge.supportsSkip
+                ? definitions
+                : definitions.map((definition) => ({ ...definition, missedRunPolicy: 'run_once' as const }));
+            await bridge.replaceSchedules({ connectionId, schedules });
             this.guard(session);
             session.definitions = definitions;
         }
@@ -226,6 +235,10 @@ export class ScheduleService {
             }
             const definition = session.definitions?.find((item) => item.id === run.scheduleId);
             if (!definition?.enabled || definition.timingRevision !== run.timingRevision) continue;
+            if (!bridge.supportsSkip && definition.missedRunPolicy === 'skip' && wasQueuedLate(run)) {
+                await this.finish(session, run, 'skipped');
+                continue;
+            }
             let claimed: boolean;
             try {
                 claimed = await executor.claim(run, this.context(session));

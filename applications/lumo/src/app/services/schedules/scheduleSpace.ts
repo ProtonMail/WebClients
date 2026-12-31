@@ -4,6 +4,7 @@ import type { ScheduleDefinition } from '@proton/lumo-api-client/core/desktop-sc
 
 import { ALWAYS_LOCAL_TIMEZONE_ID } from '../../components/RecurrenceRuleFieldset/types';
 import { generateSpaceKeyBase64 } from '../../crypto';
+import { resolveMissedRunPolicy } from '../../features/schedules/missedRunPolicy';
 import type { ScheduleDetails } from '../../features/schedules/types';
 import { type ScheduleSpace, type Space, SpaceType } from '../../types';
 import { toDesktopTiming } from './localTiming';
@@ -17,6 +18,7 @@ export function createScheduleSpace(
 ): Space {
     if (previous && previous.spaceType !== SpaceType.Schedule) throw new Error('This space is not a scheduled task');
     const prior = previous?.scheduleDefinition;
+    const { missedRunPolicy, ...schedule } = details;
     const changed = !!previous && !isEqual(previous.schedule.recurrenceRule, details.recurrenceRule);
     const now = new Date().toISOString();
     return {
@@ -25,13 +27,13 @@ export function createScheduleSpace(
         createdAt: previous?.createdAt ?? now,
         updatedAt: now,
         spaceKey: previous?.spaceKey ?? generateSpaceKeyBase64(),
-        schedule: structuredClone(details),
+        schedule: structuredClone(schedule),
         scheduleDefinition: {
             id,
             timingRevision: (prior?.timingRevision ?? 1) + (changed ? 1 : 0),
             enabled: prior?.enabled ?? true,
             timing: prior && !changed ? prior.timing : toDesktopTiming(details.recurrenceRule, timezone),
-            missedRunPolicy: prior?.missedRunPolicy ?? 'run_once',
+            missedRunPolicy: resolveMissedRunPolicy(missedRunPolicy ?? prior?.missedRunPolicy),
         },
     };
 }
@@ -47,6 +49,7 @@ export function getScheduleDefinition(space: ScheduleSpace, timezone: string): S
             : stored.timing;
     return {
         ...stored,
+        missedRunPolicy: resolveMissedRunPolicy(stored.missedRunPolicy),
         timing,
     };
 }

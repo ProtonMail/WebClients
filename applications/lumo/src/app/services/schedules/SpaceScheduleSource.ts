@@ -1,5 +1,6 @@
 import type { ScheduleRun } from '@proton/lumo-api-client/core/desktop-schedules';
 
+import { getScheduleDetails } from '../../features/schedules/missedRunPolicy';
 import type { ScheduleDetails } from '../../features/schedules/types';
 import { type Space, isScheduleSpace } from '../../types';
 import type { ScheduleStorage } from './ScheduleStorage';
@@ -58,7 +59,7 @@ export class SpaceScheduleSource implements ScheduleTaskSource {
         this.spaces = spaces;
         this.snapshot = {
             status: 'ready',
-            schedules: spaces.map((space) => structuredClone({ ...space.schedule, id: space.id })),
+            schedules: spaces.map((space) => structuredClone({ ...getScheduleDetails(space), id: space.id })),
         };
         for (const listener of this.listeners) listener();
     };
