@@ -6,7 +6,7 @@
   "contexts": {
     "Action": {
       "Animate code change": [
-        "Kod değişimini canlandır"
+        "Kod değişimi canlandırılsın"
       ],
       "Automatic backups": [
         "Otomatik yedekleme"
@@ -71,13 +71,13 @@
         "Onayla"
       ],
       "Continue anyway": [
-        "Yine de devam"
+        "Yine de ilerle"
       ],
       "Continue anyways": [
-        "Yine de devam"
+        "Yine de ilerle"
       ],
       "Create a free account": [
-        "Ücretsiz hesap aç"
+        "Ücretsiz bir hesap açın"
       ],
       "Create a new vault": [
         "Yeni bir kasa oluştur"
@@ -122,7 +122,7 @@
         "Önceki yedekleri sil"
       ],
       "Report an issue": [
-        "Sorun bildir"
+        "Sorun bildireceğim"
       ],
       "Reset": [
         "Sıfırla"
@@ -157,7 +157,7 @@
     },
     "authenticator-2025:Description": {
       "You will need this password to unlock ${ AUTHENTICATOR_APP_NAME } every time it restarts.": [
-        "${ AUTHENTICATOR_APP_NAME } her yeniden başlatıldığında kilidini açmak için bu parolaya ihtiyacınız olacak."
+        "${ AUTHENTICATOR_APP_NAME } her yeniden başlatıldığında kilidini açmak için bu parolaya gerek duyulacak."
       ],
       "Your import file is protected by a password. Please enter the password to proceed.": [
         "İçe aktarma dosyanız bir parola ile korunuyor. İlerlemek için lütfen parolayı yazın."
@@ -165,7 +165,7 @@
     },
     "authenticator-2025:Error": {
       "An unknown error occured. Please contact us to resolve this issue.": [
-        "Bilinmeyen bir hata oluştu. Lütfen bu sorunu çözmek için bizimle görüşün."
+        "Bilinmeyen bir sorun çıktı. Lütfen bu sorunu çözümlemek için bizimle görüşün."
       ],
       "Authentication canceled": [
         "Kimlik doğrulaması iptal edildi"
@@ -177,13 +177,13 @@
         "Güvenli depolama alanı anahtarı oluşturulamadı. Bunun yerine bir parola uygulama kilidi oluşturmayı deneyebilirsiniz."
       ],
       "Cannot use this folder. Please pick a folder in your user's home directory (${ home })": [
-        "Bu klasör kullanılamaz. Lütfen kullanıcınızın giriş klasöründeki (${ home }) bir klasörü seçin."
+        "Bu klasör kullanılamaz. Lütfen kullanıcınızın giriş klasöründeki (${ home }) bir klasörü seçin"
       ],
       "Codes from file \"${ filename }\" could not be imported": [
-        "Kodlar \"${ filename }\" dosyasından içe aktarılamadı."
+        "Kodlar \"${ filename }\" dosyasından içe aktarılamadı"
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
-        "Veritabanı geçişi yapılamadı. Sorun sürerse, lütfen müşteri desteği ile görüşün."
+        "Veri tabanı aktarılamadı. Sorun sürerse, lütfen müşteri destek ekibi ile görüşün."
       ],
       "Failed to create export": [
         "Dışa aktarım oluşturulamadı"
@@ -255,7 +255,7 @@
         "Kod düzenlendi ancak eşitlenemedi"
       ],
       "Code reordered but could not be synced": [
-        "Kodun sıralaması değiştirildi ancak eşitlenemedi."
+        "Kodun sıralaması değiştirildi ancak eşitlenemedi"
       ],
       "Export created": [
         "Dışa aktarma oluşturuldu"
@@ -285,7 +285,7 @@
         "Kilit güncellendi"
       ],
       "New version ${ latestVersion.version } is available": [
-        "Yeni ${ latestVersion.version } sürümü mevcut"
+        "Yeni ${ latestVersion.version } sürümü yayınlanmış"
       ],
       "One-time code copied": [
         "Tek kullanımlık kod kopyalandı"
@@ -294,7 +294,7 @@
         "Günlük yedeklerden yalnızca son ${ BACKUP_MAX_AMOUNT } tanesi saklanır."
       ],
       "Plain text": [
-        "Düz metin"
+        "Düz yazı"
       ],
       "Please go to ${ settingsPath }.": [
         "Lütfen ${ settingsPath } bölümüne gidin."
@@ -324,7 +324,7 @@
         "Eşitleme kapalı"
       ],
       "Sync enabled": [
-        "Eşitleme açık."
+        "Eşitleme açık"
       ],
       "This will create a 2fas file that you can use here.": [
         "Bu işlem burada kullanabileceğiniz bir 2fas dosyası oluşturur."
@@ -336,7 +336,7 @@
         "Bu işlem burada kullanabileceğiniz bir ya da birkaç kare kod oluşturur."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
-        "Ne yazık ki, Authy uygulaması henüz verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Authy ile iletişime geçmeyi düşünün."
+        "Ne yazık ki, Authy uygulaması henüz verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Authy ile görüşmeyi düşünebilirsiniz."
       ],
       "Unfortunately, Microsoft Authenticator doesn’t currently support exporting data from their app. Consider contacting Microsoft to request this feature.": [
         "Ne yazık ki, Microsoft Authenticator henüz uygulamasından verilerin dışa aktarılmasını desteklemiyor. Bu özelliği istemek için Microsoft ile görüşmeyi düşünebilirsiniz."
@@ -480,7 +480,7 @@
         "Parola oluştur"
       ],
       "Delete \"${ displayName }\"": [
-        "\"${ displayName }\" silinsin mi?"
+        "\"${ displayName }\" silinsin mi"
       ],
       "Edit code": [
         "Kodu düzenle"
@@ -675,12 +675,12 @@
         "Gizli anahtar boş olamaz"
       ],
       "Title cannot be empty": [
-        "Başlık boş olamaz."
+        "Başlık boş olamaz"
       ]
     },
     "Warning": {
       "Database cannot be backed up.": [
-        "Veri tabanı yedeklenemez."
+        "Veri tabanı yedeklenemedi."
       ],
       "No backup location selected.": [
         "Herhangi bir yedekleme konumu seçilmemiş."
