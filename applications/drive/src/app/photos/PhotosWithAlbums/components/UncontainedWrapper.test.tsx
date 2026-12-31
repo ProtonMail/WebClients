@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import UncontainedWrapper from './UncontainedWrapper';
+import { UncontainedWrapper } from './UncontainedWrapper';
 
 const setup = (children = <div style={{ width: '300px' }}>Content</div>, props = {}) => {
     return render(

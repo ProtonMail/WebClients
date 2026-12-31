@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import { useShowDashboard, useShowDriveDashboard } from '@proton/account/dashboard/useShowDashboard';
 import { useConfig } from '@proton/app-context/useConfig';
 import { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -8,7 +9,6 @@ import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
-import useShowDashboard, { useShowDriveDashboard } from '../../hooks/accounts/useShowDashboard';
 import useShowVPNDashboard from '../../hooks/useShowVPNDashboard';
 import { useSubscriptionWithEndsBanner } from './useSubscriptionWithEndsBanner';
 
@@ -22,9 +22,8 @@ vi.mock('../../hooks/useShowVPNDashboard', () => ({
     default: vi.fn(),
 }));
 
-vi.mock('../../hooks/accounts/useShowDashboard', () => ({
-    __esModule: true,
-    default: vi.fn(),
+vi.mock('@proton/account/dashboard/useShowDashboard', () => ({
+    useShowDashboard: vi.fn(),
     useShowDriveDashboard: vi.fn(),
 }));
 

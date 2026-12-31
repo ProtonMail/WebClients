@@ -2,9 +2,8 @@ import { c } from 'ttag';
 
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
-
-import { useDocsNotificationsSettings } from '../../../hooks/docs/useDocsNotificationsSettings';
-import { SettingsToggleRow } from '../../account/SettingsToggleRow';
+import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
+import { useDocsNotificationsSettings } from '@proton/components/hooks/docs/useDocsNotificationsSettings';
 
 export const CommentEmailSection = () => {
     const {

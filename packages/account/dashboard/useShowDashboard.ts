@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 
-import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
+
+import { useEntitlementChecksForOrgAndUser } from '../entitlementCatalog/hooks';
 
 const useIsDashboardB2BAudience = () => {
     const [entitlements] = useEntitlementChecksForOrgAndUser();
@@ -16,7 +17,7 @@ const useIsDashboardB2BAudience = () => {
  * non-B2B user of the matching app, without a feature flag. See `useShowDriveDashboard` for
  * the Drive dashboard, which is still flag-gated.
  */
-const useShowDashboard = (appName: APP_NAMES) => {
+export const useShowDashboard = (appName: APP_NAMES) => {
     const isB2B = useIsDashboardB2BAudience();
 
     const showDashboard = useMemo(() => {
@@ -59,10 +60,3 @@ export const useShowDriveDashboard = (appName: APP_NAMES) => {
 
     return { showDashboard, variant, canShowDashboard };
 };
-
-export const useShowGenericDashboard = (appName: APP_NAMES) => {
-    const isB2B = useIsDashboardB2BAudience();
-    return appName === APPS.PROTONACCOUNT && !isB2B;
-};
-
-export default useShowDashboard;

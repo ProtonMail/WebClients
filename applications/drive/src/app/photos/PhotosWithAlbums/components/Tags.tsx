@@ -2,7 +2,6 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import UncontainedWrapper from '@proton/components/components/uncontainedwrapper/UncontainedWrapper';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcHeart } from '@proton/icons/icons/IcHeart';
 import { IcImageStacked } from '@proton/icons/icons/IcImageStacked';
@@ -19,6 +18,7 @@ import { PhotoTag } from '@proton/shared/lib/interfaces/drive/file';
 import clsx from '@proton/utils/clsx';
 
 import { AlbumTag, type Tag } from '../../../legacy/store';
+import { UncontainedWrapper } from './UncontainedWrapper';
 
 interface TagsProps<T extends Tag> {
     selectedTags: T[];

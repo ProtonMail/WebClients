@@ -1,6 +1,6 @@
+// @vitest-environment happy-dom
 import { renderHook } from '@testing-library/react';
 
-import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import type { UserAndOrganizationForSubscriptions } from '@proton/payments/core/entitlements/unreadable-subscriptions';
 import {
@@ -12,9 +12,10 @@ import { APPS } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 
-import useShowDashboard, { useShowDriveDashboard, useShowGenericDashboard } from './useShowDashboard';
+import { useEntitlementChecksForOrgAndUser } from '../entitlementCatalog/hooks';
+import { useShowDashboard, useShowDriveDashboard } from './useShowDashboard';
 
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
+vi.mock('../entitlementCatalog/hooks', () => ({
     useEntitlementChecksForOrgAndUser: vi.fn(),
 }));
 
@@ -101,19 +102,5 @@ describe('useShowDriveDashboard', () => {
 
         expect(result.current.canShowDashboard).toBe(false);
         expect(result.current.showDashboard).toBe(false);
-    });
-});
-
-describe('useShowGenericDashboard', () => {
-    it.each(consumerCases)('shows the account dashboard to $name', (testCase) => {
-        mockEntitlements(testCase);
-
-        expect(renderHook(() => useShowGenericDashboard(APPS.PROTONACCOUNT)).result.current).toBe(true);
-    });
-
-    it.each(businessCases)('hides the account dashboard from $name', (testCase) => {
-        mockEntitlements(testCase);
-
-        expect(renderHook(() => useShowGenericDashboard(APPS.PROTONACCOUNT)).result.current).toBe(false);
     });
 });

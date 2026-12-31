@@ -1,5 +1,6 @@
 import { fromUnixTime, isFuture, subDays } from 'date-fns';
 
+import { useShowDashboard, useShowDriveDashboard } from '@proton/account/dashboard/useShowDashboard';
 import { useConfig } from '@proton/app-context/useConfig';
 import { type ADDON_NAMES, PLANS } from '@proton/payments/core/constants';
 import { getSoonestEndingSubscription, isTrial, subscriptionExpires } from '@proton/payments/core/subscription/helpers';
@@ -8,7 +9,6 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import type { SubscriptionPlan } from '@proton/shared/lib/payments/plan/interface';
 
-import useShowDashboard, { useShowDriveDashboard } from '../../hooks/accounts/useShowDashboard';
 import useShowVPNDashboard from '../../hooks/useShowVPNDashboard';
 
 const targetedPlans: (PLANS | ADDON_NAMES)[] = [PLANS.MAIL_PRO, PLANS.MAIL_BUSINESS];

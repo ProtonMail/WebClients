@@ -4,6 +4,7 @@
     "license": "GPL-3.0",
     "sideEffects": false,
     "exports": {
+        "./dashboard/useShowDashboard": "./dashboard/useShowDashboard.ts",
         "./accountSecurity/accountSecurityListener": "./accountSecurity/accountSecurityListener.ts",
         "./accountSecurity/accountSecuritySlice": "./accountSecurity/accountSecuritySlice.ts",
         "./accountSessions/hooks": "./accountSessions/hooks.ts",
@@ -324,6 +325,7 @@
         "./tests/getServerEvent": "./tests/getServerEvent.ts",
         "./user": "./user/index.ts",
         "./user/hooks": "./user/hooks.ts",
+        "./user/useIsB2BAdmin": "./user/useIsB2BAdmin.ts",
         "./userInvitations": "./userInvitations/index.ts",
         "./userInvitations/hooks": "./userInvitations/hooks.ts",
         "./userKeys": "./userKeys/index.ts",
