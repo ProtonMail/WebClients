@@ -143,10 +143,10 @@
         "${ appName } uygulamasına geç"
       ],
       "These logs help us diagnose issues. The app will restart to apply the change.": [
-        "Bu günlükler sorunları teşhis etmemize yardımcı olur. Değişikliği uygulamak için uygulama yeniden başlatılacak."
+        "Bu günlükler sorunları bulmamıza yardımcı olur. Değişikliği uygulamak için uygulama yeniden başlatılacak."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Bu işlem uygulamanın açılış süresini ölçer ve bir raporu günlük klasörünüze kaydeder."
+        "Bu işlem uygulamanın açılış süresini ölçer ve günlük klasörünüze bir rapor kaydeder."
       ],
       "Toggle Full Screen": [
         "Tam ekranı aç/kapat"
@@ -161,10 +161,10 @@
         "Sürüm ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Donanım hızlandırma açıldığında, uygulama görüntüleme için aygıtınızın özel grafik donanımını kullanır. Bu durum bazı sistemlerde uyumluluk sorunlarına yol açabilir."
+        "Donanım hızlandırma açıldığında, uygulama görselleştirme için aygıtınızın özel grafik donanımını kullanır. Bu durum bazı sistemlerde uyumluluk sorunlarına yol açabilir."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
-        "Donanım hızlandırma kapalıyken uygulama, grafik kartınızın yerine yazılım tabanlı görüntüleme kullanır. Animasyonların daha yavaş ve işlemci kullanımının daha yüksek olduğunu fark edebilirsiniz."
+        "Donanım hızlandırma kapalıyken uygulama, grafik kartınızın yerine yazılım temelli görüntüleme kullanır. Canlandırmaların daha yavaş ve işlemci kullanımının daha yüksek olduğunu fark edebilirsiniz."
       ],
       "Zoom": [
         "Yakınlaştır"
@@ -238,10 +238,10 @@
     },
     "Error dialog": {
       "${ MAIL_APP_NAME } - Unexpected error": [
-        "${ MAIL_APP_NAME } - Beklenmeyen hata"
+        "${ MAIL_APP_NAME } - Beklenmeyen bir sorun çıktı"
       ],
       "Due to an error, the ${ MAIL_APP_NAME } app will close. Try running it again and, if the problem persists, contact us. Information about the error can be found in the application log.": [
-        "Bir hata nedeniyle ${ MAIL_APP_NAME } uygulaması kapatılacak. Yeniden çalıştırmayı deneyin ve sorun sürerse bizimle iletişime geçin. Hatayla ilgili bilgiler uygulama günlüğünde bulunabilir."
+        "Bir sorun nedeniyle ${ MAIL_APP_NAME } kapatılacak. Yeniden çalıştırmayı deneyin ve sorun sürerse bizimle görüşün. Sorunla ilgili bilgiler uygulama günlüğünde bulunabilir."
       ]
     },
     "error screen": {
@@ -249,7 +249,7 @@
         "Bağlantı kurulamadı"
       ],
       "Check your internet connection or network settings. If the issue persists, please contact customer support.": [
-        "İnternet bağlantınızı veya ağ ayarlarınızı kontrol edin. Sorun sürerse lütfen müşteri desteğiyle iletişime geçin."
+        "İnternet bağlantınızı veya ağ ayarlarınızı denetleyin. Sorun sürerse müşteri destek ekibi ile görüşün."
       ],
       "Try again": [
         "Yeniden dene"
