@@ -1812,7 +1812,7 @@
         "${ PASS_APP_NAME } näyttää kohteiden sivustokuvakkeet ${ BRAND_NAME }-brändin anonymisoiman kuvavälityspalvelimen kautta."
       ],
       "${ PASS_APP_NAME } will follow your system theme.": [
-        "${ PASS_APP_NAME } noudattaa järjestelmäsi teemaa."
+        "${ PASS_APP_NAME } noudattaa järjestelmän teemaa."
       ],
       "${ PASS_APP_NAME } will generate a forwarding address (also referred to as reverse alias) that you can copy to the clipboard.": [
         "${ PASS_APP_NAME } luo välitysosoitteen (jota kutsutaan myös käänteiseksi aliakseksi), jonka voit kopioida leikepöydälle."
@@ -2624,13 +2624,13 @@
         "Vahvista lisäsalasanasi."
       ],
       "Please confirm your extra password in order to auto-lock with biometrics.": [
-        "Vahvista lisäsalasanasi, jotta voit käyttää automaattilukitusta biometrialla."
+        "Vahvista biometrisen automaattisen lukituksen käyttöönotto syöttämällä lisäsalasana."
       ],
       "Please confirm your extra password in order to auto-lock with your extra password.": [
-        "Vahvista lisäsalasanasi käyttääksesi automaattilukitusta lisäsalasanalla."
+        "Vahvista automaattilukituksen viiveen käyttöönotto syöttämällä lisäsalasana."
       ],
       "Please confirm your extra password in order to enable offline mode": [
-        "Vahvista lisäsalasanasi ottaaksesi yhteydettömän tilan käyttöön."
+        "Ota yhteydetön tila käyttöön syöttämällä lisäsalasana."
       ],
       "Please confirm your extra password in order to export your ${ PASS_APP_NAME } data": [
         "Vahvista ${ PASS_APP_NAME } -tietojesi vienti lisäsalasanallasi."
@@ -2639,7 +2639,7 @@
         "Poista nykyinen lukitustapa vahvistamalla lisäsalasanasi."
       ],
       "Please confirm your extra password in order to update the auto-lock time.": [
-        "Vahvista lisäsalasanasi muuttaaksesi automaattilukituksen viivettä."
+        "Vahvista automaattilukituksen viiveen muuttaminen syöttämällä lisäsalasana."
       ],
       "Please confirm your password": [
         "Vahvista salasanasi."
@@ -3386,7 +3386,7 @@
         "15 sekuntia"
       ],
       "2 minutes": [
-        "2 minuuttia"
+        "Kahden minuutin kuluttua"
       ],
       "24 hours": [
         "Vuorokauden kuluttua"
@@ -5076,29 +5076,6 @@
       ],
       "Yes, it was me": [
         "Kyllä, se olin minä"
-      ]
-    },
-    "sso: auth device state": {
-      "Active": [
-        "Aktiivinen"
-      ],
-      "Inactive": [
-        "Ei käytössä"
-      ],
-      "Pending activation": [
-        "Odottaa aktivointia"
-      ],
-      "Pending admin activation": [
-        "Odottaa ylläpitäjän aktivointia"
-      ],
-      "Rejected": [
-        "Hylätty"
-      ],
-      "Signed out": [
-        "Kirjauduttu ulos"
-      ],
-      "Unknown": [
-        "Tuntematon"
       ]
     },
     "Status": {
