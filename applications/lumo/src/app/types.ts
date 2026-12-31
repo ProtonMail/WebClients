@@ -1,4 +1,4 @@
-import type { ToolImage } from '@proton/lumo-api-client/core/client-tools';
+import type { ToolImage, ToolResultReference } from '@proton/lumo-api-client/core/client-tools';
 import type { ScheduleDefinition, ScheduleRun } from '@proton/lumo-api-client/core/desktop-schedules';
 import type { AnswerNowPrompt } from '@proton/lumo-api-client/types-api';
 
@@ -22,7 +22,7 @@ export type { ImageAspectRatio };
 
 // *** Turn aliases ***
 // Include client-owned tool image metadata; it is removed before wire serialization.
-export type Turn = WireTurn & { toolImages?: ToolImage[] };
+export type Turn = WireTurn & { toolImages?: ToolImage[]; resultReference?: ToolResultReference };
 export { Role };
 
 export { isOldEncryptedData } from './crypto/encryptedData';
@@ -301,6 +301,7 @@ export type ToolCallBlock = {
 export type ToolResultBlock = {
     type: 'tool_result';
     toolImages?: ToolImage[];
+    resultReference?: ToolResultReference;
     content: string; // JSON string (for serialization/prepareRequest)
     toolResult?: unknown; // Parsed JSON (for easy access, may be invalid/unknown)
     tool_call_id?: string; // OpenAI tool_call id linking result to its call

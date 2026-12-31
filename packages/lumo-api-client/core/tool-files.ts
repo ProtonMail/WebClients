@@ -22,12 +22,16 @@ export async function processToolFileResult(
     const images = [...(result.images ?? [])];
     let isError = result.is_error === true;
     let endTurn = result.endTurn;
+    let resultReference: ClientToolResult['resultReference'];
     for (const attachment of files) {
         try {
             if (!processor) throw new Error('This client has no attachment processor for tool-read files.');
             let converted = await processor(attachment.file);
             if (!converted.is_error && attachment.onProcessed) {
                 converted = await attachment.onProcessed(converted);
+            }
+            if (files.length === 1 && result.content === '' && !converted.is_error) {
+                resultReference = converted.resultReference;
             }
             if (converted.content) parts.push(converted.content);
             if (converted.images) images.push(...converted.images);
@@ -40,6 +44,7 @@ export async function processToolFileResult(
     }
     return {
         ...processedResult,
+        resultReference,
         content: parts.join('\n'),
         ...(images.length ? { images } : {}),
         is_error: isError,

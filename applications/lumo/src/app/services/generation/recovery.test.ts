@@ -55,6 +55,7 @@ it('persists retrieval metadata and conservatively counts uncertain lookups with
         await persistGenerationCheckpoint({
             checkpoint,
             options: {
+                enableToolResultPruning: true,
                 retrievalTools: {
                     conversationId: 'conversation',
                     spaceId: 'space',
@@ -84,6 +85,7 @@ it('persists retrieval metadata and conservatively counts uncertain lookups with
             execution: { calls: 5, reads: 2, analyses: 1, readChars: MAX_READ_CHARS_PER_REPLY },
         });
         expect(JSON.parse(JSON.stringify(stored.retrieval))).toEqual(stored.retrieval);
+        expect(stored.options.enableToolResultPruning).toBe(true);
         expect(stored.options).not.toHaveProperty('retrievalTools');
         expect(stored.options).not.toHaveProperty('getRetrievalExecutionState');
         expect(getRetrievalExecutionState).toHaveBeenCalledTimes(1);

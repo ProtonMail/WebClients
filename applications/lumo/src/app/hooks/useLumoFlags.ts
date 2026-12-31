@@ -90,6 +90,7 @@ export const useLumoFlags = () => {
     const desktopOnboardingModal = useFlag('LumoDesktopOnboardingModal');
     const desktopAppOnboarding = useFlag('LumoDesktopAppOnboarding');
     const codeOnboardingModal = useFlag('LumoCodeOnboardingModal');
+    const toolResultPruning = useFlag('LumoToolResultPruning');
 
     return {
         memory,
@@ -135,5 +136,6 @@ export const useLumoFlags = () => {
         desktopOnboardingModal,
         desktopAppOnboarding,
         codeOnboardingModal,
+        toolResultPruning,
     };
 };

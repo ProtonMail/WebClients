@@ -2,7 +2,13 @@
 import { useEffect, useState } from 'react';
 
 import type { ChatCompletionsFlatFunctionTool, ChatCompletionsFunctionTool } from '../types-api';
-import type { ClientToolExecutor, ClientToolResult, PendingClientToolCall, ToolFileAttachment } from './client-tools';
+import type {
+    ClientToolExecutor,
+    ClientToolResult,
+    PendingClientToolCall,
+    ToolFileAttachment,
+    ToolResultReference,
+} from './client-tools';
 import type { LumoApiClientConfig } from './types';
 
 /** Result payload matching connector-bridge executeToolCall output. */
@@ -12,6 +18,7 @@ type NativeToolResultMessage = {
     name: string;
     content: string;
     fileTransfer?: unknown;
+    resultReference?: unknown;
     is_error?: boolean;
 };
 
@@ -25,6 +32,7 @@ export type ScheduleExecutionInput = {
 
 export type DesktopExternalTools = {
     scheduleExecutionCapabilities?: { readOnlyConnectors?: boolean; scopedTools?: boolean };
+    completeFileReadWithReference?: (resultId: string, value: unknown) => Promise<unknown>;
     completeFileRead?: (resultId: string, value: unknown) => Promise<unknown>;
     registerScheduleExecutionContext?: (input: ScheduleExecutionInput) => Promise<ScheduleToolContext>;
     ready?: Promise<void>;
@@ -202,10 +210,37 @@ export function prepareDesktopToolFileReads(calls: PendingClientToolCall[]): Pen
     });
 }
 
+function decodeDesktopResultReference(metadata: unknown): ToolResultReference | undefined {
+    const reference = metadata as Record<string, unknown> | null | undefined;
+    const resultReference: ToolResultReference | undefined =
+        reference &&
+        typeof reference.result_id === 'string' &&
+        reference.result_id !== '' &&
+        reference.result_id.length <= 256 &&
+        typeof reference.total_bytes === 'number' &&
+        Number.isSafeInteger(reference.total_bytes) &&
+        reference.total_bytes > 0
+            ? { provider: 'desktop', resultId: reference.result_id, totalBytes: reference.total_bytes }
+            : undefined;
+    return resultReference;
+}
+
 /** Bound converted output using the same account-scoped store as other native tools. */
 export async function completeDesktopFileRead(resultId: string, value: unknown): Promise<ClientToolResult> {
     const bridge = typeof window === 'undefined' ? null : getDesktopBridge();
     if (!bridge?.completeFileRead) throw new Error('Update Lumo Desktop to process local file attachments.');
+    if (bridge.completeFileReadWithReference) {
+        const envelope = (await bridge.completeFileReadWithReference(resultId, value)) as
+            | { value?: unknown; result_reference?: unknown }
+            | string
+            | null;
+        if (envelope && typeof envelope === 'object' && 'value' in envelope) {
+            return {
+                content: typeof envelope.value === 'string' ? envelope.value : JSON.stringify(envelope.value),
+                resultReference: decodeDesktopResultReference(envelope.result_reference),
+            };
+        }
+    }
     const result = await bridge.completeFileRead(resultId, value);
     return { content: typeof result === 'string' ? result : JSON.stringify(result) };
 }
@@ -273,9 +308,14 @@ function decodeDesktopToolFile(value: unknown): ToolFileAttachment {
 
 /** Translate trusted bridge metadata into the platform-independent executor contract. */
 export function normalizeDesktopToolResult(
-    result: Pick<NativeToolResultMessage, 'content' | 'fileTransfer' | 'is_error'>
+    result: Pick<NativeToolResultMessage, 'content' | 'fileTransfer' | 'is_error' | 'resultReference'>
 ): ClientToolResult {
-    const plain = { content: result.content, is_error: result.is_error };
+    const resultReference = decodeDesktopResultReference(result.resultReference);
+    const plain = {
+        content: result.content,
+        is_error: result.is_error,
+        ...(resultReference ? { resultReference } : {}),
+    };
     if (result.fileTransfer === undefined) return plain;
     try {
         const value = result.fileTransfer as Record<string, unknown> | null;

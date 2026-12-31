@@ -5,7 +5,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { ChatCompletionsRequest } from '../types-api';
 import { LumoClientType } from '../types-api';
 import { LumoApiClient, MAX_CLIENT_TOOL_ROUNDS } from './client';
-import type { ClientToolExecutor, ClientToolResult } from './client-tools';
+import type { ClientToolExecutor, ClientToolResult, PendingClientToolCall } from './client-tools';
 import { normalizeDesktopToolResult, prepareDesktopToolFileReads } from './desktop-tools';
 import { encryptTurns } from './encryption';
 import { RequestEncryptionParams } from './encryptionParams';
@@ -13,6 +13,11 @@ import { callChatEndpoint, resumeChatEndpoint } from './network';
 import { GenerationInterruptedError, ToolRetryConfirmationRequiredError, newRecoveryState } from './recovery';
 import type { GenerationRecoveryState } from './recovery';
 import { type AssistantCallOptions, type EncryptedTurn, Role, type Turn } from './types';
+
+function parseToolResultPage(page: string) {
+    const newline = page.indexOf('\n');
+    return { ...JSON.parse(page.slice(0, newline)), content: page.slice(newline + 1) };
+}
 
 vi.mock('uuid', () => ({ v4: () => 'request-id' }));
 vi.mock('./encryption', () => ({ DEFAULT_LUMO_PUB_KEY: 'pub-key', encryptTurns: vi.fn() }));
@@ -1444,5 +1449,309 @@ it('refuses to disable checkpoints after a tool request has been generated', asy
     expect(checkpoint.mock.calls[1][0]).toMatchObject({
         phase: 'tool-pending',
         pendingCalls: [expect.objectContaining({ name: 'search' })],
+    });
+});
+
+describe('reversible tool result pruning', () => {
+    const large = 'original result '.repeat(6_000);
+    const history = (): Turn[] => [
+        { role: Role.User, content: 'Use the earlier result' },
+        ...['old', 'one', 'two', 'three', 'four'].flatMap((id) => [
+            { role: Role.ToolCall, content: JSON.stringify({ id, name: 'search', arguments: {} }) },
+            { role: Role.ToolResult, content: id === 'old' ? large : id },
+        ]),
+    ];
+    const searchExecutor: ClientToolExecutor = {
+        canExecute: (name) => name === 'search',
+        execute: async (calls) => calls.map(() => ({ content: 'search result' })),
+    };
+
+    it('protects two whole live rounds and preserves that protection after recovery', async () => {
+        const checkpoints: GenerationRecoveryState[] = [];
+        const execute = vi.fn(async (calls: PendingClientToolCall[]) =>
+            calls.map((call) => ({ content: call.id.repeat(6_000) }))
+        );
+        let round = 0;
+        mockedCallChatEndpoint.mockImplementation(async () => {
+            if (round === 4) return proseResponse('Done');
+            const toolCalls = Array.from({ length: 3 }, (_, index) => ({
+                index,
+                id: `round${round}-call${index}`,
+                function: { name: 'search', arguments: JSON.stringify({ round, index }) },
+            }));
+            round += 1;
+            return stream(
+                sse({ choices: [{ index: 0, delta: { tool_calls: toolCalls } }] }) +
+                    sse({ choices: [{ index: 0, finish_reason: 'tool_calls' }] }) +
+                    'data: [DONE]\n\n'
+            );
+        });
+        const options = {
+            clientToolExecutor: { canExecute: (name: string) => name === 'search', execute },
+            enableToolResultPruning: true,
+            recovery: {
+                checkpoint: async (state: GenerationRecoveryState) => {
+                    checkpoints.push(structuredClone(state));
+                },
+            },
+        };
+        const result = await newClient().callAssistant(api, userTurns, options);
+        const requests = sentRequests();
+        expect(requests[1].messages).toContainEqual({ role: 'tool', content: 'round0-call0'.repeat(6_000) });
+        expect(requests[2].messages).toContainEqual({ role: 'tool', content: 'round0-call0'.repeat(6_000) });
+        expect(requests[3].messages).not.toContainEqual({ role: 'tool', content: 'round0-call0'.repeat(6_000) });
+        expect(requests[3].messages).toContainEqual({ role: 'tool', content: 'round1-call0'.repeat(6_000) });
+        expect(requests[3].messages).toContainEqual({ role: 'tool', content: 'round2-call0'.repeat(6_000) });
+        expect(requests[0].tools ?? []).toEqual([]);
+        expect(requests[3].tools).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({ function: expect.objectContaining({ name: 'tool_results__read' }) }),
+            ])
+        );
+        expect(result.turns).toContainEqual({ role: Role.ToolResult, content: 'round0-call0'.repeat(6_000) });
+        const resume = checkpoints.filter((state) => state.phase === 'ready')[2];
+        const executionCount = execute.mock.calls.length;
+        await newClient().callAssistant(api, userTurns, { ...options, resume });
+        expect(sentRequests().at(-1)?.messages).toEqual(requests[3].messages);
+        expect(execute.mock.calls.length).toBe(executionCount);
+    });
+
+    it('keeps reread pages throughout the answer and recovery, then releases them on the next user turn', async () => {
+        const pages = Array.from({ length: 6 }, (_, index) => `page ${index} `.repeat(2_000));
+        const checkpoints: GenerationRecoveryState[] = [];
+        const execute = vi.fn(async (calls: PendingClientToolCall[]) =>
+            calls.map((call) => ({ content: pages[Number(JSON.parse(call.arguments).result_id)] }))
+        );
+        let round = 0;
+        mockedCallChatEndpoint.mockImplementation(async () => {
+            if (round === pages.length) return proseResponse('Done');
+            const toolCall = {
+                index: 0,
+                id: `retrieve${round}`,
+                function: { name: 'tool_results__read', arguments: JSON.stringify({ result_id: String(round++) }) },
+            };
+            return stream(
+                sse({ choices: [{ index: 0, delta: { tool_calls: [toolCall] } }] }) +
+                    sse({ choices: [{ index: 0, finish_reason: 'tool_calls' }] }) +
+                    'data: [DONE]\n\n'
+            );
+        });
+        const options = {
+            clientToolExecutor: { canExecute: (name: string) => name === 'tool_results__read', execute },
+            enableToolResultPruning: true,
+            recovery: {
+                checkpoint: async (state: GenerationRecoveryState) => {
+                    checkpoints.push(structuredClone(state));
+                },
+            },
+        };
+        const result = await newClient().callAssistant(api, userTurns, options);
+        const finalRequest = sentRequests().at(-1)!;
+        for (const content of pages) {
+            expect(finalRequest.messages).toContainEqual({ role: 'tool', content });
+        }
+
+        const resume = checkpoints.filter((state) => state.phase === 'ready').at(-1)!;
+        await newClient().callAssistant(api, userTurns, { ...options, resume });
+        expect(sentRequests().at(-1)?.messages).toEqual(finalRequest.messages);
+        expect(execute).toHaveBeenCalledTimes(pages.length);
+
+        await newClient().callAssistant(api, [...result.turns, { role: Role.User, content: 'Next question' }], options);
+        expect(sentRequests().at(-1)?.messages).not.toContainEqual({ role: 'tool', content: pages[0] });
+        for (const content of pages.slice(-4)) {
+            expect(sentRequests().at(-1)?.messages).toContainEqual({ role: 'tool', content });
+        }
+    });
+
+    it('advertises one reader and routes a pruned native preview directly to its original', async () => {
+        mockedCallChatEndpoint
+            .mockResolvedValueOnce(
+                stream(
+                    sse({
+                        choices: [
+                            {
+                                index: 0,
+                                delta: {
+                                    tool_calls: [
+                                        {
+                                            index: 0,
+                                            id: 'retrieve',
+                                            function: {
+                                                name: 'tool_results__read',
+                                                arguments: '{"result_id":"history:old","limit":50}',
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                    }) +
+                        sse({ choices: [{ index: 0, finish_reason: 'tool_calls' }] }) +
+                        'data: [DONE]\n\n'
+                )
+            )
+            .mockResolvedValueOnce(proseResponse('Done'));
+        const nativeRead = vi.fn(async () => [{ content: 'original native page' }]);
+        const nativeExecutor = {
+            canExecute: (name: string) => ['search', 'tool_results__read'].includes(name),
+            getClientTools: async () => [
+                {
+                    type: 'function' as const,
+                    function: { name: 'tool_results__read', description: 'native reader', parameters: {} },
+                },
+            ],
+            execute: nativeRead,
+        };
+        const turns = history();
+        turns.find((turn) => turn.role === Role.ToolResult)!.resultReference = {
+            provider: 'desktop',
+            resultId: 'native-id',
+            totalBytes: 150_000,
+        };
+        const chunks: unknown[] = [];
+        const result = await newClient().callAssistant(api, turns, {
+            enableToolResultPruning: true,
+            clientToolExecutor: nativeExecutor,
+            chunkCallback: (chunk) => {
+                chunks.push(chunk);
+            },
+        });
+        const requests = sentRequests();
+        expect(
+            requests[0].tools?.filter((tool) => 'function' in tool && tool.function.name === 'tool_results__read')
+        ).toHaveLength(1);
+        expect(nativeRead).toHaveBeenCalledWith([
+            {
+                id: 'retrieve',
+                name: 'tool_results__read',
+                arguments: '{"result_id":"native-id","offset":0,"limit":50}',
+            },
+        ]);
+        expect(requests[1].messages).toContainEqual({ role: 'tool', content: 'original native page' });
+        expect(result.turns).toContainEqual({ role: Role.ToolResult, content: 'original native page' });
+        expect(chunks).toContainEqual({ type: 'client_tool_result', content: 'original native page' });
+    });
+
+    it('keeps the original request when disabled', async () => {
+        mockedCallChatEndpoint.mockResolvedValue(proseResponse('Done'));
+        await newClient().callAssistant(api, history(), { clientToolExecutor: searchExecutor });
+        expect(sentRequests()[0].messages.some((message) => message.content === large)).toBe(true);
+    });
+
+    it('does not hide results of excluded tools', async () => {
+        mockedCallChatEndpoint.mockResolvedValue(proseResponse('Done'));
+        await newClient().callAssistant(api, history(), {
+            clientToolExecutor: searchExecutor,
+            enableToolResultPruning: true,
+            toolResultPruningExcludedTools: ['search'],
+        });
+        expect(sentRequests()[0].messages.some((message) => message.content === large)).toBe(true);
+    });
+
+    it('restores a hidden result when resuming a pending retrieval', async () => {
+        mockedCallChatEndpoint.mockResolvedValue(proseResponse('Done'));
+        const checkpoints: GenerationRecoveryState[] = [];
+        const resume = {
+            ...newRecoveryState(history(), 'message'),
+            phase: 'tool-pending' as const,
+            pendingCalls: [
+                { id: 'retrieve', name: 'tool_results__read', arguments: JSON.stringify({ result_id: 'history:old' }) },
+            ],
+            toolResultRoundStarts: [2, 4],
+        };
+        await newClient().callAssistant(api, history(), {
+            clientToolExecutor: searchExecutor,
+            enableToolResultPruning: true,
+            resume: { ...resume, toolResultRoundStarts: [] },
+            recovery: {
+                checkpoint: async (state) => {
+                    checkpoints.push(state);
+                },
+            },
+        });
+        const ready = checkpoints.find((state) => state.phase === 'ready');
+        const result = ready?.turns.find(
+            (turn) => turn.role === Role.ToolResult && turn.content?.includes('"offset":0')
+        );
+        expect(parseToolResultPage(result!.content!)).toMatchObject({
+            result_id: 'history:old',
+            content: large.slice(0, 16_000),
+            next_offset: 16_000,
+        });
+        expect(ready?.turns.some((turn) => turn.content === large)).toBe(true);
+        expect(ready?.toolResultRoundStarts).toEqual([history().length]);
+    });
+
+    it.each(['interleaved', 'batched'])('hides and retrieves the correct original with %s history', async (layout) => {
+        mockedCallChatEndpoint
+            .mockResolvedValueOnce(
+                stream(
+                    sse({
+                        choices: [
+                            {
+                                index: 0,
+                                delta: {
+                                    tool_calls: [
+                                        {
+                                            index: 0,
+                                            id: 'retrieve',
+                                            function: {
+                                                name: 'tool_results__read',
+                                                arguments: JSON.stringify({ result_id: 'history:old', offset: 16_000 }),
+                                            },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                    }) +
+                        sse({ choices: [{ index: 0, finish_reason: 'tool_calls' }] }) +
+                        'data: [DONE]\n\n'
+                )
+            )
+            .mockResolvedValueOnce(proseResponse('Done'));
+        const turns = history();
+        const requestTurns =
+            layout === 'batched'
+                ? [
+                      turns[0],
+                      ...turns.filter((turn) => turn.role === Role.ToolCall),
+                      ...turns.filter((turn) => turn.role === Role.ToolResult),
+                  ]
+                : turns;
+        const result = await newClient().callAssistant(api, requestTurns, {
+            clientToolExecutor: searchExecutor,
+            enableToolResultPruning: true,
+        });
+        const requests = sentRequests();
+        expect(requests[0].tools).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({
+                    type: 'function',
+                    function: expect.objectContaining({ name: 'tool_results__read' }),
+                }),
+            ])
+        );
+        const hidden = requests[0].messages.find(
+            (message) => typeof message.content === 'string' && message.content.includes('"hidden":true')
+        );
+        expect(JSON.parse(hidden!.content as string)).toMatchObject({
+            result_id: 'history:old',
+            total_chars: large.length,
+        });
+        expect(requests[0].messages.some((message) => message.content === large)).toBe(false);
+        const page = requests[1].messages.find(
+            (message) =>
+                message.role === 'tool' &&
+                typeof message.content === 'string' &&
+                message.content.includes('"offset":16000')
+        );
+        expect(parseToolResultPage(page!.content as string)).toMatchObject({
+            result_id: 'history:old',
+            offset: 16_000,
+            content: large.slice(16_000, 32_000),
+            next_offset: 32_000,
+        });
+        expect(result.turns.some((turn) => turn.content === large)).toBe(true);
     });
 });

@@ -14,6 +14,7 @@ import { getRequestBudget } from '../llm/requestBudget';
 import type { LumoDispatch, LumoState } from '../redux/store';
 import { type Attachment, type Message, Role } from '../types';
 import { useEffectiveContextUsage } from './useEffectiveContextUsage';
+import { useLumoFlags } from './useLumoFlags';
 
 vi.mock('@proton/app-context/useApi', () => {
     const api = vi.fn();
@@ -26,7 +27,7 @@ vi.mock('@proton/lumo-api-client/core/desktop-tools', async () => ({
 }));
 vi.mock('../providers/IsGuestProvider', () => ({ useIsGuest: () => false }));
 vi.mock('./useLumoPlan', () => ({ useLumoPlan: () => ({ hasLumoPlus: true }) }));
-vi.mock('./useLumoFlags', () => ({ useLumoFlags: () => ({}) }));
+vi.mock('./useLumoFlags', () => ({ useLumoFlags: vi.fn(() => ({})) }));
 vi.mock('./useContextLimits', () => ({
     useRequestBudget: () => budget,
     useContextLimits: () => deriveContextLimits(100_000),
@@ -81,6 +82,7 @@ const dispatch = ((action: unknown) =>
 
 beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useLumoFlags).mockReturnValue({} as ReturnType<typeof useLumoFlags>);
     state = structuredClone(initialState);
     vi.mocked(fillAttachmentData).mockResolvedValue([file]);
     vi.mocked(createDesktopClientToolExecutor).mockReturnValue({
@@ -237,4 +239,42 @@ it('never reuses another conversation’s definitions after navigation', async (
     await waitFor(() => expect(result.current.isUnavailable).toBe(true));
     expect(result.current.isPending).toBe(false);
     expect(result.current.isStale).toBe(false);
+});
+
+it('updates the displayed pruning estimate when the flag changes without executing tools or losing originals', async () => {
+    const original = 'Original tool output. '.repeat(30_000);
+    const answer: Message = {
+        ...question,
+        id: 'answer',
+        role: Role.Assistant,
+        attachments: [],
+        blocks: ['old', 'one', 'two', 'three', 'four'].flatMap((id) => [
+            { type: 'tool_call' as const, content: JSON.stringify({ id, name: 'lookup', arguments: {} }) },
+            { type: 'tool_result' as const, content: id === 'old' ? original : id },
+        ]),
+    };
+    const execute = vi.fn(async () => []);
+    const executor = { canExecute: (name: string) => name === 'lookup', execute };
+    vi.mocked(createDesktopClientToolExecutor).mockReturnValue(executor);
+    vi.mocked(useLumoFlags).mockReturnValue({ toolResultPruning: true } as ReturnType<typeof useLumoFlags>);
+    const chain = [question, answer];
+    const { result, rerender } = renderHook(() => useEffectiveContextUsage(chain));
+    await waitFor(() => expect(result.current.isPending).toBe(false));
+    const preview = prepareRequest({
+        messageChain: chain,
+        attachments: [file],
+        budget,
+        toolResultPruning: { executor },
+    });
+    expect(result.current.usedTokens).toBe(preview.usage.usedTokens * budget.calibration);
+    expect(result.current.usedTokens).toBeLessThan(20_000);
+    expect(result.current.droppedForBudget).toEqual([]);
+
+    vi.mocked(useLumoFlags).mockReturnValue({ toolResultPruning: false } as ReturnType<typeof useLumoFlags>);
+    rerender();
+    expect(result.current.usedTokens).toBeGreaterThan(100_000);
+    expect(result.current.droppedForBudget.map((attachment) => attachment.id)).toEqual([file.id]);
+    expect(fillAttachmentData).toHaveBeenCalledTimes(1);
+    expect(answer.blocks![1]!.content).toBe(original);
+    expect(execute).not.toHaveBeenCalled();
 });

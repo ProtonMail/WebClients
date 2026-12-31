@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import isEqual from 'lodash/isEqual';
 
 import { useApi } from '@proton/app-context/useApi';
+import type { ClientToolExecutor } from '@proton/lumo-api-client/core/client-tools';
 import { isDesktopEnvironment, subscribeDesktopConnectors } from '@proton/lumo-api-client/core/desktop-tools';
 import shallowEqual from '@proton/utils/shallowEqual';
 
@@ -14,6 +15,7 @@ import { fillAttachmentData } from '../llm/attachments';
 import type { ContextFilter } from '../llm/contextFilter';
 import type { RequestBudget } from '../llm/requestBudget';
 import type { EffectiveContextUsage } from '../llm/requestContextUsage';
+import { TOOL_RESULT_PRUNING_EXCLUDED_TOOLS } from '../llm/toolResultPruning';
 import { useIsGuest } from '../providers/IsGuestProvider';
 import { useLumoDispatch, useLumoMemoSelector, useLumoSelector } from '../redux/hooks';
 import { selectContextFilters, selectMessagesByConversationId } from '../redux/selectors';
@@ -30,6 +32,7 @@ type ResolvedRequest = Awaited<ReturnType<ReturnType<typeof resolveConversationR
 type RequestDefinitions = Pick<ResolvedRequest, 'options'> & {
     attachments: Attachment[];
     clientTools: Awaited<ReturnType<typeof resolveClientToolDefinitions>>;
+    executor?: ClientToolExecutor;
 };
 type DefinitionSnapshot = RequestDefinitions & { inputs: object; scope: string };
 type DefinitionLoad = {
@@ -311,7 +314,7 @@ export function useEffectiveContextUsageWithFilters(
                 conversationId
             );
             const clientTools = await resolveClientToolDefinitions(executor);
-            return { options: request.options, attachments: filledAttachments, clientTools };
+            return { options: request.options, attachments: filledAttachments, clientTools, executor };
         });
         void load.promise.then(
             (resolved) => {
@@ -347,6 +350,10 @@ export function useEffectiveContextUsageWithFilters(
             // Only the usage is read: images are counted, their bytes aren't needed.
             estimateOnly: true,
             source: 'context-usage',
+            toolResultPruning:
+                flags.toolResultPruning && currentDefinitions?.executor
+                    ? { executor: currentDefinitions.executor, excludedTools: TOOL_RESULT_PRUNING_EXCLUDED_TOOLS }
+                    : undefined,
         });
         const hasError = failedInputs === definitionInputs;
         return {
@@ -366,5 +373,6 @@ export function useEffectiveContextUsageWithFilters(
         currentAttachments,
         messageMap,
         budget,
+        flags.toolResultPruning,
     ]);
 }

@@ -312,6 +312,7 @@ enum LumoFeatureFlag {
     LumoSurveyFreeUsers = 'LumoSurveyFreeUsers',
     LumoSurveyGuestUsers = 'LumoSurveyGuestUsers',
     LumoSurveyPaidUsers = 'LumoSurveyPaidUsers',
+    LumoToolResultPruning = 'LumoToolResultPruning',
     LumoVisualizationInstructions = 'LumoVisualizationInstructions',
     WhatsNewV1p2 = 'WhatsNewV1p2',
     WhatsNewV1p3 = 'WhatsNewV1p3',

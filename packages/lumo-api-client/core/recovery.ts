@@ -12,6 +12,8 @@ export interface GenerationRecoveryState {
     pendingCalls?: PendingClientToolCall[];
     previousJobs?: { jobId: string; token: string }[];
     round?: number;
+    /** Start indices of recent tool rounds, for preserving them during request pruning. */
+    toolResultRoundStarts?: number[];
     title?: GenerationRecoveryState;
 }
 

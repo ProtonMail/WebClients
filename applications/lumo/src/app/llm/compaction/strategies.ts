@@ -52,6 +52,7 @@ export function clearOldToolResults(messages: Message[], keepRecent: number): St
                     content: CLEARED_TOOL_RESULT_PLACEHOLDER,
                     toolResult: undefined,
                     toolImages: undefined,
+                    resultReference: undefined,
                 };
             }
             return block;
