@@ -408,7 +408,7 @@
         "E-posta ayarları"
       ],
       "enable desktop notifications": [
-        "masaüstü bildirimlerini açmak"
+        "masaüstü bildirimlerini etkinleştir"
       ],
       "Expand navigation bar to see bookings": [
         "Rezervasyonları görmek için gezinme çubuğunu genişletin"
@@ -545,8 +545,8 @@
       "Import from Outlook": [
         "Outlook üzerinden içe aktar"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Önemli bir güncelleme yayınlanmış. Uygulamayı kullanmayı sürdürmek için son sürüme güncelleyin. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Önemli bir güncelleme yayınlanmış. Uygulamayı kullanmayı sürdürmek için son sürüme güncelleyin (v${ version }). ${ downloadUpdate }"
       ],
       "Increase": [
         "Artır"
@@ -630,7 +630,7 @@
         "Diğer faydalar"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -3845,7 +3845,7 @@
         "Ödeme işlemi iptal edildi"
       ],
       "Payment process consumed": [
-        "Ödeme işlemi kullanıldı."
+        "Harcanan ödeme işlemi"
       ],
       "Payment process failed": [
         "Ödeme işlemi tamamlanamadı"
@@ -3855,9 +3855,6 @@
       ],
       "Please activate your search again": [
         "Lütfen arama özelliğini yeniden açın."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Lütfen ABN numaranızın sınır ötesi KDV için kayıtlı olup olmadığını denetleyin"
       ],
       "Please complete the billing details": [
         "Lütfen fatura bilgilerini tamamlayın"
@@ -4008,6 +4005,9 @@
       "There was an error when exporting the contacts vCards": [
         "Kişilerin vCard dosyaları dışa aktarılırken bir hata oluştu."
       ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Bu ABN numarası GST için kayıtlı değil. İlerlemek için bu alanı boş bırakın."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Bu alan için izin verilen en fazla ${ maximumLength } karakter uzunluğu aşıldı."
       ],
@@ -4054,10 +4054,10 @@
         "Küçük harf, rakam ve tire karakterlerini kullanın."
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "Validation error": [
         "Doğrulama hatası"
@@ -4723,7 +4723,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -5210,7 +5210,7 @@
         "Her kullanıcı için 1 kasa"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iade garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
       "A cancellation email will be sent to removed participants.": [
         "Kaldırılan katılımcılara bir iptal bildirimi e-postası gönderilecek."
@@ -5225,7 +5225,7 @@
         "${ BRAND_NAME } hesabınıza yeni bir oturum açma işlemi için onayınız gerekiyor."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin gizli kalmasını sağlar."
@@ -5676,7 +5676,7 @@
         "Fikrinizi değiştirirseniz, istediğiniz zaman yeniden abone olabilirsiniz. Ayrılmanıza üzüldük!"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -6149,7 +6149,7 @@
         "Abone olduğunuz için teşekkürler. Artık güvenle gezinebilirsiniz."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "Açığa çıkan bilgiler bir üçüncü taraf hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The following participants cannot be notified about your changes:": [
         "Değişiklikleriniz şu katılımcılara bildirilemeyecek:"
@@ -6490,7 +6490,7 @@
         "${ MAX_CALENDARS_FREE } tane takvim tutabilirsiniz. Aboneliğinizi iptal etmeden önce lütfen paylaşılan takvim bağlantılarını ve takvimlerinizi paylaştığınız tüm ${ BRAND_NAME } kullanıcılarını kaldırın."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
@@ -6575,7 +6575,7 @@
         "${ plan } aboneliğiniz ${ PASS_SHORT_APP_NAME } Lifetime aboneliğiyle değiştirilecek. Aboneliğinizin kalan tutarı hesabınıza eklenecek. ${ PASS_SHORT_APP_NAME } Lifetime fırsatının yenileme fiyatı yoktur, ${ PASS_SHORT_APP_NAME } hizmetine ömür boyu erişim için tek seferlik ödeme yapılır."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Erişiminiz yakında kısıtlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
+        "Erişme izniniz yakında sınırlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -7000,7 +7000,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Color": [
         "Renk"
@@ -7755,7 +7755,7 @@
         "Genişletilmiş görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -9573,7 +9573,7 @@
         "Tarifeyi düşürmeyi onayla"
       ],
       "Keep ${ passBusinessPlanTitle }": [
-        "${ passBusinessPlanTitle } tarifesini koru"
+        "${ passBusinessPlanTitle } tarifesinde kal"
       ]
     },
     "pass_signup_2024: Info": {
@@ -12133,7 +12133,7 @@
         "${ appName[APP_NAME] } uygulamalarını edin"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Gift": [
         "Hediye"
@@ -12227,7 +12227,7 @@
         "Gece teması"
       ],
       "No breaches detected": [
-        "Ele geçirilme algılanmadı"
+        "Herhangi bir veri sızıntısı bulunamadı"
       ],
       "Notes": [
         "Notlar"
@@ -12692,7 +12692,7 @@
         "Görsel yükle"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
+        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Bir kullanıcı için imzalama veya şifreleme sırasında kullanılacak PGP şemasını seçin. PGP/Inline için iletilerin düz metin biçiminde olması gerektiğini unutmayın."
@@ -12829,8 +12829,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -12864,7 +12864,7 @@
         "10 yıl"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME }'e ait IP adreslerini kullanır. Hızlı bağlan, kullanılabilir olduğu yerlerde bu sunucuları otomatik olarak seçer."
+        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: Her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME } IP adreslerini kullanır. Hızlı bağlan, kullanılabildiği yerlerde bu sunucuları otomatik olarak seçer."
       ],
       "Calendars": [
         "Takvimler"
@@ -12879,7 +12879,7 @@
         "Hide-my-email takma adları"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini mümkün kılan topluluk desteği verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
+        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini geliştiren topluluğa destek verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Ek ücret ödemeden yararlanabileceğiniz yeni ${ BRAND_NAME } hizmetleri"

@@ -548,8 +548,8 @@
       "Import from Outlook": [
         "Uvezi iz Outlooka"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Dostupno je važno ažuriranje. Da biste nastavili koristiti aplikaciju, ažurirajte je na najnoviju verziju. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Dostupno je važno ažuriranje. Da biste nastavili upotrebljavati aplikaciju, ažurirajte je na najnoviju verziju (v${ version }). ${ downloadUpdate }"
       ],
       "Increase": [
         "Povećaj"
@@ -3896,9 +3896,6 @@
       "Please activate your search again": [
         "Ponovno aktivirajte pretragu"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Provjeri je li tvoj ABN registriran za prekogranični PDV"
-      ],
       "Please complete the billing details": [
         "Molimo ispunite pojedinosti o naplati"
       ],
@@ -4049,6 +4046,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Došlo je do pogreške prilikom izvoza vCard datoteka kontakata."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Ovaj ABN nije registriran za GST. Da biste nastavili, ostavite ovo polje prazno."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ovo polje premašuje maksimalni broj od ${ maximumLength } znakova."

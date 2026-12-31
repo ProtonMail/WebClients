@@ -545,8 +545,8 @@
       "Import from Outlook": [
         "Importar do Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Atualização importante disponível. Para continuar a usar o aplicativo, atualize para a versão mais recente. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Atualização importante disponível. Para continuar a usar o aplicativo, atualize para a versão mais recente (v${ version }). ${ downloadUpdate }"
       ],
       "Increase": [
         "Aumentar"
@@ -3847,9 +3847,6 @@
       ],
       "Please activate your search again": [
         "Ative a pesquisa novamente."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Por favor, verifique se seu ABN está registrado para IVA transfronteiriço"
       ],
       "Please complete the billing details": [
         "Complete os detalhes de faturamento"
