@@ -549,7 +549,7 @@
         "Sürüm geçmişini görüntüle"
       ],
       "Select ${ planOrAppName }": [
-        "${ planOrAppName } seç"
+        "${ planOrAppName } seçin"
       ],
       "Set password or expiration date": [
         "Parola veya geçerlilik süresi belirle"
@@ -831,7 +831,7 @@
         "Yazma yardımcısı"
       ],
       "Writing assistant seats": [
-        "Yazma asistanı koltukları"
+        "Yazma yardımcısı koltuğu"
       ]
     },
     "Admin role name": {
@@ -872,7 +872,7 @@
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } koltuğunuz olabilir."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Deneme süresi boyunca en fazla ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } yazma yardımcısı koltuğuna sahip olabilirsiniz."
+        "Deneme süresi boyunca en fazla ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } yazma yardımcısı koltuğunuz olabilir."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_SCRIBE_SEATS } Scribe koltuğunuz olabilir."
@@ -1153,7 +1153,7 @@
         "Küçük dosyaları yükleme ve sorgulama"
       ],
       "Web search access": [
-        "Web arama erişimi"
+        "İnternet araması erişimi"
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
@@ -2156,7 +2156,7 @@
         "Başlamak için, kuruluşunuzun adını yazın."
       ],
       "Upgrade to ${ planName } to keep sharing files with edit access": [
-        "Dosyaları düzenleme erişimiyle paylaşmaya devam etmek için ${ planName } tarifesine yükseltin"
+        "Dosyaları düzenleme izni ile paylaşmayı sürdürebilmek için ${ planName } tarifesine yükseltin"
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
         "Kuruluşunuzun, ${ BRAND_NAME } sektör lideri şifreleme ve gizlilik ekosisteminden hemen yararlanmasını sağlamak için bu rehberi kullanın."
@@ -2336,7 +2336,7 @@
         "Zaten bu paylaşımın bir üyesi"
       ],
       "An error occurred": [
-        "Bir hata oluştu."
+        "Bir sorun çıktı"
       ],
       "An error occurred while attempting to convert the document. Please try again.": [
         "Belge dönüştürülürken bir sorun çıktı. Lütfen yeniden deneyin."
@@ -2459,7 +2459,7 @@
         "Yer imi adının şifresi çözülemedi: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Yer iminin parolasının şifresi çözülemedi: ${ message }"
+        "Yer imi parolasının şifresi çözülemedi: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
         "İçerik anahtarının şifresi çözülemedi: ${ message }"
@@ -2477,7 +2477,7 @@
         "Klasör genişletilemedi"
       ],
       "Failed to fetch node": [
-        "Öge alınamadı"
+        "Düğüm alınamadı"
       ],
       "Failed to fetch sharing info": [
         "Paylaşım bilgileri alınamadı"
@@ -2522,7 +2522,7 @@
         "Belge çöpe atılamadı"
       ],
       "Failed to unshare node": [
-        "Ögenin paylaşımı kaldırılamadı"
+        "Düğümün paylaşımı kaldırılamadı"
       ],
       "Failed to update direct share node": [
         "Doğrudan paylaşım noktası güncellenemedi"
@@ -2908,7 +2908,7 @@
         "Bu ögeye erişme izniniz yok"
       ],
       "You do not have access to this shared item": [
-        "Bu paylaşılan ögeye erişiminiz yok"
+        "Bu paylaşılan ögeye erime izniniz yok"
       ],
       "Your comment wasn't saved.": [
         "Yorumunuz kaydedilmedi."
@@ -3196,8 +3196,8 @@
         "${ planName } tarifesinin geçerlilik süresi bugün doluyor."
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ BRAND_NAME } hesabınıza ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
-        "${ BRAND_NAME } hesabınıza ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+        "${ BRAND_NAME } hesabınız ile ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınız ile ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
       ],
       "${ selectedCount } selected": [
         "${ selectedCount } seçilmiş",
@@ -3295,7 +3295,7 @@
         "İlgilenmeniz gerekiyor"
       ],
       "Author is not provided on public link": [
-        "Yazar, herkese açık bağlantıda belirtilmemiş"
+        "Sahip herkese açık bağlantıda belirtilmemiş"
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Sorunuza dayanarak, bir yapay zeka yardımcısı sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
@@ -3313,7 +3313,7 @@
         "Düzenleyebilir"
       ],
       "Can edit and manage access": [
-        "Düzenleyebilir ve erişimi yönetebilir"
+        "Erişimi düzenleyebilir ve yönetebilir"
       ],
       "Can view and edit": [
         "Görüntüleyebilir ve düzenleyebilir"
@@ -3355,7 +3355,7 @@
         "Gizliliğinizi koruyarak gezinmek için ${ VPN_APP_NAME } bağlantısı kurun"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Converting document...": [
         "Belge dönüştürülüyor..."
@@ -3593,7 +3593,7 @@
         "Az önce"
       ],
       "Keep your files secure with end-to-end encryption.": [
-        "Dosyalarınızı uçtan uca şifrelemeyle güvende tutun."
+        "Dosyalarınızı uçtan uca şifreleme ile güvende tutun."
       ],
       "Learn more": [
         "Ayrıntılı bilgi alın"
@@ -3708,7 +3708,7 @@
         "İçine dosya yüklenecek bir klasörü açın."
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
-        "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her biri kimliği doğrulanamayan asıl yazarını görüntüler."
+        "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her biri kimliği doğrulanamayan asıl sahibini görüntüler."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Önerilen işlemler ve yararlı bağlantılar için rehberi açın."
@@ -3732,7 +3732,7 @@
         "Uyarılarımız güvenliğe öncelik verir. Sızdırılmış bilgiler size tanıdık gelmiyorsa, bu raporu güvenle yok sayabilirsiniz."
       ],
       "owner": [
-        "Sahip"
+        "sahip"
       ],
       "Password copied to clipboard": [
         "Parola panoya kopyalandı"
@@ -3923,7 +3923,7 @@
         "Belge geçici olarak erişilemediğinden düzenlenemiyor. Lütfen birkaç dakika sonra yeniden deneyin."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
-        "İndirme sayısı hem gerçek indirmeleri hem de dosyaların ön izlendiği durumları içerir."
+        "İndirme sayısına hem gerçek indirmeler hem de dosyaların ön izlendiği durumlar katılır."
       ],
       "The editor could not be loaded.": [
         "Düzenleyici yüklenemedi."
@@ -3944,7 +3944,7 @@
         "Çöp kutusunda herhangi bir belge yok."
       ],
       "This action will delete the link and revoke access for all users.": [
-        "Bu işlem bağlantıyı silecek ve tüm kullanıcılar için erişimi geçersiz kılacak."
+        "Bu işlem bağlantıyı silecek ve tüm kullanıcıların erişme iznini geçersiz kılacak."
       ],
       "This document can't be edited right now.": [
         "Bu belge şu anda düzenlenemez."
@@ -4194,7 +4194,7 @@
         "${ trialEndsOnFormatted } tarihinden önce iptal ederseniz ücret ödemezsiniz."
       ],
       "You won’t be able to share \"${ fileName }\" after changing your access to viewer. The owner or an editor with sharing access can restore your edit access. You can’t undo this change yourself.": [
-        "Erişiminizi görüntüleyici olarak değiştirdikten sonra \"${ fileName }\" dosyasını paylaşamazsınız. Dosyanın sahibi veya paylaşma erişimi olan bir düzenleyici, düzenleme erişiminizi geri yükleyebilir. Bu değişikliği kendiniz geri alamazsınız."
+        "Erişme izninizi görüntüleyici olarak değiştirdikten sonra \"${ fileName }\" dosyasını paylaşamazsınız. Dosyanın sahibi veya paylaşma izni olan bir düzenleyici, düzenleme izninizi geri verebilir. Bu değişikliği kendiniz geri alamazsınız."
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Arkadaşınızın yıllık bir tarifeye abone olmasından 1 ay sonra, aylık bir tarifeye abone olmasından 2 ay sonra kredi ödülünü alacaksınız."
@@ -4402,13 +4402,13 @@
         "Sil"
       ],
       "Delete link and remove access for everyone": [
-        "Bağlantıyı silin ve herkesin erişimini kaldırın"
+        "Bağlantıyı sil ve herkesin erişme iznini kaldır"
       ],
       "Delete recovery-related information.": [
         "Kurtarma ile ilgili bilgileri silin."
       ],
       "Disable this link on a specific date": [
-        "Bu bağlantıyı belirli bir tarihte kapat."
+        "Bu bağlantı belirli bir tarihte kullanımdan kaldırılsın"
       ],
       "Document": [
         "Belge"
@@ -4525,7 +4525,7 @@
         "Parola"
       ],
       "Password strength": [
-        "Parola gücü"
+        "Parola zorluğu"
       ],
       "Phone number": [
         "Telefon numarası"
@@ -4853,7 +4853,7 @@
         "${ MEET_APP_NAME } koltukları"
       ],
       "${ price } per seat": [
-        "Koltuk başına ${ price }"
+        "${ price } /koltuk"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } ${ MEET_APP_NAME } koltuğu",
@@ -4882,7 +4882,7 @@
         "Rezervasyon sayfaları"
       ],
       "Browser, mobile, and desktop apps": [
-        "Tarayıcı, mobil ve masaüstü uygulamaları"
+        "Tarayıcı, mobil ve bilgisayar uygulamaları"
       ],
       "Built-in chat": [
         "Yerleşik sohbet"
