@@ -1,5 +1,5 @@
 import type { MutableRefObject, ReactNode } from 'react';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { c } from 'ttag';
@@ -14,7 +14,7 @@ import {
     sendVerificationCode,
     verifyVerificationCode,
 } from '@proton/shared/lib/api/verification';
-import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type {
     HumanVerificationMethodType,
@@ -33,18 +33,22 @@ import VerifyCodeForm from './VerifyCodeForm';
 import accountVerified from './account-verified.svg';
 import { isVerifyAddressOwnership } from './helper';
 
-const formatMessage = (text: string, embolden: string) => {
-    if (!embolden) {
+const formatMessage = (text: string, embolden: string): ReactNode => {
+    const index = embolden ? text.indexOf(embolden) : -1;
+    if (index === -1) {
         return text;
     }
-    return text.split(embolden).reduce<ReactNode[]>((acc, cur, i, arr) => {
-        acc.push(<Fragment key={`${cur}${i}`}>{cur}</Fragment>);
-        if (i !== arr.length - 1) {
-            acc.push(<strong key={`${embolden}${i}`}>{embolden}</strong>);
-        }
-        return acc;
-    }, []);
+    return (
+        <>
+            {text.slice(0, index)}
+            <strong>{embolden}</strong>
+            {formatMessage(text.slice(index + embolden.length), embolden)}
+        </>
+    );
 };
+
+// The API retires the last sent code at its 3rd wrong guess (VerifyCodeService::MAX_VALID_CODES)
+const MAX_WRONG_CODES = 3;
 
 const getOwnershipData = async ({
     token,
@@ -103,6 +107,7 @@ interface Props {
     ownershipCacheRef: MutableRefObject<OwnershipCache>;
     onLoaded: () => void;
     verifyApp?: boolean;
+    isEmbedded?: boolean;
 }
 
 const OwnershipMethod = ({
@@ -117,6 +122,7 @@ const OwnershipMethod = ({
     onClose,
     onError,
     verifyApp,
+    isEmbedded,
 }: Props) => {
     const [loading, withLoading] = useLoading();
     const { createNotification } = useNotifications();
@@ -150,22 +156,38 @@ const OwnershipMethod = ({
             throw new Error('Invalid verification model');
         }
         try {
-            const { Token } = await api<VerificationTokenResult>(verifyVerificationCode(token, method, code));
+            const { Token } = await api<VerificationTokenResult>({
+                ...verifyVerificationCode(token, method, code),
+                // A wrong code gets the invalid code screen below, not also a notification with the same text
+                silence: [API_CUSTOM_ERROR_CODES.TOKEN_INVALID],
+            });
             await onSubmit(Token, verificationModel.method);
-            if (verifyApp) {
+            // Only a separate browser window needs to send the user back; an embedding app closes the page itself.
+            if (verifyApp && !isEmbedded) {
                 onChangeStep(HumanVerificationSteps.SUCCESSFUL_CODE);
             }
         } catch (error: any) {
-            const { code } = getApiError(error);
+            const { code, status } = getApiError(error);
 
-            if (code === API_CUSTOM_ERROR_CODES.TOKEN_INVALID) {
-                onChangeStep(HumanVerificationSteps.INVALID_CODE);
+            if (code !== API_CUSTOM_ERROR_CODES.TOKEN_INVALID) {
+                return;
             }
+
+            // The same code with another status means the verification itself expired, which no code can fix
+            if (status !== HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY) {
+                createNotification({ type: 'error', text: getApiErrorMessage(error) || c('Error').t`Unknown error` });
+                return;
+            }
+
+            const cache = ownershipCacheRef.current[method];
+            cache.wrongCodes = (cache.wrongCodes ?? 0) + 1;
+            onChangeStep(HumanVerificationSteps.INVALID_CODE);
         }
     };
 
     const handleSendCode = async (verificationModel: OwnershipVerificationModel) => {
         await api(sendVerificationCode(token, method));
+        ownershipCacheRef.current[method].wrongCodes = 0;
         const methodTo = verificationModel.value;
         createNotification({ text: c('Success').t`Code sent to ${methodTo}` });
         onChangeStep(HumanVerificationSteps.ENTER_DESTINATION);
@@ -192,6 +214,20 @@ const OwnershipMethod = ({
                 >
                     {c('Action').t`Request new code`}
                 </Button>
+                {/* Until the sent code is retired, a typo needs no new code */}
+                {(ownershipCacheRef.current[method].wrongCodes ?? 0) < MAX_WRONG_CODES && (
+                    <Button
+                        fullWidth
+                        className="mt-2"
+                        size="large"
+                        color="weak"
+                        type="button"
+                        disabled={loading}
+                        onClick={() => onChangeStep(HumanVerificationSteps.ENTER_DESTINATION)}
+                    >
+                        {c('Action').t`Try again`}
+                    </Button>
+                )}
             </>
         );
     }

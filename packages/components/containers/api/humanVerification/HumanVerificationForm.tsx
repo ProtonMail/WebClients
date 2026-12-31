@@ -141,6 +141,7 @@ const HumanVerificationForm = ({
             onChangeStep={onChangeStep}
             onError={onError}
             verifyApp={verifyApp}
+            isEmbedded={isEmbedded}
         />
     );
 
