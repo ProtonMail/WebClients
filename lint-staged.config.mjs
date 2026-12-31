@@ -24,4 +24,6 @@ export default {
         'oxfmt --write --no-error-on-unmatched-pattern',
     'package.json': [() => 'pnpm run check:constraints', 'sort-package-json'],
     'ci/bin/drive-release/drive-release': 'ci/bin/drive-release/check-binary-platform.sh',
+    // Its unit tests, ~1 s; tests/.lintstagedrc runs them for the .ts files of tests/drive/tools/tests-mapping
+    'ci/jobs/e2e/drive/mr/check-ephemera-run.sh': () => 'pnpm --dir tests run test:drive:tests-mapping',
 };
