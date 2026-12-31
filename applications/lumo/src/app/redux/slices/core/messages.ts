@@ -61,6 +61,8 @@ export type SetToolResultAction = ChunkAction & {
 
 // Low-level Redux store operations without side effects.
 export const addMessage = createAction<MessagePub>('lumo/message/add');
+// Adds many messages in one store update, e.g. when loading the stored history at startup.
+export const addMessages = createAction<MessagePub[]>('lumo/message/addMany');
 // Streaming dispatches these once per token; auto-batching coalesces subscriber notifications to one per frame.
 export const appendChunk = createAction('lumo/message/appendChunk', prepareAutoBatched<ChunkAction>());
 export const appendReasoning = createAction('lumo/message/appendReasoning', prepareAutoBatched<ChunkAction>());
@@ -95,6 +97,11 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
         .addCase(addMessage, (state, action) => {
             const message = action.payload;
             state[message.id] = message;
+        })
+        .addCase(addMessages, (state, action) => {
+            for (const message of action.payload) {
+                state[message.id] = message;
+            }
         })
         .addCase(deleteMessage, (state, action) => {
             const id = action.payload;

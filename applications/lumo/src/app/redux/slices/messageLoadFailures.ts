@@ -3,7 +3,7 @@ import { createAction, createReducer } from '@reduxjs/toolkit';
 import type { RemoteMessage } from '../../remote/types';
 import type { Message, MessageId } from '../../types';
 import { isEmptyMessagePriv } from '../../types';
-import { addMessage, pullMessageFailure, pullMessageRequest } from './core/messages';
+import { addMessage, addMessages, pullMessageFailure, pullMessageRequest } from './core/messages';
 
 /** Listed messages whose body could not be fetched or decrypted, keyed by id, with what is needed to retry. */
 export type MessageLoadFailureMap = Partial<Record<MessageId, RemoteMessage>>;
@@ -27,6 +27,14 @@ export const messageLoadFailuresReducer = createReducer<MessageLoadFailureMap>(i
             // The payload is a full Message whenever it carries a body.
             if (!isEmptyMessagePriv(action.payload as Message)) {
                 delete state[action.payload.id];
+            }
+        })
+        .addCase(addMessages, (state, action) => {
+            // Same rule as addMessage, for each message of the batch.
+            for (const message of action.payload) {
+                if (!isEmptyMessagePriv(message as Message)) {
+                    delete state[message.id];
+                }
             }
         });
 });

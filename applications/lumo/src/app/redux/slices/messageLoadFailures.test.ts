@@ -1,6 +1,6 @@
 import type { RemoteMessage } from '../../remote/types';
 import { Role } from '../../types';
-import { addMessage, pullMessageFailure, pullMessageRequest } from './core/messages';
+import { addMessage, addMessages, pullMessageFailure, pullMessageRequest } from './core/messages';
 import { messageDecryptionFailed, messageLoadFailuresReducer } from './messageLoadFailures';
 
 const remote: RemoteMessage = {
@@ -39,5 +39,25 @@ describe('messageLoadFailuresReducer', () => {
 
         state = messageLoadFailuresReducer(state, addMessage({ ...shell, content: 'Hello' } as typeof shell));
         expect(state[remote.id]).toBeUndefined();
+    });
+
+    it('clears failures for messages with a body when they arrive in a batch', () => {
+        const other: RemoteMessage = { ...remote, id: 'message-2', remoteId: 'remote-2' };
+        let state = messageLoadFailuresReducer(undefined, pullMessageFailure(remote));
+        state = messageLoadFailuresReducer(state, messageDecryptionFailed(other));
+
+        const shell = (message: RemoteMessage) => ({
+            id: message.id,
+            conversationId: message.conversationId,
+            createdAt: message.createdAt,
+            role: message.role,
+        });
+
+        state = messageLoadFailuresReducer(
+            state,
+            addMessages([{ ...shell(remote), content: 'Hello' } as ReturnType<typeof shell>, shell(other)])
+        );
+        expect(state[remote.id]).toBeUndefined();
+        expect(state[other.id]).toEqual(other);
     });
 });
