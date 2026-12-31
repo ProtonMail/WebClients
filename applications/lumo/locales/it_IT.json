@@ -2773,6 +2773,9 @@
       "Over capacity": [
         "Capacità superata"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "scoperto di meno di ${ formattedMinimum } crediti"
+      ],
       "Part of your family's plan": [
         "Parte del piano della tua famiglia"
       ],
@@ -3233,6 +3236,9 @@
       ],
       "Cached input": [
         "Input in cache"
+      ],
+      "Characters translated": [
+        "Caratteri tradotti"
       ],
       "Chat": [
         "Chat"
@@ -5455,6 +5461,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
         "${ LUMO_SHORT_APP_NAME } non è riuscita a scrivere la competenza. Riprova."
+      ],
+      "${ LUMO_SHORT_APP_NAME } couldn’t update the canvas. Regenerate this response to try again.": [
+        "${ LUMO_SHORT_APP_NAME } non è riuscito ad aggiornare l'area di lavoro. Rigenera questa risposta per riprovare."
       ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "${ LUMO_SHORT_APP_NAME } richiede l'archiviazione locale del database (IndexedDB) per funzionare, ma non è disponibile in questo browser. Questo può accadere quando i cookie o i dati del sito web sono bloccati, nella navigazione privata o con la modalità di isolamento attivata. Consenti i dati del sito web per questo sito e ricarica."
@@ -11330,9 +11339,6 @@
       "Photo not found": [
         "Foto non trovata"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Controlla se il tuo ABN è registrato per l'IVA transfrontaliera"
-      ],
       "Please complete the billing details": [
         "Completa i dettagli di fatturazione"
       ],
@@ -11431,6 +11437,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Il file caricato non corrisponde all'originale. Riprova."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Questo ABN non è registrato ai fini del GST. Lascia questo campo vuoto per continuare."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Questo campo supera il numero massimo di ${ maximumLength } caratteri."

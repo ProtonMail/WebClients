@@ -288,7 +288,7 @@
         "Diğer faydalar"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -1630,7 +1630,7 @@
         "Model ağırlıkları, eğitim verileri, değerleri ve geliştirme ayrıntıları incelemeye açıktır. ${ apertusCharterLink } gizlilik, sorumlu veri kullanımı, şeffaflık ve insan özerkliği için güçlü etik korumalar sağlar."
       ],
       "Keep it safe — it won't be shown again": [
-        "Güvende tutun, bir daha gösterilmeyecek."
+        "İyi saklayın, bir daha görüntülenmeyecek."
       ],
       "Last updated on ${ formattedDate }": [
         "Son güncelleme: ${ formattedDate }"
@@ -1839,10 +1839,10 @@
         "Sınır en az ${ formattedSavedAmount } tutarında bir tam sayı olmalıdır."
       ],
       "Name is required": [
-        "Ad yazılması zorunludur."
+        "Adın yazılması zorunludur."
       ],
       "Name must be 191 characters or fewer": [
-        "Ad en fazla 191 karakter olmalıdır."
+        "Ad en fazla 191 karakter uzunluğunda olmalıdır"
       ],
       "Only the organization's primary admin can change these settings.": [
         "Bu ayarları yalnızca kuruluşun birincil yöneticisi değiştirebilir."
@@ -2492,7 +2492,7 @@
         "Özel araçlar kendi kodunuzdaki işlevlerdir ve OpenAI işlev biçimi olan ${ functionTool } ile tanımlanırlar. Bunları tek bir istek içinde sunucu tarafındaki araçlar ile bir arada kullanabilirsiniz."
       ],
       "Daily usage by source and token type": [
-        "Kaynak ve kod (belirteç) türüne göre günlük kullanım"
+        "Kaynak ve birim türüne göre günlük kullanım"
       ],
       "Data needed: ${ missing }": [
         "Gerekli veriler: ${ missing }"
@@ -2690,7 +2690,7 @@
         "API hesabınızdaki tutarı, belirteçlerinizi ve harcama denetimlerinizi izleyin."
       ],
       "Monitor your API token usage.": [
-        "API kod (belirteç) kullanımınızı izleyin."
+        "API birim kullanımınızı izleyin."
       ],
       "Monitor your API usage.": [
         "API kullanımınızı izleyin."
@@ -2773,6 +2773,9 @@
       "Over capacity": [
         "Kapasite aşıldı"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "${ formattedMinimum } krediden daha az bir tutarda limit aşımı"
+      ],
       "Part of your family's plan": [
         "Family tarifenizde bulunuyor"
       ],
@@ -2780,10 +2783,10 @@
         "Kısmi içerik"
       ],
       "Pass a model ID in your request. Prices in credits per 1M tokens.": [
-        "İsteğinizde bir model kimliği iletin. 1 milyon belirteç başına kredi olarak ücretlendirilir."
+        "İsteğinizde bir model kimliği iletin. 1 milyon birim başına kredi olarak ücretlendirilir."
       ],
       "Pass a model ID in your request. You pay only for the tokens you use.": [
-        "İsteğinizde model kimliği belirtin. Yalnızca kullandığınız kodlar için ödeme yaparsınız."
+        "İsteğinizde model kimliği belirtin. Yalnızca kullandığınız birimler için ödeme yaparsınız."
       ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Bu tutara ulaşıldığında sonraki aya kadar hesaba otomatik ekleme duraklatılır."
@@ -2870,7 +2873,7 @@
         "Belirteç kullanımını ve zaman içinde hesap tutarının azalmasını gözden geçirin."
       ],
       "Review tokens and balance used by each member for ${ periodLabel }.": [
-        "${ periodLabel } için her üye tarafından kullanılan kodları ve bakiyeyi gözden geçirin."
+        "${ periodLabel } için her üye tarafından kullanılan birimleri ve kalan tutarı gözden geçirin."
       ],
       "Run ${ LUMO_CODE_COMMAND } in a folder and ask in plain words.": [
         "Bir klasörde ${ LUMO_CODE_COMMAND } komutunu çalıştırın ve sorunuzu basit bir dille ifade edin."
@@ -3234,6 +3237,9 @@
       "Cached input": [
         "Ön belleğe alınmış giriş"
       ],
+      "Characters translated": [
+        "Çevrilmiş karakter sayısı"
+      ],
       "Chat": [
         "Sohbet"
       ],
@@ -3361,7 +3367,7 @@
         "Yol"
       ],
       "Price per 1M tokens": [
-        "1 milyon kod başına ücret"
+        "1 milyon birim başına ücret"
       ],
       "Prompt": [
         "İstem"
@@ -4131,7 +4137,7 @@
         "Belirteç kullanımı"
       ],
       "Tokens per day": [
-        "Gün başına kod (belirteç)"
+        "Gün başına birim"
       ],
       "Tools": [
         "Araçlar"
@@ -4300,7 +4306,7 @@
         "kredi"
       ],
       "tokens": [
-        "kod"
+        "birim"
       ]
     },
     "collider_2025: UploadAction": {
@@ -5456,6 +5462,9 @@
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
         "${ LUMO_SHORT_APP_NAME } yeteneği yazamadı. Yeniden deneyin."
       ],
+      "${ LUMO_SHORT_APP_NAME } couldn’t update the canvas. Regenerate this response to try again.": [
+        "${ LUMO_SHORT_APP_NAME } tuvali güncelleyemedi. Yeniden denemek için bu yanıtı yeniden oluşturun."
+      ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "${ LUMO_SHORT_APP_NAME } uygulamasının çalışması için yerel veri tabanı depolama alanı (IndexedDB) gereklidir. Ancak bu tarayıcıda bu özellik bulunmuyor. Bu durum tanımlama bilgileri veya site verileri engellendiğinde, gizli gezinme kipinde veya kilitleme kipi açıldığında ortaya çıkabilir. Lütfen bu site için site verilerine izin verin ve sayfayı yeniden yükleyin."
       ],
@@ -6225,7 +6234,7 @@
         "Erişime izin vermeden önce seçilmiş bağlayıcılara bağlantı kurun ve kullanıma alın ya da işaretlerini kaldırın."
       ],
       "Connect and enable the selected connectors before scheduling this task.": [
-        "Bu görevi zamanlamadan önce seçilmiş bağlayıcılara bağlantı kurun ve kullanıma alın."
+        "Bu görevi zamanlamadan önce seçilen bağlayıcıları bağlayın ve etkinleştirin."
       ],
       "Connector unavailable": [
         "Bağlayıcı kullanılamıyor"
@@ -6285,7 +6294,7 @@
         "Özelleştir › Yetenekler"
       ],
       "Data collected today can be breached, subpoenaed, or repurposed years from now. Once it’s out, it’s out.": [
-        "Bugün toplanan veriler yıllar sonra ele geçirilebilir, mahkeme celbine konu olabilir veya başka amaçlarla kullanılabilir. Bir kez açığa çıktı mı, geri dönüşü yoktur."
+        "Bugün toplanan veriler yıllar sonra sızabilir, mahkeme celbine konu olabilir veya başka amaçlarla kullanılabilir. Bir kez açığa çıktı mı, geri dönüşü yoktur."
       ],
       "data points": [
         "veri noktası"
@@ -8316,7 +8325,7 @@
         "Yetenek ara"
       ],
       "Search task runs...": [
-        "Görev yürütmelerini arayın..."
+        "Görev çalıştırmalarında ara..."
       ],
       "Search your skills": [
         "Yeteneklerinizi arayın"
@@ -11069,7 +11078,7 @@
         "Kök klasör paylaşılamaz"
       ],
       "Cannot verify the author of this file": [
-        "Bu dosyanın yazarı doğrulanamadı"
+        "Bu dosyanın sahibi doğrulanamadı"
       ],
       "Cannot verify who uploaded this file": [
         "Bu dosyayı yükleyen kişi doğrulanamadı"
@@ -11316,7 +11325,7 @@
         "Ödeme işlemi iptal edildi"
       ],
       "Payment process consumed": [
-        "Ödeme işlemi kullanıldı."
+        "Harcanan ödeme işlemi"
       ],
       "Payment process failed": [
         "Ödeme işlemi tamamlanamadı"
@@ -11329,9 +11338,6 @@
       ],
       "Photo not found": [
         "Fotoğraf bulunamadı"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Lütfen ABN numaranızın sınır ötesi KDV için kayıtlı olup olmadığını kontrol edin."
       ],
       "Please complete the billing details": [
         "Lütfen fatura bilgilerini tamamlayın"
@@ -11403,10 +11409,10 @@
         "Bazı ögeler yüklenemedi"
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Something went wrong, please try again later": [
-        "Bir sorun oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun oluştu. Lütfen yeniden deneyin."
@@ -11431,6 +11437,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Yüklenen dosya özgün dosya ile eşleşmiyor. Lütfen yeniden deneyin."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Bu ABN numarası GST için kayıtlı değil. İlerlemek için bu alanı boş bırakın."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Bu alan için izin verilen en fazla ${ maximumLength } karakter uzunluğu aşıldı."
@@ -11463,7 +11472,7 @@
         "Bu öge paylaşılmıyor"
       ],
       "Too many server errors, please try again later": [
-        "Çok fazla sunucu hatası oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Çok fazla sunucu sorunu çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Too many server requests, please try again later": [
         "Çok fazla sayıda sunucu isteği yapıldı. Lütfen bir süre sonra yeniden deneyin"
@@ -11490,10 +11499,10 @@
         "Küçük harf, rakam ve tire karakterlerini kullanın."
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "VAT number must start with ${ prefixes }": [
         "KDV numarası ${ prefixes } ile başlamalıdır."
@@ -11721,7 +11730,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -11762,8 +11771,8 @@
         "${ PROTON_SENTINEL_NAME } şüpheli etkinlikleri özel olarak izleyerek hesabınızı korur."
       ],
       "${ selectedCount } selected": [
-        "${ selectedCount } öge seçildi",
-        "${ selectedCount } öge seçildi"
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ storage } storage": [
         "${ storage } depolama alanı"
@@ -11794,10 +11803,10 @@
         "Her kullanıcı için 1 kasa"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iade garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ve kişi ile ilişkili olan bir hesaptır"
@@ -12005,7 +12014,7 @@
         "İptal ederseniz, ${ planTitle } aboneliğinizin geçerlilik süresi ${ expiryDate } tarihinde dolduğunda yenilenmeyecek."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -12406,7 +12415,7 @@
         "${ MAX_CALENDARS_FREE } tane takvim tutabilirsiniz. Aboneliğinizi iptal etmeden önce lütfen paylaşılan takvim bağlantılarını ve takvimlerinizi paylaştığınız tüm ${ BRAND_NAME } kullanıcılarını kaldırın."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
@@ -12597,7 +12606,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Colors": [
         "Renkler"
@@ -13334,7 +13343,7 @@
         "açmak/kapatmak için"
       ],
       "Token delays": [
-        "Kod (belirteç) gecikmeleri"
+        "Birim gecikmeleri"
       ],
       "Tokens/sec": [
         "Belirteç/sn"
@@ -13493,7 +13502,7 @@
         "Görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Larger context window": [
         "Daha geniş bağlam penceresi"
@@ -15848,7 +15857,7 @@
         "Klasör"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Gift": [
         "Hediye"
@@ -16106,8 +16115,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -16137,7 +16146,7 @@
         "10 yıl"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME }'e ait IP adreslerini kullanır. Hızlı bağlan, kullanılabilir olduğu yerlerde bu sunucuları otomatik olarak seçer."
+        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: Her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME } IP adreslerini kullanır. Hızlı bağlan, kullanılabildiği yerlerde bu sunucuları otomatik olarak seçer."
       ],
       "Calendars": [
         "Takvimler"
@@ -16152,7 +16161,7 @@
         "Hide-my-email takma adları"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini mümkün kılan topluluk desteği verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
+        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini geliştiren topluluğa destek verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Ek ücret ödemeden yararlanabileceğiniz yeni ${ BRAND_NAME } hizmetleri"
