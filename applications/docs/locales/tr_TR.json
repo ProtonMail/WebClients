@@ -63,7 +63,7 @@
         "Paylaşılacak kişi veya grupları ekleyin"
       ],
       "Ask me next time": [
-        "Gelecek sefer sor"
+        "Gelecek sefer yeniden sor"
       ],
       "Attach screenshot(s)": [
         "Ekran görüntüsü ekle"
@@ -225,7 +225,7 @@
         "Oturum açma ayrıntılarını düzenle"
       ],
       "enable desktop notifications": [
-        "masaüstü bildirimlerini açmak"
+        "masaüstü bildirimlerini etkinleştir"
       ],
       "Encrypted": [
         "Şifrelenmiş"
@@ -276,7 +276,7 @@
         "Geri dön"
       ],
       "Go to ${ DOCS_SHORT_APP_NAME } home": [
-        "${ DOCS_SHORT_APP_NAME } ana sayfasına git"
+        "${ DOCS_SHORT_APP_NAME } girişine git"
       ],
       "Go to ${ planOrAppName }": [
         "${ planOrAppName } sayfasına git"
@@ -351,7 +351,7 @@
         "Diğer faydalar"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -372,7 +372,7 @@
         "Klasöre taşı"
       ],
       "Move to trash": [
-        "Çöp kutusuna taşı"
+        "Çöpe at"
       ],
       "New": [
         "Yeni"
@@ -417,13 +417,13 @@
         "Gezinmeyi aç"
       ],
       "OpenDocument Text (.odt)": [
-        "OpenDocument metni (.odt)"
+        "OpenDocument yazısı (.odt)"
       ],
       "PDF (.pdf)": [
         "PDF (.pdf)"
       ],
       "Plain Text (.txt)": [
-        "Düz metin (.txt)"
+        "Düz yazı (.txt)"
       ],
       "Preview logs": [
         "Günlükleri ön izle"
@@ -447,7 +447,7 @@
         "Yenile"
       ],
       "Reload spreadsheet": [
-        "Hesap tablosunu yeniden yükle"
+        "Elektronik tabloyu yeniden yükle"
       ],
       "Remove": [
         "Kaldır"
@@ -477,7 +477,7 @@
         "Sorun bildir"
       ],
       "Report issue": [
-        "Sorun bildir"
+        "Sorun bildireceğim"
       ],
       "Request a call": [
         "Arama isteği gönder"
@@ -534,7 +534,7 @@
         "Son kullanılan belgelerde ara"
       ],
       "Search recent spreadsheets": [
-        "Son hesap tablolarını ara"
+        "Son elektronik tabloları ara"
       ],
       "Search recents": [
         "Son kullanılanlarda ara"
@@ -600,7 +600,7 @@
         "Tüm hesapların oturumunu kapat"
       ],
       "Sign up": [
-        "Hesap aç"
+        "Hesap açın"
       ],
       "Skip": [
         "Atla"
@@ -654,7 +654,7 @@
         "Başka bir yöntem dene"
       ],
       "Try Workspace": [
-        "Workspace'i dene"
+        "Workspace tarifesini deneyin"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini açın"
@@ -2339,19 +2339,19 @@
         "Bir hata oluştu."
       ],
       "An error occurred while attempting to convert the document. Please try again.": [
-        "Belge dönüştürülürken bir hata oluştu. Lütfen yeniden deneyin."
+        "Belge dönüştürülürken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "An error occurred while attempting to duplicate the document. Please try again.": [
-        "Belge kopyalanırken bir hata oluştu. Lütfen yeniden deneyin."
+        "Belge kopyalanırken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "An error occurred while attempting to restore the document. Please try again.": [
-        "Belge geri yüklenirken bir hata oluştu. Lütfen yeniden deneyin."
+        "Belge geri yüklenirken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "An error occurred while attempting to trash the document. Please try again.": [
-        "Belge çöp kutusuna taşınırken bir hata oluştu. Lütfen yeniden deneyin."
+        "Belge çöpe atılırken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "An error occurred while creating a new document. Please try again.": [
-        "Belge oluşturulurken bir hata oluştu. Lütfen yeniden deneyin."
+        "Belge oluşturulurken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Bu belge paylaşımlı bir klasörde bulunduğundan yalnızca klasör sahibi onu geri yükleyebilir."
@@ -2375,7 +2375,7 @@
         "Kök klasör paylaşılamaz"
       ],
       "Cannot verify the author of this file": [
-        "Bu dosyanın yazarı doğrulanamadı"
+        "Bu dosyanın sahibi doğrulanamadı"
       ],
       "Cannot verify who uploaded this file": [
         "Bu dosyayı yükleyen kişi doğrulanamadı"
@@ -2519,7 +2519,7 @@
         "Davet yeniden gönderilemedi"
       ],
       "Failed to trash document": [
-        "Belge Çöp kutusuna taşınamadı"
+        "Belge çöpe atılamadı"
       ],
       "Failed to unshare node": [
         "Ögenin paylaşımı kaldırılamadı"
@@ -2701,16 +2701,16 @@
         "Belgenin bir bölümü okunamadığından değişiklikleriniz kaydedilemiyor."
       ],
       "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
-        "Son değişikliklerinizin bir kısmı kaydedilemedi, bu yüzden düzenleme devre dışı bırakıldı. İhtiyacınız olan çalışmaları kopyalayın, ardından sayfayı yeniden yükleyin."
+        "Son değişikliklerinizin bir bölümü kaydedilemedi, bu yüzden düzenleme kapatıldı.Gerek duyduğunuz çalışmaları kopyalayın, ardından sayfayı yeniden yükleyin."
       ],
       "Some trashed documents could not be loaded": [
         "Çöpe atılmış bazı belgeler yüklenemedi"
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Something went wrong, please try again later": [
-        "Bir sorun oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun oluştu. Lütfen yeniden deneyin."
@@ -2734,13 +2734,13 @@
         "Yorum konusu yeniden açılmadı."
       ],
       "The comment thread wasn't reopened: it was deleted.": [
-        "Yorum konusu yeniden açılmadı: silinmiş."
+        "Yorum konusu yeniden açılmadı: Silinmiş."
       ],
       "The comment thread wasn't resolved.": [
         "Yorum konusu çözümlenmedi."
       ],
       "The comment thread wasn't resolved: it was deleted.": [
-        "Yorum konusu çözümlenmedi: silinmiş."
+        "Yorum konusu çözümlenmedi: Silinmiş."
       ],
       "The comment wasn't deleted.": [
         "Yorum silinmedi."
@@ -2761,25 +2761,25 @@
         "Öneri kabul edilmedi."
       ],
       "The suggestion wasn't accepted: its thread was deleted.": [
-        "Öneri kabul edilmedi: ilgili konu silindi."
+        "Öneri kabul edilmedi: İlgili konu silindi."
       ],
       "The suggestion wasn't rejected.": [
         "Öneri reddedilmedi."
       ],
       "The suggestion wasn't rejected: its thread was deleted.": [
-        "Öneri reddedilmedi: ilgili konu silindi."
+        "Öneri reddedilmedi: İlgili konu silindi."
       ],
       "The suggestion wasn't restored.": [
         "Öneri geri yüklenmedi."
       ],
       "The suggestion wasn't restored: its thread was deleted.": [
-        "Öneri geri yüklenmedi: ilgili konu silindi."
+        "Öneri geri yüklenmedi: İlgili konu silindi."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Yüklenen dosya özgün dosya ile eşleşmiyor. Lütfen yeniden deneyin."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
-        "Belge güncellemeleri işlenirken bir hata oluştu. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
+        "Belge güncellemeleri işlenirken bir sorun çıktı. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
       ],
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Bu belge kopyalanamayacak kadar büyük. Çalışmanızın bir kopyasını tutmak için indirin."
@@ -2821,7 +2821,7 @@
         "Bu sürüm yüklenemedi. Geçmişi kapatıp yeniden deneyin."
       ],
       "Too many server errors, please try again later": [
-        "Çok fazla sunucu hatası oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Çok fazla sunucu sorunu çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Too many server requests, please try again later": [
         "Çok fazla sayıda sunucu isteği yapıldı. Lütfen bir süre sonra yeniden deneyin"
@@ -2854,10 +2854,10 @@
         "Küçük harf, rakam ve tire karakterlerini kullanın."
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "Validation error": [
         "Doğrulama hatası"
@@ -2875,10 +2875,10 @@
         "Belgenizi eşitlemekte sorun yaşıyoruz. Lütfen sayfayı yenileyin."
       ],
       "We couldn't check whether you can take it out of trash.": [
-        "Çöp kutusundan çıkarılıp çıkarılamayacağı kontrol edilemedi."
+        "Çöp kutusundan çıkarılıp çıkarılamayacağı denetlenemedi."
       ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
-        "Bu dosya ${ SHEETS_APP_NAME } uygulamasına içe aktarılamadı. İçeriği kopyalayıp yeni bir ${ SHEETS_APP_NAME } uygulamasına yapıştırmayı deneyebilirsiniz."
+        "Bu dosya ${ SHEETS_APP_NAME } uygulaması içine aktarılamadı. İçeriği kopyalayıp yeni bir ${ SHEETS_APP_NAME } uygulamasına yapıştırmayı deneyebilirsiniz."
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
@@ -2917,16 +2917,16 @@
         "Yoruma yaptığınız düzenleme kaydedilmedi."
       ],
       "Your edit wasn't saved: the comment or its thread was deleted.": [
-        "Düzenlemeniz kaydedilmedi: yorum ya da ilgili konu silindi."
+        "Düzenlemeniz kaydedilmedi: Yorum ya da ilgili konu silindi."
       ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
-        "Son değişikliğiniz kaydedilemeyecek kadar büyük. Bu yüzden düzenleme devre dışı bırakıldı. Gerek duyduğunuz çalışmayı kopyalayın, ardından yeniden yükleyin."
+        "Son değişikliğiniz kaydedilemeyecek kadar büyük. Bu yüzden düzenleme kapatıldı. Gerek duyduğunuz çalışmayı kopyalayın, ardından yeniden yükleyin."
       ],
       "Your reply wasn't saved.": [
         "Yanıtınız kaydedilmedi."
       ],
       "Your reply wasn't saved: the comment thread was deleted.": [
-        "Yanıtınız kaydedilmedi: yorum konusu silinmiş."
+        "Yanıtınız kaydedilmedi: Yorum konusu silinmiş."
       ],
       "Your suggestion wasn't saved, so no one can accept or reject it.": [
         "Öneriniz kaydedilmedi, bu yüzden kimse onu kabul edemez veya reddedemez."
@@ -3143,7 +3143,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -3151,7 +3151,7 @@
     },
     "Info": {
       "\"${ documentTitle }\" has been moved to the trash. It will stay there until you restore it or delete it permanently.": [
-        "\"${ documentTitle }\" çöp kutusuna taşındı. Siz geri yükleyene ya da kalıcı olarak silene kadar orada kalacak."
+        "\"${ documentTitle }\" çöpe atıldı. Siz geri yükleyene ya da kalıcı olarak silene kadar orada kalacak."
       ],
       "\"${ documentTitle }\" is in trash and will stay there until you delete it permanently.": [
         "\"${ documentTitle }\" çöp kutusunda ve siz kalıcı olarak silene kadar orada kalacak."
@@ -3166,8 +3166,8 @@
         "${ BRAND_NAME } şifreleme teknolojisi kimsenin parolanıza erişememesini sağlar. Biz bile erişemeyiz."
       ],
       "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
-        "${ count } yorum veya öneri kopyalanamadı ve kopyaya dahil edilmedi.",
-        "${ count } yorum veya öneri kopyalanamadı ve kopyaya dahil edilmedi."
+        "${ count } yorum veya öneri kopyalanamadı ve kopyaya katılmadı.",
+        "${ count } yorum veya öneri kopyalanamadı ve kopyaya katılmadı."
       ],
       "${ daysRemaining } day": [
         "${ daysRemaining } gün",
@@ -3200,8 +3200,8 @@
         "${ BRAND_NAME } hesabınıza ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
       ],
       "${ selectedCount } selected": [
-        "${ selectedCount } öge seçildi",
-        "${ selectedCount } öge seçildi"
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
         "${ subdomain } sizin. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
@@ -3244,7 +3244,7 @@
         "${ DOCS_APP_NAME } için yeni bir sürüm yayınlandı. Belgeyi açmak için sayfayı yenileyin."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin gizli kalmasını sağlar."
@@ -3316,7 +3316,7 @@
         "Düzenleyebilir ve erişimi yönetebilir"
       ],
       "Can view and edit": [
-        "Görüntüleyebilir ve düzenleyebilir."
+        "Görüntüleyebilir ve düzenleyebilir"
       ],
       "Can view only": [
         "Yalnızca görüntüleyebilir"
@@ -3343,7 +3343,7 @@
         "Bu klasöre dosya yükleyip yükleyemeyeceğiniz denetleniyor"
       ],
       "Checking invitations…": [
-        "Davetler kontrol ediliyor…"
+        "Davetler denetleniyor…"
       ],
       "Choose a plan that works best for you.": [
         "Size en uygun tarifeyi seçin."
@@ -3386,7 +3386,7 @@
         "${ memberCount } üye için güvenli bir bulut oluşturun"
       ],
       "Create end-to-end encrypted documents and spreadsheets.": [
-        "Uçtan uca şifrelenmiş belgeler ve hesap tabloları oluşturun."
+        "Uçtan uca şifrelenmiş belgeler ve elektronik tablolar oluşturun."
       ],
       "Create the copy you asked for.": [
         "İstediğiniz kopyayı oluşturun."
@@ -3413,7 +3413,7 @@
         "Belgenizin şifresi çözülüyor"
       ],
       "Display word count": [
-        "Sözcük sayısını göster"
+        "Sözcük sayısı görüntülensin"
       ],
       "Do you remember your password?": [
         "Parolanızı anımsıyor musunuz?"
@@ -3422,7 +3422,7 @@
         "Belge çöp kutusunda"
       ],
       "Document moved to trash": [
-        "Belge çöp kutusuna taşındı"
+        "Belge çöpe atıldı"
       ],
       "Document owner has the password": [
         "Parola belge sahibinde"
@@ -3476,16 +3476,16 @@
         "Kendi parolanızı yazın (güvenilir kişi olarak)."
       ],
       "Error converting document: ${ errorMessage }": [
-        "Belge dönüştürülürken hata oluştu: ${ errorMessage }"
+        "Belge dönüştürülürken sorun çıktı: ${ errorMessage }"
       ],
       "Error loading document: ${ errorDetail }": [
-        "Belge yüklenirken hata oluştu: ${ errorDetail }"
+        "Belge yüklenirken sorun çıktı: ${ errorDetail }"
       ],
       "Error syncing": [
-        "Eşitleme hatası"
+        "Eşitleme sorunu"
       ],
       "Error Syncing": [
-        "Eşitleme hatası"
+        "Eşitleme sorunu"
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Yaptığınız değişiklikler otomatik ve güvenli olarak Drive üzerine kaydedilir."
@@ -3503,7 +3503,7 @@
         "${ planOrAppName } tarifesindeki her şeye ek olarak:"
       ],
       "Failing signatures will be re-signed by you": [
-        "Doğrulanamayan imzaları yeniden siz imzalayacaksınız."
+        "Doğrulanamayan imzalar sizin tarafınızdan yeniden imzalanacak."
       ],
       "Files still uploading will be cancelled.": [
         "Yüklenmesi süren dosyalar iptal edilecek."
@@ -3518,7 +3518,7 @@
         "Coğrafi engelleme"
       ],
       "Get a professional @your-company.com email, 1 TB of secure storage per user, longer video calls, and more with ${ BRAND_NAME } Workspace.": [
-        "${ BRAND_NAME } Workspace ile profesyonel bir @kurulusunuz.com e-posta adresini, kullanıcı başına 1 TB güvenli depolama alanını, daha uzun görüntülü görüşmeleri ve daha fazlasını edinin."
+        "${ BRAND_NAME } Workspace ile profesyonel bir @kurulusunuz.com e-posta adresini, kullanıcı başına 1 TB güvenli depolama alanını, daha uzun görüntülü görüşmeleri ve diğer şeyleri edinin."
       ],
       "Get email updates for comments and suggestions added to your documents.": [
         "Belgelerinize eklenen yorumlar ve öneriler için e-posta bildirimleri alın."
@@ -3530,7 +3530,7 @@
         "Hükümetler ve İSS'ler çevrim içi etkinliğinizi izleyebilir. Gerçek IP adresiniz gizlenip etkinliğiniz şifrelendiğinde gezinmeniz gizli hâle gelir."
       ],
       "Help us improve this experience by reporting the issue. If you’re comfortable sharing spreadsheet content, attach the debug information below to your report.": [
-        "Sorunu bildirerek bu deneyimi iyileştirmemize yardımcı olun. Hesap tablosu içeriğini paylaşmakta bir sakınca görmüyorsanız, aşağıdaki hata ayıklama bilgilerini bildiriminize ekleyin."
+        "Sorunu bildirerek bu deneyimi iyileştirmemize yardımcı olun. Elektronik tablo içeriğini paylaşmakta bir sakınca görmüyorsanız, aşağıdaki hata ayıklama bilgilerini bildiriminize ekleyin."
       ],
       "Help us improve this experience by reporting the issue. Please attach the debug information below to your report.": [
         "Sorunu bildirerek bu deneyimi iyileştirmemize yardımcı olun. Lütfen bildiriminize aşağıdaki hata ayıklama bilgilerini ekleyin."
@@ -3551,7 +3551,7 @@
         "Fikrinizi değiştirirseniz, istediğiniz zaman yeniden abone olabilirsiniz. Ayrılmanıza üzüldük!"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -3563,7 +3563,7 @@
         "Önemli not"
       ],
       "Importing ODS files is currently in beta": [
-        "ODS dosyalarını içe aktarma şu anda Beta aşamasında"
+        "ODS dosyalarının içe aktarılması şu anda Beta aşamasında"
       ],
       "In restrictive countries": [
         "Kısıtlama uygulayan ülkelerde"
@@ -3632,7 +3632,7 @@
         "Çevrim dışı görünüyorsunuz. Belge çevrim dışı olarak düzenlenemez. Lütfen aygıtınızın bağlantısını denetleyin."
       ],
       "Looks like you're offline. You can keep editing: your changes are saved once you are back online.": [
-        "Çevrim dışı görünüyorsunuz. Düzenlemeyi sürdürebilirsiniz: değişiklikleriniz yeniden çevrim içi olduğunuzda kaydedilecek."
+        "Çevrim dışı görünüyorsunuz. Düzenlemeyi sürdürebilirsiniz: Değişiklikleriniz yeniden çevrim içi olduğunuzda kaydedilecek."
       ],
       "Low Priority": [
         "Düşük öncelik"
@@ -3672,7 +3672,7 @@
         "Burada başka bir klasör yok"
       ],
       "No recent documents match your search.": [
-        "Aramanıza uygun son kullanılan bir belge yok."
+        "Aramanıza uygun bir son kullanılan belge yok."
       ],
       "No results found": [
         "Herhangi bir sonuç bulunamadı"
@@ -3696,7 +3696,7 @@
         "Herkese açık Wi-Fi ağlarında"
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
-        "Ne yazık ki bu hesap tablosundaki son düzenlemeleriniz kaydedilemedi. Bu nedenle çalışmalarınızı kaybetmemeniz için düzenleme özelliği duraklatıldı."
+        "Ne yazık ki bu elektronik tablodaki son düzenlemeleriniz kaydedilemedi. Bu nedenle çalışmalarınızı kaybetmemeniz için düzenleme duraklatıldı."
       ],
       "Open a folder first": [
         "Önce bir klasör açın"
@@ -3708,7 +3708,7 @@
         "İçine dosya yüklenecek bir klasörü açın."
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
-        "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her biri kimliği doğrulanamayan asıl yazarını gösterir."
+        "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her biri kimliği doğrulanamayan asıl yazarını görüntüler."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Önerilen işlemler ve yararlı bağlantılar için rehberi açın."
@@ -3768,7 +3768,7 @@
         "Son kullanılan belgeler"
       ],
       "Recent spreadsheets": [
-        "Son kullanılan hesap tabloları"
+        "Son kullanılan elektronik tablolar"
       ],
       "Recents": [
         "Son kullanılanlar"
@@ -3795,7 +3795,7 @@
         "Eski sürümleri silmek bu belgeyi düzenlemeye uygun boyuta indirmez. Çalışmanızı korumak için bir kopyasını indirin."
       ],
       "Restored version to": [
-        "Sürüm geri yüklendi:"
+        "Şu sürüm geri yüklendi"
       ],
       "Save Document as PDF": [
         "Belgeyi PDF olarak kaydet"
@@ -3816,7 +3816,7 @@
         "Hedef klasörü seçin"
       ],
       "Select a folder to move to.": [
-        "Taşımak için bir klasör seçin."
+        "Taşınacak bir klasör seçin."
       ],
       "Select up to ${ maxItems } file": [
         "${ maxItems } dosyaya kadar seçin",
@@ -3868,10 +3868,10 @@
         "Bazı siteler ve yayın akışı hizmetleri, içeriklerini bölgelere göre engeller. Bir VPN, bu kısıtlamaları aşmanızı ve internete özgürce erişmenizi sağlar."
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Spreadsheets": [
-        "Hesap tabloları"
+        "Elektronik tablolar"
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Aşağıdaki VPN ayarlarını etkinleştirerek kolayca bağlı kalın:"
@@ -3905,7 +3905,7 @@
         "Son değişiklikler eşitleniyor…"
       ],
       "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
-        "Belgedeki düzenlemelerin sahibi doğrulanamadı. Bu belgeyi doğrulanmış olarak işaretlemek ister misiniz? Daha sonra karar vermek için Yok say'ı seçebilirsiniz."
+        "Belgedeki düzenlemelerin sahibi doğrulanamadı. Bu belgeyi doğrulanmış olarak işaretlemek ister misiniz? Daha sonra karar vermek için Yok say olarak seçebilirsiniz."
       ],
       "The Beginning": [
         "Başlangıç"
@@ -3920,7 +3920,7 @@
         "Belge yüklenemedi."
       ],
       "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
-        "Belgeye geçici olarak erişilemediğinden düzenlenemiyor. Lütfen birkaç dakika sonra yeniden deneyin."
+        "Belge geçici olarak erişilemediğinden düzenlenemiyor. Lütfen birkaç dakika sonra yeniden deneyin."
       ],
       "The download count includes both actual downloads and instances when files are previewed.": [
         "İndirme sayısı hem gerçek indirmeleri hem de dosyaların ön izlendiği durumları içerir."
@@ -3932,7 +3932,7 @@
         "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "Açığa çıkan bilgiler bir üçüncü taraf hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The file could not be loaded.": [
         "Dosya yüklenemedi."
@@ -3941,7 +3941,7 @@
         "Yazdığınız adres Slack üzerinden yanlış kopyalanmış gibi görünüyor. Slack üzerinden uzun bağlantıları kopyalarken, bağlantıya sağ tıklayın, ardından budanmış adres metnini doğrudan kopyalamak yerine \"Bağlantıyı kopyala\" seçeneğini kullanın."
       ],
       "There are no documents in the trash.": [
-        "Çöp kutusunda belge yok."
+        "Çöp kutusunda herhangi bir belge yok."
       ],
       "This action will delete the link and revoke access for all users.": [
         "Bu işlem bağlantıyı silecek ve tüm kullanıcılar için erişimi geçersiz kılacak."
@@ -3965,7 +3965,7 @@
         "Bu belgede çok sayıda işlem yapılmış. Bazı özellikler geçici olarak kullanılamayabilir."
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
-        "Bu belgede çok sayıda etkin ortak çalışan var. Gerçek zamanlı düzenleme geçici olarak kullanılamıyor. En son güncellemeleri görüntülemek için yenileyin."
+        "Bu belgede çok sayıda etkin ortak çalışan var. Gerçek zamanlı düzenleme geçici olarak kullanılamıyor. Son güncellemeleri görüntülemek için yenileyin."
       ],
       "This document has no older revisions to remove.": [
         "Bu belgede kaldırılabilecek bir eski sürüm yok."
@@ -3977,7 +3977,7 @@
         "Bu belge var olmayabilir veya yüklerken sorun çıktı. Lütfen sayfayı yeniden yükleyip yeniden deneyin."
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
-        "Bu belge var olmayabilir veya onu görüntüleme izniniz olmayabilir. Sorunun sürüp sürmediğini görmek için sayfayı yeniden yüklemeyi ya da erişim için belge sahibiyle görüşmeyi deneyebilirsiniz."
+        "Bu belge var olmayabilir veya onu görüntüleme izniniz olmayabilir. Sorunun sürüp sürmediğini görmek için sayfayı yeniden yüklemeyi ya da erişme izni vermesi için belge sahibi ile görüşmeyi deneyebilirsiniz."
       ],
       "This folder is empty": [
         "Bu klasör boş"
@@ -4016,7 +4016,7 @@
         "Hesabınızın güvenliğini korumaya yardımcı olmak için ilerlemeden önce gerçekten siz olduğunuzu doğrulayın."
       ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
-        "Sorunu gidermeye yardımcı olmak için hata ayıklama bilgileri Drive alanınıza yüklenecek ve ${ BRAND_NAME } destek ekibiyle güvenli bir şekilde paylaşılacak. Bu bilgiler dosya içeriğini içerebilir. İstediğiniz zaman paylaşmayı durdurabilirsiniz. İnceleme tamamlandığında paylaşılan veriler silinir."
+        "Sorunu gidermeye yardımcı olmak için hata ayıklama bilgileri Drive alanınıza yüklenecek ve ${ BRAND_NAME } destek ekibi ile güvenli bir şekilde paylaşılacak. Bu bilgiler dosya içeriğini içerebilir. İstediğiniz zaman paylaşmayı durdurabilirsiniz. İnceleme tamamlandığında paylaşılan veriler silinir."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Parolanızı unutmamanız için belirli aralıklarla parolanızı yazmanızı isteyeceğiz. Zamanla bunu daha az isteyeceğiz."
@@ -4107,13 +4107,13 @@
         "Yazdıklarınız:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
-        "Pencere açıldığında, \"Hedef\" seçeneğini \"PDF olarak kaydet\" olarak değiştirin ve Kaydet'e basın."
+        "Pencere açıldığında, \"Hedef\" seçeneğini \"PDF olarak kaydet\" olarak değiştirin ve Kaydet üzerine basın."
       ],
       "When the dialog opens, change the \"Destination\" to \"Save to PDF\", then press Save.": [
-        "Pencere açıldığında, \"Hedef\" seçeneğini \"PDF olarak kaydet\" olarak değiştirin ve Kaydet'e basın."
+        "Pencere açıldığında, \"Hedef\" seçeneğini \"PDF olarak kaydet\" olarak değiştirin ve Kaydet üzerine basın."
       ],
       "When the dialog opens, select \"PDF\" in the lower-left corner, then press Save.": [
-        "Pencere açıldığında, sol alt köşeden \"PDF\" seçeneğini seçin ve Kaydet'e basın."
+        "Pencere açıldığında, sol alt köşeden \"PDF\" seçin ve Kaydet üzerine basın."
       ],
       "When working remotely": [
         "Uzaktan çalışırken"
@@ -4152,7 +4152,7 @@
         "Şu anda ${ username } olarak oturum açmışsınız."
       ],
       "You are currently viewing this document in view-only mode. Reach out to the owner to request access to edit and comment.": [
-        "Şu anda bu belgeyi yalnızca görüntüleme kipinde görüntülüyorsunuz. Düzenlemek ve yorum yapmak için erişim istemek üzere belge sahibine ulaşın."
+        "Şu anda bu belgeyi yalnızca görüntüleme kipinde görüntülüyorsunuz. Düzenleme ve yorum yapma izni istemek için belge sahibi ile görüşün."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } tarifesinin depolama alanından fazlasını kullanıyorsunuz. Tarifeyi düşürebilmek için lütfen verileri silin ya da kaldırın."
@@ -4161,7 +4161,7 @@
         "Daha sonra Ayarlar bölümünden etki alanı veya alt etki alanı ekleyebilirsiniz."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can't upload into this folder": [
         "Bu klasöre dosya yükleyemezsiniz."
@@ -4213,7 +4213,7 @@
         "${ plan } aboneliğiniz ${ PASS_SHORT_APP_NAME } Lifetime aboneliğiyle değiştirilecek. Aboneliğinizin kalan tutarı hesabınıza eklenecek. ${ PASS_SHORT_APP_NAME } Lifetime fırsatının yenileme fiyatı yoktur, ${ PASS_SHORT_APP_NAME } hizmetine ömür boyu erişim için tek seferlik ödeme yapılır."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Erişiminiz yakında kısıtlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
+        "Erişme izniniz yakında sınırlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -4228,7 +4228,7 @@
         "Değişiklikleriniz eşitlenemedi. Drive değişikliklerinizi otomatik olarak kaydetmeyi deneyecek. Lütfen bu sayfayı kapatmayın."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
-        "Mevcut belgeniz bu sürümle değiştirilecek. Yorumlar ve öneriler belgeden kaldırılacak ancak yorum geçmişinde erişilebilir kalacak."
+        "Geçerli belgeniz bu sürümle değiştirilecek. Yorumlar ve öneriler belgeden kaldırılacak ancak yorum geçmişinde erişilebilir kalacak."
       ],
       "Your email address and password were leaked:": [
         "E-posta adresiniz ve parolanız sızdırılmış:"
@@ -4372,7 +4372,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Command line interface (CLI)": [
         "Komut satırı arayüzü (CLI)"
@@ -4450,7 +4450,7 @@
         "Uygulama günlükleri hata bildirimine eklensin"
       ],
       "Include debug information": [
-        "Hata ayıklama bilgilerini dahil et"
+        "Hata ayıklama bilgileri eklensin"
       ],
       "Include document name in notification": [
         "Bildirime belge adı eklensin"
@@ -4564,7 +4564,7 @@
         "Geri bildirimi atla"
       ],
       "Spreadsheet": [
-        "Hesap tablosu"
+        "Elektronik tablo"
       ],
       "Stop sharing": [
         "Paylaşmayı durdur"
@@ -4792,7 +4792,7 @@
         "Genişletilmiş görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -5823,16 +5823,16 @@
         "\"${ newName }\" yeniden adlandırıldı"
       ],
       "${ count } item could not be moved to trash": [
-        "${ count } öge çöp kutusuna taşınamadı",
-        "${ count } öge çöp kutusuna taşınamadı"
+        "${ count } öge çöpe atılamadı",
+        "${ count } öge çöpe atılamadı"
       ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } öge taşındı",
         "${ numberOfItems } öge taşındı"
       ],
       "${ numberOfItems } item moved to trash": [
-        "${ numberOfItems } öge çöp kutusuna taşındı",
-        "${ numberOfItems } öge çöp kutusuna taşındı"
+        "${ numberOfItems } öge çöpe atıldı",
+        "${ numberOfItems } öge çöpe atıldı"
       ],
       "${ numberOfItems } item restored from trash": [
         "${ numberOfItems } öge çöp kutusundan geri yüklendi",
@@ -5851,13 +5851,13 @@
         "Erişim güncellendi"
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
-        "Bu belge paylaşımlı bir klasörde bulunduğundan yalnızca klasör sahibi onu geri yükleyebilir."
+        "Bu belge paylaşılan bir klasörde bulunduğundan yalnızca klasör sahibi onu geri yükleyebilir"
       ],
       "Document deleted permanently": [
         "Belge kalıcı olarak silindi"
       ],
       "Document moved to trash": [
-        "Belge Çöp kutusuna taşındı"
+        "Belge çöpe atıldı"
       ],
       "Document restored from trash": [
         "Belge Çöp kutusundan geri yüklendi"
@@ -5884,13 +5884,13 @@
         "Belge geri yüklenemedi"
       ],
       "Failed to save for later": [
-        "Daha sonra için kaydedilemedi"
+        "Daha sonrası için kaydedilemedi"
       ],
       "Failed to submit report": [
         "Bildirim gönderilemedi"
       ],
       "Failed to trash document": [
-        "Belge Çöp kutusuna taşınamadı"
+        "Belge çöpe atılamadı"
       ],
       "Invitation's email was sent again": [
         "Davet e-postası yeniden gönderildi"
@@ -6155,7 +6155,7 @@
         "Tarifeyi düşürmeyi onayla"
       ],
       "Keep ${ passBusinessPlanTitle }": [
-        "${ passBusinessPlanTitle } tarifesini koru"
+        "${ passBusinessPlanTitle } tarifesinde kal"
       ]
     },
     "pass_signup_2024: Info": {
@@ -6774,7 +6774,7 @@
         "Microsoft Excel (.xlsx)"
       ],
       "New spreadsheet": [
-        "Yeni hesap tablosu"
+        "Yeni elektronik tablo"
       ],
       "Open in ${ appName }": [
         "${ appName } ile aç"
@@ -6788,7 +6788,7 @@
     },
     "sheets_2025:Info": {
       "Creating new spreadsheet...": [
-        "Yeni hesap tablosu oluşturuluyor..."
+        "Yeni elektronik tablo oluşturuluyor..."
       ],
       "Detect automatically": [
         "Otomatik olarak algıla"
@@ -6803,13 +6803,13 @@
         "Seçilmiş hücredeki verileri değiştir"
       ],
       "Replace spreadsheet": [
-        "Hesap tablosunu değiştir"
+        "Elektronik tabloyu değiştir"
       ],
       "Select a file to import": [
         "İçe aktarılacak bir dosya seçin"
       ],
       "Your current spreadsheet, including all sheets within it, will be replaced with this version.": [
-        "Geçerli hesap tablonuz, içindeki tüm sayfalar dahil olmak üzere bu sürümle değiştirilecek."
+        "Geçerli elektronik tablonuz, içindeki tüm sayfalar ile bu sürümle değiştirilecek."
       ]
     },
     "sheets_2025:Label": {
@@ -7389,7 +7389,7 @@
         "Captcha"
       ],
       "Change access to viewer?": [
-        "Erişim görüntüleyici olarak değiştirilsin mi?"
+        "Erişme izni görüntüleyici olarak değiştirilsin mi?"
       ],
       "Change password": [
         "Parolayı değiştir"
@@ -7488,10 +7488,10 @@
         "İki adımlı doğrulama ile güvenliği artırın"
       ],
       "Error syncing": [
-        "Eşitleme hatası"
+        "Eşitleme sorunu"
       ],
       "Error Syncing": [
-        "Eşitleme hatası"
+        "Eşitleme sorunu"
       ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
         "${ planTitle } ile **${ referralInfo.uiData.refereeRewardAmount }** kredi kazanın."
@@ -7500,7 +7500,7 @@
         "VPN hizmetinizden fazlasını alın"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Help and feedback": [
         "Yardım ve geri bildirim"
@@ -7567,7 +7567,7 @@
         "Gece teması"
       ],
       "No breaches detected": [
-        "Ele geçirilme algılanmadı"
+        "Herhangi bir veri sızıntısı bulunamadı"
       ],
       "Offline": [
         "Çevrim dışı"
@@ -7612,7 +7612,7 @@
         "Sorun bildir"
       ],
       "Report issue": [
-        "Sorun bildir"
+        "Sorun bildireceğim"
       ],
       "Request new code": [
         "Yeni kod iste"
@@ -7678,7 +7678,7 @@
         "Parola yönetimini kolaylaştırın"
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Sort files/folders": [
         "Dosyaları/klasörleri sırala"
@@ -7711,7 +7711,7 @@
         "Adlandırılmamış belge ${ date }"
       ],
       "Untitled spreadsheet ${ date }": [
-        "Adlandırılmamış hesap tablosu ${ date }"
+        "Adsız elektronik tablo ${ date }"
       ],
       "Upgrade to ${ planName }": [
         "${ planName } tarifesine yükseltin"
@@ -7802,7 +7802,7 @@
         "E-postaya eklendiğinde, ileti ve dosya adı sıfır erişim şifrelemesi ile kaydedilir"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
+        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
       ],
       "Shared with end-to-end encryption": [
         "Uçtan uca şifreleme ile paylaşıldı"
@@ -7811,13 +7811,13 @@
         "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
       ],
       "This link has expired. Please extend expiration date": [
-        "Bu bağlantının geçerlilik süresi dolmuş. Lütfen geçerlilik sonu tarihini uzatın."
+        "Bu bağlantının geçerlilik süresi dolmuş. Lütfen geçerlilik sonu tarihini uzatın"
       ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Şifrelenmiş parolalar, şifreleri çözülmediği sürece açığa çıksalar bile güvende kalırlar."
       ],
       "We have sent them an invite to access the item.": [
-        "Ögeye erişebilmeleri için onlara bir davet gönderdik."
+        "Ögeye erişebilmesi için ona bir davet gönderdik."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
         "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
@@ -7905,8 +7905,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -8027,13 +8027,13 @@
         "Bildirimler uçtan uca şifrelenmez. Lütfen herhangi bir hassas bilgi göndermeyin."
       ],
       "Some of the document could not be read, so editing is disabled.": [
-        "Belgenin bir bölümü okunamadığından düzenleme devre dışı bırakıldı."
+        "Belgenin bir bölümü okunamadığından düzenleme kapatıldı."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Aygıtınızın tarih ve saat ayarları eşitlenmemiş. ${ learnMore }"
       ],
       "This will replace all the data in the spreadsheet": [
-        "Bu işlem hesap tablosundaki tüm verileri değiştirecek"
+        "Bu işlem elektronik tablodaki tüm verileri değiştirecek"
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Ne yazık ki, şu anda çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
