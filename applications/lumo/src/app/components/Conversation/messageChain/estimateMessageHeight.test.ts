@@ -70,6 +70,7 @@ it('includes unloaded reservations in the transcript height', () => {
 it('waits for a streaming reply to finish but still estimates a newly sent prompt', () => {
     const longAnswer = { ...message, content: 'a\n'.repeat(300) };
     expect(isLongTranscript([longAnswer], metrics, true)).toBe(false);
+    expect(isLongTranscript([{ ...longAnswer, status: 'succeeded' }], metrics, true)).toBe(true);
     expect(isLongTranscript([longAnswer], metrics)).toBe(true);
     expect(isLongTranscript([{ ...longAnswer, role: Role.User }], metrics, true)).toBe(true);
 });

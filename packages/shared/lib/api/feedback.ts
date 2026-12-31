@@ -1,4 +1,10 @@
+export type HappinessRating = 1 | 2 | 3 | 4 | 5;
+
 export interface AssistantFeedback {
+    Source?: 'HappinessPrompt';
+    Rating?: HappinessRating;
+    Survey?: string;
+    SurveyArm?: string;
     Category: string;
     Sentiment: 'Positive' | 'Negative' | 'Neutral';
     Environment: 'Local' | 'Remote';
@@ -21,6 +27,10 @@ export interface AssistantFeedback {
 }
 
 export const sendAssistantFeedback = ({
+    Source,
+    Rating,
+    Survey,
+    SurveyArm,
     Category,
     Sentiment,
     Environment,
@@ -44,6 +54,10 @@ export const sendAssistantFeedback = ({
     url: `ai/v1/feedback`,
     method: 'post',
     data: {
+        Source,
+        Rating,
+        Survey,
+        SurveyArm,
         Category,
         Sentiment,
         Environment,

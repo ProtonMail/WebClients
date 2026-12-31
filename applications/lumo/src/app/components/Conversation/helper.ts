@@ -1415,6 +1415,7 @@ export function regenerateMessage({
                     messageMap: conversationMessageMap,
                     preferSibling: ui.updateSibling,
                     sendOptions: {
+                        isRegeneration: true,
                         enableGenerationRecovery: ui.enableGenerationRecovery,
                         signal: a.signal,
                         enableExternalTools: ui.enableExternalTools,

@@ -44,7 +44,7 @@ import {
 import type { LumoDispatch, LumoState } from '../redux/store';
 import { extraThunkArguments } from '../redux/thunk';
 import { attachmentDataCache } from '../services/attachmentDataCache';
-import { recordLastRequest } from '../services/feedback/lastRequestStore';
+import { completeFeedbackRequest, recordLastRequest } from '../services/feedback/lastRequestStore';
 import { createToolFileProcessor } from '../services/files/toolFileProcessing';
 import { persistStoppedAssistant } from '../services/generation/abortGeneration';
 import { USER_STOP_ABORT_REASON, generationRegistry } from '../services/generation/generationRegistry';
@@ -101,6 +101,7 @@ export function sendMessageWithRedux(
     return async (dispatch: LumoDispatch, getState: () => LumoState): Promise<AssistantCallResult> => {
         const {
             config,
+            isRegeneration = false,
             recoveryRecord,
             enableGenerationRecovery = false,
             estimatedPromptTokens,
@@ -207,6 +208,7 @@ export function sendMessageWithRedux(
                     options: {
                         ...assistantOptions,
                         enableToolResultPruning,
+                        isRegeneration,
                         artifactToolMode,
                         retrievalTools,
                         retrievalExecutionState,
@@ -536,6 +538,13 @@ export function sendMessageWithRedux(
                     flushContent();
                     if (messageId && conversationId && spaceId) {
                         const stoppedByUser = assistantOptions.signal?.reason === USER_STOP_ABORT_REASON;
+                        if (status === 'succeeded' || stoppedByUser) {
+                            completeFeedbackRequest(
+                                conversationId,
+                                messageId,
+                                isRegeneration || getState().conversations[conversationId]?.ghost === true
+                            );
+                        }
                         // Always finish the message (even if failed) to preserve any content that was streamed
                         // This includes reasoning tokens, partial message content, or tool calls
                         dispatch(

@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
@@ -17,13 +17,14 @@ import { useModalStateObject } from '@proton/atoms/Modal/useModalState';
 import { TextArea } from '@proton/atoms/TextArea/TextArea';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
+import { useHandler } from '@proton/hooks/useHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { APERTUS_15_MODEL } from '@proton/lumo-api-client/core/chat-completions';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import type { ChatCompletionsRequest } from '@proton/lumo-api-client/core/types';
-import type { AssistantFeedback } from '@proton/shared/lib/api/feedback';
+import type { AssistantFeedback, HappinessRating } from '@proton/shared/lib/api/feedback';
 import { sendAssistantFeedback } from '@proton/shared/lib/api/feedback';
-import { BRAND_NAME } from '@proton/shared/lib/constants';
+import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { stripAttachmentMarkdown } from '../../lib/imageAttachment';
 import { MEMORIES_MARKER, PERSONALIZATION_MARKER, PROJECT_INSTRUCTIONS_MARKER } from '../../llm';
@@ -43,22 +44,42 @@ import {
     markPositiveFeedbackIntroSeen,
 } from '../../util/feedbackIntroStorage';
 import { getFeedbackTools } from '../../util/feedbackTools';
+import { getHappinessSentiment } from '../../util/happinessPrompt';
+import type { HappinessPromptConfig } from '../../util/happinessPrompt';
 import { getLumoFeatureFlagsForChatCompletions } from '../../util/unleashFeatureFlags';
 import { getNativeAppInfo } from '../../util/userAgent';
 import { useNativeComposerVisibilityApi } from '../Composer/hooks/useNativeComposerVisibilityApi';
 import { LumoIcon } from '../LumoIcon/LumoIcon';
+import HappinessPrompt from './HappinessPrompt';
+import type { HappinessPromptSubmissionStatus } from './HappinessPrompt';
+
+import './AssistantFeedbackModal.scss';
 
 type FeedbackIntroType = 'positive' | 'negative';
 
 interface Props {
-    result?: string;
+    happinessPromptEligible?: boolean;
     message: Message;
     disabled: boolean;
     feedbackSubmitted: boolean;
     setFeedbackSubmitted: (value: boolean) => void;
 }
 
-const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedbackSubmitted }: Props) => {
+const AssistantFeedbackModal = ({
+    disabled,
+    message,
+    feedbackSubmitted,
+    setFeedbackSubmitted,
+    happinessPromptEligible,
+}: Props) => {
+    const happinessMode = happinessPromptEligible !== undefined;
+    const pendingHappinessRating = useRef<HappinessRating | undefined>(undefined);
+    const submissionInFlight = useRef(false);
+    const ratingAttempted = useRef(false);
+    const happinessFeedbackForRetry = useRef<AssistantFeedback | undefined>(undefined);
+    const [happinessSubmissionStatus, setHappinessSubmissionStatus] = useState<HappinessPromptSubmissionStatus>();
+    const [generationFlags, setGenerationFlags] = useState<Record<string, string>>();
+    const [surveyMetadata, setSurveyMetadata] = useState<Pick<AssistantFeedback, 'Survey' | 'SurveyArm'>>();
     const api = useApi();
     const store = useLumoStore();
     const { APP_VERSION } = useConfig();
@@ -72,7 +93,7 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
     const [selectedOption, setSelectedOption] = useState<string | undefined>(undefined);
     const [body, setBody] = useState<string | undefined>(undefined);
     const [introType, setIntroType] = useState<FeedbackIntroType | undefined>(undefined);
-    const [includeHistory, setIncludeHistory] = useState<boolean>(true);
+    const [includeHistory, setIncludeHistory] = useState<boolean>(!happinessMode);
 
     // Apertus is only ever served when the user explicitly selects it (never via `auto`).
     const isApertusModel = message.requestedModel?.startsWith(APERTUS_15_MODEL) ?? false;
@@ -89,24 +110,28 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
         | 'AppVersion'
         | 'PromptTokens'
         | 'CompletionTokens'
+        | 'Survey'
+        | 'SurveyArm'
     > => {
         const nativeAppInfo = getNativeAppInfo();
 
         return {
+            ...surveyMetadata,
             ModelID: message.modelID,
             RequestedModel: message.requestedModel,
             HasGeneratedImages: hasGeneratedImages,
             ToolsUsed: getFeedbackTools(message),
-            FeatureFlags:
-                getLastRequestForMessage(message.conversationId, message.id)?.lumo?.feature_flags ??
-                getLumoFeatureFlagsForChatCompletions(),
+            FeatureFlags: happinessMode
+                ? generationFlags
+                : (getLastRequestForMessage(message.conversationId, message.id)?.lumo?.feature_flags ??
+                  getLumoFeatureFlagsForChatCompletions()),
             Platform: isDesktopEnvironment() ? 'desktop' : (nativeAppInfo?.platform ?? 'web'),
             NativeAppVersion: nativeAppInfo?.version,
             AppVersion: APP_VERSION,
             PromptTokens: message.usage?.promptTokens,
             CompletionTokens: message.usage?.completionTokens,
         };
-    }, [APP_VERSION, hasGeneratedImages, message]);
+    }, [APP_VERSION, generationFlags, happinessMode, hasGeneratedImages, message, surveyMetadata]);
 
     const resetFeedbackForm = useCallback(() => {
         setSelectedOption(undefined);
@@ -116,12 +141,14 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
     const feedbackModal = useModalStateObject({
         onClose: () => {
             resetFeedbackForm();
+            submitPendingHappinessRating();
         },
     });
 
     const introModal = useModalStateObject({
         onClose: () => {
             setIntroType(undefined);
+            submitPendingHappinessRating();
         },
     });
 
@@ -188,14 +215,38 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
     }, [feedbackModal, handlePositiveSubmit, introModal, introType, withLoading]);
 
     const submitFeedback = useCallback(
-        async (requestBody: AssistantFeedback) => {
+        async (requestBody: AssistantFeedback): Promise<boolean> => {
+            if (submissionInFlight.current) {
+                return false;
+            }
+            submissionInFlight.current = true;
+            const ratingOnly = requestBody.Source === 'HappinessPrompt' && requestBody.Category === 'happiness';
+            if (requestBody.Rating !== undefined) {
+                ratingAttempted.current = true;
+                setHappinessSubmissionStatus('saving');
+            }
             try {
-                await api(sendAssistantFeedback(requestBody));
-                createNotification({ text: c('collider_2025: Success').t`Thanks for the feedback!` });
+                await api({ ...sendAssistantFeedback(requestBody), ...(ratingOnly ? { keepalive: true } : {}) });
+                if (!ratingOnly) {
+                    createNotification({ text: c('collider_2025: Success').t`Thanks for the feedback!` });
+                }
                 setFeedbackSubmitted(true);
+                if (requestBody.Rating !== undefined) {
+                    setHappinessSubmissionStatus('saved');
+                    happinessFeedbackForRetry.current = undefined;
+                }
+                pendingHappinessRating.current = undefined;
                 resetFeedbackForm();
                 feedbackModal.openModal(false);
+                return true;
             } catch (e) {
+                if (requestBody.Rating !== undefined) {
+                    setHappinessSubmissionStatus('error');
+                    happinessFeedbackForRetry.current = requestBody;
+                }
+                if (ratingOnly) {
+                    return false;
+                }
                 createNotification({
                     type: 'error',
                     text: c('collider_2025: Failure').t`There was an issue saving your feedback. Try again later.`,
@@ -203,9 +254,66 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                 setFeedbackSubmitted(false);
 
                 handleError(e);
+                return false;
+            } finally {
+                submissionInFlight.current = false;
             }
         },
         [api, createNotification, feedbackModal, handleError, resetFeedbackForm, setFeedbackSubmitted]
+    );
+
+    function getHappinessRatingFeedback(rating: HappinessRating): AssistantFeedback {
+        return {
+            ...feedbackMetadata,
+            Source: 'HappinessPrompt',
+            Rating: rating,
+            Category: 'happiness',
+            Sentiment: getHappinessSentiment(rating),
+            Environment: 'Remote',
+            Component: 'Lumo',
+            Body: '',
+            ...(isApertusModel ? { ShareWithApertus: true } : {}),
+        };
+    }
+
+    async function submitHappinessRating(rating: HappinessRating): Promise<boolean> {
+        pendingHappinessRating.current = rating;
+        const requestBody = happinessFeedbackForRetry.current ?? getHappinessRatingFeedback(rating);
+        return (await withLoading(submitFeedback(requestBody))) === true;
+    }
+
+    const abandonHappinessRating = useHandler(() => {
+        feedbackModal.openModal(false);
+        introModal.openModal(false);
+        resetFeedbackForm();
+        const rating = pendingHappinessRating.current;
+        if (rating === undefined || submissionInFlight.current || ratingAttempted.current) {
+            return;
+        }
+        pendingHappinessRating.current = undefined;
+        submissionInFlight.current = true;
+        ratingAttempted.current = true;
+        setFeedbackSubmitted(true);
+        void api({ ...sendAssistantFeedback(getHappinessRatingFeedback(rating)), keepalive: true, silence: true })
+            .catch(() => undefined)
+            .finally(() => {
+                submissionInFlight.current = false;
+            });
+    });
+
+    function submitPendingHappinessRating(): void {
+        if (pendingHappinessRating.current !== undefined && !submissionInFlight.current && !ratingAttempted.current) {
+            void submitHappinessRating(pendingHappinessRating.current);
+        }
+    }
+
+    const captureHappinessMetadata = useCallback(
+        ({ survey, surveyArm }: HappinessPromptConfig) => {
+            const flags = getLastRequestForMessage(message.conversationId, message.id)?.lumo?.feature_flags;
+            setGenerationFlags(flags === undefined ? undefined : { ...flags });
+            setSurveyMetadata({ Survey: survey, SurveyArm: surveyArm });
+        },
+        [message.conversationId, message.id]
     );
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -221,7 +329,13 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
 
         const requestBody: AssistantFeedback = {
             Category: selectedOption,
-            Sentiment: 'Negative',
+            ...(pendingHappinessRating.current !== undefined
+                ? { Source: 'HappinessPrompt' as const, Rating: pendingHappinessRating.current }
+                : {}),
+            Sentiment:
+                pendingHappinessRating.current === undefined
+                    ? 'Negative'
+                    : getHappinessSentiment(pendingHappinessRating.current),
             Environment: 'Remote',
             ...feedbackMetadata,
             ...(isApertusModel ? { ShareWithApertus: true } : {}),
@@ -311,24 +425,39 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
 
     const feedbackOptions = [
         {
-            label: c('collider_2025: Label').t`Don't like the style`,
+            label: c('collider_2025: Label').t`Style or formatting`,
             placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
             value: 'style-issue',
         },
         {
-            label: c('collider_2025: Label').t`Not factually correct`,
+            label: c('collider_2025: Label').t`Incorrect information`,
             placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
             value: 'factually-incorrect',
         },
         {
-            label: c('collider_2025: Label').t`Did not follow instructions`,
+            label: c('collider_2025: Label').t`Didn't follow my instructions`,
             placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
             value: 'did-not-follow-instructions',
         },
         {
-            label: c('collider_2025: Label').t`Unsafe or problematic`,
+            label: c('collider_2025: Label').t`Unsafe or inappropriate`,
             placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
             value: 'unsafe-or-problematic',
+        },
+        {
+            label: c('collider_2025: Label').t`Incomplete or unhelpful`,
+            placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
+            value: 'incomplete-or-unhelpful',
+        },
+        {
+            label: c('collider_2025: Label').t`Too slow`,
+            placeHolder: c('collider_2025: Placeholder').t`Please share what you expected`,
+            value: 'too-slow',
+        },
+        {
+            label: c('collider_2025: Label').t`Other`,
+            placeHolder: c('collider_2025: Placeholder').t`Please tell us what went wrong`,
+            value: 'other',
         },
     ];
 
@@ -344,35 +473,66 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
 
     return (
         <>
-            <Tooltip title={c('collider_2025: Action').t`I like this response`}>
-                <Button
-                    icon
-                    size="small"
-                    shape="ghost"
-                    className="lumo-no-copy"
+            {happinessMode ? (
+                <HappinessPrompt
+                    message={message}
+                    eligible={happinessPromptEligible === true}
                     disabled={disableButtons}
-                    loading={loading}
-                    onClick={handleThumbUpClick}
-                >
-                    <LumoIcon
-                        name="ThumbsUp"
-                        size={16}
-                        aria-label={c('collider_2025: Action').t`I like this response`}
-                    />
-                </Button>
-            </Tooltip>
-            <Tooltip title={c('collider_2025: Action').t`Report an issue`}>
-                <Button
-                    icon
-                    size="small"
-                    shape="ghost"
-                    className="lumo-no-copy"
-                    disabled={disableButtons}
-                    onClick={handleThumbDownClick}
-                >
-                    <LumoIcon name="ThumbsDown" size={16} aria-label={c('collider_2025: Action').t`Report an issue`} />
-                </Button>
-            </Tooltip>
+                    submissionStatus={happinessSubmissionStatus}
+                    onShown={captureHappinessMetadata}
+                    onSubmit={submitHappinessRating}
+                    onRatingSelected={(rating) => {
+                        pendingHappinessRating.current = rating;
+                        ratingAttempted.current = false;
+                        happinessFeedbackForRetry.current = undefined;
+                    }}
+                    onAbandon={abandonHappinessRating}
+                    onDiscard={() => {
+                        pendingHappinessRating.current = undefined;
+                        happinessFeedbackForRetry.current = undefined;
+                    }}
+                    onRequestDetails={(rating) => {
+                        pendingHappinessRating.current = rating;
+                        feedbackModal.openModal(true);
+                    }}
+                />
+            ) : (
+                <>
+                    <Tooltip title={c('collider_2025: Action').t`I like this response`}>
+                        <Button
+                            icon
+                            size="small"
+                            shape="ghost"
+                            className="lumo-no-copy"
+                            disabled={disableButtons}
+                            loading={loading}
+                            onClick={handleThumbUpClick}
+                        >
+                            <LumoIcon
+                                name="ThumbsUp"
+                                size={16}
+                                aria-label={c('collider_2025: Action').t`I like this response`}
+                            />
+                        </Button>
+                    </Tooltip>
+                    <Tooltip title={c('collider_2025: Action').t`Report an issue`}>
+                        <Button
+                            icon
+                            size="small"
+                            shape="ghost"
+                            className="lumo-no-copy"
+                            disabled={disableButtons}
+                            onClick={handleThumbDownClick}
+                        >
+                            <LumoIcon
+                                name="ThumbsDown"
+                                size={16}
+                                aria-label={c('collider_2025: Action').t`Report an issue`}
+                            />
+                        </Button>
+                    </Tooltip>
+                </>
+            )}
             <Modal {...introModal.modalProps}>
                 <ModalHeader title={c('collider_2025: Header').t`Help us improve`} />
                 <ModalContent>
@@ -441,7 +601,7 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                     />
                     <Checkbox
                         checked={includeHistory}
-                        className="mt-2 mb-4"
+                        className={happinessMode ? 'mt-2' : 'mt-2 mb-4'}
                         onChange={(e) => setIncludeHistory(e.target.checked)}
                     >
                         {
@@ -449,27 +609,41 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
                             c('collider_2025:Label').t`Include full conversation`
                         }
                     </Checkbox>
-                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                        {includeHistory
-                            ? // translator: Disclaimer shown at the bottom of the feedback form when user opts in to send feedback with the full conversation history.
-                              c('collider_2025:Info')
-                                  .t`Full history of this conversation, including images and attachments, will be sent to ${BRAND_NAME} for analysis and improvement.`
-                            : // translator: Disclaimer shown at the bottom of the feedback form.
-                              c('collider_2025:Info')
-                                  .t`Your prompt and this response will be sent to ${BRAND_NAME} for analysis and improvement. Images and other attachments are not included.`}
-                    </p>
+                    {happinessMode ? (
+                        <div
+                            className="happiness-feedback-sharing lumo-color-glyph-mid"
+                            data-full-history={includeHistory}
+                        >
+                            {includeHistory && (
+                                <p className="happiness-feedback-sharing__explanation">{c('collider_2025: Info')
+                                    .t`This shares the full conversation, including images, attachments and available request details.`}</p>
+                            )}
+                            <p className="happiness-feedback-sharing__notice">{c('collider_2025: Info')
+                                .t`Submitting feedback shares your current message and ${LUMO_SHORT_APP_NAME}’s response with ${BRAND_NAME}.`}</p>
+                        </div>
+                    ) : (
+                        <p className="m-0 lumo-body-small lumo-color-glyph-mid">
+                            {includeHistory
+                                ? // translator: Disclaimer shown at the bottom of the feedback form when user opts in to send feedback with the full conversation history.
+                                  c('collider_2025:Info')
+                                      .t`Full history of this conversation, including images and attachments, will be sent to ${BRAND_NAME} for analysis and improvement.`
+                                : // translator: Disclaimer shown at the bottom of the feedback form.
+                                  c('collider_2025:Info')
+                                      .t`Your prompt and this response will be sent to ${BRAND_NAME} for analysis and improvement. Images and other attachments are not included.`}
+                        </p>
+                    )}
                 </ModalContent>
                 <ModalFooter>
                     <Button
                         type="button"
                         className="mr-1"
                         disabled={loading}
-                        onClick={() => feedbackModal.openModal(false)}
+                        onClick={feedbackModal.modalProps.onClose}
                     >{c('collider_2025: Action').t`Cancel`}</Button>
                     <Button
                         type="submit"
                         disabled={loading || !selectedOption}
-                        loading={loading}
+                        loading={!happinessMode && loading}
                         color="norm"
                         className="mr-1"
                     >{c('collider_2025: Action').t`Submit`}</Button>

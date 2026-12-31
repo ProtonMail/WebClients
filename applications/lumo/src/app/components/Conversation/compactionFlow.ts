@@ -62,6 +62,7 @@ import type { ArtifactToolMode } from './helper';
 
 /** Options forwarded to sendMessageWithRedux, minus the per-attempt identifiers we manage here. */
 export type ForwardedSendOptions = AssistantCallOptions & {
+    isRegeneration?: boolean;
     enableGenerationRecovery?: boolean;
     estimatedPromptTokens?: number;
     config?: Partial<LumoApiClientConfig>;

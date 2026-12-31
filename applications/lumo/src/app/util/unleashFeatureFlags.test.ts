@@ -83,12 +83,20 @@ describe('getLumoFeatureFlagsForChatCompletions', () => {
         vi.mocked(getStandaloneUnleashClient).mockReset();
     });
 
-    it('returns only Lumo-prefixed toggles', () => {
+    it('returns Lumo generation toggles without the feedback prompt configuration', () => {
         vi.mocked(getStandaloneUnleashClient).mockReturnValue({
             getAllToggles: () => [
                 { name: 'LumoTooling', enabled: true, variant: { name: 'default' } },
                 { name: 'MailFeature', enabled: true, variant: { name: 'default' } },
                 { name: 'LumoHighLoad', enabled: false, variant: { name: 'disabled' } },
+                {
+                    name: 'LumoHappinessPrompt',
+                    enabled: true,
+                    variant: {
+                        name: 'Config',
+                        payload: { value: '{"oneIn":100,"cooldownHours":3,"maxPromptsPerDay":2}' },
+                    },
+                },
             ],
         } as never);
 

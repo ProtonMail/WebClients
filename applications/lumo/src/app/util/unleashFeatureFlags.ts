@@ -63,7 +63,7 @@ export const getLumoFeatureFlagsForChatCompletions = (): ChatCompletionsFeatureF
     const flags: ChatCompletionsFeatureFlags = {};
 
     for (const toggle of client.getAllToggles()) {
-        if (!toggle.name.startsWith(LUMO_FLAG_PREFIX)) {
+        if (!toggle.name.startsWith(LUMO_FLAG_PREFIX) || toggle.name === 'LumoHappinessPrompt') {
             continue;
         }
         flags[toggle.name] = serializeUnleashToggle(toggle);

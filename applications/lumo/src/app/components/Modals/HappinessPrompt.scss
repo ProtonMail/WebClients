@@ -1,0 +1,143 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.happiness-prompt {
+	container: happiness-prompt / inline-size;
+
+	&__card {
+		background: var(--lumo-answer-rating-background);
+		border-color: var(--lumo-answer-rating-border);
+
+		&[data-state]:not([data-state='rating']) {
+			padding-block: rem(20) rem(16);
+			padding-inline: rem(16);
+			min-block-size: rem(68);
+
+			.happiness-prompt__question {
+				line-height: rem(18);
+			}
+		}
+	}
+
+	&__question {
+		/* The answer-rating Figma heading is 15/20; title-small is 14/20. */
+		font: var(--lumo-type-title-small);
+		font-size: rem(15);
+	}
+
+	&__action.button {
+		min-block-size: rem(48);
+		min-inline-size: rem(100);
+		padding-inline: var(--lumo-space-24);
+		border-radius: var(--lumo-radius-12);
+	}
+
+	&[data-platform='ios'] &__dismiss.button,
+	&[data-platform='android'] &__dismiss.button {
+		inset-block-start: calc(-1 * var(--border-width-1));
+		inset-inline-end: calc(-1 * var(--border-width-1));
+		inline-size: rem(48);
+		block-size: rem(48);
+	}
+
+	&[data-platform='ios'] &__dismiss.button {
+		inset-block-start: rem(1);
+		inset-inline-end: rem(1);
+		inline-size: rem(44);
+		block-size: rem(44);
+	}
+
+	&__choices {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: var(--lumo-space-10);
+	}
+
+	&__choice.button {
+		--button-default-background-color: var(--lumo-control-fill);
+		--button-hover-background-color: var(--lumo-control-fill-mid);
+		--button-active-background-color: var(--lumo-control-fill-strongest);
+		--button-default-border-color: var(--lumo-control-border);
+		--button-hover-border-color: var(--lumo-control-border-mid);
+		--button-active-border-color: var(--lumo-control-border-mid);
+
+		block-size: rem(52);
+
+		/* The answer-rating design specifies a radius between the shared 8px and 12px steps. */
+		border-radius: rem(10);
+	}
+
+	&__emoji {
+		font: var(--lumo-type-body-large);
+		font-size: rem(29);
+		line-height: 1;
+	}
+
+	&__legend {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		/* The answer-rating Figma footer is 12/16; body-small is 13/20. */
+		font: var(--lumo-type-body-small);
+		font-size: rem(12);
+		line-height: rem(16);
+	}
+
+	&__dismiss.button {
+		--button-default-background-color: transparent;
+		--button-hover-background-color: transparent;
+		--button-active-background-color: transparent;
+
+		inset-block-start: calc(-1 * var(--lumo-space-12) - var(--border-width-1));
+		inset-inline-end: calc(-1 * var(--lumo-space-12) - var(--border-width-1));
+		inline-size: var(--lumo-space-24);
+		block-size: var(--lumo-space-24);
+
+		&:hover .happiness-prompt__dismiss-icon {
+			background-color: var(--lumo-control-fill);
+		}
+	}
+
+	&__dismiss-icon {
+		inline-size: var(--lumo-space-24);
+		block-size: var(--lumo-space-24);
+	}
+
+	@container happiness-prompt (inline-size < 36rem) {
+		.happiness-prompt &__card {
+			padding-inline: var(--lumo-space-16);
+			background: var(--lumo-panel);
+			border-color: var(--lumo-border);
+			border-radius: rem(18);
+		}
+
+		.happiness-prompt &__card[data-state='rating'] {
+			padding-block: var(--lumo-space-20);
+		}
+
+		&__question {
+			padding-inline-end: rem(32);
+		}
+
+		.happiness-prompt &__choices {
+			gap: var(--lumo-space-8);
+			margin-block-start: var(--lumo-space-16);
+		}
+
+		&__choice.button {
+			block-size: rem(48);
+			border-radius: var(--lumo-radius-12);
+		}
+
+		&__emoji {
+			font-size: rem(26);
+		}
+
+		&__legend {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@container happiness-prompt (inline-size < 20rem) {
+		&__choices {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, #{rem(44)}), 1fr));
+		}
+	}
+}

@@ -1,11 +1,17 @@
-import React, { createRef } from 'react';
+import React, { createRef, useContext } from 'react';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { type Message, Role } from '../../../types';
+import { MessageChainAutoScrollContext } from './MessageChainAutoScrollContext';
 import { MessageChainComponent } from './MessageChainComponent';
 
-vi.mock('./message/MessageComponent', () => ({ MessageComponent: () => <div>Answer</div> }));
+vi.mock('./message/MessageComponent', () => ({
+    MessageComponent: () => {
+        const scrollFollowingPoll = useContext(MessageChainAutoScrollContext);
+        return <div data-poll-scroll={scrollFollowingPoll === undefined ? 'virtual-anchor' : 'following'}>Answer</div>;
+    },
+}));
 vi.mock('./ScrollToBottomButton/ScrollToBottomButton', () => ({
     ScrollToBottomButton: ({ show }: { show: boolean }) => <button aria-label="Scroll indicator" hidden={!show} />,
 }));
@@ -204,6 +210,7 @@ it('keeps the same message and offset when a streaming reply pushes the transcri
         });
 
         expect(scroll).toHaveAttribute('data-rendering-mode', 'full');
+        expect(scroll.querySelector('[data-poll-scroll]')).toHaveAttribute('data-poll-scroll', 'following');
         fireEvent.wheel(scroll, { deltaY: -100 });
         scroll.scrollTop = 225;
         fireEvent.scroll(scroll);
@@ -212,6 +219,7 @@ it('keeps the same message and offset when a streaming reply pushes the transcri
         view.rerender(<MessageChainComponent {...props} isGenerating={false} />);
 
         expect(scroll).toHaveAttribute('data-rendering-mode', 'virtual');
+        expect(scroll.querySelector('[data-poll-scroll]')).toHaveAttribute('data-poll-scroll', 'virtual-anchor');
         expect(
             scroll.querySelector('.lumo-message-chain__virtual-row[data-index="2"]')?.getBoundingClientRect().top
         ).toBe(-25);

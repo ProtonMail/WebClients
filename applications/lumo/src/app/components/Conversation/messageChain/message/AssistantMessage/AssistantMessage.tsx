@@ -101,6 +101,7 @@ const AssistantActionToolbar = ({
     const { isBlocked: isChatLimitBlocked } = useChatLimitGate();
     const isGuest = useIsGuest();
     const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+    const [happinessFeedbackSubmitted, setHappinessFeedbackSubmitted] = useState(false);
     const { showCopyNotification } = useCopyNotification(c('collider_2025:Notification').t`Copied to clipboard`);
 
     const isMessageEmpty = !message?.content || message?.content?.trim()?.length === 0;
@@ -111,70 +112,84 @@ const AssistantActionToolbar = ({
     };
 
     return (
-        <div className="flex flex-row flex-nowrap">
-            {isLastMessage && (
-                <LumoAvatar
-                    isGenerating={isGenerating && !isWaitingForMax}
-                    toolCallName={isWaitingForMax ? undefined : toolCallName}
-                />
-            )}
-            <div
-                className={clsx([
-                    'action-toolbar no-print w-full lumo-body-small',
-                    'flex flex-row items-center flex-1 gap-3',
-                    'justify-end items-center',
-                ])}
-            >
-                <>
-                    {!isGuest && !isWaitingForMax && (
+        <>
+            <div className="flex flex-row flex-nowrap">
+                {isLastMessage && (
+                    <LumoAvatar
+                        isGenerating={isGenerating && !isWaitingForMax}
+                        toolCallName={isWaitingForMax ? undefined : toolCallName}
+                    />
+                )}
+                <div
+                    className={clsx([
+                        'action-toolbar no-print w-full lumo-body-small',
+                        'flex flex-row items-center flex-1 gap-3',
+                        'justify-end items-center',
+                    ])}
+                >
+                    <>
+                        {!isGuest && !isWaitingForMax && (
+                            <div className="flex flex-row flex-nowrap gap-3">
+                                <AssistantFeedbackModal
+                                    disabled={!isFinishedGenerating}
+                                    setFeedbackSubmitted={setFeedbackSubmitted}
+                                    feedbackSubmitted={feedbackSubmitted}
+                                    message={message}
+                                />
+                            </div>
+                        )}
+                        {/* <div className="flex-1"></div> */}
                         <div className="flex flex-row flex-nowrap gap-3">
-                            <AssistantFeedbackModal
-                                disabled={!isFinishedGenerating}
-                                setFeedbackSubmitted={setFeedbackSubmitted}
-                                feedbackSubmitted={feedbackSubmitted}
-                                message={message}
+                            {!isWaitingForMax && (
+                                <>
+                                    <SiblingSelector siblingInfo={siblingInfo} />
+                                    {results && <SourcesButton results={results} onClick={onToggleMessageSource} />}
+                                    <ReferenceFilesButton
+                                        messageChain={messageChain}
+                                        message={message}
+                                        onClick={onToggleFilesManagement}
+                                    />
+                                </>
+                            )}
+                            <LumoCopyButton
+                                textToCopy={getMessageContent(message)}
+                                containerRef={markdownContainerRef}
+                                onSuccess={handleCopy}
+                                disabled={!isFinishedGenerating || generationFailed || isMessageEmpty}
+                                className="lumo-no-copy"
+                                shape="ghost"
+                            />
+                            <LumoButton
+                                buttonRef={retryButtonRef}
+                                className="lumo-no-copy"
+                                shape="ghost"
+                                iconName="RefreshCw"
+                                title={c('collider_2025:Action').t`Regenerate`}
+                                tooltipPlacement="top"
+                                onClick={() => {
+                                    if (onRetryPanelToggle && retryButtonRef.current) {
+                                        onRetryPanelToggle(message.id, true, retryButtonRef.current);
+                                    }
+                                }}
+                                disabled={isGenerating || !isFinishedGenerating || isChatLimitBlocked}
                             />
                         </div>
-                    )}
-                    {/* <div className="flex-1"></div> */}
-                    <div className="flex flex-row flex-nowrap gap-3">
-                        {!isWaitingForMax && (
-                            <>
-                                <SiblingSelector siblingInfo={siblingInfo} />
-                                {results && <SourcesButton results={results} onClick={onToggleMessageSource} />}
-                                <ReferenceFilesButton
-                                    messageChain={messageChain}
-                                    message={message}
-                                    onClick={onToggleFilesManagement}
-                                />
-                            </>
-                        )}
-                        <LumoCopyButton
-                            textToCopy={getMessageContent(message)}
-                            containerRef={markdownContainerRef}
-                            onSuccess={handleCopy}
-                            disabled={!isFinishedGenerating || generationFailed || isMessageEmpty}
-                            className="lumo-no-copy"
-                            shape="ghost"
-                        />
-                        <LumoButton
-                            buttonRef={retryButtonRef}
-                            className="lumo-no-copy"
-                            shape="ghost"
-                            iconName="RefreshCw"
-                            title={c('collider_2025:Action').t`Regenerate`}
-                            tooltipPlacement="top"
-                            onClick={() => {
-                                if (onRetryPanelToggle && retryButtonRef.current) {
-                                    onRetryPanelToggle(message.id, true, retryButtonRef.current);
-                                }
-                            }}
-                            disabled={isGenerating || !isFinishedGenerating || isChatLimitBlocked}
-                        />
-                    </div>
-                </>
+                    </>
+                </div>
             </div>
-        </div>
+            {!isGuest && (
+                <AssistantFeedbackModal
+                    message={message}
+                    disabled={false}
+                    feedbackSubmitted={happinessFeedbackSubmitted}
+                    setFeedbackSubmitted={setHappinessFeedbackSubmitted}
+                    happinessPromptEligible={
+                        // Recovery bookkeeping can briefly make the conversation busy after this answer completes.
+                        isLastMessage && message.status === 'succeeded'
+                    }
+                />
+            )}
+        </>
     );
 };
 

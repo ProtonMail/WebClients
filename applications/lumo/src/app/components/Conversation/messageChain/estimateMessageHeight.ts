@@ -56,7 +56,11 @@ export function estimateMessageHeight(message: Message, metrics: MessageHeightMe
 /** Use settled text for the cutoff so a long reply is scanned once after streaming. */
 export function isLongTranscript(messages: readonly Message[], metrics: MessageHeightMetrics, isGenerating = false) {
     const lastMessage = messages.at(-1);
-    const count = isGenerating && lastMessage?.role === Role.Assistant ? messages.length - 1 : messages.length;
+    // Settle virtual rows with completed output, before recovery clears the conversation-wide busy flag.
+    const count =
+        isGenerating && lastMessage?.role === Role.Assistant && lastMessage.status !== 'succeeded'
+            ? messages.length - 1
+            : messages.length;
     let height = 0;
     for (let index = 0; index < count; index++) {
         height += estimateMessageHeight(messages[index], metrics);

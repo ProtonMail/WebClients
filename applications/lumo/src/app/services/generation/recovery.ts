@@ -37,6 +37,7 @@ export interface RecoveryRecord {
     options: AssistantCallOptions &
         Pick<
             ForwardedSendOptions,
+            | 'isRegeneration'
             | 'artifactToolMode'
             | 'artifactPresentationEnabled'
             | 'enableAskUserQuestionsTool'
@@ -170,6 +171,7 @@ export async function persistGenerationCheckpoint(params: {
         ancestors,
         attachments: [],
         options: {
+            isRegeneration: options.isRegeneration,
             enableExternalTools: options.enableExternalTools,
             enableImageTools: options.enableImageTools,
             enableReasoning: options.enableReasoning,

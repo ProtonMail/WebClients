@@ -32,7 +32,7 @@ afterEach(() => {
     extraThunkArguments.dbApi = originalDatabase;
 });
 
-it('persists retrieval metadata and conservatively counts uncertain lookups without saving runtime callbacks', async () => {
+it('persists regeneration and retrieval metadata without saving runtime callbacks', async () => {
     const save = vi.spyOn(GenerationRecoveryDb.prototype, 'save').mockResolvedValue(undefined);
     const checkpoint = {
         ...newRecoveryState([], 'message'),
@@ -56,6 +56,7 @@ it('persists retrieval metadata and conservatively counts uncertain lookups with
             checkpoint,
             options: {
                 enableToolResultPruning: true,
+                isRegeneration: true,
                 retrievalTools: {
                     conversationId: 'conversation',
                     spaceId: 'space',
@@ -86,6 +87,7 @@ it('persists retrieval metadata and conservatively counts uncertain lookups with
         });
         expect(JSON.parse(JSON.stringify(stored.retrieval))).toEqual(stored.retrieval);
         expect(stored.options.enableToolResultPruning).toBe(true);
+        expect(JSON.parse(JSON.stringify(stored.options)).isRegeneration).toBe(true);
         expect(stored.options).not.toHaveProperty('retrievalTools');
         expect(stored.options).not.toHaveProperty('getRetrievalExecutionState');
         expect(getRetrievalExecutionState).toHaveBeenCalledTimes(1);
