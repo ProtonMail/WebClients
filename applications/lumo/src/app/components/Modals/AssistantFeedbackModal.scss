@@ -1,0 +1,22 @@
+.happiness-feedback-sharing {
+	font: var(--lumo-type-body-medium);
+
+	&__explanation,
+	&__notice {
+		margin: 0;
+	}
+
+	&__notice {
+		margin-block-start: var(--lumo-space-16);
+	}
+
+	&[data-full-history='true'] {
+		.happiness-feedback-sharing__explanation {
+			margin-block-start: var(--lumo-space-8);
+		}
+
+		.happiness-feedback-sharing__notice {
+			margin-block-start: calc(var(--lumo-space-20) + var(--lumo-space-8));
+		}
+	}
+}

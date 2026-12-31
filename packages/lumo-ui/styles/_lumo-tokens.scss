@@ -115,6 +115,10 @@
 	--lumo-white: var(--color-white);
 	--lumo-black: var(--color-black);
 
+	/* Answer-rating cards use the same translucent tint in both themes. */
+	--lumo-answer-rating-background: linear-gradient(90deg, rgb(197 183 255 / 0.15), rgb(197 183 255 / 0.05));
+	--lumo-answer-rating-border: rgb(197 183 255 / 0.15);
+
 	/* Elevation: shadows from raised controls through dialogs. */
 	--lumo-elevation-1: 0px 1px 4px 0px rgb(0 0 0 / 0.05);
 	--lumo-elevation-2: 0px 4px 16px 0px rgb(0 0 0 / 0.05);

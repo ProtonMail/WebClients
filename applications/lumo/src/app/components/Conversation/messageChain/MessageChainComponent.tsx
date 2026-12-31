@@ -8,6 +8,7 @@ import type { Attachment, ConversationId, Message } from '../../../types';
 import { Role } from '../../../types';
 import { MessageSkeleton } from '../../ConversationSkeleton';
 import { ConversationDecrypting } from '../ConversationDecrypting';
+import { MessageChainAutoScrollContext } from './MessageChainAutoScrollContext';
 import { ScrollToBottomButton } from './ScrollToBottomButton/ScrollToBottomButton';
 import { prepareSelectedContentForCopy } from './clipboard';
 import { isLongTranscript } from './estimateMessageHeight';
@@ -154,6 +155,12 @@ const useAutoScroll = (
         resumeFollowing();
         scrollToBottom(true);
     }, [resumeFollowing, scrollToBottom]);
+
+    const scrollToBottomIfFollowing = useCallback(() => {
+        if (!userHasScrolledUpRef.current) {
+            scrollToBottom(true);
+        }
+    }, [scrollToBottom]);
 
     // Handle scroll - track position for floating scroll indicator (immediate response)
     const handleScroll = useCallback(() => {
@@ -359,6 +366,7 @@ const useAutoScroll = (
     return {
         userHasScrolledUp: scrollState.userHasScrolledUp,
         resumeAutoScroll,
+        scrollToBottomIfFollowing,
     };
 };
 
@@ -465,7 +473,7 @@ export const MessageChainComponent = ({
         isPrinting,
         layout
     );
-    const { userHasScrolledUp, resumeAutoScroll } = useAutoScroll(
+    const { userHasScrolledUp, resumeAutoScroll, scrollToBottomIfFollowing } = useAutoScroll(
         messageChainRef,
         messageChain,
         isGenerating,
@@ -564,94 +572,97 @@ export const MessageChainComponent = ({
                     data-rendering-seeking={isVirtual ? virtual.renderedDuringSeek !== null : undefined}
                     className={`lumo-message-chain flex-1 min-h-0 px-8 overflow-y-auto reset4print${isVirtual ? ' lumo-message-chain--virtual' : ''}${className ? ` ${className}` : ''}`}
                 >
-                    {virtualizeLongHistory && (
-                        <div className="lumo-message-chain__sizing" aria-hidden="true">
-                            <span ref={sampleRef} className="lumo-body-medium">
-                                0
-                            </span>
-                        </div>
-                    )}
-                    {isSizing ? null : isVirtual ? (
-                        <>
-                            <div
-                                ref={virtual.columnRef}
-                                className="lumo-message-chain__virtual-list"
-                                data-positioned={virtual.isPositioned}
-                            >
-                                {virtual.virtualizer.measurementsCache.map((item) => {
-                                    const message = messageChain[item.index];
-                                    const measuredWidth = virtual.getMeasuredWidth(message);
-                                    if (!isPrinting && !mountedIndexes.has(item.index)) {
+                    {/* Virtual rows preserve their own scroll anchor when the poll changes height. */}
+                    <MessageChainAutoScrollContext.Provider value={isVirtual ? undefined : scrollToBottomIfFollowing}>
+                        {virtualizeLongHistory && (
+                            <div className="lumo-message-chain__sizing" aria-hidden="true">
+                                <span ref={sampleRef} className="lumo-body-medium">
+                                    0
+                                </span>
+                            </div>
+                        )}
+                        {isSizing ? null : isVirtual ? (
+                            <>
+                                <div
+                                    ref={virtual.columnRef}
+                                    className="lumo-message-chain__virtual-list"
+                                    data-positioned={virtual.isPositioned}
+                                >
+                                    {virtual.virtualizer.measurementsCache.map((item) => {
+                                        const message = messageChain[item.index];
+                                        const measuredWidth = virtual.getMeasuredWidth(message);
+                                        if (!isPrinting && !mountedIndexes.has(item.index)) {
+                                            return (
+                                                <div
+                                                    key={`gap-${message.id}`}
+                                                    className="lumo-message-chain__gap"
+                                                    data-measured-at-width={measuredWidth}
+                                                    aria-hidden="true"
+                                                    style={{ blockSize: item.size }}
+                                                >
+                                                    <MessageSkeleton role={message.role} reserved />
+                                                    {virtual.messageToMeasure === message && (
+                                                        <div
+                                                            ref={virtual.setMeasurementElement}
+                                                            className="lumo-message-chain__virtual-row lumo-message-chain__measurement"
+                                                        >
+                                                            {renderMessage(message, item.index, true)}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        }
+                                        const isVisible =
+                                            visibleRange &&
+                                            item.index >= visibleRange.startIndex &&
+                                            item.index <= visibleRange.endIndex;
+                                        // A failed body load renders a real retry control and can grow with its copy.
+                                        const isDecrypting =
+                                            isAwaitingDecryption(message) && !messageLoadFailures?.[message.id];
+                                        const isPlaceholder =
+                                            !isPrinting &&
+                                            (isDecrypting ||
+                                                (virtual.renderedDuringSeek !== null &&
+                                                    message.role !== Role.User &&
+                                                    !isVisible &&
+                                                    !virtual.renderedDuringSeek.has(message.id) &&
+                                                    !(isGenerating && item.index === messageChain.length - 1)));
                                         return (
                                             <div
-                                                key={`gap-${message.id}`}
-                                                className="lumo-message-chain__gap"
+                                                key={isPlaceholder ? `placeholder-${message.id}` : item.key}
+                                                ref={isPlaceholder ? undefined : virtual.virtualizer.measureElement}
+                                                className="lumo-message-chain__virtual-row"
+                                                data-index={item.index}
                                                 data-measured-at-width={measuredWidth}
-                                                aria-hidden="true"
-                                                style={{ blockSize: item.size }}
+                                                data-scroll-placeholder={isPlaceholder || undefined}
+                                                style={isPlaceholder ? { blockSize: item.size } : undefined}
                                             >
-                                                <MessageSkeleton role={message.role} reserved />
-                                                {virtual.messageToMeasure === message && (
-                                                    <div
-                                                        ref={virtual.setMeasurementElement}
-                                                        className="lumo-message-chain__virtual-row lumo-message-chain__measurement"
-                                                    >
-                                                        {renderMessage(message, item.index, true)}
-                                                    </div>
+                                                {isPlaceholder ? (
+                                                    <>
+                                                        {isDecrypting && <MessageDecryptingStatus />}
+                                                        <MessageSkeleton role={message.role} reserved />
+                                                    </>
+                                                ) : (
+                                                    renderMessage(message, item.index)
                                                 )}
                                             </div>
                                         );
-                                    }
-                                    const isVisible =
-                                        visibleRange &&
-                                        item.index >= visibleRange.startIndex &&
-                                        item.index <= visibleRange.endIndex;
-                                    // A failed body load renders a real retry control and can grow with its copy.
-                                    const isDecrypting =
-                                        isAwaitingDecryption(message) && !messageLoadFailures?.[message.id];
-                                    const isPlaceholder =
-                                        !isPrinting &&
-                                        (isDecrypting ||
-                                            (virtual.renderedDuringSeek !== null &&
-                                                message.role !== Role.User &&
-                                                !isVisible &&
-                                                !virtual.renderedDuringSeek.has(message.id) &&
-                                                !(isGenerating && item.index === messageChain.length - 1)));
-                                    return (
-                                        <div
-                                            key={isPlaceholder ? `placeholder-${message.id}` : item.key}
-                                            ref={isPlaceholder ? undefined : virtual.virtualizer.measureElement}
-                                            className="lumo-message-chain__virtual-row"
-                                            data-index={item.index}
-                                            data-measured-at-width={measuredWidth}
-                                            data-scroll-placeholder={isPlaceholder || undefined}
-                                            style={isPlaceholder ? { blockSize: item.size } : undefined}
-                                        >
-                                            {isPlaceholder ? (
-                                                <>
-                                                    {isDecrypting && <MessageDecryptingStatus />}
-                                                    <MessageSkeleton role={message.role} reserved />
-                                                </>
-                                            ) : (
-                                                renderMessage(message, item.index)
-                                            )}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                            {isOpening && (
-                                <div className="lumo-message-chain__loading">
-                                    <ConversationDecrypting />
+                                    })}
                                 </div>
-                            )}
-                        </>
-                    ) : (
-                        messageChain.map((message, index) => (
-                            <div key={message.id} className="lumo-message-chain__row" data-index={index}>
-                                {renderMessage(message, index)}
-                            </div>
-                        ))
-                    )}
+                                {isOpening && (
+                                    <div className="lumo-message-chain__loading">
+                                        <ConversationDecrypting />
+                                    </div>
+                                )}
+                            </>
+                        ) : (
+                            messageChain.map((message, index) => (
+                                <div key={message.id} className="lumo-message-chain__row" data-index={index}>
+                                    {renderMessage(message, index)}
+                                </div>
+                            ))
+                        )}
+                    </MessageChainAutoScrollContext.Provider>
                 </div>
 
                 <ScrollToBottomButton

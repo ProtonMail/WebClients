@@ -23,6 +23,7 @@ export const FLAGS_WITH_VARIANT = [
     'BookmarkNudgeExperiment',
     'UpgradePageMailPlusMonthlyExperiment',
     'BYOEFreeTrial',
+    'LumoHappinessPrompt',
 ] satisfies FeatureFlag[];
 
 /**
@@ -48,6 +49,7 @@ export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Trea
 export type BookmarkNudgeExperimentVariant = 'Control' | 'Treatment';
 export type UpgradePageMailPlusMonthlyExperimentVariant = 'Control' | 'MailPlusMonthlyFirst';
 export type BYOEFreeTrialVariant = 'Card' | 'Cardless';
+export type LumoHappinessPromptVariant = 'Config';
 
 /**
  * @description Union type of the list of feature flags with a variant.
@@ -66,6 +68,7 @@ type VariantReturnType<TVariantNameValue extends string> = Partial<
  * Register your new variant here.
  */
 type FeatureFlagVariantMap = {
+    LumoHappinessPrompt: VariantReturnType<LumoHappinessPromptVariant>;
     VPNDashboard: VariantReturnType<VPNDashboardVariant>;
     DriveDashboard: VariantReturnType<DriveDashboardVariant>;
     WebApiRateLimiter: VariantReturnType<WebApiRateLimiterVariant>;

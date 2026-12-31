@@ -1,4 +1,5 @@
 import { telemetry } from '@proton/shared/lib/telemetry';
+import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
 
 import type { WebpageViewMode } from '../components/Conversation/artifact/ArtifactContent';
 import type { ArtifactPanelLayout } from '../components/Conversation/artifact/ArtifactPanel';
@@ -30,6 +31,17 @@ const sendLumoCustomEvent: (typeof telemetry)['sendCustomEvent'] = (...args) => 
     }
 
     return telemetry.sendCustomEvent(...args);
+};
+
+export const sendHappinessPromptParticipationEvent = (
+    eventType: 'shown' | 'answered',
+    { survey, surveyArm }: { survey: string; surveyArm: string }
+): boolean => {
+    if (!telemetryEnabled || !getStandaloneUnleashClient()?.isEnabled('LumoHappinessPromptTelemetry')) {
+        return false;
+    }
+    sendLumoCustomEvent('lumo-happiness-prompt-event', { eventType, survey, surveyArm });
+    return true;
 };
 
 /**

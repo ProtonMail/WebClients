@@ -291,6 +291,8 @@ enum LumoFeatureFlag {
     LumoDesktopExperimentalConnectors = 'LumoDesktopExperimentalConnectors',
     LumoDesktopOnboardingModal = 'LumoDesktopOnboardingModal',
     LumoDictationV2 = 'LumoDictationV2',
+    LumoHappinessPrompt = 'LumoHappinessPrompt',
+    LumoHappinessPromptTelemetry = 'LumoHappinessPromptTelemetry',
     LumoImageTools = 'LumoImageTools',
     LumoMaxAvailableFree = 'LumoMaxAvailableFree',
     LumoMaxAvailableGuest = 'LumoMaxAvailableGuest',

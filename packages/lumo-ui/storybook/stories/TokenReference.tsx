@@ -16,7 +16,7 @@ type Token = {
 };
 
 const semanticColors = /^--lumo-(glyph|border|control|page|panel|notice|overlay|layer|scrim|signal|white|black)/;
-const componentColors = /^--lumo-artifact-/;
+const componentColors = /^--lumo-(artifact|answer-rating)-/;
 const colorPrimitives = /^--(color-|iris-|neutral-|red-|amber-|teal-|sky-)/;
 
 const groups = [

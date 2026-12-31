@@ -25,9 +25,9 @@ Follow the three tiers in `lumo-design/foundations/tokens.md`:
 
 - **Primitives:** raw palettes and shared scales. UI colors do not consume palette primitives directly.
 - **Semantic:** shared roles such as `--lumo-glyph` and `--lumo-panel`, used across components.
-- **Component:** tokens for a component family's needs when no semantic role fits. The current tier contains 19 `--lumo-artifact-*` tokens for syntax, code surfaces, skeletons and creation tints. Their agreed colors are defined directly, rather than aliased to the primitive palette.
+- **Component:** tokens for a component family's needs when no semantic role fits. The current tier contains 19 `--lumo-artifact-*` tokens for syntax, code surfaces, skeletons and creation tints, plus `--lumo-answer-rating-background` and `--lumo-answer-rating-border` for rating cards. Their agreed colors are defined directly, rather than aliased to the primitive palette.
 
-Both color tiers switch together in the light and dark theme stylesheets. Use artifact tokens only for their documented creation/code purpose; do not repurpose them as general UI colors. Storybook's Tokens page separates the tiers.
+Both color tiers switch together in the light and dark theme stylesheets, except the theme-invariant `--lumo-answer-rating-*` tint tokens in `stable`: the answer-rating design specifies the same translucent tint in both themes. Use artifact tokens only for their documented creation/code purpose; do not repurpose them as general UI colors. Storybook's Tokens page separates the tiers.
 
 ## Integration
 
