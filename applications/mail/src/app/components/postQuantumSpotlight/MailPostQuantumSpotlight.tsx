@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
@@ -20,6 +20,11 @@ import clsx from '@proton/utils/clsx';
 
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { layoutActions } from '../../store/layout/layoutSlice';
+import {
+    trackPostQuantumSpotlightDismissed,
+    trackPostQuantumSpotlightEnableClicked,
+    trackPostQuantumSpotlightShown,
+} from '../../telemetry/postQuantumSpotlightEvents';
 
 import '@proton/atoms/Spotlight/Spotlight.scss';
 
@@ -33,6 +38,7 @@ const DISPLAY_DELAY = 3 * SECOND;
  * Enable, which opens the opt-in in Settings).
  * It waits while a new message or a drawer app uses the bottom right of the screen, and while it shows, the Lumo cat
  * steps aside as it does for a new message (`bottomRightSpotlightShown` in the layout store).
+ * Telemetry: shown (once per page visit), Enable clicked and dismissed.
  */
 const usePostQuantumSpotlight = () => {
     const hasComposers = useMailSelector(selectComposersCount) > 0;
@@ -55,6 +61,14 @@ const usePostQuantumSpotlight = () => {
         };
     }, [show, dispatch]);
 
+    const hasTrackedShownRef = useRef(false);
+    useEffect(() => {
+        if (show && !hasTrackedShownRef.current) {
+            hasTrackedShownRef.current = true;
+            trackPostQuantumSpotlightShown();
+        }
+    }, [show]);
+
     const closeForGood = () => {
         featureSpotlight.onClose();
         // `onDisplayed` stores the dismissal, so the spotlight doesn't come back
@@ -65,9 +79,11 @@ const usePostQuantumSpotlight = () => {
         show,
         hasDrawerSidebar: !!showDrawerSidebar,
         onClose: () => {
+            trackPostQuantumSpotlightDismissed();
             closeForGood();
         },
         onEnable: () => {
+            trackPostQuantumSpotlightEnableClicked();
             closeForGood();
             goToSettings('/encryption-keys?action=enable-post-quantum-protection#pqc-optin', APPS.PROTONMAIL, true);
         },
