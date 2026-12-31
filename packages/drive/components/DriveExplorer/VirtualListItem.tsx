@@ -1,6 +1,6 @@
 import type { VirtualItem } from '@tanstack/react-virtual';
 
-import TableCellBusy from '@proton/components/components/table/TableCellBusy';
+import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 
 import { DriveExplorerRow } from './DriveExplorerRow';
 import type {
@@ -64,10 +64,13 @@ export function VirtualListItem({
                     '--h-custom': `${virtualItem.size}px`,
                 }}
             >
-                <TableCellBusy
+                <td
                     colSpan={cells.length}
-                    className="flex w-full text-lg justify-center items-center m-0 h-full"
-                />
+                    className="flex w-full text-lg justify-center items-center m-0 h-full text-center"
+                    aria-busy="true"
+                >
+                    <CircleLoader />
+                </td>
             </tr>
         );
     }

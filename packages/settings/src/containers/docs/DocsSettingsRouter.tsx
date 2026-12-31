@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Route, Switch, useRouteMatch } from 'react-router-dom';
 
-import { CommentEmailSection } from '@proton/components/containers/docs/settings/CommentEmailSection';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getSectionPath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 
+import { CommentEmailSection } from './CommentEmailSection';
 import type { getDocsAppRoutes } from './routes';
 
 const DocsSettingsRouter = ({

@@ -11,6 +11,7 @@ import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAut
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useAvailableApps, useHasFetchedAvailableApps } from '@proton/account/availableApps/hooks';
+import { useShowDashboard, useShowDriveDashboard } from '@proton/account/dashboard/useShowDashboard';
 import {
     getIsIncomingDelegatedAccessAvailable,
     getIsOutgoingDelegatedAccessAvailable,
@@ -45,10 +46,6 @@ import TopBanners from '@proton/components/containers/topBanners/TopBanners';
 import LiveChatZendesk from '@proton/components/containers/zendesk/LiveChatZendesk';
 import { getZendeskTags } from '@proton/components/containers/zendesk/helper';
 import { useZendeskChat } from '@proton/components/containers/zendesk/useZendeskChat';
-import useShowDashboard, {
-    useShowDriveDashboard,
-    useShowGenericDashboard,
-} from '@proton/components/hooks/accounts/useShowDashboard';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
@@ -96,6 +93,7 @@ import SettingsSetupAddressModal from '../public-app/setupAddress/SettingsSetupA
 import AccountStartupModals from './AccountStartupModals';
 import { getAssistantKillSwitch } from './assistantKillSwitch';
 import { useSettingsApp } from './useSettingsApp';
+import { useShowGenericDashboard } from './useShowGenericDashboard';
 
 const MainContainerContent = () => {
     const [user] = useUser();

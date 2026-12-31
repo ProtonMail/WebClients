@@ -18,7 +18,7 @@ interface UncontainedWrapperProps extends ComponentPropsWithoutRef<'div'> {
 
 const SLIDE_DISTANCE = 200;
 
-const UncontainedWrapper = ({ children, className, innerClassName, ...rest }: UncontainedWrapperProps) => {
+export const UncontainedWrapper = ({ children, className, innerClassName, ...rest }: UncontainedWrapperProps) => {
     const uncontainedWrapperRef = useRef<HTMLDivElement>(null);
     const [showButtons, setShowButtons] = useState(false);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -94,5 +94,3 @@ const UncontainedWrapper = ({ children, className, innerClassName, ...rest }: Un
         </div>
     );
 };
-
-export default UncontainedWrapper;

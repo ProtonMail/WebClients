@@ -15,9 +15,8 @@ vi.mock('../../hooks/useShowVPNDashboard', () => ({
     default: () => ({ showVPNDashboard: false }),
 }));
 
-vi.mock('../../hooks/accounts/useShowDashboard', () => ({
-    __esModule: true,
-    default: () => ({ showDashboard: false }),
+vi.mock('@proton/account/dashboard/useShowDashboard', () => ({
+    useShowDashboard: () => ({ showDashboard: false }),
     useShowDriveDashboard: () => ({ showDashboard: false }),
 }));
 

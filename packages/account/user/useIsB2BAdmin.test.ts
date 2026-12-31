@@ -1,7 +1,6 @@
+// @vitest-environment happy-dom
 import { renderHook } from '@testing-library/react';
 
-import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
-import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import {
     type CataloguedPlan,
@@ -10,13 +9,15 @@ import {
 import { USER_ROLES } from '@proton/shared/lib/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
-import useIsB2BAdmin from './useIsB2BAdmin';
+import { useEntitlementChecksForOrgAndUser } from '../entitlementCatalog/hooks';
+import { useUser } from './hooks';
+import { useIsB2BAdmin } from './useIsB2BAdmin';
 
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
+vi.mock('../entitlementCatalog/hooks', () => ({
     useEntitlementChecksForOrgAndUser: vi.fn(),
 }));
 
-vi.mock('@proton/account/user/hooks', () => ({
+vi.mock('./hooks', () => ({
     useUser: vi.fn(),
 }));
 

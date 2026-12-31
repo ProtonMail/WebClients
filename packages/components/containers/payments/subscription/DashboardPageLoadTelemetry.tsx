@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { useShowDashboard, useShowDriveDashboard } from '@proton/account/dashboard/useShowDashboard';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
@@ -9,7 +10,6 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
 import { getTelemetryUserTier } from '../../../helpers/getTelemetryUserTier';
-import useShowDashboard, { useShowDriveDashboard } from '../../../hooks/accounts/useShowDashboard';
 import useShowVPNDashboard from '../../../hooks/useShowVPNDashboard';
 
 const DashboardPageLoadTelemetry = ({ app }: { app: APP_NAMES }) => {

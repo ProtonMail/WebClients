@@ -5,6 +5,7 @@ import { c } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
+import { useIsB2BAdmin } from '@proton/account/user/useIsB2BAdmin';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { ContextMenu } from '@proton/atoms/ContextMenu/ContextMenu';
@@ -24,7 +25,6 @@ import clsx from '@proton/utils/clsx';
 
 import ErrorBoundary from '../../containers/app/ErrorBoundary';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
-import useIsB2BAdmin from '../../hooks/useIsB2BAdmin';
 import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
 import useSpotlightShow from '../spotlight/useSpotlightShow';
 import TopNavbarListItemButton from './TopNavbarListItemButton';
