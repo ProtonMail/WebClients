@@ -790,7 +790,7 @@ export function resolveConversationRequest({
             prefetch,
             modelTier: ui.modelTier,
         });
-        const options: Omit<PrepareRequestOptions, 'messageChain' | 'budget' | 'clientTools'> = {
+        const options: Omit<PrepareRequestOptions, 'messageChain' | 'budget' | 'clientTools' | 'toolResultPruning'> = {
             personalization: settings.personalization ?? DEFAULT_PERSONALIZATION,
             projectInstructions: isProject ? space.projectInstructions : undefined,
             contextFilters: context.contextFilters,
@@ -817,11 +817,16 @@ export function resolveConversationRequest({
             skillTools: chainSkills.tools,
             retrievalTools: retrieval.tools,
         };
-        const buildRequest = (messageChain: Message[], clientTools: PrepareRequestOptions['clientTools'] = []) => {
+        const buildRequest = (
+            messageChain: Message[],
+            clientTools: PrepareRequestOptions['clientTools'] = [],
+            toolResultPruning?: PrepareRequestOptions['toolResultPruning']
+        ) => {
             return prepareRequest({
                 ...options,
                 messageChain,
                 clientTools,
+                toolResultPruning,
                 budget: resolveRequestBudget({
                     modelTier: ui.modelTier,
                     reasoning: ui.enableReasoning,

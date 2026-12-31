@@ -16,6 +16,7 @@ import {
     type ClientToolExecutor,
     type ClientToolResult,
     type PendingClientToolCall,
+    composeClientToolExecutors,
     filterClientToolCalls,
     mergePendingClientToolCalls,
     resolveClientToolExecutor,
@@ -32,6 +33,12 @@ import { RequestBuilder } from './request-builder';
 import { extractTitleSourceText } from './title-generation';
 import { processToolFileResult } from './tool-files';
 import { expandToolResultImages } from './tool-result-images';
+import {
+    createToolResultReader,
+    type HiddenToolResult,
+    KEEP_RECENT_TOOL_ROUNDS,
+    pruneToolResults,
+} from './tool-result-pruning';
 import { makeAbortTransformStream } from './transforms/abort';
 import { makeChunkParserTransformStreamWithCapture } from './transforms/chunks';
 import { makeContextUpdaterTransformStream } from './transforms/context';
@@ -138,13 +145,24 @@ export class LumoApiClient {
             translate,
             recovery: requestedRecovery,
             resume,
+            enableToolResultPruning = false,
+            toolResultPruningExcludedTools = [],
         } = options;
         const { enableU2LEncryption, endpoint } = this.config;
 
-        const resolvedClientToolExecutor = resolveClientToolExecutor({
+        const baseClientToolExecutor = resolveClientToolExecutor({
             clientToolExecutor,
             createDefaultExecutor: enableDesktopTools ? createDesktopClientToolExecutor : undefined,
         });
+
+        let hiddenToolResults: ReadonlyMap<string, HiddenToolResult> = new Map();
+        const pruningEnabled = enableToolResultPruning && baseClientToolExecutor;
+        const resolvedClientToolExecutor = pruningEnabled
+            ? composeClientToolExecutors(
+                  createToolResultReader(() => hiddenToolResults, baseClientToolExecutor),
+                  baseClientToolExecutor
+              )
+            : baseClientToolExecutor;
 
         // Setup U2L encryption
         const encryption = await RequestEncryptionParams.create(requestKey, requestId, {
@@ -203,6 +221,7 @@ export class LumoApiClient {
 
         let recovery = requestedRecovery;
         let currentTurns = resume?.turns ?? turns;
+        let toolResultRoundStarts = resume?.toolResultRoundStarts ?? [];
         let recoveryState = resume;
         let titleState = resume?.title;
         let titleStarted = false;
@@ -308,7 +327,12 @@ export class LumoApiClient {
                     if (!recoveryState && titleState) {
                         previousJobs.push({ jobId: titleState.jobId, token: titleState.token });
                     }
-                    recoveryState = { ...newRecoveryState(currentTurns, target), previousJobs, round: rounds };
+                    recoveryState = {
+                        ...newRecoveryState(currentTurns, target),
+                        previousJobs,
+                        round: rounds,
+                        ...(pruningEnabled && { toolResultRoundStarts }),
+                    };
                     await saveCheckpoint(allowDisable);
                 }
                 if (!titleStarted) {
@@ -331,8 +355,17 @@ export class LumoApiClient {
                     finalStatus = 'succeeded';
                     break;
                 }
+                const projection = pruningEnabled
+                    ? pruneToolResults(
+                          currentTurns,
+                          baseClientToolExecutor,
+                          toolResultRoundStarts[0] ?? currentTurns.length,
+                          toolResultPruningExcludedTools
+                      )
+                    : undefined;
+                hiddenToolResults = projection?.hidden ?? new Map();
                 const plaintextRequest = await this.preparePlaintextGenerationRequest(
-                    currentTurns,
+                    projection?.turns ?? currentTurns,
                     {
                         enableExternalTools,
                         enableImageTools,
@@ -426,6 +459,7 @@ export class LumoApiClient {
                     finalStatus = 'succeeded';
                     break;
                 }
+                const toolResultRoundStart = this.withAssistantReply(currentTurns, roundReply).length;
                 const toolRound = await this.appendClientToolResults(
                     this.withAssistantReply(currentTurns, roundReply),
                     executableCalls,
@@ -433,11 +467,15 @@ export class LumoApiClient {
                     chunkCallback
                 );
                 currentTurns = toolRound.turns;
+                toolResultRoundStarts = [...toolResultRoundStarts, toolResultRoundStart].slice(
+                    -KEEP_RECENT_TOOL_ROUNDS
+                );
                 roundReply = '';
                 if (recovery && recoveryState) {
                     recoveryState = {
                         ...recoveryState,
                         turns: currentTurns,
+                        ...(pruningEnabled && { toolResultRoundStarts }),
                         phase: toolRound.endTurn || this.isGenerationStopped(signal) ? 'completed' : 'ready',
                         pendingCalls: undefined,
                     };
@@ -777,6 +815,7 @@ export class LumoApiClient {
             nextTurns.push({
                 role: Role.ToolResult,
                 content: result.content,
+                ...(result.resultReference ? { resultReference: result.resultReference } : {}),
                 ...(result.images?.length ? { toolImages: result.images } : {}),
             });
 
@@ -792,6 +831,7 @@ export class LumoApiClient {
                 await chunkCallback({
                     type: 'client_tool_result',
                     content: result.content,
+                    ...(result.resultReference ? { resultReference: result.resultReference } : {}),
                     ...(result.images?.length ? { images: result.images } : {}),
                 });
             }

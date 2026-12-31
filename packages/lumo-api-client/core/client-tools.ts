@@ -1,6 +1,8 @@
 import type { ChatCompletionsFunctionTool } from '../types-api';
 
 export { toolImageMimeType } from './tool-files';
+export type ToolResultReference = { provider: 'desktop'; resultId: string; totalBytes: number };
+
 export type ToolImage = { image_id: string; path: string; mime_type: string; data: string };
 
 export type ToolFile = {
@@ -28,6 +30,7 @@ export type PendingClientToolCall = {
 
 export type ClientToolResult = {
     content: string;
+    resultReference?: ToolResultReference;
     /** Executor-supplied files; process before persistence, never infer them from tool text. */
     files?: ToolFileAttachment[];
     /** Processed images supplied by a trusted client executor or file processor. */

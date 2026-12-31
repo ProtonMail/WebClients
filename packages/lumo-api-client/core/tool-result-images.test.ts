@@ -86,3 +86,10 @@ test('replays mixed MCP text and multiple screenshots as grouped vision inputs o
     expect(turns[0]!.content).not.toContain(image.data);
     expect(expandToolResultImages(JSON.parse(JSON.stringify(history)))).toEqual(turns);
 });
+
+it('removes native cache metadata before encryption without changing saved history', () => {
+    const reference = { provider: 'desktop' as const, resultId: 'native-id', totalBytes: 100_000 };
+    const original = { role: Role.ToolResult, content: 'preview', resultReference: reference };
+    expect(expandToolResultImages([original])).toEqual([{ role: Role.ToolResult, content: 'preview' }]);
+    expect(original).toEqual({ role: Role.ToolResult, content: 'preview', resultReference: reference });
+});

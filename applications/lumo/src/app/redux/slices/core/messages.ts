@@ -52,6 +52,7 @@ export type SetMessageUsageAction = {
 
 export type SetToolResultAction = ChunkAction & {
     toolImages?: ToolResultBlock['toolImages'];
+    resultReference?: ToolResultBlock['resultReference'];
     callId?: string;
     meta?: {
         settings: string;
@@ -199,7 +200,8 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
                 chunk.content,
                 chunk.meta,
                 chunk.callId,
-                chunk.toolImages
+                chunk.toolImages,
+                chunk.resultReference
             );
         })
         .addCase(setSuggestedQuestions, (state, action) => {

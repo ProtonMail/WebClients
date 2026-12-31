@@ -323,7 +323,8 @@ export function setToolResultInBlocks(
     toolResult: string,
     meta?: ToolResultBlock['meta'],
     toolCallId?: string,
-    toolImages?: ToolResultBlock['toolImages']
+    toolImages?: ToolResultBlock['toolImages'],
+    resultReference?: ToolResultBlock['resultReference']
 ): ContentBlock[] {
     const resolvedToolCallId = toolCallId ?? findUnpairedToolCallId(blocks);
 
@@ -335,6 +336,7 @@ export function setToolResultInBlocks(
             const block: ToolResultBlock = {
                 type: 'tool_result',
                 ...(toolImages?.length ? { toolImages } : {}),
+                resultReference,
                 content: toolResult,
                 toolResult: tryParseJSON(toolResult),
                 ...(resolvedMeta ? { meta: resolvedMeta } : {}),
@@ -348,6 +350,7 @@ export function setToolResultInBlocks(
         const block: ToolResultBlock = {
             type: 'tool_result',
             ...(resolvedImages?.length ? { toolImages: resolvedImages } : {}),
+            resultReference: resultReference ?? (prev?.content === toolResult ? prev.resultReference : undefined),
             content: toolResult,
             toolResult: tryParseJSON(toolResult),
             tool_call_id: resolvedToolCallId,
@@ -366,6 +369,7 @@ export function setToolResultInBlocks(
     const block: ToolResultBlock = {
         type: 'tool_result',
         ...(resolvedImages?.length ? { toolImages: resolvedImages } : {}),
+        resultReference: resultReference ?? (prev?.content === toolResult ? prev.resultReference : undefined),
         content: toolResult,
         toolResult: tryParseJSON(toolResult),
         ...(prev?.tool_call_id ? { tool_call_id: prev.tool_call_id } : {}),

@@ -5,7 +5,10 @@ import { ContextLengthExceededError } from '@proton/lumo-api-client/core/context
 import { GenerationInterruptedError, newRecoveryState } from '@proton/lumo-api-client/core/recovery';
 import { HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
+import * as standaloneUnleash from '@proton/unleash/standaloneClient';
 
+import { getCalibration } from '../llm/requestCalibration';
+import { estimateChatCompletionsRequestTokens } from '../llm/requestContextUsage';
 import { appendChunk, finishMessage, pushMessageRequest } from '../redux/slices/core/messages';
 import type { LumoDispatch, LumoState } from '../redux/store';
 import { extraThunkArguments } from '../redux/thunk';
@@ -18,6 +21,8 @@ import {
     removeGenerationRecovery,
 } from '../services/generation/recovery';
 import { getTerminalTypeForApiError, sendMessageWithRedux } from './lumoApiClientRedux';
+
+vi.mock('@proton/unleash/standaloneClient', () => ({ getStandaloneUnleashClient: vi.fn() }));
 
 Object.assign(globalThis, { TransformStream });
 
@@ -383,4 +388,79 @@ it('preserves the checkpoint and stops tool execution if attachment capture fail
     expect(removeGenerationRecovery).not.toHaveBeenCalled();
     expect(discardGenerationRecovery).not.toHaveBeenCalled();
     expect(finalizeGenerationRecovery).not.toHaveBeenCalled();
+});
+
+describe('tool result pruning calibration', () => {
+    it('calibrates against the prepared request instead of the original history estimate', async () => {
+        const conversationId = 'pruned-calibration';
+        vi.mocked(standaloneUnleash.getStandaloneUnleashClient).mockReturnValue({
+            isEnabled: () => true,
+            getAllToggles: () => [],
+        } as unknown as ReturnType<typeof standaloneUnleash.getStandaloneUnleashClient>);
+        vi.spyOn(LumoApiClient.prototype, 'callAssistant').mockImplementation(async (_api, _turns, options) => {
+            const request = {
+                model: 'lumo-lite',
+                stream: true,
+                messages: [{ role: 'user' as const, content: 'Question' }],
+            };
+            options?.recordRequestCallback?.(request);
+            await options?.chunkCallback?.({
+                type: 'usage',
+                usage: { prompt_tokens: estimateChatCompletionsRequestTokens(request) * 1.5 },
+            });
+            return { status: 'succeeded', turns: [], producedTurns: [] };
+        });
+        try {
+            await sendMessageWithRedux(vi.fn() as Api, [], {
+                conversationId,
+                estimatedPromptTokens: 50_000,
+            })(vi.fn(), () => ({ messages: {}, conversations: {} }) as LumoState);
+            expect(getCalibration(conversationId)).toBe(1.5);
+        } finally {
+            vi.restoreAllMocks();
+            vi.mocked(standaloneUnleash.getStandaloneUnleashClient).mockReset();
+        }
+    });
+});
+
+describe('tool result pruning flag', () => {
+    it.each([true, false])('forwards the flag value %s and excludes knowledge lookups', async (enabled) => {
+        const isEnabled = vi.fn().mockReturnValue(enabled);
+        vi.mocked(standaloneUnleash.getStandaloneUnleashClient).mockReturnValue({
+            isEnabled,
+            getAllToggles: () => [],
+        } as unknown as ReturnType<typeof standaloneUnleash.getStandaloneUnleashClient>);
+        const call = vi.spyOn(LumoApiClient.prototype, 'callAssistant').mockResolvedValue({
+            status: 'succeeded',
+            turns: [],
+            producedTurns: [],
+        });
+        try {
+            await sendMessageWithRedux(
+                vi.fn() as Api,
+                [],
+                {}
+            )(vi.fn(), () => ({ messages: {}, conversations: {} }) as LumoState);
+            expect(isEnabled).toHaveBeenCalledWith('LumoToolResultPruning');
+            expect(call).toHaveBeenCalledWith(
+                expect.any(Function),
+                [],
+                expect.objectContaining({
+                    enableToolResultPruning: enabled,
+                    toolResultPruningExcludedTools: ['read_knowledge', 'search_knowledge'],
+                })
+            );
+            await sendMessageWithRedux(vi.fn() as Api, [], { enableToolResultPruning: !enabled })(
+                vi.fn(),
+                () => ({ messages: {}, conversations: {} }) as LumoState
+            );
+            expect(call).toHaveBeenLastCalledWith(
+                expect.any(Function),
+                [],
+                expect.objectContaining({ enableToolResultPruning: !enabled })
+            );
+        } finally {
+            vi.restoreAllMocks();
+        }
+    });
 });

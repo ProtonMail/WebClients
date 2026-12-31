@@ -58,6 +58,7 @@ export function expandToolResultImages(turns: Turn[]): Turn[] {
     return turns.flatMap((turn, index): Turn[] => {
         // Client metadata must never leak into the wire request, including before encryption.
         const { toolImages, ...textTurn } = turn;
+        delete textTurn.resultReference;
         const valid = results.get(index);
         if (!toolImages || !valid) return [textTurn];
         const images = valid.filter((_image, imageIndex) => kept.has(`${index}:${imageIndex}`));

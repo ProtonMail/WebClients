@@ -593,3 +593,18 @@ describe('prepareRequest — image attachments', () => {
         });
     });
 });
+
+it('preserves a native saved-result reference while preparing conversation history', () => {
+    const reference = { provider: 'desktop' as const, resultId: 'native-id', totalBytes: 100_000 };
+    const message = {
+        id: 'assistant',
+        conversationId: 'conversation',
+        role: Role.Assistant,
+        blocks: [
+            { type: 'tool_call', content: '{"id":"call","name":"filesystem__read_file"}' },
+            { type: 'tool_result', content: 'bounded preview', resultReference: reference },
+        ],
+    } as Message;
+    const { turns } = prepareRequest({ messageChain: [message], personalization: {} as PersonalizationSettings });
+    expect(turns).toContainEqual({ role: Role.ToolResult, content: 'bounded preview', resultReference: reference });
+});

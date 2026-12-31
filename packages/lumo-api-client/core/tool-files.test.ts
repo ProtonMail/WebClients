@@ -70,3 +70,31 @@ test('leaves tool text untouched even when it resembles a native envelope', asyn
     expect((await processToolFileResult(result, processor)).content).toBe(result.content);
     expect(processor).not.toHaveBeenCalled();
 });
+
+test('preserves converted file references only when they address the complete result', async () => {
+    const reference = { provider: 'desktop' as const, resultId: 'native-id', totalBytes: 100_000 };
+    const processor = async () => ({ content: 'preview', resultReference: reference });
+    expect(await processToolFileResult({ content: '', files: [{ file }] }, processor)).toMatchObject({
+        content: 'preview',
+        resultReference: reference,
+    });
+    const combined = await processToolFileResult({ content: 'extra', files: [{ file }] }, processor);
+    expect(combined.content).toBe('extra\npreview');
+    expect(combined.resultReference).toBeUndefined();
+});
+
+test('drops pre-conversion references when content is combined or conversion fails', async () => {
+    const resultReference = { provider: 'desktop' as const, resultId: 'stale', totalBytes: 100_000 };
+    const combined = await processToolFileResult(
+        { content: 'original text', resultReference, files: [{ file }] },
+        async () => ({ content: 'converted' })
+    );
+    expect(combined.content).toBe('original text\nconverted');
+    expect(combined.resultReference).toBeUndefined();
+    const failed = await processToolFileResult({ content: '', resultReference, files: [{ file }] }, async () => {
+        throw new Error('conversion failed');
+    });
+    expect(failed.content).toBe('{"error":"conversion failed"}');
+    expect(failed.is_error).toBe(true);
+    expect(failed.resultReference).toBeUndefined();
+});

@@ -1,6 +1,11 @@
 import { vi } from 'vitest';
 
-import { createDesktopClientToolExecutor, supportsDesktopScheduleReadOnly } from './desktop-tools';
+import {
+    completeDesktopFileRead,
+    createDesktopClientToolExecutor,
+    normalizeDesktopToolResult,
+    supportsDesktopScheduleReadOnly,
+} from './desktop-tools';
 import type { DesktopExternalTools, ScheduleExecutionInput } from './desktop-tools';
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -66,4 +71,39 @@ test('conversation executors tell native which conversation each call belongs to
     expect(bridge.executeToolCalls).toHaveBeenCalledWith(expect.any(Array), undefined, {
         conversationId: 'conversation',
     });
+});
+
+test('only trusted outer metadata becomes a saved-result reference', () => {
+    const metadata = { result_id: 'native-id', total_bytes: 123_456 };
+    const content = JSON.stringify({ resultReference: metadata });
+    expect(normalizeDesktopToolResult({ content }).resultReference).toBeUndefined();
+    expect(normalizeDesktopToolResult({ content, resultReference: metadata })).toMatchObject({
+        content,
+        resultReference: { provider: 'desktop', resultId: 'native-id', totalBytes: 123_456 },
+    });
+    expect(
+        normalizeDesktopToolResult({ content, resultReference: { ...metadata, total_bytes: -1 } }).resultReference
+    ).toBeUndefined();
+});
+
+test('converted files use optional native reference transport and retain the legacy fallback', async () => {
+    bridge.completeFileRead = vi.fn(async () => 'legacy preview');
+    expect(await completeDesktopFileRead('receipt', 'converted')).toEqual({ content: 'legacy preview' });
+    bridge.completeFileReadWithReference = vi.fn(async () => ({
+        value: 'bounded preview',
+        result_reference: { result_id: 'original', total_bytes: 100_000 },
+    }));
+    expect(await completeDesktopFileRead('receipt', 'converted')).toMatchObject({
+        content: 'bounded preview',
+        resultReference: { provider: 'desktop', resultId: 'original', totalBytes: 100_000 },
+    });
+    expect(bridge.completeFileReadWithReference).toHaveBeenCalledWith('receipt', 'converted');
+    expect(bridge.completeFileRead).toHaveBeenCalledTimes(1);
+});
+
+test.each(['legacy preview', null])('falls back when the optional bridge returns %s', async (result) => {
+    bridge.completeFileRead = vi.fn(async () => 'legacy preview');
+    bridge.completeFileReadWithReference = vi.fn(async () => result);
+    expect(await completeDesktopFileRead('receipt', 'converted')).toEqual({ content: 'legacy preview' });
+    expect(bridge.completeFileRead).toHaveBeenCalledWith('receipt', 'converted');
 });

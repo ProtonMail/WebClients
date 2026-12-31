@@ -18,7 +18,7 @@ import messagesReducer, {
 import type { LumoDispatch } from '../../redux/store';
 import { USER_STOP_ABORT_REASON } from '../../services/generation/generationRegistry';
 import { markModelsUnavailable } from '../../services/modelsStore';
-import { type Message, Role, type Turn } from '../../types';
+import { type Attachment, type Message, Role, type Turn } from '../../types';
 import { sendRetrievalReplyEvent } from '../../util/telemetry';
 import type { GenerationWithCompactionParams } from './compactionFlow';
 import { runGenerationWithCompaction } from './compactionFlow';
@@ -60,6 +60,7 @@ function run(
         buildRequest,
         messageChain = chain,
         clientToolExecutor,
+        enableToolResultPruning,
     }: {
         buildTurns?: (chain: Message[]) => Turn[];
         signal?: AbortSignal;
@@ -67,6 +68,7 @@ function run(
         buildRequest?: GenerationWithCompactionParams['buildRequest'];
         messageChain?: Message[];
         clientToolExecutor?: NonNullable<GenerationWithCompactionParams['sendOptions']>['clientToolExecutor'];
+        enableToolResultPruning?: boolean;
     } = {}
 ) {
     const actions: { type: string; payload?: any }[] = [];
@@ -108,7 +110,7 @@ function run(
                     } satisfies PreparedRequest;
                 }),
             enableProactiveCompaction,
-            sendOptions: { signal, retrievalTools, clientToolExecutor },
+            sendOptions: { signal, retrievalTools, clientToolExecutor, enableToolResultPruning },
         })
     );
     return { result, actions };
@@ -362,5 +364,66 @@ it.each([
         });
         await expect(result).resolves.toEqual({ assistantMessageId: expect.any(String), status: 'succeeded' });
         expect(compactConversation).toHaveBeenCalledTimes(1);
+    }
+);
+
+it.each([true, false])(
+    'budgets files and proactive compaction against pruning enabled=%s while retaining original results for sending',
+    async (enabled) => {
+        const original = 'Original tool output. '.repeat(30_000);
+        const file = {
+            id: 'notes',
+            filename: 'notes.txt',
+            markdown: 'Full attachment contents. '.repeat(1_000),
+            processing: false,
+        } as Attachment;
+        const messageChain: Message[] = [
+            chain[0]!,
+            {
+                ...chain[1]!,
+                blocks: ['old', 'one', 'two', 'three', 'four'].flatMap((id) => [
+                    { type: 'tool_call' as const, content: JSON.stringify({ id, name: 'lookup', arguments: {} }) },
+                    { type: 'tool_result' as const, content: id === 'old' ? original : id },
+                ]),
+            },
+            {
+                ...chain[2]!,
+                blocks: [{ type: 'text', content: 'Use the file and the earlier result.' }],
+                attachments: [file],
+            },
+        ];
+        const execute = vi.fn(async () => []);
+        const budget = resolveRequestBudget({ conversationId: 'conversation' });
+        const unpruned = prepareRequest({ messageChain, attachments: [file], budget });
+        expect(unpruned.usage.usedTokens).toBeGreaterThan(budget.inputBudget);
+        expect(unpruned.usage.droppedForBudget).toEqual([file]);
+
+        vi.mocked(sendMessageWithRedux).mockImplementation(
+            (_api, turns, options) =>
+                (async () => {
+                    expect(options?.enableToolResultPruning).toBe(enabled);
+                    expect(options?.estimatedPromptTokens).toBeLessThan(budget.inputBudget);
+                    expect(turns.some((turn) => turn.content?.includes(file.markdown!.trim()))).toBe(true);
+                    expect(turns.some((turn) => turn.content === original)).toBe(enabled);
+                    return { status: 'succeeded', turns: [], producedTurns: [] };
+                }) as ReturnType<typeof sendMessageWithRedux>
+        );
+        const { result } = run(true, {
+            messageChain,
+            enableToolResultPruning: enabled,
+            clientToolExecutor: { canExecute: (name) => name === 'lookup', execute },
+            buildRequest: (candidate, clientTools, toolResultPruning) =>
+                prepareRequest({
+                    messageChain: candidate,
+                    attachments: [file],
+                    clientTools,
+                    toolResultPruning,
+                    budget,
+                }),
+        });
+        await expect(result).resolves.toMatchObject({ status: 'succeeded' });
+        expect(compactConversation).toHaveBeenCalledTimes(enabled ? 0 : 1);
+        expect(messageChain[1]!.blocks![1]!.content).toBe(original);
+        expect(execute).not.toHaveBeenCalled();
     }
 );

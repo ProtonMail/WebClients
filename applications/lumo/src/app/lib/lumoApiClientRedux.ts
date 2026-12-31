@@ -19,7 +19,8 @@ import { buildArtifactRegistry } from '../components/Conversation/artifact/artif
 import type { ForwardedSendOptions } from '../components/Conversation/compactionFlow';
 import { cryptoKeyToBase64 } from '../crypto';
 import { recordOverflow, recordPromptUsage } from '../llm/requestCalibration';
-import { estimateRequestContextUsage } from '../llm/requestContextUsage';
+import { estimateChatCompletionsRequestTokens, estimateRequestContextUsage } from '../llm/requestContextUsage';
+import { TOOL_RESULT_PRUNING_EXCLUDED_TOOLS, isToolResultPruningEnabled } from '../llm/toolResultPruning';
 import { selectAttachmentsBySpaceId } from '../redux/selectors';
 import { addAttachment, pushAttachmentRequest } from '../redux/slices/core/attachments';
 import {
@@ -137,7 +138,7 @@ export function sendMessageWithRedux(
         const generatedImageFilenames = new Set<string>();
         let servingModelID: string | undefined;
         // Local estimate of the first request, compared with the backend's real prompt size.
-        const estimatedTokens =
+        let estimatedTokens =
             estimatedPromptTokens ?? estimateRequestContextUsage(turns, options.clientTools).usedTokens;
         let failedPushPending = false;
         let assistantPushQueued = false;
@@ -159,6 +160,10 @@ export function sendMessageWithRedux(
         });
 
         const featureFlags = getLumoFeatureFlagsForChatCompletions();
+        const enableToolResultPruning =
+            recoveryRecord?.options.enableToolResultPruning ??
+            assistantOptions.enableToolResultPruning ??
+            isToolResultPruningEnabled();
 
         let pendingContent = '';
         let flushTimer: ReturnType<typeof setTimeout> | undefined;
@@ -201,6 +206,7 @@ export function sendMessageWithRedux(
                     requestKey: encryption ? await cryptoKeyToBase64(encryption.requestKey.encryptKey) : undefined,
                     options: {
                         ...assistantOptions,
+                        enableToolResultPruning,
                         artifactToolMode,
                         retrievalTools,
                         retrievalExecutionState,
@@ -235,6 +241,8 @@ export function sendMessageWithRedux(
                       }
                     : {}),
                 featureFlags,
+                enableToolResultPruning,
+                toolResultPruningExcludedTools: TOOL_RESULT_PRUNING_EXCLUDED_TOOLS,
                 chunkCallback: async (message) => {
                     if (message.type !== 'token_data' || message.target !== 'message') {
                         flushContent();
@@ -326,7 +334,12 @@ export function sendMessageWithRedux(
                             sawToolActivity = true;
                             if (messageId) {
                                 dispatch(
-                                    setToolResult({ messageId, content: message.content, toolImages: message.images })
+                                    setToolResult({
+                                        messageId,
+                                        content: message.content,
+                                        toolImages: message.images,
+                                        resultReference: message.resultReference,
+                                    })
                                 );
                             }
                             break;
@@ -591,6 +604,9 @@ export function sendMessageWithRedux(
                     }
                 },
                 recordRequestCallback: (body) => {
+                    if (enableToolResultPruning) {
+                        estimatedTokens = estimateChatCompletionsRequestTokens(body);
+                    }
                     if (messageId && conversationId) {
                         recordLastRequest(conversationId, messageId, body);
                     }

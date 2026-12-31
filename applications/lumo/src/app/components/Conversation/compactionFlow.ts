@@ -1,6 +1,7 @@
 import { composeClientToolExecutors } from '@proton/lumo-api-client/core/client-tools';
 import { isContextLengthExceededError } from '@proton/lumo-api-client/core/context-length';
 import { createDesktopClientToolExecutor, isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import type { ToolResultPruningOptions } from '@proton/lumo-api-client/core/tool-result-pruning';
 import type {
     AssistantCallOptions,
     ChatCompletionsFunctionTool,
@@ -28,6 +29,7 @@ import { collapseCompactedChain } from '../../llm/compaction/collapse';
 import { MIN_COMPACTION_TOKENS_RECLAIMED } from '../../llm/compaction/constants';
 import { NotEnoughToCompactError } from '../../llm/compaction/partition';
 import { type RequestBudget, resolveRequestBudget } from '../../llm/requestBudget';
+import { TOOL_RESULT_PRUNING_EXCLUDED_TOOLS, isToolResultPruningEnabled } from '../../llm/toolResultPruning';
 import { updateConversationStatus } from '../../redux/slices/core/conversations';
 import {
     addMessage,
@@ -111,7 +113,11 @@ export type GenerationWithCompactionParams = {
      * Rebuilds turns for a (possibly compacted) chain. Uses the shared request preparation,
      * resolving the request budget at call time so recalibration after an overflow applies.
      */
-    buildRequest: (chain: Message[], clientTools: ChatCompletionsFunctionTool[]) => PreparedRequest;
+    buildRequest: (
+        chain: Message[],
+        clientTools: ChatCompletionsFunctionTool[],
+        toolResultPruning?: ToolResultPruningOptions
+    ) => PreparedRequest;
     /** Full conversation attachments, so compaction can account for real attachment token cost. */
     attachments?: Attachment[];
     /** Per-message attachment exclusions, so excluded files aren't counted as reclaimed. */
@@ -335,6 +341,11 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                 return resolvedExecutor.execute(...args);
             },
         };
+        const enableToolResultPruning = sendOptions.enableToolResultPruning ?? isToolResultPruningEnabled();
+        const toolResultPruning =
+            enableToolResultPruning && resolvedExecutor
+                ? { executor: resolvedExecutor, excludedTools: TOOL_RESULT_PRUNING_EXCLUDED_TOOLS }
+                : undefined;
 
         try {
             await waitForModels(MODELS_WAIT_MS);
@@ -348,11 +359,11 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                     conversationId,
                 });
             const estimateRequest = (candidate: Message[]): number => {
-                return buildRequest(candidate, clientTools).usage.usedTokens;
+                return buildRequest(candidate, clientTools, toolResultPruning).usage.usedTokens;
             };
             const shouldCompact = (candidate: Message[]): boolean => {
                 const budget = getBudget();
-                const usage = buildRequest(candidate, clientTools).usage;
+                const usage = buildRequest(candidate, clientTools, toolResultPruning).usage;
                 const shedsFiles =
                     usage.droppedForBudget.length > 0 ||
                     usage.excerptedForBudget.size > 0 ||
@@ -460,13 +471,14 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                         artifactToolMode: sendOptions.artifactToolMode,
                     });
                 }
-                const request = buildRequest(currentChain, clientTools);
+                const request = buildRequest(currentChain, clientTools, toolResultPruning);
                 const attemptEstimate = request.usage.usedTokens;
                 try {
                     streamOwnsPersistence = true;
                     const result = await dispatch(
                         sendMessageWithRedux(api, request.turns, {
                             ...sendOptions,
+                            enableToolResultPruning,
                             estimatedPromptTokens: attemptEstimate,
                             retrievalTools: sendOptions.retrievalTools && {
                                 ...sendOptions.retrievalTools,

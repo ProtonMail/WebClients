@@ -84,6 +84,7 @@ import type {
     PendingClientToolCall,
     ToolFileProcessor,
     ToolImage,
+    ToolResultReference,
 } from './client-tools';
 import type { GenerationRecovery, GenerationRecoveryState } from './recovery';
 
@@ -127,7 +128,7 @@ export {
     type WireImage,
 };
 export type EncryptedTurn = EncryptedWireTurn;
-export type Turn = WireTurn & { toolImages?: ToolImage[] };
+export type Turn = WireTurn & { toolImages?: ToolImage[]; resultReference?: ToolResultReference };
 
 // Re-export functions with aliases
 export {
@@ -195,7 +196,12 @@ export interface LumoApiClientConfig {
 
 // Callback types
 /** Emitted locally after client execution; not accepted by the server stream parser. */
-export type ClientToolResultMessage = { type: 'client_tool_result'; content: string; images?: ToolImage[] };
+export type ClientToolResultMessage = {
+    type: 'client_tool_result';
+    content: string;
+    images?: ToolImage[];
+    resultReference?: ToolResultReference;
+};
 export type ChunkCallback = (message: GenerationResponseMessage | ClientToolResultMessage) => Promise<void> | void;
 export type FinishCallback = (status: Status) => Promise<void> | void;
 export type RecordRequestCallback = (body: ChatCompletionsRequest) => void;
@@ -244,6 +250,10 @@ export interface AssistantCallOptions {
      * human-in-the-loop approval inside `execute()` before running mutation handlers.
      */
     clientToolExecutor?: ClientToolExecutor;
+    /** Hide older large client tool results in model requests and allow bounded retrieval. */
+    enableToolResultPruning?: boolean;
+    /** Tools whose results must not be copied into independently persisted retrieval results. */
+    toolResultPruningExcludedTools?: string[];
     /**
      * Receives the main message's request body in plaintext, before U2L encryption, once per round (client-tool
      * loops send several). It never carries `request_key`/`request_id`. Title and suggested-question requests

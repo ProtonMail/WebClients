@@ -1,3 +1,4 @@
+import type { ToolResultPruningOptions } from '@proton/lumo-api-client/core/tool-result-pruning';
 import type { ChatCompletionsFunctionTool } from '@proton/lumo-api-client/core/types';
 
 import { CREATE_ARTIFACT_TOOL_NAME } from '../components/Conversation/artifact/createArtifactTool';
@@ -199,6 +200,7 @@ export type PrepareRequestOptions = {
     estimateOnly?: boolean;
     /** Who builds the request, reported by the loop detector (`util/loopDetector`). */
     source?: PrepareRequestSource;
+    toolResultPruning?: ToolResultPruningOptions;
 };
 
 type PrepareRequestSource = 'context-usage' | 'send';
@@ -267,6 +269,7 @@ function buildPreparedRequest({
     retryInstructions,
     clientTools = [],
     estimateOnly = false,
+    toolResultPruning,
 }: PrepareRequestOptions): PreparedRequest {
     const summarizedIds = getSummarizedMessageIds(messageChain, messageMap);
     const attachedIds = new Set(messageChain.flatMap((message) => message.attachments?.map((file) => file.id) ?? []));
@@ -300,6 +303,7 @@ function buildPreparedRequest({
                     role: Role.ToolResult,
                     content: block.content,
                     ...(block.toolImages?.length ? { toolImages: block.toolImages } : {}),
+                    ...(block.resultReference ? { resultReference: block.resultReference } : {}),
                 };
             }
             return { role: message.role, content: sanitizeContent(message.role, block.content) };
@@ -340,7 +344,8 @@ function buildPreparedRequest({
     ];
     const historyUsage = estimateRequestContextUsage(
         [...prefix, ...history.flatMap(({ turns }) => turns), ...retryTurns],
-        clientTools
+        clientTools,
+        toolResultPruning
     );
     const selection = resolveRequestContextFiles(
         effectiveChain,
@@ -407,7 +412,7 @@ function buildPreparedRequest({
     return {
         turns: nonemptyTurns.map(({ contextCategory, fileContent, ...turn }) => turn),
         usage: {
-            ...estimateRequestContextUsage(nonemptyTurns, clientTools),
+            ...estimateRequestContextUsage(nonemptyTurns, clientTools, toolResultPruning),
             hasCompaction: summarizedIds.size > 0,
             activeFiles: selection.files,
             droppedForBudget: selection.droppedForBudget,

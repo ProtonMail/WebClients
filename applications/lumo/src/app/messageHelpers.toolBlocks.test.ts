@@ -245,3 +245,14 @@ describe('findToolResultForCall', () => {
         expect(findToolResultForCall(blocks, call)?.content).toBe(result);
     });
 });
+
+it('keeps saved-result references across replay and clears them when output changes', () => {
+    const reference = { provider: 'desktop' as const, resultId: 'native-id', totalBytes: 100_000 };
+    let blocks = setToolResultInBlocks([], 'preview', undefined, 'call', undefined, reference);
+    expect(blocks[0]).toMatchObject({ content: 'preview', resultReference: reference });
+    blocks = setToolResultInBlocks(blocks, 'preview', undefined, 'call');
+    expect(blocks[0]).toMatchObject({ content: 'preview', resultReference: reference });
+    blocks = setToolResultInBlocks(blocks, 'replacement', undefined, 'call');
+    expect(blocks[0].content).toBe('replacement');
+    expect('resultReference' in blocks[0] ? blocks[0].resultReference : undefined).toBeUndefined();
+});

@@ -179,6 +179,7 @@ export async function persistGenerationCheckpoint(params: {
             clientTools: options.clientTools,
             serverTools: options.serverTools,
             enableDesktopTools: options.enableDesktopTools,
+            enableToolResultPruning: options.enableToolResultPruning,
             artifactToolMode: options.artifactToolMode,
             artifactPresentationEnabled: options.artifactPresentationEnabled,
             enableAskUserQuestionsTool: options.enableAskUserQuestionsTool,
