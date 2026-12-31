@@ -503,7 +503,7 @@
         "Ayrıntılar"
       ],
       "Disable alias": [
-        "Takma adı kullanımdan dışı bırak"
+        "Takma adı kullanımdan kaldır"
       ],
       "Disabling alias": [
         "Takma ad devre dışı bırakılıyor"
@@ -605,7 +605,7 @@
         "${ darkWebMonitoring } özelliğini aç"
       ],
       "enable desktop notifications": [
-        "masaüstü bildirimlerini açmak"
+        "masaüstü bildirimlerini etkinleştir"
       ],
       "Encryption": [
         "Şifreleme"
@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Outlook üzerinden içe aktar"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Önemli bir güncelleme yayınlanmış. Uygulamayı kullanmayı sürdürmek için son sürüme güncelleyin. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Önemli bir güncelleme yayınlanmış. Uygulamayı kullanmayı sürdürmek için son sürüme güncelleyin (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Sabah"
@@ -1017,7 +1017,7 @@
         "${ ariaLabelTitle } ile ilgili ayrıntılı bilgi"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -1092,10 +1092,10 @@
         "İstenmeyen kutusuna taşı ve abonelikten ayrıl"
       ],
       "Move to trash": [
-        "Çöp kutusuna taşı"
+        "Çöpe at"
       ],
       "Move to Trash": [
-        "Çöp kutusuna taşı"
+        "Çöpe at"
       ],
       "Move to...": [
         "Taşı..."
@@ -1643,6 +1643,9 @@
       "Subscribe now": [
         "Şimdi abone ol"
       ],
+      "Switch account": [
+        "Hesap değiştir"
+      ],
       "Switch or add account": [
         "Hesap değiştir veya ekle"
       ],
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Anahtara güven",
         "Anahtarlara güven"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "${ account } hesabına geç"
       ]
     },
     "Action: attachment": {
@@ -2380,10 +2388,10 @@
     },
     "Browser support notice": {
       "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
-        "${ BRAND_NAME } için Ocak 2027'den itibaren iOS veya iPadOS ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Aygıtınızı güncelleyin veya başka bir aygıt kullanın. ${ learnMore }"
+        "${ BRAND_NAME } için Ocak 2027 tarihinden başlayarak iOS veya iPadOS ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Aygıtınızı güncelleyin veya başka bir aygıt kullanın. ${ learnMore }"
       ],
       "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
-        "${ BRAND_NAME } için Ocak 2027’den itibaren Safari ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Safari’yi güncelleyin veya desteklenen bir tarayıcıya geçin. ${ learnMore }"
+        "${ BRAND_NAME } için Ocak 2027 tarihinden başlayarak Safari ${ nextMinimum } veya daha yeni bir sürüm gerekecek. Safari sürümünüzü güncelleyin veya desteklenen bir tarayıcıya geçin. ${ learnMore }"
       ]
     },
     "Bug category": {
@@ -2854,7 +2862,7 @@
         "${ upsellPlanName } tarifesini deneyin ve tüm ücretli e-posta ve takvim özelliklerine erişmeye devam edin."
       ],
       "Ultra fast and private VPN": [
-        "Çok hızlı ve güvenli VPN"
+        "Çok hızlı ve gizli VPN"
       ]
     },
     "Checkout row": {
@@ -2963,7 +2971,7 @@
         "Gizlilik odaklı yapay zeka yardımcısı"
       ],
       "Private video calls for the conversations that matter.": [
-        "Önemli görüşmeler için güvenli görüntülü çağrılar."
+        "Önemli görüşmeler için gizli görüntülü çağrılar."
       ]
     },
     "color": {
@@ -4428,7 +4436,7 @@
         "Yeni Gmail iletilerini ${ MAIL_APP_NAME } ile alın. Eski e-postalarınız Gmail üzerinde kalır."
       ],
       "request access from your admin": [
-        "yöneticinizden erişim isteyin"
+        "yöneticinizden erişim izni isteyin"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Bir e-postaya sağ tıklayın ve \"Şuraya taşı\" seçeneğini seçin ya da e-postayı sürükleyip başka bir kategoriye bırakın. Benzer e-postalar bundan sonra otomatik olarak oraya sıralanacak."
@@ -5038,7 +5046,7 @@
         "Kök klasör paylaşılamaz"
       ],
       "Cannot verify the author of this file": [
-        "Bu dosyanın yazarı doğrulanamadı"
+        "Bu dosyanın sahibi doğrulanamadı"
       ],
       "Cannot verify who uploaded this file": [
         "Bu dosyayı yükleyen kişi doğrulanamadı"
@@ -5105,7 +5113,7 @@
         "Oluşturulan kasa açılamadı"
       ],
       "Could not open updated vault": [
-        "Güncellenmiş kasa açılamadı."
+        "Güncellenmiş kasa açılamadı"
       ],
       "Could not read part of this file: ${ message }": [
         "Bu dosyanın bir parçası okunamadı: ${ message }"
@@ -5360,7 +5368,7 @@
         "Davet bulunamadı"
       ],
       "Item content cannot exceed 40KB": [
-        "Öge içeriği 40KB boyutundan büyük olamaz."
+        "Öge içeriği 40KB boyutundan büyük olamaz"
       ],
       "Item not found": [
         "Öge bulunamadı"
@@ -5496,7 +5504,7 @@
         "Ödeme işlemi iptal edildi"
       ],
       "Payment process consumed": [
-        "Ödeme işlemi kullanıldı."
+        "Harcanan ödeme işlemi"
       ],
       "Payment process failed": [
         "Ödeme işlemi tamamlanamadı"
@@ -5515,9 +5523,6 @@
       ],
       "Please activate your search again": [
         "Lütfen arama özelliğini yeniden açın."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Lütfen ABN numaranızın sınır ötesi KDV için kayıtlı olup olmadığını kontrol edin."
       ],
       "Please complete the billing details": [
         "Lütfen fatura bilgilerini tamamlayın"
@@ -5681,7 +5686,7 @@
         "Bazı etiket adlarınız ${ MAIL_APP_NAME } tarafından izin verilen en fazla karakter sayısı sınırını aşıyor. Lütfen bu adları düzenlemek için içe aktarma işlemini özelleştirin."
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "Something went wrong while converting the address": [
         "Adres dönüştürülürken bir sorun oluştu"
@@ -5693,7 +5698,7 @@
         "Kullanılabilecek etki alanları alınırken bir sorun oluştu"
       ],
       "Something went wrong, please try again later": [
-        "Bir sorun oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun oluştu. Lütfen yeniden deneyin."
@@ -5777,6 +5782,9 @@
       "There was an error when exporting the contacts vCards": [
         "Kişilerin vCard dosyaları dışa aktarılırken bir hata oluştu."
       ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Bu ABN numarası GST için kayıtlı değil. İlerlemek için bu alanı boş bırakın."
+      ],
       "This action cannot be performed": [
         "Bu işlem yapılamaz"
       ],
@@ -5829,7 +5837,7 @@
         "Bu iletide, geçerli tarayıcınızda düzgün açılamayacak bazı bağlantı adresleri bulunuyor olabilir."
       ],
       "Too many server errors, please try again later": [
-        "Çok fazla sunucu hatası oluştu. Lütfen bir süre sonra yeniden deneyin."
+        "Çok fazla sunucu sorunu çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Too many server requests, please try again later": [
         "Çok fazla sayıda sunucu isteği yapıldı. Lütfen bir süre sonra yeniden deneyin"
@@ -5847,7 +5855,7 @@
         "Beklenmeyen bir hata oluştu. Kişiler içe aktarılamadı"
       ],
       "Unexpected error, we can't import the files": [
-        "Beklenmeyen bir hata oluştu. Dosyalar içe aktarılamadı."
+        "Beklenmeyen bir sorun çıktı. Dosyalar içe aktarılamadı"
       ],
       "Unknown conflict strategy: ${ strategy }": [
         "Çakışma yöntemi bilinmiyor: ${ strategy }"
@@ -5871,10 +5879,10 @@
         "Küçük harf, rakam ve tire karakterlerini kullanın."
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "VAT number must start with ${ prefixes }": [
         "KDV numarası ${ prefixes } ile başlamalıdır."
@@ -6598,7 +6606,7 @@
     },
     "Footer": {
       "${ BRAND_NAME }. Privacy by default.": [
-        "${ BRAND_NAME }. Varsayılan olarak gizlilik."
+        "${ BRAND_NAME }. Gizlilik odaklı."
       ]
     },
     "forwardmessage": {
@@ -6862,7 +6870,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -7468,8 +7476,8 @@
         "${ selectedContactsLength }/${ contactsLength } kişi seçildi"
       ],
       "${ selectedCount } selected": [
-        "${ selectedCount } öge seçildi",
-        "${ selectedCount } öge seçildi"
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } klasör seçildi",
@@ -7577,13 +7585,13 @@
         "Her kullanıcı için 1 kasa"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iade garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ BRAND_NAME } hesabınıza yeni bir oturum açma işlemi için onayınız gerekiyor."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
         "E-posta kutunuzda eski e-postaları bulmaktan yanıt taslakları hazırlamaya kadar size nasıl yardımcı olabileceğim ve neleri yapamayacağım ile ilgili kısa bir özet."
@@ -7592,7 +7600,7 @@
         "Duyurunun göndericisine, bu e-posta listesinden ayrılma isteği gönderilecek ve bu işlem otomatik olarak yapılacak."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
-        "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin güvende kalmasını sağlar."
+        "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin gizli kalmasını sağlar."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
         "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. İlerlemek için bunu yaptığınızı onaylayın."
@@ -8039,7 +8047,7 @@
         "Etiket oluştur"
       ],
       "Creating multiple free accounts is not permitted by our ${ termsLink }.": [
-        "Birden fazla ücretsiz hesap oluşturulmasına ${ termsLink } kapsamında izin verilmez."
+        "${ termsLink } birden fazla ücretsiz hesap oluşturulmasına izin vermez."
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Önceki abonelik tarifenizin kullanılmayan bölümünden kalan kredi"
@@ -8279,7 +8287,7 @@
         "Masaüstü uygulamasıyla daha hızlı, odaklanmış bir e-posta deneyiminin tadını çıkarın."
       ],
       "Ensure fully private and encrypted communication. Claim your free ${ BRAND_NAME } email address now.": [
-        "Tümüyle güvenli ve şifrelenmiş iletişim sağlayın. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
+        "Tümüyle gizli ve şifrelenmiş iletişim sağlayın. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
       ],
       "Enter code": [
         "Kodu yazın"
@@ -8364,7 +8372,7 @@
         "${ price } karşılığında"
       ],
       "For additional information and to remove restrictions, please login at ${ mailLink }.": [
-        "Ayrıntılı bilgi almak ve kısıtlamaları kaldırmak için lütfen ${ mailLink } ile oturum açın."
+        "Ayrıntılı bilgi almak ve sınırlamaları kaldırmak için lütfen ${ mailLink } ile oturum açın."
       ],
       "For anytime access to email and an optimized mobile experience, download our ${ androidAppLink } or ${ iosAppLink }.": [
         "E-postanıza istediğiniz zaman erişebilmek ve optimize edilmiş bir mobil deneyim için ${ androidAppLink } ya da ${ iosAppLink } uygulamamızı indirin."
@@ -8420,7 +8428,7 @@
         "Google Pay işareti"
       ],
       "Governments and ISPs can monitor your online activity. By hiding your real IP and encrypting your activity your browsing becomes private.": [
-        "Hükümetler ve İSS'ler çevrim içi etkinliğinizi izleyebilir. Gerçek IP adresiniz gizlenip etkinliğiniz şifrelendiğinde gezinmeniz güvenli hâle gelir."
+        "Hükümetler ve İSS'ler çevrim içi etkinliğinizi izleyebilir. Gerçek IP adresiniz gizlenip etkinliğiniz şifrelendiğinde gezinmeniz gizli hâle gelir."
       ],
       "Has ${ numAttachments } attachment (${ numAttachmentsSize })": [
         "${ numAttachments } ek dosya var (${ numAttachmentsSize })",
@@ -8481,7 +8489,7 @@
         "Fikrinizi değiştirirseniz, istediğiniz zaman yeniden abone olabilirsiniz. Ayrılmanıza üzüldük!"
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -8989,7 +8997,7 @@
         "Telefon numarası"
       ],
       "Plain text": [
-        "Düz metin"
+        "Düz yazı"
       ],
       "Please add at least one recipient.": [
         "Lütfen en az bir alıcı ekleyin."
@@ -9101,7 +9109,7 @@
         "Gizli gezinme (veya “gizli” kip) yalnızca aygıtınızda etkinliğinizin gizliliğini korumak için kullanışlıdır. Tarayıcınızın gezinme geçmişinizi ve tanımlama bilgilerini kaydetmesini engeller, ancak sizi görünmez yapmaz. İnternet hizmeti sağlayıcınız, ağ yöneticiniz ve ziyaret ettiğiniz siteler çevrim içi ortamda ne yaptığınızı görmeyi sürdürebilir."
       ],
       "Private by design.": [
-        "Tasarım gereği güvenli."
+        "Tasarım gereği gizli."
       ],
       "Proofread selection": [
         "Seçimi düzelt"
@@ -9336,7 +9344,7 @@
         "Hedef klasörü seçin"
       ],
       "Select a folder to move to.": [
-        "Taşımak için bir klasör seçin."
+        "Taşınacak bir klasör seçin."
       ],
       "Select all ${ elementsCount } in ${ location }": [
         "${ location } içindeki ${ elementsCount } ögeyi seç",
@@ -9449,7 +9457,7 @@
         "Bu yazışmanın ertelenmesi iptal edilecek."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
-        "Bazı devletler belirli sitelere erişimi engeller veya kısıtlar. VPN, etkinliğinizi ve kimliğinizi güvenli tutarken engellemeyi aşmanıza yardımcı olur."
+        "Bazı devletler belirli sitelere erişimi engeller veya kısıtlar. VPN, etkinliğinizi ve kimliğinizi gizli tutarken sansürü aşmanıza yardımcı olur."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Bazı siteler ve yayın akışı hizmetleri, içeriklerini bölgelere göre engeller. Bir VPN, bu kısıtlamaları aşmanızı ve internete özgürce erişmenizi sağlar."
@@ -9562,7 +9570,7 @@
         "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "İfşa edilen bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
+        "Açığa çıkan bilgiler bir üçüncü taraf hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
       "The initial setup may take a few minutes.": [
         "İlk kurulum birkaç dakika sürebilir."
@@ -9632,8 +9640,8 @@
         "Bu yazışmada, çöpe atılmış iletiler var."
       ],
       "This conversation will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Bu yazışma istenmeyen olarak işaretlenecek. Gelecekteki e-postalardan abonelikten ayrılmak da ister misiniz?",
-        "Bu yazışmalar istenmeyen olarak işaretlenecek. Gelecekteki e-postalardan abonelikten ayrılmak da ister misiniz?"
+        "Bu yazışma istenmeyen olarak işaretlenecek. Gelecekte bu e-postaları almamak için aboneliği sonlandırmak da ister misiniz?",
+        "Bu yazışmalar istenmeyen olarak işaretlenecek. Gelecekte bu e-postaları almamak için aboneliği sonlandırmak da ister misiniz?"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
         "Bu e-posta, etki alanının kimlik doğrulama gereksinimlerini karşılayamadı. E-posta, sahte ya da hatalı iletilmiş olabilir."
@@ -9693,14 +9701,14 @@
         "Bu ileti, henüz güvenilmemiş olan ekli anahtar ile imzalanmış."
       ],
       "This message will be automatically deleted at ${ value }": [
-        "Bu ileti ${ value } zamanında otomatik olarak silinecek."
+        "Bu ileti ${ value } zamanında otomatik olarak silinecek"
       ],
       "This message will be automatically deleted on ${ value }": [
         "Bu ileti ${ value } zamanında otomatik olarak silinecek"
       ],
       "This message will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Bu ileti istenmeyen olarak işaretlenecek. Gelecekteki e-postalardan abonelikten ayrılmak da ister misiniz?",
-        "Bu iletiler istenmeyen olarak işaretlenecek. Gelecekteki e-postalardan abonelikten ayrılmak da ister misiniz?"
+        "Bu ileti istenmeyen olarak işaretlenecek. Gelecekteki e-postaların aboneliğinden ayrılmak da ister misiniz?",
+        "Bu iletiler istenmeyen olarak işaretlenecek. Gelecekteki e-postaların aboneliğinden ayrılmak da ister misiniz?"
       ],
       "This message will be moved to Drafts so you can edit it. You'll need to reschedule when it will be sent.": [
         "Bu ileti, düzenleyebilmeniz için Taslaklar'a taşınacak. Gönderim zamanını yeniden planlamanız gerekecek."
@@ -9811,7 +9819,7 @@
         "Verilerinizi kurtarmak için, verilerin oluşturulduğu sırada kullanılan hesap anahtarını yeniden kullanıma almalısınız. Bunun için anahtar oluşturulurken kullanılan parolayı bilmeniz gerekir."
       ],
       "To remove restrictions, you can upgrade to a paid plan.": [
-        "Kısıtlamaları kaldırmak için ücretli bir tarifeye yükseltebilirsiniz."
+        "Sınırlamaları kaldırmak için ücretli bir tarifeye yükseltebilirsiniz."
       ],
       "To unsubscribe from this mailing list, an email will be sent from ${ boldFrom } with following details as defined by the sender of the newsletter:": [
         "Bu e-posta listesinden ayrılmak için, bültenin göndericisinin belirlediği aşağıdaki bilgilerle ${ boldFrom } adresinden bir e-posta gönderilecek:"
@@ -10208,7 +10216,7 @@
         "${ MAX_CALENDARS_FREE } tane takvim tutabilirsiniz. Aboneliğinizi iptal etmeden önce lütfen paylaşılan takvim bağlantılarını ve takvimlerinizi paylaştığınız tüm ${ BRAND_NAME } kullanıcılarını kaldırın."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
@@ -10391,7 +10399,7 @@
         "${ plan } aboneliğiniz ${ PASS_SHORT_APP_NAME } Lifetime aboneliğiyle değiştirilecek. Aboneliğinizin kalan tutarı hesabınıza eklenecek. ${ PASS_SHORT_APP_NAME } Lifetime fırsatının yenileme fiyatı yoktur, ${ PASS_SHORT_APP_NAME } hizmetine ömür boyu erişim için tek seferlik ödeme yapılır."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Erişiminiz yakında kısıtlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
+        "Erişme izniniz yakında sınırlanacak. ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini korumak için ${ subscribeLink } ya da ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -10488,7 +10496,7 @@
         "Fiziksel konumunuz görülebilir ve internete erişiminizi kısıtlamak için kullanılabilir."
       ],
       "Your private writing assistant": [
-        "Güvenli yazma yardımcınız"
+        "Gizli yazma yardımcınız"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
         "Zamanlanmış tarifeniz ${ renewalTime } tarihinde başlayacak ve her ${ cycle } ayda bir otomatik olarak yenilenecek.",
@@ -10593,7 +10601,7 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "\"Anahtara güven\" üzerine tıklamak bu herkese açık anahtarı bu göndericiyle ilişkilendirir ve bu adresten gelen e-postalar otomatik olarak kriptografik biçimde doğrulanır."
+        "\"Anahtara güven\" üzerine tıklamak bu herkese açık anahtarı bu göndericiyle ilişkilendirir ve bu adresten gelen e-postalar otomatik olarak şifreyleme ile doğrulanır."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
         "\"Anahtara güven\" üzerine tıklamak yeni bir kişi ekler ve bu herkese açık anahtarı bu göndericiyle ilişkilendirir. Bu adresten gelen e-postalar otomatik olarak şifrelemeyle doğrulanır."
@@ -11051,7 +11059,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Colors": [
         "Renkler"
@@ -11645,7 +11653,7 @@
         "Birincil - Dikkatinizi gerektiren her şey ve kapatılmış kategorilerden gelen e-postalar"
       ],
       "Promotions": [
-        "Promosyonlar"
+        "Kazançlar"
       ],
       "Promotions - Deals, offers, and marketing emails": [
         "Tanıtımlar - Fırsatlar, teklifler ve pazarlama e-postaları"
@@ -11678,7 +11686,7 @@
         "Bölge"
       ],
       "Regular expression": [
-        "Düzenli ifade"
+        "Kurallı ifade"
       ],
       "Remember my choice": [
         "Seçimimi hatırla"
@@ -12280,7 +12288,7 @@
         "Hüküm ve koşullar"
       ],
       "terms of service": [
-        "hizmet şartları"
+        "hizmet koşulları"
       ],
       "This ICS file contains more than one event. Please download it and import the events in ${ CALENDAR_APP_NAME }": [
         "Bu ICS dosyasında birden fazla etkinlik var. Lütfen dosyayı indirin ve ${ CALENDAR_APP_NAME } içine aktarın"
@@ -12528,7 +12536,7 @@
         "Genişletilmiş görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -12724,7 +12732,7 @@
         "${ senderString }, ${ date } tarihinde şunu yazdı:"
       ],
       "Regular expression rule": [
-        "Düzenli ifade kuralı"
+        "Kurallı ifade kuralı"
       ],
       "Wildcard pattern matching rule": [
         "Genel arama karakteri modeli eşleştirme kuralı"
@@ -12956,7 +12964,7 @@
     },
     "new_plans: Action": {
       "Get ${ planTitle }": [
-        "${ planTitle } edin"
+        "${ planTitle } edinin"
       ]
     },
     "new_plans: action": {
@@ -13278,10 +13286,10 @@
         "Öncelikli destek ve canlı sohbet"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
-        "Güvenli yapay zeka sohbeti (${ LUMO_APP_NAME })"
+        "Gizli yapay zeka sohbeti (${ LUMO_APP_NAME })"
       ],
       "Private photo backup": [
-        "Güvenli fotoğraf yedekleme"
+        "Gizli fotoğraf yedekleme"
       ],
       "Proofread and refine your emails": [
         "E-postalarınızı düzeltin ve düzenleyin"
@@ -13662,7 +13670,7 @@
         "Bir klasör gibi kasalar da ögelerinizi düzenlemeye yardımcı olur"
       ],
       "Lock down your company resources from the public internet and make them accessible only via your private gateways": [
-        "Kuruluş kaynaklarınızın herkese açık internet üzerinde olmasını engelleyin ve yalnızca güvenli ağ geçitleriniz üzerinden erişime açın"
+        "Kuruluş kaynaklarınızın herkese açık internet üzerinde olmasını engelleyin ve yalnızca gizli ağ geçitleriniz üzerinden erişime açın"
       ],
       "Manage your subscription, including customization of your plan. Payment methods accepted are credit card, PayPal, cryptocurrency, and wire transfer.": [
         "Tarifenizin özelleştirilmesi ile birlikte aboneliğinizi yönetin. Kredi kartı, PayPal, kripto para ve banka havalesi ile ödeme yapabilirsiniz."
@@ -13812,7 +13820,7 @@
         "Çoklu platform desteği"
       ],
       "Private gateways": [
-        "Güvenli ağ geçitleri"
+        "Gizli ağ geçitleri"
       ],
       "Support for ${ n } custom email domain": [
         "${ n } özel e-posta etki alanı desteği",
@@ -14072,7 +14080,7 @@
         "E-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın"
       ],
       "Bring your existing emails into ${ MAIL_APP_NAME } so you can manage everything from one private inbox.": [
-        "Var olan e-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın. Böylece her şeyi tek bir güvenli gelen kutusundan yönetebilirsiniz."
+        "Var olan e-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın. Böylece her şeyi tek bir gizli gelen kutusundan yönetebilirsiniz."
       ],
       "Choose a provider": [
         "Bir hizmet sağlayıcı seçin"
@@ -14179,7 +14187,7 @@
         "Dikkat dağıtmayan e-posta deneyimi"
       ],
       "Download the desktop app": [
-        "Masaüstü uygulamasını indir"
+        "Bilgisayar uygulamasını indirin"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Masaüstü uygulamasıyla daha hızlı, daha odaklı bir e-posta deneyiminin tadını çıkarın."
@@ -14287,7 +14295,7 @@
         "Başlamak için görüntülenecek bir ad seçin. E-posta gönderdiğinizde, bir etkinliğe davet ettiğinizde veya bir dosya paylaştığınızda kişilerin göreceği ad budur."
       ],
       "Use it for private or sensitive mail": [
-        "Güvenli veya hassas e-postalarınız için kullanın"
+        "Gizli veya hassas e-postalarınız için kullanın"
       ],
       "Use it mostly for sign-ups and accounts": [
         "Bunu çoğunlukla kayıt işlemleri ve hesaplar için kullanın"
@@ -14402,7 +14410,7 @@
         "Deneme süresinin sonuna kadar ${ planTitle } tarifesini ücret ödemeden kullanabilirsiniz."
       ],
       "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
-        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sona eriyor."
+        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sonra erecek."
       ],
       "Your free trial has started": [
         "Ücretsiz deneme süreniz başladı"
@@ -14587,7 +14595,7 @@
         "Tarifeyi düşürmeyi onayla"
       ],
       "Keep ${ passBusinessPlanTitle }": [
-        "${ passBusinessPlanTitle } tarifesini koru"
+        "${ passBusinessPlanTitle } tarifesinde kal"
       ]
     },
     "pass_signup_2024: Info": {
@@ -14686,7 +14694,7 @@
         "İzin verilmedi, yönetici yetkileri kısıtlandı."
       ],
       "Private users can be promoted to admin when they've signed in for the first time": [
-        "Güvenli kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir."
+        "Gizli kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir."
       ],
       "The organization key must be activated first.": [
         "Önce kuruluş anahtarı kullanıma alınmalıdır."
@@ -15733,8 +15741,8 @@
         "Yine de e-postayı göndermek ister misiniz?"
       ],
       "We have detected errors. Your email cannot be sent to the email address entered due to the following reason:": [
-        "Hatalar tespit ettik. E-postanız girilen e-posta adresine şu nedenle gönderilemez:",
-        "Hatalar tespit ettik. E-postanız girilen e-posta adreslerinin hiçbirine şu nedenlerle gönderilemez:"
+        "Bazı sorunlar bulundu. E-postanız şu nedenlerle yazılan e-posta adresine gönderilemiyor:",
+        "Bazı sorunlar bulundu. E-postanız şu nedenlerle yazılan e-posta adreslerine gönderilemiyor:"
       ],
       "We have detected some errors. Your email cannot be sent to one or more of the email addresses entered due to the following reasons:": [
         "Bazı hatalar tespit ettik. E-postanız, girdiğiniz e-posta adreslerinden birine ya da birkaçına aşağıdaki nedenlerle gönderilemez:"
@@ -15749,8 +15757,8 @@
         "Şu adresler geçersiz: ${ invalidAddresses }"
       ],
       "We have detected some warnings. The following email address may not receive emails:": [
-        "Bazı uyarılarla karşılaştık. Şu e-posta adresi e-postaları alamayabilir:",
-        "Bazı uyarılarla karşılaştık. Şu e-posta adresleri e-postaları alamayabilir:"
+        "Bazı uyarılar bulundu. Şu e-posta adresi e-postaları alamayabilir:",
+        "Bazı uyarılar bulundu. Şu e-posta adresleri e-postaları alamayabilir:"
       ]
     },
     "Sender verification details": {
@@ -16043,7 +16051,7 @@
         "Uygulamada daha hızlı"
       ],
       "Private, fast, and organized": [
-        "Güvenli, hızlı ve düzenli"
+        "Gizli, hızlı ve düzenli"
       ]
     },
     "Snooze info": {
@@ -17851,7 +17859,7 @@
         "${ appName[APP_NAME] } uygulamalarını edin"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Gift": [
         "Hediye"
@@ -18077,7 +18085,7 @@
         "Ertelenmiş bir ileti taşınıyor"
       ],
       "Multiple accounts, 1 private inbox": [
-        "Birden çok hesap, 1 güvenli gelen kutusu"
+        "Birden çok hesap, 1 gizli gelen kutusu"
       ],
       "My files": [
         "Dosyalarım"
@@ -18122,7 +18130,7 @@
         "Herhangi bir ek dosya bulunamadı"
       ],
       "No breaches detected": [
-        "Ele geçirilme algılanmadı"
+        "Herhangi bir veri sızıntısı bulunamadı"
       ],
       "No need to empty the trash": [
         "Çöp kutusunu boşaltmanıza gerek yok"
@@ -18709,7 +18717,7 @@
         "Görsel yükle"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
+        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
       ],
       "Open in ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME } uygulamasında aç"
@@ -18864,8 +18872,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -18903,7 +18911,7 @@
         "10 yıl"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME }'e ait IP adreslerini kullanır. Hızlı bağlan, kullanılabilir olduğu yerlerde bu sunucuları otomatik olarak seçer."
+        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: Her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME } IP adreslerini kullanır. Hızlı bağlan, kullanılabildiği yerlerde bu sunucuları otomatik olarak seçer."
       ],
       "Calendars": [
         "Takvimler"
@@ -18918,7 +18926,7 @@
         "Hide-my-email takma adları"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini mümkün kılan topluluk desteği verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
+        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini geliştiren topluluğa destek verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Ek ücret ödemeden yararlanabileceğiniz yeni ${ BRAND_NAME } hizmetleri"

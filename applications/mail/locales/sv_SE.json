@@ -303,7 +303,7 @@
         "Stäng denna banner"
       ],
       "Collaborate on documents": [
-        "Samarbeta i dokument"
+        "Samarbeta kring dokument"
       ],
       "Collapse navigation bar": [
         "Fäll ihop navigeringsfält"
@@ -617,7 +617,7 @@
         "Expandera"
       ],
       "Expand composer": [
-        "Expandera författarfönstret"
+        "Expandera redigeringsfönstret"
       ],
       "Expand navigation bar to see folders": [
         "Expandera navigeringsfältet för att se mappar"
@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Importera från Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Viktig uppdatering tillgänglig. För att fortsätta använda appen, uppdatera till den senaste versionen. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Viktig uppdatering tillgänglig. För att fortsätta använda appen, uppdatera till den senaste versionen (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "På morgonen"
@@ -972,7 +972,7 @@
         "Markera som legitimt"
       ],
       "Maximize composer": [
-        "Maximera författare"
+        "Maximera redigeringsfönstret"
       ],
       "Maybe": [
         "Kanske"
@@ -993,7 +993,7 @@
         "Meddelanden till denna mottagare"
       ],
       "Minimize composer": [
-        "Minimera författare"
+        "Minimera redigeringsfönstret"
       ],
       "Modify": [
         "Modifiera"
@@ -1605,7 +1605,7 @@
         "Starta import"
       ],
       "Start setup": [
-        "Börja konfigurera"
+        "Starta installation"
       ],
       "Stay": [
         "Stanna"
@@ -1642,6 +1642,9 @@
       ],
       "Subscribe now": [
         "Prenumerera"
+      ],
+      "Switch account": [
+        "Byt konto"
       ],
       "Switch or add account": [
         "Byt eller lägg till konto"
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Lita på nyckel",
         "Lita på nycklar"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Byt till ${ account }"
       ]
     },
     "Action: attachment": {
@@ -2281,7 +2289,7 @@
     },
     "b2b_trials_Action": {
       "Cancel subscription": [
-        "Avsluta prenumeration"
+        "Avbryt prenumeration"
       ],
       "Keep subscription": [
         "Behåll prenumeration"
@@ -5117,11 +5125,11 @@
         "Det gick inte att låsa upp detta objekt."
       ],
       "Couldn't attach ${ fileCount } file from ${ DRIVE_APP_NAME }: ${ names }": [
-        "Det gick inte att bifoga ${ fileCount } fil från ${ DRIVE_APP_NAME }: ${ names }",
-        "Det gick inte att bifoga ${ fileCount } filer från ${ DRIVE_APP_NAME }: ${ names }"
+        "Kunde inte bifoga ${ fileCount } fil från ${ DRIVE_APP_NAME }: ${ names }",
+        "Kunde inte bifoga ${ fileCount } filer från ${ DRIVE_APP_NAME }: ${ names }"
       ],
       "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Attachments are limited to ${ readableAttachmentMaxSize }.": [
-        "Det gick inte att bifoga ${ shownFileName } från ${ DRIVE_APP_NAME }. Bilagor är begränsade till ${ readableAttachmentMaxSize }."
+        "Kunde inte bifoga ${ shownFileName } från ${ DRIVE_APP_NAME }. Bilagor är begränsade till ${ readableAttachmentMaxSize }."
       ],
       "Couldn't attach ${ shownFileName } from ${ DRIVE_APP_NAME }. Try again.": [
         "Det gick inte att bifoga ${ shownFileName } från ${ DRIVE_APP_NAME }. Försök igen."
@@ -5516,9 +5524,6 @@
       "Please activate your search again": [
         "Aktivera din sökning igen"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Kontrollera om ditt ABN är registrerat för gränsöverskridande moms."
-      ],
       "Please complete the billing details": [
         "Fyll i faktureringsdetaljerna."
       ],
@@ -5723,7 +5728,7 @@
         "Den underdomänen är tagen. Välj en annan."
       ],
       "The amount due has changed. Please try again.": [
-        "Det förfallna beloppet har ändrats. Försök igen."
+        "Beloppet som ska betalas har ändrats. Försök igen."
       ],
       "The attachment could not be decrypted.\nIf you have the corresponding private key, you will still be able to decrypt\nthe file with a program such as GnuPG.": [
         "Bilagan kunde inte avkrypteras.\nOm du har motsvarande privat nyckel kommer du fortfarande att kunna avkryptera\nfilen med ett program som exempelvis GnuPG.",
@@ -5776,6 +5781,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Det uppstod ett fel vid export av vCards-kontakterna"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Detta ABN är inte registrerat för GST. Lämna fältet tomt för att fortsätta."
       ],
       "This action cannot be performed": [
         "Denna åtgärd kan inte utföras"
@@ -5929,8 +5937,8 @@
         "Du kan inte skicka ett e-postmeddelande till fler än ${ maxContacts } mottagare"
       ],
       "You cannot open more than ${ maxActiveComposer } composer window at a time": [
-        "Du kan inte öppna fler än ${ maxActiveComposer } författarfönster samtidigt.",
-        "Du kan inte öppna fler än ${ maxActiveComposer } författarfönster samtidigt."
+        "Du kan inte öppna fler än ${ maxActiveComposer } redigeringsfönster samtidigt.",
+        "Du kan inte öppna fler än ${ maxActiveComposer } redigeringsfönster samtidigt."
       ],
       "You did not provide a file.": [
         "Du angav inte en fil."
@@ -6297,7 +6305,7 @@
         "Lagringsutrymme tilldelat dig: ${ assignedStorage }"
       ],
       "The subscription will be billed to the primary admin of this plan.": [
-        "Prenumerationen kommer att faktureras till den primära adminen för detta paket."
+        "Prenumerationen kommer att faktureras till den primära administratören av detta paket."
       ],
       "View the invitation": [
         "Visa inbjudan",
@@ -6342,7 +6350,7 @@
         "Konfigurera din familj"
       ],
       "Set up your family account": [
-        "Konfigurera familjekontot"
+        "Ställ in familjekontot"
       ]
     },
     "Feature": {
@@ -6381,7 +6389,7 @@
         "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "Denna webbläsaren stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
+        "Denna webbläsare stödjer inte säkerhetsnycklar. Försök med en annan webbläsare."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
@@ -6885,7 +6893,7 @@
         "Flytande tider stöds inte"
       ],
       "Malformed all-day event": [
-        "Felaktig heldagshändelse"
+        "Felaktigt utformad heldagshändelse"
       ],
       "Malformed end time": [
         "Felaktig sluttid"
@@ -6894,7 +6902,7 @@
         "Felaktig återkommande händelse"
       ],
       "Malformed start time": [
-        "Felaktig starttid"
+        "Felaktigt formaterad starttid"
       ],
       "Only the Gregorian calendar scale is allowed": [
         "Endast den gregorianska kalenderskalan är tillåten"
@@ -7767,7 +7775,7 @@
         "Vill du verkligen kasta dina ändringar?"
       ],
       "Are you sure you want to discard your import?": [
-        "Vill du verkligen kasta din import?"
+        "Är du säker på att du vill kasta din import?"
       ],
       "Are you sure you want to move all messages in this location to archive?": [
         "Vill du verkligen flytta alla meddelanden på denna plats till Arkiv?"
@@ -7878,7 +7886,7 @@
         "Kan inte flytta en mapp in i sig själv"
       ],
       "Can't move to another location": [
-        "Det går inte att flytta till en annan plats"
+        "Kan inte flytta till annan plats"
       ],
       "Can't write into folder": [
         "Det går inte att skriva i mappen."
@@ -7956,7 +7964,7 @@
         "Stäng denna skärm för att avsluta."
       ],
       "Composer:": [
-        "Författare:"
+        "Redigeringsfönster:"
       ],
       "Confirm phishing report": [
         "Bekräfta nätfiskerapport"
@@ -8983,7 +8991,7 @@
         "PGP/Inline är endast kompatibelt med oformaterat textformat."
       ],
       "PGP/MIME automatically sends the message using the current composer mode.": [
-        "PGP/MIME skickar automatiskt meddelandet med det aktuella författarläget."
+        "PGP/MIME skickar automatiskt meddelandet med det aktuella redigeringsfönsterläget."
       ],
       "Phone number": [
         "Telefonnummer"
@@ -9291,7 +9299,7 @@
         "Sparar till ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
-        "Skanna QR-koden med din mobilenhet."
+        "Skanna QR-koden med din mobila enhet."
       ],
       "Scheduled send of this message will be canceled.": [
         "Schemalagd sändning av detta meddelande kommer att avbrytas."
@@ -9636,7 +9644,7 @@
         "Dessa konversationer kommer att markeras som skräppost. Vill du också avsluta prenumeration på kommande e-postmeddelanden?"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
-        "Det här e-postmeddelandet har inte klarat domänens autentiseringskrav. Det kan vara förfalskat eller felaktigt vidarebefordrat."
+        "Detta e-postmeddelandet har inte klarat domänens autentiseringskrav. Det kan vara förfalskat eller felaktigt vidarebefordrat."
       ],
       "This file is too large to preview": [
         "Denna fil är för stor för att förhandsgranska"
@@ -9669,7 +9677,7 @@
         "Denna länk kan vara en homografisk attack. Kontrollera att det är denna länk du vill besöka, eller öppna den inte."
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
-        "Det innebär att din internetleverantör och de webbplatser du besöker inte kan koppla samman din personliga information med din onlineaktivitet."
+        "Detta innebär att din internetleverantör och de webbplatser du besöker inte kan koppla samman din personliga information med din onlineaktivitet."
       ],
       "This message has a key attached, that has not been trusted yet.": [
         "Detta meddelande har en bifogad nyckel som inte blivit betrodd ännu."
@@ -9805,7 +9813,7 @@
         "För att importera händelser, skapa först en kalender i ${ CALENDAR_APP_NAME }. Det är här händelserna kommer att visas efter importen."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
-        "För att signera om dina kontakter måste vi kontrollera varje kontakt mot listan över tillgängliga krypteringsnycklar på ditt konto. Om ingen matchning hittas kommer din kontakt att signeras om med den primära krypteringsnyckeln."
+        "För att återsignera dina kontakter måste vi kontrollera varje kontakt mot listan över tillgängliga krypteringsnycklar på ditt konto. Om ingen matchning hittas kommer din kontakt att återsigneras med den primära krypteringsnyckeln."
       ],
       "To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.": [
         "För att återställa dina data måste du återaktivera kontonyckeln som användes vid den tidpunkt då data skapades. Detta kräver att du kommer ihåg lösenordet som användes när nyckeln genererades."
@@ -10641,7 +10649,7 @@
         "Kasta utkast"
       ],
       "Expand / contract composer": [
-        "Expandera / dra ihop författare"
+        "Expandera / dra ihop redigeringsfönstret"
       ],
       "Filter": [
         "Filtrera"
@@ -10698,7 +10706,7 @@
         "Markera som oläst"
       ],
       "Minimize / maximize composer": [
-        "Minimera / maximera författare"
+        "Minimera / maximera redigeringsfönstret"
       ],
       "Move down": [
         "Flytta ner"
@@ -10803,7 +10811,7 @@
         "Grundläggande navigering"
       ],
       "Composer shortcuts": [
-        "Författargenvägar"
+        "Redigeringsfönstergenvägar"
       ],
       "Desktop app navigation": [
         "Navigering i skrivbordsappen"
@@ -12382,7 +12390,7 @@
         "Ditt konto riskerar att tas bort. För att undvika dataförlust, be din admin att uppgradera. ${ cta }"
       ],
       "Your storage is full. To continue using ${ BRAND_NAME } products, free up space or ${ cta }.": [
-        "Lagringsutrymmet är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
+        "Ditt lagringsutrymme är fullt. För att fortsätta använda ${ BRAND_NAME }-produkter, frigör utrymme eller ${ cta }."
       ],
       "Your subscription has ended. ${ cta } and to avoid data loss.": [
         "Din prenumeration har upphört. ${ cta } och för att undvika dataförlust."
@@ -13284,7 +13292,7 @@
         "Privat säkerhetskopiering av foton"
       ],
       "Proofread and refine your emails": [
-        "Korrekturläs och finjustera din e-post"
+        "Korrekturläs och finjustera dina e-postmeddelanden"
       ],
       "Quickly craft replies": [
         "Skapa svar snabbt"
@@ -13568,7 +13576,7 @@
         "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i end-to-end-krypterade dokument."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
+        "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias m.m."
@@ -14808,7 +14816,7 @@
         "Paketbyte är inkompatibelt av följande skäl:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Återaktivera först din prenumeration för att minska antalet utökningar."
+        "Återaktivera först din prenumeration för att minska antalet tillägg."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "Priserna för förnyelse kan ändras enligt ${ termsAndConditionsLink }."
@@ -16268,7 +16276,7 @@
         "Inkluderar stöd för 3 anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias, kalenderdelning m.m."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning m.m."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning med mera."
       ]
     },
     "Spotlight": {
@@ -16573,7 +16581,7 @@
         "${ planName } ger ditt team vad de behöver för att bli mer produktiva och organiserade i sitt arbete med åtkomst till alla ${ BRAND_NAME }-appar och deras premiumfunktioner."
       ],
       "${ planName } gives your team what they need to be more productive, organized, and in control of their inbox, schedule, and more.": [
-        "${ planName } ger ditt team vad de behöver för att bli mer produktiva, organiserade och ha kontroll över sin inkorg, sitt schema m.m."
+        "${ planName } ger ditt team vad de behöver för att bli mer produktiva, organiserade och ha kontroll över sin inkorg, sitt schema med mera."
       ],
       "${ planName } goes beyond the basics to help you be more productive, organized, and in control of your inbox, email identity, and more.": [
         "${ planName } går utöver grunderna för att hjälpa dig att bli mer produktiv, organiserad och ha kontroll över din inkorg, e-postidentitet m.m."
@@ -16689,7 +16697,7 @@
         "Om du överskrider gränserna för gratispaketet kommer du inte att kunna:"
       ],
       "If your usage exceeds free plan limits, you may experience restricted access to product features and your data.": [
-        "Om din användning överskrider gränserna för gratispaketet kan du uppleva begränsad åtkomst till produktfunktioner och din data."
+        "Om din användning överskrider gränserna för gratispaketet kan du uppleva begränsad åtkomst till produktfunktioner och dina data."
       ],
       "Invited members will be removed from your organization": [
         "Inbjudna medlemmar kommer att tas bort från din organisation"
@@ -16968,8 +16976,8 @@
         "${ LUMO_SHORT_APP_NAME } AI-assistent aktiverad"
       ],
       "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
-        "${ savedFileCount } fil har sparats säkert till ${ DRIVE_APP_NAME }",
-        "${ savedFileCount } filer har sparats säkert till ${ DRIVE_APP_NAME }"
+        "${ savedFileCount } fil sparades säkert till ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } filer sparades säkert till ${ DRIVE_APP_NAME }"
       ],
       "Address copied to clipboard": [
         "Adress kopierad till urklipp"
@@ -17201,7 +17209,7 @@
         "Inställning för skrivassistent uppdaterad"
       ],
       "You have successfully canceled your subscription.": [
-        "Du har avbrutit din prenumeration."
+        "Du har avslutat din prenumeration."
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "”${ shownFileName }” sparad säkert till ${ DRIVE_APP_NAME }"
@@ -17242,13 +17250,13 @@
     },
     "summer2023: Tooltip": {
       "Create secure login details on all your devices. Includes unlimited aliases, 20 vaults, integrated 2FA, credit card auto-fill and more.": [
-        "Skapa säkra inloggningsuppgifter på alla dina enheter. Innehåller obegränsade alias, 20 valv, integrerad 2FA, automatisk ifyllning av kreditkort m.m."
+        "Skapa säkra inloggningsuppgifter på alla dina enheter. Innehåller obegränsade alias, 20 valv, integrerad 2FA, automatisk ifyllning av kreditkort med mera."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
-        "Inkluderar 2950+ servrar i 65+ länder, anslut upp till 10 enheter, få åtkomst till världsomspännande streamingtjänster, skadlig kod och annonsblockerare m.m."
+        "Inkluderar 2950+ servrar i 65+ länder, anslut upp till 10 enheter, få åtkomst till världsomspännande streamingtjänster, skadlig kod- och annonsblockerare med mera."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Säkra dina filer med krypterad molnlagring. Inkluderar versionshistorik, krypterad fildelning m.m."
+        "Säkra dina filer med krypterad molnlagring. Inkluderar versionshistorik, krypterad fildelning med mera."
       ]
     },
     "Tab subscription modal": {
@@ -17788,7 +17796,7 @@
         "E-postadresser"
       ],
       "Email composer": [
-        "E-postförfattare"
+        "E-postredigeringsfönster"
       ],
       "Email content": [
         "E-postinnehåll"
@@ -18167,7 +18175,7 @@
         "Konfigurera organisation"
       ],
       "Organization setup": [
-        "Konfigurera organisation"
+        "Organisationsinställning"
       ],
       "Other features included in your plan": [
         "Andra funktioner inkluderade i ditt paket"
@@ -18344,7 +18352,7 @@
         "Originalmeddelandet skickas"
       ],
       "Set recovery methods": [
-        "Konfigurera återställningsmetoder"
+        "Ställ in återställningsmetoder"
       ],
       "Set recovery phrase": [
         "Ställ in återställningsfras"
@@ -18661,7 +18669,7 @@
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
-        "Automatisk indikerar att formatet i författaren används för att skicka till denna användare. Oformaterad text indikerar att meddelandet alltid kommer att konverteras till oformaterad text vid sändning."
+        "Automatisk indikerar att formatet i redigeringsfönstret används för att skicka till denna användare. Oformaterad text indikerar att meddelandet alltid kommer att konverteras till oformaterad text vid sändning."
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "Växla automatiskt mellan dina föredragna teman för dag och natt i synk med ditt systems dag- och nattlägen"
@@ -18700,7 +18708,7 @@
         "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
-        "Gmail kategoriserar automatiskt vissa e-postmeddelanden som sociala eller kampanjer. Du kan välja var du vill importera dessa e-postmeddelanden till."
+        "Gmail kategoriserar automatiskt vissa e-postmeddelanden som sociala eller kampanjer. Du kan välja vart du vill importera dessa e-postmeddelanden till."
       ],
       "Hide side panel": [
         "Dölj sidopanel"
@@ -19021,7 +19029,7 @@
     },
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
-        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN m.m."
+        "Åtkomst till Secure Core-servrar, snabba P2P/BitTorrent-nedladdningar, Tor över VPN med mera."
       ]
     },
     "wallet_signup_2024: Info": {
@@ -19044,7 +19052,7 @@
         "Krypterad och säker ${ MAIL_APP_NAME }-e-postadress. Du kan enkelt skicka Bitcoin till vem som helst med bara deras ${ BRAND_NAME }-namn."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "Överför Bitcoin på ett säkert sätt via e-post istället för att använda komplexa Bitcoin-adresser med 26 tecken som är känsliga för fel"
+        "Överför Bitcoin på ett säkert sätt via e-post istället för att använda komplexa Bitcoin-adresser med 26 tecken som är felbenägna"
       ]
     },
     "wallet_signup_2024:app-switcher": {
@@ -19072,7 +19080,7 @@
         "Vill du verkligen ta bort ${ count } kontakter permanent?"
       ],
       "Are you sure you want to permanently delete these contact groups?": [
-        "Vill du verkligen ta bort dessa kontaktgrupper permanent?"
+        "Är du säker på att du vill ta bort dessa kontaktgrupper permanent?"
       ],
       "Are you sure you want to permanently delete this contact group?": [
         "Är du säker på att du vill ta bort denna kontaktgrupp permanent?"

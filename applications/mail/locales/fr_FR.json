@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Importer depuis Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Une mise à jour importante est disponible. Pour continuer à utiliser l'application, veuillez la mettre à jour vers la dernière version. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Une mise à jour importante est disponible. Afin de continuer à utiliser l'application, veuillez la mettre à jour vers la dernière version (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Dans la matinée"
@@ -1643,6 +1643,9 @@
       "Subscribe now": [
         "S'abonner"
       ],
+      "Switch account": [
+        "Changer de compte"
+      ],
       "Switch or add account": [
         "Changer de compte ou en ajouter un"
       ],
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Faire confiance à la clé",
         "Faire confiance aux clés"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Passer à ${ account }"
       ]
     },
     "Action: attachment": {
@@ -5327,7 +5335,7 @@
         "Le code n'est pas valide."
       ],
       "Invalid coupon": [
-        "Le code cadeau n'est pas valide."
+        "Le code promo n'est pas valide."
       ],
       "Invalid email address": [
         "L'adresse e-mail n'est pas valide."
@@ -5515,9 +5523,6 @@
       ],
       "Please activate your search again": [
         "Veuillez réactiver votre recherche."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Veuillez vérifier si votre numéro ABN est enregistré pour la TVA transfrontalière."
       ],
       "Please complete the billing details": [
         "Veuillez compléter les informations de facturation."
@@ -5776,6 +5781,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Une erreur s'est produite pendant l'exportation des vCards des contacts."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Cet ABN n'est pas enregistré au titre de la GST. Veuillez laisser ce champ vide afin de continuer."
       ],
       "This action cannot be performed": [
         "Cette action ne peut pas être effectuée."
@@ -9089,7 +9097,7 @@
         "L'aperçu des documents n'est pas encore pris en charge."
       ],
       "Price includes all applicable cycle-based discounts and non-expired coupons saved to your account.": [
-        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes cadeau non expirés enregistrés sur votre compte."
+        "Le prix comprend toutes les réductions applicables liées au cycle de facturation et les codes promo non expirés enregistrés sur votre compte."
       ],
       "Primary": [
         "Principale"
@@ -17630,7 +17638,7 @@
         "Liste des conversations"
       ],
       "Coupon": [
-        "Code cadeau"
+        "Code promo"
       ],
       "Craft better emails": [
         "Rédigez de meilleurs messages"

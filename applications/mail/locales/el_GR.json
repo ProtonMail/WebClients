@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Εισαγωγή από Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Μια σημαντική ενημέρωση είναι διαθέσιμη. Για να συνεχίσετε να χρησιμοποιείτε την εφαρμογή, ενημερώστε την στην πιο πρόσφατη έκδοση. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Μια σημαντική ενημέρωση είναι διαθέσιμη. Για να συνεχίσετε να χρησιμοποιείτε την εφαρμογή, ενημερώστε την στην πιο πρόσφατη έκδοση. (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Το πρωί"
@@ -1643,6 +1643,9 @@
       "Subscribe now": [
         "Εγγραφείτε τώρα"
       ],
+      "Switch account": [
+        "Εναλλαγή λογαριασμού"
+      ],
       "Switch or add account": [
         "Εναλλαγή ή προσθήκη λογαριασμού"
       ],
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Εμπιστοσύνη στο κλειδί",
         "Εμπιστοσύνη στα κλειδιά"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Μετάβαση στο ${ account }"
       ]
     },
     "Action: attachment": {
@@ -5516,9 +5524,6 @@
       "Please activate your search again": [
         "Ενεργοποιήστε ξανά την αναζήτηση."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Ελέγξτε εάν ο ABN σας είναι εγγεγραμμένος για διασυνοριακό ΦΠΑ."
-      ],
       "Please complete the billing details": [
         "Συμπληρώστε τα στοιχεία χρέωσης."
       ],
@@ -5776,6 +5781,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Παρουσιάστηκε σφάλμα κατά την εξαγωγή επαφών σε vCard"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Αυτό το ABN δεν είναι εγγεγραμμένο για GST. Αφήστε αυτό το πεδίο κενό για να συνεχίσετε."
       ],
       "This action cannot be performed": [
         "Αυτή η ενέργεια δεν μπορεί να εκτελεστεί."

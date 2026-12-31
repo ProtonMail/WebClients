@@ -259,13 +259,13 @@
         "Získejte bezplatnou adresu ${ BRAND_NAME }"
       ],
       "Clear": [
-        "Zrušit"
+        "Vymazat"
       ],
       "Clear all": [
-        "Zrušit vše"
+        "Vymazat vše"
       ],
       "Clear all formatting": [
-        "Zrušit veškeré formátování"
+        "Vymazat veškeré formátování"
       ],
       "Clear application data": [
         "Vyčistit data aplikace"
@@ -280,13 +280,13 @@
         "vyčistit"
       ],
       "Clear query": [
-        "Zrušit dotaz"
+        "Vymazat dotaz"
       ],
       "Clear search": [
-        "Zrušit vyhledávání"
+        "Vymazat vyhledávání"
       ],
       "Clear selection": [
-        "Zrušit výběr"
+        "Vymazat výběr"
       ],
       "Click here.": [
         "Klikněte zde."
@@ -837,8 +837,8 @@
       "Import from Outlook": [
         "Importovat z Outlooku"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "K dispozici je důležitá aktualizace. Chcete-li aplikaci nadále používat, aktualizujte ji na nejnovější verzi. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "K dispozici je důležitá aktualizace. Chcete-li aplikaci nadále používat, aktualizujte ji na nejnovější verzi (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Ráno"
@@ -1099,7 +1099,7 @@
         "Přesunout do spamu"
       ],
       "Move to spam and unsubscribe": [
-        "Přesunout do spamu a zrušit předplatné"
+        "Přesunout do spamu a odhlásit odběr"
       ],
       "Move to trash": [
         "Přesunout do koše"
@@ -1477,7 +1477,7 @@
         "Odeslat potvrzení o přečtení"
       ],
       "Send unsubscribe email": [
-        "Odeslat e-mail pro zrušení předplatného"
+        "Odeslat e-mail pro odhlášení odběru"
       ],
       "Set": [
         "Nastavit"
@@ -1615,7 +1615,7 @@
         "Spustit import"
       ],
       "Start setup": [
-        "Spustit instalaci"
+        "Spustit nastavení"
       ],
       "Stay": [
         "Zůstat"
@@ -1652,6 +1652,9 @@
       ],
       "Subscribe now": [
         "Předplatit"
+      ],
+      "Switch account": [
+        "Přepnout účet"
       ],
       "Switch or add account": [
         "Přepnout nebo přidat účet"
@@ -1753,13 +1756,13 @@
         "Odebrat hvězdičku"
       ],
       "Unsubscribe": [
-        "Zrušit předplatné"
+        "Odhlásit odběr"
       ],
       "Unsubscribe from ${ selectedCount }": [
-        "Zrušit předplatné u ${ selectedCount } odesílatele",
-        "Zrušit předplatné u ${ selectedCount } odesílatelů",
-        "Zrušit předplatné u ${ selectedCount } odesílatelů",
-        "Zrušit předplatné u ${ selectedCount } odesílatelů"
+        "Odhlásit odběr u ${ selectedCount } odesílatele",
+        "Odhlásit odběr u ${ selectedCount } odesílatelů",
+        "Odhlásit odběr u ${ selectedCount } odesílatele",
+        "Odhlásit odběr u ${ selectedCount } odesílatelů"
       ],
       "Unsubscribed": [
         "Odhlášené"
@@ -1941,6 +1944,11 @@
         "Důvěřovat klíčům",
         "Důvěřovat klíčům",
         "Důvěřovat klíčům"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Přepnout na ${ account }"
       ]
     },
     "Action: attachment": {
@@ -5622,9 +5630,6 @@
       "Please activate your search again": [
         "Znovu aktivujte vyhledávání."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Zkontrolujte, zda je vaše ABN registrováno pro přeshraniční DPH."
-      ],
       "Please complete the billing details": [
         "Doplňte fakturační údaje"
       ],
@@ -5888,6 +5893,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Při exportu kontaktů vCard došlo k chybě."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Toto číslo ABN není registrováno pro účely daně z přidané hodnoty (GST). Chcete-li pokračovat, nechte toto pole prázdné."
       ],
       "This action cannot be performed": [
         "Tuto akci nelze provést"
@@ -6822,7 +6830,7 @@
         "Šifrování je tak silné, že e-maily můžete zobrazit pouze vy a určení příjemci."
       ],
       "Finish setup": [
-        "Dokončit instalaci"
+        "Dokončit nastavení"
       ],
       "For your eyes only": [
         "Pouze pro vaše oči"
@@ -7853,7 +7861,7 @@
         "Krátké seznámení s tím, s čím vám v e-mailové schránce mohu pomoci, od hledání staré pošty po návrhy odpovědí, a s tím, co nedokážu."
       ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
-        "Žádost o zrušení předplatného tohoto e-mailového seznamu bude odeslána odesílateli newsletteru a automaticky zpracována."
+        "Žádost o odhlášení odběru tohoto e-mailového seznamu bude odeslána odesílateli newsletteru a automaticky zpracována."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Při práci na dálku je nezbytné zabezpečené připojení. VPN chrání firemní data před kybernetickými hrozbami a udržuje vaši práci v soukromí."
@@ -7994,7 +8002,7 @@
         "Částka je nižší než minimální možná hodnota (${ amount })."
       ],
       "An unsubscribe email will be sent on your behalf.": [
-        "Vaším jménem bude odeslán e-mail o zrušení předplatného."
+        "Vaším jménem bude odeslán e-mail pro odhlášení odběru."
       ],
       "and": [
         "a"
@@ -8216,7 +8224,7 @@
         "Smazat data"
       ],
       "Clear selection": [
-        "Zrušit výběr"
+        "Vymazat výběr"
       ],
       "Clearing browser data also deactivates message content search on this device. All messages will need to be downloaded again to search within them.": [
         "Smazání dat prohlížeče také deaktivuje vyhledávání obsahu zpráv v tomto zařízení. Pro vyhledávání ve všech zprávách bude nutné je znovu stáhnout."
@@ -8396,7 +8404,7 @@
         "Chcete přesto přílohy stáhnout?"
       ],
       "Do you want to re-sign the contact details and in the process trust the keys with the following fingerprints?": [
-        "Chcete znovu podepsat kontaktní údaje a zároveň důvěřovat klíčům s následujícími otisky prstů?"
+        "Chcete znovu podepsat kontaktní údaje a zároveň důvěřovat klíčům s následujícími otisky?"
       ],
       "Do you want to re-sign the contact details?": [
         "Chcete znovu podepsat kontaktní údaje?"
@@ -8492,7 +8500,7 @@
         "Každý kód lze použít pouze jednou."
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
-        "Snadno spravujte zpravodaje a e-mailové seznamy a zrušte jejich předplatné."
+        "Snadno spravujte zpravodaje a e-mailové seznamy a odhlaste jejich odběr."
       ],
       "Edit ${ contact }": [
         "Upravit ${ contact }"
@@ -9893,7 +9901,7 @@
         "Odhalené informace unikly ze služby třetí strany. Informace vašeho účtu ${ BRAND_NAME } zůstávají v bezpečí a šifrované. ${ learnMoreLink }"
       ],
       "The initial setup may take a few minutes.": [
-        "Prvotní instalace může trvat několik minut."
+        "Prvotní nastavení může trvat několik minut."
       ],
       "The local database is being prepared": [
         "Lokální databáze se připravuje"
@@ -9962,10 +9970,10 @@
         "Tato konverzace obsahuje zprávy z koše."
       ],
       "This conversation will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Tato konverzace bude označena jako spam. Chcete také zrušit předplatné na budoucí e-maily?",
-        "Tyto konverzace budou označeny jako spam. Chcete také zrušit předplatné na budoucí e-maily?",
-        "Tyto konverzace budou označeny jako spam. Chcete také zrušit předplatné na budoucí e-maily?",
-        "Tyto konverzace budou označeny jako spam. Chcete také zrušit předplatné na budoucí e-maily?"
+        "Tato konverzace bude označena jako spam. Chcete také odhlásit odběr budoucích e-mailů?",
+        "Tyto konverzace budou označeny jako spam. Chcete také odhlásit odběr budoucích e-mailů?",
+        "Tyto konverzace budou označeny jako spam. Chcete také odhlásit odběr budoucích e-mailů?",
+        "Tyto konverzace budou označeny jako spam. Chcete také odhlásit odběr budoucích e-mailů?"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
         "U tohoto e-mailu nebyly splněny požadavky na ověření domény odesílatele. E-mail může být podvržený nebo nesprávně přeposlaný."
@@ -10148,10 +10156,10 @@
         "Chcete-li odebrat omezení, můžete upgradovat na placený plán."
       ],
       "To unsubscribe from this mailing list, an email will be sent from ${ boldFrom } with following details as defined by the sender of the newsletter:": [
-        "Pro zrušení předplatného tohoto e-mailového seznamu bude odeslán e-mail z ${ boldFrom } s následujícími detaily, jak je definoval odesílatel novinek:"
+        "Pro odhlášení odběru tohoto e-mailového seznamu bude odeslán e-mail z ${ boldFrom } s následujícími detaily, jak je definoval odesílatel novinek:"
       ],
       "To unsubscribe from this mailing list, you will be taken to the following URL where instructions will be provided by the sender of the newsletter:": [
-        "Chcete-li zrušit předplatné tohoto e-mailového seznamu, budete přesměrováni na následující URL, kde vám odesílatel newsletteru poskytne pokyny:"
+        "Chcete-li odhlásit odběr tohoto e-mailového seznamu, budete přesměrováni na následující URL, kde vám odesílatel newsletteru poskytne pokyny:"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "Chcete-li použít ověření adresy, musíte důvěřovat jednomu nebo více dostupným veřejným klíčům, včetně toho, který chcete použít pro odesílání. Toto zamezuje zfalšování šifrovacích klíčů."
@@ -10229,7 +10237,7 @@
         "Odebrat hvězdičku z e-mailů"
       ],
       "Unsubscribe": [
-        "Zrušit předplatné"
+        "Odhlásit odběr"
       ],
       "Unsupported file": [
         "Nepodporovaný soubor"
@@ -10376,10 +10384,10 @@
         "Následujícím inzerentům a organizacím jsme zabránili, aby viděli, kdy tento e-mail otevřete, jaké zařízení používáte a kde se nacházíte."
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "Převedli jsme ${ count } newsletter a seskupili ho podle odesílatele. Podívejte se, jak často vám píše, a pak ho můžete jedním kliknutím ponechat, přesunout nebo zrušit předplatné.",
-        "Převedli jsme ${ count } newslettery a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo zrušit předplatné.",
-        "Převedli jsme ${ count } newsletteru a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo zrušit předplatné.",
-        "Převedli jsme ${ count } newsletterů a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo zrušit předplatné."
+        "Převedli jsme ${ count } newsletter a seskupili ho podle odesílatele. Podívejte se, jak často vám píše, a pak ho můžete jedním kliknutím ponechat, přesunout nebo u něj odhlásit odběr.",
+        "Převedli jsme ${ count } newslettery a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo u nich odhlásit odběr.",
+        "Převedli jsme ${ count } newsletteru a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo u nich odhlásit odběr.",
+        "Převedli jsme ${ count } newsletterů a seskupili je podle odesílatele. Podívejte se, jak často vám každý z nich píše, a pak je můžete jedním kliknutím ponechat, přesunout nebo u nich odhlásit odběr."
       ],
       "We cannot enable message content search in this browser.": [
         "V tomto prohlížeči nelze aktivovat vyhledávání obsahu zpráv."
@@ -10535,7 +10543,7 @@
         "Můžete buď aktualizovat hledaný dotaz, nebo ${ button }"
       ],
       "You can either update your search query or clear it": [
-        "Vyhledávací dotaz můžete buď aktualizovat, nebo ho zrušit."
+        "Vyhledávací dotaz můžete buď aktualizovat, nebo ho vymazat."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Můžete si ponechat až ${ MAX_CALENDARS_FREE } kalendář. Než zrušíte předplatné ${ MAIL_SHORT_APP_NAME }, odeberte sdílené odkazy na kalendář a všechny uživatele ${ BRAND_NAME }, se kterými jste kalendáře sdíleli.",
@@ -12442,7 +12450,7 @@
         "Načítání vašich odběrů e-mailových zpravodajů..."
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
-        "E-mailové zpravodaje nebo e-mailové seznamy, jejichž předplatné zrušíte, se zobrazí zde."
+        "E-mailové zpravodaje nebo e-mailové seznamy, jejichž odběr odhlásíte, se zobrazí zde."
       ],
       "You don't have any active newsletters or mailing list subscriptions.": [
         "Nemáte žádné aktivní e-mailové zpravodaje ani předplatné e-mailových seznamů."
@@ -17727,7 +17735,7 @@
         "Soubor byl bezpečně uložen do ${ DRIVE_APP_NAME }"
       ],
       "Fingerprint copied to clipboard": [
-        "Otisk prstu byl zkopírován do schránky"
+        "Otisk byl zkopírován do schránky"
       ],
       "Import record deleted": [
         "Záznam o importu byl smazán"
@@ -17748,7 +17756,7 @@
         "Naposledy upravené aliasy uložené ve vašem nejstarším trezoru"
       ],
       "Mail list unsubscribed": [
-        "Předplatné e-mailového seznamu bylo zrušeno"
+        "Odběr e-mailového seznamu byl odhlášen"
       ],
       "Message added to ${ labelName }.": [
         "Zpráva byla přidána ke štítku ${ labelName }."
@@ -19195,16 +19203,16 @@
         "Dvoufázové ověření"
       ],
       "Unsubscribe": [
-        "Zrušit předplatné"
+        "Odhlásit odběr"
       ],
       "Unsubscribe from ${ subscription.Name }?": [
-        "Zrušit předplatné od ${ subscription.Name }?"
+        "Odhlásit odběr z ${ subscription.Name }?"
       ],
       "Unsubscribe not available for this sender": [
         "Odhlášení není pro tohoto odesílatele dostupné"
       ],
       "Unsubscribe request sent": [
-        "Žádost o zrušení předplatného odeslána"
+        "Žádost o odhlášení odběru odeslána"
       ],
       "Upgrade complete!": [
         "Upgrade dokončen!"
@@ -19359,7 +19367,7 @@
         "Vyprší"
       ],
       "Fingerprint": [
-        "Otisk prstu"
+        "Otisk"
       ],
       "Status": [
         "Stav"

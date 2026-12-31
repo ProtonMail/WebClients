@@ -829,9 +829,6 @@
       "Import from Outlook": [
         "Importeren uit Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Belangrijke update beschikbaar. Update naar de nieuwste versie om de app te blijven gebruiken. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "'s Ochtends"
       ],
@@ -1374,7 +1371,7 @@
         "Sla ${ name } op in ${ DRIVE_APP_NAME }"
       ],
       "Save all to ${ DRIVE_APP_NAME }": [
-        "Alles opslaan naar ${ DRIVE_APP_NAME }"
+        "Alles opslaan in ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Hier opslaan"
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Abonneer nu"
+      ],
+      "Switch account": [
+        "Account wisselen"
       ],
       "Switch or add account": [
         "Account toevoegen of wisselen"
@@ -1929,7 +1929,7 @@
     },
     "Action: attachment": {
       "Remove ${ attachmentName }": [
-        "Verwijder ${ attachmentName }"
+        "${ attachmentName } verwijderen"
       ]
     },
     "Action: calendar widget": {
@@ -4498,7 +4498,7 @@
         "Om de schrijfassistent van ${ LUMO_SHORT_APP_NAME } te gebruiken, ${ requestAccessFromAdmin }."
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
-        "Om de schrijfassistent van ${ LUMO_SHORT_APP_NAME } te gebruiken, voeg deze toe aan uw abonnement."
+        "Om de schrijfassistent van ${ LUMO_SHORT_APP_NAME } te gebruiken, voegt u deze toe aan uw abonnement."
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Upgrade naar ${ LUMO_SHORT_APP_NAME } om de schrijfassistent en meer te gebruiken."
@@ -5136,7 +5136,7 @@
         "Opslaan in ${ DRIVE_APP_NAME } is mislukt"
       ],
       "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
-        "Kan \"${ shownFileName }\" niet opslaan in ${ DRIVE_APP_NAME }"
+        "Kan “${ shownFileName }” niet opslaan in ${ DRIVE_APP_NAME }"
       ],
       "Creating documents in non-folders is not allowed": [
         "Het aanmaken van documenten in niet-mappen is niet toegestaan"
@@ -5516,9 +5516,6 @@
       "Please activate your search again": [
         "Activeer het zoeken opnieuw."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Controleer of uw ABN geregistreerd is voor grensoverschrijdende btw."
-      ],
       "Please complete the billing details": [
         "Voltooi de factuurgegevens"
       ],
@@ -5777,6 +5774,9 @@
       "There was an error when exporting the contacts vCards": [
         "Er is een fout opgetreden bij het exporteren van de vCards van de contacten"
       ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Dit ABN-nummer is niet geregistreerd voor GST. Laat dit veld leeg om door te gaan."
+      ],
       "This action cannot be performed": [
         "Deze actie kan niet worden uitgevoerd"
       ],
@@ -5975,7 +5975,7 @@
         "Uw zoekopdracht leverde te veel resultaten op. Verfijn uw zoekopdracht en probeer het opnieuw."
       ],
       "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
-        "\"${ shownFileName }\" kan niet worden opgeslagen in ${ DRIVE_APP_NAME }."
+        "“${ shownFileName }” kan niet worden opgeslagen in ${ DRIVE_APP_NAME }."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Onversleutelbaar apparaat"
@@ -7586,7 +7586,7 @@
         "Een telefoonnummer kan alleen worden gebruikt om één ${ BRAND_NAME }-account te verifiëren."
       ],
       "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
-        "Een korte rondleiding over waarmee ik u kan helpen in uw postvak IN, van het zoeken naar oude e-mails tot het opstellen van antwoorden, en wat ik niet kan doen."
+        "Een korte rondleiding over waarmee ik u kan helpen in uw mailbox, van het zoeken naar oude e-mails tot het opstellen van antwoorden, en wat ik niet kan doen."
       ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "Een verzoek om u af te melden van deze adressenlijst wordt verzonden naar de afzender van de nieuwsbrief en wordt automatisch verwerkt."
@@ -7598,7 +7598,7 @@
         "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, postvak IN en persoon"
+        "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
       ],
       "A VPN encrypts your connection and hides your IP address, making it much harder for anyone to track or monitor your browsing.": [
         "Een VPN versleutelt uw verbinding en verbergt uw IP-adres, waardoor het voor iedereen veel moeilijker is om uw browsegedrag te volgen of te monitoren."
@@ -7905,7 +7905,7 @@
         "De dichtheid van uw lijst wijzigen"
       ],
       "Change your mailbox layout": [
-        "Wijzig de lay-out van postvak IN"
+        "Wijzig de lay-out van de mailbox"
       ],
       "Change your theme": [
         "Wijzig uw thema"
@@ -8241,10 +8241,10 @@
         "E-mail gekopieerd naar klembord"
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke domeinregistrar."
+        "E-mailhosting is alleen beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kunt e-mail hosten voor domeinen die geregistreerd zijn bij elke registrar."
       ],
       "Email is forwarded to your mailbox; your email address stays hidden.": [
-        "E-mail wordt naar uw postvak IN doorgestuurd, terwijl uw e-mailadres verborgen blijft."
+        "E-mail wordt naar uw mailbox doorgestuurd, terwijl uw e-mailadres verborgen blijft."
       ],
       "Email tracker protection is disabled": [
         "E-mailtrackerbescherming is uitgeschakeld"
@@ -8445,7 +8445,7 @@
         "Hey ${ LUMO_SHORT_APP_NAME }, zoek mijn e-mails van de afgelopen 7 dagen en vertel me welke er echt een antwoord van mij nodig hebben. Geef per e-mail in één regel aan wat er gevraagd wordt en laat alles weg wat ik kan negeren."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hey ${ LUMO_SHORT_APP_NAME }, leg me uit hoe je me kunt helpen met mijn postvak IN. Wat kan ik je allemaal vragen te doen en waarmee kun je me niet helpen?"
+        "Hey ${ LUMO_SHORT_APP_NAME }, leg me uit hoe je me kunt helpen met mijn mailbox. Wat kan ik je allemaal vragen te doen en waarmee kun je me niet helpen?"
       ],
       "Hide original message": [
         "Origineel bericht verbergen"
@@ -8512,7 +8512,7 @@
         "Bezig met importeren"
       ],
       "Import mailbox": [
-        "Postvak IN importeren"
+        "Mailbox importeren"
       ],
       "Important note": [
         "Belangrijke opmerking"
@@ -8590,7 +8590,7 @@
         "Houd uw inlog- en kredietkaartgegevens veilig, maar altijd bij de hand door ze toe te voegen aan ${ PASS_APP_NAME }. Het is gratis en inbegrepen bij uw ${ BRAND_NAME }-account."
       ],
       "Keep your mailbox tidy by automatically clearing out trash and spam that have been there for more than 30 days.": [
-        "Houd uw postvak IN netjes door automatisch op te ruimen wat al meer dan 30 dagen in de Prullenbak en spam zit."
+        "Houd uw mailbox netjes door automatisch op te ruimen wat al meer dan 30 dagen in de Prullenbak en spam zit."
       ],
       "Key fingerprint": [
         "Vingerafdruk van de sleutel"
@@ -9279,16 +9279,16 @@
         "Opgeslagen: ${ dateString }"
       ],
       "Saving ${ name } to ${ DRIVE_APP_NAME }": [
-        "Bezig met opslaan van ${ name } naar ${ DRIVE_APP_NAME }"
+        "Bezig met opslaan van ${ name } in ${ DRIVE_APP_NAME }"
       ],
       "Saving draft": [
         "Concept opslaan"
       ],
       "Saving to ${ DRIVE_APP_NAME }…": [
-        "Opslaan naar ${ DRIVE_APP_NAME }…"
+        "Opslaan in ${ DRIVE_APP_NAME }…"
       ],
       "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
-        "Opslaan naar ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+        "Opslaan in ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "Scan de QR-code met uw mobiele apparaat."
@@ -10582,7 +10582,7 @@
         "Primair"
       ],
       "Revoked": [
-        "Onderbroken"
+        "Ingetrokken"
       ],
       "Trusted": [
         "Vertrouwd"
@@ -12304,16 +12304,16 @@
         "U moet uw agendasleutels activeren om deze afspraak toe te voegen"
       ],
       "You need to activate your calendar keys to answer this invitation": [
-        "U moet de privésleutels van uw primaire agenda activeren om deze uitnodiging te beantwoorden"
+        "U moet uw agendasleutels activeren om deze uitnodiging te beantwoorden"
       ],
       "You need to activate your calendar keys to manage this invitation": [
-        "U moet uw privésleutels van de primaire agenda activeren om deze uitnodiging te beheren"
+        "U moet uw agendasleutels activeren om deze uitnodiging te beheren"
       ],
       "You need to activate your calendar keys to see the updated event": [
-        "U moet uw privésleutels van de primaire agenda activeren om de bijgewerkte afspraak te zien"
+        "U moet uw agendasleutels activeren om de bijgewerkte afspraak te zien"
       ],
       "You need to activate your calendar keys to see the updated invitation": [
-        "U moet de privésleutels van uw primaire agenda activeren om de bijgewerkte uitnodiging te zien"
+        "U moet uw agendasleutels activeren om de bijgewerkte uitnodiging te zien"
       ],
       "You need to reactivate your keys to manage this invitation": [
         "U moet uw sleutels opnieuw activeren om deze uitnodiging te beheren"
@@ -12479,7 +12479,7 @@
         "Deze e-mail bevat verborgen instructies die bedoeld zijn voor AI-tools. Dat is een veelgebruikte phishingtruc."
       ],
       "This looks like a scam": [
-        "Dit lijkt wel een oplichterij"
+        "Dit lijkt op oplichting"
       ],
       "This looks like phishing": [
         "Dit lijkt op phishing"
@@ -12494,7 +12494,7 @@
         "Waar de koppelingen naartoe leiden"
       ],
       "Who sent it": [
-        "Wie heeft het gestuurd"
+        "Wie heeft het verzonden"
       ]
     },
     "lumo_2026: feature": {
@@ -13617,7 +13617,7 @@
         "Maak maximaal ${ n } e-mailadressen/aliassen aan die u aan gezinsleden kunt toewijzen. Gebruik ze voor online identiteiten, bijvoorbeeld JanShopper@${ domain } voor shoppingaccounts."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Aangepaste domeinen voor aliassen, extra postvakken IN, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
+        "Aangepaste domeinen voor aliassen, extra mailboxen, de mogelijkheid om e-mails vanaf aliassen te versturen en meer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Toegewijde servers met toegewijde IP-adressen kunnen toegevoegd worden aan private gateways om nauwkeurige toegangscontrole mogelijk te maken"
@@ -15623,7 +15623,7 @@
         "Label:"
       ],
       "Remove ${ label }": [
-        "Verwijder ${ label }"
+        "${ label } verwijderen"
       ],
       "Starred": [
         "Met ster gemarkeerd"
@@ -18040,8 +18040,8 @@
         "Meer selecties"
       ],
       "Move ${ count } item": [
-        "Verplaats ${ count } item",
-        "Verplaats ${ count } items"
+        "${ count } item verplaatsen",
+        "${ count } items verplaatsen"
       ],
       "Move all conversations": [
         "Verplaats alle gesprekken"
@@ -18122,7 +18122,7 @@
         "Geen bijlage gevonden"
       ],
       "No breaches detected": [
-        "Geen schendingen gedetecteerd"
+        "Geen datalekken gedetecteerd"
       ],
       "No need to empty the trash": [
         "Het is niet nodig om de prullenbak te legen"

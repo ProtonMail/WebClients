@@ -837,8 +837,8 @@
       "Import from Outlook": [
         "Імпартаваць з Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Даступнае важнае абнаўленне. Каб працягнуць карыстацца праграмай, абнавіце яе да апошняй версіі. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Даступна важнае абнаўленне. Абнавіце праграму да апошняй версіі (v${ version }), каб працягнуць карыстацца ёй. ${ downloadUpdate }"
       ],
       "In the morning": [
         "Раніцай"
@@ -1652,6 +1652,9 @@
       ],
       "Subscribe now": [
         "Падпісацца зараз"
+      ],
+      "Switch account": [
+        "Змяніць уліковы запіс"
       ],
       "Switch or add account": [
         "Змяніць або дадаць уліковы запіс"
@@ -5059,7 +5062,7 @@
         "Адрас ужо дададзены ў ваш уліковы запіс."
       ],
       "Address primary private key not found": [
-        "Асноўны прыватны ключ адраса не знойдзены."
+        "Асноўны закрыты ключ адраса не знойдзены."
       ],
       "Alias is not valid": [
         "Несапраўдны псеўданім"
@@ -5622,9 +5625,6 @@
       "Please activate your search again": [
         "Актывуйце пошук яшчэ раз."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Праверце, ці зарэгістраваны ваш ABN для трансгранічнага ПДВ."
-      ],
       "Please complete the billing details": [
         "Запоўніце плацежныя звесткі"
       ],
@@ -5836,10 +5836,10 @@
         "Сума для аплаты змянілася. Паўтарыце спробу."
       ],
       "The attachment could not be decrypted.\nIf you have the corresponding private key, you will still be able to decrypt\nthe file with a program such as GnuPG.": [
-        "Не ўдалося расшыфраваць далучэнне.\nКалі ў вас ёсць адпаведны прыватны ключ, вы зможаце расшыфраваць\nфайл з дапамогай праграмы, напрыклад, GnuPG.",
-        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны прыватны ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG.",
-        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны прыватны ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG.",
-        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны прыватны ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG."
+        "Не ўдалося расшыфраваць далучэнне.\nКалі ў вас ёсць адпаведны закрыты ключ, вы зможаце расшыфраваць\nфайл з дапамогай праграмы, напрыклад, GnuPG.",
+        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны закрыты ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG.",
+        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны закрыты ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG.",
+        "Не ўдалося расшыфраваць некаторыя далучэнні.\nКалі ў вас ёсць адпаведны закрыты ключ, вы зможаце расшыфраваць\nфайлы з дапамогай праграмы, напрыклад, GnuPG."
       ],
       "The email addresses do not match": [
         "Адрасы электроннай пошты не супадаюць"
@@ -5888,6 +5888,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Адбылася памылка пры экспартаванні кантактаў vCard."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Гэты ABN не зарэгістраваны для GST. Пакіньце гэта поле пустым, каб працягнуць."
       ],
       "This action cannot be performed": [
         "Гэта дзеянне немагчыма выканаць"
@@ -17167,7 +17170,7 @@
         "${ planName } дае магчымасць карыстацца ўсімі праграмамі і функцыямі, а таксама атрымаць ранні доступ да новых выпускаў і ўсё неабходнае, каб кантраляваць свае даныя і іх бяспеку."
       ],
       "${ planName } gives you unlimited privacy and more storage for up to 2 people.": [
-        "${ planName } дае вам неабмежаваную прыватнасць і больш сховішча для не больш як двух чалавек."
+        "${ planName } дае вам неабмежаваную прыватнасць для вас і яшчэ адной асобы."
       ],
       "${ planName } gives your team what they need to be more productive and organized in their work with access to all ${ BRAND_NAME } apps and their premium features.": [
         "${ planName } дае вашай камандзе ўсё неабходнае, каб быць больш прадукцыйнай і арганізаванай у сваёй працы з доступам да ўсіх праграм ${ BRAND_NAME } і іх прэміяльных функцый."
@@ -17179,13 +17182,10 @@
         "${ planName } выходзіць за рамкі базавага функцыянала, каб дапамагчы вам быць больш прадукцыйнымі і арганізаванымі, а таксама кантраляваць сваю паштовую скрыню, ідэнтычнасць электроннай пошты і іншыя рэчы."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } дапамагае забяспечыць абарону кожнага з членаў вашай сям'і — і іх даных — у любы момант, калі яны ў сетцы."
+        "${ planName } дапамагае забяспечыць абарону даных і сеткавую бяспеку кожнага ўдзельніка сямейнай групы."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых лістоў, далучэнняў, падзей, пароляў і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
-      ],
-      "${ planName } offers ${ planMaxSpace } storage for your files and photos. You are also eligible for yearly storage bonuses.": [
-        "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых файлаў і фатаграфій. Вы таксама маеце права на штогадовыя бонусы ў выглядзе сховішча."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } на карыстальніка для лістоў, далучэнняў, падзей і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
@@ -18844,7 +18844,7 @@
         "Далучэнне не знойдзена"
       ],
       "No breaches detected": [
-        "Парушэнні не выяўлены"
+        "Уцечкі даных не выяўлены"
       ],
       "No need to empty the trash": [
         "Няма неабходнасці ачышчаць сметніцу"
@@ -19497,7 +19497,7 @@
         "${ LUMO_APP_NAME }: памочнік ШІ, які паважае вашу прыватнасць"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульненне, інтэграцыю з 2ФА і іншыя функцыі."
+        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульванне, інтэграцыю з 2ФА і іншыя функцыі."
       ]
     },
     "Tor out of date": {

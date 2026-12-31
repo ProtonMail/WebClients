@@ -829,8 +829,8 @@
       "Import from Outlook": [
         "Importar do Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Atualização importante disponível. Para continuar a usar o aplicativo, atualize para a versão mais recente. ${ downloadUpdate }"
+      "Important update available. To continue to use the app, please update to the latest version (v${ version }). ${ downloadUpdate }": [
+        "Atualização importante disponível. Para continuar a usar o aplicativo, atualize para a versão mais recente (v${ version }). ${ downloadUpdate }"
       ],
       "In the morning": [
         "Pela manhã"
@@ -1643,6 +1643,9 @@
       "Subscribe now": [
         "Inscreva-se agora"
       ],
+      "Switch account": [
+        "Alternar de conta"
+      ],
       "Switch or add account": [
         "Mudar ou adicionar conta"
       ],
@@ -1925,6 +1928,11 @@
       "Trust key": [
         "Confiar na chave",
         "Confiar nas chaves"
+      ]
+    },
+    "Action to switch accounts": {
+      "Switch to ${ account }": [
+        "Alternar para ${ account }"
       ]
     },
     "Action: attachment": {
@@ -5507,9 +5515,6 @@
       ],
       "Please activate your search again": [
         "Ative a pesquisa novamente."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Verifique se o seu ABN está registrado para IVA transfronteiriço."
       ],
       "Please complete the billing details": [
         "Complete os detalhes de faturamento"

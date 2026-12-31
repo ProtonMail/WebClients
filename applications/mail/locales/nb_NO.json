@@ -829,9 +829,6 @@
       "Import from Outlook": [
         "Importer fra Outlook"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Viktig oppdatering tilgjengelig. For å fortsette å bruke appen, vennligst oppdater til den nyeste versjonen. ${ downloadUpdate }"
-      ],
       "In the morning": [
         "Om morgenen"
       ],
@@ -1374,7 +1371,7 @@
         "Lagre ${ name } i ${ DRIVE_APP_NAME }"
       ],
       "Save all to ${ DRIVE_APP_NAME }": [
-        "Lagre alle til ${ DRIVE_APP_NAME }"
+        "Lagre alle i ${ DRIVE_APP_NAME }"
       ],
       "Save here": [
         "Lagre her"
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Abonner nå"
+      ],
+      "Switch account": [
+        "Bytt konto"
       ],
       "Switch or add account": [
         "Bytt eller legg til konto"
@@ -4543,7 +4543,7 @@
         "Vi har begynt å importere e-postene dine fra Gmail. Vi gir deg beskjed når det er ferdig."
       ],
       "We’ll remind you before it ends": [
-        "Vi minner deg på før det avsluttes"
+        "Vi minner deg på det før det avsluttes"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Vi beklager at du forlater oss. Hvis du har et øyeblikk, setter vi stor pris på å høre hvorfor du ønsker å avbryte abonnementet. Tilbakemeldingen din hjelper oss med å gjøre ${ BRAND_NAME } bedre for alle."
@@ -5133,7 +5133,7 @@
         "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
       ],
       "Couldn't save to ${ DRIVE_APP_NAME }": [
-        "Kunne ikke lagre til ${ DRIVE_APP_NAME }"
+        "Kunne ikke lagre i ${ DRIVE_APP_NAME }"
       ],
       "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
         "Kunne ikke lagre «${ shownFileName }» i ${ DRIVE_APP_NAME }"
@@ -5515,9 +5515,6 @@
       ],
       "Please activate your search again": [
         "Vennligst aktiver søket ditt på nytt"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Vennligst sjekk om ABN-nummeret ditt er registrert for grenseoverskridende merverdiavgift"
       ],
       "Please complete the billing details": [
         "Vennligst fyll ut faktureringsdetaljene"
@@ -7586,7 +7583,7 @@
         "Et telefonnummer kan bare brukes til å bekrefte en ${ BRAND_NAME }-konto"
       ],
       "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
-        "En rask gjennomgang av hva jeg kan hjelpe med i innboksen din, fra å finne gammel post til å lage utkast til svar, og hva jeg ikke kan gjøre."
+        "En rask gjennomgang av hva jeg kan hjelpe med i postboksen din, fra å finne gammel post til å lage utkast til svar, og hva jeg ikke kan gjøre."
       ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "En forespørsel om å avslutte abonnementet på denne e-postlisten vil bli sendt til avsenderen av nyhetsbrevet og behandlet automatisk."
@@ -7598,7 +7595,7 @@
         "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
-        "En bruker er en konto knyttet til ett brukernavn, én innboks og én person"
+        "En bruker er en konto knyttet til ett brukernavn, én postboks og én person"
       ],
       "A VPN encrypts your connection and hides your IP address, making it much harder for anyone to track or monitor your browsing.": [
         "Et VPN krypterer tilkoblingen din og skjuler IP-adressen, noe som gjør det mye vanskeligere for noen å spore eller overvåke surfingen din."
@@ -7905,7 +7902,7 @@
         "Endre listetettheten"
       ],
       "Change your mailbox layout": [
-        "Endre utformingen av innboksen"
+        "Endre utformingen av postboksen"
       ],
       "Change your theme": [
         "Endre temaet"
@@ -8244,7 +8241,7 @@
         "E-posthotell er kun tilgjengelig for domener du allerede eier. Domeneregistrering er for øyeblikket ikke tilgjengelig gjennom ${ BRAND_NAME }. Du kan verte e-post for domener registrert hos enhver domeneregistrator."
       ],
       "Email is forwarded to your mailbox; your email address stays hidden.": [
-        "E-post videresendes til innboksen; e-postadressen din forblir skjult."
+        "E-post videresendes til postboksen; e-postadressen din forblir skjult."
       ],
       "Email tracker protection is disabled": [
         "E-postsporingsbeskyttelse er deaktivert"
@@ -8445,7 +8442,7 @@
         "Hei ${ LUMO_SHORT_APP_NAME }, søk gjennom e-postene mine fra de siste 7 dagene og fortell meg hvilke som faktisk trenger svar fra meg. Gi meg én linje om hva hver av dem ber om, og utelat alt jeg kan se bort fra."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hei ${ LUMO_SHORT_APP_NAME }, vis meg hvordan du kan hjelpe meg med innboksen min. Hva slags ting kan jeg be deg om å gjøre, og hva kan du ikke hjelpe med?"
+        "Hei ${ LUMO_SHORT_APP_NAME }, vis meg hvordan du kan hjelpe meg med postboksen min. Hva slags ting kan jeg be deg om å gjøre, og hva kan du ikke hjelpe med?"
       ],
       "Hide original message": [
         "Skjul opprinnelig melding"
@@ -8512,7 +8509,7 @@
         "Import pågår"
       ],
       "Import mailbox": [
-        "Importer innboks"
+        "Import av postboks"
       ],
       "Important note": [
         "Viktig merknad"
@@ -8590,7 +8587,7 @@
         "Hold påloggings- og kredittkortdetaljene dine trygge, men alltid tilgjengelige, ved å legge dem til i ${ PASS_APP_NAME }. Det er gratis og inkludert i ${ BRAND_NAME }-kontoen din."
       ],
       "Keep your mailbox tidy by automatically clearing out trash and spam that have been there for more than 30 days.": [
-        "Hold innboksen ryddig ved automatisk å tømme papirkurven og søppelpost som har vært der i mer enn 30 dager."
+        "Hold postboksen ryddig ved automatisk å tømme papirkurven og søppelpost som har vært der i mer enn 30 dager."
       ],
       "Key fingerprint": [
         "Nøkkelfingeravtrykk"
@@ -8761,7 +8758,7 @@
         "Flere finjusteringshandlinger"
       ],
       "More storage for your import": [
-        "Mer lagring til importen"
+        "Mer lagringsplass til importen din"
       ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "De fleste offentlige Wi-Fi-nettverk er trygge, men noen mangler sikkerhet, noe som utsetter deg for cybertrusler. Et VPN krypterer trafikken din og holder deg beskyttet."
@@ -9279,7 +9276,7 @@
         "Lagret: ${ dateString }"
       ],
       "Saving ${ name } to ${ DRIVE_APP_NAME }": [
-        "Lagrer ${ name } til ${ DRIVE_APP_NAME }"
+        "Lagrer ${ name } i ${ DRIVE_APP_NAME }"
       ],
       "Saving draft": [
         "Lagrer utkast"
@@ -10436,7 +10433,7 @@
         "Gmail-en din kobles til denne ${ MAIL_APP_NAME }-adressen"
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
-        "Gmail-innboksen din: ${ mailboxSize }"
+        "Gmail-postboksen din: ${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Gmail-nyhetsbrevene dine er nå gruppert etter avsender, borte fra din personlige e-post. Les, behold eller stopp dem på ett sted."
@@ -12419,22 +12416,22 @@
         "Sjekker"
       ],
       "Couldn't check": [
-        "Kunne ikke kontrollere"
+        "Kunne ikke sjekke"
       ],
       "Couldn't check this email": [
         "Kunne ikke sjekke denne e-posten"
       ],
       "How to check for phishing in three steps": [
-        "Hvordan sjekke for nettfisking i tre trinn"
+        "Slik ser du etter nettfisking i tre trinn"
       ],
       "How to check whether an email address is legit": [
         "Hvordan sjekke om en e-postadresse er ekte"
       ],
       "How to protect yourself from phishing scams": [
-        "Hvordan beskytte deg selv mot nettfiskingsvindel"
+        "Slik beskytter du deg mot nettfisking"
       ],
       "How to spot a phishing email": [
-        "Hvordan kjenne igjen en nettfiskings-e-post"
+        "Slikt kjenner du igjen et forsøk på nettfiske via e-post"
       ],
       "It can be wrong. If nothing is found, the email may still be unsafe.": [
         "Det kan være feil. Hvis ingenting blir funnet, kan e-posten fortsatt være utrygg."
@@ -12491,7 +12488,7 @@
         "Det er for mange kontroller akkurat nå, eller du har nådd den midlertidige grensen din. Prøv igjen senere."
       ],
       "Where the links go": [
-        "Hvor lenkene fører"
+        "Hvor koblingene fører"
       ],
       "Who sent it": [
         "Hvem som sendte den"
@@ -13617,7 +13614,7 @@
         "Opprett opp til ${ n } e-postadresser/aliaser som du kan tilordne til familiemedlemmer. Bruk dem til nettidentiteter, f.eks. JohnShopper@${ domain } for shoppingkontoer."
       ],
       "Custom domains for aliases, additional mailboxes, the ability to send emails from aliases, and more": [
-        "Egendefinerte domener for aliaser, ekstra innbokser, muligheten til å sende e-post fra aliaser og mer"
+        "Egendefinerte domener for aliaser, ekstra postbokser, muligheten til å sende e-post fra aliaser og mer"
       ],
       "Dedicated servers with dedicated IP addresses can be added to private gateways to enable fine-tuned access control": [
         "Dedikerte tjenere med dedikerte IP-adresser kan legges til private porttjenere for å muliggjøre finjustert tilgangskontroll"
@@ -15629,7 +15626,7 @@
         "Stjernemerket"
       ],
       "Unread": [
-        "Ulest"
+        "Uleste"
       ]
     },
     "Section": {
@@ -16573,7 +16570,7 @@
         "${ planName } går utover det grunnleggende for å hjelpe deg med å være mer produktiv, organisert og ha kontroll over innboksen, e-postidentiteten og mer."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er pålogget."
+        "${ planName } hjelper deg med å sikre at hvert av familiemedlemmene dine – og deres data – er beskyttet når de er på nett."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } tilbyr ${ planMaxSpace } lagring for dine e-poster, vedlegg, hendelser, passord og filer. Du er også kvalifisert for årlige lagringsbonuser."
@@ -18559,7 +18556,7 @@
         "Når er det viktigst å bruke et VPN?"
       ],
       "With free trial": [
-        "Med gratis prøveversjon"
+        "Med gratis prøveperiode"
       ],
       "You are all set": [
         "Du er klar"
@@ -19112,7 +19109,7 @@
         "Bekreftelsen av signaturen til kontaktdetaljene mislyktes."
       ],
       "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
-        "Signaturene til disse vedleggene kunne ikke verifiseres. Du kan fortsatt lagre dem til ${ DRIVE_APP_NAME }, men de kan ha blitt tuklet med."
+        "Signaturene til disse vedleggene kunne ikke verifiseres. Du kan fortsatt lagre dem i ${ DRIVE_APP_NAME }, men de kan ha blitt tuklet med."
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Denne handlingen er irreversibel. Vennligst angi ordet ${ boldDanger } i feltet for å fortsette."
@@ -19121,7 +19118,7 @@
         "Denne importen kan overskride lagringskapasiteten som for øyeblikket er tilgjengelig på ${ BRAND_NAME }-kontoen. Vennligst vurder å tilpasse importen."
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
-        "Dessverre er vi ikke pålogget for øyeblikket. Vennligst fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er pålogget igjen."
+        "Dessverre er vi ikke på nett for øyeblikket. Vennligst fyll ut skjemaet nedenfor for å beskrive problemet ditt, så ser vi nærmere på det og tar kontakt når vi er på nett igjen."
       ],
       "We couldn't verify the mail server. If you trust it, you can skip this verification.": [
         "Kunne ikke verifisere e-posttjeneren. Hvis du stoler på den, kan du hoppe over denne verifiseringen."

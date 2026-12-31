@@ -632,7 +632,7 @@
         "Laajenna videoneuvotteluwidgetti"
       ],
       "Expiration time": [
-        "Erääntymisaika"
+        "Vanhenemisaika"
       ],
       "Explore ${ VPN_APP_NAME }": [
         "Tutustu ${ VPN_APP_NAME }:ään"
@@ -828,9 +828,6 @@
       ],
       "Import from Outlook": [
         "Tuo Outlookista"
-      ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "Tärkeä päivitys on saatavilla. Jatka sovelluksen käyttöä päivittämällä sen uusimpaan versioon. ${ downloadUpdate }"
       ],
       "In the morning": [
         "Aamulla"
@@ -1284,7 +1281,7 @@
         "Poista salaus"
       ],
       "Remove expiration time": [
-        "Poista erääntymisaika"
+        "Poista vanhenemisaika"
       ],
       "Remove from favorites": [
         "Poista suosikeista"
@@ -1485,7 +1482,7 @@
         "Lisää salaus"
       ],
       "Set expiration time": [
-        "Aseta erääntymisaika"
+        "Aseta vanhenemisaika"
       ],
       "Set recovery methods": [
         "Aseta palautustavat"
@@ -1642,6 +1639,9 @@
       ],
       "Subscribe now": [
         "Tilaa nyt"
+      ],
+      "Switch account": [
+        "Vaihda tiliä"
       ],
       "Switch or add account": [
         "Vaihda tiliä tai lisää tili"
@@ -2784,7 +2784,7 @@
         "Peruuta"
       ],
       "Cancel expiration": [
-        "Peruuta erääntyminen"
+        "Peruuta vanheneminen"
       ]
     },
     "Cancellation reminder": {
@@ -3293,7 +3293,7 @@
         "Kuva"
       ],
       "Role": [
-        "Tehtävä"
+        "Rooli"
       ],
       "Time zone": [
         "Aikavyöhyke"
@@ -5024,7 +5024,7 @@
         "Tyhjää viestiä ei voi lähettää. Viestiä ei lähetetty."
       ],
       "Cannot set expiration longer than retention policy allows.": [
-        "Erääntymistä ei voi asettaa pidemmäksi kuin säilytyskäytäntö sallii."
+        "Vanhenemista ei voi asettaa pidemmäksi kuin säilytyskäytäntö sallii."
       ],
       "Cannot share root folder": [
         "Juurikansiota ei voi jakaa."
@@ -5036,7 +5036,7 @@
         "Ei voida vahvistaa, kuka lähetti tämän tiedoston."
       ],
       "Checkout expired, please try again": [
-        "Maksutapahtuma erääntyi. Yritä uudelleen."
+        "Maksutapahtuma vanhentui. Yritä uudelleen."
       ],
       "Choose a date in the future.": [
         "Valitse päiväys tulevaisuudesta."
@@ -5205,7 +5205,7 @@
         "Liitteiden lataaminen epäonnistui. Viestiä ei lähetetty."
       ],
       "Expiration date cannot be in the past": [
-        "Erääntymispäivä ei voi olla menneisyydessä."
+        "Vanhenemispäivä ei voi olla menneisyydessä."
       ],
       "Failed to add the files. Try again.": [
         "Tiedostojen lisääminen epäonnistui. Yritä uudelleen."
@@ -5325,7 +5325,7 @@
         "Virheellinen sähköpostiosoite"
       ],
       "Invalid expiration time": [
-        "Virheellinen erääntymisaika"
+        "Virheellinen vanhenemisaika"
       ],
       "Invalid IBAN": [
         "Virheellinen IBAN"
@@ -5367,7 +5367,7 @@
         "Vanhentunutta julkista linkkiä ei voida päivittää. Luo uusi julkinen linkki."
       ],
       "Maximum expiration time reached.": [
-        "Pisin mahdollinen erääntymisaika on saavutettu."
+        "Pisin mahdollinen vanhenemisaika on saavutettu."
       ],
       "Maximum number of attachments (${ attachmentsCountLimit }) exceeded": [
         "Liitteiden enimmäismäärä (${ attachmentsCountLimit }) on ylitetty."
@@ -5507,9 +5507,6 @@
       ],
       "Please activate your search again": [
         "Aktivoi hakusi uudelleen"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Tarkista, onko ABN-tunnuksesi rekisteröity valtioiden välistä ALV:ta varten."
       ],
       "Please complete the billing details": [
         "Täydennä laskutustiedot"
@@ -5740,7 +5737,7 @@
         "Tunnisteen nimi on liian pitkä. Valitse eri nimi."
       ],
       "The maximum expiration is 4 weeks": [
-        "Pisin mahdollinen erääntymisaika on neljä viikkoa."
+        "Pisin mahdollinen vanhenemisaika on neljä viikkoa."
       ],
       "The minimum amount of credit that can be added is ${ price }": [
         "Lisättävien krediittien vähimmäissumma on ${ price }."
@@ -7419,11 +7416,11 @@
         "${ plan.Title } vaatii ainakin yhden oman palvelimen ${ serverPricePerMonth }"
       ],
       "${ planName } expires in ${ daysLeft } day.": [
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua.",
-        "${ planName } erääntyy ${ daysLeft } päivän kuluttua."
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua.",
+        "${ planName } vanhenee ${ daysLeft } päivän kuluttua."
       ],
       "${ planName } expires today.": [
-        "${ planName } erääntyy tänään."
+        "${ planName } vanhenee tänään."
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } suojelee tiliäsi epäilyttävän toiminnan erityisvalvonnalla."
@@ -8188,10 +8185,10 @@
         "Tuo pudottamalla"
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date to ${ firstRecipients }.": [
-        "Vastaanottajan määrityksistä johtuen tätä viestiä ei voida lähettää erääntymispäivällä vastaanottajille ${ firstRecipients }."
+        "Vastaanottajan määrityksistä johtuen tätä viestiä ei voida lähettää vanhenemispäivällä vastaanottajille ${ firstRecipients }."
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date.": [
-        "Vastaanottajan määrityksistä johtuen tätä viestiä ei voida lähettää erääntymisajalla."
+        "Vastaanottajan määrityksistä johtuen tätä viestiä ei voida lähettää vanhenemisajalla."
       ],
       "Duplicate key updated": [
         "Avaimen kaksoiskappale päivitettiin"
@@ -8218,7 +8215,7 @@
         "Muokkaa salausta"
       ],
       "Edit expiration time": [
-        "Muokkaa erääntymisaikaa"
+        "Muokkaa vanhenemisaikaa"
       ],
       "Edit link": [
         "Muokkaa linkkiä"
@@ -8233,7 +8230,7 @@
         "Sähköpostiosoite kopioitiin leikepöydälle."
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
-        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa rekisterinpitäjän kautta."
+        "Sähköpostin isännöinti on saatavilla vain jo entuudestaan omistamillesi verkkotunnuksille. Verkkotunnusten rekisteröinti ei ole tällä hetkellä mahdollista ${ BRAND_NAME }-palvelun kautta. Voit isännöidä sähköpostia verkkotunnuksille, jotka on rekisteröity minkä tahansa verkkotunnusvälittäjän kautta."
       ],
       "Email is forwarded to your mailbox; your email address stays hidden.": [
         "Sähköposti välitetään postilaatikkoosi ja sähköpostiosoitteesi pysyy piilossa."
@@ -8320,21 +8317,21 @@
         "Laajenna tekstiä"
       ],
       "Expiration time": [
-        "Erääntymisaika"
+        "Vanhenemisaika"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Expires in ${ formattedDate }": [
         "Tuhoutuu ${ formattedDate } kuluttua"
       ],
       "Expires in ${ minutesDiff } minute": [
-        "Erääntyy ${ minutesDiff } minuutin kuluttua",
-        "Erääntyy ${ minutesDiff } minuutin kuluttua"
+        "Vanhenee ${ minutesDiff } minuutin kuluttua",
+        "Vanhenee ${ minutesDiff } minuutin kuluttua"
       ],
       "Expires in less than ${ hoursDiff } hour": [
-        "Erääntyy vajaan ${ hoursDiff } tunnin kuluttua",
-        "Erääntyy vajaan ${ hoursDiff } tunnin kuluttua"
+        "Vanhenee vajaan ${ hoursDiff } tunnin kuluttua",
+        "Vanhenee vajaan ${ hoursDiff } tunnin kuluttua"
       ],
       "file attached": [
         "liitetiedosto",
@@ -9447,7 +9444,7 @@
         "Jotkut verkkosivustot ja suoratoistopalvelut estävät sisältöä aluekohtaisesti. VPN:llä voi kiertää nämä rajoitukset ja käyttää internetiä vapaasti."
       ],
       "Sorry, this message does not exist or has already expired.": [
-        "Valitettavasti viestiä ei ole olemassa tai se on jo erääntynyt."
+        "Valitettavasti viestiä ei ole olemassa tai se on jo vanhentunut."
       ],
       "Star ${ emails }": [
         "Merkitse ${ emails } tähdellä"
@@ -9563,7 +9560,7 @@
         "Paikallista tietokantaa valmistellaan"
       ],
       "The message has expired": [
-        "Viesti on erääntynyt."
+        "Viesti on vanhentunut."
       ],
       "The original message you are trying to forward / reply to is in the process of being sent. If you continue, you will not be able to undo sending of the original message any longer.": [
         "Alkuperäistä viestiä, jota olet välittämässä tai johon olet vastaamassa, lähetetään. Jos jatkat, et voi enää kumota alkuperäisen viestin lähetystä."
@@ -9722,16 +9719,16 @@
         "Viesti lähetetään huomenna klo ${ formattedTime }."
       ],
       "This message will expire ${ formattedDate }": [
-        "Viesti erääntyy ${ formattedDate }"
+        "Viesti vanhenee ${ formattedDate }"
       ],
       "This message will expire on ${ value }": [
         "Viesti tuhoutuu ${ value }."
       ],
       "This message will expire today at ${ value }": [
-        "Viesti erääntyy tänään klo ${ value }."
+        "Viesti vanhenee tänään klo ${ value }."
       ],
       "This message will expire tomorrow at ${ value }": [
-        "Viesti erääntyy huomenna klo ${ value }."
+        "Viesti vanhenee huomenna klo ${ value }."
       ],
       "This name can't be changed later.": [
         "Tätä nimeä ei voi muuttaa myöhemmin."
@@ -10452,14 +10449,14 @@
         "Kirjautumistietojasi ei säilytetä tuonnin päätyttyä."
       ],
       "Your message will expire in ${ numberOfDays } day.": [
-        "Viestisi erääntyy ${ numberOfDays } päivän kuluttua.",
-        "Viestisi erääntyy ${ numberOfDays } päivän kuluttua."
+        "Viestisi vanhenee ${ numberOfDays } päivän kuluttua.",
+        "Viestisi vanhenee ${ numberOfDays } päivän kuluttua."
       ],
       "Your message will expire today.": [
-        "Viestisi erääntyy tänään."
+        "Viestisi vanhenee tänään."
       ],
       "Your message will expire tomorrow.": [
-        "Viestisi erääntyy huomenna."
+        "Viestisi vanhenee huomenna."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
         "Seuraava laskutuspäivä on ${ renewalTime }. Voit peruuttaa milloin tahansa."
@@ -10559,7 +10556,7 @@
         "Vaarantunut"
       ],
       "Expired": [
-        "Erääntynyt"
+        "Vanhentunut"
       ],
       "Fallback": [
         "Varavaihtoehto"
@@ -10609,7 +10606,7 @@
         "Lisää salaus"
       ],
       "Add expiration time": [
-        "Lisää erääntymisaika"
+        "Lisää vanhenemisaika"
       ],
       "Apply / open": [
         "Käytä/avaa"
@@ -11007,7 +11004,7 @@
         "Kortin tiedot"
       ],
       "Card holder": [
-        "Koritinhaltija"
+        "Kortinhaltija"
       ],
       "Card number": [
         "Kortin numero"
@@ -11241,7 +11238,7 @@
         "Tarkka URL-vastaavuus"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhentuu"
       ],
       "Export size": [
         "Vientikoko"
@@ -13231,7 +13228,7 @@
         "Hallitse käyttäjien käyttöoikeuksia ja pääsyä"
       ],
       "Multiple admin roles": [
-        "Useita ylläpitäjätehtäviä"
+        "Useita ylläpitäjärooleja"
       ],
       "No streaming support": [
         "Ei suoratoiston tukea"
@@ -13977,7 +13974,7 @@
         "Ehkä myöhemmin"
       ],
       "Offer expires ${ formattedDate }.": [
-        "Tarjous erääntyy ${ formattedDate }."
+        "Tarjous vanhentuu ${ formattedDate }."
       ],
       "Pay annually, secure our best offer": [
         "Maksa vuosittain, hyödynnä paras tarjouksemme"
@@ -14886,7 +14883,7 @@
         "Virheellinen kortin numero"
       ],
       "Invalid expiration date": [
-        "Virheellinen erääntymispäivä"
+        "Virheellinen vanhenemispäivä"
       ],
       "Invalid security code": [
         "Virheellinen turvakoodi"
@@ -15822,15 +15819,15 @@
         "Mene kirjautuneelle laitteelle ja vaihda salasanasi siinä istunnossa, jossa pyyntö käynnistettiin."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua.",
-        "Tämä käyttöoikeus erääntyy ${ timeRemaining.inDays } päivän kuluttua."
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua.",
+        "Tämä käyttöoikeus vanhentuu ${ timeRemaining.inDays } päivän kuluttua."
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua.",
-        "Käyttöoikeus erääntyy ${ timeRemaining.inHours } tunnin kuluttua."
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua.",
+        "Käyttöoikeus vanhentuu ${ timeRemaining.inHours } tunnin kuluttua."
       ],
       "This permission expires soon": [
-        "Tämä käyttöoikeus erääntyy pian."
+        "Tämä käyttöoikeus vanhentuu pian."
       ],
       "You can now change your password for the account ${ boldEmail } freely for ${ boldDaysRemaining }.": [
         "Voit nyt vapaasti vaihtaa tilin ${ boldEmail } salasanan. Aikaa on ${ boldDaysRemaining }."
@@ -17077,7 +17074,7 @@
         "Viesti poistettiin"
       ],
       "Message expiration canceled": [
-        "Viestin erääntyminen peruttiin"
+        "Viestin vanheneminen peruttiin."
       ],
       "Message marked as legitimate": [
         "Viesti merkittiin kelvolliseksi"
@@ -17259,7 +17256,7 @@
         "Luotu"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhentuu"
       ],
       "Fingerprint": [
         "Sormenjälki"
@@ -18005,7 +18002,7 @@
         "Viestilista"
       ],
       "Message will expire": [
-        "Viesti erääntyy"
+        "Viesti vanhenee"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Siirrä organisaatiosi palveluun ${ BRAND_NAME }"
@@ -18309,7 +18306,7 @@
         "Lähetetäänkö ilman salausta?"
       ],
       "Send without expiration?": [
-        "Lähetetäänkö ilman erääntymistä?"
+        "Lähetetäänkö ilman vanhenemista?"
       ],
       "Sender": [
         "Lähettäjä"
@@ -18619,7 +18616,7 @@
         "Luotu"
       ],
       "Expires": [
-        "Erääntyy"
+        "Vanhenee"
       ],
       "Fingerprint": [
         "Sormenjälki"
@@ -18839,16 +18836,16 @@
         "Tämä käyttäjä saa ylläpitäjän oikeudet, kun hän kirjautuu seuraavan kerran sisään."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän tehtäviä."
+        "Päivitä tuettuun tilaukseen käyttääksesi ylläpitäjän rooleja."
       ],
       "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
-        "Et voi vaihtaa organisaation ylläpitäjän tehtävää, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
+        "Et voi vaihtaa organisaation ylläpitäjän roolia, kun olet kirjautuneena toisena käyttäjänä. Kirjaudu sisään omalle tilillesi vaihtaaksesi sen."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
-        "Et voi muuttaa omia tehtäviäsi. Pyydä toista ylläpitäjää muuttamaan ne."
+        "Et voi muuttaa omia roolejasi. Pyydä toista ylläpitäjää muuttamaan ne."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
-        "Voit määrittää tehtäviä, kun käyttäjä on hyväksynyt kutsun."
+        "Voit määrittää rooleja, kun käyttäjä on hyväksynyt kutsun."
       ]
     },
     "Validation": {

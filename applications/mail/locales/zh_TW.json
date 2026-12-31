@@ -825,9 +825,6 @@
       "Import from Outlook": [
         "從 Outlook 匯入"
       ],
-      "Important update available. To continue to use the app, please update to the latest version. ${ downloadUpdate }": [
-        "有可用的重要更新。如要繼續使用應用程式，請更新至最新版本。${ downloadUpdate }"
-      ],
       "In the morning": [
         "早上"
       ],
@@ -871,7 +868,7 @@
         "保留訂閱"
       ],
       "Keep uploading": [
-        "繼續上載"
+        "繼續上傳"
       ],
       "Label as": [
         "套用標籤"
@@ -904,7 +901,7 @@
         "載入"
       ],
       "Load embedded images": [
-        "載入內崁影像"
+        "載入內嵌圖片"
       ],
       "Load image": [
         "載入圖像"
@@ -1624,7 +1621,7 @@
         "停止移至垃圾桶"
       ],
       "Stop uploading": [
-        "停止上載"
+        "停止上傳"
       ],
       "Strikethrough": [
         "刪除線"
@@ -1638,6 +1635,9 @@
       "Subscribe now": [
         "立即訂閱"
       ],
+      "Switch account": [
+        "切換帳號"
+      ],
       "Switch or add account": [
         "切換或新增帳號"
       ],
@@ -1648,7 +1648,7 @@
         "開始導覽"
       ],
       "This message contains embedded images.": [
-        "此郵件包含內崁影像。"
+        "此訊息包含內嵌圖片。"
       ],
       "This message contains remote content.": [
         "此訊息包含遠端內容。"
@@ -1774,13 +1774,13 @@
         "立即升級"
       ],
       "Upload": [
-        "上載"
+        "上傳"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Upload picture": [
-        "上載圖片"
+        "上傳圖片"
       ],
       "Use ${ label } theme": [
         "使用 ${ label } 布景主題"
@@ -2004,7 +2004,7 @@
     },
     "Addon": {
       "${ BRAND_NAME } Scribe writing assistant (for ${ quantity } user)": [
-        "${ BRAND_NAME } 抄寫寫作助理（供 ${ quantity } 位使用者使用）"
+        "${ BRAND_NAME } Scribe 寫作助理（供 ${ quantity } 位使用者使用）"
       ],
       "${ domains } additional custom domain": [
         "${ domains } 額外自訂網域"
@@ -2190,7 +2190,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } 抄寫協助您撰寫、回覆及校閱電子郵件。"
+        "將電子郵件生產力提升至新境界。讓 ${ BRAND_NAME } Scribe 協助您撰寫、回覆及校閱電子郵件。"
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
         "將電子郵件生產力提升至全新境界。讓 ${ LUMO_SHORT_APP_NAME } 協助您撰寫、回覆及校對電子郵件。"
@@ -2881,7 +2881,7 @@
         "具備搜尋功能的完整聊天記錄"
       ],
       "Large file upload support": [
-        "大型檔案上載支援"
+        "大型檔案上傳支援"
       ],
       "Limited daily chats": [
         "每日聊天次數有限"
@@ -2899,10 +2899,10 @@
         "無限收藏，方便快速存取"
       ],
       "Upload and query multiple large files": [
-        "上載及查詢多個大型檔案"
+        "上傳及查詢多個大型檔案"
       ],
       "Upload and query small files": [
-        "上載及查詢小型檔案"
+        "上傳及查詢小型檔案"
       ],
       "Web search access": [
         "網頁搜尋存取"
@@ -4883,10 +4883,10 @@
         "${ failureItems.length } 個項目移動失敗"
       ],
       "${ name } is empty and was not uploaded": [
-        "${ name } 是空檔案，因此未上載"
+        "${ name } 是空檔案，因此未上傳"
       ],
       "${ name } was uploaded, but couldn't be added to the list": [
-        "${ name } 已上載，但無法新增至清單"
+        "${ name } 已上傳，但無法新增至清單"
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } 是您的使用者名稱。如要建立 ${ emailAddress }，請前往「設定」>「身分與地址」>「短網域名稱 (pm.me)」"
@@ -4988,7 +4988,7 @@
         "無法驗證此檔案的作者"
       ],
       "Cannot verify who uploaded this file": [
-        "無法驗證誰上載了此檔案"
+        "無法驗證誰上傳了此檔案"
       ],
       "Checkout expired, please try again": [
         "結帳已過期，請重試"
@@ -5075,7 +5075,7 @@
         "無法載入此資料夾。"
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
-        "無法從您的裝置讀取此檔案。檔案可能已移動或刪除，或者瀏覽器已失去對它的存取權。請重新拖放檔案，或使用「上載」按鈕上載。"
+        "無法從您的裝置讀取此檔案。檔案可能已移動或刪除，或者瀏覽器已失去對它的存取權。請重新拖放檔案，或使用「上傳」按鈕上傳。"
       ],
       "Couldn't save to ${ DRIVE_APP_NAME }": [
         "無法儲存至 ${ DRIVE_APP_NAME }"
@@ -5126,7 +5126,7 @@
         "電子郵件無效"
       ],
       "Embedded images could not be removed. The message was not switched to plain text.": [
-        "無法移除內崁影像。訊息未切換為純文字。"
+        "無法移除內嵌圖片。訊息未切換為純文字。"
       ],
       "Empty condition": [
         "條件空白"
@@ -5219,10 +5219,10 @@
         "無法開啟聯絡人"
       ],
       "Failed to upload ${ name }": [
-        "無法上載 ${ name }"
+        "無法上傳 ${ name }"
       ],
       "Failed to upload files": [
-        "無法上載檔案"
+        "無法上傳檔案"
       ],
       "Failed to verify invitation": [
         "無法驗證邀請"
@@ -5252,7 +5252,7 @@
         "查無圖片預覽"
       ],
       "Image upload failed": [
-        "影像上載失敗"
+        "影像上傳失敗"
       ],
       "IMAP server is required": [
         "IMAP 伺服器為必填"
@@ -5455,9 +5455,6 @@
       "Please activate your search again": [
         "請再次啟用搜尋"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "請檢查您的 ABN 是否已註冊跨境增值稅"
-      ],
       "Please complete the billing details": [
         "請完成帳單詳細資料"
       ],
@@ -5504,10 +5501,10 @@
         "連接埠為必填"
       ],
       "Primary address key is not decrypted": [
-        "主要通訊錄金鑰未解密"
+        "主要地址金鑰未解密"
       ],
       "Primary address key is not decrypted.": [
-        "主要通訊錄金鑰未解密。"
+        "主要地址金鑰未解密。"
       ],
       "Primary key is not valid for sending": [
         "主金鑰無法用於寄送"
@@ -5585,10 +5582,10 @@
         "某些聯絡人無法刪除"
       ],
       "Some file data failed to upload. Please try again.": [
-        "部分檔案資料上載失敗。請再試一次。"
+        "部分檔案資料上傳失敗。請再試一次。"
       ],
       "Some file parts failed to upload. Please try again.": [
-        "部分檔案內容上載失敗。請再試一次。"
+        "部分檔案內容上傳失敗。請再試一次。"
       ],
       "Some groups could not be deleted": [
         "部分聯絡人群組無法刪除"
@@ -5801,7 +5798,7 @@
         "未知的付款權杖狀態"
       ],
       "Upload failed": [
-        "上載失敗"
+        "上傳失敗"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "請使用小寫字母、數字和連字號。"
@@ -5855,7 +5852,7 @@
         "只能退出與您共享的項目"
       ],
       "You can only upload a new version to a file": [
-        "您只能為檔案上載新版本"
+        "您只能為檔案上傳新版本"
       ],
       "You can update a public link for your own files only": [
         "您只能更新您的檔案公開連結"
@@ -7128,10 +7125,10 @@
         "只需按一下即可從他們那裡 ${ boldUnsubscribe }。"
       ],
       "${ BRAND_NAME } Scribe helps you craft better emails quickly and effortlessly.": [
-        "${ BRAND_NAME } 抄寫能協助您快速又輕鬆地撰寫更優質的電子郵件。"
+        "${ BRAND_NAME } Scribe 能協助您快速又輕鬆地撰寫更優質的電子郵件。"
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } 的加密技術代表無人可以存取您的密碼，包括我們。"
@@ -7224,7 +7221,7 @@
         "${ elementsCount } 則訊息將從以下標籤取消標記："
       ],
       "${ embeddedAttachmentsCount } embedded image": [
-        "${ embeddedAttachmentsCount } 張內崁影像"
+        "${ embeddedAttachmentsCount } 張內嵌圖片"
       ],
       "${ fileName }: full-size image": [
         "${ fileName }：完整大小圖片"
@@ -7245,7 +7242,7 @@
         "已移除 ${ label } 篩選條件"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } 抄寫寫作助理"
+        "${ LUMO_APP_NAME } 包含 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } 包含撰寫幫手"
@@ -7776,7 +7773,7 @@
         "正在檢查聯絡人 ${ progress } / ${ max }..."
       ],
       "Checking if you can upload into this folder": [
-        "正在檢查您能否上載至此資料夾"
+        "正在檢查您能否上傳至此資料夾"
       ],
       "Choose a plan that works best for you.": [
         "選擇最適合於您的方案。"
@@ -8040,7 +8037,7 @@
         "已撰寫${ kind }"
       ],
       "Drop file here to upload": [
-        "拖曳檔案到此處即可上載。"
+        "拖曳檔案到此處即可上傳。"
       ],
       "Drop to import": [
         "拖放以匯入"
@@ -8109,7 +8106,7 @@
         "加上 ${ nameDeleted } 標籤的電子郵件不會被刪除，仍可在對應的資料夾中找到。"
       ],
       "embedded image": [
-        "內崁影像"
+        "內嵌圖片"
       ],
       "Enabling auto-deletion…": [
         "啟用自動刪除…"
@@ -8196,7 +8193,7 @@
         "僅限檔案（不含相片、${ DOCS_APP_NAME } 或 ${ SHEETS_APP_NAME }）- 總計最高 100 GB、100,000 個檔案，且單一檔案最高 50 GB"
       ],
       "Files still uploading will be cancelled.": [
-        "仍在進行上載的檔案將被取消。"
+        "仍在進行上傳的檔案將被取消。"
       ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "篩選器適用於所有電子郵件，包括內送及外寄電子郵件。每一個篩選器起碼必須包含一個名稱、一個條件及一個動作。"
@@ -8718,7 +8715,7 @@
         "非 ${ MAIL_APP_NAME }"
       ],
       "None of the uploaded keys are valid for encryption. To be able to send messages to this address, please upload a valid key or disable \"Encrypt emails\".": [
-        "上載的金鑰皆無法用於加密。若要傳送訊息至此位址，請上載有效的金鑰，或停用「加密電子郵件」。"
+        "上傳的金鑰皆無法用於加密。若要傳送訊息至此位址，請上傳有效的金鑰，或停用「加密電子郵件」。"
       ],
       "Normal": [
         "一般"
@@ -8763,10 +8760,10 @@
         "請先開啟資料夾"
       ],
       "Open a folder of this device to upload into it": [
-        "開啟此裝置的資料夾以上載至其中"
+        "開啟此裝置的資料夾以上傳至其中"
       ],
       "Open a folder to upload into it": [
-        "開啟資料夾以上載至其中"
+        "開啟資料夾以上傳至其中"
       ],
       "open draft": [
         "開啟中的草稿"
@@ -9132,7 +9129,7 @@
         "正在排程訊息"
       ],
       "Scribe panel": [
-        "抄寫面板"
+        "Scribe 面板"
       ],
       "Search option that lets you securely search for keywords in the body of email messages.": [
         "搜尋選項讓您安全地搜尋電子郵件訊息內文的關鍵字。"
@@ -9798,7 +9795,7 @@
         "升級以在您離開時使用自動回覆。"
       ],
       "Upload picture": [
-        "上載圖片"
+        "上傳圖片"
       ],
       "Uploaded": [
         "已上傳"
@@ -9807,7 +9804,7 @@
         "正在將 ${ announced.name } 上傳至 ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Uploading ${ progress }%": [
-        "上載中 ${ progress }%"
+        "上傳中 ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "大寫及小寫字母"
@@ -10038,7 +10035,7 @@
         "您今天就能免費使用 ${ VPN_APP_NAME }。"
       ],
       "You can't upload into this folder": [
-        "您無法上載至此資料夾"
+        "您無法上傳至此資料夾"
       ],
       "You cannot reply from the invited address.": [
         "您無法從受邀的電子郵件地址回覆。"
@@ -10185,7 +10182,7 @@
         "您已取消訂閱 ${ unsubscribedCount } 份郵寄清單。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
-        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上載新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
+        "您的 ${ BRAND_NAME } 帳號目前已凍結。28 天後，收件匣將不再收到電子郵件，您的磁碟共享連結將被封鎖，您也無法上傳新檔案。如欲恢復正常服務，請支付所有逾期帳單。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } 訂閱將改為 ${ PASS_SHORT_APP_NAME } 終身方案。訂閱中剩餘的餘額將新增至您的帳號。${ PASS_SHORT_APP_NAME } 終身方案無續約價格，只需一次付款即可終身使用 ${ PASS_SHORT_APP_NAME }。"
@@ -10479,7 +10476,7 @@
         "加上標籤…"
       ],
       "Load embedded images": [
-        "載入內崁影像"
+        "載入內嵌圖片"
       ],
       "Load remote content": [
         "載入遠端內容"
@@ -11663,7 +11660,7 @@
         "更新 - 自動確認、警示和帳號更新"
       ],
       "Upload picture": [
-        "上載圖像"
+        "上傳圖像"
       ],
       "URL": [
         "網址"
@@ -12162,7 +12159,7 @@
         "升級以還原完整存取權限"
       ],
       "Your ${ driveStorage } is full. To upload or sync files, free up space or ${ cta }.": [
-        "您的 ${ driveStorage }已滿。要上載或同步檔案，請釋放空間或${ cta }。"
+        "您的 ${ driveStorage }已滿。要上傳或同步檔案，請釋放空間或${ cta }。"
       ],
       "Your ${ mailStorage } is full. To send or receive emails, free up space or ${ cta }.": [
         "您的 ${ mailStorage }已滿。要傳送或接收電子郵件，請釋放空間或${ cta }。"
@@ -12369,13 +12366,13 @@
     },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
       ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
-        "新增 ${ BRAND_NAME } 抄寫寫作助理"
+        "新增 ${ BRAND_NAME } Scribe 寫作助理"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
         "新增 ${ LUMO_SHORT_APP_NAME } 撰寫幫手"
@@ -12740,7 +12737,7 @@
     },
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助手"
+        "${ BRAND_NAME } Scribe 寫作助手"
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 與 ${ PROTON_SENTINEL_NAME }"
@@ -13506,7 +13503,7 @@
         "支援檔案分享協定，例如 BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "上載您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
+        "上傳您企業的標誌，以在 ${ BRAND_NAME } 網頁應用程式中自訂團隊體驗"
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "使用您擁有的自訂電子郵件網域位址，例如 you@yourname.com"
@@ -13656,7 +13653,7 @@
     },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
-        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上載。"
+        "由於目前選取的項目中有重複的檔案名稱，部分圖片未上傳。"
       ]
     },
     "Oauth instructions": {
@@ -15424,7 +15421,7 @@
     },
     "Select files": {
       "Upload": [
-        "上載"
+        "上傳"
       ]
     },
     "Select search results": {
@@ -16112,7 +16109,7 @@
         "若要傳送或接收電子郵件，請釋放空間或升級以取得更多儲存空間。"
       ],
       "To upload or sync files, free up space or ${ upgrade }": [
-        "若要上載或同步檔案，請釋放空間或 ${ upgrade }"
+        "若要上傳或同步檔案，請釋放空間或 ${ upgrade }"
       ],
       "upgrade for more storage": [
         "升級以取得更多儲存空間"
@@ -16430,7 +16427,7 @@
         "為兩人提供無限隱私"
       ],
       "Upload any new files": [
-        "上載任何新檔案"
+        "上傳任何新檔案"
       ],
       "User subscriptions are ${ BRAND_NAME }'s sole revenue. Your support keeps us independent, furthers our mission for online privacy, and aids activists and organizations fighting for freedom.": [
         "使用者訂閱是 ${ BRAND_NAME } 的唯一收入來源。您的支援可維持我們的獨立性，推動我們在線上隱私方面的使命，並協助為自由而戰的行動主義者與組織。"
@@ -16442,7 +16439,7 @@
         "使用者將無法傳送電子郵件"
       ],
       "Users won’t be able to upload files on their devices": [
-        "使用者將無法在裝置上上載檔案"
+        "使用者將無法在裝置上上傳檔案"
       ],
       "Version history": [
         "版本歷史紀錄"
@@ -17051,7 +17048,7 @@
         "${ appName } 鍵盤快速鍵"
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
-        "${ BRAND_NAME } 抄寫寫作助理"
+        "${ BRAND_NAME } Scribe 寫作助理"
       ],
       "${ emailsCount } email address": [
         "${ emailsCount } 個電子郵件地址"
@@ -17585,7 +17582,7 @@
         "連結確認"
       ],
       "Load embedded images": [
-        "載入內崁影像"
+        "載入內嵌圖片"
       ],
       "Load remote content": [
         "載入遠端內容"
@@ -18041,7 +18038,7 @@
         "開始免費試用"
       ],
       "Stop uploading?": [
-        "要停止上載嗎？"
+        "要停止上傳嗎？"
       ],
       "Subject missing": [
         "缺少主旨"
@@ -18125,7 +18122,7 @@
         "以 ${ formattedPrice } 的 ${ planName } 方案升級您的儲存空間"
       ],
       "Upload and share files": [
-        "上載並共享檔案"
+        "上傳並共享檔案"
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 維護資料隱私"
@@ -18380,7 +18377,7 @@
         "除非被破解，否則即使已加密的密碼遭到外洩，仍可保持安全。"
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
-        "上載公開金鑰，以啟用傳送端對端加密電子郵件至此電子郵件地址。"
+        "上傳公開金鑰，以啟用傳送端對端加密電子郵件至此電子郵件地址。"
       ],
       "Version 6 OpenPGP key": [
         "第 6 版 OpenPGP 金鑰"
