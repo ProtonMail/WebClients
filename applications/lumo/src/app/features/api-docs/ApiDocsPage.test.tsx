@@ -13,7 +13,6 @@ import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useIsGuest } from '../../providers/IsGuestProvider';
 import { isNativeMobileApp } from '../../util/userAgent';
 import { ApiDocsPage } from './ApiDocsPage';
-import { fetchApiModels } from './apiModels';
 import { LUMO_CODE_INSTALL_COMMAND_UNIX, LUMO_CODE_INSTALL_COMMAND_WINDOWS } from './lumoApiDocs.config';
 
 vi.mock('@proton/account/entitlementCatalog/hooks');
@@ -34,7 +33,8 @@ vi.mock('../../components/Composer/hooks/useNativeComposerVisibilityApi', () => 
     useNativeComposerVisibilityApi: () => undefined,
 }));
 vi.mock('../../components/Guest/SignInLink', () => ({ SignInButton: () => <button>Sign in</button> }));
-vi.mock('./apiModels', () => ({ fetchApiModels: vi.fn(() => new Promise(() => {})) }));
+const api = vi.hoisted(() => vi.fn(() => new Promise<unknown>(() => {})));
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }));
 vi.mock('../api-keys/ApiKeysPanel', () => ({ __esModule: true, default: () => <div>API keys panel</div> }));
 vi.mock('../api-keys/ApiUsagePanel', () => ({ ApiUsagePanel: () => <div>API usage panel</div> }));
 const upgradeCard = vi.hoisted(() => ({ onSale: false }));
@@ -90,9 +90,19 @@ const renderTab = (
 };
 
 describe('ApiDocsPage models catalog', () => {
-    it('loads the models from the API of the current environment', () => {
-        renderTab('#api-keys', {});
-        expect(fetchApiModels).toHaveBeenCalledWith('/api/ai/v1', expect.any(AbortSignal));
+    it.each([
+        { viewer: 'guest', isGuest: true },
+        { viewer: 'signed-in user', isGuest: false },
+    ])('requests the paid catalog for a $viewer', ({ isGuest }) => {
+        renderTab('', { isGuest });
+        expect(api).toHaveBeenCalledWith(
+            expect.objectContaining({
+                url: 'lumo/v1/docs/models',
+                method: 'get',
+                params: { tier: 'paid' },
+                signal: expect.any(AbortSignal),
+            })
+        );
     });
 
     it('lists each model with its pricing and hides Apertus', async () => {
@@ -100,22 +110,24 @@ describe('ApiDocsPage models catalog', () => {
             id,
             name,
             description: `${name} description`,
-            maxContextLength: 131072,
-            capabilities: { completionChat: true, functionCalling: true, vision: false },
+            object: 'model',
+            archived: false,
+            max_context_length: 262144,
+            capabilities: { completion_chat: true, function_calling: true, vision: false },
         });
-        (fetchApiModels as Mock).mockResolvedValueOnce([
-            model('lumo-garden', 'Lumo Garden'),
-            model('apertus-15', 'Apertus 1.5'),
-        ]);
+        api.mockResolvedValueOnce({
+            object: 'list',
+            data: [model('lumo-garden', 'Lumo Garden'), model('apertus-15', 'Apertus 1.5')],
+        });
         renderTab('', {});
 
         expect(await screen.findByRole('heading', { name: 'Lumo Garden' })).toBeVisible();
-        expect(screen.getByText('128k context')).toBeVisible();
+        expect(screen.getByText('256k context')).toBeVisible();
         expect(screen.queryByText('Apertus 1.5')).not.toBeInTheDocument();
     });
 
     it('offers a retry when the models cannot load', async () => {
-        (fetchApiModels as Mock).mockRejectedValueOnce(new Error('offline'));
+        api.mockRejectedValueOnce(new Error('offline'));
         renderTab('', {});
 
         expect(await screen.findByText('Models could not load')).toBeVisible();
