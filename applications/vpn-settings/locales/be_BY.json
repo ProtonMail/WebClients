@@ -5285,7 +5285,7 @@
         "Немагчыма дадаць адрас."
       ],
       "Address primary private key not found": [
-        "Асноўны прыватны ключ адраса не знойдзены."
+        "Асноўны закрыты ключ адраса не знойдзены."
       ],
       "All storage space has been allocated. Please reduce storage allocated to other users.": [
         "Уся прастора сховішча была размеркавана. Паменшыце сховішча, якое вы вылучылі іншым карыстальнікам."
@@ -5468,7 +5468,7 @@
         "Няправільны паштовы індэкс"
       ],
       "Invalid private key file": [
-        "Няправільны файл прыватнага ключа"
+        "Памылковы файл закрытага ключа."
       ],
       "Invalid VAT number": [
         "Няправільны нумар ПДВ."
@@ -5559,9 +5559,6 @@
       ],
       "Please add a payment method before reactivating your subscription": [
         "Дадайце спосаб аплаты перад тым, як аднавіць сваю падпіску."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Праверце, ці зарэгістраваны ваш ABN для трансгранічнага ПДВ."
       ],
       "Please complete the billing details": [
         "Запоўніце плацежныя звесткі"
@@ -5780,7 +5777,7 @@
         "Немагчыма падлічыць выніковую суму. Змяніце суму і паўтарыце спробу."
       ],
       "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
-        "Запампаваны файл не з'яўляецца файлам аднаўлення або прыватным ключом. Праверце файл і паспрабуйце зноў."
+        "Запампаваны файл не з'яўляецца файлам аднаўлення або закрытым ключом. Праверце файл і паспрабуйце зноў."
       ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "У вашым знешнім уліковым запісе занадта шмат папак. Наладзьце імпартаванне, каб выдаліць некаторыя папкі."
@@ -5790,6 +5787,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Гэтыя файлы аднаўлення не адпавядаюць бягучым даным аднаўлення вашага ўліковага запісу. Яны могуць быць састарэлымі або належаць іншаму ўліковаму запісу. Паспрабуйце замест гэтага іншы спосаб аднаўлення."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Гэты ABN не зарэгістраваны для GST. Пакіньце гэта поле пустым, каб працягнуць."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Гэты код або спасылка больш не дзейнічаюць. Паспрабуйце знову."
@@ -7692,10 +7692,10 @@
         "${ number } сервера"
       ],
       "${ numberOfNonPrivateKeys } uploaded file is not a valid private key. Please verify and try again.": [
-        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным прыватным ключом. Спраўдзіце яго і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваныя файлы з'яўляюцца несапраўднымі прыватнымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі прыватнымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным прыватным ключом. Спраўдзіце яго і паўтарыце спробу."
+        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным закрытым ключом. Спраўдзіце яго і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваныя файлы з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу."
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Пажыццёвая прапанова ${ PASS_SHORT_APP_NAME } не прадугледжвае кошту падаўжэння. Робіцца аднаразовая плата за пажыццёвы доступ да ${ PASS_SHORT_APP_NAME }."
@@ -8928,7 +8928,7 @@
         "Якім чынам ваш экстранны кантакт можа змяніць ваш пароль:"
       ],
       "Identity provider’s public key to sign authentication assertions. There should be a place to download or copy the certificate hash from the identity provider. Just paste the certificate hash in the text area field.": [
-        "Публічны ключ пастаўшчыка пасведчанняў для подпісу сцвярджэнняў аўтэнтыфікацыі. Павінна быць месца для спампоўвання або капіявання хэшу сертыфіката ад пастаўшчыка пасведчанняў. Проста ўстаўце хэш сертыфіката ў тэкставае поле."
+        "Адкрыты ключ пастаўшчыка пасведчанняў для подпісу сцвярджэнняў аўтэнтыфікацыі. Павінна быць месца для спампоўвання або капіявання хэшу сертыфіката ад пастаўшчыка пасведчанняў. Проста ўстаўце хэш сертыфіката ў тэкставае поле."
       ],
       "If another administrator changed this password, you will need to ask them for the new Organization Password.": [
         "Калі іншы адміністратар змяніў гэты пароль, вам неабходна будзе спытаць у яго новы пароль арганізацыі."
@@ -10743,7 +10743,7 @@
         "Вас могуць перанакіраваць на вэб-сайт вашага банка."
       ],
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
-        "Вы павінны актываваць прыватны ключ арганізацыі з дапамогай рэзервовага пароля ключа арганізацыі, які вам выдаў адміністратар арганізацыі."
+        "Вы павінны актываваць закрыты ключ арганізацыі з дапамогай рэзервовага пароля ключа арганізацыі, які вам выдаў адміністратар арганізацыі."
       ],
       "You must control this domain's DNS settings to verify ownership.": [
         "Вы павінны кіраваць наладамі DNS гэтага дамена, каб спраўдзіць права ўласнасці."
@@ -10903,6 +10903,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Ваша арганізацыя кіруе вашым уліковым запісам. Абагуліце гэты код пацвярджэння з адміністратарам вашай арганізацыі, каб ён мог ухваліць скіданне вашага пароля."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Ваша арганізацыя кіруе вашым адрасам электроннай поштай. Звярніцеся да свайго адміністратара, каб змяніць яе."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Ваша арганізацыя кіруе вашай электроннай поштай для аднаўлення доступу. Каб змяніць яе, звярніцеся да свайго адміністратара."
@@ -17274,8 +17277,8 @@
       "${ pendingGroupsCount } group synced.": [
         "${ pendingGroupsCount } група сінхранізавана.",
         "${ pendingGroupsCount } групы сінхранізаваны.",
-        "${ pendingGroupsCount } груп сінхранізаваны.",
-        "${ pendingGroupsCount } груп сінхранізаваны."
+        "${ pendingGroupsCount } груп сінхранізавана.",
+        "${ pendingGroupsCount } груп сінхранізавана."
       ],
       "${ pendingUsersCount } user": [
         "${ pendingUsersCount } карыстальнік",
@@ -18873,7 +18876,7 @@
         "${ planName } дае магчымасць карыстацца ўсімі праграмамі і функцыямі, а таксама атрымаць ранні доступ да новых выпускаў і ўсё неабходнае, каб кантраляваць свае даныя і іх бяспеку."
       ],
       "${ planName } gives you unlimited privacy and more storage for up to 2 people.": [
-        "${ planName } дае вам неабмежаваную прыватнасць і больш сховішча для не больш як двух чалавек."
+        "${ planName } дае вам неабмежаваную прыватнасць для вас і яшчэ адной асобы."
       ],
       "${ planName } gives your team what they need to be more productive and organized in their work with access to all ${ BRAND_NAME } apps and their premium features.": [
         "${ planName } дае вашай камандзе ўсё неабходнае, каб быць больш прадукцыйнай і арганізаванай у сваёй працы з доступам да ўсіх праграм ${ BRAND_NAME } і іх прэміяльных функцый."
@@ -18885,13 +18888,10 @@
         "${ planName } выходзіць за рамкі базавага функцыянала, каб дапамагчы вам быць больш прадукцыйнымі і арганізаванымі, а таксама кантраляваць сваю паштовую скрыню, ідэнтычнасць электроннай пошты і іншыя рэчы."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } дапамагае забяспечыць абарону кожнага з членаў вашай сям'і — і іх даных — у любы момант, калі яны ў сетцы."
+        "${ planName } дапамагае забяспечыць абарону даных і сеткавую бяспеку кожнага ўдзельніка сямейнай групы."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых лістоў, далучэнняў, падзей, пароляў і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
-      ],
-      "${ planName } offers ${ planMaxSpace } storage for your files and photos. You are also eligible for yearly storage bonuses.": [
-        "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых файлаў і фатаграфій. Вы таксама маеце права на штогадовыя бонусы ў выглядзе сховішча."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } на карыстальніка для лістоў, далучэнняў, падзей і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
@@ -19521,7 +19521,7 @@
         "Сертыфікат падоўжаны да ${ formattedExpirationDate }"
       ],
       "Config \"${ name }\" created, note that the private key is not stored and won't be shown again, you should copy or download this config.": [
-        "Канфігурацыя «${ name }» створана. Звярніце ўвагу, што прыватны ключ не захоўваецца і не будзе паказаны паўторна. Вам неабходна скапіяваць або спампаваць гэтую канфігурацыю."
+        "Канфігурацыя «${ name }» створана. Звярніце ўвагу, што закрыты ключ не захоўваецца і не будзе паказаны паўторна. Вам неабходна скапіяваць або спампаваць гэту канфігурацыю."
       ],
       "Creating config file for ${ serverName }": [
         "Стварэнне файла канфігурацыі для ${ serverName }"
@@ -21638,7 +21638,7 @@
         "${ LUMO_APP_NAME }: памочнік ШІ, які паважае вашу прыватнасць"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульненне, інтэграцыю з 2ФА і іншыя функцыі."
+        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульванне, інтэграцыю з 2ФА і іншыя функцыі."
       ],
       "Assigned by a group. Remove the user from the group to change this role": [
         "Прызначана групай. Выдаліце карыстальніка з групы, каб змяніць гэту ролю."

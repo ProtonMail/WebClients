@@ -5482,9 +5482,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Veuillez ajouter un moyen de paiement avant de réactiver votre abonnement."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Veuillez vérifier si votre numéro ABN est enregistré pour la TVA transfrontalière."
-      ],
       "Please complete the billing details": [
         "Veuillez compléter les informations de facturation."
       ],
@@ -5704,6 +5701,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Ces fichiers de récupération ne correspondent pas aux données de récupération actuelles de votre compte. Ils sont peut-être obsolètes ou appartiennent à un autre compte. Essayez plutôt une autre méthode de récupération."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Cet ABN n'est pas enregistré au titre de la GST. Veuillez laisser ce champ vide afin de continuer."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Ce code ou ce lien n'est plus valide. Veuillez réessayer."
@@ -7728,7 +7728,7 @@
         "Un utilisateur est un compte associé à un seul nom d'utilisateur, une seule messagerie et une seule personne."
       ],
       "Account monitor": [
-        "Surveillance des comptes"
+        "Surveillance du compte"
       ],
       "Account successfully updated": [
         "Le compte a été mis à jour."
@@ -10610,6 +10610,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Votre organisation gère votre compte. Partagez ce code de confirmation avec un administrateur de votre organisation pour qu'il puisse approuver votre réinitialisation de mot de passe."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Votre organisation gère votre adresse e-mail. Veuillez contacter votre administrateur si vous souhaitez le modifier."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Votre organisation gère votre e-mail de récupération. Contactez votre administrateur pour le modifier."

@@ -5560,9 +5560,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Před opětovnou aktivací předplatného přidejte platební metodu"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Zkontrolujte, zda je vaše ABN registrováno pro přeshraniční DPH."
-      ],
       "Please complete the billing details": [
         "Doplňte fakturační údaje"
       ],
@@ -5790,6 +5787,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Tyto obnovovací soubory neodpovídají aktuálním datům obnovy účtu. Mohou být zastaralé nebo patřit k jinému účtu. Zkuste místo toho jinou metodu obnovy."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Toto číslo ABN není registrováno pro účely daně z přidané hodnoty (GST). Chcete-li pokračovat, nechte toto pole prázdné."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Tento kód nebo odkaz už není platný. Zkuste to znovu."
@@ -10903,6 +10903,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Váš účet spravuje vaše organizace. Sdílejte tento potvrzovací kód se správcem organizace, aby mohl schválit reset hesla."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Vaši e-mailovou adresu spravuje vaše organizace. Chcete-li ji změnit, kontaktujte správce."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Vaše organizace spravuje e-mail pro obnovení. Chcete-li jej změnit, kontaktujte správce."
