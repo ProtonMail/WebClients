@@ -4467,6 +4467,9 @@
       "Open source": [
         "Otevřený zdrojový kód"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "překročení limitu o méně než ${ formattedMinimum } kreditů"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Po dosažení této částky se automatické dobití pozastaví až do příštího měsíce."
       ],
@@ -4516,6 +4519,9 @@
       ],
       "Cached input": [
         "Vstup z mezipaměti"
+      ],
+      "Characters translated": [
+        "Přeložené znaky"
       ],
       "Chat": [
         "Chat"
@@ -8679,9 +8685,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Před opětovnou aktivací předplatného přidejte platební metodu"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Zkontrolujte, zda je vaše ABN registrováno pro přeshraniční DPH."
-      ],
       "Please complete the billing details": [
         "Doplňte fakturační údaje"
       ],
@@ -9002,6 +9005,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Tyto obnovovací soubory neodpovídají aktuálním datům obnovy účtu. Mohou být zastaralé nebo patřit k jinému účtu. Zkuste místo toho jinou metodu obnovy."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Toto číslo ABN není registrováno pro účely daně z přidané hodnoty (GST). Chcete-li pokračovat, nechte toto pole prázdné."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Tento kód nebo odkaz už není platný. Zkuste to znovu."
@@ -12433,6 +12439,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Zapnutím této možnosti se budete moci přihlásit pouze pomocí uživatelského jména **${ username }**, nebo e-mailu **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Volání vaší organizace na API ${ appName }."
+      ],
       "Can you access your active session?": [
         "Máte přístup ke své aktivní relaci?"
       ],
@@ -12660,6 +12669,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Kredit za nevyužitou část vašeho předchozího předplatného"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Kredity využité jednotlivými členy za posledních 30 dní a kdo může API používat."
       ],
       "Current plan": [
         "Aktuální plán"
@@ -14154,6 +14166,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Cena redakce PC Magazine s hodnocením 5 z 5 hvězd"
+      ],
+      "per 1 million characters": [
+        "za 1 milion znaků"
       ],
       "per month": [
         "měsíčně"
@@ -15973,6 +15988,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Před importováním vašich událostí z ICS musíte mít aktivní osobní kalendář."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Platíte pouze za text, který odešlete k překladu. Kredity se odečítají z vašeho zůstatku API, tedy ze stejného, jaký používá ${ LUMO_SHORT_APP_NAME } API."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Díky nabídce jste ušetřili ${ discountAmount }"
       ],
@@ -16129,6 +16147,9 @@
       "Your browser blocked the new tab.": [
         "Váš prohlížeč zablokoval novou záložku."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Vaše volání API ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaše data jsou připravena k importu z ${ importedEmailAddressStrong } do vašeho účtu ${ BRAND_NAME }."
       ],
@@ -16209,6 +16230,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Váš účet spravuje vaše organizace. Sdílejte tento potvrzovací kód se správcem organizace, aby mohl schválit reset hesla."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Vaši e-mailovou adresu spravuje vaše organizace. Chcete-li ji změnit, kontaktujte správce."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Vaše organizace spravuje e-mail pro obnovení. Chcete-li jej změnit, kontaktujte správce."
@@ -17364,6 +17388,9 @@
       ],
       "Category": [
         "Kategorie"
+      ],
+      "Characters translated": [
+        "Přeložené znaky"
       ],
       "Choose a name for the generated certificate file": [
         "Zvolte název vygenerovaného souboru certifikátu"
@@ -30519,6 +30546,9 @@
       ],
       "Previous": [
         "Předchozí"
+      ],
+      "Pricing": [
+        "Ceník"
       ],
       "Priority support:": [
         "Prioritní podpora:"

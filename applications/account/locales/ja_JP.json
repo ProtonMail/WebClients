@@ -4369,6 +4369,9 @@
       "Open source": [
         "オープンソース"
       ],
+      "overdrawn by less than ${ formattedMinimum } credits": [
+        "残高不足額が ${ formattedMinimum } クレジット未満"
+      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "この金額に達すると、自動チャージは来月まで一時停止されます。"
       ],
@@ -8505,9 +8508,6 @@
       ],
       "Please add a payment method before reactivating your subscription": [
         "サブスクリプションを再有効化する前に、支払い方法を追加してください。"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "ABNが越境VATの対象として登録されているかご確認ください。"
       ],
       "Please complete the billing details": [
         "請求の詳細をご記入ください"

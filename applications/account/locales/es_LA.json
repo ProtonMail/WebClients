@@ -3658,6 +3658,14 @@
         "Aplicación de escritorio de ${ appName }"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá iOS o iPadOS ${ nextMinimum } o posterior. Actualice su dispositivo o utilice otro. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá Safari ${ nextMinimum } o posterior. Actualice Safari o cambie a un navegador compatible. ${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
@@ -4448,6 +4456,9 @@
       ],
       "Cached input": [
         "Entrada en caché"
+      ],
+      "Characters translated": [
+        "Caracteres traducidos"
       ],
       "Chat": [
         "Chat"
@@ -8561,9 +8572,6 @@
       "Please add a payment method before reactivating your subscription": [
         "Agregue un método de pago antes de reactivar su suscripción."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Revise si su ABN está registrado para el IVA transfronterizo."
-      ],
       "Please complete the billing details": [
         "Complete los detalles de facturación."
       ],
@@ -8874,6 +8882,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de su cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Pruebe otro método de recuperación."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN no está registrado para GST. Deje este campo vacío para continuar."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Este código o enlace ya no es válido. Vuelva a intentarlo."
@@ -12144,6 +12155,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Al activar esto, solo podrá iniciar sesión con su nombre de usuario, **${ username }**, o con **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Llamadas a la API de ${ appName } por su organización."
+      ],
       "Can you access your active session?": [
         "¿Puede acceder a su sesión activa?"
       ],
@@ -12363,6 +12377,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Crédito por la parte no usada de la suscripción al plan anterior"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Los créditos usados por cada miembro en los últimos 30 días y quién puede usar la API."
       ],
       "Current plan": [
         "Plan actual"
@@ -13843,6 +13860,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Premio Editors' Choice de PC Magazine con una calificación de 5 de 5 estrellas"
+      ],
+      "per 1 million characters": [
+        "por 1 millón de caracteres"
       ],
       "per month": [
         "al mes"
@@ -15624,6 +15644,9 @@
       "You need to have an active personal calendar to import your events from ICS.": [
         "Necesita tener un calendario personal activo para importar los eventos desde un archivo ICS."
       ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Usted solo paga por el texto que envía a traducir. Los créditos se obtienen de su saldo de API, el mismo que la API de ${ LUMO_SHORT_APP_NAME } usa."
+      ],
       "You saved ${ discountAmount } with an offer": [
         "Ahorró ${ discountAmount } con una oferta"
       ],
@@ -15776,6 +15799,9 @@
       "Your browser blocked the new tab.": [
         "El navegador bloqueó la pestaña nueva."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Sus llamadas a la API de ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Sus datos están listos para importarse desde ${ importedEmailAddressStrong } a la cuenta de ${ BRAND_NAME }."
       ],
@@ -15856,6 +15882,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Su organización gestiona su cuenta. Comparta este código de confirmación con un administrador de la organización para que pueda aprobar el restablecimiento de su contraseña."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Su organización gestiona su correo electrónico. Contacte a su administración para cambiarlo."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Su organización gestiona su correo electrónico de recuperación. Contacte al administrador para cambiarlo."
@@ -16993,6 +17022,9 @@
       ],
       "Category": [
         "Categoría"
+      ],
+      "Characters translated": [
+        "Caracteres traducidos"
       ],
       "Choose a name for the generated certificate file": [
         "Elija un nombre para el archivo de certificado generado"
@@ -21517,6 +21549,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Podrá usar ${ planTitle } hasta que termine la prueba y no se le hará ningún cargo."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "La prueba gratuita de ${ planTitle } termina el ${ boldEndDate }."
       ],
       "Your free trial has started": [
         "Su prueba gratuita ha comenzado"
@@ -29767,6 +29802,9 @@
       ],
       "Previous": [
         "Anterior"
+      ],
+      "Pricing": [
+        "Precios"
       ],
       "Priority support:": [
         "Soporte prioritario:"

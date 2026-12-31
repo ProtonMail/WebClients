@@ -4517,6 +4517,9 @@
       "Cached input": [
         "Кэшаваны ўвод"
       ],
+      "Characters translated": [
+        "Перакладзена сімвалаў"
+      ],
       "Chat": [
         "Чат"
       ],
@@ -8125,7 +8128,7 @@
         "Адрас ужо выкарыстоўваецца карыстальнікам па-за межамі вашай арганізацыі. Звярніцеся ў падтрымку кліентаў, каб вырашыць гэту праблему."
       ],
       "Address primary private key not found": [
-        "Асноўны прыватны ключ адраса не знойдзены."
+        "Асноўны закрыты ключ адраса не знойдзены."
       ],
       "Alias options could not be resolved": [
         "Не ўдалося вызначыць параметры псеўданіма."
@@ -8488,7 +8491,7 @@
         "Няправільны паштовы індэкс"
       ],
       "Invalid private key file": [
-        "Няправільны файл прыватнага ключа"
+        "Памылковы файл закрытага ключа."
       ],
       "Invalid Sieve code": [
         "Памылковы код Sieve"
@@ -8536,7 +8539,7 @@
         "Адсутнічае пакет ключа"
       ],
       "Missing organization private key": [
-        "Адсутнічае прыватны ключ арганізацыі."
+        "Адсутнічае закрыты ключ арганізацыі."
       ],
       "Missing organization public key": [
         "Адсутнічае адкрыты ключ арганізацыі"
@@ -8678,9 +8681,6 @@
       ],
       "Please add a payment method before reactivating your subscription": [
         "Дадайце спосаб аплаты перад тым, як аднавіць сваю падпіску."
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Праверце, ці зарэгістраваны ваш ABN для трансгранічнага ПДВ."
       ],
       "Please complete the billing details": [
         "Запоўніце плацежныя звесткі"
@@ -8992,7 +8992,7 @@
         "Запампаваны файл не адпавядае арыгіналу. Паспрабуйце зноў."
       ],
       "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
-        "Запампаваны файл не з'яўляецца файлам аднаўлення або прыватным ключом. Праверце файл і паспрабуйце зноў."
+        "Запампаваны файл не з'яўляецца файлам аднаўлення або закрытым ключом. Праверце файл і паспрабуйце зноў."
       ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "У вашым знешнім уліковым запісе занадта шмат папак. Наладзьце імпартаванне, каб выдаліць некаторыя папкі."
@@ -9002,6 +9002,9 @@
       ],
       "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
         "Гэтыя файлы аднаўлення не адпавядаюць бягучым даным аднаўлення вашага ўліковага запісу. Яны могуць быць састарэлымі або належаць іншаму ўліковаму запісу. Паспрабуйце замест гэтага іншы спосаб аднаўлення."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Гэты ABN не зарэгістраваны для GST. Пакіньце гэта поле пустым, каб працягнуць."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Гэты код або спасылка больш не дзейнічаюць. Паспрабуйце знову."
@@ -11195,7 +11198,7 @@
     },
     "Import key": {
       "Are you sure you want to import a private key? Importing an insecurely generated or leaked private key can harm the security of your emails.\n\nPlease also note that the public key corresponding to this private key will be publicly available from our key server. If the key contains personal details (such as your full name) which you do not want to publish, please edit the key before importing it.": [
-        "Вы сапраўды хочаце імпартаваць прыватны ключ? Імпартаванне небяспечна згенерыраванага або скампраметаванага ключа можа парушыць бяспеку вашай пошты.\n\nТаксама звярніце ўвагу, што адкрыты ключ, які адпавядае гэтаму закрытаму ключу, будзе ў адкрытым доступе на нашым серверы ключоў. Калі ключ змяшчае асабістыя даныя (напрыклад, ваша поўнае імя), якія вы не хочаце публікаваць, то вам неабходна адрэдагаваць ключ перад яго імпартаваннем."
+        "Вы сапраўды хочаце імпартаваць закрыты ключ? Імпартаванне небяспечна згенерыраванага або скампраметаванага ключа можа парушыць бяспеку вашай пошты.\n\nТаксама звярніце ўвагу, што адкрыты ключ, які адпавядае гэтаму закрытаму ключу, будзе ў адкрытым доступе на нашым серверы ключоў. Калі ключ змяшчае асабістыя даныя (напрыклад, ваша поўнае імя), якія вы не хочаце публікаваць, то вам неабходна адрэдагаваць ключ перад яго імпартаваннем."
       ]
     },
     "Import provider": {
@@ -11606,10 +11609,10 @@
         "${ number } сервера"
       ],
       "${ numberOfNonPrivateKeys } uploaded file is not a valid private key. Please verify and try again.": [
-        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным прыватным ключом. Спраўдзіце яго і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваныя файлы з'яўляюцца несапраўднымі прыватнымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі прыватнымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
-        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным прыватным ключом. Спраўдзіце яго і паўтарыце спробу."
+        "${ numberOfNonPrivateKeys } запампаваны файл з'яўляецца несапраўдным закрытым ключом. Спраўдзіце яго і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваныя файлы з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу.",
+        "${ numberOfNonPrivateKeys } запампаваных файлаў з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу."
       ],
       "${ PASS_APP_NAME } allows you to store passwords, notes, and other sensitive information with end-to-end encryption. Available on ${ ios }, ${ android } and in your ${ browser }.": [
         "${ PASS_APP_NAME } дазваляе вам захоўваць паролі, нататкі і іншыя канфідэнцыяльныя звесткі з дапамогай скразнога шыфравання. Праграмы даступны для ${ ios }, ${ android } і ў вашым браўзеры ${ browser }."
@@ -12433,6 +12436,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Уключыўшы гэта, вы зможаце ўваходзіць толькі пад імем карыстальніка, **${ username }**, або праз **${ firstEmail }**."
       ],
+      "Calls to the ${ appName } API by your organization.": [
+        "Запыты вашай арганізацыі да API ${ appName }."
+      ],
       "Can you access your active session?": [
         "Ці ёсць у вас доступ да актыўнага сеанса?"
       ],
@@ -12660,6 +12666,9 @@
       ],
       "Credit for the unused portion of your previous plan subscription": [
         "Крэдыт за нявыкарыстаную частку вашай папярэдняй падпіскі на тарыфны план"
+      ],
+      "Credits used by each member in the last 30 days, and who can use the API.": [
+        "Крэдыты выкарыстаныя кожным удзельнікам за апошнія 30 дзён, а таксама інфармацыя пра тое, хто можа выкарыстоўваць API."
       ],
       "Current plan": [
         "Бягучы тарыфны план"
@@ -13271,7 +13280,7 @@
         "Дайце токену назву, якая яго апісвае, напрыклад, назву паслугі, з якой вы плануеце яго выкарыстоўваць, і выберыце адзін з вашых актыўных адрасоў карыстальніцкіх даменаў. Толькі гэты адрас зможа адпраўляць лісты з гэтым токенам."
       ],
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
-        "Перадайце свой публічны ключ сябрам або апублікуйце яго ў сетцы, каб кожны мог адпраўляць вам зашыфраваную скразным метадам электронную пошту."
+        "Перадайце свой адкрыты ключ сябрам або апублікуйце яго ў сетцы, каб кожны мог адпраўляць вам зашыфраваную скразным метадам электронную пошту."
       ],
       "Gmail connected": [
         "Gmail падключаны"
@@ -13337,7 +13346,7 @@
         "IBAN: ${ formattedIBAN }"
       ],
       "Identity provider’s public key to sign authentication assertions. There should be a place to download or copy the certificate hash from the identity provider. Just paste the certificate hash in the text area field.": [
-        "Публічны ключ пастаўшчыка пасведчанняў для подпісу сцвярджэнняў аўтэнтыфікацыі. Павінна быць месца для спампоўвання або капіявання хэшу сертыфіката ад пастаўшчыка пасведчанняў. Проста ўстаўце хэш сертыфіката ў тэкставае поле."
+        "Адкрыты ключ пастаўшчыка пасведчанняў для подпісу сцвярджэнняў аўтэнтыфікацыі. Павінна быць месца для спампоўвання або капіявання хэшу сертыфіката ад пастаўшчыка пасведчанняў. Проста ўстаўце хэш сертыфіката ў тэкставае поле."
       ],
       "If another administrator changed this password, you will need to ask them for the new Organization Password.": [
         "Калі іншы адміністратар змяніў гэты пароль, вам неабходна будзе спытаць у яго новы пароль арганізацыі."
@@ -14154,6 +14163,9 @@
       ],
       "PC Magazine editors choice award with a rating of 5 out of 5 stars": [
         "Узнагарода «Выбар рэдакцыі PC Magazine» з рэйтынгам 5 з 5 зорак"
+      ],
+      "per 1 million characters": [
+        "за 1 мільён сімвалаў"
       ],
       "per month": [
         "у месяц"
@@ -15047,7 +15059,7 @@
         "Гэта адключыць вашу бягучую фразу аднаўлення. Вы не зможаце выкарыстоўваць яе для доступу да вашага ўліковага запісу або расшыфроўкі сваіх даных."
       ],
       "This will download a file containing your private key. Protect this file by encrypting it with a password.": [
-        "Гэта спампуе файл, які змяшчае ваш прыватны ключ. Абараніце гэты файл, зашыфраваўшы яго паролем."
+        "Гэта дзеянне прывядзе да спампоўвання файла, які змяшчае ваш закрыты ключ. Абараніце гэты файл, зашыфраваўшы яго паролем."
       ],
       "This will enable PayPal to be used to pay for your ${ BRAND_NAME } subscription. We will redirect you to PayPal in a new browser tab. If you use any pop-up blockers, please disable them to continue.": [
         "Гэта дазволіць вам аплачваць падпіску ${ BRAND_NAME } праз PayPal. Мы перанакіруем вас на сайт PayPal, які адкрыецца ў новай укладцы браўзера. Калі вы выкарыстоўваеце пашырэнні блакіроўкі ўсплывальных вокнаў, адключыце іх, каб працягнуць."
@@ -15962,7 +15974,7 @@
         "Цяпер вы можаце пачаць карыстацца пашырэннем."
       ],
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
-        "Вы павінны актываваць прыватны ключ арганізацыі з дапамогай рэзервовага пароля ключа арганізацыі, які вам выдаў адміністратар арганізацыі."
+        "Вы павінны актываваць закрыты ключ арганізацыі з дапамогай рэзервовага пароля ключа арганізацыі, які вам выдаў адміністратар арганізацыі."
       ],
       "You must control this domain's DNS settings to verify ownership.": [
         "Вы павінны кіраваць наладамі DNS гэтага дамена, каб спраўдзіць права ўласнасці."
@@ -15972,6 +15984,9 @@
       ],
       "You need to have an active personal calendar to import your events from ICS.": [
         "Вам неабходна мець актыўны асабісты каляндар для імпартавання вашых падзей з ICS."
+      ],
+      "You pay only for the text you send to translate. Credits come out of your API balance, the same one the ${ LUMO_SHORT_APP_NAME } API uses.": [
+        "Вы плаціце толькі за тэкст, які адпраўляеце на пераклад. Крэдыты выдаткоўваюцца з вашага балансу API, які супадае з API для праграмы ${ LUMO_SHORT_APP_NAME }."
       ],
       "You saved ${ discountAmount } with an offer": [
         "Дзякуючы прапанове вы зэканомілі ${ discountAmount }."
@@ -16129,6 +16144,9 @@
       "Your browser blocked the new tab.": [
         "Ваш браўзер заблакіраваў новую ўкладку."
       ],
+      "Your calls to the ${ appName } API.": [
+        "Вашы выклікі да API ${ appName }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Вашы даныя з ${ importedEmailAddressStrong } гатовыя да імпартавання ў ваш уліковы запіс ${ BRAND_NAME }."
       ],
@@ -16209,6 +16227,9 @@
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Ваша арганізацыя кіруе вашым уліковым запісам. Абагуліце гэты код пацвярджэння з адміністратарам вашай арганізацыі, каб ён мог ухваліць скіданне вашага пароля."
+      ],
+      "Your organization manages your email address. Contact your administrator to change it.": [
+        "Ваша арганізацыя кіруе вашым адрасам электроннай поштай. Звярніцеся да свайго адміністратара, каб змяніць яе."
       ],
       "Your organization manages your recovery email. Contact your administrator to change it.": [
         "Ваша арганізацыя кіруе вашай электроннай поштай для аднаўлення доступу. Каб змяніць яе, звярніцеся да свайго адміністратара."
@@ -16843,7 +16864,7 @@
         "Уключыць праверку подпісу і шыфраванне з гэтым ключом"
       ],
       "Export private key": [
-        "Экспартаваць прыватны ключ"
+        "Экспартаваць закрыты ключ"
       ],
       "Export public key": [
         "Экспартаваць адкрыты ключ"
@@ -17364,6 +17385,9 @@
       ],
       "Category": [
         "Катэгорыя"
+      ],
+      "Characters translated": [
+        "Перакладзена сімвалаў"
       ],
       "Choose a name for the generated certificate file": [
         "Выберыце назву для згенерыраванага файла сертыфіката"
@@ -22709,10 +22733,10 @@
         "Перавагі ${ appName }"
       ],
       "${ PASS_APP_NAME } is available as a browser extension on Firefox Add-ons.": [
-        "${ PASS_APP_NAME } даступны ў выглядзе пашырэння браўзера ў Дадатках Firefox."
+        "${ PASS_APP_NAME } даступны ў выглядзе пашырэння браўзера ў дадатках Firefox."
       ],
       "${ PASS_APP_NAME } is available as a browser extension on the Chrome Web Store.": [
-        "${ PASS_APP_NAME } даступны ў выглядзе пашырэння браўзера ў Інтэрнэт-краме Chrome."
+        "${ PASS_APP_NAME } даступны ў выглядзе пашырэння браўзера ў Chrome Web Store."
       ],
       "${ PLAN_NAMES[PLANS.PASS_LIFETIME] } at ${ priceString }.": [
         "${ PLAN_NAMES[PLANS.PASS_LIFETIME] } за ${ priceString }."
@@ -25362,8 +25386,8 @@
       "${ pendingGroupsCount } group synced.": [
         "${ pendingGroupsCount } група сінхранізавана.",
         "${ pendingGroupsCount } групы сінхранізаваны.",
-        "${ pendingGroupsCount } груп сінхранізаваны.",
-        "${ pendingGroupsCount } груп сінхранізаваны."
+        "${ pendingGroupsCount } груп сінхранізавана.",
+        "${ pendingGroupsCount } груп сінхранізавана."
       ],
       "${ pendingUsersCount } user": [
         "${ pendingUsersCount } карыстальнік",
@@ -27833,7 +27857,7 @@
         "${ planName } дае магчымасць карыстацца ўсімі праграмамі і функцыямі, а таксама атрымаць ранні доступ да новых выпускаў і ўсё неабходнае, каб кантраляваць свае даныя і іх бяспеку."
       ],
       "${ planName } gives you unlimited privacy and more storage for up to 2 people.": [
-        "${ planName } дае вам неабмежаваную прыватнасць і больш сховішча для не больш як двух чалавек."
+        "${ planName } дае вам неабмежаваную прыватнасць для вас і яшчэ адной асобы."
       ],
       "${ planName } gives your team what they need to be more productive and organized in their work with access to all ${ BRAND_NAME } apps and their premium features.": [
         "${ planName } дае вашай камандзе ўсё неабходнае, каб быць больш прадукцыйнай і арганізаванай у сваёй працы з доступам да ўсіх праграм ${ BRAND_NAME } і іх прэміяльных функцый."
@@ -27845,13 +27869,10 @@
         "${ planName } выходзіць за рамкі базавага функцыянала, каб дапамагчы вам быць больш прадукцыйнымі і арганізаванымі, а таксама кантраляваць сваю паштовую скрыню, ідэнтычнасць электроннай пошты і іншыя рэчы."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
-        "${ planName } дапамагае забяспечыць абарону кожнага з членаў вашай сям'і — і іх даных — у любы момант, калі яны ў сетцы."
+        "${ planName } дапамагае забяспечыць абарону даных і сеткавую бяспеку кожнага ўдзельніка сямейнай групы."
       ],
       "${ planName } offers ${ planMaxSpace } storage for your emails, attachments, events, passwords, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых лістоў, далучэнняў, падзей, пароляў і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
-      ],
-      "${ planName } offers ${ planMaxSpace } storage for your files and photos. You are also eligible for yearly storage bonuses.": [
-        "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } для вашых файлаў і фатаграфій. Вы таксама маеце права на штогадовыя бонусы ў выглядзе сховішча."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
         "${ planName } прапануе сховішча аб'ёмам ${ planMaxSpace } на карыстальніка для лістоў, далучэнняў, падзей і файлаў. У вас таксама будзе права атрымаць штогадовыя бонусы ў выглядзе сховішча."
@@ -28596,7 +28617,7 @@
         "Сертыфікат падоўжаны да ${ formattedExpirationDate }"
       ],
       "Config \"${ name }\" created, note that the private key is not stored and won't be shown again, you should copy or download this config.": [
-        "Канфігурацыя «${ name }» створана. Звярніце ўвагу, што прыватны ключ не захоўваецца і не будзе паказаны паўторна. Вам неабходна скапіяваць або спампаваць гэтую канфігурацыю."
+        "Канфігурацыя «${ name }» створана. Звярніце ўвагу, што закрыты ключ не захоўваецца і не будзе паказаны паўторна. Вам неабходна скапіяваць або спампаваць гэту канфігурацыю."
       ],
       "Creating config file for ${ serverName }": [
         "Стварэнне файла канфігурацыі для ${ serverName }"
@@ -29939,10 +29960,10 @@
         "Экспартаванне календара"
       ],
       "Export private key": [
-        "Экспартаванне прыватнага ключа"
+        "Экспартаванне закрытага ключа"
       ],
       "Export public key": [
-        "Экспартаванне публічнага ключа"
+        "Экспартаванне адкрытага ключа"
       ],
       "External PGP settings": [
         "Налады знешняга PGP"
@@ -30519,6 +30540,9 @@
       ],
       "Previous": [
         "Папярэдні"
+      ],
+      "Pricing": [
+        "Расцэнкі"
       ],
       "Priority support:": [
         "Прыярытэтная падтрымка:"
@@ -31825,7 +31849,7 @@
         "${ LUMO_APP_NAME }: памочнік ШІ, які паважае вашу прыватнасць"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульненне, інтэграцыю з 2ФА і іншыя функцыі."
+        "${ PASS_APP_NAME }: бяспечныя запісы ўваходу на ўсіх вашых прыладах. Уключае неабмежаваную колькасць псеўданімаў, абагульванне, інтэграцыю з 2ФА і іншыя функцыі."
       ],
       "Assigned by a group. Remove the user from the group to change this role": [
         "Прызначана групай. Выдаліце карыстальніка з групы, каб змяніць гэту ролю."
@@ -31878,7 +31902,7 @@
     },
     "Tooltip automatically attach public key": {
       "This automatically adds your public key to each message you send. Recipients can use this to verify the authenticity of your messages and send encrypted messages to you.": [
-        "Аўтаматычна дадае ваш публічны ключ да кожнага адпраўленага паведамлення. Атрымальнікі могуць выкарыстоўваць яго, каб спраўдзіць сапраўднасць вашых паведамленняў і адпраўляць вам зашыфраваныя паведамленні."
+        "Аўтаматычна дадае ваш адкрыты ключ да кожнага адпраўленага паведамлення. Атрымальнікі могуць выкарыстоўваць яго, каб спраўдзіць сапраўднасць вашых паведамленняў і адпраўляць вам зашыфраваныя паведамленні."
       ]
     },
     "Tooltip default pgp scheme": {
