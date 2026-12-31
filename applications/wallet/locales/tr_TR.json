@@ -12,7 +12,7 @@
         "İndir"
       ],
       "Download transactions": [
-        "İşlemleri i̇ndir"
+        "İşlemleri indir"
       ],
       "Export format": [
         "Dışa aktarma biçimi"
@@ -215,7 +215,7 @@
         "Artır"
       ],
       "Input passphrase": [
-        "Parolayı yaz"
+        "Parola ifadesini yazın"
       ],
       "Keep my subscription": [
         "Aboneliğimi sürdür"
@@ -239,7 +239,7 @@
         "Diğer faydalar"
       ],
       "More info": [
-        "Daha fazla bilgi"
+        "Ayrıntılı bilgi"
       ],
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
@@ -320,7 +320,7 @@
         "Ülke ara"
       ],
       "Secure your wallet": [
-        "Cüzdanınızı koru"
+        "Cüzdanınızı koruyun"
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } seç"
@@ -353,7 +353,7 @@
         "Takviminizi ekibinizle paylaşın"
       ],
       "Show balance": [
-        "Bakiyeyi görüntüle"
+        "Birikimi görüntüle"
       ],
       "Show more": [
         "Daha fazla görüntüle"
@@ -455,7 +455,7 @@
         "Faturayı görüntüle"
       ],
       "Visit knowledge base": [
-        "Bilgi bankasını ziyaret et"
+        "Bilgi bankasına bak"
       ],
       "What do I get?": [
         "Ne alacağım?"
@@ -654,7 +654,7 @@
     },
     "Balance": {
       "Loading balance": [
-        "Bakiye yükleniyor"
+        "Birikim yükleniyor"
       ]
     },
     "bf2023: Action": {
@@ -739,7 +739,7 @@
         "Tutar"
       ],
       "An error occurred while confirming this quote, please select another provider and try again.": [
-        "Bu teklif onaylanırken bir hata oluştu. Lütfen başka bir hizmet sağlayıcı seçip yeniden deneyin."
+        "Bu teklif onaylanırken bir sorun çıktı. Lütfen başka bir hizmet sağlayıcı seçip yeniden deneyin."
       ],
       "As a paid user, you are saving ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } on Azteco service fee!": [
         "Ücretli bir kullanıcı olarak Azteco hizmet ücretinden ${ serviceFeeAmount } ${ selectedQuote.FiatCurrencySymbol } indiriminiz var."
@@ -775,10 +775,10 @@
         "Onayla"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Continue with ${ providerName }": [
-        "${ providerName } ile devam"
+        "${ providerName } ile ilerle"
       ],
       "Credit card": [
         "Kredi kartı"
@@ -829,10 +829,10 @@
         "Azteco hizmet ücretini %3 değerine düşürmek için Visionary tarifesine yükseltin."
       ],
       "You can also buy BTC on exchanges like ${ binanceLink }, ${ coinbaseLink }, or ${ krakenLink } and then send the BTC to your Receive address.": [
-        "Ayrıca ${ binanceLink }, ${ coinbaseLink } veya ${ krakenLink } gibi borsa platformlarından BTC satın alabilirsiniz ve ardından BTC'yi alıcı adresinize gönderebilirsiniz."
+        "Ayrıca ${ binanceLink }, ${ coinbaseLink } veya ${ krakenLink } gibi borsa platformlarından BTC satın alabilirsiniz ve ardından BTC birikimini alıcı adresinize gönderebilirsiniz."
       ],
       "You got 25% off": [
-        "25% indiriminiz var"
+        "%25 indiriminiz var"
       ],
       "You pay": [
         "Ödeyeceğiniz tutar"
@@ -852,7 +852,7 @@
         "İstenilen tutar için bir teklif bulunamadı"
       ],
       "The selected currency is not supported in your country or the requested amount is too low": [
-        "Seçilmiş para birimi ülkenizde desteklenmiyor veya istenilen miktar çok düşük."
+        "Seçilmiş para birimi ülkenizde desteklenmiyor veya istenilen tutar çok düşük."
       ]
     },
     "Bitcoin Script Type": {
@@ -937,7 +937,7 @@
         "Electrum bir uyumluluk imza biçimidir."
       ],
       "Trezor is the standard signature format according to BIP 137": [
-        "BIP 137'ye göre Trezor standart imza biçimidir."
+        "BIP 137 yönetmeliğine göre Trezor standart imza biçimidir."
       ]
     },
     "Bitcoin Unit": {
@@ -1102,7 +1102,7 @@
         "Satın alma işlemi sürüyor"
       ],
       "Thank you for your purchase attempt for an Azteco voucher.\nAs soon as we receive your payment, we will create and redeem the voucher based on BTC price at that time.\nThen Azteco will send the BTC to your wallet.": [
-        "Azteco kuponu satın alma girişiminiz için teşekkür ederiz.\nÖdemenizi alır almaz, o anki BTC fiyatına göre kuponu oluşturup kullanacağız.\nAzteco daha sonra BTC'yi cüzdanınıza gönderecek."
+        "Azteco kuponu satın alma girişiminiz için teşekkür ederiz.\nÖdemenizi alır almaz, o anki BTC fiyatına göre kuponu oluşturup kullanacağız.\nAzteco daha sonra BTC birikimini cüzdanınıza gönderecek."
       ]
     },
     "Cancellation upsell": {
@@ -2282,7 +2282,7 @@
         "Yeni başlayanlar için Bitcoin rehberi"
       ],
       "Bitcoin is an innovative payment network that leverages peer-to-peer transactions to remove the need for a central bank. Bitcoin has revolutionized the core principles of value exchange by showing that a network of fully independent nodes can operate payments in a trustless and secure way.": [
-        "Bitcoin, bir merkez bankasına olan ihtiyacı ortadan kaldırmak için eşler arası işlemlerden yararlanan yenilikçi bir ödeme ağdır. Bitcoin, tümüyle bağımsız düğümlerden oluşan bir ağın güvenmeye gerek duymadan ve güvenli bir şekilde ödeme işlemleri yapabileceğini göstererek, değer alışverişinin temel ilkelerini devrim niteliğinde değiştirdi."
+        "Bitcoin, bir merkez bankasına olan gereksinimi ortadan kaldırmak için eşler arası işlemlerden yararlanan yenilikçi bir ödeme ağdır. Bitcoin, tümüyle bağımsız düğümlerden oluşan bir ağın güvenmeye gerek duymadan ve güvenli bir şekilde ödeme işlemleri yapabileceğini göstererek, değer alışverişinin temel ilkelerini devrim niteliğinde değiştirdi."
       ],
       "Bitcoin via Email": [
         "E-posta ile Bitcoin"
@@ -2471,16 +2471,13 @@
         "Ödeme işlemi iptal edildi"
       ],
       "Payment process consumed": [
-        "Ödeme işlemi kullanıldı."
+        "Harcanan ödeme işlemi"
       ],
       "Payment process failed": [
         "Ödeme işlemi tamamlanamadı"
       ],
       "Payment process not supported": [
         "Ödeme işlemi desteklenmiyor"
-      ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Lütfen ABN numaranızın sınır ötesi KDV için kayıtlı olup olmadığını kontrol edin."
       ],
       "Please complete the billing details": [
         "Lütfen fatura bilgilerini tamamlayın"
@@ -2540,7 +2537,10 @@
         "Eklenebilecek en az kredi tutarı: ${ price }"
       ],
       "The passphrases do not match": [
-        "Parolalar eşleşmiyor."
+        "Parola ifadesi ile onayı aynı değil"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Bu ABN numarası GST için kayıtlı değil. İlerlemek için bu alanı boş bırakın."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Bu alan için izin verilen en fazla ${ maximumLength } karakter uzunluğu aşıldı."
@@ -2567,10 +2567,10 @@
         "Küçük harf, rakam ve tire karakterlerini kullanın."
       ],
       "Username must begin with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile başlamalı."
+        "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
       "Username must end with a letter or digit": [
-        "Kullanıcı adı bir harf ya da rakam ile bitmeli."
+        "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "VAT number must start with ${ prefixes }": [
         "KDV numarası ${ prefixes } ile başlamalıdır."
@@ -2624,7 +2624,7 @@
         "Bunun yerine ${ prefix } kullanmak istiyorum"
       ],
       "Import this descriptor into other wallet software to monitor your balance and generate receiving addresses without exposing your private keys.": [
-        "Bu tanımlayıcıyı, diğer cüzdan yazılımlarına içe aktararak bakiyenizi izleyin ve kişisel anahtarlarınızı açığa çıkarmadan alıcı adresleri oluşturun."
+        "Bu tanımlayıcıyı, diğer cüzdan yazılımlarına içe aktararak birikiminizi izleyin ve kişisel anahtarlarınızı açığa çıkarmadan alıcı adresleri oluşturun."
       ],
       "Public key (${ prefix }) copied to clipboard": [
         "Herkese açık anahtar (${ prefix }) panoya kopyalandı"
@@ -2772,7 +2772,7 @@
         "Şimdi değil"
       ],
       "You are now leaving ${ WALLET_APP_NAME } for ${ providerName } (${ websiteLink }).\nServices related to card payments, bank transfers, and any other fiat transactions are provided by ${ providerName },\na separate third-party platform. By proceeding and procuring services from ${ providerName },\nyou acknowledge that you have read and agreed to ${ providerName }'s Terms of Service (${ termOfUseLink })\nand Privacy and Cookies Policy (${ privacyAndCookiesPolicyLink }).\nFor any questions related to ${ providerName }'s services, please contact ${ providerName } at ${ supportEmailLink }": [
-        "${ WALLET_APP_NAME } uygulamasından ${ providerName } (${ websiteLink }) sitesine geçiyorsunuz.\nKart ödemeleri, banka havaleleri ve diğer herhangi bir fiat işlemiyle ilgili hizmetler, ayrı bir üçüncü taraf platformu olan ${ providerName } tarafından sağlanmaktadır.\n${ providerName } üzerinden hizmet alarak ve ilerleyerek,\n${ providerName } hizmet şartları (${ termOfUseLink })\nile Gizlilik ve Tanımlama Bilgileri İlkesi (${ privacyAndCookiesPolicyLink }) metinlerini okuduğunuzu ve kabul ettiğinizi onaylamış olursunuz.\n${ providerName } hizmetleriyle ilgili herhangi bir sorunuz varsa, lütfen ${ providerName } ile ${ supportEmailLink } adresinden görüşün."
+        "${ WALLET_APP_NAME } uygulamasından ${ providerName } (${ websiteLink }) sitesine geçiyorsunuz.\nKart ödemeleri, banka havaleleri ve diğer herhangi bir fiyat işlemiyle ilgili hizmetler, ayrı bir üçüncü taraf platformu olan ${ providerName } tarafından sağlanmaktadır.\n${ providerName } üzerinden hizmet alarak ve ilerleyerek,\n${ providerName } Hizmet Koşulları (${ termOfUseLink })\nile Gizlilik ve Tanımlama Bilgileri İlkesi (${ privacyAndCookiesPolicyLink }) içeriklerini okuduğunuzu ve kabul ettiğinizi onaylamış olursunuz.\n${ providerName } hizmetleriyle ilgili herhangi bir sorunuz varsa, lütfen ${ providerName } ile ${ supportEmailLink } adresinden görüşün."
       ],
       "You will now buy an Azteco bitcoin voucher with ${ WALLET_APP_NAME }. This works similar to a gift card and is one of the easiest and most private way to obtain BTC.": [
         "Şimdi ${ WALLET_APP_NAME } ile bir Azteco Bitcoin kuponu satın alacaksınız. Bu kupon bir hediye kartına benzer ve BTC edinmenin en kolay ve en gizli yollarından biridir."
@@ -2809,7 +2809,7 @@
         "El ile"
       ],
       "No verification method available": [
-        "Kullanılabilecek bir doğrulama yöntemi yok."
+        "Kullanılabilecek bir doğrulama yöntemi yok"
       ],
       "SMS": [
         "Kısa mesaj"
@@ -2875,10 +2875,10 @@
         "Her kullanıcı için 1 kasa"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iade garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
-        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir."
+        "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ve kişi ile ilişkili olan bir hesaptır"
@@ -3044,7 +3044,7 @@
         "İptal ederseniz, ${ planTitle } aboneliğinizin geçerlilik süresi ${ expiryDate } tarihinde dolduğunda yenilenmeyecek."
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
-        "E-postayı gelen kutunuzda bulamazsanız, lütfen istenmeyen klasörünü kontrol edin."
+        "E-postayı gelen kutunuzda bulamazsanız, istenmeyen kutusuna bakmayı unutmayın."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
@@ -3296,7 +3296,7 @@
         "${ MAX_CALENDARS_FREE } tane takvim tutabilirsiniz. Aboneliğinizi iptal etmeden önce lütfen paylaşılan takvim bağlantılarını ve takvimlerinizi paylaştığınız tüm ${ BRAND_NAME } kullanıcılarını kaldırın."
       ],
       "You can now return to the application to continue": [
-        "Artık ilerlemek için uygulamaya dönebilirsiniz."
+        "Şimdi ilerlemek için uygulamaya dönebilirsiniz"
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
@@ -3469,7 +3469,7 @@
         "İstemci sürümü"
       ],
       "Code is 6 digits without spaces": [
-        "Kod boşluk içermeyen 6 rakamdan oluşur."
+        "Kod boşluk içermeyen 6 rakamdan oluşur"
       ],
       "Colors": [
         "Renkler"
@@ -3809,7 +3809,7 @@
         "Genişletilmiş görsel oluşturma"
       ],
       "Includes:": [
-        "İçerir:"
+        "İçindekiler:"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -5227,7 +5227,7 @@
         "Şirket adı"
       ],
       "Confirm passphrase or leave empty": [
-        "Parolayı onaylayın veya boş bırakın"
+        "Parola ifadesini onaylayın ya da boş bırakın"
       ],
       "Cortex Inc.": [
         "Cortex Inc."
@@ -5783,7 +5783,7 @@
     },
     "Sweep paper wallet": {
       "Cancel": [
-        "İptal et"
+        "İptal"
       ],
       "Cannot use QR Code scanner. Please check browser compatibility": [
         "Kare kod tarayıcı kullanılamıyor. Lütfen tarayıcı uyumluluğunu denetleyin."
@@ -5792,7 +5792,7 @@
         "Onayla ve içe aktar"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Import paper wallet": [
         "Kağıt cüzdanı içe aktar"
@@ -5807,7 +5807,7 @@
         "Kağıt cüzdan birikimleri içe aktarıldı."
       ],
       "Please grant camera permission to use QR Code scanner": [
-        "Lütfen kare kod tarayıcıyı kullanmak için kamerayı kullanma izni verin."
+        "Lütfen kare kod tarayıcıyı kullanmak için kameraya erişme izni verin."
       ],
       "You receive": [
         "Alacağınız tutar"
@@ -5931,13 +5931,13 @@
         "Hata"
       ],
       "Get the apps": [
-        "Uygulamaları indir"
+        "Uygulamaları edinin"
       ],
       "Gift": [
         "Hediye"
       ],
       "Go to settings and recovery keys": [
-        "Ayarlarda kurtarma anahtarları bölümüne git"
+        "Ayarlardan kurtarma anahtarları bölümüne gidin"
       ],
       "Help and feedback": [
         "Yardım ve geri bildirim"
@@ -6146,7 +6146,7 @@
         "İşlem göndericisi güncellendi."
       ],
       "Unknown sender": [
-        "Bilinmeyen gönderici"
+        "Gönderici bilinmiyor"
       ]
     },
     "unprivatization": {
@@ -6182,8 +6182,8 @@
     },
     "Validation": {
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır.",
-        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır."
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır",
+        "Parola en az ${ MIN_PASSWORD_LENGTH } karakter uzunluğunda olmalıdır"
       ],
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
@@ -6201,7 +6201,7 @@
         "10 yıl"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME }'e ait IP adreslerini kullanır. Hızlı bağlan, kullanılabilir olduğu yerlerde bu sunucuları otomatik olarak seçer."
+        "${ VPN_APP_NAME } sunucularının daha yüksek kapasiteli bir düzeyi: Her bir sunucuyu paylaşan kullanıcı sayısı çok daha azdır ve bu sunucular ${ BRAND_NAME } IP adreslerini kullanır. Hızlı bağlan, kullanılabildiği yerlerde bu sunucuları otomatik olarak seçer."
       ],
       "Calendars": [
         "Takvimler"
@@ -6216,7 +6216,7 @@
         "Hide-my-email takma adları"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
-        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini mümkün kılan topluluk desteği verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
+        "Adını 2014 yılında ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } hizmetini geliştiren topluluğa destek verenlerden almıştır. Tüm ücretli ${ BRAND_NAME } hizmetleri tek tarifede."
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Ek ücret ödemeden yararlanabileceğiniz yeni ${ BRAND_NAME } hizmetleri"
@@ -6324,7 +6324,7 @@
         "Kapat"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Could not fetch wallets data": [
         "Cüzdan verileri alınamadı"
@@ -6362,7 +6362,7 @@
         "Özel dizin"
       ],
       "Error adding account to wallet. Please try again.": [
-        "Hesabınız cüzdanınıza eklenirken hata oluştu. Lütfen yeniden deneyin."
+        "Hesabınız cüzdanınıza eklenirken bir sorun çıktı. Lütfen yeniden deneyin."
       ],
       "If you want to receive Bitcoin via Email with multiple email addresses, then you need to create a wallet account for each email.": [
         "Birden fazla e-posta adresi kullanarak E-posta ile Bitcoin almak istiyorsanız, her bir e-posta için bir cüzdan hesabı oluşturmanız gerekir."
@@ -6402,18 +6402,18 @@
     },
     "Wallet buy": {
       "Missing bitcoin address. Please refresh and try again or contact support": [
-        "Bitcoin adresi eksik. Lütfen yenileyip yeniden deneyin veya destek ekibiyle görüşün."
+        "Bitcoin adresi eksik. Lütfen yenileyip yeniden deneyin ya da destek ekibi ile görüşün."
       ],
       "Missing country. Please refresh and try again or contact support": [
-        "Ülke eksik. Lütfen yenileyip yeniden deneyin veya destek ekibiyle görüşün."
+        "Ülke eksik. Lütfen yenileyip yeniden deneyin ya da destek ekibi ile görüşün."
       ],
       "Missing quote. Please refresh and try again or contact support": [
-        "Teklif eksik. Lütfen yenileyip yeniden deneyin veya destek ekibiyle görüşün."
+        "Teklif eksik. Lütfen yenileyip yeniden deneyin ya da destek ekibi ile görüşün."
       ]
     },
     "wallet dashboard": {
       "You need to have a positive bitcoin balance with sufficient funds to transact": [
-        "İşlem yapabilmek için yeterli miktarda artı Bitcoin bakiyeniz olmalıdır."
+        "İşlem yapabilmek için yeterli miktarda artı Bitcoin birikiminiz olmalıdır."
       ]
     },
     "Wallet dashboard": {
@@ -6446,10 +6446,10 @@
     },
     "Wallet discover": {
       "Backup this wallet's seed phrase": [
-        "Bu cüzdanın tohum ifadesini yedekle"
+        "Bu cüzdanın tohum ifadesini yedekleyin"
       ],
       "Backup your ${ BRAND_NAME } account data": [
-        "${ BRAND_NAME } hesap verilerinizi yedekle"
+        "${ BRAND_NAME } hesap verilerinizi yedekleyin"
       ],
       "Discover": [
         "Keşfedin"
@@ -6458,18 +6458,18 @@
         "Cüzdanınızı koruyun"
       ],
       "Set up 2FA to secure your account": [
-        "Hesabınızı korumak için iki adımlı doğrulamayı ayarla"
+        "Hesabınızı korumak için iki adımlı doğrulamayı ayarlayın"
       ]
     },
     "Wallet header": {
       "Secure your wallet": [
-        "Cüzdanınızı koru"
+        "Cüzdanınızı koruyun"
       ],
       "The passphrase is incorrect. Please try again.": [
         "Parola yanlış. Lütfen yeniden deneyin."
       ],
       "This wallet needs a passphrase to be used.": [
-        "Bu cüzdanı kullanabilmek için bir parola gereklidir."
+        "Bu cüzdanı kullanabilmek için bir parola ifadesi gereklidir."
       ],
       "Upgrade": [
         "Yükselt"
@@ -6486,7 +6486,7 @@
     },
     "Wallet import": {
       "A wallet with same fingerprint already exists": [
-        "Aynı parmak izine sahip bir cüzdan zaten var."
+        "Aynı parmak izini kullanan bir cüzdan zaten var."
       ]
     },
     "Wallet info": {
@@ -6496,13 +6496,13 @@
     },
     "Wallet information": {
       "A wallet passphrase is an extra password you create to add security to your cryptocurrency wallet. It works alongside your seed phrase. Store it securely, as losing it can lock you out of your wallet.": [
-        "Cüzdan parolası, kripto para cüzdanınızın güvenliğini artırmak için oluşturduğunuz bir ek paroladır. Bu parola, tohum ifadenizle birlikte kullanılır. Kaybederseniz cüzdanınıza erişmenizi engelleyebileceğinden bu parolayı güvenli bir yerde saklayın."
+        "Cüzdan parola ifadesi, kripto para cüzdanınızın güvenliğini artırmak için oluşturduğunuz bir ek paroladır. Bu parola, tohum ifadenizle birlikte kullanılır. Kaybederseniz cüzdanınıza erişmenizi engelleyebileceğinden bu parola ifadesini güvenli bir yerde saklayın."
       ],
       "A wallet seed phrase is a sequence of 12 to 24 words generated by your wallet. It acts as a master key, allowing you to recover your funds. Keep it safe and never share it, as it grants access to your funds.": [
         "Cüzdan tohum ifadesi, cüzdanınız tarafından oluşturulan ve 12 ile 24 arasında sözcükten oluşan bir sözcük dizisidir. Bu ifade, birikimlerinizi kurtarmanızı sağlayan bir ana anahtar görevi görür. Birikimlerinize erişim sağlayacağından bu ifadeyi güvende tutun ve asla kimseyle paylaşmayın."
       ],
       "What’s a wallet passphrase?": [
-        "Cüzdan parolası nedir?"
+        "Cüzdan parola ifadesi nedir?"
       ],
       "What’s a wallet seed phrase?": [
         "Cüzdan tohum ifadesi nedir?"
@@ -6537,7 +6537,7 @@
         "Lütfen ona e-postasını kontrol etmesini ve E-posta ile Bitcoin için ${ WALLET_APP_NAME } ayarlama yönergesini izlemesini iletin."
       ],
       "Send invite email now": [
-        "Davet e-postası şimdi gönder"
+        "Davet e-postasını şimdi gönder"
       ],
       "Thank you for supporting ${ WALLET_APP_NAME }!": [
         "${ WALLET_APP_NAME } uygulamasına destek olduğunuz için teşekkürler!"
@@ -6546,7 +6546,7 @@
         "Bu e-posta adresi E-posta ile Bitcoin alabilir."
       ],
       "Warning: the recipient will not be able to send Bitcoin via Email to this email.": [
-        "Uyarı: alıcı, bu e-posta adresine E-posta ile Bitcoin gönderemeyecek."
+        "Uyarı: Alıcı, bu e-posta adresine E-posta ile Bitcoin gönderemeyecek."
       ],
       "You need to select an email to send from": [
         "Göndermek için bir e-posta adresi seçmelisiniz"
@@ -6560,7 +6560,7 @@
     },
     "Wallet invites": {
       "Invite your friends": [
-        "Arkadaşlarınızı davet et"
+        "Arkadaşlarınızı davet edin"
       ]
     },
     "Wallet passphrase": {
@@ -6568,13 +6568,13 @@
         "Parmak izi kaydedilmiş olanla eşleşmiyor."
       ],
       "My wallet passphrase": [
-        "Cüzdanımın parolası"
+        "Cüzdanımın parola ifadesi"
       ],
       "To use this wallet, you need to input the passphrase": [
-        "Bu cüzdanı kullanabilmek için parolayı yazmalısınız."
+        "Bu cüzdanı kullanabilmek için parola ifadesini yazmalısınız."
       ],
       "Wallet passphrase": [
-        "Cüzdan parolası"
+        "Cüzdan parola ifadesi"
       ]
     },
     "Wallet preference": {
@@ -6585,7 +6585,7 @@
         "Hesaplar"
       ],
       "Cancel": [
-        "İptal et"
+        "İptal"
       ],
       "Clear browser storage": [
         "Tarayıcı depolama alanını temizle"
@@ -6677,7 +6677,7 @@
         "Yerel para birimi"
       ],
       "Receive Bitcoin via Email": [
-        "E-posta ile Bitcoin alma"
+        "E-posta ile Bitcoin alın"
       ],
       "Select your currency": [
         "Para biriminizi seçin"
@@ -6731,7 +6731,7 @@
         "Bir not ekle"
       ],
       "Add private note to myself": [
-        "Kendiniz için gizli not ekle"
+        "Kendiniz için not ekleyin"
       ],
       "Address is neither a valid bitcoin or email address": [
         "Adres geçerli bir Bitcoin veya e-posta adresi değil"
@@ -6752,7 +6752,7 @@
         "Ağ ücretini artırarak işleminizin önceliğini yükseltebilir ve daha hızlı işlenerek onaylanmasına yardımcı olabilirsiniz."
       ],
       "Cannot use QRCode scanner. Please check browser compatibility": [
-        "Karekod tarayıcı kullanılamıyor. Lütfen tarayıcı uyumluluğunu denetleyin."
+        "Kare kod tarayıcı kullanılamıyor. Lütfen tarayıcı uyumluluğunu denetleyin."
       ],
       "Confirm": [
         "Onayla"
@@ -6815,7 +6815,7 @@
         "Alıcılardan birinin tutarı en az değerin altında."
       ],
       "Please grant camera permission to use QRCode scanner": [
-        "Lütfen karekod tarayıcıyı kullanmak için kamerayı kullanma izni verin."
+        "Lütfen kare kod tarayıcıyı kullanmak için kameraya erişme izni verin."
       ],
       "Please setup an email address in your account settings in order to send messages": [
         "İleti gönderebilmek için lütfen hesap ayarları bölümünden bir e-posta adresi kurun."
@@ -6827,7 +6827,7 @@
         "Alıcı"
       ],
       "Recipient has no bitcoin address available": [
-        "Alıcının kullanılabilir bir Bitcoin adresi yok."
+        "Alıcının kullanılabilecek bir Bitcoin adresi yok."
       ],
       "Recipients": [
         "Alıcılar"
@@ -6931,13 +6931,13 @@
         "E-posta adresi değiştirildi"
       ],
       "Fiat currency could not be updated. Please try again.": [
-        "Fiat para birimi güncellenemedi. Lütfen yeniden deneyin."
+        "Fiyat para birimi güncellenemedi. Lütfen yeniden deneyin."
       ],
       "Link an email to this wallet account so other ${ WALLET_APP_NAME } users can easily send bitcoin to your email.": [
         "Bu cüzdan hesabını bir e-posta ile ilişkilendirerek diğer ${ WALLET_APP_NAME } kullanıcılarının e-posta adresinize kolayca Bitcoin göndermesini sağlayın."
       ],
       "New fiat currency applied": [
-        "Yeni fiat para birimi uygulandı"
+        "Yeni fiyat para birimi uygulandı"
       ],
       "Preferred bitcoin unit could not be changed. Please try again.": [
         "Yeğlenen Bitcoin birimi değiştirilemedi. Lütfen yeniden deneyin."
@@ -6980,10 +6980,10 @@
         "Parola ikinci parola gibi çalışır. Değiştirilemez veya sonradan eklenemez. Her oturum açtığınızda cüzdanınızı açmak için güvenli bir yere yedekleyin."
       ],
       "Add a passphrase": [
-        "Bir parola ekleyin"
+        "Bir parola ifadesi ekleyin"
       ],
       "Add a passphrase (optional)": [
-        "Bir parola ekleyin (isteğe bağlı)"
+        "Bir parola ifadesi ekleyin (isteğe bağlı)"
       ],
       "Bitcoin via Email": [
         "E-posta ile Bitcoin"
@@ -6995,7 +6995,7 @@
         "Onayla"
       ],
       "Confirm Passphrase": [
-        "Parolayı onayla"
+        "Parola ifadesi onayı"
       ],
       "Create new wallet": [
         "Yeni cüzdan oluştur"
@@ -7013,7 +7013,7 @@
         "E-posta adresi cüzdan hesabınız ile ilişkilendirilemedi. Lütfen yeniden deneyin."
       ],
       "Error creating your wallet account. Please try again.": [
-        "Cüzdan hesabınız oluşturulurken hata oluştu. Lütfen yeniden deneyin."
+        "Cüzdan hesabınız oluşturulurken sorun çıktı. Lütfen yeniden deneyin."
       ],
       "Give a name to this wallet": [
         "Bu cüzdana bir ad verin"
@@ -7025,7 +7025,7 @@
         "Cüzdanı içe aktar"
       ],
       "Invite a friend": [
-        "Arkadaş davet et"
+        "Bir arkadaşnızı davet edin"
       ],
       "Learn more": [
         "Ayrıntılı bilgi alın"
@@ -7043,13 +7043,13 @@
         "Şimdi değil"
       ],
       "Passphrase": [
-        "Parola"
+        "Parola ifadesi"
       ],
       "Pick a default currency so we can display the value of your Bitcoin transactions using the latest market data at transaction time.": [
         "Bitcoin işlemlerinizin değerini, işlem zamanına göre en son piyasa verilerini kullanarak görüntüleyebilmemiz için varsayılan bir para birimi seçin."
       ],
       "Please transfer your bitcoins to another wallet before deleting. Deleting this wallet will remove all its data from ${ BRAND_NAME }'s servers. You can recover this wallet at a later stage using the seed phrase.": [
-        "Lütfen cüzdanı silmeden önce Bitcoin'lerinizi başka bir cüzdana aktarın. Bu cüzdanı silmek, tüm verilerini ${ BRAND_NAME } sunucularından kaldırır. Bu cüzdanı daha sonra tohum ifadesi ile kurtarabilirsiniz."
+        "Lütfen cüzdanı silmeden önce Bitcoin birikiminizi başka bir cüzdana aktarın. Bu cüzdanı silmek, tüm verilerini ${ BRAND_NAME } sunucularından kaldırır. Bu cüzdanı daha sonra tohum ifadesi ile kurtarabilirsiniz."
       ],
       "Primary account": [
         "Birincil hesap"
@@ -7103,13 +7103,13 @@
         "Cüzdan kurulumu"
       ],
       "What's a wallet passphrase?": [
-        "Cüzdan parolası nedir?"
+        "Cüzdan parola ifadesi nedir?"
       ],
       "What's a wallet seed phrase?": [
         "Cüzdan tohum ifadesi nedir?"
       ],
       "You can use the seed phrase to import your wallet on any wallet app.": [
-        "Cüzdanınızı herhangi bir cüzdan uygulamasına içe aktarmak için tohum ifadesini kullanabilirsiniz."
+        "Cüzdanınızı herhangi bir cüzdan uygulaması içine aktarmak için tohum ifadesini kullanabilirsiniz."
       ],
       "Your keys, your coins.": [
         "Anahtarlar sizinse, kripto paralar sizindir."
@@ -7120,7 +7120,7 @@
     },
     "Wallet Sidebar": {
       "Contact Support": [
-        "Destekle iletişime geç"
+        "Destek ekibi ile görüşün"
       ],
       "Create a new wallet": [
         "Yeni bir cüzdan oluştur"
@@ -7160,18 +7160,18 @@
     },
     "Wallet Terms and Conditions": {
       "This is a self-custodial Bitcoin wallet, meaning any BTC you buy or receive will be fully controlled by you. Not even ${ BRAND_NAME } can seize your assets.": [
-        "Bu kendinden korumalı bir Bitcoin cüzdanıdır. Satın aldığınız veya size gönderilen her BTC biriminin tümüyle kontrolünüzde olacağı anlamına gelir. ${ BRAND_NAME } bile varlıklarınıza el koyamaz."
+        "Bu kendinden korumalı bir Bitcoin cüzdanıdır. Satın aldığınız veya size gönderilen her BTC biriminin tümüyle denetiminiz altında olmasını sağlar. ${ BRAND_NAME } bile varlıklarınıza el koyamaz."
       ],
       "To avoid losing assets due to forgetting your password or other access issues, back up your ${ BRAND_NAME } recovery phrase and wallet seed phrase.": [
         "Parolanızı unutmanız veya başka erişim sorunları nedeniyle varlıklarınızı kaybetmenizi önlemek için, ${ BRAND_NAME } kurtarma ifadenizi ve cüzdan tohum ifadenizi yedekleyin."
       ],
       "We have created two BTC accounts for you. A primary account, and a second account for receiving Bitcoin via Email (at ${ emailEl }) from other ${ WALLET_APP_NAME } users.": [
-        "İki BTC hesabı oluşturduk. Bir birincil hesap ve diğer ${ WALLET_APP_NAME } kullanıcılarından E-posta ile Bitcoin (${ emailEl } adresiyle) almak için bir ikincil hesap."
+        "Sizin için iki BTC hesabı oluşturduk. Bir birincil hesap ve diğer ${ WALLET_APP_NAME } kullanıcılarından E-posta ile Bitcoin (${ emailEl } adresiyle) almak için bir ikincil hesap."
       ]
     },
     "Wallet terms and conditions": {
       "Error with Terms and Conditions acceptance. Please try again.": [
-        "Hüküm ve koşullar kabul edilirken hata oluştu. Lütfen yeniden deneyin."
+        "Hüküm ve koşullar kabul edilirken sorun çıktı. Lütfen yeniden deneyin."
       ],
       "Terms and conditions were accepted": [
         "Hüküm ve koşullar kabul edildi."
@@ -7224,7 +7224,7 @@
         "Yükleniyor"
       ],
       "Loading balance": [
-        "Bakiye yükleniyor"
+        "Birikim yükleniyor"
       ],
       "Message to recipient": [
         "Alıcıya ileti"
@@ -7321,7 +7321,7 @@
     },
     "Wallet Upgrade": {
       "By continuing, you agree to our ${ termsAndConditionsLink }": [
-        "İlerleyerek ${ termsAndConditionsLink } metnini kabul etmiş olursunuz."
+        "İlerleyerek ${ termsAndConditionsLink } içeriğini kabul etmiş olursunuz."
       ],
       "Upgrade to support financial freedom": [
         "Finansal özgürlüğü desteklemek için tarifenizi yükseltin"

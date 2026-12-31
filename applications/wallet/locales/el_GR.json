@@ -2479,9 +2479,6 @@
       "Payment process not supported": [
         "Η διαδικασία πληρωμής δεν υποστηρίζεται."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Ελέγξτε εάν ο ABN σας είναι εγγεγραμμένος για διασυνοριακό ΦΠΑ."
-      ],
       "Please complete the billing details": [
         "Συμπληρώστε τα στοιχεία χρέωσης."
       ],
@@ -2541,6 +2538,9 @@
       ],
       "The passphrases do not match": [
         "Οι φράσεις πρόσβασης δεν ταιριάζουν."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Αυτό το ABN δεν είναι εγγεγραμμένο για GST. Αφήστε αυτό το πεδίο κενό για να συνεχίσετε."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Αυτό το πεδίο υπερβαίνει το μέγιστο των ${ maximumLength } χαρακτήρων."

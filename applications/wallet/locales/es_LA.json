@@ -2479,9 +2479,6 @@
       "Payment process not supported": [
         "Proceso de pago no soportado"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Revise si su ABN está registrado para el IVA transfronterizo."
-      ],
       "Please complete the billing details": [
         "Complete los detalles de facturación."
       ],
@@ -2541,6 +2538,9 @@
       ],
       "The passphrases do not match": [
         "Las frases de contraseña no son iguales."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN no está registrado para GST. Deje este campo vacío para continuar."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Este campo excede el máximo de ${ maximumLength } caracteres."
