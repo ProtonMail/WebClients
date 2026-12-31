@@ -3943,9 +3943,6 @@
       "Photo not found": [
         "La photo est introuvable."
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Veuillez vérifier si votre numéro ABN est enregistré pour la TVA transfrontalière."
-      ],
       "Please complete the billing details": [
         "Veuillez compléter les informations de facturation."
       ],
@@ -4133,6 +4130,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Une erreur s'est produite pendant l'exportation des vCards des contacts."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Cet ABN n'est pas enregistré au titre de la GST. Veuillez laisser ce champ vide afin de continuer."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."

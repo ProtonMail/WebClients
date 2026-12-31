@@ -1714,6 +1714,14 @@
         "Aplicación de escritorio de ${ appName }"
       ]
     },
+    "Browser support notice": {
+      "Starting in January 2027, ${ BRAND_NAME } will require iOS or iPadOS ${ nextMinimum } or later. Update your device or use another device. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá iOS o iPadOS ${ nextMinimum } o posterior. Actualice su dispositivo o utilice otro. ${ learnMore }"
+      ],
+      "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
+        "A partir de Enero del 2027, ${ BRAND_NAME } requerirá Safari ${ nextMinimum } o posterior. Actualice Safari o cambie a un navegador compatible. ${ learnMore }"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
@@ -3935,9 +3943,6 @@
       "Photo not found": [
         "Foto no encontrada"
       ],
-      "Please check if your ABN is registered for cross-border VAT": [
-        "Revise si su ABN está registrado para el IVA transfronterizo."
-      ],
       "Please complete the billing details": [
         "Complete los detalles de facturación."
       ],
@@ -4125,6 +4130,9 @@
       ],
       "There was an error when exporting the contacts vCards": [
         "Hubo un error al exportar los vCards de contactos"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN no está registrado para GST. Deje este campo vacío para continuar."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Este campo excede el máximo de ${ maximumLength } caracteres."
@@ -10627,6 +10635,9 @@
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Podrá usar ${ planTitle } hasta que termine la prueba y no se le hará ningún cargo."
+      ],
+      "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
+        "La prueba gratuita de ${ planTitle } termina el ${ boldEndDate }."
       ],
       "Your free trial has started": [
         "Su prueba gratuita ha comenzado"
