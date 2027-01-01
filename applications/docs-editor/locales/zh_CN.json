@@ -235,6 +235,27 @@
       ],
       "Undo": [
         "撤销"
+      ],
+      "Delete thread": [
+        "删除话题"
+      ],
+      "Dismiss notification": [
+        "忽略通知"
+      ],
+      "Header column": [
+        "表头列"
+      ],
+      "Header row": [
+        "表头行"
+      ],
+      "Re-open": [
+        "重新打开"
+      ],
+      "Re-open thread": [
+        "重新打开话题"
+      ],
+      "Show thread": [
+        "显示话题"
       ]
     },
     "color": {
@@ -267,6 +288,9 @@
       ],
       "slateblue": [
         "板岩蓝"
+      ],
+      "default": [
+        "默认"
       ]
     },
     "Description": {
@@ -275,6 +299,9 @@
       ],
       "Read or print final document": [
         "阅读或打印终版文档"
+      ],
+      "Edits become suggestions": [
+        "编辑将变为建议"
       ]
     },
     "Error": {
@@ -304,6 +331,18 @@
       ],
       "This spreadsheet is incompatible with the current client version. Please try reloading the client. If the error persists, please contact support.": [
         "此电子表格与当前客户端版本不兼容，请尝试重新加载客户端。如果问题仍然存在，请联系技术支持。"
+      ],
+      "An error occurred while loading the document. To prevent document corruption, the editor has been locked. Please reload the page and try again. If the error persists, please open Version History from the menu options to attempt to restore your document to an earlier version.": [
+        "加载文档时出错。为防止文档损坏，编辑器已锁定。请重新加载页面并重试。如果错误仍然存在，请从菜单选项中打开版本历史，尝试将文档恢复到较早的版本。"
+      ],
+      "Could not load emoji. Close the picker and try again.": [
+        "无法加载表情符号。请关闭选择器，然后重试。"
+      ],
+      "There was an error processing updates to the document. Please reload the page and try again.": [
+        "处理文档更新时出错。请重新加载页面并重试。"
+      ],
+      "Unable to convert Word document. Is it password protected? If so, please remove the password and try again.": [
+        "无法转换 Word 文档。该文档是否受密码保护？如果是，请移除密码后重试。"
       ]
     },
     "Error message": {
@@ -317,6 +356,9 @@
     "Font face option": {
       "System default": [
         "跟随系统"
+      ],
+      "Theme font": [
+        "主题字体"
       ]
     },
     "Font size option": {
@@ -408,6 +450,45 @@
       ],
       "You cannot undo this action.": [
         "您无法撤销此操作。"
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Are you sure you want to delete this comment?": [
+        "确定要删除此评论吗？"
+      ],
+      "Are you sure you want to delete this thread?": [
+        "确定要删除此话题吗？"
+      ],
+      "Copied by ${ name }": [
+        "由 ${ name } 复制"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "复制自其他文档。只有复制者才能保证其作者和时间。"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "夜间更护眼。请在文档菜单的“主题”下开启。"
+      ],
+      "Highlight": [
+        "高亮"
+      ],
+      "Importing document…": [
+        "正在导入文档…"
+      ],
+      "Loading document…": [
+        "正在加载文档…"
+      ],
+      "Loading emoji…": [
+        "正在加载表情符号…"
+      ],
+      "New in Docs": [
+        "Docs 新增功能"
+      ],
+      "No emoji found": [
+        "未找到表情符号"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "可输入 x² 和 H₂O，或在任意位置开始新页面。这些功能位于工具栏的 ⋮ 下。"
       ]
     },
     "Label": {
@@ -515,6 +596,45 @@
       ],
       "with \"${ replaceWith }\"": [
         "替换为“${ replaceWith }”"
+      ],
+      "character": [
+        "字符"
+      ],
+      "character out of": [
+        "个字符，共"
+      ],
+      "Comments": [
+        "评论"
+      ],
+      "Delete link": [
+        "删除链接"
+      ],
+      "Emoji": [
+        "表情符号"
+      ],
+      "Emoji suggestions": [
+        "表情符号建议"
+      ],
+      "Replace link": [
+        "替换链接"
+      ],
+      "Resize outline": [
+        "调整大纲大小"
+      ],
+      "Search emoji": [
+        "搜索表情符号"
+      ],
+      "Search results": [
+        "搜索结果"
+      ],
+      "Table": [
+        "表格"
+      ],
+      "word": [
+        "词"
+      ],
+      "word out of": [
+        "个词，共"
       ]
     },
     "Placeholder": {
@@ -606,6 +726,18 @@
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
         "已存在同名的工作表"
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "“History”是保留名称，不能用作工作表名称"
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "工作表名称不能超过 31 个字符"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "工作表名称不能包含 \\ / ? * [ ] 或 :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "工作表名称不能以单引号开头或结尾"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -843,6 +975,9 @@
       ],
       "Values only": [
         "仅数值"
+      ],
+      "(Blanks)": [
+        "（空白）"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -1087,6 +1222,9 @@
       ],
       "Unlock range": [
         "解锁范围"
+      ],
+      "Sort range": [
+        "对范围排序"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar data menu (sort submenu)": {
@@ -1101,6 +1239,9 @@
       ],
       "Sort sheet by": [
         "按排序列工作表"
+      ],
+      "Sort range by": [
+        "对范围按"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar edit menu": {
@@ -1245,6 +1386,9 @@
       ],
       "Wrapping": [
         "换行"
+      ],
+      "Convert to table": [
+        "转换为表格"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -1478,6 +1622,9 @@
       ],
       "Go to previous": [
         "转到上一个"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -1617,6 +1764,15 @@
       ],
       "Zoom": [
         "缩放"
+      ],
+      "Border": [
+        "边框"
+      ],
+      "Fill color": [
+        "填充颜色"
+      ],
+      "Text color": [
+        "文本颜色"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1661,6 +1817,9 @@
       ],
       "Sort Z → A": [
         "降序排序"
+      ],
+      "Resize filter menu": [
+        "调整筛选菜单大小"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -1700,6 +1859,21 @@
       ],
       "OK": [
         "确定"
+      ],
+      "Default ${ size }": [
+        "默认 ${ size }"
+      ],
+      "Resize column ${ title }": [
+        "调整列宽 ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "调整行 ${ title } 的大小"
+      ],
+      "Specify column width (px)": [
+        "指定列宽 (px)"
+      ],
+      "Specify row height (px)": [
+        "指定行高 (px)"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1720,6 +1894,36 @@
       ],
       "Sum": [
         "求和"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }，${ value }。在状态栏中显示"
+      ],
+      "${ label }, not applicable": [
+        "${ label }，不适用"
+      ],
+      "Copy formula": [
+        "复制公式"
+      ],
+      "Copy value": [
+        "复制值"
+      ],
+      "Count numbers": [
+        "数值计数"
+      ],
+      "Detach from selection": [
+        "从所选内容分离"
+      ],
+      "Pin by the selection": [
+        "固定在所选内容旁"
+      ],
+      "Selection summary": [
+        "所选内容汇总"
+      ],
+      "Summary": [
+        "汇总"
+      ],
+      "Unpin from selection": [
+        "从所选内容取消固定"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1880,6 +2084,36 @@
       ],
       "Vertical axis title": [
         "垂直轴标题"
+      ],
+      "Labels": [
+        "标签"
+      ],
+      "Level ${ level }": [
+        "级别 ${ level }"
+      ],
+      "Parent labels": [
+        "父级标签"
+      ],
+      "Remove level ${ level }": [
+        "移除级别 ${ level }"
+      ],
+      "Series ${ seriesNumber }": [
+        "系列 ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "系列 ${ seriesNumber } 汇总"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "系列 ${ seriesNumber } 名称"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "系列 ${ seriesNumber } 范围"
+      ],
+      "Size": [
+        "大小"
+      ],
+      "Use first row as headers": [
+        "将第一行作为表头"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2047,6 +2281,12 @@
       ],
       "Validation rules": [
         "验证规则"
+      ],
+      "Add another rule": [
+        "添加另一条规则"
+      ],
+      "Add rule": [
+        "添加规则"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2139,6 +2379,15 @@
       ],
       "Outline": [
         "大纲"
+      ],
+      "Delete thread": [
+        "删除话题"
+      ],
+      "Docs now has dark mode": [
+        "Docs 现支持深色模式"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "上标、下标和分页符"
       ]
     },
     "Warning": {
@@ -2147,6 +2396,562 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "不支持粘贴远程图片，请下载图片并使用“插入图片”。"
+      ]
+    },
+    "Confirm": {
+      "Discard comment?": [
+        "要丢弃此评论吗？"
+      ]
+    },
+    "Emoji category": {
+      "Activities": [
+        "活动"
+      ],
+      "Animals and nature": [
+        "动物与自然"
+      ],
+      "Flags": [
+        "旗帜"
+      ],
+      "Food and drink": [
+        "食物与饮料"
+      ],
+      "Objects": [
+        "物品"
+      ],
+      "Smileys and people": [
+        "笑脸与人物"
+      ],
+      "Symbols": [
+        "符号"
+      ],
+      "Travel and places": [
+        "旅行与地点"
+      ]
+    },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "会计专用"
+      ],
+      "Bottom": [
+        "底部对齐"
+      ],
+      "Center": [
+        "居中"
+      ],
+      "Clip": [
+        "剪裁"
+      ],
+      "Currency": [
+        "货币"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "货币格式适用于一般的货币数值表示。"
+      ],
+      "Custom": [
+        "自定义"
+      ],
+      "Date": [
+        "日期"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "日期格式将日期和时间序列数显示为日期值。"
+      ],
+      "Fraction": [
+        "分数"
+      ],
+      "General": [
+        "常规"
+      ],
+      "General format cells have no specific number format.": [
+        "常规格式的单元格没有特定的数字格式。"
+      ],
+      "Left": [
+        "左对齐"
+      ],
+      "Number": [
+        "数字"
+      ],
+      "Number is used for general display of numbers.": [
+        "数字格式用于一般数字显示。"
+      ],
+      "Overflow": [
+        "溢出"
+      ],
+      "Percentage": [
+        "百分比"
+      ],
+      "Right": [
+        "右对齐"
+      ],
+      "Scientific": [
+        "科学计数"
+      ],
+      "Text": [
+        "文本"
+      ],
+      "Time": [
+        "时间"
+      ],
+      "Time formats display date and time serial numbers as date values.": [
+        "时间格式将日期和时间序列号显示为日期值。"
+      ],
+      "Top": [
+        "顶端"
+      ],
+      "Wrap": [
+        "自动换行"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "平均值"
+      ],
+      "Count": [
+        "计数"
+      ],
+      "Max": [
+        "最大值"
+      ],
+      "Median": [
+        "中位数"
+      ],
+      "Min": [
+        "最小值"
+      ],
+      "Sum": [
+        "求和"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "无"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "二维饼图"
+      ],
+      "Clustered Column": [
+        "簇状柱形图"
+      ],
+      "Column": [
+        "列"
+      ],
+      "Doughnut": [
+        "圆环图"
+      ],
+      "Hierarchy": [
+        "层级图"
+      ],
+      "Line": [
+        "折线图"
+      ],
+      "Pie": [
+        "饼图"
+      ],
+      "Smooth line": [
+        "平滑线"
+      ],
+      "Stacked column": [
+        "堆积柱形图"
+      ],
+      "Stacked line": [
+        "堆积折线图"
+      ],
+      "Sunburst": [
+        "旭日图"
+      ],
+      "Treemap": [
+        "树状图"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "Above average": [
+        "高于平均值"
+      ],
+      "April": [
+        "四月"
+      ],
+      "August": [
+        "八月"
+      ],
+      "Below average": [
+        "低于平均值"
+      ],
+      "Between": [
+        "介于"
+      ],
+      "Bottom N items": [
+        "后 N 个项目"
+      ],
+      "Bottom N percent": [
+        "后 N 百分比"
+      ],
+      "Checkbox": [
+        "复选框"
+      ],
+      "Custom formula": [
+        "自定义公式"
+      ],
+      "Date is after": [
+        "日期晚于"
+      ],
+      "Date is before": [
+        "日期早于"
+      ],
+      "Date is between": [
+        "日期介于"
+      ],
+      "Date is equal to": [
+        "日期等于"
+      ],
+      "Date is not between": [
+        "日期不介于"
+      ],
+      "Date is not equal to": [
+        "日期不等于"
+      ],
+      "Date is on or after": [
+        "日期等于或晚于"
+      ],
+      "Date is on or before": [
+        "日期早于或等于"
+      ],
+      "Date is valid": [
+        "日期有效"
+      ],
+      "December": [
+        "十二月"
+      ],
+      "Dropdown": [
+        "下拉菜单"
+      ],
+      "Dropdown (from a range)": [
+        "下拉列表（来自范围）"
+      ],
+      "Equal to": [
+        "等于"
+      ],
+      "Errors": [
+        "错误"
+      ],
+      "February": [
+        "二月"
+      ],
+      "Greater than": [
+        "大于"
+      ],
+      "Greater than or equal to": [
+        "大于或等于"
+      ],
+      "Greater than or equal to previous": [
+        "大于或等于上一项"
+      ],
+      "Greater than previous": [
+        "大于上一个"
+      ],
+      "Is empty": [
+        "为空"
+      ],
+      "Is not empty": [
+        "不为空"
+      ],
+      "January": [
+        "1 月"
+      ],
+      "July": [
+        "七月"
+      ],
+      "June": [
+        "六月"
+      ],
+      "Last 7 days": [
+        "最近 7 天"
+      ],
+      "Last month": [
+        "上个月"
+      ],
+      "Last quarter": [
+        "上季度"
+      ],
+      "Last week": [
+        "上周"
+      ],
+      "Last year": [
+        "去年"
+      ],
+      "Less than": [
+        "小于"
+      ],
+      "Less than or equal to": [
+        "小于或等于"
+      ],
+      "Less than or equal to previous": [
+        "小于或等于上一个"
+      ],
+      "Less than previous": [
+        "小于上一个"
+      ],
+      "March": [
+        "三月"
+      ],
+      "May": [
+        "五月"
+      ],
+      "Next month": [
+        "下个月"
+      ],
+      "Next quarter": [
+        "下个季度"
+      ],
+      "Next week": [
+        "下周"
+      ],
+      "Next year": [
+        "明年"
+      ],
+      "No errors": [
+        "无错误"
+      ],
+      "Not between": [
+        "不介于"
+      ],
+      "Not equal to": [
+        "不等于"
+      ],
+      "November": [
+        "11 月"
+      ],
+      "October": [
+        "10 月"
+      ],
+      "Quarter 1": [
+        "第一季度"
+      ],
+      "Quarter 2": [
+        "第 2 季度"
+      ],
+      "Quarter 3": [
+        "第 3 季度"
+      ],
+      "Quarter 4": [
+        "第 4 季度"
+      ],
+      "September": [
+        "9 月"
+      ],
+      "Text contains": [
+        "文本包含"
+      ],
+      "Text does not contain": [
+        "文本不包含"
+      ],
+      "Text ends with": [
+        "文本结尾为"
+      ],
+      "Text is email": [
+        "文本为邮箱"
+      ],
+      "Text is exactly": [
+        "文本完全匹配"
+      ],
+      "Text is not equal": [
+        "文本不等于"
+      ],
+      "Text is URL": [
+        "文本是网址"
+      ],
+      "Text starts with": [
+        "文本开头为"
+      ],
+      "This month": [
+        "本月"
+      ],
+      "This quarter": [
+        "本季度"
+      ],
+      "This week": [
+        "本周"
+      ],
+      "This year": [
+        "今年"
+      ],
+      "Today": [
+        "今天"
+      ],
+      "Tomorrow": [
+        "明天"
+      ],
+      "Top N items": [
+        "前 N 个项目"
+      ],
+      "Top N percent": [
+        "前 N%"
+      ],
+      "Year to date": [
+        "年初至今"
+      ],
+      "Yesterday": [
+        "昨天"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "按列对筛选排序"
+      ],
+      "Sort table by column": [
+        "按列对表格排序"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Format": [
+        "格式"
+      ],
+      "Symbol": [
+        "符号"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "编辑"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "深色"
+      ],
+      "Light": [
+        "浅色"
+      ],
+      "Sync with system": [
+        "与系统同步"
+      ],
+      "System": [
+        "系统"
+      ],
+      "Theme": [
+        "主题"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "无"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "即将推出…"
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "编辑"
+      ],
+      "Remove": [
+        "移除"
+      ],
+      "View": [
+        "视图"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "添加"
+      ],
+      "more rows at the bottom": [
+        "底部还有更多行"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "部分图片无法粘贴。请复制图片本身，或将其下载后再粘贴文件。"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "表格样式"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "蓝色"
+      ],
+      "Green": [
+        "绿色"
+      ],
+      "Grey": [
+        "灰色"
+      ],
+      "Orange": [
+        "橙色"
+      ],
+      "Plain": [
+        "简约"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "1 列"
+      ],
+      "1 row": [
+        "1 行"
+      ],
+      "2 columns": [
+        "2 列"
+      ],
+      "2 rows": [
+        "2 行"
+      ],
+      "No columns": [
+        "无列"
+      ],
+      "No rows": [
+        "无行"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "添加表头、筛选和镶边行。右键点击单元格 › 转换为表格。"
+      ],
+      "Back": [
+        "上一步"
+      ],
+      "Close": [
+        "关闭"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "夜间更护眼。请在文件菜单的“主题”下开启。"
+      ],
+      "Got it": [
+        "知道了"
+      ],
+      "New in Sheets": [
+        "Sheets 新增功能"
+      ],
+      "Next": [
+        "下一步"
+      ],
+      "Quick stats for your selection": [
+        "所选内容的快速统计"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "选择单元格后，即可在工作表底部查看其总和、平均值和计数。"
+      ],
+      "Sheets now has dark mode": [
+        "Sheets 现支持深色模式"
+      ],
+      "Turn your data into a table": [
+        "将数据转换为表格"
       ]
     }
   }
