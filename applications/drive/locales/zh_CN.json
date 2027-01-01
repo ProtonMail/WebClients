@@ -6,7 +6,7 @@
   "contexts": {
     "account": {
       "Forwarding will start soon. New emails will appear in your inbox.": [
-        "转发将很快开始。 新邮件将出现在您的收件箱中。"
+        "转发即将开始。新邮件将出现在收件箱中。"
       ],
       "Mail forward stopped": [
         "邮件转发已停止"
@@ -14,22 +14,22 @@
     },
     "Account Settings - Info": {
       "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 ${ remainingCount } 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
+        "检测到 ${ name } 以及另外 ${ remainingCount } 个潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到 ${ name } 和 1 个其他潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 查看详细信息并采取行动。${ link }"
+        "检测到 ${ name } 以及另外 1 个潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到潜在的 ${ name } 泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
+        "检测到潜在的 ${ name } 泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取措施。${ link }"
+        "检测到来自 ${ name } 的潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "检测到来自 ${ name } 的潜在泄漏。打开 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
+        "检测到来自 ${ name } 的潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "您的信息至少涉及一次数据泄露。请开启 ${ DARK_WEB_MONITORING_NAME } 查看详情并采取措施。${ link }"
+        "您的信息至少出现在一次数据泄露中。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
       ]
     },
     "Action": {
@@ -511,7 +511,7 @@
         "获取移动端和桌面端应用"
       ],
       "Get secure storage for ${ simplePriceString }": [
-        "获取 ${ simplePriceString } 的安全存储"
+        "以 ${ simplePriceString } 获取安全存储空间"
       ],
       "Get Started": [
         "立即体验"
@@ -1457,6 +1457,69 @@
       ],
       "Save here": [
         "保存到此处"
+      ],
+      "Add ${ count } file": [
+        "添加 ${ count } 个文件"
+      ],
+      "Clear all": [
+        "全部清除"
+      ],
+      "Copy here": [
+        "复制到此处"
+      ],
+      "Dismiss notification": [
+        "忽略通知"
+      ],
+      "Exit full screen": [
+        "退出全屏"
+      ],
+      "Forward": [
+        "前进"
+      ],
+      "Full screen": [
+        "全屏"
+      ],
+      "Go to today": [
+        "转到今天"
+      ],
+      "Hide selected files": [
+        "隐藏所选文件"
+      ],
+      "Keep uploading": [
+        "继续上传"
+      ],
+      "Move here": [
+        "移至此处"
+      ],
+      "Mute": [
+        "静音"
+      ],
+      "Play": [
+        "播放"
+      ],
+      "Resume import": [
+        "继续导入"
+      ],
+      "Resume in settings": [
+        "在设置中继续"
+      ],
+      "Resume playback": [
+        "继续播放"
+      ],
+      "Sort by ${ sortLabel }": [
+        "按 ${ sortLabel } 排序"
+      ],
+      "Stop uploading": [
+        "停止上传"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "展开或折叠 ${ itemName } 的子文件夹"
+      ],
+      "Unmute": [
+        "取消静音"
+      ],
+      "Video diagnostics": [
+        "视频诊断"
       ]
     },
     "Action: Docs": {
@@ -1926,7 +1989,7 @@
         "支付问题"
       ],
       "Sheets problem": [
-        "表格问题"
+        "Sheets 问题"
       ],
       "Sign in problem": [
         "登录问题"
@@ -3496,7 +3559,7 @@
         "2 个用户账户"
       ],
       "All premium features from your current plan": [
-        "您当前套餐的所有付费版服务器功能"
+        "当前套餐的所有高级版功能"
       ],
       "Only": [
         "仅"
@@ -3515,7 +3578,7 @@
         "使用 ${ BRAND_NAME } Duo 获得 4 倍存储空间"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "使用 ${ BRAND_NAME } Duo 分享您的套餐"
+        "与 ${ BRAND_NAME } Duo 共享套餐权益"
       ]
     },
     "Edit billing address form note": {
@@ -3777,7 +3840,7 @@
         "尚不支持外部账户"
       ],
       "External invitations are temporarily disabled.": [
-        "外部邀请暂时被禁用。"
+        "外部邀请已暂时停用。"
       ],
       "External invitations are temporarily disabled. Please try again later": [
         "外部邀请暂时禁用。请稍后重试"
@@ -4170,7 +4233,7 @@
         "标签名称不可用，请重新填写。"
       ],
       "This message may contain some links URL that cannot be properly opened by your current browser.": [
-        "此邮件含有浏览器不能打开的链接."
+        "此消息可能包含一些当前浏览器无法正常打开的链接 URL。"
       ],
       "This offer is not available in your country": [
         "此优惠在您所在的国家/地区不可用"
@@ -4639,6 +4702,51 @@
       ],
       "Failed to open folder": [
         "无法打开文件夹"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } 为空，未上传"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } 已上传，但无法添加到列表中"
+      ],
+      "Could not download logs": [
+        "无法下载日志"
+      ],
+      "Couldn't load this folder.": [
+        "无法加载此文件夹。"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "无法从设备读取此文件。该文件可能已被移动或删除，或者浏览器无法再访问它。请重新拖放该文件，或使用“上传”按钮上传。"
+      ],
+      "Failed to add the files. Try again.": [
+        "无法添加文件。请重试。"
+      ],
+      "Failed to get invitee keys": [
+        "无法获取受邀者密钥"
+      ],
+      "Failed to load files": [
+        "无法加载文件"
+      ],
+      "Failed to load the membership": [
+        "无法加载成员身份"
+      ],
+      "Failed to load the membership data": [
+        "无法加载成员身份数据"
+      ],
+      "Failed to upload ${ name }": [
+        "无法上传 ${ name }"
+      ],
+      "Failed to upload files": [
+        "上传文件失败"
+      ],
+      "Failed to verify membership": [
+        "无法验证成员身份"
+      ],
+      "Some invitations could not be loaded": [
+        "部分邀请无法加载"
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "此 ABN 未注册 GST。请将此字段留空以继续。"
       ]
     },
     "error": {
@@ -4666,7 +4774,7 @@
         "出现意外错误，需重新开始导入。"
       ],
       "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
-        "文件 ${ formattedFilename } 中的日程数已超过 ${ MAX_IMPORT_EVENTS }。"
+        "您的文件 ${ formattedFilename } 包含超过 ${ MAX_IMPORT_EVENTS } 个事件。"
       ],
       "Your file ${ formattedFilename } has an invalid method and cannot be imported.": [
         "您的文件 ${ formattedFilename } 包含一个无效的 method 属性，无法导入。"
@@ -5058,6 +5166,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "此浏览器不支持安全密钥，请换用其他浏览器。"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "安全密钥请求已取消或超时。请重试。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "您的设备无法完成安全密钥请求。请重试，或使用其他登录方式。"
       ]
     },
     "fido2: Info": {
@@ -5126,7 +5240,7 @@
         "跟随系统"
       ],
       "Theme font": [
-        "跟随配色"
+        "主题字体"
       ]
     },
     "Font size option": {
@@ -6135,7 +6249,7 @@
         "将文件拖放到此处"
       ],
       "Drop files here to upload or click on the upload button": [
-        "将文件拖放到此处进行上传或单击上传按钮"
+        "将文件拖放到此处即可上传，或点击上传按钮"
       ],
       "Drop to import": [
         "拖至此处即可导入"
@@ -6468,7 +6582,7 @@
         "正在加载 ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "正在加载日历，请稍候。您将在新选项卡中重定向到我们的日程安排平台 Calendly。"
+        "正在加载日历，请稍候。您将在新标签页中被重定向到我们的日程安排平台 Calendly。"
       ],
       "Loading link": [
         "链接加载中"
@@ -6741,7 +6855,7 @@
         "此浏览器当前不支持此文件类型的预览。"
       ],
       "Preview for this file type is not supported": [
-        "此文件类型暂不支持预览"
+        "不支持预览此文件类型"
       ],
       "Preview of documents is not yet supported.": [
         "暂不支持文档预览。"
@@ -6801,7 +6915,7 @@
         "请求的项目已不存在"
       ],
       "Restore": [
-        "还原"
+        "恢复"
       ],
       "Restore Photos": [
         "恢复照片"
@@ -6816,7 +6930,7 @@
         "正在运行诊断..."
       ],
       "Saving...": [
-        "保存中..."
+        "正在保存…"
       ],
       "Scan issue": [
         "扫描问题"
@@ -6858,7 +6972,7 @@
         "选择向该地址发送邮件的首选格式。"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
-        "请选择要导入的日历。每份日历导入后将在您的账户中对应生成一份新日历，具体日历数量受您账户等级的限制。"
+        "选择要导入的日历。系统会为每个导入的日历创建一个新日历，数量取决于您套餐中可用的日历数。"
       ],
       "Sep": [
         "9 月"
@@ -6987,7 +7101,7 @@
         "感谢您成为订阅用户，安全浏览即刻开启。"
       ],
       "that": [
-        "那个"
+        "该"
       ],
       "The account may have a new key, or the following may have been tampered with: ${ items }. Only open if you trust it.": [
         "该账户可能有一个新密钥，或是以下内容可能已被篡改：${ items }。请务必在信任的情况下打开。"
@@ -7008,7 +7122,7 @@
         "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
       ],
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
-        "所暴露的信息是从第三方服务泄露的。您的 ${ BRAND_NAME } 账户信息仍然安全且被加密。${ learnMoreLink }"
+        "泄露的信息来自第三方服务。您的 ${ BRAND_NAME } 账户信息仍然安全且已加密。${ learnMoreLink }"
       ],
       "The following may have been tampered with: ${ items }. Only open if you trust it.": [
         "以下内容可能已被篡改：${ items }，请确认后打开。"
@@ -7149,7 +7263,7 @@
         "要给联系人重新签名，我们需要对照您账户中可用的密钥列表来检查每一位联系人。如果找不到匹配项，您的联系人将使用主密钥重新签名。"
       ],
       "To recover your data, you need to re-activate the account key used at the time when the data was created. This will require you to remember the password used when the key was generated.": [
-        "恢复数据需要重新激活数据创建时使用的通讯录密钥，这意味着您必须持有生成该密钥时的账户密码。"
+        "要恢复您的数据，需要重新激活创建该数据时使用的账户密钥。这需要记住生成该密钥时使用的密码。"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "开启地址密钥验证前，您需要先信任其若干个公钥，包括您要用于发送邮件的密钥。这样可以防止其密钥被伪造。"
@@ -7230,7 +7344,7 @@
         "正在更新云端硬盘搜索..."
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
-        "现在升级账户可获得更大存储空间、更多功能，还能享受优惠"
+        "立即升级，以特别优惠价获取高级版功能、产品和存储空间"
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "升级以保留您的 ${ planTitle } 权益！"
@@ -7545,7 +7659,7 @@
         "您的免费试用已成功转换为月度订阅。您的续订日期是 ${ nextBillingDate }。"
       ],
       "Your information was found on ${ displayedDate }": [
-        "您的信息在 ${ displayedDate } 找到"
+        "您的信息被发现于 ${ displayedDate }"
       ],
       "Your internet service provider can monitor and sometimes sell your data, or even restrict what websites you can access.": [
         "您的网络服务提供商能够监控您的在线活动，有时甚至会出售您的数据，更可能限制您访问特定网站的能力。"
@@ -8227,6 +8341,123 @@
       ],
       "View only": [
         "仅查看"
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } 已失去对您的 Google Drive 的访问权限。请重新连接以继续导入。"
+      ],
+      "${ claimedAuthor } (unverified sender)": [
+        "${ claimedAuthor }（未验证的发件人）"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
+      "${ importedSize } imported": [
+        "已导入 ${ importedSize }"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "已经升级了？${ resumeSettingsLink }"
+      ],
+      "Based on recent reads, including download and decryption.": [
+        "基于最近的读取，包括下载和解密。"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "根据您的问题，AI 助手可能会询问更多信息或提供解决方案，然后再转接给人工顾问。${ learnMoreLink }"
+      ],
+      "Can't move to another location": [
+        "无法移动到其他位置"
+      ],
+      "Checking if you can upload into this folder": [
+        "正在检查能否上传到此文件夹"
+      ],
+      "Files still uploading will be cancelled.": [
+        "仍在上传的文件将被取消。"
+      ],
+      "Find your files": [
+        "查找文件"
+      ],
+      "Import interrupted": [
+        "导入已中断"
+      ],
+      "Import paused": [
+        "导入已暂停"
+      ],
+      "Importing from Google Drive…": [
+        "正在从 Google Drive 导入…"
+      ],
+      "Loading video…": [
+        "正在加载视频…"
+      ],
+      "More storage needed": [
+        "需要更多存储空间"
+      ],
+      "Not supported": [
+        "不支持"
+      ],
+      "Open a folder of this device to upload into it": [
+        "打开此设备的文件夹以将文件上传到其中"
+      ],
+      "Open a folder to upload into it": [
+        "打开文件夹后可将文件上传到其中"
+      ],
+      "Reconnect Google Drive": [
+        "重新连接 Google Drive"
+      ],
+      "Resume or cancel your import": [
+        "继续或取消导入"
+      ],
+      "Runs in the background": [
+        "在后台运行"
+      ],
+      "Select up to ${ maxItems } file": [
+        "最多选择 ${ maxItems } 个文件"
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "出现问题，导入已停止。您可以尝试继续导入。"
+      ],
+      "Storage almost full": [
+        "存储空间即将用满"
+      ],
+      "The browser does not report CPU, GPU or total RAM usage for this player.": [
+        "浏览器不会报告此播放器的 CPU、GPU 或总 RAM 使用量。"
+      ],
+      "They'll be in a new folder in My files.": [
+        "它们将保存在“我的文件”中的新文件夹内。"
+      ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "此预览无法播放 DTS 音频。请下载该视频，以便在兼容的播放器中观看并听到声音。"
+      ],
+      "Up to ${ maxItems }": [
+        "最多 ${ maxItems } 个"
+      ],
+      "Up to ${ maxItems } file": [
+        "最多 ${ maxItems } 个文件"
+      ],
+      "Uploading ${ progress }%": [
+        "正在上传 ${ progress }%"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "我们正在将您的文件从 Google Drive 复制到 ${ DRIVE_APP_NAME }。"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "您可以关闭此窗口并继续使用 ${ DRIVE_APP_NAME }。"
+      ],
+      "You can open this folder when the import is finished. So far, we've imported ${ importedSize }. We'll email you when it's done.": [
+        "导入完成后即可打开此文件夹。目前我们已导入 ${ importedSize }。完成后我们会通过邮件通知您。"
+      ],
+      "You can open this folder when the import is finished. We'll email you when it's done.": [
+        "导入完成后即可打开此文件夹。完成后我们会通过邮件通知您。"
+      ],
+      "You can't upload into this folder": [
+        "您无法上传到此文件夹"
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "导入已开始，但存储空间已满时将会暂停。立即升级，以将全部文件迁移过来。"
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "导入已暂停。立即升级，以将其余文件迁移过来。"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "存储空间即将用尽，因此我们暂停了导入，以便为新邮件留出空间。您可以在设置中继续导入，或升级以获取更多存储空间。"
       ]
     },
     "info": {
@@ -8653,7 +8884,7 @@
         "在问题反馈中包含应用日志"
       ],
       "Include message and file name in invite email": [
-        "在邀请电子邮件中包含邮件和文件名"
+        "在邀请邮件中包含消息和文件名"
       ],
       "Integrated 2FA authenticator": [
         "内置 2FA 验证器"
@@ -9194,6 +9425,90 @@
       ],
       "Video": [
         "视频"
+      ],
+      "Audio codec": [
+        "音频编解码器"
+      ],
+      "Audio track": [
+        "音轨"
+      ],
+      "Audio tracks": [
+        "音轨"
+      ],
+      "Average bitrate": [
+        "平均比特率"
+      ],
+      "Breadcrumb": [
+        "面包屑导航"
+      ],
+      "Channels": [
+        "声道"
+      ],
+      "Converted to": [
+        "转换为"
+      ],
+      "Critical": [
+        "严重"
+      ],
+      "Drive read speed": [
+        "云盘读取速度"
+      ],
+      "Dropped frames since last reload": [
+        "自上次重新加载以来丢帧数"
+      ],
+      "Estimated audio bitrate": [
+        "预估音频比特率"
+      ],
+      "Estimated frame rate": [
+        "估计帧率"
+      ],
+      "Estimated JavaScript heap": [
+        "估计 JavaScript 堆"
+      ],
+      "Estimated video bitrate": [
+        "估计视频比特率"
+      ],
+      "Folder ${ row.name }": [
+        "文件夹 ${ row.name }"
+      ],
+      "High": [
+        "高"
+      ],
+      "Moderate": [
+        "中等"
+      ],
+      "Normal": [
+        "正常"
+      ],
+      "Performance": [
+        "性能"
+      ],
+      "Playback position": [
+        "播放位置"
+      ],
+      "Playback speed": [
+        "播放速度"
+      ],
+      "Resolution": [
+        "分辨率"
+      ],
+      "Sample rate": [
+        "采样率"
+      ],
+      "Sampled frame decode time": [
+        "采样帧解码时间"
+      ],
+      "Subtitles": [
+        "字幕"
+      ],
+      "System CPU pressure": [
+        "系统 CPU 压力"
+      ],
+      "Video codec": [
+        "视频编解码器"
+      ],
+      "Volume": [
+        "音量"
       ]
     },
     "Label for contact group color": {
@@ -9365,6 +9680,12 @@
       ],
       "Customer Support": [
         "客户支持"
+      ],
+      "Cancel your import in settings": [
+        "在设置中取消导入"
+      ],
+      "Resume or cancel your import in settings": [
+        "在设置中继续或取消导入"
       ]
     },
     "List title": {
@@ -9377,7 +9698,7 @@
         "即将准备就绪"
       ],
       "Amount of calendar created:  ${ createdCalendarCount } of ${ calendarsToBeCreated }": [
-        "已创建的日历数量: ${ createdCalendarCount } / ${ calendarsToBeCreated }"
+        "已创建的日历数量：${ createdCalendarCount }，共 ${ calendarsToBeCreated } 个"
       ],
       "Connecting to your email provider": [
         "正在连接到您的邮件提供商"
@@ -9437,10 +9758,10 @@
         "从 ${ itemsToImportCount } 标签中导入所有消息并将它们标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } folder and label them as": [
-        "从 ${ selectedItemsToImportCount } 文件夹导入所有来自 ${ itemsToImportCount } 的所有邮件并将它们标记为"
+        "导入 ${ selectedItemsToImportCount }/${ itemsToImportCount } 个文件夹中的所有邮件并将其标记为"
       ],
       "Import all messages from ${ selectedItemsToImportCount } out of ${ itemsToImportCount } label and label them as": [
-        "从 ${ selectedItemsToImportCount } 标签中导入所有来自 ${ itemsToImportCount } 标签的消息并将它们标记为"
+        "导入 ${ selectedItemsToImportCount }/${ itemsToImportCount } 个标签中的所有邮件并将其标记为"
       ]
     },
     "mail_signup_2024: Info": {
@@ -9587,7 +9908,7 @@
         "动态可移植网络图形"
       ],
       "Apple Installer Package": [
-        "苹果安装程序包"
+        "Apple 安装程序包"
       ],
       "Archive document": [
         "归档文档"
@@ -9623,7 +9944,7 @@
         "逗号分隔值 (CSV)"
       ],
       "Electronic publication (EPUB)": [
-        "电子出版物（EPUB）"
+        "电子出版物 (EPUB)"
       ],
       "Flash Video": [
         "Flash 视频"
@@ -9692,7 +10013,7 @@
         "Opus 音频"
       ],
       "Portable Network Graphics (PNG)": [
-        "Portable Network Graphics (PNG)"
+        "便携式网络图形 (PNG)"
       ],
       "RAR archive": [
         "RAR 归档"
@@ -9719,7 +10040,7 @@
         "TrueType 字体"
       ],
       "Unknown file": [
-        "未知文件格式"
+        "未知文件"
       ],
       "Video file": [
         "视频文件"
@@ -10007,7 +10328,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "双向连接"
+        "双跳"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -10724,7 +11045,7 @@
         "“${ name }” 已删除"
       ],
       "\"${ name }\" deleted permanently": [
-        "\"${ name }\" 已永久删除"
+        "“${ name }”已永久删除"
       ],
       "\"${ name }\" deleted permanently from trash": [
         "\"${ name }\" 已从回收站永久删除"
@@ -10838,7 +11159,7 @@
         "${ reason } 已启用"
       ],
       "Access for the member removed": [
-        "已删除成员的访问权限"
+        "已移除该成员的访问权限"
       ],
       "Access updated": [
         "访问权限已更新"
@@ -10985,7 +11306,7 @@
         "设置已更新，编辑者无法更改权限或共享。"
       ],
       "Share invitation accepted successfully": [
-        "已成功接受共享邀请"
+        "共享邀请已接受"
       ],
       "Share invitation declined": [
         "分享邀请被拒绝"
@@ -12174,7 +12495,7 @@
         "主要街道 12"
       ],
       "Message": [
-        "邮件"
+        "消息"
       ],
       "Name": [
         "名称"
@@ -12619,7 +12940,7 @@
     },
     "session_recovery:cancelled:info": {
       "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
-        "密码重置请求已取消 (${ user.Email })。如果您未发出此请求，则为 ${ changePasswordLink }。"
+        "密码重置请求已取消 (${ user.Email })。如果此请求并非由您发起，请${ changePasswordLink }。"
       ]
     },
     "session_recovery:cancelled:link": {
@@ -12732,7 +13053,7 @@
         "不再显示此活动"
       ],
       "Special offer": [
-        "限时特惠"
+        "特别优惠"
       ]
     },
     "specialoffer: Action, Unlimited is a plan name": {
@@ -12762,7 +13083,7 @@
         "6 位用户"
       ],
       "All paid Mail and Calendar features": [
-        "享受 Mail 与 Calendar 的所有付费功能"
+        "所有付费 Mail 和 Calendar 功能"
       ],
       "High speed VPN": [
         "高速 VPN"
@@ -12786,7 +13107,7 @@
         "安全的云存储"
       ],
       "Secure streaming": [
-        "安全看视频"
+        "安全流媒体"
       ],
       "Support online privacy": [
         "支持网络隐私保护"
@@ -12811,7 +13132,7 @@
         "获取无限量邮箱别名"
       ],
       "Go to subscription plans": [
-        "查看账户等级"
+        "前往订阅套餐"
       ],
       "Guard against threats": [
         "防范威胁"
@@ -12826,7 +13147,7 @@
         "解锁流媒体内容"
       ],
       "Upgrade": [
-        "升级账户"
+        "升级"
       ],
       "Upgrade for ${ pricingTitle }": [
         "升级仅需 ${ pricingTitle }"
@@ -13190,7 +13511,7 @@
         "${ planMaxSpace } 总存储空间"
       ],
       "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } 包含 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME } 的所有高级功能，内置全方位隐私保护，您可以放心使用，无需担心数据与身份安全受到任何威胁。"
+        "${ planName } 让您可以使用 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ CALENDAR_SHORT_APP_NAME } 的所有高级版功能。隐私保护内置于服务中，让您安心处理事务，无需担心数据与身份的安全。"
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } 为您提供所有应用程序、所有功能、新版本的早期访问权限，以及控制数据及其安全性所需的一切。"
@@ -14253,7 +14574,7 @@
         "您的账户非常安全"
       ],
       "Hm, we couldn't find that one": [
-        "额，我们找不到那个"
+        "嗯，我们找不到该内容"
       ],
       "How does it all work?": [
         "这一切是如何运作的呢？"
@@ -14439,7 +14760,7 @@
         "组织设置"
       ],
       "Original size": [
-        "原始尺寸"
+        "原始大小"
       ],
       "Original size in bytes": [
         "原始字节大小"
@@ -14991,7 +15312,7 @@
         "您的导入已完成！"
       ],
       "Your import is in progress": [
-        "您的导入正在进行"
+        "导入正在进行"
       ],
       "Your import is starting": [
         "正在启动导入"
@@ -15064,6 +15385,36 @@
       ],
       "Copy ${ count } item": [
         "复制 ${ count } 个项目"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "从 ${ DRIVE_APP_NAME } 添加文件"
+      ],
+      "Move ${ count } item": [
+        "移动 ${ count } 个项目"
+      ],
+      "Nothing to import": [
+        "没有可导入的内容"
+      ],
+      "Stop uploading?": [
+        "要停止上传吗？"
+      ],
+      "This file has a missing or invalid signature": [
+        "此文件的签名缺失或无效"
+      ],
+      "This folder has a missing or invalid signature": [
+        "此文件夹的签名缺失或无效"
+      ],
+      "Video diagnostics": [
+        "视频诊断"
+      ],
+      "Your import is paused": [
+        "导入已暂停"
+      ],
+      "Your import is paused to save space": [
+        "导入已暂停以节省空间"
+      ],
+      "Your import was interrupted": [
+        "您的导入已中断"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15121,7 +15472,7 @@
         "加载图像"
       ],
       "Message and file name are stored with zero access encryption when included in the email": [
-        "消息和文件名包含在电子邮件中时，将以零访问加密存储"
+        "消息和文件名包含在邮件中时，将以零访问加密存储"
       ],
       "Not all information listed here was exposed for all users.": [
         "并非所有用户都能查看此处列出的全部信息。"
@@ -15696,6 +16047,9 @@
       ],
       "This user gets administrator rights the next time they sign in.": [
         "该用户下次登录时将获得管理员权限。"
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "以其他用户身份登录时，无法更改组织管理员角色。请登录自己的账户以更改该角色。"
       ]
     },
     "Role": {
@@ -16213,6 +16567,11 @@
       ],
       "Starting in January 2027, ${ BRAND_NAME } will require Safari ${ nextMinimum } or later. Update Safari or switch to a supported browser. ${ learnMore }": [
         "从 2027 年 1 月起，${ BRAND_NAME } 将要求使用 Safari ${ nextMinimum } 或更高版本。请更新 Safari 或改用受支持的浏览器。${ learnMore }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "关闭"
       ]
     }
   }

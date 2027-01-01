@@ -166,7 +166,7 @@
         "Bizimle sohbet et"
       ],
       "Check import progress": [
-        "İçe aktarma ilerlemesini kontrol et"
+        "İçe aktarma ilerlemesine bakın"
       ],
       "Choose a file or drag it here": [
         "Bir dosya seçin ya da sürükleyip buraya bırakın"
@@ -235,7 +235,7 @@
         "Kişi grubu"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Continue downloading": [
         "İndirmeyi sürdür"
@@ -250,10 +250,10 @@
         "Aktarımları sürdür"
       ],
       "Continue with Google": [
-        "Google ile devam et"
+        "Google ile ilerle"
       ],
       "Continue with Outlook": [
-        "Outlook ile devam et"
+        "Outlook ile ilerle"
       ],
       "Copy address": [
         "Adresi kopyala"
@@ -525,7 +525,7 @@
         "Uygulamaları edinin"
       ],
       "Get the writing assistant": [
-        "Yazma yardımcısını edin"
+        "Yazma yardımcısını edinin"
       ],
       "Get verification code": [
         "Doğrulama kodu al"
@@ -537,7 +537,7 @@
         "“${ albumName }” albümüne dön"
       ],
       "Go to ${ planOrAppName }": [
-        "${ planOrAppName } sayfasına git"
+        "${ planOrAppName } bölümüne git"
       ],
       "Go to label": [
         "Etikete git"
@@ -648,13 +648,13 @@
         "Gelişmiş hesap korumalarını yönetin"
       ],
       "Manage folders": [
-        "Klasörleri yönet"
+        "Klasör yönetimi"
       ],
       "Manage groups": [
         "Grupları yönetin"
       ],
       "Manage labels": [
-        "Etiketleri yönet"
+        "Etiket yönetimi"
       ],
       "Manage link": [
         "Bağlantıyı yönet"
@@ -870,7 +870,7 @@
         "Arama isteği gönder"
       ],
       "Request a feature": [
-        "Özellik talep et"
+        "Özellik isteyin"
       ],
       "Request new code": [
         "Yeni kod iste"
@@ -972,7 +972,7 @@
         "Fatura dönemini seçin ${ billingText }"
       ],
       "Select country": [
-        "Ülke seç"
+        "Ülke seçin"
       ],
       "Set as album cover": [
         "Albüm kapağı olarak ayarla"
@@ -993,7 +993,7 @@
         "İki adımlı doğrulamayı ayarlayın"
       ],
       "Set up a custom domain": [
-        "Özel bir etki alanı ayarlayın"
+        "Bir özel etki alanı ayarlayın"
       ],
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
@@ -1047,7 +1047,7 @@
         "Ön izlemeyi görüntüle"
       ],
       "Show side panel": [
-        "Yan paneli görüntüle"
+        "Yan panoyu görüntüle"
       ],
       "Sign out": [
         "Oturumu kapat"
@@ -1089,10 +1089,10 @@
         "Şimdi abone ol"
       ],
       "Switch or add account": [
-        "Hesap değiştir veya ekle"
+        "Hesap değiştir ya da ekle"
       ],
       "Take a tour": [
-        "Turu başlat"
+        "Tura katılın"
       ],
       "This album is empty": [
         "Bu albüm boş"
@@ -1134,7 +1134,7 @@
         "Verilerin kilidini aç"
       ],
       "Unmark for deletion": [
-        "Silme işaretini kaldır"
+        "Silinecek işaretini kaldır"
       ],
       "Untrust": [
         "Güvenme"
@@ -1149,7 +1149,7 @@
         "Yükselt"
       ],
       "Upgrade for 200GB": [
-        "200 GB'ye yükselt"
+        "200GB boyutuna artırın"
       ],
       "Upgrade now": [
         "Şimdi yükselt"
@@ -1307,7 +1307,7 @@
         "Liste yerleşimi"
       ],
       "Select rating ${ n } out of ${ to }": [
-        "Değerlendirme için ${ to } üzerinden ${ n } seçin"
+        "Değerlendirme için ${ n } - ${ to } seçin"
       ],
       "Send Feedback": [
         "Geri bildirim gönder"
@@ -1337,7 +1337,7 @@
         "Aktar"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "${ LUMO_SHORT_APP_NAME } panelini aç/kapat"
+        "${ LUMO_SHORT_APP_NAME } panosunu aç/kapat"
       ],
       "Keep going": [
         "İlerle"
@@ -1469,7 +1469,7 @@
         "Alt etki alanı oluştur"
       ],
       "Use a ${ BRAND_NAME } subdomain": [
-        "${ BRAND_NAME } alt etki alanı kullan"
+        "Bir ${ BRAND_NAME } alt etki alanı kullanılsın"
       ],
       "Exit full screen": [
         "Tam ekrandan çık"
@@ -1709,10 +1709,10 @@
     },
     "b2b_trials_2025_Info": {
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews every ${ renewCycle } months. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Deneme süresi ${ formattedDate1 } tarihinde sona erdiğinde, ücretli bir aboneliğe dönüşür ve her ${ renewCycle } ayda bir otomatik olarak yenilenir. ${ formattedDate2 } tarihinden önce iptal ederseniz ücret ödemezsiniz."
+        "Deneme süresi ${ formattedDate1 } tarihinde sona erdiğinde, aboneliğiniz ücretli bir tarifeye dönüşür ve her ${ renewCycle } ayda bir otomatik olarak yenilenir. ${ formattedDate2 } tarihinden önce iptal ederseniz ücret ödemezsiniz."
       ],
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews monthly. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Deneme süresi ${ formattedDate1 } tarihinde sona erdiğinde, ücretli bir aboneliğe dönüşür ve otomatik olarak her ay yenilenir. ${ formattedDate2 } tarihinden önce iptal ederseniz ücret ödemezsiniz."
+        "Deneme süresi ${ formattedDate1 } tarihinde sona erdiğinde, aboneliğiniz ücretli bir tarifeye dönüşür ve otomatik olarak her ay yenilenir. ${ formattedDate2 } tarihinden önce iptal ederseniz ücret ödemezsiniz."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_DEDICATED_IPS } özel sunucunuz olabilir."
@@ -1764,7 +1764,7 @@
         "30 gün içinde ücreti geri ödeme garantisi"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "30 günlük para iadesi garantisi: satın alımınızdan itibaren 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile iletişime geçin."
+        "30 gün içinde iade garantisi: Satın aldıktan sonraki 30 gün içinde iptal edip geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ]
     },
     "bf2023: Tooltip": {
@@ -1933,7 +1933,7 @@
         "Ayda bir faturalanır"
       ],
       "Lifetime": [
-        "Ömür boyu"
+        "Lifetime"
       ],
       "Lifetime access": [
         "Ömür boyu erişim"
@@ -2077,7 +2077,7 @@
         "Diğer özellikleri ayarla"
       ],
       "Take a tour": [
-        "Turu başlat"
+        "Tura çıkın"
       ],
       "Get 50% offer": [
         "%50 indirimden yararlanın"
@@ -2139,7 +2139,7 @@
         "${ planName } tarifesini dene"
       ],
       "Try ${ upsellPlanName } and retain access to all premium email and calendar features.": [
-        "${ upsellPlanName } tarifesini deneyin ve tüm ücretli e-posta ve takvim özelliklerine erişmeye devam edin."
+        "${ upsellPlanName } tarifesini deneyin ve tüm ücretli e-posta ve takvim özelliklerine erişmeyi sürdürün."
       ],
       "Ultra fast and private VPN": [
         "Çok hızlı ve gizli VPN"
@@ -2212,7 +2212,7 @@
         "Sınırlı sayıda günlük sohbet"
       ],
       "Limited favorites": [
-        "Sınırlı sık kullanılanlar"
+        "Sınırlı sayıda sık kullanılan"
       ],
       "Strict no-logs policy": [
         "Katı kayıt tutmama ilkesi"
@@ -2221,13 +2221,13 @@
         "Günlük sınırsız sayıda sohbet"
       ],
       "Unlimited favorites for quick access": [
-        "Hızlı erişim için sınırsız sık kullanılanlar"
+        "Hızlı erişim için sınırsız sayıda sık kullanılan"
       ],
       "Upload and query multiple large files": [
-        "Birden fazla büyük dosyayı yükleme ve sorgulama"
+        "Birden fazla büyük dosyayı yükleyip sorgulayın"
       ],
       "Upload and query small files": [
-        "Küçük dosyaları yükleme ve sorgulama"
+        "Küçük dosyaları yükleyin ve sorgulayın"
       ],
       "Web search access": [
         "İnternet araması erişimi"
@@ -3287,7 +3287,7 @@
     },
     "Default signing preference": {
       "Use global default (${ globalDefaultText })": [
-        "Genel varsayılanı kullan (${ globalDefaultText })"
+        "Genel varsayılan kullanılsın (${ globalDefaultText })"
       ]
     },
     "Delinquent modal title": {
@@ -3432,7 +3432,7 @@
         "${ BRAND_NAME } üzerinden Gmail iletilerini almayı ve göndermeyi sürdürmek için lütfen hesaplarınızı yeniden bağlayın."
       ],
       "We can't access ${ boldEmails } anymore.": [
-        "Artık ${ boldEmails } adresine erişemiyoruz."
+        "${ boldEmails } iletisine artık erişilemiyor."
       ],
       "Available storage: ${ storageText }": [
         "Kullanılabilecek depolama alanı: ${ storageText }"
@@ -3456,19 +3456,19 @@
         "Artık bu adresi kullanarak ${ BRAND_NAME } üzerinden e-posta gönderebilirsiniz."
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
-        "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğundan en son Gmail iletilerinizin yalnızca ${ newUserStorageText } kadarını içe aktaracağız."
+        "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğundan son Gmail iletilerinizin yalnızca ${ newUserStorageText } kadarını içe aktaracağız."
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
-        "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca en son Gmail e-postalarınız içe aktarılacak."
+        "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca son Gmail e-postalarınız içe aktarılacak."
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Ekibinizin ${ BRAND_NAME } hizmetlerine sorunsuz bir şekilde uyum sağlaması için verilerinizi Google, Outlook ve diğer kaynaklardan içe aktarın."
       ],
       "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
-        "Sahip olduğunuz bir etki alanını bağlayın veya kuruluşunuzu hemen etkinleştirmek için ${ BRAND_NAME } alt etki alanı edinin."
+        "Sahibi olduğunuz bir etki alanını bağlayın veya kuruluşunuzu hemen etkinleştirmek için ${ BRAND_NAME } alt etki alanı edinin."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "Ekibinizin e-posta adresleri bu etki alanını kullanacak: siz@etkialaniniz.com."
+        "Ekibinizin e-posta adresleri bu etki alanını kullanacak. Örneğin: siz@etkialaniniz.com."
       ]
     },
     "description": {
@@ -3598,7 +3598,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "4 kat daha fazla depolama alanı edin"
+        "4 kat daha fazla depolama alanı edinin"
       ],
       "Share your plan": [
         "Tarifenizi paylaş"
@@ -3769,7 +3769,7 @@
         "Kimlik doğrulaması iptal edildi."
       ],
       "Authentication error.": [
-        "Kimlik doğrulama hatası."
+        "Kimlik doğrulama sorunu."
       ],
       "Calendar limit reached": [
         "Takvim sayısı sınırına ulaşıldı"
@@ -4052,8 +4052,8 @@
         "Kişilerden bazılarının e-posta adresi yok: ${ noEmailsContactNamesList } "
       ],
       "One of the groups has no contacts: ${ noContactGroupList }": [
-        "Gruplardan birinde kişi yok: ${ noContactGroupList }",
-        "Gruplardan bazılarında kişi yok: ${ noContactGroupList } "
+        "Grupların birinde herhangi bir kişi yok: ${ noContactGroupList }",
+        "Grupların bazılarında herhangi bir kişi yok: ${ noContactGroupList } "
       ],
       "Organization key is not decrypted": [
         "Kuruluş anahtarının şifresi çözülmedi"
@@ -4086,13 +4086,13 @@
         "Lütfen fatura bilgilerini tamamlayın"
       ],
       "Please enter a valid postal code": [
-        "Lütfen geçerli bir posta kodu yazın."
+        "Lütfen geçerli bir posta kodu yazın"
       ],
       "Please enter a valid ZIP code": [
         "Lütfen geçerli bir ZIP kodu yazın."
       ],
       "Please enter postal code": [
-        "Lütfen posta kodunu yazın."
+        "Lütfen posta kodunu yazın"
       ],
       "Please enter ZIP code": [
         "Lütfen posta kodunu yazın"
@@ -4286,13 +4286,13 @@
         "Fotoğraf kapak olarak ayarlanamadı"
       ],
       "Unexpected error, we can't import the contacts": [
-        "Beklenmeyen bir hata oluştu. Kişiler içe aktarılamadı"
+        "Beklenmeyen bir sorun çıktı. Kişiler içe aktarılamadı"
       ],
       "Unknown conflict strategy: ${ strategy }": [
         "Çakışma yöntemi bilinmiyor: ${ strategy }"
       ],
       "Unknown error": [
-        "Bilinmeyen hata"
+        "Bilinmeyen sorun"
       ],
       "Unknown location": [
         "Konum bilinmiyor"
@@ -4316,7 +4316,7 @@
         "Kullanıcı adı bir harf ya da rakam ile bitmeli"
       ],
       "Validation error": [
-        "Doğrulama hatası"
+        "Doğrulama sorunu"
       ],
       "We cannot retrieve this item": [
         "Bu öge alınamadı"
@@ -4405,7 +4405,7 @@
         "Adres eklenemedi."
       ],
       "Something went wrong while fetching available domains": [
-        "Kullanılabilecek etki alanları alınırken bir sorun oluştu"
+        "Kullanılabilecek etki alanları alınırken bir sorun çıktı"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Abonelik verileri yüklenemedi. Lütfen bir süre sonra yeniden deneyin."
@@ -4462,7 +4462,7 @@
         "Kök klasör paylaşılamaz"
       ],
       "Cannot verify the author of this file": [
-        "Bu dosyanın sahibi doğrulanamadı"
+        "Bu dosyanın yazarı doğrulanamadı"
       ],
       "Copy operation aborted": [
         "Kopyalama işlemi iptal edildi"
@@ -4715,7 +4715,7 @@
         "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Could not grant access to the organization key": [
-        "Kuruluş anahtarına erişim izni verilemedi."
+        "Kuruluş anahtarına erişme izni verilemedi"
       ],
       "A contact with this email address already exists": [
         "Bu e-posta adresiyle bir kişi kaydı zaten var."
@@ -4801,7 +4801,7 @@
         "Lütfen zaten ${ MAIL_APP_NAME } uygulamasına yönlendiren bir Gmail adresiyle oturum açın"
       ],
       "Please sign in with the same Gmail address you originally connected": [
-        "Lütfen başlangıçta bağlandığınızla aynı Gmail adresiyle oturum açın."
+        "Lütfen başlangıçta bağlandığınız Gmail adresiyle oturum açın"
       ]
     },
     "Error importing calendar": {
@@ -4818,7 +4818,7 @@
         "Dosyanız yüklenirken bir hata oluştu. Hiçbir dosya seçilmedi."
       ],
       "An unexpected error occurred. Import must be restarted.": [
-        "Beklenmedik bir hata oluştu. İçe aktarma yeniden başlatılmalı."
+        "Beklenmeyen bir sorun çıktı. İçe aktarma yeniden başlatılmalı."
       ],
       "Your file ${ formattedFilename } contains more than ${ MAX_IMPORT_EVENTS } event.": [
         "${ formattedFilename } dosyanızda ${ MAX_IMPORT_EVENTS } taneden fazla etkinlik var.",
@@ -4959,7 +4959,7 @@
         "Lütfen sayfayı yenileyin ya da bir süre sonra yeniden deneyin."
       ],
       "Something went wrong": [
-        "Bir sorun oluştu."
+        "Bir sorun çıktı"
       ],
       "To use ${ MAIL_APP_NAME } or ${ CALENDAR_APP_NAME }, switch to the web version.": [
         "${ MAIL_APP_NAME } ya da ${ CALENDAR_APP_NAME } kullanmak için web sürümüne geçin."
@@ -4986,7 +4986,7 @@
     },
     "Event invistation error": {
       "Unexpected error": [
-        "Beklenmeyen hata"
+        "Beklenmeyen bir sorun çıktı"
       ]
     },
     "Event invitation error": {
@@ -5496,7 +5496,7 @@
         "${ CALENDAR_APP_NAME } şu anda belirli etkinlik türlerini, ayrıntıları ve biçimleri desteklemiyor."
       ],
       "vCard versions < 3.0": [
-        "vCard 3.0 öncesi sürümler"
+        "vCard 3.0 sürümü öncesi"
       ]
     },
     "Import calendar; import invitation": {
@@ -5993,7 +5993,7 @@
         "Hesap güncellendi"
       ],
       "Ad targeting": [
-        "Reklam hedefleme"
+        "Hedeflenmiş reklam"
       ],
       "Address copied to clipboard": [
         "Adres panoya kopyalandı"
@@ -6253,7 +6253,7 @@
         "${ value } üye için güvenli bir bulut oluşturun"
       ],
       "Create in": [
-        "Oluşturulacak yer"
+        "Şurada oluştur"
       ],
       "Create links and share your files with others.": [
         "Bağlantı oluşturun ve dosyalarınızı başkalarıyla paylaşın."
@@ -6398,7 +6398,7 @@
         "Uçtan uca şifrelenmiş"
       ],
       "Ensure fully private and encrypted communication. Claim your free ${ BRAND_NAME } email address now.": [
-        "Tümüyle gizli ve şifrelenmiş iletişim sağlayın. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
+        "Tümüyle gizli ve şifrelenmiş iletişim kurun. Ücretsiz ${ BRAND_NAME } e-posta adresinizi şimdi alın."
       ],
       "Enter password": [
         "Parolayı yazın"
@@ -7065,7 +7065,7 @@
         "İçine kopyalanacak bir klasör seçin"
       ],
       "Select a folder to move to.": [
-        "Taşınacak bir klasör seçin."
+        "Ögelerin taşınacağı klasörü seçin."
       ],
       "Select all items for": [
         "Şunun için tüm ögeleri seç"
@@ -7711,7 +7711,7 @@
         "${ trialEndsOnFormatted } tarihinden önce iptal ederseniz ücret ödemezsiniz."
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
-        "Arkadaşınızın yıllık bir tarifeye abone olmasından 1 ay sonra, aylık bir tarifeye abone olmasından 2 ay sonra kredi ödülünü alacaksınız."
+        "Arkadaşınızın yıllık bir tarifeye abone olmasından 1 ay sonra veya aylık bir tarifeye abone olmasından 2 ay sonra kredi ödülünü alacaksınız."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Ardından her ${ renewCycle } ayda bir ${ renewAmountStr } ödeyeceksiniz. İstediğiniz zaman iptal edebilirsiniz.",
@@ -7972,7 +7972,7 @@
         "Arama için dosyalar dizine eklenirken tarayıcınızın depolama alanı doldu. Depolama alanını boşaltın ardından dizini yeniden oluşturun."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
-        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz bir gün sızdırılırsa sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz sızdırılırsa sınırsız **hide-my-email takma adı** ve **karanlık ağ uyarıları**."
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } ekle"
@@ -8003,7 +8003,7 @@
         "Bu kişiden gelen yeni iletileri doğrulamak için \"${ activeSignerText }\" anahtarına güvenin."
       ],
       "Included": [
-        "Dahil"
+        "Katıldı"
       ],
       "Upgrade anytime to bring over the rest": [
         "Geri kalanını getirmek için istediğiniz zaman tarifenizi yükseltebilirsiniz"
@@ -8126,7 +8126,7 @@
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
       "To enable search, we need to index your files locally. You can still use ${ DRIVE_APP_NAME } normally, and we'll let you know when indexing is done. If you leave this page, indexing will pause and resume when you come back.": [
-        "Arama özelliği sağlayabilmek için dosyalarınızın yerel olarak dizine eklenmesi gerekir. Bu işlem yapılırken ${ DRIVE_APP_NAME } uygulamasını normal olarak kullanmayı sürdürebilirsiniz. Dizine ekleme işlemi tamamlandığında sizi bilgilendireceğiz. Bu sayfadan ayrılırsanız dizine ekleme işlemi duraklatılır ve geri döndüğünüzde yeniden başlatılır."
+        "Aramayı açmak için dosyalarınızın yerel olarak dizine eklenmesi gerekir. Bu işlem yapılırken ${ DRIVE_APP_NAME } uygulamasını normal olarak kullanmayı sürdürebilirsiniz. Dizine ekleme işlemi tamamlandığında sizi bilgilendireceğiz. Bu sayfadan ayrılırsanız dizine ekleme işlemi duraklatılır ve geri döndüğünüzde kaldığı yerden devam eder."
       ],
       "Thinking about this": [
         "Bunun hakkında düşünülüyor"
@@ -8225,7 +8225,7 @@
         "${ IDEAL_WERO_BRAND_NAME } markası"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Bu işlemi tamamlamak için sizi yeni bir tarayıcı sekmesinde ${ IDEAL_WERO_BRAND_NAME } sayfasına yönlendireceğiz. Açılan pencere engelleyici kullanıyorsanız devam etmek için lütfen bunları kapatın."
+        "Bu işlemi tamamlamanız için yeni bir tarayıcı sekmesi açarak sizi ${ IDEAL_WERO_BRAND_NAME } sitesine yönlendireceğiz. İşlemi tamamlamak için, varsa açılır pencere engelleyicilerinizi kapatın."
       ],
       "Can't read this file": [
         "Bu dosya okunamadı"
@@ -8477,10 +8477,10 @@
         "${ BRAND_NAME } hesabınız ile ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ BRAND_NAME } hesabınıza yeni bir oturum açma işlemi için onayınız gerekiyor."
+        "${ BRAND_NAME } hesabınız ile yeni bir oturum açma işlemi için onayınız gerekiyor."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
-        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. İlerlemek için bunu yaptığınızı onaylayın."
+        "${ BRAND_NAME } hesabınızda parolanız ile bir oturum açma denemesi yapıldı. İlerlemek için bunu yaptığınızı onaylayın."
       ],
       "Importing your data from ${ fromEmail }.": [
         "Verileriniz ${ fromEmail } adresinden içe aktarılıyor."
@@ -8498,7 +8498,7 @@
         "Oturum açma onaylandı"
       ],
       "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
-        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve başka kimsenin erişimi olmadığından emin olmak için ${ reviewSessions }."
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve başka kimsenin erişemediğinden emin olmak için ${ reviewSessions }."
       ],
       "Something went wrong and your import stopped. You can try to resume it.": [
         "Bir sorun çıktı ve içe aktarma durdu. İçe aktarmayı sürdürmeyi deneyebilirsiniz."
@@ -8696,10 +8696,10 @@
         "Birincil"
       ],
       "Revoked": [
-        "Geri çekilmiş"
+        "Geçersiz kılınmış"
       ],
       "Trusted": [
-        "Güvenilir"
+        "Güvenilen"
       ],
       "WKD": [
         "WKD"
@@ -8708,7 +8708,7 @@
         "Etkin imzalayan"
       ],
       "Fallback": [
-        "Yedek"
+        "Varsayılan"
       ]
     },
     "Label": {
@@ -8851,7 +8851,7 @@
         "Çocuk cinsel istismarı içeren materyal"
       ],
       "City": [
-        "Şehir"
+        "İl"
       ],
       "Code is 6 digits without spaces": [
         "Kod boşluk içermeyen 6 rakamdan oluşur"
@@ -9038,7 +9038,7 @@
         "İçe aktarma aralığı"
       ],
       "Import to email address": [
-        "E-posta adresine içe aktar"
+        "E-posta adresi içine aktar"
       ],
       "Import to:": [
         "İçe aktarılacak takvim:"
@@ -9281,7 +9281,7 @@
         "Abonelik seçenekleri"
       ],
       "Sync with system": [
-        "Sistemle eşitle"
+        "Sistem ayarı kullanılsın"
       ],
       "System information": [
         "Sistem bilgileri"
@@ -9371,7 +9371,7 @@
         "Parolanız (yönetici)"
       ],
       "Your password (trusted contact)": [
-        "Parolanız (güvenilir kişi)"
+        "Parolanız (güvenilen kişi)"
       ],
       "ZIP code": [
         "Posta kodu"
@@ -9957,7 +9957,7 @@
     },
     "meet_2025: Feature": {
       "${ MEET_APP_NAME }: Confidential video conferencing for the conversations that matter": [
-        "${ MEET_APP_NAME }: Önemli görüşmeler için gizli görüntülü konferans"
+        "${ MEET_APP_NAME }: Önemli görüşmeler için gizli görüntülü görüşme"
       ],
       "${ n } active meeting at a time": [
         "Aynı anda ${ n } etkin görüşme",
@@ -10505,7 +10505,7 @@
         "Özel alanlar"
       ],
       "Custom workspace branding": [
-        "Özel Workspace markalama"
+        "Özel çalışma alanı markası"
       ],
       "Data breach monitoring": [
         "Veri sızıntılarını izleme"
@@ -10713,7 +10713,7 @@
         "Sınırsız sayıda etiket"
       ],
       "Unlimited logins, notes and credit cards": [
-        "Sınırsız sayıda giriş bilgisi, not ve kredi kartı"
+        "Sınırsız sayıda oturum açma, kredi kartı ve not kaydı"
       ],
       "Unlimited messages per day": [
         "Her gün sınırsız sayıda ileti"
@@ -10772,7 +10772,7 @@
         "Verileri tutma ilkeleri"
       ],
       "Private AI Chat (${ LUMO_APP_NAME })": [
-        "Gizli yapay zeka sohbeti (${ LUMO_APP_NAME })"
+        "Gizliliği koruyan yapay zeka sohbeti (${ LUMO_APP_NAME })"
       ],
       "VPN with ad-blocker and malware protection": [
         "Reklam engelleyici ve kötü amaçlı yazılım koruması ile VPN"
@@ -11694,7 +11694,7 @@
         "Bunu bir daha gösterme"
       ],
       "Don’t show this offer again": [
-        "Bu teklifi bir daha görüntüleme"
+        "Bu teklif bir daha görüntülenmesin"
       ],
       "Get ${ BRAND_NAME } Duo": [
         "${ BRAND_NAME } Duo edin"
@@ -11703,7 +11703,7 @@
         "${ BRAND_NAME } Unlimited tarifesini alın"
       ],
       "Get the deal": [
-        "Tekliften yararlan"
+        "Fırsatı değerlendirin"
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
         "${ plan } aboneliğinin ilk ayında %80 indirim kazanmak için son fırsat."
@@ -11727,7 +11727,7 @@
         "Yıllık ödeyin, en iyi teklifimizi değerlendirin"
       ],
       "Save": [
-        "Tasarruf edin"
+        "İndirim"
       ],
       "Save big when you pay annually": [
         "Yıllık ödeme yaparak büyük indirim kazanın"
@@ -11779,7 +11779,7 @@
         "Özel e-posta etki alanı"
       ],
       "Edit docs online": [
-        "Belgeleri çevrim içi düzenleme"
+        "Belgeleri çevrim içi düzenleyin"
       ],
       "Email addresses": [
         "E-posta adresleri"
@@ -11797,7 +11797,7 @@
         "Depolama alanı"
       ],
       "Ultrafast VPN servers in 110+ countries": [
-        "110'dan fazla ülkede ultra hızlı VPN sunucuları"
+        "110 üzerinde ülkede Ultra hızlı VPN sunucuları"
       ],
       "Unlimited aliases to protect your identity": [
         "Kimliğinizi korumak için sınırsız sayıda takma ad"
@@ -11988,7 +11988,7 @@
         "destek ekibimizle görüşün"
       ],
       "Continue": [
-        "Devam"
+        "İlerle"
       ],
       "Enjoy free business security features until ${ trialEndsOnFormatted }.": [
         "${ trialEndsOnFormatted } tarihine kadar kurumsal güvenlik özelliklerinden ücretsiz olarak yararlanın."
@@ -12045,10 +12045,10 @@
         "30 gün içinde iptal edebilir ve kalan gün sayısına göre geri ödeme alabilirsiniz."
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Denemeden sonra fikrinizi değiştirdiniz mi?** İlk ödemenizden itibaren 30 gün içinde iptal edin ve kullanılmayan sürenin ücretini iade ederiz."
+        "**Denemeden sonra fikrinizi değiştirdiniz mi?** İlk ödemenizden sonraki 30 gün içinde iptal ederseniz kullanılmayan sürenin ücretini geri öderiz."
       ],
       "Your ${ planTitle } trial ends on ${ boldEndDate }.": [
-        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sonra erecek."
+        "${ planTitle } deneme süreniz ${ boldEndDate } tarihinde sona erecek."
       ]
     },
     "Option": {
@@ -12240,7 +12240,7 @@
     },
     "Payment.Sepa.Action": {
       "Use company name": [
-        "Kuruluş adını kullan"
+        "Kuruluş adı kullanılsın"
       ],
       "Use personal name": [
         "Kişi adını kullan"
@@ -12529,7 +12529,7 @@
         "${ IDEAL_BRAND_NAME } hazırlanamadı. Lütfen bir süre sonra yeniden deneyin."
       ],
       "Please enter the account holder name": [
-        "Lütfen hesap sahibinin adını yazın."
+        "Lütfen hesap sahibinin adını yazın"
       ],
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
         "${ IDEAL_WERO_BRAND_NAME } hazırlanamadı. Lütfen bir süre sonra yeniden deneyin."
@@ -12537,7 +12537,7 @@
     },
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
-        "Bir sorun oluştu. Google Pay doğrulaması tamamlanamadı."
+        "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
       ],
       "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
         "Bir sorun çıktı. ${ IDEAL_WERO_BRAND_NAME } doğrulaması tamamlanamadı."
@@ -12612,7 +12612,7 @@
         "Bu ödemeyi onaylayarak, hesabınızdan buna uygun şekilde tahsilat yapılması için bankanıza talimat verme yetkisini ${ BRAND_NAME } ve ödeme hizmeti sağlayıcımız Stripe'a verirsiniz. Bankanızla yaptığınız anlaşmanın koşulları uyarınca, hesabınızdan çekim tarihinden itibaren 8 hafta içinde iade alabilirsiniz."
       ],
       "Street address, postal code, and city": [
-        "Sokak adresi, posta kodu ve şehir"
+        "Sokak adresi, posta kodu ve il"
       ]
     },
     "Payments.VAT number name": {
@@ -12718,7 +12718,7 @@
         "E-posta adresinizi yazın"
       ],
       "Filter groups": [
-        "Grupları filtrele"
+        "Grupları süz"
       ],
       "First name": [
         "Ad"
@@ -12775,7 +12775,7 @@
         "Üst klasörü ara"
       ],
       "Select": [
-        "Seç"
+        "Seçin"
       ],
       "Select a reason": [
         "Bir neden seçin"
@@ -13592,7 +13592,7 @@
         "Tüm dosyalarınızı ve fotoğraflarınızı güvenle depolamak için 500 GB edinin"
       ],
       "Get access to ultrafast VPN servers in 110+ countries": [
-        "110'dan fazla ülkede ultra hızlı VPN sunucularına erişim sağlayın"
+        "110 üzerinde ülkede bulunan ultra hızlı VPN sunucularına erişin"
       ],
       "Get one plan that includes it all, get ${ BRAND_NAME } Unlimited": [
         "Her şeyin olduğu tek bir tarife alın. ${ BRAND_NAME } Unlimited edinin"
@@ -13658,7 +13658,7 @@
         "Kuruluşunuzda oturum açın"
       ],
       "You'll be redirected to your third-party SSO provider.": [
-        "Üçüncü taraf SSO sağlayıcınıza yönlendirileceksiniz."
+        "Üçüncü taraf tek oturum açma hizmeti sağlayıcınıza yönlendirileceksiniz."
       ]
     },
     "State": {
@@ -13685,7 +13685,7 @@
         "Depolama alanını yükselt"
       ],
       "Your current storage:": [
-        "Mevcut depolama alanınız:"
+        "Geçerli depolama alanınız:"
       ]
     },
     "storage_split: action": {
@@ -13853,7 +13853,7 @@
     },
     "Subscription length": {
       "Lifetime": [
-        "Ömür boyu"
+        "Lifetime"
       ]
     },
     "Subscription price": {
@@ -13965,7 +13965,7 @@
         "Kendi etki alanınızı kullanan profesyonel e-posta adresleriyle güven ve marka bilinirliği sağlayın."
       ],
       "Catch-all email address": [
-        "Tümünü yakalayan e-posta adresi"
+        "Tümünü toplama e-posta adresi"
       ],
       "Comprehensive privacy and security": [
         "Kapsamlı gizlilik ve güvenlik"
@@ -14157,7 +14157,7 @@
         "Kısa @pm.me e-posta adresi"
       ],
       "Support our mission": [
-        "Amacımızı destekle"
+        "Amacımızı destekleyin"
       ],
       "Upgrade": [
         "Yükselt"
@@ -14223,7 +14223,7 @@
         "Live Photo çekimleriniz burada görünecek"
       ],
       "Your panorama photos will appear here": [
-        "Manzara fotoğraflarınız burada görünecek"
+        "Panorama fotoğraflarınız burada görünecek"
       ],
       "Your photo bursts will appear here": [
         "Seri fotoğraf çekimleriniz burada görünecek"
@@ -14379,7 +14379,7 @@
         "Tüm aygıtlarınızda güvenli oturum açma bilgileri oluşturun. Sınırsız takma ad, 20 kasa, bütünleşik iki adımlı doğrulama, kredi kartı otomatik doldurma ve daha fazlasını içerir."
       ],
       "Includes 2950+ servers in 65+ countries, connect up to 10 devices, access worldwide streaming services, malware and ad-blocker, and more.": [
-        "65'ten fazla ülkede 2.950'den fazla sunucu, 10 aygıta kadar bağlantı, dünya çapında yayın akışı hizmetlerine erişim, kötü amaçlı yazılım, reklam engelleyici ve daha fazlasını içerir."
+        "65 üzerinde ülkede 2.950 üzerinde sunucu, 10 aygıta kadar bağlantı, dünya çapında yayın akışı hizmetlerine erişim, kötü amaçlı yazılım ve reklam engelleyici ile diğer özellikleri içerir."
       ],
       "Includes support for 1 custom email domain, 10 email addresses, 10 hide-my-email aliases, calendar sharing, and more.": [
         "1 özel e-posta etki alanı, 10 e-posta adresi, 10 hide-my-email takma adı, takvim paylaşma ve diğer özellikler."
@@ -14483,7 +14483,7 @@
         "Live Photo çekimleri"
       ],
       "Panoramas": [
-        "Manzaralar"
+        "Panoramalar"
       ],
       "Portraits": [
         "Portreler"
@@ -15105,7 +15105,7 @@
         "Herhangi bir Live Photo yok"
       ],
       "No panorama": [
-        "Herhangi bir manzara yok"
+        "Panorama yok"
       ],
       "No photos": [
         "Herhangi bir fotoğraf yok"
@@ -15250,7 +15250,7 @@
         "Aygıtı yeniden adlandır"
       ],
       "Report a problem": [
-        "Sorun bildir"
+        "Sorun bildireceğim"
       ],
       "Request new code": [
         "Yeni kod iste"
@@ -15877,7 +15877,7 @@
         "E-postaya eklendiğinde, ileti ve dosya adı sıfır erişim şifrelemesi ile kaydedilir"
       ],
       "Not all information listed here was exposed for all users.": [
-        "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmemiştir."
+        "Burada listelenen bilgilerin tümü tüm kullanıcılar için açığa çıkmadı."
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Bir kullanıcı için imzalama veya şifreleme sırasında kullanılacak PGP şemasını seçin. PGP/Inline için iletilerin düz metin biçiminde olması gerektiğini unutmayın."
@@ -15886,7 +15886,7 @@
         "Uçtan uca şifreleme ile paylaşıldı"
       ],
       "Show side panel": [
-        "Yan paneli görüntüle"
+        "Yan panoyu görüntüle"
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Sistem alt klasörleri ${ MAIL_APP_NAME } üzerinde ayrı klasörler olarak görünecek"
@@ -16108,7 +16108,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Cüzdan sorunu"
+        "Wallet sorunu"
       ]
     },
     "Warning": {

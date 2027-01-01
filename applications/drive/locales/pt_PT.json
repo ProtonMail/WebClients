@@ -1607,7 +1607,7 @@
         "Provedor de Serviço Gerido"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "As organizações com o complemento «Provedor de Serviço Gerido» podem criar e gerir organizações subsidiárias."
+        "As organizações com a extensão \"Provedor de Serviços Geridos\" podem criar e gerir as organizações subsidiárias."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
         "Licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
@@ -4515,6 +4515,9 @@
       ],
       "You do not have access to this shared item": [
         "Não pode aceder a este item partilhado."
+      ],
+      "This ABN is not registered for GST. Leave this field empty to continue.": [
+        "Este ABN não está registado para GST. Deixe o campo em branco para continuar."
       ]
     },
     "Error importing calendar": {
@@ -11844,7 +11847,7 @@
         "O seu cartão foi recusado. Tente com outro cartão ou contacte o seu banco para autorizar esta compra."
       ],
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
-        "Não foi possível inicializar ${ IDEAL_WERO_BRAND_NAME }. Tente novamente mais tarde."
+        "Não foi possível inicializar ${ IDEAL_WERO_BRAND_NAME }. Por favor, tente novamente mais tarde."
       ],
       "Please enter the account holder name": [
         "Introduza o nome do titular da conta."
@@ -14908,7 +14911,7 @@
         "Já possui um domínio?"
       ],
       "Set up your email domain": [
-        "Configure o domínio de e-mail"
+        "Configure o seu domínio de correio eletrónico"
       ],
       "Your subdomain is ready": [
         "O seu subdomínio está pronto"
@@ -15064,7 +15067,7 @@
         "Adicione um método de recuperação de dados para desbloquear os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Adicione um e-mail de recuperação ou um número de telefone para poder repor a sua palavra-passe caso se esqueça dela."
+        "Adicione um ''e-mail'' de recuperação ou um número de telefone para poder redefinir a sua palavra-passe caso se esqueça dela."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
         "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
@@ -16032,7 +16035,7 @@
         "2 contas de utilizador"
       ],
       "All premium features from your current plan": [
-        "Todas as funcionalidades premium do seu plano atual"
+        "Todas as funcionalidades Premium do seu plano atual"
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Os descontos baseiam-se no preço mensal padrão. A sua subscrição será renovada à taxa anual padrão quando o ciclo de faturação terminar."
@@ -16189,7 +16192,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Ao confirmar, autoriza a ${ BRAND_NAME } e a Stripe, o nosso prestador de serviços de pagamento, a cobrar os futuros pagamentos da sua subscrição a partir desta conta bancária por débito direto SEPA, e autoriza o seu banco a debitar esses pagamentos. O seu primeiro pagamento é efetuado agora através de ${ IDEAL_WERO_BRAND_NAME }. O seu plano renova-se automaticamente até que o cancele; notificamo-lo antes de cada cobrança. Nas cobranças por débito direto, pode pedir um reembolso ao seu banco no prazo de 8 semanas a contar da data do débito, nos termos do acordo celebrado com o seu banco. Isto não se aplica ao pagamento através de ${ IDEAL_WERO_BRAND_NAME } que está a efetuar agora."
+        "Ao confirmar, autoriza a ${ BRAND_NAME } e a Stripe, o nosso prestador de serviços de pagamento, a cobrar os futuros pagamentos da sua subscrição a partir desta conta bancária por 'Débito Direto' SEPA, e autoriza o seu banco a debitar esses pagamentos. O seu primeiro pagamento é efetuado agora através de ${ IDEAL_WERO_BRAND_NAME }. O seu plano renova-se automaticamente até que o cancele; nós iremos notificá-lo(a) antes de cada cobrança. Nas cobranças por débito direto, pode solicitar um reembolso ao seu banco no prazo de 8 semanas a contar da data do débito, nos termos do acordo celebrado com o seu banco. Isto não se aplica ao pagamento através de ${ IDEAL_WERO_BRAND_NAME } que está a efetuar agora."
       ]
     },
     "lumo_2026: feature": {
