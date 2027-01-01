@@ -661,6 +661,57 @@
       ],
       "Yes, it was me": [
         "是我本人"
+      ],
+      "Add ${ count } file": [
+        "添加 ${ count } 个文件"
+      ],
+      "Clear all": [
+        "全部清除"
+      ],
+      "Comments": [
+        "评论"
+      ],
+      "Dismiss notification": [
+        "忽略通知"
+      ],
+      "Export this version (as odt)": [
+        "导出此版本（为 odt）"
+      ],
+      "Forward": [
+        "前进"
+      ],
+      "Go to ${ DOCS_SHORT_APP_NAME } home": [
+        "前往 ${ DOCS_SHORT_APP_NAME } 主页"
+      ],
+      "Go to today": [
+        "转到今天"
+      ],
+      "Hide selected files": [
+        "隐藏所选文件"
+      ],
+      "Keep uploading": [
+        "继续上传"
+      ],
+      "Move here": [
+        "移至此处"
+      ],
+      "OpenDocument Text (.odt)": [
+        "OpenDocument 文本 (.odt)"
+      ],
+      "Sort by ${ sortLabel }": [
+        "按 ${ sortLabel } 排序"
+      ],
+      "Stop uploading": [
+        "停止上传"
+      ],
+      "Take out of trash": [
+        "移出回收站"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "展开或折叠 ${ itemName } 的子文件夹"
+      ],
+      "Trashing...": [
+        "正在移至回收站…"
       ]
     },
     "Addon": {
@@ -945,6 +996,9 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ],
+      "Sheets problem": [
+        "Sheets 问题"
       ]
     },
     "Button": {
@@ -2187,6 +2241,12 @@
       ],
       "Only": [
         "仅"
+      ],
+      "2 user accounts": [
+        "2 个用户账户"
+      ],
+      "All premium features from your current plan": [
+        "当前套餐的所有高级版功能"
       ]
     },
     "Duo offer: Link": {
@@ -2200,6 +2260,9 @@
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
         "使用 ${ BRAND_NAME } Duo 获得 4 倍存储空间"
+      ],
+      "Share your plan benefits with ${ BRAND_NAME } Duo": [
+        "与 ${ BRAND_NAME } Duo 共享套餐权益"
       ]
     },
     "emergency_access": {
@@ -2699,6 +2762,138 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 无法解密的名称"
+      ],
+      "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
+        "${ DRIVE_APP_NAME } 已更新。请刷新页面。"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } 为空，未上传"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } 已上传，但无法添加到列表中"
+      ],
+      "An error occurred while attempting to trash the document. Please try again.": [
+        "将文档移至回收站时出错。请重试。"
+      ],
+      "Couldn't load this folder.": [
+        "无法加载此文件夹。"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "无法从设备读取此文件。该文件可能已被移动或删除，或者浏览器无法再访问它。请重新拖放该文件，或使用“上传”按钮上传。"
+      ],
+      "External invitations are temporarily disabled.": [
+        "外部邀请已暂时停用。"
+      ],
+      "Failed to add the files. Try again.": [
+        "无法添加文件。请重试。"
+      ],
+      "Failed to get invitee keys": [
+        "无法获取受邀者密钥"
+      ],
+      "Failed to load files": [
+        "无法加载文件"
+      ],
+      "Failed to load the membership": [
+        "无法加载成员身份"
+      ],
+      "Failed to load the membership data": [
+        "无法加载成员身份数据"
+      ],
+      "Failed to upload ${ name }": [
+        "无法上传 ${ name }"
+      ],
+      "Failed to upload files": [
+        "上传文件失败"
+      ],
+      "Failed to verify membership": [
+        "无法验证成员身份"
+      ],
+      "Some invitations could not be loaded": [
+        "部分邀请无法加载"
+      ],
+      "Some of the document could not be read, so your changes can't be saved.": [
+        "文档的部分内容无法读取，因此无法保存您的更改。"
+      ],
+      "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
+        "您最近的某些更改无法保存，因此编辑已禁用。请复制所需内容，然后重新加载。"
+      ],
+      "The comment thread wasn't deleted.": [
+        "评论话题未能删除。"
+      ],
+      "The comment thread wasn't reopened.": [
+        "评论话题未重新打开。"
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "评论话题未重新打开：该话题已被删除。"
+      ],
+      "The comment thread wasn't resolved.": [
+        "评论话题未能解决。"
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "评论话题未解决：该话题已被删除。"
+      ],
+      "The comment wasn't deleted.": [
+        "评论未能删除。"
+      ],
+      "The email addresses do not match": [
+        "邮箱地址不一致"
+      ],
+      "The suggestion wasn't accepted.": [
+        "该建议未被接受。"
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "建议未被接受：其话题已被删除。"
+      ],
+      "The suggestion wasn't rejected.": [
+        "建议未能拒绝。"
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "建议未被拒绝：其话题已被删除。"
+      ],
+      "The suggestion wasn't restored.": [
+        "建议未能恢复。"
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "建议未恢复：其话题已被删除。"
+      ],
+      "There was an error processing updates to the document. Please reload the page and try again.": [
+        "处理文档更新时出错。请重新加载页面并重试。"
+      ],
+      "This document is too large to copy. Download it to keep a copy of your work.": [
+        "此文档过大，无法复制。请下载以保留工作副本。"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "此文档遇到问题，您的最新更改可能未保存。请刷新页面以继续编辑。"
+      ],
+      "This version could not be loaded. Close the history and try again.": [
+        "无法加载此版本。请关闭历史记录，然后重试。"
+      ],
+      "We are having trouble saving recent edits. Please refresh the page.": [
+        "无法保存最近的编辑。请刷新页面。"
+      ],
+      "We couldn't check whether you can take it out of trash.": [
+        "无法检查能否将其移出回收站。"
+      ],
+      "Your comment wasn't saved.": [
+        "您的评论未保存。"
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "您对评论的编辑未保存。"
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "您的编辑未保存：评论或其话题已被删除。"
+      ],
+      "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
+        "上次更改过大，无法保存，因此编辑已禁用。请复制所需内容，然后重新加载。"
+      ],
+      "Your reply wasn't saved.": [
+        "您的回复未保存。"
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "您的回复未保存：评论话题已被删除。"
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "您的建议未保存，因此没有人可以接受或拒绝。"
       ]
     },
     "Error message": {
@@ -2754,6 +2949,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "此浏览器不支持安全密钥，请换用其他浏览器。"
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "安全密钥请求已取消或超时。请重试。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "您的设备无法完成安全密钥请求。请重试，或使用其他登录方式。"
       ]
     },
     "fido2: Info": {
@@ -2812,6 +3013,9 @@
     "Font face option": {
       "System default": [
         "跟随系统"
+      ],
+      "Theme font": [
+        "主题字体"
       ]
     },
     "Font size option": {
@@ -3817,6 +4021,222 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "您仍然可以查看您自己的账户数据，但所有用户账户将从您的组织中移除。"
+      ],
+      "\"${ documentTitle }\" has been moved to the trash. It will stay there until you restore it or delete it permanently.": [
+        "“${ documentTitle }”已移至回收站。在您恢复或永久删除之前，它会一直保留在那里。"
+      ],
+      "\"${ documentTitle }\" is in trash and will stay there until you delete it permanently.": [
+        "“${ documentTitle }”位于回收站，在您永久删除之前，它会一直保留在那里。"
+      ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "${ count } 条评论或建议无法复制，未包含在副本中。"
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "${ DOCS_APP_NAME } 有新版本可用。"
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "${ DOCS_APP_NAME } 有新版本可用。请刷新页面以打开文档。"
+      ],
+      "Accepting invitation…": [
+        "正在接受邀请…"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "根据您的问题，AI 助手可能会询问更多信息或提供解决方案，然后再转接给人工顾问。${ learnMoreLink }"
+      ],
+      "Can't connect": [
+        "无法连接"
+      ],
+      "Can't move to another location": [
+        "无法移动到其他位置"
+      ],
+      "Checking if you can upload into this folder": [
+        "正在检查能否上传到此文件夹"
+      ],
+      "Checking invitations…": [
+        "正在检查邀请…"
+      ],
+      "Converting document…": [
+        "正在转换文档…"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "将“${ version }”复制到剪贴板"
+      ],
+      "Create the copy you asked for.": [
+        "创建您请求的副本。"
+      ],
+      "Creating new document…": [
+        "正在创建新文档…"
+      ],
+      "Decrypting document…": [
+        "正在解密文档…"
+      ],
+      "Document is in trash": [
+        "文档位于回收站"
+      ],
+      "Document moved to trash": [
+        "文档已移至回收站"
+      ],
+      "Encrypted": [
+        "已加密"
+      ],
+      "End-to-end encrypted.": [
+        "端到端加密。"
+      ],
+      "Error syncing": [
+        "同步出错"
+      ],
+      "Every change you make is automatically and securely saved to Drive.": [
+        "您所做的每项更改都会自动、安全地保存到云盘。"
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "此文档的所有较早版本都将被移除，且无法恢复。"
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "所有人之前的编辑都将记为您的编辑。"
+      ],
+      "Files still uploading will be cancelled.": [
+        "仍在上传的文件将被取消。"
+      ],
+      "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
+        "正在加载日历，请稍候。您将在新标签页中被重定向到我们的日程安排平台 Calendly。"
+      ],
+      "Looks like you're offline. You can keep editing: your changes are saved once you are back online.": [
+        "您似乎处于离线状态。可以继续编辑：重新上线后，更改将会保存。"
+      ],
+      "Not supported": [
+        "不支持"
+      ],
+      "Open a folder of this device to upload into it": [
+        "打开此设备的文件夹以将文件上传到其中"
+      ],
+      "Open a folder to upload into it": [
+        "打开文件夹后可将文件上传到其中"
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "未解决的评论和建议将以您的名义复制，每条都会显示其原始作者，但无法验证该作者。"
+      ],
+      "Opening document…": [
+        "正在打开文档…"
+      ],
+      "Opening...": [
+        "正在打开…"
+      ],
+      "Opening…": [
+        "正在打开…"
+      ],
+      "Preparing editor…": [
+        "正在准备编辑器…"
+      ],
+      "Reconnecting…": [
+        "正在重新连接…"
+      ],
+      "Redirecting…": [
+        "正在重定向…"
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "移除较早的版本后，此文档仍无法缩小到可以编辑。请复制您需要保留的内容。"
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "移除较早的版本后，此文档仍无法缩小到可以编辑。请下载副本以保留您的工作。"
+      ],
+      "Restored version to": [
+        "版本已恢复至"
+      ],
+      "Saving...": [
+        "正在保存…"
+      ],
+      "Saving…": [
+        "正在保存…"
+      ],
+      "Select up to ${ maxItems } file": [
+        "最多选择 ${ maxItems } 个文件"
+      ],
+      "Some of the document could not be read, so it can't be edited.": [
+        "文档的部分内容无法读取，因此无法编辑。"
+      ],
+      "Some of the document's content could not be read.": [
+        "文档的部分内容无法读取。"
+      ],
+      "Syncing latest changes…": [
+        "正在同步最新更改…"
+      ],
+      "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
+        "无法验证文档中编辑的作者身份。要将此文档标记为已验证吗？您可以选择忽略，稍后再决定。"
+      ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "目前无法编辑此文档。请刷新页面。"
+      ],
+      "The document could not be created.": [
+        "无法创建文档。"
+      ],
+      "The document could not be loaded.": [
+        "无法加载文档。"
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "文档暂时不可用，因此无法编辑。请在几分钟后重试。"
+      ],
+      "The editor could not be loaded.": [
+        "无法加载编辑器。"
+      ],
+      "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
+        "泄露的信息来自第三方服务。您的 ${ BRAND_NAME } 账户信息仍然安全且已加密。${ learnMoreLink }"
+      ],
+      "The file could not be loaded.": [
+        "无法加载文件。"
+      ],
+      "This document can't be edited right now.": [
+        "此文档目前无法编辑。"
+      ],
+      "This document does not exist, or it was deleted.": [
+        "此文档不存在，或已被删除。"
+      ],
+      "This document has grown too large, and your latest changes couldn’t be saved. Copy any work you need to keep it.": [
+        "此文档的体积已变得过大，导致最新更改无法保存。请复制您需要保留的任何工作内容。"
+      ],
+      "This document has no older revisions to remove.": [
+        "此文档没有可移除的较早版本。"
+      ],
+      "This document has reached its maximum size, so it can't be edited.": [
+        "此文档已达到大小上限，因此无法编辑。"
+      ],
+      "This link is not supported on this page.": [
+        "此页面不支持此链接。"
+      ],
+      "Undo successful": [
+        "撤销成功"
+      ],
+      "Up to ${ maxItems }": [
+        "最多 ${ maxItems } 个"
+      ],
+      "Up to ${ maxItems } file": [
+        "最多 ${ maxItems } 个文件"
+      ],
+      "Upgrade now to get premium features, products and storage at a special price": [
+        "立即升级，以特别优惠价获取高级版功能、产品和存储空间"
+      ],
+      "Uploading ${ progress }%": [
+        "正在上传 ${ progress }%"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "目前无法连接到服务器，因此无法编辑此文档。当您回到此页面时，我们会尝试重新连接。"
+      ],
+      "What you wrote:": [
+        "您写的内容："
+      ],
+      "You can't upload into this folder": [
+        "您无法上传到此文件夹"
+      ],
+      "Your browser's Print dialog will now open, where you can export your document to PDF.": [
+        "浏览器将打开打印对话框，您可以在其中将文档导出为 PDF。"
+      ],
+      "Your changes are being synced to Drive. Please do not close the web page.": [
+        "更改正在同步到云盘。请勿关闭网页。"
+      ],
+      "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
+        "更改同步失败。云盘将自动尝试保存这些更改。请勿关闭网页。"
+      ],
+      "Your information was found on ${ displayedDate }": [
+        "您的信息被发现于 ${ displayedDate }"
       ]
     },
     "Label": {
@@ -4122,6 +4542,36 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 无法解密的名称"
+      ],
+      "Breadcrumb": [
+        "面包屑导航"
+      ],
+      "Created by ${ displayName }": [
+        "由 ${ displayName } 创建"
+      ],
+      "Document": [
+        "文档"
+      ],
+      "Folder ${ row.name }": [
+        "文件夹 ${ row.name }"
+      ],
+      "Include message and file name in invite email": [
+        "在邀请邮件中包含消息和文件名"
+      ],
+      "Loading": [
+        "加载"
+      ],
+      "Location ${ locationLabel }": [
+        "位置 ${ locationLabel }"
+      ],
+      "Select ${ document.name }": [
+        "选择 ${ document.name }"
+      ],
+      "Select all": [
+        "全选"
+      ],
+      "Spreadsheet": [
+        "电子表格"
       ]
     },
     "Link": {
@@ -4639,7 +5089,7 @@
         "防范 DNS 泄露"
       ],
       "Double hop": [
-        "双向连接"
+        "双跳"
       ],
       "Easy Switch import assistant": [
         "Easy Switch 导入助手"
@@ -5359,6 +5809,21 @@
       ],
       "Your settings have been changed successfully": [
         "设置已更改"
+      ],
+      "${ count } item could not be moved to trash": [
+        "${ count } 个项目无法移至回收站"
+      ],
+      "Access for the member removed": [
+        "已移除该成员的访问权限"
+      ],
+      "Document deleted permanently": [
+        "文档已永久删除"
+      ],
+      "Failed to load saved items": [
+        "无法加载已保存的项目"
+      ],
+      "Failed to save for later": [
+        "无法保存以供稍后阅读"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5792,6 +6257,9 @@
       ],
       "yourdomain.com": [
         "你的域名.com"
+      ],
+      "Message": [
+        "消息"
       ]
     },
     "Plan description": {
@@ -6248,6 +6716,9 @@
       ],
       "Don't show this offer again": [
         "不再显示此活动"
+      ],
+      "Special offer": [
+        "特别优惠"
       ]
     },
     "specialoffer: Action, Unlimited is a plan name": {
@@ -6284,6 +6755,9 @@
       ],
       "Secure cloud storage": [
         "安全的云存储"
+      ],
+      "All paid Mail and Calendar features": [
+        "所有付费 Mail 和 Calendar 功能"
       ]
     },
     "specialoffer: Footer": {
@@ -6318,6 +6792,12 @@
       ],
       "Upgrade for ${ pricingTitle }": [
         "升级仅需 ${ pricingTitle }"
+      ],
+      "Go to subscription plans": [
+        "前往订阅套餐"
+      ],
+      "Upgrade": [
+        "升级"
       ]
     },
     "specialoffer: Offers": {
@@ -7095,6 +7575,30 @@
       ],
       "Your subdomain is ready": [
         "您的子域名已准备就绪"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "从 ${ DRIVE_APP_NAME } 添加文件"
+      ],
+      "Can't connect": [
+        "无法连接"
+      ],
+      "Delete older revisions?": [
+        "要删除较早的版本吗？"
+      ],
+      "Error syncing": [
+        "同步出错"
+      ],
+      "Move ${ count } item": [
+        "移动 ${ count } 个项目"
+      ],
+      "Stop uploading?": [
+        "要停止上传吗？"
+      ],
+      "This file has a missing or invalid signature": [
+        "此文件的签名缺失或无效"
+      ],
+      "This folder has a missing or invalid signature": [
+        "此文件夹的签名缺失或无效"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7150,6 +7654,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
+      ],
+      "Message and file name are stored with zero access encryption when included in the email": [
+        "消息和文件名包含在邮件中时，将以零访问加密存储"
       ]
     },
     "tooltip": {
@@ -7224,6 +7731,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "用户接受邀请后，您即可为其分配角色。"
+      ],
+      "You can't change the Organization Admin role while signed in as another user. Sign in to your own account to change it.": [
+        "以其他用户身份登录时，无法更改组织管理员角色。请登录自己的账户以更改该角色。"
       ]
     },
     "Validation": {
@@ -7346,6 +7856,51 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的试用将于 ${ textDate } 结束。若在 ${ textDate } 前取消，则不会向您收费。${ action }"
+      ],
+      "A change from another editor could not be read and is missing from this page.": [
+        "无法读取来自其他编辑者的一项更改，此页面中缺少该更改。"
+      ],
+      "Some of the document could not be read, so editing is disabled.": [
+        "文档的部分内容无法读取，因此编辑已禁用。"
+      ]
+    },
+    "Account Settings - Info": {
+      "${ name } and ${ remainingCount } other potential leaks detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
+        "检测到 ${ name } 以及另外 ${ remainingCount } 个潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
+      ],
+      "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
+        "检测到 ${ name } 以及另外 1 个潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
+      ],
+      "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
+        "检测到潜在的 ${ name } 泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
+      ],
+      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
+        "检测到来自 ${ name } 的潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
+      ],
+      "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
+        "检测到来自 ${ name } 的潜在泄露。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息。${ link }"
+      ],
+      "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
+        "您的信息至少出现在一次数据泄露中。开启 ${ DARK_WEB_MONITORING_NAME } 以查看详细信息并采取行动。${ link }"
+      ]
+    },
+    "session_recovery:cancelled:info": {
+      "Password reset request canceled (${ user.Email }). If you didn’t make this request, ${ changePasswordLink }.": [
+        "密码重置请求已取消 (${ user.Email })。如果此请求并非由您发起，请${ changePasswordLink }。"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "深色"
+      ],
+      "Light": [
+        "浅色"
+      ],
+      "Sync with system": [
+        "与系统同步"
+      ],
+      "System": [
+        "系统"
       ]
     }
   }
